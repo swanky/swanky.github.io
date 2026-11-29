@@ -1,0 +1,214 @@
+---
+og_image: /assets/img/ai-learn/coding-agent-basics/r1-og.jpg
+og_image_width: 1200
+og_image_height: 630
+layout: ai-learn-chapter
+title: 規則檔：從一行驗證指令開始
+seo_title: CLAUDE.md、AGENTS.md 怎麼寫？給新手的第一份規則檔｜AI 寫程式上手第一幕
+description: 請 AI 改程式，每次都要追問「你跑過測試了嗎」？把這句話寫進專案的規則檔。看懂 CLAUDE.md 和 AGENTS.md 放哪裡、可以寫多長、該留哪些規則，附兩句話的範本和可擴充的骨架。
+keywords: CLAUDE.md,AGENTS.md,規則檔,Claude Code新手,Codex,AI寫程式,驗證指令,史旺基
+permalink: /education/ai/learn/coding-agent-basics/rules-file/
+nav_active: education
+use_ai_learn: true
+use_glightbox: true
+ai_module: coding-agent-basics
+ai_chapter: rules-file
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: AI 學習分享
+    url: /education/ai/
+  - name: AI 寫程式上手：規則檔與進度交接
+    url: /education/ai/learn/coding-agent-basics/
+  - name: 規則檔：從一行驗證指令開始
+    url: /education/ai/learn/coding-agent-basics/rules-file/
+lead: 你請 AI 改一段程式，它回「改好了」。你還得追問「你跑過測試了嗎？」如果換一場對話還得再提醒一次，這句話就值得寫進專案。
+question: 第一份規則檔該寫什麼，才不用每場對話都重講一遍？
+hero_illus:
+  code: R1
+  src: /assets/img/ai-learn/coding-agent-basics/r1.webp
+  width: 1536
+  height: 1024
+  alt: AI 生成插畫：史旺姬蹲在一面貼滿便條的發光牆前，把大部分便條收進旁邊的抽屜櫃，只留四張釘在小機器人面前的小板子上，旁邊亮著一顆綠燈
+  desc: 大部分便條收進抽屜，只留幾張每次都要看的
+outro: 規則檔記的是每次開工都要知道的事。這次做到哪一步、驗到哪裡，不屬於它；那是下一幕的進度檔要記的。
+takeaways:
+  - 「改了＿＿，跑＿＿。回報時附上結果」：第一行寫怎麼驗。
+  - 「還沒跑過，就寫『已改、未驗』」。
+  - 「改＿＿時，先讀＿＿那份文件」：偶爾才用的細節，留一個去處。
+  - 同一個錯糾正到第二次，才補一條規則，並寫上原因。
+  - 不能有例外的事，在工具裡設權限，不要只寫在規則檔。
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "coding-agent-basics" | first %}
+
+<section id="what" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>第一幕開場：檔名與位置</span>
+      <h2>在專案裡放一份 AI 開工會讀的說明</h2>
+    </div>
+    <div class="ae-prose">
+      <p>規則檔就是一個文字檔，放在專案最外層的資料夾，記下每次改這個專案都要知道的事。檔名取決於你用哪個工具。</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-terminal" aria-hidden="true"></i></div><h3>用 Claude Code：<code>CLAUDE.md</code></h3><p>Claude Code 開始一場新對話時，會讀取這份專案規則。</p></div>
+      <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-people" aria-hidden="true"></i></div><h3>用 Codex：<code>AGENTS.md</code></h3><p>這是多種 AI 寫程式工具共用的格式，標題和段落可以自己取。Codex 啟動時，會從專案最外層一路讀到目前工作資料夾裡適用的規則。</p></div>
+    </div>
+    <p class="ae-tip"><b>兩種工具都用？</b>可以只維護一份。把共用規則寫在 <code>AGENTS.md</code>，再於 <code>CLAUDE.md</code> 開頭寫一行 <code>@AGENTS.md</code>，Claude 就會把共用檔一起讀進來。之後換一個測試指令，只要改一處。</p>
+    <p class="ae-key"><small>只記一句</small>規則檔放專案最外層：Claude Code 讀 CLAUDE.md，Codex 讀 AGENTS.md。</p>
+    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Anthropic〈How Claude remembers your project〉</a>；<a href="https://agents.md/" target="_blank" rel="noopener">AGENTS.md 官方網站</a>；<a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener">OpenAI〈Custom instructions with AGENTS.md〉</a>。</p>
+  </div>
+</section>
+
+<section id="attention" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-rulers" aria-hidden="true"></i>可以寫多長</span>
+      <h2>為什麼不把整份專案手冊都貼進去？</h2>
+    </div>
+    <div class="ae-prose">
+      <p>就算只改一個錯字，Claude 還是會讀專案最外層的 <code>CLAUDE.md</code>，跟任務無關的行也會占去一點注意力。Anthropic 的研究團隊指出，模型一次能處理的資訊有限，材料愈多，從中找回需要的細節就可能愈難。</p>
+    </div>
+    <p class="edu-table-hint">表格可以左右滑動。</p>
+    <div class="edu-table-wrap">
+      <table class="edu-table">
+        <thead><tr><th scope="col">工具</th><th scope="col">怎麼算</th><th scope="col">寫規則時要注意什麼</th></tr></thead>
+        <tbody>
+          <tr><td>Claude Code</td><td>官方建議每份 <code>CLAUDE.md</code> 少於 200 行</td><td>檔案太長，Claude 較容易漏掉指示。用 <code>@</code> 匯入另一份文件，兩份內容仍會一起讀入。</td></tr>
+          <tr><td>Codex</td><td>這次讀到的專案規則合計，預設上限是 32 KiB（32,768 位元組）</td><td>合併後的大小達到上限，就停止加入後面的檔案。可以調高上限，或把規則拆到子資料夾。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ae-tip"><b>想讓它「需要時才看」：</b>在規則檔寫「改版面時請讀版面說明」，並附上檔案位置。寫成 <code>@</code> 匯入的話，改一個錯字也會讀到整份說明。</p>
+    <p class="ae-key"><small>只記一句</small>規則檔每一行，每次開工都會被讀到；跟多數工作無關的細節，不要放進來。</p>
+    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉</a>；<a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic〈Effective context engineering for AI agents〉(2025-09)</a>；<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Anthropic〈How Claude remembers your project〉</a>；<a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener">OpenAI〈Custom instructions with AGENTS.md〉</a>。</p>
+  </div>
+</section>
+
+<section id="four" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-funnel" aria-hidden="true"></i>該留哪些</span>
+      <h2>用四個問題挑出值得留下的規則</h2>
+    </div>
+    <div class="ae-prose">
+      <p>Claude Code 官方建議，專案裡看不出來的事，或每次開工都得重新摸索的事，值得寫下來。下面按文件列的四類，用史旺姬的讀書會報名網站當例子（示意）。</p>
+    </div>
+    <p class="edu-table-hint">表格可以左右滑動。</p>
+    <div class="edu-table-wrap">
+      <table class="edu-table">
+        <thead><tr><th scope="col">可以問自己的問題</th><th scope="col">放進規則檔的例子（示意）</th></tr></thead>
+        <tbody>
+          <tr><td><b>改完要怎麼驗？</b></td><td>改了報名表單，跑 <code>npm test</code> 檢查結果。</td></tr>
+          <tr><td><b>哪些舊寫法照抄會出錯？</b></td><td>舊的活動頁把日期直接寫死在頁面裡。新增活動時不要照抄，日期一律從活動資料檔讀。</td></tr>
+          <tr><td><b>團隊有哪些外人猜不到的約定？</b></td><td>活動結束後，頁面保留、報名按鈕拿掉，不要整頁刪除。</td></tr>
+          <tr><td><b>同一件事已經提醒過兩次了嗎？</b></td><td>假如 AI 反覆把按鈕寫成「匯出 CSV」，就補一條：「按鈕寫使用者要做的事，例如『下載報名名單』。」</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+      <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-1-circle" aria-hidden="true"></i></div><h3>先填第一列</h3><p>官方文件說，如果專案裡已經有一個跑了就知道對不對的檢查，規則檔裡最有用的一行，就是執行它的那道指令。最後一列可以空著，等同一個錯真的發生第二次，再留下你糾正它時用的那個例子。</p></div>
+      <div class="ae-card" data-c="slate"><div class="ae-card__icon"><i class="bi bi-x-circle" aria-hidden="true"></i></div><h3>哪些事不必寫</h3><p>同一份文件給了兩個問題：這件事 Claude 讀程式碼找得到嗎？它會不會真的去找？兩個答案都是「會」，就不用寫。資料夾怎麼分、哪個頁面用哪個版面，通常都過不了這一關。</p></div>
+    </div>
+    <p class="ae-key"><small>只記一句</small>第一行寫怎麼驗；其他的，等真的需要再加。</p>
+    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉</a>。表中例子為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="shelves" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-layers" aria-hidden="true"></i>放在哪裡</span>
+      <h2>常用的直接寫，偶爾才用的留個指引，不能有例外的交給工具</h2>
+    </div>
+    <div class="ae-prose">
+      <p>先記住一件事：規則檔沒有強制力。Claude Code 的文件寫明，<code>CLAUDE.md</code> 是給 Claude 參考的背景，不是強制執行的設定。它放的是準則，而 Claude 可以判斷某條準則這次不適用。</p>
+    </div>
+    <figure class="ae-fig">
+      <a class="portfolio-lightbox" data-gallery="coding-agent-rules" data-type="image" href="{{ '/assets/img/ai-learn/coding-agent-basics/rules-three-shelves.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/coding-agent-basics/rules-three-shelves-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/ai-learn/coding-agent-basics/rules-three-shelves.svg' | relative_url }}" width="1008" height="542" loading="lazy" alt="規則分三個地方放：每次開工都讀的規則檔、碰到相關工作才讀的文件、由工具強制擋下的禁令，各附一個例子。">
+        </picture>
+      </a>
+      <figcaption>圖：改一個錯字也要知道的事，寫進規則檔；只有特定工作才要查的細節，留在另一份文件；碰到禁止的操作，交給工具檢查。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <ol class="ae-numlist ae-mt">
+      <li><span><b>每次都用得到，直接寫。</b>例如「回報完成時附上驗證結果」。</span></li>
+      <li><span><b>只有特定工作用得到，留一個去處。</b>例如「改版面時，先讀版面說明那份文件」。Claude Code 也能依檔案位置載入規則：在 <code>.claude/rules/</code> 裡寫明規則適用哪些檔案，Claude 用讀取或編輯工具碰到符合的檔案時，才會讀到那條規則。</span></li>
+      <li><span><b>有些動作得攔下來。</b>例如專案約定不准讀金鑰檔。除了用文字提醒，還要針對相關工具設好權限，Claude Code 會攔下符合禁止規則的操作。若要在動手前先跑一段檢查程式，可以用 Claude Code 的掛鉤（<code>PreToolUse</code> hook）。</span></li>
+    </ol>
+    <p class="ae-key"><small>只記一句</small>規則檔是提醒，不是門鎖；不能有例外的事，要在工具裡設定。</p>
+    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Anthropic〈How Claude remembers your project〉</a>；<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉</a>；<a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">Anthropic〈Configure permissions〉</a>。</p>
+  </div>
+</section>
+
+<section id="limits" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i>寫了還是漏</span>
+      <h2>規則寫得清楚，仍要有辦法檢查結果</h2>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-arrows-collapse" aria-hidden="true"></i></div><h3>先找有沒有兩條規則在打架</h3><p>若 Claude 老是漏掉一條規則，先找檔案裡有沒有另一條跟它矛盾。遇到矛盾的指示，Claude 可能任選一條來做。刪掉過時的那條，留下真正適用的。</p></div>
+      <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-bullseye" aria-hidden="true"></i></div><h3>給它判斷成功的標準</h3><p>Andrej Karpathy 在 2026 年 1 月的貼文裡寫到，模型會逕自做出假設，一路做下去。他建議先給模型判斷成功的標準。</p></div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>很多現成的規則檔範本，想用幾行「請保持簡單」「不要亂改」壓住這類毛病。我比較保留：一道能跑的檢查，比十行叮嚀有用。</p>
+      <p>拿前面那顆按鈕當例子。「把文字寫親切一點」得靠猜。「打開頁面，確認按鈕顯示『下載報名名單』」就有明確的驗法，你也能自己核對。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>能打開來核對的一句話，比形容詞有用。</p>
+    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Anthropic〈How Claude remembers your project〉</a>；<a href="https://x.com/karpathy/status/2015883857489522876" target="_blank" rel="noopener">Andrej Karpathy 的 X 貼文 (2026-01)</a>。</p>
+  </div>
+</section>
+
+<section id="start" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-pencil-square" aria-hidden="true"></i>換你動手</span>
+      <h2>先寫一條能用的規則，下次改完就試</h2>
+    </div>
+    <div class="ae-prose"><p>史旺姬的第一份規則檔只有兩句（示意）。之後要擴充，再照前面的四個問題分段，每一段先空著，有東西才填。</p></div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div>
+        <p class="ae-copybox"><span class="ae-copybox__label">第一份規則檔（示意）</span># 改完怎麼驗
+- 改了報名表單，跑 `npm test`。回報時附上測試結果。
+- 還沒跑過，就寫「已改、未驗」。</p>
+      </div>
+      <div>
+        <p class="ae-copybox"><span class="ae-copybox__label">之後可以擴充的骨架</span># 專案規則
+
+## 改完怎麼驗
+- 跑全部測試：【指令】
+- 只跑一個測試檔：【指令】
+
+## 照抄會出錯的舊寫法
+- 【到處都看得到、但新程式不要照抄的那一種】
+
+## 程式碼裡看不出來的約定
+- 【例：對外文字一律繁體中文】
+
+## 已經糾正過兩次的事
+- 【第二次糾正時才加，並寫上原因】</p>
+      </div>
+    </div>
+    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+      <div class="ae-widget ae-widget--flat">
+        <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>合格標準：三格都勾到就過關</div>
+        <ul class="ae-check">
+          <li><label><input type="checkbox"><span>第一行是你平常真的會跑的檢查</span></label></li>
+          <li><label><input type="checkbox"><span>沒有讀程式碼就查得到的內容</span></label></li>
+          <li><label><input type="checkbox"><span>請 AI 做一個小修改，它主動附上了驗證結果</span></label></li>
+        </ul>
+      </div>
+      <div class="ae-widget ae-widget--flat">
+        <div class="ae-widget__label"><i class="bi bi-life-preserver" aria-hidden="true"></i>專案沒有測試怎麼辦</div>
+        <p style="margin:0">把 <code>npm test</code> 換成畫面上的核對：要開哪一頁、預期看到什麼。例如「改了報名表單，打開報名頁送出一筆測試資料，確認出現『報名成功』」。</p>
+      </div>
+    </div>
+    <p class="ae-key"><small>只記一句</small>下次請 AI 做個小修改，看你還需不需要追問「你怎麼驗的」。</p>
+    <p class="ae-source">範本為教材示意，情境虛構。下一步：{% include ai-learn/chref.html module=mod slug="handoff" label="第二幕，讓長任務接得回來" %}。</p>
+  </div>
+</section>

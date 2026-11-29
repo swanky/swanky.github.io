@@ -121,7 +121,16 @@ breadcrumbs:
           <thead><tr><th>#</th><th>主題</th><th>階段</th><th>實作</th><th>帶走</th></tr></thead>
           <tbody>
             {% for lesson in c.lessons %}
-            <tr><td>{{ lesson.id }}</td><td><strong>{{ lesson.name }}</strong></td><td>{{ lesson.stage }}</td><td>{{ lesson.practice }}</td><td>{{ lesson.takeaway }}</td></tr>
+            <tr>
+              <td>{{ lesson.id }}</td>
+              <td>
+                <strong>{{ lesson.name }}</strong>
+                {% if lesson.reading_url %}<br><a class="edu-lesson-reading" href="{{ lesson.reading_url | relative_url }}">先讀：{{ lesson.reading_label | escape }}</a>{% endif %}
+              </td>
+              <td>{{ lesson.stage }}</td>
+              <td>{{ lesson.practice }}</td>
+              <td>{{ lesson.takeaway }}</td>
+            </tr>
             {% endfor %}
           </tbody>
         </table>

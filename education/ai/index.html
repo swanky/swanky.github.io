@@ -32,7 +32,7 @@ breadcrumbs:
         {% for m in site.data.ai_learn.modules %}{% if m.status == 'published' %}
         {% assign live = m.chapters | where: "status", "published" %}
         <article class="edu-course-row">
-          <div class="edu-course-row__media edu-course-row__media--mosaic">{% for k in m.mosaic %}{% capture m_cover %}/assets/img/ai-learn/{{ m.slug }}/{{ k }}-768.webp{% endcapture %}<img src="{{ m_cover | relative_url }}" alt="" width="768" height="512" loading="lazy" decoding="async">{% endfor %}<span class="edu-media-label">AI 生成插畫</span></div>
+          <div class="edu-course-row__media edu-course-row__media--mosaic{% if m.mosaic.size == 2 %} edu-course-row__media--mosaic-2{% endif %}">{% for k in m.mosaic %}{% capture m_cover %}/assets/img/ai-learn/{{ m.slug }}/{{ k }}-768.webp{% endcapture %}<img src="{{ m_cover | relative_url }}" alt="" width="768" height="512" loading="lazy" decoding="async">{% endfor %}<span class="edu-media-label">AI 生成插畫</span></div>
           <div class="edu-course-row__body">
             <div class="edu-badges"><span class="edu-badge">免費自學</span><span class="edu-badge edu-badge--muted">已上線 {{ live.size }}／{{ m.chapters.size }} 幕</span></div>
             <h3>{{ m.title }}</h3><p>{{ m.description }}</p>
