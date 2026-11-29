@@ -1,54 +1,200 @@
 ---
 layout: home
-title: Web3 教育
-seo_title: Web3 企業培訓、研究合作與歷史課程
+title: Web3 學習分享
+seo_title: Web3 免費自學：錢包、DeFi、NFT、RWA 與預測市場
 redirect_from:
   - /cryptocurrency/
   - /cryptocurrency/index.html
-description: 史旺基的 Web3 教育入口。企業可選主管決策、RWA 風險或鏈上實務培訓；合作主辦可洽 AI 研究流程講座；個人可先讀免費入門精選，舊交易、DeFi、NFT 課程作歷史保存。
-keywords: Web3教育,Web3企業培訓,RWA課程,Crypto Research,區塊鏈教學,DeFi,NFT,史旺基
+description: 史旺基的 Web3 學習分享。免費自學內容從錢包與交易所、Web3 入門六篇、現實世界資產（RWA）代幣化系列，到 NFT、穩定幣與預測市場的案例文章；企業培訓與歷史課程另有入口。
+keywords: Web3學習,區塊鏈教學,加密貨幣錢包,DeFi,NFT,RWA,現實世界資產,穩定幣,預測市場,史旺基
 nav_active: education
+og_image: /assets/img/education/web3-learn/h1-og.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: "AI 生成插畫：深藍色的科技教室裡，一串發著金光的透明方塊用鏈環橫過畫面，戴白色笑臉大帽的老師捧著帳本指著那串方塊，實習生史旺姬舉起一把金色鑰匙"
 breadcrumbs:
   - name: 主頁
     url: /
   - name: 教育訓練
     url: /education/
-  - name: Web3 教育
+  - name: Web3 學習分享
     url: /education/crypto/
+# 主題地圖：每個主題底下只列站上已發布的頁面與文章（posts 用 slug 對 site.posts，找不到就不會輸出）
+topic_map:
+  - name: 錢包與所有權
+    icon: bi-wallet2
+    lead: 幣放在哪裡、誰能動它。先弄懂私鑰在誰手上，其他名詞才有地方放。
+    pages:
+      - title: 加密貨幣錢包和交易所差在哪？
+        url: /education/crypto/learn/wallet-and-exchange/
+    posts:
+      - web3-three-eras
+      - bank-crypto-release
+  - name: DeFi 與穩定幣
+    icon: bi-cash-stack
+    lead: 不透過銀行的借貸與兌換怎麼運作，收益從哪裡來，又會在哪裡壞掉。
+    posts:
+      - defi-real-yield
+      - etherfi-crypto-cashflow
+      - rwa-stablecoin-earthquake
+      - you-cant-vibe-code-usdc
+  - name: 現實世界資產（RWA）
+    icon: bi-building
+    lead: 黃金、債券、股票搬上鏈之後，改變的是清算與保管，不是資產本身。
+    pages:
+      - title: 現實世界資產（RWA）代幣化系列
+        url: /technical/rwa/
+    posts:
+      - rwa-tokenization-overview
+      - tokenized-stocks-wall-street-clearing
+      - vasp-act-trust-war
+  - name: NFT 與數位收藏
+    icon: bi-image
+    lead: 一張圖為什麼能被擁有、轉手和抵押，以及市場退燒後還剩下什麼。
+    posts:
+      - nft-token-standards
+      - nft-new-uses-market-reality
+      - blur-frontend-shutdown-nft-liquidity
+      - beeple-human-one-five-years
+      - fake-world-assets-fwa-deep-dive
+  - name: 資料與預測市場
+    icon: bi-bar-chart-line
+    lead: 鏈上的合約看不到鏈外的世界，要靠誰把答案送進來？預測市場的價格又能信幾分？
+    posts:
+      - oracle-architecture-risks
+      - taiwan-election-polymarket-scorecard
+  - name: AI × Crypto
+    icon: bi-cpu
+    lead: AI 開始自己付錢、自己下單之後，權限、算力與實體設備怎麼接上鏈。
+    posts:
+      - ai-agent-wallet-permission-boundaries
+      - x402-agent-commerce-field-guide
+      - ai-decentralized-compute
+      - depin-explained
 ---
+{%- comment -%}
+收錄規則（近期文章與篇數統計共用）：cta_context 是 web3，或標籤命中下面這串關鍵字（比對前先轉小寫）。
+site.posts 已是新到舊、每篇只走一次，所以不會重複。新的 Web3 文章只要標籤對了就會自動進來。
+{%- endcomment -%}
+{% assign web3_tag_keys = "|web3|rwa|defi|nft|depin|oracle|polymarket|stablecoin|usdc|x402|ai crypto|穩定幣|區塊鏈|虛擬資產|預言機|代幣化證券|債券代幣化|黃金代幣化|虛擬資產服務法|erc-3643|hsm|rwa 監管|" %}
+{% assign web3_articles = '' | split: '' %}
+{% for post in site.posts %}
+  {% assign hit = false %}
+  {% if post.cta_context == 'web3' %}{% assign hit = true %}{% endif %}
+  {% unless hit %}{% for tag in post.tags %}{% capture tag_key %}|{{ tag | downcase }}|{% endcapture %}{% if web3_tag_keys contains tag_key %}{% assign hit = true %}{% break %}{% endif %}{% endfor %}{% endunless %}
+  {% if hit %}{% assign web3_articles = web3_articles | push: post %}{% endif %}
+{% endfor %}
 <main id="main" class="education-page">
-  {% include education/hero.html eyebrow="Web3 Education" title="Web3 教育" lead="我以前教過交易、DeFi 與 NFT。現在更在意的是：企業怎麼判斷、研究者怎麼查證，以及哪些風險不能只靠一張投影片帶過。" image="/assets/img/MG_0080_ps.jpg" alt="加密貨幣主題攝影作品：手中的硬幣與光影" primary_href="/education/crypto/enterprise/" primary_label="找企業培訓" secondary_href="/education/crypto/web3-essentials/" secondary_label="先讀免費入門" %}
+  {% include education/hero.html eyebrow="Free Learning" status="免費自學資源" title="Web3 學習分享" lead="我從 2019 年開始在大學教區塊鏈。這裡把課堂上最常被問的事整理成免費內容：先弄懂私鑰在誰手上，再看金融、資產與正在發生的案例。不追價格，不喊單。" banner="/assets/img/education/web3-learn/h1.webp" banner_width="1536" banner_height="1024" banner_alt="AI 生成插畫：深藍色的科技教室裡，一串發著金光的透明方塊用鏈環一個接一個橫過畫面；左邊戴白色笑臉大帽的老師一手捧著發藍光的帳本、一手指著那串方塊，右邊的實習生史旺姬舉起一把發光的金色鑰匙，另一手扶著桌上門半開的小保險箱" media_label="AI 生成插畫" primary_href="#self-study" primary_label="從免費教材開始" secondary_href="#latest" secondary_label="看最新文章" %}
 
-  <section class="edu-section">
+  <section class="edu-section edu-section--compact">
+    <div class="edu-container"><div class="edu-callout edu-callout--blue"><strong>免費內容與企業培訓分開。</strong>這一頁讓你先把結構與風險弄懂；要替團隊安排主管決策、風險合規或鏈上實務培訓，請看頁尾的 <a href="{{ '/education/crypto/enterprise/' | relative_url }}">Web3 企業培訓</a>。</div></div>
+  </section>
+
+  <section id="self-study" class="edu-section">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">Current Offers</span><h2>目前可以合作的兩種方式</h2><p>企業培訓與合作主辦講座的買方不同，分開談，不用一個「歡迎洽詢」包辦所有情境。</p></header>
-      <div class="edu-card-grid edu-card-grid--two">
-        <article class="edu-card edu-card--featured"><img class="edu-card__image edu-card__image--contain" src="{{ '/assets/img/illustrations/enterprise-training.svg' | relative_url }}" alt="Web3 企業培訓示意圖" width="800" height="450"><div class="edu-badges"><span class="edu-badge">企業</span><span class="edu-badge edu-badge--blue">13 模組能力庫</span></div><h3>Web3 企業培訓</h3><p>主管決策、RWA／穩定幣／風險與合規、產品與技術團隊鏈上實務。依角色與目標組合，不先推完整大全。</p><a class="edu-card__link" href="{{ '/education/crypto/enterprise/' | relative_url }}">比較三條企業路徑 →</a></article>
-        <article class="edu-card"><img class="edu-card__image edu-card__image--contain" src="{{ '/assets/img/illustrations/crypto-research.svg' | relative_url }}" alt="公開資料研究與交叉查證流程示意圖" width="800" height="450"><div class="edu-badges"><span class="edu-badge">合作主辦</span><span class="edu-badge edu-badge--blue">60–90 分鐘講座</span></div><h3>AI 研究流程應用模組</h3><p>用公開資料建立研究、交叉查證與風險檢查流程，現在是 Agentic Engineering 企業培訓裡的應用模組。講座只接受社群、場地或教育平台合作主辦，不直接收個人名單。</p><a class="edu-card__link" href="{{ '/education/agentic-engineering/#ai-research' | relative_url }}">查看模組內容 →</a></article>
+      <header class="edu-section-head"><span class="edu-eyebrow">Start Here</span><h2>完全沒碰過？從這三份開始</h2><p>照順序讀最順：先用一頁圖解搞懂錢包和交易所，再讀六篇入門文章建立全貌，最後挑現實世界資產（RWA）這條線往下讀。三份都免費，每份可以單獨讀。</p></header>
+      <div class="edu-course-rows">
+        <article class="edu-course-row">
+          <div class="edu-course-row__media edu-course-row__media--diagrams">
+            <img src="{{ '/assets/img/diagrams/wallet-and-exchange/custody.svg' | relative_url }}" alt="圖解：託管與自己保管的差別，在於私鑰在誰手上" width="440" height="900" loading="lazy" decoding="async">
+            <img src="{{ '/assets/img/diagrams/wallet-and-exchange/hot-cold-custody.svg' | relative_url }}" alt="圖解：冷熱與託管交叉成四格，硬體錢包是冷又自己保管" width="440" height="900" loading="lazy" decoding="async">
+            <img src="{{ '/assets/img/diagrams/wallet-and-exchange/usdt-network.svg' | relative_url }}" alt="圖解：轉 USDT 以儲值頁寫的網路為準，選錯可能送不出或遺失" width="440" height="900" loading="lazy" decoding="async">
+          </div>
+          <div class="edu-course-row__body">
+            <div class="edu-badges"><span class="edu-badge">先讀這一頁</span><span class="edu-badge edu-badge--muted">免費自學</span><span class="edu-badge edu-badge--muted">6 張圖解</span></div>
+            <h3>錢包和交易所差在哪？</h3><p>買幣的地方和保管的地方不一樣。用白話講清楚私鑰與助記詞、託管與自己保管、冷錢包與熱錢包、台灣平台怎麼判斷，以及 USDT 選錯網路的後果。<br><strong>適合誰：</strong>聽過比特幣、還沒自己轉過一筆帳的人。</p>
+            <a class="edu-btn" href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}">開始閱讀</a>
+          </div>
+        </article>
+        <article class="edu-course-row">
+          <div class="edu-course-row__media edu-course-row__media--covers">{% assign essentials_covers = "web3-three-eras,depin-explained,defi-real-yield,nft-token-standards,oracle-architecture-risks,ai-decentralized-compute" | split: "," %}{% for k in essentials_covers %}{% capture cover %}/assets/img/web3/{{ k }}-og.jpg{% endcapture %}<img src="{{ cover | relative_url }}" alt="" width="1200" height="630" loading="lazy" decoding="async">{% endfor %}</div>
+          <div class="edu-course-row__body">
+            <div class="edu-badges"><span class="edu-badge">建立全貌</span><span class="edu-badge edu-badge--muted">免費自學</span><span class="edu-badge edu-badge--muted">6 篇文章</span></div>
+            <h3>Web3 入門精選</h3><p>六篇常青文章，從 Web3 三時代、DePIN、DeFi 收益、NFT 標準、預言機，一路讀到 AI 與去中心化運算。重點放結構、使用情境與風險。<br><strong>適合誰：</strong>名詞聽過一輪、想知道它們怎麼接在一起的人。</p>
+            <a class="edu-btn" href="{{ '/education/crypto/web3-essentials/' | relative_url }}">開始閱讀</a>
+          </div>
+        </article>
+        <article class="edu-course-row">
+          <div class="edu-course-row__media edu-course-row__media--covers">{% assign rwa_covers = "rwa-tokenization-overview,rwa-gold-tokenization,rwa-bond-tokenization,rwa-compliant-token-standards,rwa-global-regulation,vasp-act-trust-war" | split: "," %}{% for k in rwa_covers %}{% capture cover %}/assets/img/rwa/{{ k }}-og.jpg{% endcapture %}<img src="{{ cover | relative_url }}" alt="" width="1200" height="630" loading="lazy" decoding="async">{% endfor %}</div>
+          <div class="edu-course-row__body">
+            <div class="edu-badges"><span class="edu-badge">往下深入</span><span class="edu-badge edu-badge--muted">免費自學</span><span class="edu-badge edu-badge--muted">9 篇系列文章</span></div>
+            <h3>現實世界資產（RWA）代幣化系列</h3><p>從黃金、債券代幣化，到合規型代幣標準與全球監管，最後落到台灣金融業與《虛擬資產服務法》。一套用台灣視角看懂資產上鏈的脈絡。<br><strong>適合誰：</strong>在金融業工作，或想知道「資產上鏈」到底改了什麼的人。</p>
+            <a class="edu-btn" href="{{ '/technical/rwa/' | relative_url }}">開始閱讀</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="edu-section edu-section--tint">
+  <section id="topics" class="edu-section edu-section--tint">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">Free Learning</span><h2>個人先從免費內容開始</h2><p>不追價格、不喊單。先把 Web3、DeFi、NFT、預言機與 AI × Crypto 的結構弄懂。</p></header>
-      <div class="edu-card-grid edu-card-grid--two">
-        <article class="edu-card edu-card--featured"><div class="edu-badges"><span class="edu-badge edu-badge--muted">免費自學</span></div><h3>Web3 入門精選</h3><p>六篇常青文章，從 Web3 三時代一路讀到 AI 與去中心化運算。每篇可獨立閱讀，連起來是一張入門地圖。</p><a class="edu-card__link" href="{{ '/education/crypto/web3-essentials/' | relative_url }}">開始閱讀 →</a></article>
-        <article class="edu-card"><div class="edu-badges"><span class="edu-badge edu-badge--muted">免費自學</span><span class="edu-badge edu-badge--blue">主題教學</span></div><h3>錢包和交易所差在哪？</h3><p>先搞懂私鑰在誰手上：託管與自己保管、冷熱錢包、台灣平台怎麼判斷，以及 USDT 選錯網路的後果。</p><a class="edu-card__link" href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}">開始閱讀 →</a></article>
+      <header class="edu-section-head"><span class="edu-eyebrow">Topic Map</span><h2>已經知道想看什麼？照主題找</h2><p>六個主題，每個主題底下是站上已經寫好的教學頁與文章。先看結構，再看案例。</p></header>
+      <div class="edu-topic-grid">
+        {% for t in page.topic_map %}
+        <article class="edu-topic">
+          <div class="edu-topic__head"><i class="bi {{ t.icon }}" aria-hidden="true"></i><h3>{{ t.name }}</h3></div>
+          <p>{{ t.lead }}</p>
+          <ul class="edu-topic__links">
+            {% for p in t.pages %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}
+            {% for slug in t.posts %}{% assign matches = site.posts | where_exp: "p", "p.url contains slug" %}{% for article in matches limit: 1 %}<li><a href="{{ article.url | relative_url }}">{{ article.title }}</a></li>{% endfor %}{% endfor %}
+          </ul>
+        </article>
+        {% endfor %}
       </div>
     </div>
   </section>
 
-  <section class="edu-section edu-section--dark">
+  <section id="latest" class="edu-section">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">Teaching Record</span><h2>持續授課與歷史課程</h2><p>「現在能買什麼」和「以前教過什麼」分開。歷史頁保留當時內容與學員回饋，但明確標示目前不招生。</p></header>
+      <header class="edu-section-head"><span class="edu-eyebrow">Latest</span><h2>近期 Web3 文章</h2><p>用正在發生的事練習判斷：一個產品收掉了、一條法規通過了、一個市場的價格準不準。目前共 {{ web3_articles.size }} 篇，新的排前面。</p></header>
+      {% assign card_thumbs = site.static_files | where_exp: "f", "f.path contains '-card.jpg'" | map: "path" %}
       <div class="edu-card-grid">
-        <article class="edu-card"><div class="edu-badges"><span class="edu-badge edu-badge--blue">持續授課</span></div><h3>東吳大學區塊鏈課程</h3><p>自 2019 年起持續授課，記錄課程大綱、教學方法與內容演進。</p><a class="edu-card__link" href="{{ '/education/crypto/soochow/' | relative_url }}">查看教學紀錄 →</a></article>
-        <article class="edu-card"><div class="edu-badges"><span class="edu-badge edu-badge--muted">歷史課程</span></div><h3>加密貨幣交易入門</h3><p>保留 2017–2018 年課程內容、歷屆場次與原始學員回饋。</p><a class="edu-card__link" href="{{ '/education/crypto/trading/' | relative_url }}">查看歷史頁 →</a></article>
-        <article class="edu-card"><div class="edu-badges"><span class="edu-badge edu-badge--muted">歷史課程</span></div><h3>DeFi 與 NFT</h3><p>保留當時的市場背景、教學內容與課程照片，不當成現行招生商品。</p><p><a href="{{ '/education/crypto/defi/' | relative_url }}">DeFi 歷史頁</a>・<a href="{{ '/education/crypto/nft/' | relative_url }}">NFT 歷史頁</a></p></article>
+        {% for article in web3_articles limit: 9 %}
+        <article class="edu-card">
+          {% if article.cover_image %}{% assign card_src = article.cover_image %}{% assign card_thumb = card_src | replace: '.jpg', '-card.jpg' | replace: '.jpeg', '-card.jpg' | replace: '.JPG', '-card.jpg' %}{% if card_thumb != card_src and card_thumbs contains card_thumb %}{% assign card_src = card_thumb %}{% endif %}<img class="edu-card__image" src="{{ card_src | relative_url }}" alt="{{ article.cover_alt | default: article.title }}" loading="lazy">{% endif %}
+          <div class="edu-badges"><span class="edu-badge edu-badge--muted">{{ article.date | date: "%Y-%m-%d" }}</span></div>
+          <h3>{{ article.title }}</h3>
+          {% if article.description %}<p>{{ article.description }}</p>{% endif %}
+          <a class="edu-card__link" href="{{ article.url | relative_url }}">閱讀文章 →</a>
+        </article>
+        {% endfor %}
+      </div>
+      {% if web3_articles.size > 9 %}
+      <details class="edu-details edu-all-articles">
+        <summary>看全部 Web3 文章（另有 {{ web3_articles.size | minus: 9 }} 篇較早的文章）</summary>
+        <div class="edu-details__body">
+          <ul class="edu-article-list">
+            {% for article in web3_articles offset: 9 %}
+            <li><span class="edu-article-list__date">{{ article.date | date: "%Y-%m-%d" }}</span><a href="{{ article.url | relative_url }}">{{ article.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </details>
+      {% endif %}
+    </div>
+  </section>
+
+  <section id="teaching-record" class="edu-section edu-section--tint">
+    <div class="edu-container">
+      <header class="edu-section-head"><span class="edu-eyebrow">Teaching Record</span><h2>這些內容從哪裡來：持續授課與歷史課程</h2><p>「現在讀得到什麼」和「以前教過什麼」分開。歷史頁保留當時內容與學員回饋，但明確標示目前不招生。</p></header>
+      <div class="edu-card-grid">
+        <article class="edu-card"><img class="edu-card__image edu-card__image--contain" src="{{ '/assets/img/illustrations/soochow-professor.svg' | relative_url }}" alt="東吳大學區塊鏈課程教學示意圖" width="800" height="450" loading="lazy"><div class="edu-badges"><span class="edu-badge edu-badge--blue">持續授課</span></div><h3>東吳大學區塊鏈課程</h3><p>自 2019 年起持續授課，記錄課程大綱、教學方法與內容演進。</p><a class="edu-card__link" href="{{ '/education/crypto/soochow/' | relative_url }}">查看教學紀錄 →</a></article>
+        <article class="edu-card"><img class="edu-card__image" src="{{ '/education/crypto/img/swanky_crypto_class.jpg' | relative_url }}" alt="史旺基過往加密貨幣課程的多人實作現場" loading="lazy"><div class="edu-badges"><span class="edu-badge edu-badge--muted">歷史課程</span></div><h3>加密貨幣交易入門</h3><p>保留 2017–2018 年課程內容、歷屆場次與原始學員回饋。</p><a class="edu-card__link" href="{{ '/education/crypto/trading/' | relative_url }}">查看歷史頁 →</a></article>
+        <article class="edu-card"><img class="edu-card__image" src="{{ '/assets/img/linkedin/nft-museum-card.jpg' | relative_url }}" alt="NFT 收藏與技術應用情境圖" loading="lazy"><div class="edu-badges"><span class="edu-badge edu-badge--muted">歷史課程</span></div><h3>DeFi 與 NFT</h3><p>保留當時的市場背景、教學內容與課程照片，不當成現行招生商品。</p><p><a href="{{ '/education/crypto/defi/' | relative_url }}">DeFi 歷史頁</a>・<a href="{{ '/education/crypto/nft/' | relative_url }}">NFT 歷史頁</a></p></article>
       </div>
     </div>
   </section>
 
   {% include education/instructor.html extra="Web3 的工具和敘事一直換，我比較在意一件事：學完後，你能不能說清楚它解決什麼問題、價值從哪裡來，以及風險要由誰承擔。" %}
+
+  <section class="edu-section edu-section--dark">
+    <div class="edu-container">
+      <header class="edu-section-head"><span class="edu-eyebrow">For Teams</span><h2>想把這些帶進團隊？</h2><p>企業培訓與合作主辦講座的對象不同，分開談。</p></header>
+      <div class="edu-card-grid edu-card-grid--two">
+        <article class="edu-card edu-card--featured"><img class="edu-card__image edu-card__image--contain" src="{{ '/assets/img/illustrations/enterprise-training.svg' | relative_url }}" alt="Web3 企業培訓示意圖" width="800" height="450" loading="lazy"><div class="edu-badges"><span class="edu-badge">企業</span><span class="edu-badge edu-badge--blue">13 模組能力庫</span></div><h3>Web3 企業培訓</h3><p>主管決策、RWA／穩定幣／風險與合規、產品與技術團隊鏈上實務。依角色與目標組合，不先推完整大全。</p><a class="edu-card__link" href="{{ '/education/crypto/enterprise/' | relative_url }}">比較三條企業路徑 →</a></article>
+        <article class="edu-card"><img class="edu-card__image edu-card__image--contain" src="{{ '/assets/img/illustrations/crypto-research.svg' | relative_url }}" alt="公開資料研究與交叉查證流程示意圖" width="800" height="450" loading="lazy"><div class="edu-badges"><span class="edu-badge">合作主辦</span><span class="edu-badge edu-badge--blue">60–90 分鐘講座</span></div><h3>AI 研究流程應用模組</h3><p>用公開資料建立研究、交叉查證與風險檢查流程，現在是 Agentic Engineering 企業培訓裡的應用模組。講座只接受社群、場地或教育平台合作主辦，不直接收個人名單。</p><a class="edu-card__link" href="{{ '/education/agentic-engineering/#ai-research' | relative_url }}">查看模組內容 →</a></article>
+      </div>
+    </div>
+  </section>
 </main>
