@@ -1,0 +1,275 @@
+---
+og_image: /assets/img/ai-learn/skill-tour/w1-og.jpg
+og_image_width: 1200
+og_image_height: 630
+layout: ai-learn-chapter
+title: 六招：別人的說明書寫對了什麼
+seo_title: Skill 說明書怎麼寫？從官方職務範本偷六招｜Skill 巡禮第二幕
+description: 從 Anthropic 官方的職務範本，找跟你工作最像的那一支，看別人的說明書寫對了哪六件事：例外先講、找路人讀、「可以」只能人說、不知道寫未定、感覺換成數字、推斷要標出來，最後把週報說明書改成第二版。
+keywords: Skill寫法,SKILL.md範例,Agent Skills,工作說明書,AI交辦,例外情況,人工確認,未定與推斷,史旺基
+permalink: /education/ai/learn/skill-tour/six-moves/
+nav_active: education
+use_ai_learn: true
+ai_module: skill-tour
+ai_chapter: six-moves
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: AI 學習分享
+    url: /education/ai/
+  - name: Skill 巡禮：看別人的說明書寫對了什麼
+    url: /education/ai/learn/skill-tour/
+  - name: 六招：別人的說明書寫對了什麼
+    url: /education/ai/learn/skill-tour/six-moves/
+lead: 搞懂 AI 怎麼翻開說明書之後，史旺姬去翻各行各業公開的說明書。每看一支，就抄一條回自己的週報說明書。
+question: 別人寫得好的說明書，到底多寫了哪幾行？
+hero_illus:
+  code: W1
+  src: /assets/img/ai-learn/skill-tour/w1.webp
+  width: 1536
+  height: 1024
+  alt: AI 生成插畫：一整面牆的玻璃架上擺著各行各業的珊瑚紅手冊，每本上方浮著小圖示；史旺姬把別人手冊裡的一條抄進自己那本，邊緣露出六枚發光書籤；戴白色笑臉大帽的老師把其中一本抽出一半指給她看，胸口有藍色光球的小機器人抱著三本手冊
+  desc: 每抄一招，自己的說明書就多一行
+outro: 第二幕到這裡：六招都落在四格裡，而且全是白話。下一幕換個口味：網路上連「冰箱剩菜主廚」都有人認真寫，好玩的 Skill，規則一樣嚴。
+takeaways:
+  - 不用從零寫：先找跟你工作最像的那一支現成範本，拿來改。
+  - 交接時最常補的那句「啊對了，如果遇到……」，就是例外，要先寫進說明書。
+  - 陪你寫的 AI 讀得懂，不代表別人讀得懂；交出去之前，給一個沒看過前文的新對話讀一遍。
+  - 寄出、刪改、承諾：「可以」只能由人說，沒回覆不算同意。
+  - 不知道的寫「未定」，推得的判斷標「推斷」並附依據；「要專業」換成數得出來的條件。
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "skill-tour" | first %}
+{% assign basics = site.data.ai_learn.modules | where: "slug", "ai-basics" | first %}
+{% assign pw = site.data.ai_learn.modules | where: "slug", "prompt-writing" | first %}
+
+<section id="roles" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-briefcase" aria-hidden="true"></i>先找你的那一列</span>
+      <h2>官方職務範本：先找跟你工作最像的那一支</h2>
+    </div>
+    <div class="ae-prose">
+      <p>Anthropic 公開了一整包依職務分類的範本，目標是讓 Claude 成為各種職務的專門助手。下面挑出七支非工程師也用得上的（中文名稱是史旺基的譯名，點英文名稱可以看原始說明書；連過去的 GitHub 是大家公開存放程式與文件的網站，不用登入就能讀）。</p>
+      <p>看的時候，用總覽頁那個四格當放大鏡：<b>什麼時候用</b>／<b>步驟與例外</b>／<b>交出什麼</b>／<b>哪些要問我</b>。這一幕抄回來的六招，都會落在這四格裡。</p>
+    </div>
+    <div class="ae-datatable-wrap">
+      <table class="ae-datatable ae-datatable--text">
+        <thead><tr><th scope="col">誰會用</th><th scope="col">Skill</th><th scope="col">它幫你做什麼</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">業務</th><td>拜訪前準備<br><a href="https://github.com/anthropics/knowledge-work-plugins/tree/main/sales/skills/call-prep" target="_blank" rel="noopener"><code>call-prep</code></a></td><td>彙整與會者、客戶往來紀錄、過去的通話內容；提出這次會議要達成的目標，和 3～5 個該問的問題。</td></tr>
+          <tr><th scope="row">業務、專案經理</th><td>會後追蹤<br><a href="https://github.com/anthropics/knowledge-work-plugins/tree/main/sales/skills/call-summary" target="_blank" rel="noopener"><code>call-summary</code></a></td><td>從通話紀錄抽出決定、雙方各自的承諾、還沒解決的問題；寫好給客戶的追蹤信草稿、內部摘要，和客戶管理系統的更新建議。</td></tr>
+          <tr><th scope="row">客服、窗口</th><td>客戶回覆草稿<br><a href="https://github.com/anthropics/knowledge-work-plugins/tree/main/customer-support/skills/draft-response" target="_blank" rel="noopener"><code>draft-response</code></a></td><td>依情況和交情調整回覆；另列寄出前要再確認的事，並檢查有沒有超出授權的承諾。</td></tr>
+          <tr><th scope="row">行政、營運</th><td>流程寫成 SOP<br><a href="https://github.com/anthropics/knowledge-work-plugins/tree/main/operations/skills/process-doc" target="_blank" rel="noopener"><code>process-doc</code></a></td><td>把只存在某個人腦袋裡的流程寫下來：目的、範圍、角色分工、步驟、例外情況、衡量方式。交接、稽核用得上。</td></tr>
+          <tr><th scope="row">產品、企劃</th><td>訪談意見歸納<br><a href="https://github.com/anthropics/knowledge-work-plugins/tree/main/product-management/skills/synthesize-research" target="_blank" rel="noopener"><code>synthesize-research</code></a></td><td>把訪談、問卷、客服紀錄歸納成幾個主題；每個發現附證據和信心程度，互相矛盾的意見要點出來。</td></tr>
+          <tr><th scope="row">行銷</th><td>品牌用字檢查<br><a href="https://github.com/anthropics/knowledge-work-plugins/tree/main/marketing/skills/brand-review" target="_blank" rel="noopener"><code>brand-review</code></a></td><td>對照品牌語氣和用語規範，依嚴重程度指出偏差、附改前改後；也會標出沒有佐證的宣稱。</td></tr>
+          <tr><th scope="row">主管、幕僚</th><td>內部公告、週報<br><a href="https://github.com/anthropics/skills/tree/main/skills/internal-comms" target="_blank" rel="noopener"><code>internal-comms</code></a></td><td>先判斷是哪一種內部溝通，再照對應的格式寫；三段式週報「進度、計畫、問題」各寫 1 到 3 句。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ae-tip"><b>先想 10 秒：</b>哪一列最像你每週在做的事？記下它的名字，後面每一招都可以回頭對照那一支怎麼寫。</p>
+    <p class="ae-key"><small>只記一句</small>不用從零寫：先找跟你工作最像的那一支，拿來改。</p>
+    <p class="ae-source">出處：<a href="https://github.com/anthropics/knowledge-work-plugins" target="_blank" rel="noopener">anthropics/knowledge-work-plugins</a>（各職務範本，前六列）；<a href="https://github.com/anthropics/skills/tree/main/skills/internal-comms" target="_blank" rel="noopener">anthropics/skills 的 internal-comms</a>，「各 1 到 3 句」出自其中的 <a href="https://github.com/anthropics/skills/blob/main/skills/internal-comms/examples/3p-updates.md" target="_blank" rel="noopener">3p-updates 範例</a>（皆 2026-11-29 查閱）。</p>
+  </div>
+</section>
+
+<section id="exceptions" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-exclamation-diamond" aria-hidden="true"></i>偷第 1 招：例外先講</span>
+      <h2>你口頭提醒新人的那幾句，就是例外</h2>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-prose">
+        <p>上表的「流程寫成 SOP」那一支，交出的文件裡有一段專門寫<strong>例外情況</strong>：遇到什麼情境、該怎麼處理。它的寫作提示還特別說，「通常這樣做，但有時候那樣做」，是整份流程<strong>最值得寫下來的部分</strong>。</p>
+        <p>想想你交接工作時最常補的那句：「啊對了，如果遇到……」。那一句就是例外。它不寫進說明書，AI 就只會照平常的路走。</p>
+        <p>想不出例外？先回想幾次真的出過錯的情況。第六幕會教你怎麼拿這些出過錯的情況考 AI（{% include ai-learn/chref.html module=mod slug="write-yours" anchor="sayback" label="先請它用自己的話說回來" %}）。</p>
+      </div>
+      <div>
+        <p class="ae-copybox"><span class="ae-copybox__label">史旺姬的說明書多一行</span>筆記超過 30 則，<mark>先問我要不要分成兩份</mark>，等我回覆再動筆。</p>
+        <div class="ae-yn ae-mt" data-c="skill"><i class="bi bi-bookmark-check" aria-hidden="true"></i><div><h3>為什麼排在動筆之前</h3><p>例外要在動手前就被看到。寫完一大份才發現該分兩份，等於整份重來。</p></div></div>
+      </div>
+    </div>
+    <p class="ae-key"><small>只記一句</small>交接時最常補的那句「啊對了，如果遇到……」，要先寫進說明書。</p>
+    <p class="ae-source">出處：<a href="https://github.com/anthropics/knowledge-work-plugins/tree/main/operations/skills/process-doc" target="_blank" rel="noopener">anthropics/knowledge-work-plugins 的 process-doc</a>（Exceptions and Edge Cases、Tips 第 2 條，2026-11-29 查閱）。史旺姬的規則為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="B">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗</span></div>
+      <p class="ae-quiz__q">你請 AI 陪你寫一份給同事看的說明，來回改了好幾次，總算滿意。官方的「文件共寫」Skill 在交出去之前，還會多做一步。是哪一步？</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>請剛剛陪你寫的那個 AI，再從頭檢查一遍</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>開一個沒看過前面對話的新 AI，請它當讀者讀一遍</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>請 AI 自己打分數，滿 90 分才交出去</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> 這支 Skill 帶你走三個階段：蒐集背景、一段一段整理修改，最後一段叫「讀者測試」：在別人讀之前，先用一個全新、沒有前文的 Claude 讀這份文件，抓出盲點。
+        <ul class="ae-quiz__why">
+          <li><b>A 原來那個 AI 再檢查</b>：它跟你一起改了好幾輪，前情全都知道。它讀得懂，不代表同事讀得懂。</li>
+          <li><b>C 自己打分數</b>：自己評自己，分數再高也看不出「沒看過前文的人卡在哪」。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>B，開一個沒有前文的新對話當讀者讀一遍。</div></details>
+      <p class="ae-quiz__hint">注意題目裡的「來回改了好幾次」：這時候，誰最不像第一次看到這份文件的人？</p>
+    </div>
+  </div>
+</section>
+
+<section id="reader" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-eye" aria-hidden="true"></i>偷第 2 招：找個路人讀</span>
+      <h2>陪你寫的 AI 知道太多，交出去前要找個路人讀</h2>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-prose">
+        <p>官方的「文件共寫」Skill（<a href="https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring" target="_blank" rel="noopener"><code>doc-coauthoring</code></a>）把最後一關留給<strong>讀者測試</strong>：用一個全新、沒看過前面對話的 Claude 讀文件，在別人讀到之前先抓出盲點。</p>
+        <p>道理很簡單：陪你改了好幾輪的那個 AI，和你一樣太熟這份文件了。它讀得懂，是因為它知道前情；真正的讀者沒有這些前情。第一幕的{% include ai-learn/chref.html module=mod slug="how-it-works" anchor="tests" label="第三個小測試" %}也是同一件事：換一個新對話，才看得出說明書漏了什麼。</p>
+      </div>
+      <div>
+        <p class="ae-copybox"><span class="ae-copybox__label">史旺姬的說明書多一行</span>交件前，<mark>請一個沒看過筆記的新對話讀一遍</mark>，並附上它看不懂的地方。</p>
+        <div class="ae-yn ae-mt" data-c="key"><i class="bi bi-eye-slash" aria-hidden="true"></i><div><h3>為什麼要附上「看不懂的地方」</h3><p>只說「讀過了」沒辦法檢查；附上它卡住的句子，你才知道它真的讀了，也知道要改哪裡。</p></div></div>
+      </div>
+    </div>
+    <p class="ae-key"><small>只記一句</small>陪你寫的 AI 讀得懂，不代表別人讀得懂；交出去前，找個沒看過前文的路人讀。</p>
+    <p class="ae-source">出處：<a href="https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring" target="_blank" rel="noopener">anthropics/skills 的 doc-coauthoring</a>（三個階段與 Reader Testing，2026-11-29 查閱）。「陪你寫的 AI 知道太多」是史旺基的解讀；史旺姬的規則為教材示意。</p>
+  </div>
+</section>
+
+<section id="gate" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-hand-index-thumb" aria-hidden="true"></i>偷第 3 招：「可以」只能人說</span>
+      <h2>哪些步驟可以直接做，哪些要等你點頭？</h2>
+    </div>
+    <div class="ae-prose"><p>好的說明書會把步驟分成兩種：草稿、整理可以放手；寄出、刪改、做出承諾，一定等人點頭。下面右欄每一條，都是別人真的寫進說明書的規矩（兩支整理類是網友分享的作品，其餘是官方範本）。</p></div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-yn" data-c="mcp"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>放手讓它做完</h3><ul class="ae-iconlist"><li data-c="mcp"><i class="bi bi-inboxes" aria-hidden="true"></i><span>讀資料、整理重點</span></li><li data-c="mcp"><i class="bi bi-pencil-square" aria-hidden="true"></i><span>起草回覆、排出方案</span></li><li data-c="mcp"><i class="bi bi-search" aria-hidden="true"></i><span>查格式、對數字</span></li></ul><p><b>草稿可以放手</b>：做錯了，你還沒送出去。</p></div></div>
+      <div class="ae-yn" data-c="key"><i class="bi bi-person-check" aria-hidden="true"></i><div><h3>先問我、等我點頭</h3><ul class="ae-iconlist">
+        <li data-c="key"><i class="bi bi-collection" aria-hidden="true"></i><span><b>發票整理</b>（<a href="https://github.com/ComposioHQ/awesome-claude-skills/tree/master/invoice-organizer" target="_blank" rel="noopener"><code>invoice-organizer</code></a>）：搬檔前先給計畫，你同意才動手；預設複製一份來整理、保留原件；缺關鍵資料的，標出來給人看。</span></li>
+        <li data-c="key"><i class="bi bi-collection" aria-hidden="true"></i><span><b>檔案整理</b>（<a href="https://github.com/ComposioHQ/awesome-claude-skills/tree/master/file-organizer" target="_blank" rel="noopener"><code>file-organizer</code></a>）：動手前先給計畫；刪任何東西之前一律先確認；每次搬移都記下來，方便還原。</span></li>
+        <li data-c="key"><i class="bi bi-chat-left-text" aria-hidden="true"></i><span><b>客戶回覆草稿</b>（<code>draft-response</code>）：檢查有沒有超出授權的承諾。</span></li>
+        <li data-c="key"><i class="bi bi-stars" aria-hidden="true"></i><span><b>配色主題</b>（<a href="https://github.com/anthropics/skills/tree/main/skills/theme-factory" target="_blank" rel="noopener"><code>theme-factory</code></a>）：先給你看樣張、問你選哪一套，明確確認之後才套用。</span></li>
+      </ul><p><b>寄出、刪改、承諾：一定等你。</b></p></div></div>
+    </div>
+    <p class="ae-copybox ae-mt"><span class="ae-copybox__label">史旺姬的說明書多一行</span>寄出去、覆蓋舊檔之前，一定先問我；<mark>我沒回覆，就是還不能做。</mark></p>
+    <p class="ae-tip"><b>先想 10 秒：</b>你的工作裡，哪一件事絕對不能讓 AI 自己按下去？這和〈AI 入門〉的{% include ai-learn/chref.html module=basics slug="agent" anchor="traffic" label="AI 紅綠燈" %}是同一件事。另外要知道：寫在說明書裡只是拜託，真的不能出錯的動作，還要鎖在工具設定裡，第四幕會講（{% include ai-learn/chref.html module=mod slug="loops" anchor="twice" label="重要的規則寫兩次" %}）。</p>
+    <p class="ae-key"><small>只記一句</small>寄出、刪改、承諾：「可以」只能由人說，沒回覆不算同意。</p>
+    <p class="ae-source">出處：<a href="https://github.com/ComposioHQ/awesome-claude-skills/tree/master/invoice-organizer" target="_blank" rel="noopener">ComposioHQ/awesome-claude-skills 的 invoice-organizer</a>、<a href="https://github.com/ComposioHQ/awesome-claude-skills/tree/master/file-organizer" target="_blank" rel="noopener">file-organizer</a>；<a href="https://github.com/anthropics/knowledge-work-plugins/tree/main/customer-support/skills/draft-response" target="_blank" rel="noopener">anthropics/knowledge-work-plugins 的 draft-response</a>；<a href="https://github.com/anthropics/skills/tree/main/skills/theme-factory" target="_blank" rel="noopener">anthropics/skills 的 theme-factory</a>（皆 2026-11-29 查閱）。左欄例子為史旺基整理。</p>
+  </div>
+</section>
+
+<section id="unknown" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-question-diamond" aria-hidden="true"></i>偷第 4 招：不知道就寫「未定」</span>
+      <h2>同一份會議筆記，差在說明書裡的一句話</h2>
+    </div>
+    <div class="ae-prose"><p>官方的「會後追蹤」Skill 會把<b>還沒解決的問題</b>單獨列出來；「客戶回覆草稿」Skill 會另列<b>寄出前要再確認的事</b>。它們都在做同一件事：<strong>不確定的地方，明明白白空著，而不是補一個看起來很像的答案。</strong>下面用一份虛構的筆記看差別。</p></div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-yn" data-c="slate"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>說明書沒寫這一句</h3><ul class="ae-iconlist"><li data-c="slate"><i class="bi bi-journal-text" aria-hidden="true"></i><span>筆記原文：「交付日期再約」</span></li><li data-c="slate"><i class="bi bi-chat-left-text" aria-hidden="true"></i><span>追蹤信寫成：「我們將於下週五前交付」</span></li><li data-c="slate"><i class="bi bi-person-check" aria-hidden="true"></i><span>筆記沒寫負責人，它自己填了史旺姬</span></li></ul><p><b>看起來很完整，其實是猜的。</b></p></div></div>
+      <div class="ae-yn" data-c="mcp"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>寫了「沒提到的一律寫未定」</h3><ul class="ae-iconlist"><li data-c="mcp"><i class="bi bi-calendar-check" aria-hidden="true"></i><span>交付日：未定（筆記原文：日期再約）</span></li><li data-c="mcp"><i class="bi bi-person-check" aria-hidden="true"></i><span>負責人：未定</span></li><li data-c="mcp"><i class="bi bi-list-check" aria-hidden="true"></i><span>最後另列「待確認事項」兩條</span></li></ul><p><b>空著的地方，就是你要去問的地方。</b></p></div></div>
+    </div>
+    <p class="ae-copybox ae-mt"><span class="ae-copybox__label">史旺姬的說明書多一行</span>沒寫到的負責人和期限，<mark>一律寫「未定」</mark>。</p>
+    <p class="ae-key"><small>只記一句</small>要明講「空著可以」；空著的地方，就是你要去問的地方。</p>
+    <p class="ae-source">示意：會議筆記與左右兩欄的輸出是教材虛構情境，不是實測結果。規則參考 <a href="https://github.com/anthropics/knowledge-work-plugins/tree/main/sales/skills/call-summary" target="_blank" rel="noopener">call-summary</a>、<a href="https://github.com/anthropics/knowledge-work-plugins/tree/main/customer-support/skills/draft-response" target="_blank" rel="noopener">draft-response</a>（anthropics/knowledge-work-plugins，2026-11-29 查閱）。</p>
+  </div>
+</section>
+
+<section id="checkable" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-rulers" aria-hidden="true"></i>偷第 5、6 招：寫成檢查得了的</span>
+      <h2>「要專業」沒辦法檢查；「每頁最多五點、每句附出處」可以</h2>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-yn" data-c="mcp"><i class="bi bi-rulers" aria-hidden="true"></i><div><h3>⑤ 感覺換成數字</h3><ul class="ae-iconlist"><li data-c="mcp"><i class="bi bi-clipboard-data" aria-hidden="true"></i><span>「簡報要專業」→ 每頁最多 5 點，字不小於 18 級</span></li><li data-c="mcp"><i class="bi bi-chat-left-text" aria-hidden="true"></i><span>「信客氣一點」→ 300 字內，第一段講結論，道歉一句</span></li><li data-c="mcp"><i class="bi bi-signpost-2" aria-hidden="true"></i><span>「看情況」→ 三種情況各給一個例子</span></li></ul><p><b>你和 AI 都能逐項打勾。</b>「要好看」它沒辦法檢查，只會挑最安全的寫法；換成數得出來的條件，它才改得動，你也驗得了。</p></div></div>
+      <div class="ae-yn" data-c="llm"><i class="bi bi-bookmark-star" aria-hidden="true"></i><div><h3>⑥ 推得的判斷標「推斷」</h3><ul class="ae-iconlist"><li data-c="llm"><i class="bi bi-search" aria-hidden="true"></i><span>官方「訪談意見歸納」Skill（<code>synthesize-research</code>）：每個發現附證據和出處，再標信心程度高、中、低</span></li><li data-c="llm"><i class="bi bi-signpost-split" aria-hidden="true"></i><span>互相矛盾的意見要點出來，不替你挑一邊</span></li><li data-c="llm"><i class="bi bi-journal-check" aria-hidden="true"></i><span>筆記沒寫的事實填「未定」；從筆記推得的判斷才標「推斷」，而且要附依據</span></li></ul><p><b>空著可以，不准編。</b></p></div></div>
+    </div>
+    <p class="ae-tip ae-mt"><b>「未定」和「推斷」要分清楚：</b>沒寫到的事實，貼上「推斷」兩個字也不能交；只有從筆記推得出來的判斷，才標「推斷」並附上是哪幾則筆記。⑤ 的完整做法在〈Prompt 進階〉：{% include ai-learn/chref.html module=pw slug="principles" anchor="done" label="先定義怎樣算完成" %}。</p>
+    <div class="ae-widget" data-ae-sort>
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>分分看（教材示意）</div>
+      <h3>史旺姬的週報裡，這幾句該寫「未定」，還是標「推斷」？</h3>
+      <div class="ae-sort__items">
+        <div class="ae-sort__item" data-answer="tbd"><strong>筆記沒寫新版報價單什麼時候送出</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="tbd" aria-pressed="false">寫「未定」</button><button type="button" class="ae-btn" data-pick="guess" aria-pressed="false">標「推斷」</button></div><p class="ae-sort__feedback" hidden><b></b> 筆記裡沒有的事實，不能猜一個日期，寫「未定」，放進待確認事項。</p></div>
+        <div class="ae-sort__item" data-answer="guess"><strong>三則筆記都寫到供應商出貨晚了，所以下週的進度可能也會延</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="tbd" aria-pressed="false">寫「未定」</button><button type="button" class="ae-btn" data-pick="guess" aria-pressed="false">標「推斷」</button></div><p class="ae-sort__feedback" hidden><b></b> 這是從筆記推出來的判斷：標「推斷」，並附上是哪三則筆記。</p></div>
+        <div class="ae-sort__item" data-answer="tbd"><strong>筆記寫了要開檢討會，沒寫誰主持</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="tbd" aria-pressed="false">寫「未定」</button><button type="button" class="ae-btn" data-pick="guess" aria-pressed="false">標「推斷」</button></div><p class="ae-sort__feedback" hidden><b></b> 負責人沒寫就是不知道。照第 4 招，寫「未定」。</p></div>
+        <div class="ae-sort__item" data-answer="guess"><strong>客戶這週回信都比平常慢，可能對報價還有疑慮</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="tbd" aria-pressed="false">寫「未定」</button><button type="button" class="ae-btn" data-pick="guess" aria-pressed="false">標「推斷」</button></div><p class="ae-sort__feedback" hidden><b></b> 「可能有疑慮」是判斷，不是筆記寫的事實：標「推斷」並附依據，讓讀的人自己決定信不信。</p></div>
+      </div>
+    </div>
+    <p class="ae-copybox ae-mt"><span class="ae-copybox__label">史旺姬的說明書多兩行</span>進度、計畫、問題，<mark>各 1 到 3 句</mark>。<br>每一句<mark>標出來自哪一則筆記</mark>；推得的判斷標「推斷」並附依據。</p>
+    <p class="ae-key"><small>只記一句</small>你和 AI 都能逐項打勾的，才叫標準；空著可以，不准編。</p>
+    <p class="ae-source">出處：<a href="https://github.com/anthropics/knowledge-work-plugins/tree/main/product-management/skills/synthesize-research" target="_blank" rel="noopener">anthropics/knowledge-work-plugins 的 synthesize-research</a>（Evidence、Confidence level、點出矛盾）；「各 1 到 3 句」出自 <a href="https://github.com/anthropics/skills/blob/main/skills/internal-comms/examples/3p-updates.md" target="_blank" rel="noopener">anthropics/skills 的 internal-comms 3p-updates 範例</a>（皆 2026-11-29 查閱）。⑤ 的三個例子與分分看為教材示意。</p>
+  </div>
+</section>
+
+<section id="v2" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-journal-bookmark" aria-hidden="true"></i>這一幕的成果（教材示意）</span>
+      <h2>史旺姬的週報說明書，第二版：六招各落在哪一行</h2>
+    </div>
+    <div class="ae-prose"><p>把前面抄回來的每一行放進四格，就是第二版。圈號是第幾招；全部是白話，沒有一行程式。</p></div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div>
+        <p class="ae-copybox"><span class="ae-copybox__label">史旺姬的週報 Skill（示意）</span>【什麼時候用】
+當我說「整理週報」「幫我寫這週進度」「進度彙整」的時候。
+
+【步驟與例外】
+1. 讀我貼上的本週工作筆記，先數有幾則。
+2. <mark>① 超過 30 則，先問我要不要分成兩份，等我回覆。</mark>
+3. <mark>⑤ 確認後照格式寫：進度、計畫、問題，各 1 到 3 句。</mark>
+4. <mark>④ 沒寫到的負責人和期限，一律寫「未定」。</mark>
+5. <mark>⑥ 每一句標出來自哪一則筆記；推得的判斷標「推斷」並附依據。</mark>
+
+【交出什麼】
+<mark>⑤ 一頁以內。</mark>最後另列「要我決定的事」。
+<mark>② 交件前，請一個沒看過筆記的新對話讀一遍，並附上它看不懂的地方。</mark>
+
+【哪些要問我】
+<mark>③ 寄出去、覆蓋舊檔之前，一定先問我。我沒回覆，就是還不能做。</mark></p>
+      </div>
+      <ol class="ae-numlist">
+        <li><span><b>①⑤ 例外先講、換成數字：</b>「超過 30 則先問我」是例外，排在動筆之前；「各 1 到 3 句、一頁以內」是數得出來的條件。</span></li>
+        <li><span><b>④⑥ 寫「未定」、標「推斷」：</b>筆記沒寫的事實填「未定」；從筆記推得的判斷才標「推斷」，並附依據。</span></li>
+        <li><span><b>② 找個路人讀：</b>交件前先給沒看過筆記的新對話讀，還要附上它看不懂的地方，當作讀過的證據。</span></li>
+        <li><span><b>③「可以」只能人說：</b>寄出、覆蓋檔案都要問；沒回覆不算同意。</span></li>
+      </ol>
+    </div>
+    <p class="ae-tip"><b>注意順序：</b>先數筆記、超過 30 則先問、等回覆，確認後才動筆，免得寫完又整份重寫。第六幕動手時，就拿這一頁當範本改成你自己的（{% include ai-learn/chref.html module=mod slug="write-yours" anchor="practice" label="寫下你的四格" %}）。</p>
+    <p class="ae-key"><small>只記一句</small>四格是骨架，六招都落在格子裡，而且全部是白話。</p>
+    <p class="ae-source">示意：本說明書為教材虛構情境，不是任何人的真實 Skill。「進度、計畫、問題各 1 到 3 句」參考 <a href="https://github.com/anthropics/skills/blob/main/skills/internal-comms/examples/3p-updates.md" target="_blank" rel="noopener">anthropics/skills 的 internal-comms 3p-updates 範例</a>（2026-11-29 查閱）。</p>
+  </div>
+</section>
+
+<section id="site-skills" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-github" aria-hidden="true"></i>史旺基自己的例子</span>
+      <h2>這個網站自己在用的 Skill：用的還是同幾招</h2>
+    </div>
+    <div class="ae-prose"><p>你正在讀的這個網站，背後的程式碼庫是公開的，裡面放著一批我平常交給 AI 用的 Skill。挑七支出來，對照這一幕的六招：每一列的「說明書裡的這一句」都是原文摘要，點名稱就能打開整份說明書。</p></div>
+    <div class="ae-datatable-wrap">
+      <table class="ae-datatable ae-datatable--text">
+        <thead><tr><th scope="col">Skill</th><th scope="col">它做什麼</th><th scope="col">說明書裡的這一句</th><th scope="col">對到哪一招</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">簡報轉文件<br><a href="https://github.com/swanky/swanky.github.io/tree/master/.agents/skills/s2m" target="_blank" rel="noopener"><code>s2m</code></a></th><td>把 PowerPoint 或 PDF 簡報逐頁轉成文字檔，每頁附原圖和 AI 的解讀。</td><td>有一張「錯誤處理」表：檔案不存在、頁數超過 50 頁、某一頁讀不到，各怎麼辦。例如超過 50 頁，先問要不要分批。</td><td>① 例外先講</td></tr>
+          <tr><th scope="row">同步社群文章<br><a href="https://github.com/swanky/swanky.github.io/tree/master/.agents/skills/sync-social-article" target="_blank" rel="noopener"><code>sync-social-article</code></a></th><td>把我在 LinkedIn 或 X 發的文章，逐字搬到網站的專欄。</td><td>判斷新文章該不該歸進某個系列時，不要直接改，先提出建議，等我確認。</td><td>③「可以」只能人說</td></tr>
+          <tr><th scope="row">委派生圖<br><a href="https://github.com/swanky/swanky.github.io/tree/master/.agents/skills/codex-image" target="_blank" rel="noopener"><code>codex-image</code></a></th><td>請另一個 AI 工具畫插畫，由主導的 AI 定規格、驗收成品。</td><td>生圖前先把規格表交給我確認；成品有問題，由我決定要不要重畫，不可以自己花額度修。</td><td>③「可以」只能人說</td></tr>
+          <tr><th scope="row">補進度<br><a href="https://github.com/swanky/swanky.github.io/tree/master/.agents/skills/ketchup" target="_blank" rel="noopener"><code>ketchup</code></a></th><td>長時間的工作做完後，用白話告訴我這段時間發生了什麼、哪些事在等我決定。</td><td>不知道的寫「不確定」；沒有實際查過的，寫「未驗證」。</td><td>④ 不知道就寫「未定」</td></tr>
+          <tr><th scope="row">網頁驗收<br><a href="https://github.com/swanky/swanky.github.io/tree/master/.agents/skills/site-verify" target="_blank" rel="noopener"><code>site-verify</code></a></th><td>用真的瀏覽器打開網頁，電腦版和手機寬度各看一次。</td><td>「不合格」寫成一張清單：打不開、頁面出錯、內容超出畫面寬度、圖片破掉、大標題不是剛好一個。</td><td>⑤ 感覺換成數字</td></tr>
+          <tr><th scope="row">畫教學圖解<br><a href="https://github.com/swanky/swanky.github.io/tree/master/.agents/skills/site-diagram" target="_blank" rel="noopener"><code>site-diagram</code></a></th><td>畫網站上的教學圖，電腦版和手機版各一張。</td><td>畫完要截圖親眼看，手機上最小的字不能小於 13 像素。底層用別人開源的畫圖工具，再加上本站自己的字級和配色規定。</td><td>⑤ 感覺換成數字（也示範：拿網路上的來改）</td></tr>
+          <tr><th scope="row">人類圖解讀<br><a href="https://github.com/swanky/swanky.github.io/tree/master/.agents/skills/human-design-reader" target="_blank" rel="noopener"><code>human-design-reader</code></a></th><td>用網站的計算程式排人類圖，再寫成白話解讀。</td><td>解讀分三層寫：結構事實、可能的生活經驗、拿去現實核對的問題；出生時間不確定時，不把結果包裝成確定的結論。</td><td>⑥ 推斷要標出來（排盤交給程式，是第一幕的窄橋）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ae-tip"><b>少了哪一招？</b>七支看下來，沒有一支明寫第 ② 招那條規則：「交出去前，請一個沒看過前文的新對話讀一遍」。你也可以拿六招當檢查表，逐支找找看自己的說明書缺了哪一招。</p>
+    <p class="ae-key"><small>只記一句</small>好用的 Skill 不靠程式，靠把「哪裡出過錯、哪些要先問我」寫下來。</p>
+    <p class="ae-source">出處：本站公開程式碼庫各 Skill 的說明書（<a href="https://github.com/swanky/swanky.github.io/tree/master/.agents/skills" target="_blank" rel="noopener">swanky/swanky.github.io 的 .agents/skills</a>，2026-11-29 查閱）。「說明書裡的這一句」為原文白話摘要。</p>
+  </div>
+</section>

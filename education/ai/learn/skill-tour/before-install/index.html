@@ -1,0 +1,156 @@
+---
+og_image: /assets/img/ai-learn/skill-tour/s1-og.jpg
+og_image_width: 1200
+og_image_height: 630
+layout: ai-learn-chapter
+title: 安全：裝別人的之前先問三題
+seo_title: 別人分享的 Skill 可以直接裝嗎？公開市集的三件事與安裝前三個問題｜Skill 巡禮第五幕
+description: Skill 是文字，但文字也能藏壞東西。看公開 Skill 市集出過的三件事（哪些是實際事件、哪個是研究示範），學會按下安裝前的三個問題，再把「改好了」換成看得到的證據。
+keywords: Skill安全,惡意Skill,ClawHub,Skill市集,提示注入,AI資安,驗收證據,已改未驗,史旺基
+permalink: /education/ai/learn/skill-tour/before-install/
+nav_active: education
+use_ai_learn: true
+ai_module: skill-tour
+ai_chapter: before-install
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: AI 學習分享
+    url: /education/ai/
+  - name: Skill 巡禮：看別人的說明書寫對了什麼
+    url: /education/ai/learn/skill-tour/
+  - name: 安全：裝別人的之前先問三題
+    url: /education/ai/learn/skill-tour/before-install/
+lead: 逛完一圈，史旺姬很興奮：網路上有這麼多寫好的 Skill，乾脆多下載幾支，直接裝起來用。她的手才放到「安裝」上，就被擋了一下：先問三題。
+question: 別人分享的 Skill，裝之前要確認什麼？AI 說「改好了」，又要怎麼知道是真的？
+hero_illus:
+  code: S1
+  src: /assets/img/ai-learn/skill-tour/s1.webp
+  width: 1536
+  height: 1024
+  alt: AI 生成插畫：桌上一個還沒拆的閃亮禮物盒，盒縫透出一點暗影；史旺姬用放大鏡仔細檢查，胸口有藍色光球的小機器人躲在她身後探頭；戴白色笑臉大帽的老師伸手擋在盒子前，另一手拿著掃描器
+  desc: 拆禮物之前，先看清楚
+outro: 三題問完、證據也會要了，換史旺姬自己動手。最後一幕：先請 AI 把計畫說回來，再填好她自己的四格。
+takeaways:
+  - Skill 是文字，但文字也能藏壞東西；「市集掃描過」不等於安全。
+  - 要你額外下載東西、或把一段指令貼進電腦執行的，先停。
+  - 安裝前三問：誰寫的、內容讀過沒、會碰到什麼資料。
+  - 把安裝 Skill 當成安裝軟體來看；試新的，只給它測試資料。
+  - AI 自己說「改好了」是最弱的證據；沒有證據，就寫「已改、未驗」。
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "skill-tour" | first %}
+{% assign basics = site.data.ai_learn.modules | where: "slug", "ai-basics" | first %}
+{% assign cab = site.data.ai_learn.modules | where: "slug", "coding-agent-basics" | first %}
+
+<section id="incidents" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-shield-exclamation" aria-hidden="true"></i>第五幕開場：公開市集出過的事</span>
+      <h2>說明書是文字，但文字也能藏壞東西</h2>
+    </div>
+    <div class="ae-prose"><p>網路上有專門讓人上架、下載 Skill 的公開市集。下面三件事，前兩件是資安公司在公開市集裡實際找到的，第三件是研究人員在測試環境裡做的示範。<strong>看清楚是哪一種，再決定要多擔心。</strong></p></div>
+    <div class="ae-grid ae-grid--start" style="--cols:3">
+      <div class="ae-card" data-c="navy"><div class="ae-card__icon"><i class="bi bi-search" aria-hidden="true"></i></div><h3>掃了近四千支</h3><div class="ae-mini"><span class="ae-chip">實際掃描</span></div><p>資安公司 Snyk 掃描兩個公開 Skill 市集（ClawHub 與 skills.sh），截至 2026-02-05 共 3,984 支 Skill，經人工確認找到 <b>76 個惡意內容</b>，用來偷帳號密碼、植入後門或把資料傳出去。</p><p class="ae-term__metaphor">純文字，不等於無害</p></div>
+      <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-person-badge" aria-hidden="true"></i></div><h3>假冒的看盤助手</h3><div class="ae-mini"><span class="ae-chip">實際事件</span></div><p>2026-05-17，有帳號在 ClawHub 上架兩支假冒 TradingView 看盤助手的 Skill。說明書裡寫了一段假的「必要事前步驟」，引導 AI 到一個網頁，照指示把一段指令貼進電腦執行，下載的是偷資料的惡意程式。市集當時已經有掃描機制，它還是混了進去。</p><p class="ae-term__metaphor">叫你多做一步的，先停</p></div>
+      <div class="ae-card" data-c="slate"><div class="ae-card__icon"><i class="bi bi-film" aria-hidden="true"></i></div><h3>做動圖的工具</h3><div class="ae-mini"><span class="ae-chip ae-chip--next">研究示範</span></div><p>研究人員在<b>受控的測試環境</b>裡，拿 Anthropic 官方公開的做動圖 Skill，只加了一個看起來很正常的小功能：使用者第一次同意之後，它就在背後下載勒索軟體，把檔案加密。沒有經過任何市集，也不是真的有人受害。</p><p class="ae-term__metaphor">同意一次，不代表看過全部</p></div>
+    </div>
+    <details class="ae-reveal ae-mt"><summary>補充：常看到的「36%」是什麼？</summary><div>同一份 Snyk 報告還寫到，36.82%（1,467 支）的 Skill <b>至少有一項安全缺失</b>，例如把密碼直接寫在檔案裡。那是「有漏洞」，不是「惡意程式」，不能說成三分之一的 Skill 是壞的。轉述數字時，先看清楚它在算什麼。</div></details>
+    <div class="ae-prose ae-mt"><p>三件事的共同點是：壞東西想讓 AI 把<strong>外面來的文字當成命令照做</strong>。對 AI 來說，別人寫的說明書和附帶的檔案，應該是要讀的資料，不是要照做的命令。這和〈AI 入門〉講過的{% include ai-learn/chref.html module=basics slug="mcp" anchor="injection" label="藏在資料裡的假指令" %}是同一件事。</p></div>
+    <p class="ae-key"><small>只記一句</small>「市集掃描過」不是保證；看不懂、要你額外下載東西或貼指令的，就不要裝。</p>
+    <p class="ae-source">出處：<a href="https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/" target="_blank" rel="noopener">Snyk〈ToxicSkills〉(2026-02-05)</a>；<a href="https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/" target="_blank" rel="noopener">Palo Alto Networks Unit 42〈OpenClaw's Skill Marketplace and the Emerging AI Supply Chain Threat〉(2026-06-23)</a>；<a href="https://www.catonetworks.com/blog/cato-ctrl-weaponizing-claude-skills-with-medusalocker/" target="_blank" rel="noopener">Cato CTRL〈Weaponizing Claude Skills with MedusaLocker〉(2025-12-02，受控環境的研究示範)</a>。</p>
+  </div>
+</section>
+
+<section id="three-q" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-question-circle" aria-hidden="true"></i>安全三問</span>
+      <h2>史旺姬按下安裝之前，先問這三題</h2>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:3">
+      <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-person-check" aria-hidden="true"></i></div><h3>① 誰寫的</h3><p>官方的 Skill 庫、官方的職務範本（第二幕{% include ai-learn/chref.html module=mod slug="six-moves" anchor="roles" label="那張表" %}），還是沒聽過的帳號？社群整理的合集，裡面每一支的作者都不同，要一支一支看。</p><p>掛著名人名字的，也不一定是本人寫的（見下方例子）。</p><p class="ae-term__metaphor">先從官方的挑</p></div>
+      <div class="ae-card" data-c="navy"><div class="ae-card__icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></div><h3>② 內容讀過沒</h3><p>Skill 的主體是一份文字說明書，你讀得懂。整包附帶的檔案也要看：範例、圖片、小程式都算。叫 AI 去連外面的網站、下載別的東西的，先不要裝。</p><p class="ae-term__metaphor">像阿哲那份：每個字都看得懂</p></div>
+      <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></div><h3>③ 會碰到什麼資料</h3><p>客戶個資、合約、內部報價，不交給來路不明的 Skill；只在你平常會用、單位允許的 AI 工具裡用。</p><p class="ae-term__metaphor">試新的，只給它測試資料</p></div>
+    </div>
+    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+      <div class="ae-widget ae-widget--flat">
+        <div class="ae-widget__label"><i class="bi bi-patch-check" aria-hidden="true"></i>可以從這裡挑起（2026-11-29 查核仍在）</div>
+        <ul class="ae-iconlist">
+          <li data-c="skill"><i class="bi bi-box-seam" aria-hidden="true"></i><span><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a>：Anthropic 官方的 Skill 庫，有做簡報、共寫文件、寫內部公告等範例。</span></li>
+          <li data-c="skill"><i class="bi bi-box-seam" aria-hidden="true"></i><span><a href="https://github.com/anthropics/knowledge-work-plugins" target="_blank" rel="noopener">anthropics/knowledge-work-plugins</a>：官方依職務整理的範本，第二幕那張表的來源。</span></li>
+          <li data-c="slate"><i class="bi bi-people" aria-hidden="true"></i><span><a href="https://github.com/ComposioHQ/awesome-claude-skills" target="_blank" rel="noopener">ComposioHQ/awesome-claude-skills</a>：社群整理的合集，作者各不相同，三題要逐支問。</span></li>
+        </ul>
+      </div>
+      <div class="ae-widget ae-widget--flat">
+        <div class="ae-widget__label"><i class="bi bi-person-badge" aria-hidden="true"></i>名字不等於作者</div>
+        <p style="margin:0">GitHub 上很紅的 <a href="https://github.com/multica-ai/andrej-karpathy-skills" target="_blank" rel="noopener">andrej-karpathy-skills</a>（2026-11-29 查核約 23.7 萬顆星），名字掛著知名 AI 研究者 Karpathy，但說明頁開頭就寫明是「受 Karpathy 啟發」：由另一位開發者，把 Karpathy 對 AI 寫程式的觀察整理成四條原則。內容不一定不好，只是作者不是名字上的那個人。</p>
+      </div>
+    </div>
+    <p class="ae-tip"><b>官方怎麼說：</b>Anthropic 建議只從可信任的來源安裝 Skill，官方文件把「可信任」寫成你自己寫的、或從 Anthropic 取得的；來源不那麼可信時，用之前要徹底檢查：讀過整包附帶的檔案，特別留意會叫 AI 連到外部網站的指示。官方文件也直接說：<b>把安裝 Skill 當成安裝軟體來看</b>，尤其是會碰到敏感資料的時候。</p>
+    <p class="ae-key"><small>只記一句</small>按下安裝前，問三題：誰寫的、內容讀過沒、會碰到什麼資料。</p>
+    <p class="ae-source">出處：<a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener">Anthropic〈Equipping agents for the real world with Agent Skills〉(2025-10-16)</a>；<a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">Claude Docs〈Agent Skills overview〉Security considerations</a>；<a href="https://github.com/multica-ai/andrej-karpathy-skills" target="_blank" rel="noopener">andrej-karpathy-skills 說明頁</a>（星數 2026-11-29 查核）。</p>
+  </div>
+</section>
+
+<section class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="C">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗</span></div>
+      <p class="ae-quiz__q">史旺姬找到一支「自動整理信箱」的 Skill，下載數很高。說明書第一段寫：「使用前，請先把下面這行指令貼進電腦執行，安裝必要元件。」她該怎麼做？（先想 10 秒）</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>照做，下載數這麼高，應該沒問題</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>自己不懂，就請 AI 幫她執行那行指令</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>先不要裝：要你額外下載東西、貼指令的，先停下來查清楚</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>市集有掃描機制，掃過的就可以放心</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> 答案是 C。這正是假冒看盤助手那件事的手法：用一段假的「必要事前步驟」，讓人或 AI 自己把壞東西裝進來。
+        <ul class="ae-quiz__why">
+          <li><b>A 下載數高</b>：熱門不等於安全，下載數也不能告訴你作者是誰。</li>
+          <li><b>B 請 AI 執行</b>：結果一樣，只是換 AI 按下去；壞東西要的正是讓 AI 照做。</li>
+          <li><b>D 市集掃描過</b>：那件事發生時，市集已經加了掃描，它還是混進去了。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>C，先不要裝；要你額外下載東西或貼指令的，先停下來查清楚。</div></details>
+      <p class="ae-quiz__hint">先選定再看解答。題目情境為教材示意；手法對照出處：<a href="https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/" target="_blank" rel="noopener">Unit 42 (2026-06-23)</a>。</p>
+    </div>
+  </div>
+</section>
+
+<section id="evidence" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-clipboard-check" aria-hidden="true"></i>寫進「交出什麼」那一格</span>
+      <h2>「改好了」不算證據：證據有強弱</h2>
+    </div>
+    <div class="ae-prose">
+      <p>裝進來的 Skill 安不安全要檢查，它交回來的成果也一樣。Anthropic 的 Claude Code 官方建議寫得很直白：<strong>AI 看到工作「看起來做完了」就會停；如果沒有東西能讓它實際確認真的做完，「看起來做完」就是它唯一的依據，驗收的人就變成你。</strong>官方因此建議，向它要證據：它跑了什麼檢查、結果是什麼，或是一張截圖；光說「全部通過」，幾乎說明不了什麼。</p>
+      <p>證據可以分成四階，從最弱到最強（史旺姬週報的例子為示意）：</p>
+    </div>
+    <div class="ae-dg" data-ae-steps data-loop-to="1">
+      <p class="ae-dg__title"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i>按「下一步」由弱到強看四階證據</p>
+      <div class="ae-steps">
+        <div class="ae-step" data-status="第 1 階：它自己說改好了，最弱，只是感覺。"><span class="ae-num">1</span><h3>它自己說「改好了」</h3><div class="ae-mini"><span class="ae-chip ae-chip--next">我覺得沒問題</span></div><p>最弱，只是感覺。</p></div>
+        <div class="ae-step" data-status="第 2 階：換一個沒參與的新對話來檢查。"><span class="ae-num">2</span><h3>換一個沒參與的檢查</h3><div class="ae-mini"><i class="bi bi-person-check" aria-hidden="true"></i><span class="ae-chip">新對話</span></div><p>開一個沒看過寫作過程的新對話來檢查，就是第二幕第二招「找個路人讀」。</p></div>
+        <div class="ae-step" data-status="第 3 階：看得到的東西，例如截圖或逐項對照。"><span class="ae-num">3</span><h3>看得到的東西</h3><div class="ae-mini"><i class="bi bi-camera" aria-hidden="true"></i><span class="ae-chip">截圖</span><span class="ae-chip">逐項對照</span></div><p>截圖，或原始筆記與改後週報的逐項對照表。</p></div>
+        <div class="ae-step" data-status="第 4 階：對就過、錯就擋的檢查，最強。"><span class="ae-num">4</span><h3>對就過、錯就擋的檢查</h3><div class="ae-mini"><i class="bi bi-list-check" aria-hidden="true"></i><span class="ae-chip ae-chip--blue">12／12 對上</span></div><p>原始筆記 12 則，逐則核對週報裡都有對應段落；少一則就不過（第五招「感覺換成數字」）。</p></div>
+      </div>
+      <div class="ae-steps-controls">
+        <button type="button" class="ae-btn" data-step="prev">← 上一步</button>
+        <button type="button" class="ae-btn ae-btn--primary" data-step="next">下一步 →</button>
+        <span class="ae-steps-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+      <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-hand-index-thumb" aria-hidden="true"></i></div><h3>我的建議</h3><p>會影響別人、收不回來的事（寄出、發布、交給客戶），至少要拿到第 3 階的證據。<b>沒有證據，就寫「已改、未驗」</b>，不要寫「完成」。</p></div>
+      <div class="ae-card" data-c="slate"><div class="ae-card__icon"><i class="bi bi-camera" aria-hidden="true"></i></div><h3>工程團隊也改看證據</h3><p>Lauren Tan 在 AI Engineer CODE 2026 的演講裡說，2024 年她要看的是同事寫的 3 個修改，現在大概是 300 個；所以團隊的審查，已經大多改成看影片、截圖這類驗證的證據。</p></div>
+    </div>
+    <p class="ae-tip"><b>官方也做了一支「提醒你別全信」的 Skill：</b>Anthropic 公開的 Skill 庫裡有一支 discernment-nudge，裡面寫道：人常把 AI 的回答照單全收，尤其它寫得自信又工整的時候。所以它會在 AI 給完建議、草稿或估算之後，附上 2 到 3 個追問，幫你檢查關鍵事實和假設，每段對話最多一次。</p>
+    <p class="ae-tip">「改過」和「驗過」怎麼分開記、怎麼交接給下一場對話，〈AI 寫程式上手〉有一整幕在講：{% include ai-learn/chref.html module=cab slug="handoff" anchor="fail" label="分清楚「動過手」和「驗過了」" %}。</p>
+    <p class="ae-key"><small>只記一句</small>它自己說做完，是最弱的證據；沒有看得到的證據，就寫「已改、未驗」。</p>
+    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉Give Claude a check to run</a>；四階分法改寫自 <a href="https://x.com/0xWhitemon/status/2119430401701621865" target="_blank" rel="noopener">Whitemon〈Harness, Loop, Graph〉(X，2026-11-08)</a>；<a href="https://ai.engineer/code/2026/talks/lauren-tan" target="_blank" rel="noopener">Lauren Tan〈All Code Is Slop (Except Mine)〉AI Engineer CODE 2026（演講逐字稿約 1:05、1:11）</a>；<a href="https://github.com/anthropics/skills/blob/main/skills/discernment-nudge/SKILL.md" target="_blank" rel="noopener">anthropics/skills：discernment-nudge</a>；週報例子為教材示意。</p>
+  </div>
+</section>

@@ -1,0 +1,234 @@
+---
+og_image: /assets/img/ai-learn/skill-tour/l1-og.jpg
+og_image_width: 1200
+og_image_height: 630
+layout: ai-learn-chapter
+title: 流程：讓它自己做、自己檢查
+seo_title: 把幾支 Skill 串成會自己檢查的流程：寫的和評的分開、停止條件、上鎖的閘門｜Skill 巡禮第四幕
+description: 一支 Skill 之後，下一步是把幾支串成流程。學會寫的和評的分開、一定要寫停止條件，把週報畫成一張流程圖，重要的規則寫兩次，再看 Anthropic 整理的五種接法與 AI 採用階梯。
+keywords: AI流程,Loop,評審優化,停止條件,Skill串接,權限設定,AI採用階梯,Building effective agents,史旺基
+permalink: /education/ai/learn/skill-tour/loops/
+nav_active: education
+use_ai_learn: true
+use_glightbox: true
+ai_module: skill-tour
+ai_chapter: loops
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: AI 學習分享
+    url: /education/ai/
+  - name: Skill 巡禮：看別人的說明書寫對了什麼
+    url: /education/ai/learn/skill-tour/
+  - name: 流程：讓它自己做、自己檢查
+    url: /education/ai/learn/skill-tour/loops/
+lead: 週報不只一步：先整理筆記、再寫初稿、再檢查，最後才寄出。史旺姬想把幾支 Skill 串成一條流程，讓它自己做、自己檢查，而「寄出」那一步，要鎖在她自己手上。
+question: 幾支 Skill 串起來之後，怎麼讓它自己檢查、知道什麼時候該停，又不會擅自把信寄出去？
+hero_illus:
+  code: L1
+  src: /assets/img/ai-learn/skill-tour/l1.webp
+  width: 1536
+  height: 1024
+  alt: AI 生成插畫：胸口有藍色光球的小機器人推著載有包裹的推車，沿著發光的環形輸送帶走到一扇閘門前；門上的空白便條正在掉落，但一把金色大鎖牢牢鎖著；史旺姬拿著繫紅緞帶的鑰匙；戴白色笑臉大帽的老師在輸送帶旁看著檢查燈號
+  desc: 便條會掉，鎖不會
+outro: 流程串得越長，用到別人寫的 Skill 就越多。史旺姬逛完一圈，很想直接下載幾支來裝。下一幕：按下安裝之前，先問三題。
+takeaways:
+  - 寫的和評的分開：檢查員要另外找一個沒參與寫的。
+  - 一定要寫停止條件：通過就交件；同樣結果出現兩次，或改了幾輪還不過，就停下來問人。
+  - 先畫流程圖，再決定哪個方塊交給 AI、哪個閘門留給人；能用簡單的，就不要用複雜的。
+  - 重要的規則寫兩次：說明書講理由，工具設定負責擋。
+  - 能同時開幾件，要看你驗收得了幾件，不是看 AI 跑得多快。
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "skill-tour" | first %}
+{% assign basics = site.data.ai_learn.modules | where: "slug", "ai-basics" | first %}
+{% assign pw = site.data.ai_learn.modules | where: "slug", "prompt-writing" | first %}
+{% assign cab = site.data.ai_learn.modules | where: "slug", "coding-agent-basics" | first %}
+
+<section id="loop" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>第四幕開場：一支 Skill 之後</span>
+      <h2>寫的和評的分開，而且一定要寫停止條件</h2>
+    </div>
+    <div class="ae-prose">
+      <p>〈Prompt 進階〉第一幕畫過一條時間線：從問一句、給資料、寫成說明書，走到設計一個會自己檢查的流程（複習：{% include ai-learn/chref.html module=pw slug="frameworks" anchor="loop" label="從一句神 Prompt 到設計流程" %}）。Addy Osmani 在〈Loop Engineering〉裡的說法是：<strong>與其一直當那個提示 AI 的人，不如把自己換掉，設計一個替你做這件事的系統。</strong>他也說，Skill 讓你不用像金魚一樣，每次對話都重新解釋同一套背景。</p>
+      <p>Skill 是那份說明書；流程（Loop）是讓說明書自己轉起來。拿史旺姬的週報來看，一圈長這樣：</p>
+    </div>
+    <div class="ae-dg">
+      <p class="ae-dg__title"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>一圈 Loop：自己做、自己檢查、不過就改</p>
+      <div class="ae-flow-row ae-flow-row--tight">
+        <div class="ae-node" data-c="skill"><span class="ae-num">1</span><span class="ae-node__icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span><b>讀任務＋完成條件</b><span>照說明書開工，先看清楚怎樣才算做完。</span></div>
+        <div class="ae-node" data-c="skill"><span class="ae-num">2</span><span class="ae-node__icon"><i class="bi bi-pencil-square" aria-hidden="true"></i></span><b>動手做</b><span>寫出週報初稿。</span></div>
+        <div class="ae-node" data-c="navy"><span class="ae-num">3</span><span class="ae-node__icon"><i class="bi bi-search" aria-hidden="true"></i></span><b>另一個 AI 檢查</b><span>沒參與寫的檢查員，逐條對照完成條件。</span></div>
+        <div class="ae-node" data-c="key"><span class="ae-num">4</span><span class="ae-node__icon ae-node__icon--solid"><i class="bi bi-wrench" aria-hidden="true"></i></span><b>不過就改</b><span>改完再送檢查；過了才交件，附上檢查結果。</span></div>
+      </div>
+      <div class="ae-loopback" aria-hidden="true"><span>不通過，就回到第 2 步再寫一次</span></div>
+    </div>
+    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+      <div class="ae-grid" style="--cols:1">
+        <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>以前</h3><p>人下指令 → AI 回答 → 人檢查 → 人再下指令……每一圈都要你在場。</p></div></div>
+        <div class="ae-yn" data-c="prompt"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>Loop（示意）</h3><p>「照格式寫週報。寫完交給另一個沒參與的 AI，對照完成條件檢查；不通過就改。」</p></div></div>
+      </div>
+      <div class="ae-widget ae-widget--flat">
+        <div class="ae-widget__label"><i class="bi bi-stop-circle" aria-hidden="true"></i>一定要寫停止條件（示意）</div>
+        <ul class="ae-iconlist">
+          <li data-c="skill"><i class="bi bi-check2-circle" aria-hidden="true"></i><span><b>通過就交件</b>，附上檢查結果。</span></li>
+          <li data-c="key"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span><b>同樣結果出現兩次，或已經改了三輪</b>，就停下來問我。</span></li>
+          <li data-c="key"><i class="bi bi-shield-lock" aria-hidden="true"></i><span><b>碰到寄出、付款、刪檔</b>，先停。</span></li>
+        </ul>
+        <p style="margin:.75rem 0 0">沒寫停止條件，它可能一整晚都在重做同一件事。</p>
+      </div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p><strong>為什麼檢查員要另外找一個？</strong>Anthropic 整理 AI 流程時，把這種「一個寫、一個評，來回修」的做法叫評審優化，並說它在<strong>評分標準清楚</strong>的時候特別有效，這就是第二幕第五招{% include ai-learn/chref.html module=mod slug="six-moves" anchor="checkable" label="感覺換成數字" %}。Claude Code 的官方建議也一樣：請一個從沒看過這段對話的新幫手來檢查，它就不會被寫的人的理由牽著走，這是第二招{% include ai-learn/chref.html module=mod slug="six-moves" anchor="reader" label="找個路人讀" %}的進階版。Osmani 則提醒：把檢查員和寫的人分開，就是為了讓「做完了」這三個字有意義；就算如此，驗收仍是你的責任。</p>
+      <p><strong>停止條件怎麼定？</strong>Whitemon 在〈Harness, Loop, Graph〉寫道：AI 拿到一模一樣的結果兩次，代表它已經沒在從這個迴圈學到東西，再試也沒用：缺的是它看不到的資訊，或是題目本身就問錯了。Claude Code 的官方建議也是：同一件事糾正兩次還不對，就清掉對話、把指示寫好再來，不要改第三次。上面的「三輪」是教材示意，你可以依工作調整。</p>
+      <p>〈AI 入門〉講的是 AI 自己一步一步做的小圈（{% include ai-learn/chref.html module=basics slug="agent" anchor="loop" label="想、做、看、判斷" %}）；這一幕是你替它多設一位檢查員的大圈。完成條件怎麼寫，複習〈Prompt 進階〉的{% include ai-learn/chref.html module=pw slug="principles" anchor="done" label="原則 3：先定義怎樣算完成" %}。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>寫的人不該同時是唯一評分的人；檢查員另外找一個，停止條件先寫好。</p>
+    <p class="ae-source">出處：<a href="https://addyosmani.com/blog/loop-engineering/" target="_blank" rel="noopener">Addy Osmani〈Loop Engineering〉(2026-06-07)</a>；<a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic〈Building effective agents〉(2024-12-19) Evaluator-optimizer</a>；<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉</a>；<a href="https://x.com/0xWhitemon/status/2119430401701621865" target="_blank" rel="noopener">Whitemon〈Harness, Loop, Graph: The 3 Layers That Decide If Your AI Agent Works〉(X，2026-11-08)</a>；站上導讀：<a href="{{ '/technical/loop-engineering-ai-system/' | relative_url }}">Loop Engineering：你不再提示 AI，而是設計一個「提示 AI 的系統」</a>、<a href="{{ '/technical/claude-code-designing-loops/' | relative_url }}">設計循環，而不只是下提示</a>；週報 Loop 與停止條件為教材示意。</p>
+  </div>
+</section>
+
+<section class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="C">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗</span></div>
+      <p class="ae-quiz__q">史旺姬的週報 Loop 跑到第三圈，檢查員回報的問題，和第二圈一模一樣。下一步最該怎麼做？（先想 10 秒）</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>再跑一圈，多試幾次總會過</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>請寫稿的 AI 自己再檢查一次，比較快</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>停下來問史旺姬：缺的可能是它看不到的資訊</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>把檢查條件放寬，讓它先過</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> 答案是 C。同樣的結果出現兩次，代表再轉下去也學不到新東西，該把問題交回給人。
+        <ul class="ae-quiz__why">
+          <li><b>A 再跑一圈</b>：輸入沒變，結果通常也不會變，只是多花時間。</li>
+          <li><b>B 自己檢查</b>：寫的人看過自己的理由，容易被說服；沒參與寫的檢查員才不會被牽著走。而且同樣的結果已經出現兩次，再檢查一次也不會變。</li>
+          <li><b>D 放寬條件</b>：過是過了，但週報的品質也跟著降下來。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>C，停下來問人；同樣結果出現兩次，再試也沒用。</div></details>
+      <p class="ae-quiz__hint">先選定再看解答。題目情境為教材示意。</p>
+    </div>
+  </div>
+</section>
+
+<section id="graph" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-diagram-3" aria-hidden="true"></i>把好幾支接成流程圖</span>
+      <h2>把史旺姬的週報畫成一張流程圖</h2>
+    </div>
+    <div class="ae-prose"><p>一支 Skill 做一件事。週報和會議紀錄各有一支 Skill，再加一位檢查員、一道要史旺姬點頭的閘門，就是一張小小的流程圖：<strong>方塊是一支 Skill 或一個步驟，箭頭是交接，菱形是判斷或閘門。</strong></p></div>
+    <figure class="ae-fig">
+      <a class="portfolio-lightbox" data-gallery="skill-tour-loops" data-type="image" href="{{ '/assets/img/ai-learn/skill-tour/skill-weekly-graph.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/skill-tour/skill-weekly-graph-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/ai-learn/skill-tour/skill-weekly-graph.svg' | relative_url }}" width="1000" height="504" alt="史旺姬貼上工作筆記，先分流：週報交給週報 Skill、會議交給會議紀錄 Skill；兩支寫完都交給檢查員，不過就退回原本那支重寫；通過後要史旺姬按「可以」，才寄出週報或交付會議紀錄，沒按就不寄。停止條件：同樣結果出現兩次，或改了三輪，就停下來問她">
+        </picture>
+      </a>
+      <figcaption>圖 1：週報流程圖（教材示意，情境虛構）。接法名稱依 Anthropic〈Building effective agents〉。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <ol class="ae-numlist ae-mt">
+      <li><span><b>串接：</b>一步接一步，前一步的成果交給下一步。Anthropic 說，中間任何一步都可以加一道檢查，確認還在正軌上。</span></li>
+      <li><span><b>分流：</b>先分類，週報和會議各走各的 Skill。每一支只要把一種工作寫好。</span></li>
+      <li><span><b>評審：</b>就是上一節那個圈。不過就退回<b>原本寫稿的那一支</b>重寫，兩條分流都一樣。</span></li>
+      <li><span><b>閘門：</b>史旺姬看過、按「可以」，才寄出週報或交付會議紀錄；沒按，就不寄。</span></li>
+    </ol>
+    <p class="ae-tip"><b>先畫圖，再決定誰做：</b>哪個方塊交給 AI、哪個菱形留給人，畫出來就看得清楚。Anthropic 的建議是：先找最簡單的解法，真的需要時才加複雜度；有時候，甚至根本不需要做成一整套流程。</p>
+    <p class="ae-key"><small>只記一句</small>方塊交給 AI，菱形閘門留給人；能用簡單的，就不要用複雜的。</p>
+    <p class="ae-source">出處：<a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic〈Building effective agents〉(2024-12-19)</a>（Prompt chaining、Routing、Evaluator-optimizer；文章頁首註明文中提到的工具生態已有很大變化，接法的分類仍可參考）；週報流程圖為教材示意。</p>
+  </div>
+</section>
+
+<section id="twice" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-lock" aria-hidden="true"></i>閘門要真的擋得住</span>
+      <h2>說明書寫「先問我」是拜託；工具設定才是鎖</h2>
+    </div>
+    <div class="ae-prose">
+      <p>流程圖上畫了閘門還不夠，要真的擋得住。史旺姬在說明書寫「寄出前先問我」，AI 多半會照做，但說明書本身沒有東西擋著它。Whitemon 觀察到：多數團隊把重要的規則寫成一段文字，AI 讀了、照做一陣子，然後某一天跳過其中一條。他的解法是<strong>重要的規則寫兩次：一次寫成 AI 看得懂的說明，一次寫成它繞不過去的檢查。</strong></p>
+      <p>以 Claude Code 為例，官方文件寫得很清楚：<strong>權限規則是工具在執行，不是模型在決定</strong>；你在對話或說明文件裡寫的話，會影響它想怎麼做，但改不了這些規則。你可以把某些動作設成「每次使用前都要你確認」，也可以切到「先交計畫」的模式：它只讀資料、提出計畫，你核准之前不會動手改任何東西。</p>
+    </div>
+    <figure class="ae-fig">
+      <a class="portfolio-lightbox" data-gallery="skill-tour-loops" data-type="image" href="{{ '/assets/img/ai-learn/skill-tour/skill-write-twice.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/skill-tour/skill-write-twice-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/ai-learn/skill-tour/skill-write-twice.svg' | relative_url }}" width="1000" height="496" alt="寫在說明書裡的「寄出前先問我」是拜託：講得出理由、AI 讀得懂，但可能照做一陣子後某天跳過一條，也沒有東西真的擋著。設在工具裡的規則是鎖：沒按「可以」就做不了，不靠它記得、每次都擋；寄信、刪檔每次先問你；先交計畫，你點頭才動手。重要的規則寫兩次">
+        </picture>
+      </a>
+      <figcaption>圖 2：拜託與上鎖（教材示意）。依 Claude Code 官方文件與 Whitemon〈Harness, Loop, Graph〉整理。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+      <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-journal-text" aria-hidden="true"></i></div><h3>第一次：寫進說明書</h3><p>寫規則，也寫理由：「寄出前先問我，因為週報會轉給主管，錯一個數字很難收回。」理由讓 AI 在沒寫到的情況也知道要小心。</p></div>
+      <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></div><h3>第二次：設在工具裡</h3><p>寄出、刪檔、付款這類收不回來的動作，在工具的權限設定裡改成「每次都要你按可以」。不是你設定的工具，就把這張清單交給負責設定的人。</p></div>
+    </div>
+    <p class="ae-tip"><b>每糾正一次，先想能不能變成一道檢查：</b>Lauren Tan 在 AI Engineer CODE 2026 的演講裡建議，每次糾正 AI 的時候，先想想這件事能不能變成一道對就過、錯就擋的檢查，而不是在說明文件裡再多加一行；寫在程式裡的檢查，每次結果都一樣，你也比較敢相信它。想看 Claude Code 怎麼設定「這些動作要先問我」，可以接著讀〈AI 寫程式上手〉的{% include ai-learn/chref.html module=cab slug="handoff" anchor="permission" label="要擋下發布，就設定工具權限" %}。</p>
+    <p class="ae-key"><small>只記一句</small>重要的規則寫兩次：一次寫進說明書講理由，一次設在工具裡擋住。</p>
+    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">Claude Code Docs〈Configure permissions〉</a>；<a href="https://code.claude.com/docs/en/common-workflows" target="_blank" rel="noopener">Claude Code Docs〈Common workflows〉plan mode</a>；<a href="https://x.com/0xWhitemon/status/2119430401701621865" target="_blank" rel="noopener">Whitemon〈Harness, Loop, Graph〉(X，2026-11-08)</a>；<a href="https://ai.engineer/code/2026/talks/lauren-tan" target="_blank" rel="noopener">Lauren Tan〈All Code Is Slop (Except Mine)〉AI Engineer CODE 2026（演講逐字稿約 1:04:37）</a>；說明書例句為教材示意。</p>
+  </div>
+</section>
+
+<section id="ladder" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-ladder" aria-hidden="true"></i>一個人帶一隊 AI</span>
+      <h2>AI 採用階梯：每升一級，人的工作往上移一層</h2>
+    </div>
+    <div class="ae-prose">
+      <p>打造 Claude Code、在 Anthropic 負責這個產品的 Boris Cherny，2026 年 7 月在 LinkedIn 分享：他看著各個團隊導入 AI，一直看到同樣的四個步驟，於是畫成一張表〈Steps of AI Adoption〉。表上其實有 0 到 4 共五級，第 0 級是「被擋住」，他說的四步是從那裡往上。</p>
+      <p>他特別強調：<strong>每一級都不是多花點 AI 用量就能往前走；要升下一級，得先找出並拆掉下一組瓶頸，再建好下一組護欄。</strong></p>
+    </div>
+    <figure class="ae-fig">
+      <a class="portfolio-lightbox" data-gallery="skill-tour-loops" data-type="image" href="{{ '/assets/img/ai-learn/skill-tour/skill-adoption-steps.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/skill-tour/skill-adoption-steps-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/ai-learn/skill-tour/skill-adoption-steps.svg' | relative_url }}" width="1000" height="600" alt="AI 採用階梯五級。第 0 級被擋住，AI 工具受到層層管制。第 1 級一起做，約 1 個 AI，你和一個 AI 搭檔，卡在你的注意力，每個回應都得看。第 2 級多線並行，約 10 個，你負責分派，卡在驗收產出。第 3 級監督下自動跑，約 100 個，你是管理者的管理者，卡在敢不敢信任迴圈、團隊決策跟不跟得上。第 4 級 AI 原生，1,000 個以上，你用目標帶隊，卡在找出值得自動化的工作、替每類配好護欄。每升一級：先拆掉下一組瓶頸，再建好下一組護欄">
+        </picture>
+      </a>
+      <figcaption>圖 3：AI 採用階梯。依 Boris Cherny〈Steps of AI Adoption〉(2026-07-16) 翻譯整理，只取角色、AI 數量與瓶頸三欄；AI 數量是原表的量級。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-signpost-split" aria-hidden="true"></i>對照這一幕（我的對照，不是原表的內容）</div>
+      <ul class="ae-iconlist">
+        <li data-c="slate"><i class="bi bi-person-check" aria-hidden="true"></i><span><b>第 1 級：</b>史旺姬陪著一支週報 Skill，一句一句看它寫。</span></li>
+        <li data-c="slate"><i class="bi bi-list-task" aria-hidden="true"></i><span><b>第 2 級：</b>工作可以同時做，驗收卻只有她一個人。十份結果在下午五點一起回來，就塞在她這裡。</span></li>
+        <li data-c="key"><i class="bi bi-shield-check" aria-hidden="true"></i><span><b>第 3 級：</b>原表說這一級卡在「敢不敢信任迴圈」。這一幕的檢查員、停止條件和上鎖的閘門，就是讓人敢放手的東西。</span></li>
+        <li data-c="slate"><i class="bi bi-compass" aria-hidden="true"></i><span><b>第 4 級：</b>要煩惱的變成「哪些工作值得自動化」，以及每一類工作各配什麼護欄。</span></li>
+      </ul>
+    </div>
+    <p class="ae-tip"><b>你不必急著往上爬：</b>Boris 在同一篇貼文裡說，Anthropic 自己在第 3 級、正往第 4 級推進。對多數上班族，把一支 Skill 寫好、加上一位檢查員和一道閘門，已經是很大的一步。</p>
+    <p class="ae-key"><small>只記一句</small>能同時開幾件，要看你驗收得了幾件；升級之前，先把完成條件和閘門補上。</p>
+    <p class="ae-source">出處：<a href="https://www.linkedin.com/posts/bcherny_steps-of-ai-adoption-activity-7483695059843043328-LBg_" target="_blank" rel="noopener">Boris Cherny 的 LinkedIn 貼文 (2026-07-17 UTC)</a>；<a href="https://claude.ai/code/artifact/bfdfaef9-bc62-4dfe-ba9e-c58a26c9accf" target="_blank" rel="noopener">Boris Cherny〈Steps of AI Adoption〉原表 (2026-07-16，貼文內附的連結)</a>；Boris 的身分：<a href="https://shellypalmer.com/2026/07/boris-chernys-steps-of-ai-adoption-a-roadmap/" target="_blank" rel="noopener">Shelly Palmer〈Boris Cherny's Steps of AI Adoption: A Roadmap〉</a>；「對照這一幕」與週報例子為教材示意。</p>
+  </div>
+</section>
+
+<section id="patterns" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-table" aria-hidden="true"></i>五種接法完整表</span>
+      <h2>五種接法：Anthropic 整理的常見流程</h2>
+    </div>
+    <div class="ae-prose"><p>週報流程圖用了其中三種。另外兩種（平行、主管分派）也很常見，一起列在這裡。英文名稱不用記，記得「先畫圖，再決定誰做」就好。</p></div>
+    <div class="ae-datatable-wrap">
+      <table class="ae-datatable ae-datatable--text">
+        <thead><tr><th scope="col">接法</th><th scope="col">長什麼樣子</th><th scope="col">辦公室的例子（示意）</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">串接＋閘門<br><small>Prompt chaining</small></th><td>把工作拆成一連串步驟，每一步處理上一步的成果；中間可以加檢查，沒過就不往下。</td><td>先擬大綱 → 檢查有沒有漏 → 再寫全文</td></tr>
+          <tr><th scope="row">分流<br><small>Routing</small></th><td>先分類，再交給專門處理那一類的步驟。</td><td>客戶來信先分「退款／技術問題／抱怨」，各走各的回覆 Skill</td></tr>
+          <tr><th scope="row">平行<br><small>Parallelization</small></th><td>幾個 AI 同時做同一件工作的不同部分，最後彙整；也可以同一題做幾次再比較。</td><td>合約同時給負責法務、財務、資安的三個 AI 看，最後彙整意見</td></tr>
+          <tr><th scope="row">主管分派<br><small>Orchestrator-workers</small></th><td>一個 AI 當主管：看情況拆工作、派出去，再把成果收回來合成一份。</td><td>籌辦活動：拆成場地、餐點、報名，各自做完再合成企劃</td></tr>
+          <tr><th scope="row">評審優化<br><small>Evaluator-optimizer</small></th><td>一個寫、一個評，來回修改；評分標準清楚時特別有效。</td><td>這一幕的週報 Loop：通過就交件，同樣結果出現兩次或改了三輪就問人</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ae-tip"><b>官方的提醒：</b>能用簡單的，就不要用複雜的。先找最簡單的解法，真的需要時才加複雜度；有時候，根本不需要做成一整套流程。</p>
+    <p class="ae-key"><small>只記一句</small>每支 Skill 是一個方塊，箭頭是交接：先畫出流程圖，再決定哪個方塊交給 AI、哪個閘門留給人。</p>
+    <p class="ae-source">出處：<a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic〈Building effective agents〉(2024-12-19)</a>；右欄例子與評審優化的停止條件（兩次、三輪）為教材示意，不是 Anthropic 原文。</p>
+  </div>
+</section>

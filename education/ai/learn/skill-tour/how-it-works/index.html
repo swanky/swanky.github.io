@@ -1,0 +1,331 @@
+---
+og_image: /assets/img/ai-learn/skill-tour/o1-og.jpg
+og_image_width: 1200
+og_image_height: 630
+layout: ai-learn-chapter
+title: 原理：AI 怎麼挑中一支 Skill
+seo_title: AI 怎麼決定用哪支 Skill？名牌、說明書與小程式｜Skill 巡禮第一幕
+description: Skill 從哪裡來、設計者為什麼說要找有經驗的報稅專家而不是天才；AI 怎麼靠名牌上那一句決定要不要翻開說明書，哪些事交給 AI 判斷、哪些交給小程式算，以及寫完之後用三個小測試確認它真的叫得出來。
+keywords: Skill原理,Agent Skills,Skill description寫法,漸進式揭露,Skill起源,窄橋與原野,Skill測試,Claude Code,史旺基
+permalink: /education/ai/learn/skill-tour/how-it-works/
+nav_active: education
+use_ai_learn: true
+use_glightbox: true
+ai_module: skill-tour
+ai_chapter: how-it-works
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: AI 學習分享
+    url: /education/ai/
+  - name: Skill 巡禮：看別人的說明書寫對了什麼
+    url: /education/ai/learn/skill-tour/
+  - name: 原理：AI 怎麼挑中一支 Skill
+    url: /education/ai/learn/skill-tour/how-it-works/
+lead: 阿哲把史旺姬的模板存成了 Skill。她打開那份說明書，先回頭問一個她以為自己早就懂的問題：AI 怎麼知道什麼時候該翻開它？這一幕，先掀開引擎蓋看看。
+question: 裝了一堆 Skill，AI 怎麼知道這一次該翻開哪一本？
+hero_illus:
+  code: O1
+  src: /assets/img/ai-learn/skill-tour/o1.webp
+  width: 1536
+  height: 1024
+  alt: AI 生成插畫：一台大型機器的引擎蓋掀開，裡面分三層：最上一排空白小名牌、中間一本珊瑚紅手冊、最下一格工具抽屜；戴白色笑臉大帽的老師扶著蓋子，史旺姬拿手電筒往裡照，胸口有藍色光球的小機器人舉著一張名牌
+  desc: 掀開引擎蓋：名牌、說明書、工具抽屜
+outro: 第一幕到這裡：名牌那一句決定叫不叫得出來，說明書寫做法，要算準的交給小程式，寫完換說法、換資料、換新對話各試一次。下一幕，史旺姬去翻別人公開的說明書，看他們多寫了哪幾行。
+takeaways:
+  - 同一段交代貼進對話第三次，就是該把它寫成 Skill 的時候。
+  - AI 一開始只看每支 Skill 的名牌：名字加一句「做什麼、什麼時候用」。那一句寫不清楚，說明書再好也叫不出來。
+  - 名牌上要寫進大家平常會怎麼說，例如「週報」「這週進度」「進度彙整」。
+  - 要判斷的交給 AI，用文字寫原則和例子；要算得準、每次都要一模一樣的，附一支小程式。
+  - 寫完換三種說法叫它、換一批資料跑、開新對話測，三關都過才算能用。
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "skill-tour" | first %}
+{% assign basics = site.data.ai_learn.modules | where: "slug", "ai-basics" | first %}
+{% assign pw = site.data.ai_learn.modules | where: "slug", "prompt-writing" | first %}
+
+<section id="origin" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-clock-history" aria-hidden="true"></i>Skill 從哪裡來</span>
+      <h2>一年多：從一家公司的功能，變成大家都讀得懂的格式</h2>
+    </div>
+    <div class="ae-prose"><p>Skill 是 Anthropic（做 Claude 的那家 AI 公司）推出的。它的定義很樸素：<strong>一個資料夾，裝著指示、小程式和參考資料，AI 需要的時候才拿出來用。</strong>下面前兩格是「工具背景」：那是寫程式工具 Claude Code 的前史，不是 Skill 的發明史，但能看出這東西是怎麼長出來的。</p></div>
+    <ol class="ae-tl">
+      <li data-c="prompt"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2024-09・工具背景</span><h3>一個接上電腦的小原型</h3><p>工程師 Boris Cherny 加入 Anthropic，做了幾個原型。第一版還不會讀檔案，只能跟電腦互動，例如告訴他正在聽什麼歌、幫他換歌。</p></div></li>
+      <li data-c="prompt"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2025-02・工具背景</span><h3>Claude Code 公開</h3><p>以「限量研究預覽版」對外推出：AI 可以讀檔、改檔、自己動手做事。</p></div></li>
+      <li data-c="key"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2025-10-16</span><h3>Agent Skills 推出</h3><p>推出時就能在 Claude 的網頁與 App、Claude Code 和開發者介面（API）裡使用。</p></div></li>
+      <li data-c="llm"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2025-12-18</span><h3>公布成開放標準</h3><p>讓 Skill 能跨平台使用；GitHub Copilot 同一天宣布支援。</p></div></li>
+      <li data-c="llm"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2026-01-22</span><h3>寫程式工具 Cursor 跟進</h3><p>Cursor 2.4 版開始支援 Agent Skills。</p></div></li>
+      <li data-c="slate"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2026-10-22</span><h3>捐給中立基金會</h3><p>Anthropic 把 Agent Skills 的名稱、標誌和官方網域捐給 Agentic AI Foundation（AAIF）。Anthropic 說，已有 70 多個平台採用，包括 ChatGPT、Cursor、GitHub Copilot、VS Code。</p></div></li>
+    </ol>
+    <div class="ae-tl__legend"><span data-c="prompt">工具背景</span><span data-c="key">Skill 誕生</span><span data-c="llm">各家跟進</span><span data-c="slate">交給中立單位</span></div>
+    <p class="ae-tip ae-mt"><b>為什麼會有 Skill？</b>Claude Code 的官方文件給了一個很實用的判斷：當你一直把同一段指示、檢查清單或多步驟流程貼進對話，就該把它做成 Skill。這正是史旺姬每週一重講五遍的那件事（複習：{% include ai-learn/chref.html module=pw slug="template" anchor="template" label="〈Prompt 進階〉的模板" %}）。</p>
+    <p class="ae-key"><small>只記一句</small>同一段交代貼進對話第三次，就是該把它寫成 Skill 的時候。</p>
+    <p class="ae-source">出處：<a href="https://newsletter.pragmaticengineer.com/p/how-claude-code-is-built" target="_blank" rel="noopener">The Pragmatic Engineer〈How Claude Code is built〉(2025-09-23)</a>；<a href="https://www.anthropic.com/news/claude-3-7-sonnet" target="_blank" rel="noopener">Anthropic〈Claude 3.7 Sonnet and Claude Code〉(2025-02-24)</a>；<a href="https://claude.com/blog/skills" target="_blank" rel="noopener">Anthropic〈Introducing Agent Skills〉(2025-10-16)</a>；<a href="https://claude.com/blog/organization-skills-and-directory" target="_blank" rel="noopener">Anthropic 開放標準公告 (2025-12-18)</a>；<a href="https://github.blog/changelog/2025-12-18-github-copilot-now-supports-agent-skills/" target="_blank" rel="noopener">GitHub Changelog〈GitHub Copilot now supports Agent Skills〉(2025-12-18)</a>；<a href="https://cursor.com/changelog/2-4" target="_blank" rel="noopener">Cursor 2.4 更新紀錄 (2026-01-22)</a>；<a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation" target="_blank" rel="noopener">Anthropic〈Donating Agent Skills to the Agentic AI Foundation〉(2026-10-22)</a>；<a href="https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox" target="_blank" rel="noopener">Linux Foundation 新聞稿 (2026-10-22)</a>；<a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Claude Code Docs〈Extend Claude with skills〉</a>。「70 多個平台」為 Anthropic 自述。</p>
+  </div>
+</section>
+
+<section class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="B">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗</span></div>
+      <p class="ae-quiz__q">設計 Skill 的兩個人在一場演講裡，先問了台下一個問題：報稅季到了，你要找誰幫你報稅？</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>IQ 300 的數學天才，從頭推導今年的稅法</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>有經驗的報稅專家，照熟悉的做法穩穩做完</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>兩個一起找，讓他們吵出答案</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> 演講裡說，他們每次都會選有經驗的專家：不想讓天才從頭推導一整年的稅法，要的是專家穩定的執行。而今天的 AI 很像那位天才，很聰明，但缺專業。
+        <ul class="ae-quiz__why">
+          <li><b>A 數學天才</b>：聰明不等於懂行，從頭推導既慢又不穩。</li>
+          <li><b>C 兩個一起找</b>：演講裡沒有這個選項，它只是讓你多想一下的干擾題。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>B，有經驗的報稅專家。AI 已經很聰明，缺的是你們這一行的做法。</div></details>
+      <p class="ae-quiz__hint">先想 10 秒再選。演講影片：<a href="https://www.youtube.com/watch?v=CEvIs9y1uog" target="_blank" rel="noopener" style="color:#fff">Barry Zhang、Mahesh Murag〈Don't Build Agents, Build Skills Instead〉</a>（英文，約 2:15 起）。</p>
+    </div>
+  </div>
+</section>
+
+<section id="tax" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-calculator" aria-hidden="true"></i>設計者的比喻：要找誰幫你報稅</span>
+      <h2>AI 缺的不是聰明，是你們這一行的做法</h2>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-prose">
+        <p>這兩位來自 Anthropic 的 Barry Zhang 和 Mahesh Murag，在演講開頭自我介紹時就說：Agent Skills 是他們做出來的。他們用報稅打比方，回答一個常見的疑問：<strong>AI 都那麼聰明了，為什麼還要寫 Skill？</strong></p>
+        <p>答案是：聰明的新人不知道你們的做法。Skill 就是把「專家那一套」寫下來交給它，讓它照著穩穩做，而不是每次從頭想。</p>
+        <p>而且寫 Skill 的人早就不只工程師。演講裡提到，財務、招募、會計、法務這些職務的人也在寫；樂天（Rakuten）的 AI 部門主管在官方公告裡說，Skill 讓他們的管理會計和財務流程更順。</p>
+      </div>
+      <div class="ae-grid" style="--cols:1">
+        <div class="ae-yn" data-c="key"><i class="bi bi-lightbulb" aria-hidden="true"></i><div><h3>天才：很聰明</h3><p>什麼都推得出來，但不知道你們公司的格式、慣例和地雷，每次推導的結果還可能不一樣。</p></div></div>
+        <div class="ae-yn" data-c="skill"><i class="bi bi-briefcase" aria-hidden="true"></i><div><h3>專家：懂這一行</h3><p>照熟悉的做法做，每次都穩。Skill 補的就是這一塊：專業和流程。</p></div></div>
+      </div>
+    </div>
+    <p class="ae-key"><small>只記一句</small>Skill 補的是專業，不是智商：把你們的做法寫下來，交給已經很聰明的 AI。</p>
+    <p class="ae-source">出處：<a href="https://www.youtube.com/watch?v=CEvIs9y1uog" target="_blank" rel="noopener">Barry Zhang、Mahesh Murag〈Don't Build Agents, Build Skills Instead〉AI Engineer Code 2025（YouTube 2025-12-08 上架）</a>，約 2:15–2:40，依<a href="https://www.ai.engineer/talks/CEvIs9y1uog-agent-skills" target="_blank" rel="noopener">主辦單位提供的逐字稿</a>轉述；<a href="https://claude.com/blog/skills" target="_blank" rel="noopener">Anthropic〈Introducing Agent Skills〉(2025-10-16)</a>。</p>
+  </div>
+</section>
+
+<section id="people" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-people" aria-hidden="true"></i>圈子裡的人</span>
+      <h2>三個小故事，各帶走一句話</h2>
+    </div>
+    <div class="ae-prose"><p>上一段是設計者怎麼想；這一段看三個用的人。每張卡最後一行，是值得帶走的那句話。</p></div>
+    <div class="ae-grid ae-grid--start" style="--cols:3">
+      <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-music-note-beamed" aria-hidden="true"></i></div><h3>Boris Cherny：從一個小原型開始</h3><p>他是想出 Claude Code 最早原型的工程師。第一版只能告訴他正在聽什麼歌、幫他換歌。做成 Claude Code 之後，公司內部開放第一天，約兩成工程師在用，第五天變成一半。</p><p><b>好工具常常是先做給自己用的小東西。</b></p></div>
+      <div class="ae-card" data-c="llm"><div class="ae-card__icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></div><h3>Simon Willison：它就是一個文字檔</h3><p>Skill 推出當天，這位開發者就在部落格寫：概念極度簡單，就是一份告訴 AI 怎麼做事的文字檔，可以再附一些檔案。他自己試著請官方 Skill 做一張動圖，結果自嘲那張很糟。</p><p><b>不會寫程式也寫得出來；但寫出來，不保證好用。</b></p></div>
+      <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-chat-left-text" aria-hidden="true"></i></div><h3>把抱怨寫成規則：約 23.7 萬顆星</h3><p>AI 名人 Karpathy 抱怨過，AI 會替你亂做假設、也不確認就一路做下去。有人把這類批評整理成四條規則：先想再寫、簡單優先、只動該動的、用驗證得了的目標推進，放在公開的程式庫，大受歡迎。規則不是他本人寫的，而且是一份每次開工都會整份先讀的規矩檔（第 4 站會教），不是用到才翻開的 Skill，道理相同。</p><p><b>你對 AI 的抱怨，就是說明書的第一版。</b></p></div>
+    </div>
+    <p class="ae-key"><small>只記一句</small>你對 AI 的抱怨，就是說明書的第一版。</p>
+    <p class="ae-source">出處：<a href="https://newsletter.pragmaticengineer.com/p/how-claude-code-is-built" target="_blank" rel="noopener">The Pragmatic Engineer〈How Claude Code is built〉(2025-09-23)</a>；<a href="https://simonwillison.net/2025/Oct/16/claude-skills/" target="_blank" rel="noopener">Simon Willison〈Claude Skills are awesome, maybe a bigger deal than MCP〉(2025-10-16)</a>；<a href="https://github.com/multica-ai/andrej-karpathy-skills" target="_blank" rel="noopener">multica-ai/andrej-karpathy-skills</a>（星數 2026-11-29 查核；Karpathy 的說法依該程式庫說明轉述）。</p>
+  </div>
+</section>
+
+<section id="switch" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-toggle-on" aria-hidden="true"></i>名牌那一句是開關</span>
+      <h2>名牌上那一句，決定它叫不叫得出來</h2>
+    </div>
+    <div class="ae-prose"><p>回到史旺姬的問題：阿哲那份說明書，AI 怎麼知道什麼時候該翻開？</p></div>
+    <details class="ae-reveal">
+      <summary>先想 10 秒：AI 裝了 100 支 Skill。你開口說「整理週報」之前，它已經讀過每一支的什麼？</summary>
+      <div>只讀過<b>每一支的名字，加上一句「做什麼、什麼時候用」</b>（就是〈AI 入門〉說的目錄上那一行說明，英文叫 description），像一排名牌，所以這個單元把它叫做「名牌那一句」。判斷這次用得上，才打開那一支的說明書本文；做到某一步需要範例或小程式，才再去拿。Anthropic 的比喻是：寫 Skill 就像替新同事準備一份到職指南，又像一本整理好的手冊，先看目錄，用到哪章才翻哪章。這三層〈AI 入門〉第五幕講過，複習：{% include ai-learn/chref.html module=basics slug="skill" anchor="layers" label="手冊一層一層翻" %}。</div>
+    </details>
+    <div class="ae-prose ae-mt"><p>關鍵在第一層。官方文件寫得很直接：<strong>AI 就是拿你的話，去跟每支 Skill 名牌上那一句說明比對，決定要不要翻開。</strong>所以那一句必須同時寫兩件事：<b>這支 Skill 做什麼</b>，以及<b>什麼時候該用</b>。官方舉的壞例子只寫了「幫忙處理文件」；好例子寫「從 PDF 抽出文字和表格、填表、合併文件。處理 PDF，或使用者提到 PDF、表單、擷取文件內容時使用」。</p></div>
+    <figure class="ae-fig">
+      <a class="portfolio-lightbox" data-gallery="skill-tour-how-it-works" data-type="image" href="{{ '/assets/img/ai-learn/skill-tour/skill-switch.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/skill-tour/skill-switch-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/ai-learn/skill-tour/skill-switch.svg' | relative_url }}" width="1000" height="620" alt="同一支週報 Skill，名牌改前只寫「幫忙處理週報」，你說「整理週報」對得上，說「幫我寫這週進度」「進度彙整」時名牌上找不到；改後寫清楚做什麼和大家會怎麼說，三種說法都對得上">
+        </picture>
+      </a>
+      <figcaption>圖：名牌改前改後（教材示意，情境虛構）。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <p class="ae-copybox"><span class="ae-copybox__label">可以直接抄：名牌那一句這樣寫</span>［這支 Skill 做什麼，交出什麼］。當使用者說「［常講的說法 1］」「［說法 2］」「［說法 3］」時使用。</p>
+    <p class="ae-tip"><b>說明書本文寫得再好也沒用？</b>不是沒用，是要先被翻開。〈AI 入門〉有一題正好在考這件事：{% include ai-learn/chref.html module=basics slug="skill" anchor="trigger" label="Skill 沒被用上？說明是入口" %}。</p>
+    <p class="ae-key"><small>只記一句</small>名牌要寫兩件事：做什麼，加上大家平常會怎麼說。</p>
+    <p class="ae-source">出處：<a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">Claude Docs〈Agent Skills overview〉</a>；<a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices" target="_blank" rel="noopener">Claude Docs〈Skill authoring best practices〉</a>；<a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener">Anthropic Engineering〈Equipping agents for the real world with Agent Skills〉(2025-10-16)</a>。週報名牌為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="bridge" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-signpost-split" aria-hidden="true"></i>窄橋與原野</span>
+      <h2>哪些交給 AI 判斷，哪些交給小程式算？</h2>
+    </div>
+    <div class="ae-prose"><p>翻開說明書之後，還有一個問題：每一步都要讓 AI 自己想嗎？官方的寫作指南用了一個比喻：把 AI 想成一個在路上探索的機器人。<strong>兩邊都是懸崖的窄橋</strong>，只有一條安全的路，要給明確的護欄和精確的指示；<strong>沒有危險的開闊原野</strong>，很多條路都到得了，給大方向、讓它自己找路就好。</p></div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-yn" data-c="mcp"><i class="bi bi-compass" aria-hidden="true"></i><div><h3>原野：給方向，讓它自己找路</h3><ul class="ae-iconlist"><li data-c="mcp"><i class="bi bi-chat-left-text" aria-hidden="true"></i><span>寫信語氣、摘要重點</span></li><li data-c="mcp"><i class="bi bi-lightbulb" aria-hidden="true"></i><span>發想標題、改寫成白話</span></li><li data-c="mcp"><i class="bi bi-signpost-2" aria-hidden="true"></i><span>很多種做法都對，要看情況判斷</span></li></ul><p><b>怎麼寫：</b>用文字寫原則和例子。</p></div></div>
+      <div class="ae-yn" data-c="key"><i class="bi bi-exclamation-diamond" aria-hidden="true"></i><div><h3>窄橋：兩邊是懸崖，照指定方法走</h3><ul class="ae-iconlist"><li data-c="key"><i class="bi bi-calculator" aria-hidden="true"></i><span>算金額、算日期、排盤</span></li><li data-c="key"><i class="bi bi-file-earmark-code" aria-hidden="true"></i><span>轉檔、套固定格式</span></li><li data-c="key"><i class="bi bi-exclamation-diamond" aria-hidden="true"></i><span>錯一點就出事、每次都要一模一樣</span></li></ul><p><b>怎麼寫：</b>附一支小程式，AI 只負責執行。</p></div></div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>為什麼窄橋要交給小程式？因為 AI 每次生成都可能有一點不同，算錢、算日期這種事不該靠它「想」。Skill 的資料夾裡可以附小程式，<strong>AI 直接執行、只把結果拿回來，不必把整份程式讀一遍</strong>。</p>
+      <p>舉這個網站自己的例子：我寫給 AI 用的人類圖解讀 Skill，說明書第一段就規定排盤（照出生時間算出那張圖）一律交給網站的計算程式，不准憑記憶推算；AI 只負責把算出來的結果寫成白話解讀。第二幕最後，會再看到它和其他幾支本站的 Skill（{% include ai-learn/chref.html module=mod slug="six-moves" anchor="site-skills" label="這個網站自己在用的 Skill" %}）。</p>
+      <p>下一節，用一支實際在用的 Skill 來看：一份說明書怎麼把素材、範例和小程式串在一起。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>要判斷的交給 AI，要算得準的交給小程式。</p>
+    <p class="ae-source">出處：<a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices" target="_blank" rel="noopener">Claude Docs〈Skill authoring best practices〉Set appropriate degrees of freedom</a>；<a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">Claude Docs〈Agent Skills overview〉</a>（小程式只回傳結果）；<a href="https://github.com/swanky/swanky.github.io/tree/master/.agents/skills/human-design-reader" target="_blank" rel="noopener">本站 human-design-reader 說明書</a>（2026-11-29 查閱）。兩欄的工作例子為史旺基整理。</p>
+  </div>
+</section>
+
+<section class="ae-lesson ae-lesson--alt" id="cheer">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-images" aria-hidden="true"></i>一支真的在用的 Skill</span>
+      <h2>拿我自己的一支來拆：讓史旺姬換上品牌應援服</h2>
+    </div>
+    <div class="ae-prose">
+      <p>我替自己的品牌設計了一套啦啦隊風格的應援服，想讓史旺姬這樣的虛擬角色穿上它。「讓一個角色換上指定的服裝」這件事，我手上本來就有一支 Skill 在做：衣服不能改、尺寸怎麼出、哪些事要先問我，都寫在裡面。這次要換成自己品牌的衣服，我沒有重寫說明書，只多加了一套可以抽換的「風格」。</p>
+      <p>這支 Skill 放在我私人的攝影工作資料夾，沒有公開，所以下面不放連結，直接把它的結構和幾條原文規則攤開來看。它剛好示範了上一段的重點：<strong>哪些事讓 AI 判斷，哪些事不讓它猜。</strong></p>
+    </div>
+    <style>
+      .st-cheer { display: grid; gap: 1rem; grid-template-columns: 1fr 2.25fr 1fr; align-items: start; margin-top: 1.5rem; }
+      .st-cheer .ae-fig { margin: 0; }
+      @media (max-width: 767px) { .st-cheer { grid-template-columns: 1fr 1fr; } .st-cheer .ae-fig:nth-child(2) { grid-column: 1 / -1; order: 3; } }
+    </style>
+    <div class="st-cheer">
+      <figure class="ae-fig">
+        <a class="portfolio-lightbox" data-gallery="skill-tour-how-it-works-cheer" data-type="image" href="{{ '/assets/img/brand/swanky-mascot-live-ref.jpg' | relative_url }}"><img src="{{ '/assets/img/brand/swanky-mascot-live-ref.jpg' | relative_url }}" width="768" height="1152" loading="lazy" alt="AI 生成圖像：史旺姬平常的造型，栗棕色直髮、齊瀏海、兩條紅髮帶，穿藏青水手領白上衣與百褶裙"></a>
+        <figcaption>① 人：史旺姬平常的樣子</figcaption>
+      </figure>
+      <figure class="ae-fig">
+        <a class="portfolio-lightbox" data-gallery="skill-tour-how-it-works-cheer" data-type="image" href="{{ '/assets/img/ai-learn/skill-tour/cheer-threeview.webp' | relative_url }}"><img src="{{ '/assets/img/ai-learn/skill-tour/cheer-threeview.webp' | relative_url }}" width="1200" height="800" loading="lazy" alt="應援服的三視圖：假人模特兒的正面、側面、背面，墨黑短版上衣配米白 V 形胸片與金色滾邊、墨黑百褶短裙、金黑相間的彩球"></a>
+        <figcaption>② 衣服：一張正面、側面、背面的三視圖。說明書不用文字描述衣服，直接指到這張圖</figcaption>
+      </figure>
+      <figure class="ae-fig">
+        <a class="portfolio-lightbox" data-gallery="skill-tour-how-it-works-cheer" data-type="image" href="{{ '/assets/img/ai-learn/skill-tour/cheer-tryon.webp' | relative_url }}"><img src="{{ '/assets/img/ai-learn/skill-tour/cheer-tryon.webp' | relative_url }}" width="800" height="1200" loading="lazy" alt="AI 生成圖像：史旺姬換上同一套應援服的全身照，髮型與紅髮帶不變，雙手拿金黑彩球"></a>
+        <figcaption>③ 成品：同一個人，換上同一套衣服</figcaption>
+      </figure>
+    </div>
+    <p class="ae-source">①、③ 為 AI 生成圖像；③ 是為這份教材照這支 Skill 的規格生成的一張。應援服為史旺基的原創設計，不屬於任何公司或球隊。 <span class="ae-fig__zoom">點圖放大</span></p>
+
+    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+      <div style="min-width:0;max-width:100%;overflow:hidden">
+        <p class="ae-copybox" style="white-space:pre;overflow-x:auto;font-size:.9rem;max-width:100%"><span class="ae-copybox__label">這支 Skill 的資料夾（依實際結構簡化）</span>cheer-portrait/
+├─ <mark>SKILL.md</mark>　　　說明書：六個步驟＋硬性規則
+├─ profiles/　　　　可以整組抽換的「一套風格」
+│　└─ swanky-cheer/　這套應援服
+│　　├─ PROFILE.md　服裝規格、拍法、禁止事項、驗收表
+│　　└─ reference/　<mark>三視圖</mark>、品牌字標原檔
+├─ references/　　　常用場景與寫法的配方
+└─ scripts/　　　　 <mark>裁切尺寸的小程式</mark></p>
+      </div>
+      <div class="ae-prose">
+        <p>說明書本身只有一百多行文字。它沒有把衣服的樣子、每種尺寸的算法都塞進去，而是<strong>指路</strong>：衣服看那張圖，尺寸跑那支小程式，換一套衣服就換一個資料夾。</p>
+        <p>名牌那一句，寫的是我平常開口會說的話：「照片轉啦啦隊」「換上應援服」「幫虛擬角色換裝」。講到這幾句，AI 才會翻開它。</p>
+        <p>說明書的第一步不是生圖，而是先確認四件事；原文寫的是：「使用者沒講清楚就問，不要自己選。」</p>
+      </div>
+    </div>
+
+    <h3 class="ae-mt" style="color:var(--ae-navy)">對回四格</h3>
+    <div class="ae-grid" style="--cols:4">
+      <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-chat-dots" aria-hidden="true"></i></div><h3>① 什麼時候用</h3><p>名牌那一句列出六種平常的說法，連「重生、微調既有的圖」也算在內。</p></div>
+      <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-list-ol" aria-hidden="true"></i></div><h3>② 步驟與例外</h3><p>六步：確認、組指示、生圖、驗收、出其他尺寸、收尾記錄。例外也先講了：額度用完就停下回報，不要重試；衣服生歪了就重生，不要將就。</p></div>
+      <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-box-seam" aria-hidden="true"></i></div><h3>③ 交出什麼</h3><p>圖，加上六項紀錄（檔案在哪、用了哪套風格第幾版、用了哪幾張參考圖……）。驗收每一項只能寫「符合／違反／待確認」。</p></div>
+      <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-hand-index" aria-hidden="true"></i></div><h3>④ 哪些要問我</h3><p>用途是內部還是對外、用真人照片的話本人同意了嗎、要哪一種場景、成品要出哪些尺寸。</p></div>
+    </div>
+
+    <h3 class="ae-mt" style="color:var(--ae-navy)">窄橋上的事，一件都不讓 AI 猜</h3>
+    <div class="edu-table-wrap ae-mt">
+      <table class="edu-table">
+        <caption class="visually-hidden">應援服人像 Skill：哪些事交給圖和小程式，哪些事讓 AI 判斷</caption>
+        <thead><tr><th scope="col">這件事</th><th scope="col">交給誰</th><th scope="col">說明書怎麼寫（白話整理）</th></tr></thead>
+        <tbody>
+          <tr><td>衣服長什麼樣子</td><td>一張三視圖</td><td>文字規格和圖對不上的時候，以圖為準；配色與版型不得自行更動。</td></tr>
+          <tr><td>胸前的品牌字標</td><td>字標原檔</td><td>逐張比對字形；走樣了，就把正式的字標後製貼回去。</td></tr>
+          <tr><td>同一張圖出好幾種尺寸</td><td>裁切的小程式</td><td>換尺寸不要重生一張：重生等於重抽一次，人會變。</td></tr>
+          <tr><td>圖上的中文字</td><td>後製排版</td><td>圖裡的中文不要交給生圖，事後再疊上去。</td></tr>
+          <tr><td>場景、姿勢、光線</td><td>AI 判斷（原野）</td><td>拍法那一段標的是「建議」，可以依用途調整；服裝和禁止事項標的是「規範」，一個字都不能改。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+      <div class="ae-yn" data-c="skill"><i class="bi bi-arrow-repeat" aria-hidden="true"></i><div><h3>換一套衣服，不用重寫說明書</h3><p>這支 Skill 原本是替另一套服裝寫的。加進這套應援服時，步驟都沿用，只新增一個風格資料夾：畫五款候選、選一款、改成兩件式、定下三視圖，再先試穿一張確認沒問題，才開放大量使用。會變的放資料夾，不變的留在說明書。</p></div></div>
+      <div class="ae-yn" data-c="key"><i class="bi bi-search" aria-hidden="true"></i><div><h3>拿上面那張成品驗收一次</h3><p>版型、配色、髮型都對。但放大看胸前的字：字母對了，筆畫的連法和正式字標不完全一樣。照說明書，這一項只能寫「待確認」，要正式對外使用就得把字標貼回去。說明書裡有一句我很喜歡：不要把「看起來還可以」寫成「符合規範」。</p></div></div>
+    </div>
+    <div class="ae-prose ae-mt"><p>那一支 Skill 最早是怎麼來的？我自己的習慣是不從空白頁開始寫：先和 AI 一來一回，把事情做成功一次，再請它把這次的做法整理成說明書；之後每出一次錯，就回去補一條。寫 Skill 不必會寫程式，先會把一件事做對就夠了。</p></div>
+    <figure class="ae-fig">
+      <a class="portfolio-lightbox" data-gallery="skill-tour-how-it-works" data-type="image" href="{{ '/assets/img/ai-learn/skill-tour/skill-made-once.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/skill-tour/skill-made-once-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/ai-learn/skill-tour/skill-made-once.svg' | relative_url }}" width="1040" height="418" loading="lazy" alt="三步驟：先親手做成功一次，再請 AI 把這次的做法寫成說明書，之後重複使用；每次出錯就回去補一條">
+        </picture>
+      </a>
+      <figcaption>圖：說明書是從成功的那一次長出來的。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <p class="ae-key"><small>只記一句</small>說明書不必什麼都寫進去：會判斷的交給 AI，不能錯的指到一張圖、一支小程式。</p>
+  </div>
+</section>
+
+<section id="tests" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-ui-checks" aria-hidden="true"></i>寫完怎麼知道有用</span>
+      <h2>三個小測試：別只考一次就滿分</h2>
+    </div>
+    <div class="ae-prose"><p>不管是週報還是別的 Skill，寫完都要試。官方的寫作指南建議<strong>先準備測試，再寫長篇說明</strong>：先看 AI 沒有 Skill 時會在哪裡出錯，針對這些地方設計三個情境來測；而且用一個 Claude 陪你寫 Skill，再交給另一個全新的 Claude 實際用用看。下面是史旺基依這些建議整理的白話版：</p></div>
+    <div class="ae-grid ae-mt" style="--cols:3">
+      <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-chat-left-text" aria-hidden="true"></i></div><h3>1. 換三種說法叫它</h3><p>「整理週報」「幫我寫這週進度」「進度彙整」，看三種說法是不是都叫得出來。叫不出來，回去改名牌。</p></div>
+      <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></div><h3>2. 換一批資料再跑</h3><p>上週的筆記、很亂的筆記、很少的筆記，各跑一次。只用一份好資料試，等於只考你會的那一題。</p></div>
+      <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-person-plus" aria-hidden="true"></i></div><h3>3. 開一個新對話測</h3><p>沒有前面聊過的背景，它還做得對嗎？做不對，代表有些事只在你們的對話裡，沒寫進說明書。</p></div>
+    </div>
+    <p class="ae-tip ae-mt"><b>給它壓力，才測得出問題：</b>開發者 Jesse Vincent 比官方早一週公開了自己的 Skill 庫。他想驗證 Skill 有沒有效，請 Claude 出題考其他 AI，卻發現它出的題像益智節目搶答，用處不大；改成給壓力的真實情境，才比較接近它們實際上會怎麼做。</p>
+    <p class="ae-key"><small>只記一句</small>換說法、換資料、換新對話：三關都過，才算真的能用。</p>
+    <p class="ae-source">出處：<a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices" target="_blank" rel="noopener">Claude Docs〈Skill authoring best practices〉Build evaluations first、Develop Skills iteratively with Claude</a>；<a href="https://blog.fsck.com/2025/10/09/superpowers/" target="_blank" rel="noopener">Jesse Vincent〈Superpowers: How I'm using coding agents in October 2025〉(2025-10-09)</a>。三個小測試為史旺基整理的白話版。</p>
+  </div>
+</section>
+
+<section class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="C">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗</span></div>
+      <p class="ae-quiz__q">史旺姬用上週那份筆記，在同一個對話裡試了週報 Skill，結果完美。可以放心交給阿哲了嗎？</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>可以，一次完美就代表沒問題</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>再用同一份筆記多跑三次，三次都一樣就可以</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>還不行：換說法叫它、換一批筆記、開新對話，各試一次</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> 同一份資料、同一個對話，只證明它在「最熟悉的情況」做得到。阿哲會用他自己的說法、這週的亂筆記，而且是在新對話裡用。
+        <ul class="ae-quiz__why">
+          <li><b>A 一次完美</b>：只考了一題，而且是你們剛剛一起練過的那題。</li>
+          <li><b>B 同一份多跑幾次</b>：考的還是同一題。換資料、換說法、換對話，才測得出說明書漏了什麼。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>C，換說法、換資料、開新對話，三關都過才交出去。</div></details>
+      <p class="ae-quiz__hint">想想阿哲拿到之後，會在什麼情況下用它。</p>
+    </div>
+  </div>
+</section>
+
+<section id="spec" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-rulers" aria-hidden="true"></i>給想自己動手的人</span>
+      <h2>名牌、說明書與附件的規格</h2>
+    </div>
+    <div class="ae-prose"><p>這一節是規格表，現在不用背，要動手寫的時候再回來查。</p></div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-tag" aria-hidden="true"></i></div><h3>名牌的規格</h3><p><b>名字</b>最多 64 個字元，只能用小寫英文、數字和連字號，例如 <code>weekly-report</code>。<b>說明</b>最多 1,024 個字元，要同時寫做什麼和什麼時候用。名牌一開始就會放在 AI 面前，所以每支都只佔很短的一行。</p></div>
+      <div class="ae-card" data-c="mcp"><div class="ae-card__icon"><i class="bi bi-journal-text" aria-hidden="true"></i></div><h3>說明書與附件</h3><p>說明書本文要等 AI 判斷用得上才讀，官方建議控制在 500 行以內。細節拆成附件，從說明書直接連過去、只連一層，不要附件再連附件。附的小程式執行後只回傳結果。</p></div>
+      <div class="ae-card" data-c="llm"><div class="ae-card__icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></div><h3>換一個工具也讀得懂</h3><p>2025-12-18 公布成開放標準（<a href="https://agentskills.io/" target="_blank" rel="noopener">agentskills.io</a>），ChatGPT、Cursor、GitHub Copilot、VS Code 都採用同一種格式。但同一家的不同平台，自訂 Skill 也要各自上傳：在 Claude 網頁版上傳的，不會自動出現在其他地方。</p></div>
+      <div class="ae-card" data-c="slate"><div class="ae-card__icon"><i class="bi bi-book" aria-hidden="true"></i></div><h3>官方文件</h3><ul class="ae-iconlist"><li data-c="slate"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">Agent Skills 概覽</a>、<a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices" target="_blank" rel="noopener">寫作指南</a></span></li><li data-c="slate"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Claude Code 的 Skill 說明</a></span></li><li data-c="slate"><i class="bi bi-github" aria-hidden="true"></i><span><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">官方範例 Skill 庫</a></span></li></ul><p>都是英文；Claude 說明中心有<a href="https://support.claude.com/zh-TW/articles/12512176" target="_blank" rel="noopener">繁中版的入門說明</a>。</p></div>
+    </div>
+    <p class="ae-tip ae-tip--warn ae-mt"><i class="bi bi-shield-lock" aria-hidden="true"></i><span><b>裝別人寫的之前：</b>官方提醒，只用可信來源的 Skill，而且要把它當成安裝軟體來看待。要問哪幾題，第五幕整理好了：{% include ai-learn/chref.html module=mod slug="before-install" anchor="three-q" label="裝別人的之前先問三題" %}。</span></p>
+    <p class="ae-key"><small>只記一句</small>名牌要短、本文要精，細節拆到附件裡。</p>
+    <p class="ae-source">出處：<a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">Claude Docs〈Agent Skills overview〉</a>（名字與說明的長度、名牌一開始就載入、各平台不同步、只用可信來源）；<a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices" target="_blank" rel="noopener">Claude Docs〈Skill authoring best practices〉</a>（500 行、附件只連一層）；<a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation" target="_blank" rel="noopener">Anthropic〈Donating Agent Skills to the Agentic AI Foundation〉(2026-10-22)</a>（採用平台為 Anthropic 自述）。</p>
+  </div>
+</section>
