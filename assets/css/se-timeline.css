@@ -409,3 +409,102 @@ html.tl-up .tl-spy { top: var(--header-h-scrolled, 62px); }
   .ax__rowname { font-size: .75rem; }
   .ax__note { font-size: .78rem; }
 }
+
+/* ══ 第 7 版：文章區補回 banner、節點接上插畫與同一個例子、進場動態 ══ */
+/* 小軸：整條都卡用空心金框，和「卡在某一格」的實心分開 */
+.ax-mini.is-all li.is-here::before { height: 13px; margin: 0; background: none; border: 2px solid var(--tl-gold); box-sizing: border-box; }
+.tl-mini__key i.is-all { height: 9px; background: none; border: 2px solid var(--tl-gold); box-sizing: border-box; }
+.tl-mini__key i.is-none { height: 7px; background: none; border: 1px dashed var(--tl-muted); box-sizing: border-box; }
+
+/* 首屏金點：桌機手機都跟在年份後面，會呼吸 */
+.ax__years a.is-now::before { content: none; }
+.ax__years a.is-now b::after { content: ""; display: inline-block; width: .4em; height: .4em; margin-left: .28em; vertical-align: .1em; border-radius: 50%; background: var(--tl-gold); }
+html.tl-anim .ax__years a.is-now b::after, html.tl-anim .ax__cap span::before { animation: tl-pulse 2.4s ease-out infinite; }
+@keyframes tl-pulse { 0% { box-shadow: 0 0 0 0 rgba(229, 163, 0, .55); } 70%, 100% { box-shadow: 0 0 0 .7em rgba(229, 163, 0, 0); } }
+
+/* 同一個例子 */
+.se-tl .tl-eg { position: relative; margin-top: clamp(22px, 2.8vw, 34px); padding: 20px 22px 22px 26px; background: var(--tl-cream); }
+.tl-eg::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--tl-text); }
+.tl-eg b { display: block; margin-bottom: 8px; font-size: .84rem; font-weight: 700; letter-spacing: .08em; color: var(--tl-muted); }
+.tl-eg p { font-size: 1.04rem; line-height: 1.8; color: var(--tl-text); }
+.tl-act--dark .tl-eg { background: rgba(255, 253, 249, .08); }
+
+/* 頁內圖下方：接到完整圖解的插畫 */
+.se-tl .tl-fig__art { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 16px clamp(20px, 3vw, 40px); align-items: center; margin-top: clamp(22px, 2.8vw, 36px); padding-top: clamp(18px, 2.2vw, 28px); border-top: 1px solid var(--tl-line); }
+.tl-fig__art img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .5s ease; }
+.tl-fig__art span { display: grid; gap: 8px; }
+.tl-fig__art small { font-size: .86rem; color: var(--tl-muted); }
+.tl-fig__art b { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.4; color: var(--tl-text); }
+.tl-fig__art i { font-style: normal; font-weight: 700; font-size: .95rem; color: var(--tl-text); text-decoration: underline; text-underline-offset: 4px; }
+.tl-fig__art:hover img, .tl-lib__list a:hover img { transform: scale(1.03); }
+.tl-lib__list img { transition: transform .5s ease; }
+.tl-lib__list a, .tl-fig__art { overflow: hidden; }
+
+/* 六個行為：同一格只標一次 */
+.tl-now__list li.is-same i { visibility: hidden; }
+
+/* 文章區：墨色底，banner 當主角 */
+.tl-more { padding: clamp(72px, 11vw, 150px) 0; }
+.tl-posts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(36px, 4.4vw, 60px) clamp(18px, 2.4vw, 32px); }
+.tl-posts li { grid-column: span 2; }
+.tl-posts li.is-lead { grid-column: span 3; }
+.se-tl .tl-posts a, .se-tl .tl-next a { display: grid; gap: 16px; align-content: start; }
+.tl-posts__img { display: block; overflow: hidden; aspect-ratio: 16 / 9; background: rgba(255, 253, 249, .08); }
+.tl-posts__img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.tl-posts a:hover img, .tl-next a:hover img { transform: scale(1.045); }
+.tl-posts__txt { display: grid; gap: 8px; }
+.tl-posts time, .tl-next time { font-family: var(--font-display); font-size: .92rem; font-variant-numeric: lining-nums; color: var(--tl-muted); }
+.tl-posts b, .tl-next b { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.05rem, 1.45vw, 1.24rem); line-height: 1.55; color: var(--tl-text); }
+.tl-posts li.is-lead b { font-size: clamp(1.3rem, 2.2vw, 1.9rem); line-height: 1.42; }
+.tl-posts__sum { font-size: .98rem; line-height: 1.75; color: var(--tl-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.tl-posts a:hover b, .tl-next a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.tl-posts li.is-bare a { padding-top: 16px; border-top: 2px solid var(--tl-line); }
+.tl-more__sub { margin: clamp(56px, 8vw, 104px) 0 clamp(22px, 3vw, 36px); padding-top: 22px; border-top: 1px solid var(--tl-line); font-size: clamp(1.3rem, 2.2vw, 1.9rem); line-height: 1.4; color: var(--tl-text); }
+.tl-next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.6vw, 48px) clamp(18px, 2.4vw, 32px); }
+.tl-next .tl-posts__img { aspect-ratio: 3 / 2; }
+.tl-next time { font-family: var(--font-sans); font-size: .86rem; letter-spacing: .08em; }
+.tl-cta { border-top: 1px solid var(--tl-line-dark); }
+
+/* 進場：只有腳本確認可以動才先藏起來 */
+html.tl-anim :is(.tl-node__when, .tl-node__body, .tl-node__quote, .tl-fig, .tl-reality__row, .ax-now li, .tl-lib__list li, .tl-posts li, .tl-next li, .tl-shrink__chart) { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+html.tl-anim :is(.tl-node__when, .tl-node__body, .tl-node__quote, .tl-fig, .tl-reality__row, .ax-now li, .tl-lib__list li, .tl-posts li, .tl-next li, .tl-shrink__chart).is-in { opacity: 1; transform: none; }
+html.tl-anim .tl-node__body.is-in { transition-delay: .12s; }
+html.tl-anim :is(.tl-posts, .tl-next, .ax-now) li:nth-child(2) { transition-delay: .08s; }
+html.tl-anim :is(.tl-posts, .tl-next, .ax-now) li:nth-child(3) { transition-delay: .16s; }
+html.tl-anim :is(.tl-posts, .ax-now) li:nth-child(4) { transition-delay: .08s; }
+html.tl-anim :is(.tl-posts, .ax-now) li:nth-child(5) { transition-delay: .16s; }
+/* 小軸的金條進場時由左長出來 */
+html.tl-anim .tl-node__when .ax-mini li.is-here::before { transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.2, .7, .2, 1) .35s; }
+html.tl-anim .tl-node__when.is-in .ax-mini li.is-here::before { transform: none; }
+/* 縮短圖的長條進場時伸出來 */
+html.tl-anim .tl-shrink__chart i { transform: scaleX(0); transform-origin: left; transition: transform .9s cubic-bezier(.2, .7, .2, 1) .2s; }
+html.tl-anim .tl-shrink__chart.is-in i { transform: none; }
+
+@media (max-width: 860px) {
+  .se-tl .tl-fig__art { grid-template-columns: minmax(0, 1fr); }
+  .tl-posts li { grid-column: span 3; }
+  .tl-posts li.is-lead { grid-column: 1 / -1; }
+  .tl-now__list li.is-same i { display: none; }
+}
+@media (max-width: 640px) {
+  .tl-posts { gap: 0; }
+  .tl-posts li, .tl-next li { grid-column: 1 / -1; }
+  .tl-posts li.is-lead { margin-bottom: 30px; }
+  .se-tl .tl-posts li:not(.is-lead) a, .se-tl .tl-next a { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 14px; align-items: center; padding: 16px 0; border-top: 1px solid var(--tl-line); }
+  .tl-posts li:not(.is-lead) b, .tl-next b { font-size: 1rem; line-height: 1.5; }
+  .tl-next { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ax__years a.is-now b::after { width: .46em; height: .46em; margin-left: .2em; }
+}
+@media (max-width: 640px) { .se-tl .tl-posts li.is-bare a { grid-template-columns: minmax(0, 1fr); } }
+/* 截圖檢查後修正 */
+@media (min-width: 861px) {
+  .tl-now__list li.is-same { border-top: 0; padding-top: 0; margin-top: -6px; }
+  .se-tl .tl-fig__art { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); }
+}
+.tl-act .tl-node:last-child { padding-bottom: 0; }
+.tl-next .tl-posts__img { aspect-ratio: 16 / 9; }
+@media (max-width: 640px) { .tl-posts__sum { -webkit-line-clamp: 5; line-clamp: 5; } }
+/* 外層原本的 overflow: hidden 會讓左欄年份黏不住；改成 clip，一樣擋橫向溢出，但左欄可以跟著右欄走 */
+main.se-tl { overflow: clip; }
+/* 往上捲時全站導覽會回來、年份列往下讓位，左欄跟著多讓一點 */
+@media (min-width: 861px) { .tl-node__when { transition: top .3s ease; } html.tl-up .tl-node__when { top: 136px; } }

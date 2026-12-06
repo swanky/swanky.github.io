@@ -20,7 +20,7 @@ breadcrumbs:
 ---
 {% assign diagrams = site.data.se_learn.diagrams | where: "status", "published" %}
 {% assign tl = site.data.se_timeline %}
-<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261206-7">
+<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261206-8">
 {% assign ax = tl.axis %}
 {% assign allnodes = tl.acts[0].nodes | concat: tl.acts[1].nodes %}
 <main id="main" class="education-page se-tl">
@@ -71,9 +71,9 @@ breadcrumbs:
           <p class="tl-node__year">{{ n.year }}</p>
           <p class="tl-node__label">{{ n.label }}</p>
           <div class="tl-mini">
-            <ol class="ax-mini{% if n.cell == 'none' %} is-none{% endif %}" aria-hidden="true">{% for c in ax.cells %}{% assign cs = c.n | append: "" %}<li class="{% if n.cell == c.n or n.cell == 'all' %}is-here{% elsif seen contains cs %}is-past{% endif %}"><span>{{ c.short }}</span></li>{% endfor %}</ol>
+            <ol class="ax-mini{% if n.cell == 'none' %} is-none{% elsif n.cell == 'all' %} is-all{% endif %}" aria-hidden="true">{% for c in ax.cells %}{% assign cs = c.n | append: "" %}<li class="{% if n.cell == c.n or n.cell == 'all' %}is-here{% elsif seen contains cs %}is-past{% endif %}"><span>{{ c.short }}</span></li>{% endfor %}</ol>
             <p><span>這一站，要解決的是</span>{{ n.stuck }}</p>
-            <small class="tl-mini__key"><i></i>這一站<i class="is-past"></i>前面走過的格</small>
+            {% assign haspast = false %}{% for c in ax.cells %}{% assign cs = c.n | append: "" %}{% if seen contains cs and n.cell != c.n %}{% assign haspast = true %}{% endif %}{% endfor %}<small class="tl-mini__key">{% if n.cell == 'all' %}<i class="is-all"></i>五格都卡，還沒有哪一格先解開{% elsif n.cell == 'none' %}<i class="is-none"></i>機器還沒進到這條軸{% else %}<i></i>這一站{% if haspast %}<i class="is-past"></i>前面走過的格{% endif %}{% endif %}</small>
           </div>
         </div>
         <div class="tl-node__body">
@@ -84,6 +84,7 @@ breadcrumbs:
             <div><dt>留下什麼做法</dt><dd>{{ n.left }}</dd></div>
             {% for pt in n.more %}<div><dt>{{ pt.h }}</dt><dd>{{ pt.p }}</dd></div>{% endfor %}
           </dl>
+          {% if n.eg %}<aside class="tl-eg"><b>{{ tl.eg_label }}</b><p>{{ n.eg }}</p></aside>{% endif %}
           <p class="tl-node__take">{% include education/kt.html t=n.take %}</p>
           {% assign nsrc = site.data.se_learn.timeline_sources | where: "y", n.year %}{% if nsrc.size > 0 %}<p class="tl-node__src">出處：{% for x in nsrc %}<a href="{{ x.url }}" target="_blank" rel="noopener">{{ x.title }}</a>{% unless forloop.last %}、{% endunless %}{% endfor %}</p>{% endif %}
         </div>
@@ -100,7 +101,8 @@ breadcrumbs:
           <p class="tl-fig__scale"><span>{{ f.scale[0] }}</span><span>{{ f.scale[1] }}</span></p>
           <ol class="tl-fig__steps">{% for st in f.steps %}<li><i>第 {{ forloop.index }} 關</i><b>{{ st.h }}</b><span>{{ st.d }}</span></li>{% endfor %}</ol>
           {% endif %}
-          <p class="tl-fig__note">{{ f.note }}{% if dg %}<a href="{{ dg.url | relative_url }}">看完整圖解與說明 →</a>{% endif %}</p>
+          <p class="tl-fig__note">{{ f.note }}</p>
+          {% if dg %}<a class="tl-fig__art" href="{{ dg.url | relative_url }}"><img src="{{ '/assets/img/se-learn/' | append: dg.slug | append: '-768.webp' | relative_url }}" alt="" width="768" height="512" loading="lazy" decoding="async"><span><small>{{ dg.topic }}</small><b>{{ dg.title }}</b><i>看完整圖解與說明 →</i></span></a>{% endif %}
         </figure>
         {% endif %}
       </article>
@@ -166,7 +168,7 @@ breadcrumbs:
         <h3><span class="kt">六個</span><span class="kt">看得見的行為</span></h3>
         <p>做到哪些事，別人一看就知道你在用先進的方式做軟體？沒有一件需要特定的工具。每一件都顧著五格裡的某一格。</p>
         <ol class="tl-now__list">
-          {% for b in tl.behaviours %}{% assign bc = ax.cells | where: "n", b.cell | first %}<li><i>顧第 {{ b.cell }} 格<span>{{ bc.name | replace: "｜", "" }}</span></i><b>{{ b.h }}</b><p>{{ b.p }}</p></li>{% endfor %}
+          {% assign prevc = 0 %}{% for b in tl.behaviours %}{% assign bc = ax.cells | where: "n", b.cell | first %}<li{% if b.cell == prevc %} class="is-same"{% endif %}>{% assign prevc = b.cell %}<i>顧第 {{ b.cell }} 格<span>{{ bc.name | replace: "｜", "" }}</span></i><b>{{ b.h }}</b><p>{{ b.p }}</p></li>{% endfor %}
         </ol>
       </div>
     </div>
@@ -186,20 +188,25 @@ breadcrumbs:
     </div>
   </section>
 
-  <section class="tl-more" data-y="" id="articles" aria-labelledby="tl-more-h">
+  <section class="tl-more tl-act--dark" data-y="" id="articles" aria-labelledby="tl-more-h">
     <div class="tl-wrap">
       <header class="tl-act__head">
+        <p class="tl-act__no">延伸閱讀</p>
         <h2 id="tl-more-h">想讀長一點的</h2>
-        <p class="tl-shrink__lead">技術專欄裡談軟體工程的文章。剛開始用 AI 寫程式的人，可以接著讀 <a href="{{ '/education/ai/learn/coding-agent-basics/' | relative_url }}">AI 寫程式上手</a>。</p>
+        <p class="tl-shrink__lead">時間軸每一站只講得了幾句。技術專欄裡談軟體工程的文章，把其中幾站攤開來寫；剛開始用 AI 寫程式的人，可以先從 <a href="{{ '/education/ai/learn/coding-agent-basics/' | relative_url }}">AI 寫程式上手</a> 讀起。</p>
       </header>
-      {%- comment -%} 收錄規則：標籤含 software-engineering。site.posts 已是新到舊。 {%- endcomment -%}
+      {%- comment -%} 收錄規則：標籤含 software-engineering。site.posts 已是新到舊。前兩篇放大用原圖，其餘用 640px 的 -card.jpg（有就用、沒有退回原圖；沒封面就只出文字）。 {%- endcomment -%}
       {% assign se_articles = '' | split: '' %}
       {% for post in site.posts %}{% if post.tags contains 'software-engineering' %}{% assign se_articles = se_articles | push: post %}{% endif %}{% endfor %}
-      <ol class="tl-more__list tl-more__list--next">
-        {% for x in tl.next %}<li><a href="{{ x.url | relative_url }}"><time>{{ x.label }}</time><b>{{ x.title }}</b></a></li>{% endfor %}
+      {% assign card_thumbs = site.static_files | where_exp: "f", "f.path contains '-card.jpg'" | map: "path" %}
+      <ol class="tl-posts">
+        {% for article in se_articles limit: 8 %}{% assign card_src = article.cover_image %}{% if article.cover_image and forloop.index > 2 %}{% assign card_thumb = card_src | replace: '.jpg', '-card.jpg' | replace: '.jpeg', '-card.jpg' | replace: '.JPG', '-card.jpg' %}{% if card_thumb != card_src and card_thumbs contains card_thumb %}{% assign card_src = card_thumb %}{% endif %}{% endif %}
+        <li class="{% if forloop.index <= 2 %}is-lead{% endif %}{% unless article.cover_image %} is-bare{% endunless %}"><a href="{{ article.url | relative_url }}">{% if article.cover_image %}<span class="tl-posts__img"><img src="{{ card_src | relative_url }}" alt="" loading="lazy" decoding="async"></span>{% endif %}<span class="tl-posts__txt"><time datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: "%Y.%m" }}</time><b>{{ article.title }}</b>{% if forloop.index <= 2 and article.description %}<span class="tl-posts__sum">{{ article.description }}</span>{% endif %}</span></a></li>
+        {% endfor %}
       </ol>
-      <ol class="tl-more__list">
-        {% for article in se_articles limit: 8 %}<li><a href="{{ article.url | relative_url }}"><time datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: "%Y.%m" }}</time><b>{{ article.title }}</b></a></li>{% endfor %}
+      <h3 class="tl-more__sub">接著學：AI 教材裡的三個單元</h3>
+      <ol class="tl-next">
+        {% for x in tl.next %}<li><a href="{{ x.url | relative_url }}">{% if x.img %}<span class="tl-posts__img"><img src="{{ x.img | relative_url }}" alt="" width="768" height="512" loading="lazy" decoding="async"></span>{% endif %}<span class="tl-posts__txt"><time>{{ x.label }}</time><b>{{ x.title }}</b></span></a></li>{% endfor %}
       </ol>
       <div class="tl-sources">
         <h3>這條時間軸怎麼來的</h3>
@@ -223,5 +230,6 @@ breadcrumbs:
   new IntersectionObserver(function(es){ var past=!es[0].isIntersecting; spy.classList.toggle('is-show', past); root.classList.toggle('tl-past-hero', past); },{rootMargin:'-80px 0px 0px 0px'}).observe(document.querySelector('.tl-hero'));
   var last=window.scrollY; window.addEventListener('scroll',function(){ var y=window.scrollY; if(Math.abs(y-last)<6) return; root.classList.toggle('tl-up', y<last); last=y; },{passive:true});
   set('1968');
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){ root.classList.add('tl-anim'); var rv=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); rv.unobserve(e.target); } }); },{rootMargin:'0px 0px -12% 0px'}); [].forEach.call(document.querySelectorAll('.tl-node__when,.tl-node__body,.tl-node__quote,.tl-fig,.tl-reality__row,.ax-now li,.tl-lib__list li,.tl-posts li,.tl-next li,.tl-shrink__chart'),function(n){ rv.observe(n); }); }
 })();
 </script>
