@@ -29,7 +29,7 @@ fig:
   caption: "圖 1：測試金字塔的三層。三層結構依據 Mike Cohn《Succeeding with Agile》（2009），經 Martin Fowler〈TestPyramid〉（2012）轉述；各層例子與圖上「原則」一句為本頁所加的整理，不是兩位作者的原話。"
 illus:
   src: /assets/img/se-learn/test-pyramid.webp
-  alt: AI 生成插畫：史旺姬把最後一塊發著金光的積木放上三層積木金字塔的頂端，底層的積木最多；戴白色笑臉大帽的老師在旁邊看
+  alt: AI 生成插畫：史旺姬把最後一塊發著金光的積木放上三層積木金字塔的頂端，底層的積木最多；戴白色笑臉大帽的老師一手按著底層的桌面，一手比向積木
   width: 1536
   height: 1024
 takeaways:

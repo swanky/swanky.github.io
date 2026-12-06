@@ -29,7 +29,7 @@ fig:
   caption: "圖 1：檢查與測試的對照。區分依 Michael Bolton〈Testing vs. Checking〉（2009）；圖中例子與「AI 可以幫忙擴大範圍」為本頁補充，不是 Bolton 原文。"
 illus:
   src: /assets/img/se-learn/checking-vs-testing.webp
-  alt: AI 生成插畫：左邊一隻機械手臂停在清單板旁，板上已經打了三個綠勾、還空著一格，右邊史旺姬拿著放大鏡往半開的木箱裡探看；戴白色笑臉大帽的老師站在中間
+  alt: AI 生成插畫：左邊一隻機械手臂停在清單板旁，板上每一格都打了綠勾，右邊史旺姬拿著放大鏡往半開的木箱裡探看；戴白色笑臉大帽的老師站在中間
   width: 1536
   height: 1024
 takeaways:
