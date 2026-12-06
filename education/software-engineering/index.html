@@ -2,7 +2,7 @@
 layout: home
 title: 軟體工程學習分享
 seo_title: 最先進的軟體工程：從 1968 到 AI agent，瓶頸一直在搬家
-description: 史旺基的軟體工程學習分享。用一條時間軸看懂最先進的軟體工程：從 1968 年的軟體危機到 AI agent，每一次進步都在回應當時最卡的那一段。免費自學，附圖解與原始出處。
+description: 史旺基的軟體工程學習分享。把一件工作拆成五格，用一條時間軸看懂最先進的軟體工程：從 1968 年的軟體危機到 AI agent，每一次進步都在回應當時最卡的那一格。免費自學，附圖解與原始出處。
 keywords: 軟體工程,最先進的軟體工程,軟體工程歷史,軟體工程時間軸,沒有銀彈,敏捷,DevOps,DORA 指標,AI agent,測試金字塔,史旺基
 permalink: /education/software-engineering/
 og_image: /assets/img/se-learn/h1-og.jpg
@@ -20,28 +20,31 @@ breadcrumbs:
 ---
 {% assign diagrams = site.data.se_learn.diagrams | where: "status", "published" %}
 {% assign tl = site.data.se_timeline %}
-<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261206-6">
+<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261206-7">
+{% assign ax = tl.axis %}
+{% assign allnodes = tl.acts[0].nodes | concat: tl.acts[1].nodes %}
 <main id="main" class="education-page se-tl">
 
   <section class="tl-hero" aria-labelledby="tl-h1">
     <div class="tl-wrap">
       <h1 id="tl-h1"><small>軟體工程學習分享｜最先進的軟體工程</small><span class="kt">瓶頸一直</span><span class="kt">在搬家</span></h1>
-      <p class="tl-hero__lead">最先進不是工具名單。從 1968 到今天，每一次進步都在回應當時最卡的那一段：先是一群人怎麼合作，後來是怎麼早點知道錯了，現在是怎麼講清楚、驗得過。</p>
+      <p class="tl-hero__lead">最先進不是工具名單。把一件工作拆成五格來看：從 1968 到今天，每一次進步，都在回應當時最卡的那一格。</p>
 
-      <nav class="tl-rails" aria-label="時間軸">
+      <nav class="ax ax--hero" aria-label="五格軸與十個年份">
+        <p class="ax__cap">{{ ax.title }}<span>金點＝現在最卡的那一格</span></p>
+        <ol class="ax__cells">
+          {% for c in ax.cells %}<li{% if c.state == 'current' %} class="is-current"{% endif %}><i>{{ c.n }}</i><b>{% include education/kt.html t=c.name %}</b>{% if c.state == 'current' %}<em>現在卡在這裡</em>{% endif %}</li>{% endfor %}
+        </ol>
         {% for act in tl.acts %}
-        {% assign a0 = act.span[0] %}{% assign aw = act.span[1] | minus: a0 %}
-        <div class="tl-rail tl-rail--{{ act.id }}">
-          <p class="tl-rail__name"><b>第{{ act.ord }}幕</b>{{ act.kicker }}</p>
-          <ol class="tl-rail__track">
-            {% for n in act.nodes %}
-            {% assign pos = n.year | minus: a0 | times: 1000 | divided_by: aw | divided_by: 10.0 %}
-            <li style="--x: {{ pos }}%"><a href="#y{{ n.year }}" data-y="{{ n.year }}"><span class="tl-rail__year">{{ n.year }}</span><span class="tl-rail__label">{{ n.label }}</span></a></li>
-            {% endfor %}
+        <div class="ax__row">
+          <p class="ax__rowname"><b>第{{ act.ord }}幕</b>{{ act.years }}</p>
+          {% for n in act.nodes %}{% if n.cell == 'all' %}<a class="ax__span ax__span--all" href="#y{{ n.year }}" data-y="{{ n.year }}"><b>{{ n.year }}</b><span>{{ n.label }}：整條都卡</span></a>{% elsif n.cell == 'none' %}<a class="ax__span ax__span--none" href="#y{{ n.year }}" data-y="{{ n.year }}"><b>{{ n.year }}</b><span>{{ n.label }}：{{ n.stuck }}</span></a>{% endif %}{% endfor %}
+          <ol class="ax__years">
+            {% for c in ax.cells %}<li>{% for n in act.nodes %}{% if n.cell == c.n %}<a href="#y{{ n.year }}" data-y="{{ n.year }}"{% if n.now %} class="is-now"{% endif %}><b>{{ n.year }}</b><span>{{ n.label }}</span></a>{% endif %}{% endfor %}{% if act.gap_cell == c.n %}<em>這一幕<br>沒人停過</em>{% endif %}</li>{% endfor %}
           </ol>
         </div>
-        {% if forloop.first %}<div class="tl-zoom" aria-hidden="true"><svg viewBox="0 0 1000 64" preserveAspectRatio="none"><polygon points="839,0 968,0 1000,64 0,64"/><path d="M839 0 L0 64 M968 0 L1000 64"/></svg><span><b>第二幕</b>AI 進場：最後八年，放大來看</span></div>{% endif %}
         {% endfor %}
+        <p class="ax__note">{{ ax.note }}</p>
       </nav>
     </div>
   </section>
@@ -50,11 +53,9 @@ breadcrumbs:
     <div class="tl-wrap"><ol>{% for act in tl.acts %}<li class="tl-spy__act">第{{ act.ord }}幕</li>{% for n in act.nodes %}<li><a href="#y{{ n.year }}" data-y="{{ n.year }}"><b>{{ n.year }}</b></a></li>{% endfor %}{% endfor %}<li class="tl-spy__act">現在</li><li><a href="#now" data-y="now"><b>卡在哪</b></a></li></ol></div>
   </nav>
 
-  {% assign allnodes = tl.acts[0].nodes | concat: tl.acts[1].nodes %}
   {% for act in tl.acts %}
   <section class="tl-act{% if act.dark %} tl-act--dark{% endif %}" id="{{ act.id }}">
     <div class="tl-wrap">
-      {% assign a0 = act.span[0] %}{% assign aw = act.span[1] | minus: a0 %}
       <header class="tl-act__head{% if forloop.first %} tl-act__head--fig{% endif %}" data-y="{{ act.nodes.first.year }}">
         <div>
           <p class="tl-act__no">第{{ act.ord }}幕<span>{{ act.kicker }}</span></p>
@@ -63,54 +64,66 @@ breadcrumbs:
         {% if forloop.first %}<img src="{{ '/assets/img/se-learn/h1.webp' | relative_url }}" srcset="{{ '/assets/img/se-learn/h1-768.webp' | relative_url }} 768w, {{ '/assets/img/se-learn/h1.webp' | relative_url }} 1536w" sizes="(max-width: 860px) 92vw, 640px" width="1536" height="1024" alt="{{ site.data.se_learn.hero.alt }}" decoding="async">{% endif %}
       </header>
       {% for n in act.nodes %}
+      {% assign seen = "" %}{% assign reached = false %}
+      {% for m in allnodes %}{% if m.year == n.year %}{% assign reached = true %}{% endif %}{% unless reached %}{% assign seen = seen | append: m.cell | append: "," %}{% endunless %}{% endfor %}
       <article class="tl-node" id="y{{ n.year }}" data-y="{{ n.year }}">
         <div class="tl-node__when">
           <p class="tl-node__year">{{ n.year }}</p>
           <p class="tl-node__label">{{ n.label }}</p>
           <div class="tl-mini">
-            <ol aria-hidden="true">{% for m in act.nodes %}{% assign mp = m.year | minus: a0 | times: 1000 | divided_by: aw | divided_by: 10.0 %}<li style="--x: {{ mp }}%" class="{% if m.year == n.year %}is-here{% elsif m.year < n.year %}is-past{% endif %}"></li>{% endfor %}</ol>
-            <p><span>這一年，最卡的是</span>{{ n.stuck }}</p>
+            <ol class="ax-mini{% if n.cell == 'none' %} is-none{% endif %}" aria-hidden="true">{% for c in ax.cells %}{% assign cs = c.n | append: "" %}<li class="{% if n.cell == c.n or n.cell == 'all' %}is-here{% elsif seen contains cs %}is-past{% endif %}"><span>{{ c.short }}</span></li>{% endfor %}</ol>
+            <p><span>這一站，要解決的是</span>{{ n.stuck }}</p>
+            <small class="tl-mini__key"><i></i>這一站<i class="is-past"></i>前面走過的格</small>
           </div>
         </div>
         <div class="tl-node__body">
           <h3>{% include education/kt.html t=n.title %}</h3>
           <dl>
-            {% for pt in n.points %}<div><dt>{{ pt.h }}</dt><dd>{{ pt.p }}</dd></div>{% endfor %}
+            <div><dt>之前卡在哪</dt><dd>{{ n.before }}</dd></div>
+            <div><dt>那一年出現什麼</dt><dd>{{ n.what }}</dd></div>
+            <div><dt>留下什麼做法</dt><dd>{{ n.left }}</dd></div>
+            {% for pt in n.more %}<div><dt>{{ pt.h }}</dt><dd>{{ pt.p }}</dd></div>{% endfor %}
           </dl>
           <p class="tl-node__take">{% include education/kt.html t=n.take %}</p>
           {% assign nsrc = site.data.se_learn.timeline_sources | where: "y", n.year %}{% if nsrc.size > 0 %}<p class="tl-node__src">出處：{% for x in nsrc %}<a href="{{ x.url }}" target="_blank" rel="noopener">{{ x.title }}</a>{% unless forloop.last %}、{% endunless %}{% endfor %}</p>{% endif %}
         </div>
-        {% if n.quote %}<blockquote class="tl-node__quote"><p lang="en">{{ n.quote.text }}</p><footer>{{ n.quote.by }}</footer></blockquote>{% endif %}
-        {% if n.roles %}
-        <figure class="tl-roles">
-          <figcaption>{{ n.roles.title }}</figcaption>
-          <ol>{% for c in n.roles.cells %}<li{% if c.busy %} class="is-busy"{% endif %}><span>{{ c.stage }}</span><b>{{ c.who }}</b>{% if c.busy %}<i>最忙</i>{% endif %}</li>{% endfor %}</ol>
-          <p>{{ n.roles.note }}</p>
+        {% if n.quote %}<blockquote class="tl-node__quote"><p lang="en">{{ n.quote.text }}</p>{% if n.quote.zh %}<p class="tl-node__quotezh">{{ n.quote.zh }}</p>{% endif %}<footer>{{ n.quote.by }}</footer></blockquote>{% endif %}
+        {% if n.fig %}{% assign f = tl.figs[n.fig] %}{% assign dg = diagrams | where: "slug", n.diagram | first %}
+        <figure class="tl-fig tl-fig--{{ f.kind }}">
+          <figcaption class="tl-fig__h">{{ f.title }}</figcaption>
+          {% if f.kind == 'cols' %}
+          <div class="tl-fig__cols">{% for c in f.cols %}<section><h4>{{ c.h }}</h4><p>{{ c.sub }}</p><ul>{% for it in c.items %}<li>{{ it }}</li>{% endfor %}</ul>{% if c.mark %}<p class="tl-fig__mark">{{ c.mark }}</p>{% endif %}</section>{% endfor %}</div>
+          {% if f.foot %}<p class="tl-fig__foot">{{ f.foot }}</p>{% endif %}
+          {% elsif f.kind == 'stack' %}
+          <ol class="tl-fig__stack">{% for l in f.layers %}<li style="--w: {{ l.w }}%"><div><b>{{ l.h }}</b><span>{{ l.d }}</span></div><i>{{ l.m }}</i></li>{% endfor %}</ol>
+          {% elsif f.kind == 'steps' %}
+          <p class="tl-fig__scale"><span>{{ f.scale[0] }}</span><span>{{ f.scale[1] }}</span></p>
+          <ol class="tl-fig__steps">{% for st in f.steps %}<li><i>第 {{ forloop.index }} 關</i><b>{{ st.h }}</b><span>{{ st.d }}</span></li>{% endfor %}</ol>
+          {% endif %}
+          <p class="tl-fig__note">{{ f.note }}{% if dg %}<a href="{{ dg.url | relative_url }}">看完整圖解與說明 →</a>{% endif %}</p>
         </figure>
         {% endif %}
-        {% if n.diagram %}{% assign dg = diagrams | where: "slug", n.diagram | first %}{% if dg %}
-        <a class="tl-node__fig" href="{{ dg.url | relative_url }}">
-          <picture><source media="(max-width: 640px)" srcset="{{ '/assets/img/se-learn/' | append: dg.slug | append: '-m.svg' | relative_url }}"><img src="{{ '/assets/img/se-learn/' | append: dg.slug | append: '.svg' | relative_url }}" alt="圖解：{{ dg.title }}" loading="lazy" decoding="async"></picture>
-          <span><b>圖解｜{{ dg.title }}</b><i>看完整說明 →</i></span>
-        </a>
-        {% endif %}{% endif %}
       </article>
       {% endfor %}
     </div>
   </section>
 
   {% if forloop.first %}
-  <section class="tl-shrink" data-y="" aria-labelledby="tl-shrink-h">
+  <section class="tl-shrink" data-y="" aria-labelledby="tl-gap-h">
     <div class="tl-wrap">
       <header class="tl-act__head">
-        <h2 id="tl-shrink-h"><span class="kt">五十年，</span><span class="kt">一直在縮短的</span><span class="kt">是同一段時間</span></h2>
-        <p class="tl-shrink__lead">{{ tl.shrink.lead }}</p>
+        <p class="tl-act__no">過場</p>
+        <h2 id="tl-gap-h">{% include education/kt.html t=tl.gap.title %}</h2>
+        <p class="tl-shrink__lead">{{ tl.gap.p }}</p>
       </header>
+      <ol class="ax-mini ax-mini--wide" aria-label="第一幕停過的格子">{% for c in ax.cells %}<li class="{% if tl.acts[0].gap_cell == c.n %}is-gap{% else %}is-past{% endif %}"><span>{{ c.short }}</span><b>{% for n in tl.acts[0].nodes %}{% if n.cell == c.n %}{{ n.year }}{% endif %}{% endfor %}{% if tl.acts[0].gap_cell == c.n %}沒人停過{% endif %}</b></li>{% endfor %}</ol>
+      <p class="ax__note ax__note--ink">{{ ax.note }}</p>
       <figure class="tl-shrink__chart">
+        <figcaption class="tl-fig__h">{{ tl.shrink.title }}<span>{{ tl.shrink.lead }}</span></figcaption>
         <ol>
           {% for s in tl.shrink.steps %}<li style="--w: {{ s.w }}%"><b>{{ s.t }}</b><div><i></i><span>{{ s.d }}</span></div></li>{% endfor %}
         </ol>
-        <figcaption>{{ tl.shrink.note }}</figcaption>
+        <p class="tl-shrink__chartnote">{{ tl.shrink.note }}</p>
       </figure>
       <p class="tl-shrink__take">{% include education/kt.html t=tl.shrink.take %}</p>
     </div>
@@ -137,19 +150,24 @@ breadcrumbs:
     <div class="tl-wrap">
       <header class="tl-act__head">
         <p class="tl-act__no">現在</p>
-        <h2 id="tl-now-h"><span class="kt">現在卡的地方，</span><span class="kt">已經離「寫程式」</span><span class="kt">很遠</span></h2>
+        <h2 id="tl-now-h"><span class="kt">金點回到</span><span class="kt">「知道對不對」</span><br><span class="kt">下一站是</span><span class="kt">「送上線」</span></h2>
       </header>
-      <ol class="tl-now__track">
-        {% assign passed = false %}{% for s in tl.now %}<li class="{% if s.current %}is-current{% assign passed = true %}{% elsif passed %}is-next{% else %}is-past{% endif %}"><i>{% if s.current %}多數團隊現在卡在這裡{% elsif passed %}下一站{% else %}已經搬走{% endif %}</i><b>{{ s.stuck }}</b><span>{{ s.made }}</span></li>{% endfor %}
+      <ol class="ax-now">
+        {% for c in ax.cells %}<li class="{% if c.state %}is-{{ c.state }}{% endif %}"><i>{% if c.state == 'current' %}多數團隊現在卡在這裡{% elsif c.state == 'next' %}下一站{% else %}第 {{ c.n }} 格{% endif %}</i><b>{{ c.name | replace: "｜", "" }}</b><em><span>現在由誰做</span>{{ c.who }}</em><p>{{ c.now }}</p><p class="ax-now__do"><span>明天可以做的一件事</span>{{ c.do }}</p></li>{% endfor %}
       </ol>
+      <p class="ax__note">「現在由誰做」是示意，不是量測數據。{{ ax.note }}</p>
+      <div class="tl-quiz">
+        <h3><span class="kt">考考自己：</span><span class="kt">這是卡在哪一格？</span></h3>
+        <ol>
+          {% for z in tl.quiz %}{% assign zc = ax.cells | where: "n", z.cell | first %}<li><p>{{ z.q }}</p><details><summary>看答案</summary><p><b>第 {{ z.cell }} 格｜{{ zc.name | replace: "｜", "" }}</b>{{ z.a }}</p></details></li>{% endfor %}
+        </ol>
+      </div>
       <div class="tl-now__do">
         <h3><span class="kt">六個</span><span class="kt">看得見的行為</span></h3>
-        <p>做到哪些事，別人一看就知道你在用先進的方式做軟體？沒有一件需要特定的工具。</p>
-        <div class="tl-now__groups">
-          {% for g in tl.behaviours %}
-          <section><h4>管「{{ g.group }}」</h4><div class="tl-now__items">{% for b in g.items %}<p><b>{{ b.h }}</b><span>{{ b.p }}</span></p>{% endfor %}</div></section>
-          {% endfor %}
-        </div>
+        <p>做到哪些事，別人一看就知道你在用先進的方式做軟體？沒有一件需要特定的工具。每一件都顧著五格裡的某一格。</p>
+        <ol class="tl-now__list">
+          {% for b in tl.behaviours %}{% assign bc = ax.cells | where: "n", b.cell | first %}<li><i>顧第 {{ b.cell }} 格<span>{{ bc.name | replace: "｜", "" }}</span></i><b>{{ b.h }}</b><p>{{ b.p }}</p></li>{% endfor %}
+        </ol>
       </div>
     </div>
   </section>
