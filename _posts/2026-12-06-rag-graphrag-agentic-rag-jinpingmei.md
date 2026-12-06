@@ -76,6 +76,23 @@ RAG（Retrieval-Augmented Generation，檢索增強生成）的意思是：模�
   <figcaption>自製圖解，做法依 ByteByteGo EP235 整理，「擅長」一列對應本文三道實測題。<a href="https://blog.bytebytego.com/p/ep235-classic-rag-graphrag-and-agentic">[1]</a></figcaption>
 </figure>
 
+把三條流程攤開來看，差別更清楚。下面這張圖依 ByteByteGo 的原圖重畫，文字改寫成中文：[[1]](https://blog.bytebytego.com/p/ep235-classic-rag-graphrag-and-agentic)
+
+<figure>
+  <a href="{{ '/assets/img/technical/rag-graphrag-agentic-rag-jinpingmei/three-rag-flow.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="rag-jinpingmei" data-type="image">
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/rag-graphrag-agentic-rag-jinpingmei/three-rag-flow-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/rag-graphrag-agentic-rag-jinpingmei/three-rag-flow.svg' | relative_url }}" alt="三種 RAG 的流程對照：Classic RAG 事先把文件切成小段、轉成向量存進索引，提問後搜尋一次、把最像的幾段組進提示詞交給模型回答；GraphRAG 事先把知識來源整理成節點與關係存進圖資料庫，提問後沿著圖找出相關的節點、關係或子圖，轉成上下文再回答；Agentic RAG 由規劃 agent 挑工具去找，取回結果後檢查夠不夠，不夠就改寫再查，夠了才彙整回答" width="760" height="780"></picture>
+  </a>
+  <figcaption>自製圖解，依 ByteByteGo EP235 的流程圖重新繪製。虛線框是事先建好的資料，虛線箭頭是資料供檢索使用，或 agent 回頭再查。<a href="https://blog.bytebytego.com/p/ep235-classic-rag-graphrag-and-agentic">[1]</a></figcaption>
+</figure>
+
+每一欄先看最上面那一塊，再照編號往下讀：
+
+- **Classic RAG**：事先把文件切成小段，每一段轉成一串數字（向量），存進向量索引。使用者提問後，系統到索引裡找出最像的幾段，連同問題一起放進提示詞，模型照著這些段落回答。從頭到尾只找一次。
+- **GraphRAG**：事先整理的是「有哪些人事物」和「誰跟誰有什麼關係」，存進圖資料庫。問題進來後，檢索器在圖上找出相關的節點、關係，或一小塊連在一起的子圖，轉成模型讀得懂的文字，再交給模型回答。
+- **Agentic RAG**：多了一位會規劃的 agent。它依任務挑工具去找，可以是向量資料庫、文件、關係圖、網路搜尋，或其他外部工具；找回來先檢查夠不夠回答，不夠就改寫搜尋條件再找一次，夠了才彙整成答案。圖上那條繞回去的虛線，就是它跟前兩種最大的不同。
+
+三欄放在一起看，前兩種差在事先把資料整理成什麼，第三種差在找完之後有沒有回頭檢查。
+
 GraphRAG 這個名字最常指 Microsoft Research 2024 年的做法：先讓模型讀完所有文件，抽出人物、組織、事件和它們的關係，建成知識圖譜，再分群做摘要。[[3]](https://arxiv.org/abs/2404.16130) 官方文件講得很直接：一般的 RAG 很難把散在各處、靠共同屬性連起來的資訊串起來（原文說 connect the dots），也很難回答需要綜觀整份資料的問題。[[4]](https://microsoft.github.io/graphrag/)
 
 Agentic RAG 則是把檢索放進 agent 的迴圈：規劃、檢索、檢查結果、不夠就改寫問題或換工具再查。2025 年的一篇綜述把它整理成一整個家族，共同點是檢索不再是一次性的動作。[[5]](https://arxiv.org/abs/2501.09136)
