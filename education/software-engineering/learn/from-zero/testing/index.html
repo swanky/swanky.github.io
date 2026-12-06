@@ -1,0 +1,317 @@
+---
+og_image: /assets/img/se-learn/h1-og.jpg
+og_image_width: 1200
+og_image_height: 630
+layout: ai-learn-chapter
+title: 知道對不對：錯誤從哪裡來，怎麼抓
+seo_title: bug 從哪裡來？自動測試、建置、持續整合白話入門｜軟體工程從零開始第四幕
+description: 完全沒碰過程式也看得懂。用一個 30 人課程的報名頁，看懂 bug 是怎麼跑出來的、自己點一遍為什麼不夠、自動測試在做什麼、為什麼每次修改都要整套重跑，以及測試全過還不知道的兩件事。
+keywords: bug是什麼,軟體測試,自動測試,持續整合,建置,回歸,測試金字塔,軟體工程入門,非本科,零基礎,史旺基
+permalink: /education/software-engineering/learn/from-zero/testing/
+nav_active: education
+use_ai_learn: true
+ai_module: from-zero
+ai_chapter: testing
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: 軟體工程學習分享
+    url: /education/software-engineering/
+  - name: 從零開始：一個報名頁是怎麼做出來的
+    url: /education/software-engineering/learn/from-zero/
+  - name: 知道對不對：錯誤從哪裡來，怎麼抓
+    url: /education/software-engineering/learn/from-zero/testing/
+lead: 報名頁寫好了，史旺姬自己點了一遍，看到「報名成功」。老師只問了一句：「那第 31 個人呢？」這一幕講錯誤是怎麼跑進程式的，以及怎麼在訪客遇到之前把它抓出來。
+question: 我自己試過一遍沒問題，為什麼還不能說它是對的？
+hero_map: 3
+outro: 第四幕到這裡：bug 多半是電腦照做了，只是寫下的跟心裡想的不一樣；把檢查寫成自動測試，每次修改都整套重跑，合併時自動建置、自動測試，壞了當天就知道。下一幕要回答一個常讓人困惑的問題：史旺姬電腦上改好了，為什麼訪客看到的還是舊的？
+takeaways:
+  - bug 是程式照著寫的做，結果卻不是你要的。常見來源有四種：少寫一步、想錯了、各自對但合起來錯、換個裝置就出事。
+  - 自己點一遍只證明你點過的那條路走得通，而且每改一次就要重點一遍。
+  - 測試是拿已經知道答案的例子去試程式；寫成程式讓電腦自己跑、自己比對的，叫自動測試。
+  - 改了新的、弄壞舊的叫回歸，所以每次修改都要整套重跑。持續整合讓每次合併都自動建置、自動跑全部測試。
+  - 測試全過，代表你想到的例子都對；沒想到的情況和好不好用，還是要靠人去找。
+chapter_css: true
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "from-zero" | first %}
+
+<section id="bug" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-bug" aria-hidden="true"></i>錯誤是什麼</span>
+      <h2>bug：電腦照著做了，結果卻不是你要的</h2>
+    </div>
+    <div class="ae-prose">
+      <p>{% include ai-learn/chref.html module=mod slug="what-is-software" label="第一幕" anchor="program" %}講過，電腦只照字面做。所以程式出錯的時候，電腦多半好好的。它很認真地照著寫下來的指示做了，只是寫下來的跟你心裡想的不一樣。</p>
+      <p>這種情況有個名字，叫 <b>bug</b>（程式錯誤）：程式照著寫的做，結果卻不是你要的。在報名頁這件事裡，bug 大多從下面四個地方來。</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-card" data-c="history"><div class="ae-card__icon"><i class="bi bi-pencil-square" aria-hidden="true"></i></div><h3>少寫一步</h3><p>收下報名之後，忘了寫「人數加 1」。名單一直變長，畫面上卻永遠顯示「已報名 27 人」，第 31 個人當然也擋不住。（這個示意裡，人數是另外記的一個數字，不是每次去數名單；畫面上的「還剩幾個」也是用它算的。）</p></div>
+      <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-signpost-split" aria-hidden="true"></i></div><h3>想錯了</h3><p>規則該寫「人數小於 30 才收」，乙寫成「小於等於 30 才收」。只差兩個字，第 31 個人就報得進來。下面有畫面對照。</p></div>
+      <div class="ae-card" data-c="mcp"><div class="ae-card__icon"><i class="bi bi-people" aria-hidden="true"></i></div><h3>各自對，合起來錯</h3><p>甲的畫面把填的內容標成「信箱」送出去，乙的規則等的是「電子信箱」。兩個人各自都沒寫錯，接在一起，乙那邊就收不到任何人的信箱。</p></div>
+      <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-phone" aria-hidden="true"></i></div><h3>換個裝置就出事</h3><p>史旺姬在自己電腦上看，一切正常。換到別人的手機上，螢幕比較窄，版面跑掉，送出按鈕被擠到畫面外面。</p></div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>四種裡面，「想錯了」最難用眼睛看出來。下面兩個畫面是同一個時刻：已經報名 30 人，第 31 個人按下送出。左邊是乙寫成「小於等於 30」的版本，右邊是該有的樣子。</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div>
+        <p class="fz-cap">寫成「小於等於 30 才收」<small>錯的版本</small></p>
+        <div class="fz-mock" role="img" aria-label="錯誤版本的報名頁：已報名 30 人時，第 31 個人送出後，畫面顯示報名成功，人數變成 31 人。">
+          <div class="fz-mock__bar"><i></i><i></i><i></i><span>第 31 個人看到的</span></div>
+          <div class="fz-mock__body">
+            <p class="fz-mock__title">月底的入門課</p>
+            <p class="fz-mock__seats">名額 30 人，已報名 <b>31</b> 人</p>
+            <p class="fz-mock__msg fz-mock__msg--ok">報名成功！</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="fz-cap">寫成「小於 30 才收」<small>對的版本</small></p>
+        <div class="fz-mock" role="img" aria-label="正確版本的報名頁：已報名 30 人時，第 31 個人送出後，畫面顯示已額滿，人數維持 30 人。">
+          <div class="fz-mock__bar"><i></i><i></i><i></i><span>第 31 個人看到的</span></div>
+          <div class="fz-mock__body">
+            <p class="fz-mock__title">月底的入門課</p>
+            <p class="fz-mock__seats">名額 30 人，已報名 <b>30</b> 人</p>
+            <p class="fz-mock__msg fz-mock__msg--no">已額滿</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>已報名 27、28、29 人的時候，兩種寫法的結果完全一樣。只有人數剛好卡在 30 的那一下，差別才會露出來。這種卡在邊界上的地方，最容易藏 bug。</p>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：這是四種來源裡的哪一種？</div>
+      <details class="ae-reveal"><summary>主辦人用平板開報名頁，看不到送出按鈕</summary><div><b>換個裝置就出事。</b>程式在史旺姬的電腦上沒問題，換了螢幕大小就出事。寫的人很難想到每一種裝置。</div></details>
+      <details class="ae-reveal"><summary>報名成功的人都沒收到確認信，丙說他那邊拿到的信箱全是空的</summary><div><b>各自對，合起來錯。</b>丙寄信的程式沒問題，是前面傳過來的欄位名稱對不上，信箱一路都是空的。</div></details>
+      <details class="ae-reveal"><summary>名單上有 34 個人，畫面上卻一直寫「已報名 27 人」</summary><div><b>少寫一步。</b>收下報名時沒有把人數加 1，所以人數停在 27，名額的檢查也一直以為還有位子。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>bug 多半是電腦照做了，只是寫下的跟心裡想的不一樣。</p>
+    <p class="ae-source">例子為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="by-hand" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-list-check" aria-hidden="true"></i>自己試一遍</span>
+      <h2>「我點過一遍沒問題」，為什麼還不夠</h2>
+    </div>
+    <div class="ae-prose">
+      <p>史旺姬寫好第一版，打開頁面，填上自己的名字和信箱，按下送出，看到「報名成功」。她很開心：「可以了！」老師問：「那第 31 個人呢？漏填姓名的人呢？」</p>
+      <p>自己點一遍有兩個問題。第一，人只會試自己想到的情況。史旺姬試的是最順的那一條路：欄位都填好、名額還很多。出錯的地方往往在她沒想到的那幾條路上。</p>
+      <p>第二，每改一次就要重點一遍。今天點過沒問題，明天乙改了名額規則，昨天點過的那些都可能受影響。第二幕寫好的驗收條件，就是現成的清單。下面先拿其中七種情況來看：</p>
+    </div>
+    <p class="edu-table-hint">表格可以左右滑動。</p>
+    <div class="edu-table-wrap">
+      <table class="edu-table">
+        <thead><tr><th scope="col">試什麼</th><th scope="col">預期看到什麼</th></tr></thead>
+        <tbody>
+          <tr><td><b>正常報名</b>：姓名、信箱都填好</td><td>顯示「報名成功」，人數加 1。</td></tr>
+          <tr><td><b>漏填姓名</b></td><td>擋下來，提醒要填姓名；這筆不收，人數不變。</td></tr>
+          <tr><td><b>電話留白</b></td><td>照樣報名成功，因為電話可以不填。</td></tr>
+          <tr><td><b>重複信箱</b>：用已經報過的信箱再報一次</td><td>擋下來，提醒這個信箱報過了；人數不變。</td></tr>
+          <tr><td><b>第 30 人</b>：已報名 29 人時再來一位</td><td>報名成功，人數變 30。</td></tr>
+          <tr><td><b>第 31 人</b>：已報名 30 人時再來一位</td><td>顯示「已額滿」，人數還是 30。</td></tr>
+          <tr><td><b>兩人同時搶最後一席</b>：已報名 29 人，兩個人幾乎同時按送出</td><td>先送出的那一位報名成功；另一位看到「已額滿」；人數停在 30。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>每一列都要填一次表單、按一次、看一次結果。第 31 人那一列，還得先湊滿 30 筆報名才試得到。最後一列一個人根本點不出來，要兩個人同時按。</p>
+      <p>報名頁每改一次，就要把整張表從頭點一遍。點到第三次，人就會開始想「這次改的是名額，姓名那幾列應該不用再試了吧」，然後跳過。bug 常常就藏在被跳過的那一列。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>自己點一遍，只證明你點過的那條路走得通。</p>
+  </div>
+</section>
+
+<section id="auto-test" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-terminal" aria-hidden="true"></i>把檢查寫成程式</span>
+      <h2>讓電腦自己試、自己對答案</h2>
+    </div>
+    <div class="ae-prose">
+      <p>上一節那張表，其實就是一份測試的草稿。<b>測試</b>是拿已經知道答案的例子去試程式，看結果對不對。「已報名 30 人，再來一位，應該顯示已額滿」就是一個例子，它的答案在試之前就知道了。</p>
+      <p>那張表交給人點，又慢又容易跳過。可以換個做法：把這些例子也寫成程式，讓電腦自己跑、自己比對結果。這叫<b>自動測試</b>。寫一次之後，每次要檢查，打一行字叫電腦開始（這一行字叫指令），電腦就把整張表從頭跑完。</p>
+      <p>下面是三個自動測試的樣子。為了好讀用了中文，真的測試也是程式碼，但結構就是這樣：</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:3">
+      <div>
+        <p class="ae-copybox"><span class="ae-copybox__label">測試：還有名額（示意）</span>準備：已報名 29 人
+動作：再來一位報名
+應該：報名成功
+　　　人數變 30</p>
+      </div>
+      <div>
+        <p class="ae-copybox"><span class="ae-copybox__label">測試：剛好額滿（示意）</span>準備：已報名 30 人
+動作：再來一位報名
+應該：顯示「已額滿」
+　　　人數還是 30</p>
+      </div>
+      <div>
+        <p class="ae-copybox"><span class="ae-copybox__label">測試：電話可以不填（示意）</span>準備：已報名 27 人
+動作：填姓名和信箱
+　　　電話留白
+應該：報名成功
+　　　人數變 28</p>
+      </div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>每個測試都是同樣三段：先把情況準備好，做一個動作，再寫下應該看到什麼。電腦跑的時候，會把「應該」和「實際」一條一條比對。「準備：已報名 30 人」這種事，人要報 30 次，電腦一下就準備好了。</p>
+      <p>下面是跑完之後的結果示意。那天乙的名額規則還是寫成「小於等於 30」：</p>
+    </div>
+    <div class="fz-run" role="img" aria-label="自動測試結果示意：正常報名、漏填姓名、電話留白、重複信箱、第 30 人五條通過；第 31 人應該額滿這一條沒過，預期顯示已額滿、人數還是 30，實際顯示報名成功、人數變成 31。">
+      <div class="fz-run__bar"><span>自動測試結果（示意）</span><span>名額規則：小於等於 30</span></div>
+      <ul>
+        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>正常報名，顯示報名成功</span></li>
+        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>漏填姓名，被擋下來</span></li>
+        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>電話留白，照樣報名成功</span></li>
+        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>重複信箱，被擋下來</span></li>
+        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>第 30 人，報名成功</span></li>
+        <li class="is-fail"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><span>第 31 人，應該顯示已額滿</span><span class="fz-run__detail"><b>預期：</b>顯示「已額滿」，人數還是 30。<br><b>實際：</b>顯示「報名成功」，人數變成 31。</span></li>
+      </ul>
+      <p class="fz-run__sum">5 條通過，1 條沒過</p>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>沒過的那一條直接寫出預期什麼、實際得到什麼。乙一看就知道要去檢查名額那一行。這一切都發生在任何訪客報名之前。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>自動測試把「我覺得沒問題」換成一份每次都一樣的檢查，由電腦來跑。</p>
+  </div>
+</section>
+
+<section id="rerun" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i>改 A 壞 B</span>
+      <h2>為什麼每次修改，都要整套重跑</h2>
+    </div>
+    <div class="ae-prose">
+      <p>過了幾天，輪到做第二幕就定好的那一條：有人取消時通知主辦人。信由丙負責寄；乙要改的是名額規則那一段，讓它在有人取消時叫寄信的程式去通知。新功能他自己試過，取消一筆，主辦人就收到通知，可以用。</p>
+      <p>問題是，他改的時候順手整理了檢查欄位的那幾行，結果電話變成非填不可。沒有人想到要去試電話，因為這次改的是名額。</p>
+      <p>這種改了新的、弄壞舊的情況，叫<b>回歸</b>：原本好好的功能，因為別處的修改而壞掉。還好乙改完之後，把整套自動測試重跑了一次：</p>
+    </div>
+    <div class="fz-run" role="img" aria-label="加了取消通知之後重跑的結果示意：電話留白這一條沒過，預期照樣報名成功，實際顯示請填寫電話、這筆沒收；其餘六條通過，包括新加的取消時通知主辦人。">
+      <div class="fz-run__bar"><span>加了取消通知之後重跑（示意）</span></div>
+      <ul>
+        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>正常報名，顯示報名成功</span></li>
+        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>漏填姓名，被擋下來</span></li>
+        <li class="is-fail"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><span>電話留白，應該照樣報名成功</span><span class="fz-run__detail"><b>預期：</b>報名成功，人數加 1。<br><b>實際：</b>顯示「請填寫電話」，這筆沒收。</span></li>
+        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>重複信箱，被擋下來</span></li>
+        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>第 30 人，報名成功</span></li>
+        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>第 31 人，顯示已額滿</span></li>
+        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>有人取消，通知主辦人（這次新加的）</span></li>
+      </ul>
+      <p class="fz-run__sum">6 條通過，1 條沒過</p>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>如果乙只試了新功能，這個 bug 會一路跟著上線，直到有訪客因為不想留電話而報不了名。整套重跑，他在自己的電腦上就看到了。</p>
+      <p>所以規矩很簡單：每次修改，不管改的是哪裡，整套測試全部重跑。人工點的話，這件事累到沒人做得到；自動測試多跑幾條，只是多等一下。這也是測試值得寫成程式的主要理由。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>改哪裡都一樣，整套重跑。</p>
+  </div>
+</section>
+
+<section id="build" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-diagram-3" aria-hidden="true"></i>合在一起才算數</span>
+      <h2>每個人的修改一併回去，就自動組起來、自動測一遍</h2>
+    </div>
+    <div class="ae-prose">
+      <p>到這裡都是乙在自己的電腦上跑測試。可是報名頁是三個人一起做的。{% include ai-learn/chref.html module=mod slug="writing-code" label="第三幕" %}講過，每個人先在自己的分支上改，改好再合併回大家共用的那一份。甲、乙、丙各自的測試都過了，合在一起還是可能出事，就像前面「信箱」和「電子信箱」那個例子。</p>
+      <p>要知道合起來能不能用，得先把大家的程式碼湊成一個真的能跑的報名頁。程式碼是分散在好幾個檔案裡的文字，要先把它們整理、接在一起，電腦才能當成一個報名頁來執行。這一步叫<b>建置</b>：把大家寫的程式碼整理、組裝成可以實際執行的成品。</p>
+      <p>有了建置，再往前一步，就是<b>持續整合</b>（continuous integration）：每個人的修改頻繁併回共用的那一份，每次併入都自動建置、自動跑全部測試。誰的修改讓測試沒過，當天就知道，而且知道是哪一次修改。</p>
+    </div>
+    <ol class="fz-flow" aria-label="一次合併之後自動發生的五個步驟">
+      <li><b>甲</b><span>把改好的報名表畫面，合併回大家共用的那一份。</span></li>
+      <li><b>自動建置</b><span>把甲、乙、丙的程式碼組裝成一個能跑的報名頁。</span></li>
+      <li><b>自動測試</b><span>全部測試跑一遍，連乙和丙寫的那些也一起跑。</span></li>
+      <li><b>通知</b><span>有一條沒過：「通知信寄得出去」。系統告訴甲，是他這次的修改造成的。</span></li>
+      <li><b>甲</b><span>當天就去對欄位名稱，修好之後再合併一次，這次全部通過。</span></li>
+    </ol>
+    <div class="ae-prose ae-mt">
+      <p>為什麼要「頻繁」？拖越久才合，一次要合的修改越多。出事的時候，要從一大堆修改裡找出是誰的哪一行，很花時間。每天小量地合，每次只差一點點，壞了也很好找。</p>
+      <p>寫自動測試、頻繁整合這些習慣，共同的目標是把「知道自己錯了」的時間縮短。它們是怎麼普及開來的，<a href="{{ '/education/software-engineering/#y2001' | relative_url }}">軟體工程時間軸的 2001 年</a>那一站有寫。</p>
+    </div>
+    <p class="ae-tip"><b>還會聽到一個詞：</b>建置裡常見的一步是<b>編譯</b>，也就是把人寫的程式碼轉成電腦能直接執行的形式。現在知道有這個詞就好。</p>
+    <p class="ae-key"><small>只記一句</small>小量、頻繁地合，每次合都自動建置、自動測試，壞了當天就知道。</p>
+    <p class="ae-source">例子為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="layers" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-layers" aria-hidden="true"></i>測試有大有小</span>
+      <h2>小檢查多做，整條流程少做</h2>
+    </div>
+    <div class="ae-prose">
+      <p>測試有大有小。最小的只檢查一條規則，例如「已報名 30 人時不收」，跑得很快，可以寫很多條。最大的從打開頁面、填表、送出，一路走到收到通知信，最接近訪客真的在用的樣子。它跑得慢，壞的時候也比較難看出是哪一段出問題，所以少做幾條。</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-card" data-c="history"><div class="ae-card__icon"><i class="bi bi-rulers" aria-hidden="true"></i></div><h3>小的規則檢查：多做</h3><p>一次只看一條規則。跑得快，沒過的時候一眼就知道是哪條規則壞了。</p></div>
+      <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-window" aria-hidden="true"></i></div><h3>從頭點到尾的流程：少做</h3><p>像訪客一樣把整個報名走完。最真實，但慢，壞了也要花時間找原因。</p></div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>這種「下面多、上面少」的分法，常畫成一座金字塔。金字塔其實還有中間一層，它在檢查什麼、做反了會怎樣，<a href="{{ '/education/software-engineering/test-pyramid/' | relative_url }}">測試金字塔那張圖解</a>有畫。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>小檢查多做、跑得快；整條流程少做，但一定要有。</p>
+  </div>
+</section>
+
+<section id="limits" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-compass" aria-hidden="true"></i>測試的極限</span>
+      <h2>測試全過，還有兩件事它不知道</h2>
+    </div>
+    <div class="ae-prose">
+      <p>測試全部打勾，能說明一件事：你寫下來的那些例子，程式都照預期跑了。有兩件事它沒辦法告訴你。</p>
+    </div>
+    <ol class="ae-numlist">
+      <li><span><b>它只檢查你想到的例子。</b>如果沒人寫「兩個人同時搶最後一席」這條測試，這種情況就算會出錯，測試照樣全部打勾。</span></li>
+      <li><span><b>它不知道訪客覺得好不好用。</b>測試確認「已額滿」有顯示出來，卻不會告訴你這行字太小，手機上有人沒看到，一直按送出。</span></li>
+    </ol>
+    <div class="ae-prose ae-mt">
+      <p>所以要分工。機器負責檢查已經知道答案的事，每次都檢查，不會累也不會跳過。人負責去找還沒想到的問題：用平板開開看、故意亂填、請主辦人自己實際報一次。{% include ai-learn/chref.html module=mod slug="what-is-software" label="第一幕" anchor="people" %}表格裡「測試的人」，做的主要就是後面這件事。</p>
+      <p>有些人會把這兩件事分開叫：機器照答案比對的叫「檢查」，人去探索、判斷的才叫「測試」。這個分法和它的理由，<a href="{{ '/education/software-engineering/checking-vs-testing/' | relative_url }}">檢查和測試那張圖解</a>有寫。</p>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：測試為什麼沒抓到？</div>
+      <details class="ae-reveal"><summary>測試全部通過，上線後才發現截止日寫成週六，主辦人說的明明是週日。</summary><div><b>測試只會照寫測試的人想的答案去比對。</b>如果寫測試的時候也以為是週六，測試就會跟程式一起錯，然後一起通過。截止日該是哪天，只有主辦人能回答，這要在第二幕就問清楚。</div></details>
+      <details class="ae-reveal"><summary>測試全部通過，可以跟主辦人說「報名頁沒有 bug」嗎？</summary><div><b>不行。</b>只能說「我們寫下來的這些情況都照預期跑了」。沒寫到的情況、好不好用，測試都不知道。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>測試全過，代表你想到的都對；沒想到的，要靠人去找。</p>
+    <p class="ae-source">例子為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="quiz4" class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="D">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗 4／6：第四幕</span></div>
+      <p class="ae-quiz__q">乙為了接上「有人取消時通知主辦人」，改了名額規則那一段。他自己試了新功能，取消一筆，主辦人有收到通知。接下來最該做的是哪一件？</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>新功能試過可以用，直接合併回共用的那一份</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>把取消通知多試幾次，確定每次都會寄</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>請主辦人確認通知信的字體大小</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>把整套自動測試重跑一次，連沒改到的部分一起檢查</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> 改了名額規則，可能連帶弄壞別的地方，這就是<strong>回歸</strong>。只有整套重跑，才抓得到「電話變成非填不可」這種沒人想到要試的問題。
+        <ul class="ae-quiz__why">
+          <li><b>A</b>：只證明新功能能用，舊功能有沒有被弄壞還不知道。</li>
+          <li><b>B</b>：一直試同一條路，試得再多次，也看不到別條路壞了沒。</li>
+          <li><b>C</b>：好不好看值得問，但跟「有沒有弄壞舊功能」是兩回事。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>D，整套重跑。改一個地方可能弄壞別的地方，只試新功能看不出來。</div></details>
+      <p class="ae-quiz__hint">自學計分：先選定再看解答；答錯的話，回到上面的 <a href="#rerun" style="color:var(--ae-tip)">「為什麼每次修改，都要整套重跑」</a> 重看一次。</p>
+    </div>
+  </div>
+</section>

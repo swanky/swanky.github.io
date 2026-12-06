@@ -1,0 +1,335 @@
+---
+og_image: /assets/img/se-learn/h1-og.jpg
+og_image_width: 1200
+og_image_height: 630
+layout: ai-learn-chapter
+title: 上線之後：有沒有變好，還有 AI 進來改了什麼
+seo_title: 上線之後要看什麼？監控、警報、事後檢討，與 AI 改變了哪一步｜軟體工程從零開始第六幕
+description: 完全沒碰過程式也看得懂。報名頁上線之後，怎麼知道訪客報得順不順、出事怎麼第一時間知道、團隊做事有沒有變好；AI 會寫程式之後，哪些事變快了、哪些事反而更重要。
+keywords: 上線之後,監控,警報,事後檢討,AI agent,AI 寫程式,軟體工程入門,非本科,零基礎,史旺基
+permalink: /education/software-engineering/learn/from-zero/after-launch/
+nav_active: education
+use_ai_learn: true
+ai_module: from-zero
+ai_chapter: after-launch
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: 軟體工程學習分享
+    url: /education/software-engineering/
+  - name: 從零開始：一個報名頁是怎麼做出來的
+    url: /education/software-engineering/learn/from-zero/
+  - name: 上線之後：有沒有變好，還有 AI 進來改了什麼
+    url: /education/software-engineering/learn/from-zero/after-launch/
+lead: 報名頁上線了，訪客也開始報名。很多人以為事情到這裡就做完了。這一幕講上線之後還要看什麼，以及 AI 會寫程式之後，前面五格裡哪些事變了。
+question: 報名頁已經上線，怎麼知道它真的好用？AI 進來之後，人還要做什麼？
+hero_map: 5
+outro: 六幕到這裡走完了。從主辦人的三句話開始，史旺姬經過了想清楚、寫出來、知道對不對、送上線，最後學會上線之後怎麼看它有沒有變好。下一次聽到工程師講這些詞，你已經知道他們在做哪一格的事。
+takeaways:
+  - 系統照規則跑，和訪客用得順，是兩件事。要數「開始填的人」和「完成的人」，再看大家在哪一步離開。
+  - 監控讓系統自己盯著有沒有出狀況，警報在出狀況時自動通知負責的人。出事不該等訪客來抱怨才知道。
+  - 出事之後先恢復，再找原因，最後寫成事後檢討，重點是改流程，不是找人來罵。
+  - 團隊有沒有變好，看幾個數得出來的東西，跟自己的過去比。
+  - AI 讓「寫出來」變快了；卡住的地方跑到「想清楚要做什麼」和「知道對不對」，前五幕學的因此更重要。
+chapter_css: true
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "from-zero" | first %}
+
+<section id="smooth" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-people" aria-hidden="true"></i>第六幕開場：上線第一天</span>
+      <h2>能報名，不等於報得順</h2>
+    </div>
+    <div class="ae-prose">
+      <p>報名頁上線了。第四幕寫的測試全部通過，第 31 個人也確實會看到「已額滿」。照理說，事情做完了。</p>
+      <p>第一天結束，主辦人來問史旺姬：「我在群組貼了連結，很多人說有點開。怎麼名單上的人這麼少？」</p>
+      <p>史旺姬去問老師。老師說：「測試證明的是，系統有照規則跑。它沒有告訴你，訪客用起來順不順。這是兩件事，要分開看。」</p>
+    </div>
+    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+      <div class="ae-yn" data-c="history"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>系統照規則跑</h3><p>必填沒填會擋下來，重複的信箱會擋下來，第 31 個人會看到「已額滿」。這些測試都檢查得到。</p></div></div>
+      <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>訪客用得順</h3><p>訪客看不看得懂每個欄位、會不會填到一半放棄。這件事自動測試檢查不到。上線前可以請人試用，但最準的還是上線之後看真實的人怎麼用。</p></div></div>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：名單上的人少，可能是哪些原因？</div>
+      <details class="ae-reveal"><summary>先自己想兩個，再打開</summary><div>可能有很多種：點開的人本來就沒打算報名；手機上版面亂掉，按鈕按不到；某個欄位看不懂，填到一半就關掉；送出之後失敗了，訪客以為報好了。光用猜的分不出來是哪一種，所以下一節要先去數。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>測試證明系統照規則跑；訪客用得順不順，要上線後看真實的人怎麼用。</p>
+  </div>
+</section>
+
+<section id="funnel" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-funnel" aria-hidden="true"></i>先數再改</span>
+      <h2>先數兩個數字，再看大家在哪一步離開</h2>
+    </div>
+    <div class="ae-prose">
+      <p>老師要史旺姬先別改任何東西，先數兩個數字：開始填表的人有多少，完成報名的人有多少。兩個數字差很多，就表示中間有人走掉了。</p>
+      <p>接著把報名拆成幾步，一步一步數下去：打開頁面、開始填、填到哪一欄、按下送出。哪一步掉的人最多，問題多半就在那裡。網站可以自動記下「有人走到這一步」，不必一個一個去問訪客。</p>
+      <p>下面是報名開放第一天的長條示意。數字是教材示意，不是真的統計。</p>
+    </div>
+    <ol class="fz-funnel" aria-label="每一步剩多少人（教材示意）：打開報名頁 100 人；開始填姓名 85 人；填到電話那一欄 75 人；完成報名 40 人。從電話那一欄到完成，掉了最多人。">
+      <li><span class="fz-funnel__label">打開報名頁</span><span class="fz-funnel__track"><span class="fz-funnel__bar" style="--w:100%"></span></span><span class="fz-funnel__num">100 人</span></li>
+      <li><span class="fz-funnel__label">開始填姓名</span><span class="fz-funnel__track"><span class="fz-funnel__bar" style="--w:85%"></span></span><span class="fz-funnel__num">85 人</span></li>
+      <li><span class="fz-funnel__label">填到電話那一欄</span><span class="fz-funnel__track"><span class="fz-funnel__bar" style="--w:75%"></span></span><span class="fz-funnel__num">75 人</span></li>
+      <li class="is-drop"><span class="fz-funnel__label">完成報名</span><span class="fz-funnel__track"><span class="fz-funnel__bar" style="--w:40%"></span></span><span class="fz-funnel__num">40 人</span></li>
+      <li style="display:block"><p class="fz-funnel__note">從「填到電話那一欄」到「完成報名」，一下子少了 35 人，是掉得最多的一步。<b>下一個修改該從這裡下手。</b></p></li>
+    </ol>
+    <div class="ae-prose ae-mt">
+      <p>史旺姬去看電話那一欄，發現了問題。主辦人說過電話可以不填，可是第一版上線時，畫面上欄位旁邊放了一個紅色星號。很多網站用星號表示「一定要填」，不想留電話的人看到就直接關掉了。</p>
+      <p>這是畫面的問題，規則本身沒錯：電話空著，系統其實收得下來。訪客不知道而已。</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="fz-mock" role="img" aria-label="修改前：電話欄位旁邊有紅色星號，看起來像必填。">
+        <div class="fz-mock__bar"><i></i><i></i><i></i><span>修改前（示意）</span></div>
+        <div class="fz-mock__body">
+          <p class="fz-mock__field"><span>姓名 *</span><i>王小芸</i></p>
+          <p class="fz-mock__field"><span>電子信箱 *</span><i>yun@example.com</i></p>
+          <p class="fz-mock__field"><span>電話 *</span><i></i></p>
+          <p class="fz-mock__msg fz-mock__msg--no">不想留電話的人，以為非填不可，就關掉了</p>
+        </div>
+      </div>
+      <div class="fz-mock" role="img" aria-label="修改後：電話欄位拿掉星號，標明可以不填。">
+        <div class="fz-mock__bar"><i></i><i></i><i></i><span>修改後（示意）</span></div>
+        <div class="fz-mock__body">
+          <p class="fz-mock__field"><span>姓名 *</span><i>王小芸</i></p>
+          <p class="fz-mock__field"><span>電子信箱 *</span><i>yun@example.com</i></p>
+          <p class="fz-mock__field"><span>電話（可以不填）</span><i></i></p>
+          <p class="fz-mock__msg fz-mock__msg--ok">一眼就知道可以空著，直接按送出</p>
+        </div>
+      </div>
+    </div>
+    <p class="ae-tip"><b>改完還要再數一次。</b>修改上線之後，看「填到電話那一欄」到「完成報名」這一步掉的人有沒有變少。有變少，才算改對了。</p>
+    <p class="ae-key"><small>只記一句</small>先數開始填和完成的人，找出掉最多人的那一步，再決定改哪裡。</p>
+    <p class="ae-source">例子與數字為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="monitor" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i>出事了誰先知道</span>
+      <h2>報名頁半夜打不開，不該等到隔天才知道</h2>
+    </div>
+    <div class="ae-prose">
+      <p>週五半夜，伺服器出了狀況，報名頁打不開。這段時間想報名的人，只看到一片空白。</p>
+      <p>如果沒有人在看，最快要等到隔天早上，有訪客傳訊息給主辦人抱怨，大家才知道。中間這幾個小時，報不進來的人可能就不報了。</p>
+      <p>解法是讓系統自己盯著。<b>監控</b>的意思是：讓系統自己盯著有沒有出狀況，例如每隔一段時間自動打開報名頁看看。<b>警報</b>的意思是：一出狀況，就自動通知負責的人，例如傳訊息到值班同事（當天輪到負責處理狀況的人）的手機。監控負責發現，警報負責叫人。</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="fz-mock" role="img" aria-label="沒有監控：隔天早上九點，主辦人收到訪客的抱怨訊息，才知道報名頁打不開。">
+        <div class="fz-mock__bar"><i></i><i></i><i></i><span>沒有監控（示意）</span></div>
+        <div class="fz-mock__body">
+          <p class="fz-mock__seats">週六早上 9:05，主辦人的手機</p>
+          <p class="fz-mock__msg fz-mock__msg--no">訪客：「昨晚想報名，網頁一直打不開，現在還有名額嗎？」</p>
+          <p class="fz-mock__seats">報名頁已經打不開好幾個小時，沒有人知道。</p>
+        </div>
+      </div>
+      <div class="fz-mock" role="img" aria-label="有監控與警報：半夜發現報名頁打不開，幾分鐘內自動通知值班同事。">
+        <div class="fz-mock__bar"><i></i><i></i><i></i><span>有監控＋警報（示意）</span></div>
+        <div class="fz-mock__body">
+          <p class="fz-mock__seats">週五半夜，值班同事的手機</p>
+          <p class="fz-mock__msg fz-mock__msg--no">自動通知：報名頁連續幾次都打不開</p>
+          <p class="fz-mock__msg fz-mock__msg--ok">值班同事上線處理，訪客幾乎沒感覺</p>
+        </div>
+      </div>
+    </div>
+    <div class="ae-prose ae-mt"><p>報名頁值得盯的事不多，下面這四件最基本：</p></div>
+    <ul class="fz-watch">
+      <li><b>打不打得開</b><span>每隔一段時間自動開一次報名頁，打不開就通知。</span><em>半夜整個停擺的情況靠它發現</em></li>
+      <li><b>送出有沒有失敗</b><span>訪客按了送出，伺服器卻沒收下來。失敗的次數突然變多，就通知。</span><em>畫面正常、其實報不進去的情況靠它發現</em></li>
+      <li><b>回應是不是變慢</b><span>平常按下送出一秒內有回覆，現在要等很久。慢到一個程度就通知。</span><em>訪客等不及關掉之前先發現</em></li>
+      <li><b>通知信有沒有寄出去</b><span>丙負責的通知信，寄出失敗的次數變多，就通知。</span><em>報名成功、卻沒收到信的情況靠它發現</em></li>
+    </ul>
+    <p class="ae-tip"><b>警報不是越多越好。</b>每一點小事都叫人，值班的人很快就會習慣性忽略。只在「訪客真的會受影響」的時候叫人，警報才有用。</p>
+    <p class="ae-key"><small>只記一句</small>監控讓系統自己盯著，警報在出事時自動叫人；出事不該等訪客來抱怨才知道。</p>
+  </div>
+</section>
+
+<section id="incident" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-life-preserver" aria-hidden="true"></i>出事之後</span>
+      <h2>先恢復，再找原因，最後寫下來</h2>
+    </div>
+    <div class="ae-prose">
+      <p>警報響了，接下來怎麼辦？老師教史旺姬記三個步驟，順序不能亂。</p>
+    </div>
+    <ol class="fz-flow" aria-label="出事之後的三個步驟">
+      <li><b>先恢復</b><span>第一件事是讓訪客能再報名。如果是剛上線的新版本出問題，就照{% include ai-learn/chref.html module=mod slug="shipping" label="第五幕的退回上一版" %}，先換回上一個沒問題的版本。原因之後再查。</span></li>
+      <li><b>再找原因</b><span>訪客能報名了，再慢慢查：是哪一次修改造成的？為什麼測試沒抓到？第三幕的存檔點，這時候可以拿來比對前後差在哪裡。</span></li>
+      <li><b>寫下來</b><span>把經過、原因、要改的事寫成一份紀錄，讓下次不再發生同樣的事。</span></li>
+    </ol>
+    <div class="ae-prose ae-mt">
+      <p>第三步寫的那份紀錄，叫<b>事後檢討</b>：出事之後，把經過、原因、要改的事寫下來。它的重點是改流程，不是找人來罵。</p>
+      <p>為什麼不找人罵？因為罵完之後，下次出事大家就想藏起來，問題反而更晚被發現。比較有用的問法是：「流程哪裡讓這個錯誤有機會溜過去？」</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div>
+        <p class="ae-copybox"><span class="ae-copybox__label">找人罵的寫法（不要這樣寫）</span>負責的人把截止日寫錯成週六，太不小心了。
+請他以後注意。</p>
+      </div>
+      <div>
+        <p class="ae-copybox"><span class="ae-copybox__label">事後檢討的寫法（示意）</span>經過：週六晚上報名頁提早關閉，週日想報名的人報不進來。
+恢復：把截止日改回週日，走一次部署管線上線，週日早上恢復。
+原因：截止日寫成週六；測試沒有檢查截止日。
+要改的事：補一條測試「週日晚上還能報名」（主辦人後來回覆：週日整天都收）；截止日改由主辦人在設定裡填寫並確認。</p>
+      </div>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：事後檢討只寫「請某某以後小心」，下次會怎樣？</div>
+      <details class="ae-reveal"><summary>想好再打開</summary><div>同樣的錯，換一個人還是會犯，因為流程沒有變。要改的是做法：補上漏掉的測試、改掉容易出錯的確認方式。這樣不管下次是誰來做，這個錯都比較難再溜過去。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>出事之後先讓訪客能用，再查原因，最後寫成事後檢討，改的是流程。</p>
+    <p class="ae-source">例子為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="better" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-graph-up" aria-hidden="true"></i>團隊有沒有變好</span>
+      <h2>不靠感覺，看幾個數得出來的東西</h2>
+    </div>
+    <div class="ae-prose">
+      <p>前面看的是報名頁本身。還有一件事也要看：甲、乙、丙和史旺姬這個團隊，做事有沒有越來越好？</p>
+      <p>「最近好像比較順」是感覺，大家的感覺常常不一樣。老師建議看下面四個數得出來的東西：</p>
+    </div>
+    <p class="edu-table-hint">表格可以左右滑動。</p>
+    <div class="edu-table-wrap">
+      <table class="edu-table">
+        <thead><tr><th scope="col">看什麼</th><th scope="col">在報名頁這件事裡的意思</th><th scope="col">變好是往哪個方向</th></tr></thead>
+        <tbody>
+          <tr><td><b>一個修改從存檔到上線要多久</b></td><td>把電話欄的星號拿掉，從存好檔到訪客看到，中間隔了多久。</td><td>越短越好</td></tr>
+          <tr><td><b>多久上線一次</b></td><td>一週上線一次，還是一個月才上線一次。</td><td>越常越好，每次改得小一點</td></tr>
+          <tr><td><b>上線之後出事的比例</b></td><td>上線十次，有幾次需要退回上一版或緊急修正。</td><td>越低越好</td></tr>
+          <tr><td><b>出事後多久恢復</b></td><td>從警報響起，到訪客又能報名，花了多久。</td><td>越短越好</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>這四個數字要一起看。只追求上線得快，出事的比例可能變高；只追求不出事，可能變成好幾個月才敢上線一次。兩邊都顧到，才算真的變好。</p>
+      <p>這組數字常被稱為 DORA 指標（DORA 是整理出這組數字的研究計畫的名字）。它從哪裡來、現在包含哪幾項，在<a href="{{ '/education/software-engineering/dora-metrics/' | relative_url }}">DORA 指標的圖解頁</a>和<a href="{{ '/education/software-engineering/#y2018' | relative_url }}">時間軸 2018 年那一站</a>有寫。</p>
+    </div>
+    <p class="ae-tip"><b>要跟自己的過去比。</b>不同團隊做的東西差很多，拿別人的數字來比，參考價值有限。這個月跟上個月比，修改上線變快了、出事變少了，就是在變好。</p>
+    <p class="ae-key"><small>只記一句</small>團隊有沒有變好，看上線多快、多常、多常出事、多快恢復，跟自己的過去比。</p>
+  </div>
+</section>
+
+<section id="ai" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-terminal" aria-hidden="true"></i>AI 進來之後</span>
+      <h2>AI 會寫程式之後，五格裡哪一格變了</h2>
+    </div>
+    <div class="ae-prose">
+      <p>下一梯次的課，團隊開始用 AI 幫忙。一開始，AI 在編輯器裡接著工程師的程式往下補，一次補幾行。後來出現了另一種工具，叫 <b>AI agent</b>：會自己讀檔、改檔、執行指令，看結果再修的 AI 工具。你交代一件事，它會自己打開相關的檔案、改程式、跑測試，測試沒過就再改。</p>
+      <p>這兩個轉折在時間軸上各有一站：<a href="{{ '/education/software-engineering/#y2021' | relative_url }}">AI 進到編輯器那一站</a>，和<a href="{{ '/education/software-engineering/#y2025' | relative_url }}">會自己讀檔、改檔、跑指令那一站</a>。</p>
+      <p>用前面的五格來看，AI 幫上忙的地方，和人還是要做的事，整理成下面這張表：</p>
+    </div>
+    <p class="edu-table-hint">表格可以左右滑動。</p>
+    <div class="edu-table-wrap">
+      <table class="edu-table">
+        <thead><tr><th scope="col">五格</th><th scope="col">AI 現在幫得上什麼</th><th scope="col">人還是要做什麼</th></tr></thead>
+        <tbody>
+          <tr><td><b>想清楚要做什麼</b></td><td>幫忙列出可能沒問到的情況，例如「最後一席同時來兩個人怎麼辦」。</td><td>去問主辦人，由他決定答案。規則只有主辦人能訂，AI 只能幫你想到要問。</td></tr>
+          <tr><td><b>寫出來</b></td><td>照描述寫出程式、一次改好幾個檔案。這一格變快最多。</td><td>把要做的事講清楚，看懂它改了什麼，決定要不要收下。</td></tr>
+          <tr><td><b>知道對不對</b></td><td>幫忙寫測試、跑測試，看到失敗會自己再修。</td><td>確認測試真的檢查了主辦人定的規則。AI 說「做完了」，要有測試結果當證據。</td></tr>
+          <tr><td><b>送上線</b></td><td>幫忙照固定流程跑檢查、整理這次改了什麼。</td><td>決定什麼時候上線；出事時決定要不要退回上一版。</td></tr>
+          <tr><td><b>知道有沒有變好</b></td><td>幫忙整理數字、讀錯誤紀錄、起草事後檢討。</td><td>判斷數字代表什麼，決定下一步改哪裡。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>看完這張表會發現：寫出來變快了，可是另外兩格沒有跟著變快。以前最花時間的是「寫出來」。現在程式一下子就寫好，大家等的變成「規則到底是什麼」和「寫出來的到底對不對」。卡住的地方，從「寫出來」這一格，跑到了它前後的兩格。</p>
+    </div>
+    <ol class="fz-five">
+      <li><i>第 1 格</i><b>想清楚要做什麼</b><span>現在最容易卡住的地方之一。</span></li>
+      <li><i>第 2 格</i><b>寫出來</b><span>AI 讓這一格變快最多。</span></li>
+      <li><i>第 3 格</i><b>知道對不對</b><span>程式來得越快，越需要確認它對不對。</span></li>
+      <li><i>第 4 格</i><b>送上線</b><span>流程照舊要走。</span></li>
+      <li class="is-here"><i>第 5 格</i><b>知道有沒有變好</b><span>改得越多，越要看結果。</span></li>
+    </ol>
+    <p class="ae-key"><small>只記一句</small>AI 讓「寫出來」變快了，卡住的地方跑到「想清楚」和「知道對不對」。</p>
+  </div>
+</section>
+
+<section id="still" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-shield-check" aria-hidden="true"></i>所以前五幕更重要</span>
+      <h2>AI 寫得快，但有兩件事它替你做不了</h2>
+    </div>
+    <div class="ae-prose">
+      <p>下一梯次，主辦人想讓額滿後的人可以登記候補。史旺姬試著請 AI agent 加這個功能：「額滿之後，可以登記候補。」不到幾分鐘，它回報：「做好了，有人取消時，系統會自動把候補第一位補進名單。」</p>
+      <p>聽起來很好，可是不對。主辦人說過，候補由他人工確認，系統不自動遞補；他要的是「有人取消時通知我」。AI 不知道這條規則，因為沒有人告訴它。這跟史旺姬在第二幕自己猜的那一套一模一樣。</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-card" data-c="llm"><div class="ae-card__icon"><i class="bi bi-chat-dots" aria-hidden="true"></i></div><h3>它不知道主辦人沒講的規則</h3><p>AI 只能照你給它的描述做。主辦人腦中的規則沒寫下來，它就會用「一般網站常見的做法」自己補，補得很像，但不一定是主辦人要的。</p><p>所以{% include ai-learn/chref.html module=mod slug="requirements" label="第二幕" %}學的事更重要：先把需求問清楚，寫成驗收條件，再交給 AI。</p></div>
+      <div class="ae-card" data-c="mcp"><div class="ae-card__icon"><i class="bi bi-check-circle-fill" aria-hidden="true"></i></div><h3>它說做完了，要有證據</h3><p>AI 回報「做好了」，只是一句話。真的好不好，要看測試跑出來的結果：第 31 個人有沒有被擋下、截止日是不是週日、候補有沒有被自動補進去。</p><p>所以{% include ai-learn/chref.html module=mod slug="testing" label="第四幕" %}學的事更重要：每次修改都整套重跑測試，用結果當證據。</p></div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>老師的說法是：把 AI 當成一個手很快、第一天報到的新同事。它寫得很快，但不知道這個團隊的規矩；你要把規則講清楚，也要檢查它交回來的東西。前五幕學的，剛好就是怎麼講清楚、怎麼檢查。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>AI 寫得越快，越需要先講清楚規則，也越需要用測試檢查它交回來的東西。</p>
+    <p class="ae-source">例子為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="recap" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-compass" aria-hidden="true"></i>六幕走完</span>
+      <h2>六幕走完，你現在看得懂什麼</h2>
+    </div>
+    <div class="ae-prose">
+      <p>從主辦人的三句話「讓大家可以上網報名。滿 30 人就關掉。名單要給我。」開始，史旺姬把五格都走過一遍。每一格用一句話收起來：</p>
+    </div>
+    <ol class="fz-five">
+      <li><i>第二幕</i><b>想清楚要做什麼</b><span>規則由主辦人決定，問清楚之後寫成可以一條一條核對的驗收條件。</span></li>
+      <li><i>第三幕</i><b>寫出來</b><span>每改好一段就存一個存檔點；大家各自在副本上改，改好再併回去。</span></li>
+      <li><i>第四幕</i><b>知道對不對</b><span>拿已經知道答案的例子去試，每次修改都整套重跑。</span></li>
+      <li><i>第五幕</i><b>送上線</b><span>走固定流程放到正式環境；出問題就先退回上一版。</span></li>
+      <li class="is-here"><i>第六幕</i><b>知道有沒有變好</b><span>數訪客在哪一步離開，讓系統自己盯著，出事後寫事後檢討。</span></li>
+    </ol>
+    <div class="ae-prose ae-mt">
+      <p>下一次工程師說「這個要先釐清需求」「我先開個分支」「測試還沒過」「等一下部署」「昨晚有警報」，你會知道他在做哪一格的事，也知道為什麼要做。</p>
+      <p>接下來想讀什麼，看你現在站在哪裡：</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:3">
+      <div class="ae-card" data-c="history"><div class="ae-card__icon"><i class="bi bi-map" aria-hidden="true"></i></div><h3>想看這些做法怎麼出現的</h3><p>這六幕講的每一種做法，都是有人在某一格卡住之後才想出來的。到<a href="{{ '/education/software-engineering/' | relative_url }}">軟體工程學習分享的時間軸</a>，一站一站看它們怎麼出現。</p></div>
+      <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></div><h3>想看單一概念的圖解</h3><p>測試為什麼分層、上線前要過哪幾道關卡、團隊的數字怎麼看，各有一張圖解。到<a href="{{ '/education/software-engineering/#diagrams' | relative_url }}">入口頁的圖解區</a>挑一個來看。</p></div>
+      <div class="ae-card" data-c="mcp"><div class="ae-card__icon"><i class="bi bi-terminal" aria-hidden="true"></i></div><h3>已經開始用 AI 寫程式</h3><p>想知道怎麼讓 AI 每次都記得專案的規矩、工作做到一半怎麼接回來，接著讀<a href="{{ '/education/ai/learn/coding-agent-basics/' | relative_url }}">AI 寫程式上手：規則檔與進度交接</a>。</p></div>
+    </div>
+    <p class="ae-key"><small>只記一句</small>想清楚、寫出來、知道對不對、送上線、知道有沒有變好；AI 進來之後，這五格一格都沒有少。</p>
+  </div>
+</section>
+
+<section id="quiz6" class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="C">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗 6／6：第六幕</span></div>
+      <p class="ae-quiz__q">史旺姬請 AI agent 把報名截止日改成週日。幾分鐘後，它回報：「改好了。」接下來最該做的是哪一件？</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>直接上線，AI 已經說改好了</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>再請 AI 確認一次「真的改好了嗎」，它說是就上線</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>整套測試重跑，並確認有一條測試檢查「週日晚上還能報名」</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>先上線，等訪客回報有沒有問題</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> AI 說「改好了」只是一句話，要有<strong>測試結果當證據</strong>。整套重跑，才知道這次修改有沒有弄壞別的地方；有一條測試專門檢查週日，才知道截止日真的改對了。
+        <ul class="ae-quiz__why">
+          <li><b>A</b>：AI 不知道主辦人沒講的規則，也可能改到別的地方。沒有證據就上線，出事的是訪客。</li>
+          <li><b>B</b>：再問一次，得到的還是一句話，不是證據。</li>
+          <li><b>D</b>：讓訪客當測試的人，等於出事之後才知道。監控和警報是用來補漏的，不是用來取代上線前的檢查。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>C。AI 回報做完了，要有測試結果當證據：整套重跑，並確認有測試檢查週日晚上還能報名。</div></details>
+      <p class="ae-quiz__hint">自學計分：先選定再看解答；答錯的話，回到上面的 <a href="#still" style="color:var(--ae-tip)">「AI 寫得快，但有兩件事它替你做不了」</a> 重看一次。</p>
+    </div>
+  </div>
+</section>

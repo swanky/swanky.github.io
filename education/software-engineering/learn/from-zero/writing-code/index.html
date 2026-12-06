@@ -1,0 +1,299 @@
+---
+og_image: /assets/img/se-learn/h1-og.jpg
+og_image_width: 1200
+og_image_height: 630
+layout: ai-learn-chapter
+title: 寫出來：存檔點，和別人一起改
+seo_title: 版本控制、提交、分支、合併是什麼？用一個報名頁看懂一群人怎麼一起寫程式｜軟體工程從零開始第三幕
+description: 完全沒碰過程式也看得懂。用一個 30 人課程的報名頁，看懂程式碼放在哪裡、改壞了怎麼回到昨天、三個人同時改同一份怎麼不互相蓋掉，以及為什麼改完要先給別人看過。
+keywords: 版本控制,提交,commit,分支,合併,衝突,程式碼倉庫,程式碼審查,Git,GitHub,軟體工程入門,非本科,零基礎,史旺基
+permalink: /education/software-engineering/learn/from-zero/writing-code/
+nav_active: education
+use_ai_learn: true
+ai_module: from-zero
+ai_chapter: writing-code
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: 軟體工程學習分享
+    url: /education/software-engineering/
+  - name: 從零開始：一個報名頁是怎麼做出來的
+    url: /education/software-engineering/learn/from-zero/
+  - name: 寫出來：存檔點，和別人一起改
+    url: /education/software-engineering/learn/from-zero/writing-code/
+lead: 規則想清楚了，接下來要把它寫成程式。這一幕不教程式怎麼寫，只看三件事：程式碼放在哪裡、改壞了怎麼回到昨天、三個人一起改同一份，怎麼不互相蓋掉。
+question: 好幾個人同時改同一個報名頁，怎麼做才不會把彼此的心血蓋掉？
+hero_map: 2
+outro: 第三幕到這裡：程式碼是一個資料夾裡的文字檔，每改好一段就存一個有說明的存檔點，每個人在自己的分支上改，給別人看過再併回去。可是看過不等於對。下一幕要回答：怎麼確定報名頁真的擋得住第 31 個人。
+takeaways:
+  - 程式碼就是一堆文字檔，整個報名頁是一個資料夾，叫專案；寫程式碼用的軟體叫編輯器。
+  - 版本控制幫你記住每一次存下來的修改；每改好一小段存一個有說明的存檔點，叫提交。說明要寫「改了什麼、為什麼」。
+  - 每個人在自己的分支上改，改好再合併回大家共用的那一份；兩個人改到同一行叫衝突，要由人決定留哪個。
+  - 大家共用的那一份放在程式碼倉庫裡，通常放在網路上，大家都連得到。
+  - 合併之前請另一個人讀過，叫程式碼審查；它抓得到看不懂和漏掉的地方，但不等於測試過。
+chapter_css: true
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "from-zero" | first %}
+
+<section id="files" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>程式碼長什麼樣</span>
+      <h2>程式碼，就是一個資料夾裡的一堆文字檔</h2>
+    </div>
+    <div class="ae-prose">
+      <p>第一幕說過，程式是寫給電腦的一步一步指示。這些指示寫在哪裡？答案很樸素：寫在檔案裡。它們跟你平常存的文字檔差不多，打開來就是一行一行的字。</p>
+      <p>一個報名頁不會只有一個檔。畫面一個檔，規則一個檔，寄信又一個檔，全部放在同一個資料夾裡。這一整包做同一件事的檔案，叫做<b>專案</b>（一個軟體的全部檔案，通常放在同一個資料夾裡）。</p>
+      <p>下面是報名頁這個專案打開來的樣子。檔名為了好讀用了中文，真的檔名多半是英文。</p>
+    </div>
+    <div class="fz-tree" role="img" aria-label="專案資料夾示意：資料夾名稱是報名頁專案，裡面有報名表畫面、名額規則、寄通知信、設定、說明文件五個檔案，分別由甲、乙、丙負責或大家共用。">
+      <p class="fz-tree__root"><i class="bi bi-diagram-3" aria-hidden="true"></i>報名頁專案（資料夾）</p>
+      <ul>
+        <li><i class="bi bi-window" aria-hidden="true"></i><b>報名表畫面</b><span>標題、三個欄位、送出按鈕長什麼樣。甲負責。</span></li>
+        <li><i class="bi bi-signpost-split" aria-hidden="true"></i><b>名額規則</b><span>必填檢查、同一個信箱不能報兩次、滿 30 人就不再收。乙負責。</span></li>
+        <li><i class="bi bi-chat-dots" aria-hidden="true"></i><b>寄通知信</b><span>報名成功寄給報名的人；有人取消時通知主辦人。丙負責。</span></li>
+        <li><i class="bi bi-rulers" aria-hidden="true"></i><b>設定</b><span>名額 30 人、報名截止日週日這類會改的數字，集中放在這裡。</span></li>
+        <li><i class="bi bi-file-earmark-text" aria-hidden="true"></i><b>說明文件</b><span>給下一個接手的人看：這個專案在做什麼、怎麼讓它執行起來（工程師常說「跑起來」）。</span></li>
+      </ul>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>這些檔案用一般的記事本也打得開。不過工程師多半用<b>編輯器</b>（專門寫程式碼的文字編輯軟體）。它會把不同用途的字標成不同顏色，打錯字時畫底線提醒，還能一次在整個專案裡找到某個詞出現在哪些檔案。</p>
+      <p>把名額 30 和截止日放進「設定」這種做法很常見。下個月改成收 40 人，只要改一個地方，不用翻遍所有檔案。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>一個軟體是一個資料夾裡的一堆文字檔，叫專案；寫它們用的軟體叫編輯器。</p>
+    <p class="ae-source">檔名與分工為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="undo" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i>第一個問題</span>
+      <h2>改壞了，回不到早上能動的樣子</h2>
+    </div>
+    <div class="ae-prose">
+      <p>週二下午，史旺姬照第二幕定好的規則，去改「名額規則」：額滿之後要顯示「已額滿」。改到一半，整個報名頁打不開了。早上明明還好好的。</p>
+      <p>她想回到早上那個樣子，卻發現檔案只有一份，早上的內容已經被她蓋掉了。她翻了翻資料夾，看到的是這樣：</p>
+    </div>
+    <div class="fz-tree" role="img" aria-label="沒有版本控制時的資料夾：名額規則、名額規則最終版、名額規則最終版2、名額規則真的最終版、名額規則真的最終版（老師改過），看不出哪一份是早上能動的。">
+      <p class="fz-tree__root"><i class="bi bi-x-circle" aria-hidden="true"></i>報名頁專案（沒有版本控制）</p>
+      <ul>
+        <li class="is-bad"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><b>名額規則</b><span>現在這份，打不開。</span></li>
+        <li class="is-bad"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><b>名額規則（最終版）</b><span>上週五存的？</span></li>
+        <li class="is-bad"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><b>名額規則（最終版2）</b><span>跟上面差在哪，沒人記得。</span></li>
+        <li class="is-bad"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><b>名額規則（真的最終版）</b><span>是早上那份嗎？不確定。</span></li>
+        <li class="is-bad"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><b>名額規則（真的最終版，老師改過）</b><span>老師改了什麼，看不出來。</span></li>
+      </ul>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>這種「另存一份、名字加上最終版」的做法，很多人寫報告時都用過。一個人寫一份報告還撐得住。換成五個檔案、三個人、每天改好幾次，很快就沒人知道哪一份才是對的。</p>
+      <p>軟體團隊用的是另一種工具，叫<b>版本控制</b>（幫你把每一次存下來的修改都記住的工具）。你不用再另存「最終版」，資料夾裡看到的還是一份，但每一次存下來的改動都有紀錄。只要當時存過，想回到早上、回到上週五，都找得回來。</p>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：只靠另存新檔，會缺哪些資訊？</div>
+      <details class="ae-reveal"><summary>「最終版2」跟「真的最終版」差在哪？</summary><div><b>不知道。</b>檔名只告訴你「比較新」，不告訴你改了什麼。要知道，只能兩份並排一行一行比。</div></details>
+      <details class="ae-reveal"><summary>是誰把電話改成可以不填的？</summary><div><b>也不知道。</b>另存新檔不會記下是誰改的，想問「當初為什麼這樣改」都找不到人問。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>只靠另存新檔，改壞就很難回去；版本控制把每一次存下來的修改都記住。</p>
+  </div>
+</section>
+
+<section id="commit" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>存檔點</span>
+      <h2>每改好一小段，就存一個有說明的存檔點</h2>
+    </div>
+    <div class="ae-prose">
+      <p>玩過電玩的人都知道存檔點：打到一個段落先存起來，之後打輸了就從那裡重來。版本控制的做法很像。改好一小段，就存一次。存一次叫一次<b>提交（commit）</b>（把這一次的修改連同一句說明，存成一個之後回得去的存檔點）。每一個存檔點，就是這個專案當時的一個版本。</p>
+      <p>每一個存檔點都會記下四件事：<b>誰</b>改的、<b>什麼時候</b>改的、<b>改了什麼</b>（哪幾個檔案的哪幾行），還有提交的人自己寫的一句說明：<b>為什麼</b>這樣改。前三件工具會自動記，最後一件要靠人寫。</p>
+      <p>如果這個專案一開始就用版本控制，這幾天的存檔點會長這樣（下面是假設的畫面）。史旺姬把報名頁弄壞之後，只要回到標成金色的那一個就好。</p>
+    </div>
+    <ol class="fz-commits" aria-label="報名頁專案的存檔點時間線，由舊到新">
+      <li><b>做出報名表：姓名與電子信箱兩個必填欄位</b><span>甲・週一上午</span></li>
+      <li><b>加上電話欄位</b><span>甲・週一下午</span></li>
+      <li><b>電話改成可以不填（主辦人週一確認）</b><span>甲・週二上午</span></li>
+      <li class="is-here"><b>同一個電子信箱不能報名兩次</b><span>乙・週二上午 <em>← 早上最後一個能動的樣子</em></span></li>
+      <li><b>滿 30 人顯示已額滿（存了才發現頁面打不開）</b><span>史旺姬・週二下午 <em>← 從這裡開始壞掉</em></span></li>
+    </ol>
+    <div class="ae-prose ae-mt">
+      <p>照一般的做法回到某個存檔點，後面的紀錄不會被刪掉。壞掉的那一次還留在時間線上，之後可以拿出來對照：到底是哪一行改錯了。</p>
+      <p>說明文字寫得好不好，差別很大。半年後有人問「電話為什麼可以不填」，翻到那個存檔點就有答案。說明只寫「修改」，就等於沒寫。</p>
+    </div>
+    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+      <div class="ae-yn" data-c="history"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>好的說明</h3><p>「電話改成可以不填（主辦人週一確認）」</p><p>「滿 30 人顯示已額滿，不再收報名」</p><p>一看就知道改了什麼、為什麼。</p></div></div>
+      <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>壞的說明</h3><p>「修改」</p><p>「再改一下」</p><p>工具記得是誰、什麼時候，可是半年後沒人知道當初在想什麼。</p></div></div>
+    </div>
+    <p class="ae-tip"><b>多久存一次？</b>原則是「一個存檔點只做一件事」。加電話欄位是一件，改截止日是另一件。混在一起存，之後想單獨退回其中一件就很難。</p>
+    <p class="ae-key"><small>只記一句</small>改好一小段就提交一次，說明寫清楚改了什麼、為什麼。</p>
+  </div>
+</section>
+
+<section id="branch" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-people" aria-hidden="true"></i>第二個問題</span>
+      <h2>三個人同時改，誰後存誰就把別人蓋掉</h2>
+    </div>
+    <div class="ae-prose">
+      <p>存檔點解決了一個人改壞的問題。可是報名頁是三個人一起做的：甲改畫面、乙改名額規則、丙改寄信。三個人都從早上同一份開始。</p>
+      <p>如果大家直接改同一份，就像三個人輪流把自己的版本貼回同一個共用資料夾：甲先存，乙後存，乙那一份裡沒有甲的修改，甲早上的心血就被蓋掉了。最糟的是，當下沒有人發現。</p>
+      <p>解法是兩個動作。第一個叫<b>分支</b>（從大家共用的那一份拉出一份自己的副本，在上面改，不影響別人）。第二個叫<b>合併</b>（改好之後，把分支上的修改併回大家共用的那一份）。大家共用的那一份，常叫做主線。</p>
+    </div>
+    <div class="fz-branch" role="img" aria-label="分支與合併示意，時間由上往下。主線一開始是早上能動的版本；甲和乙各自從主線拉出分支，甲改報名表畫面，乙改名額規則；甲先改好，合併回主線；乙之後改好，也合併回主線。最後主線同時有兩個人的修改。">
+      <div class="fz-branch__h fz-branch__h--main">主線（共用）</div>
+      <div class="fz-branch__h">甲的分支</div>
+      <div class="fz-branch__h">乙的分支</div>
+
+      <div class="fz-branch__c is-main is-pt"><b>早上能動的版本</b></div>
+      <div class="fz-branch__c is-off"></div>
+      <div class="fz-branch__c is-off"></div>
+
+      <div class="fz-branch__c is-main"></div>
+      <div class="fz-branch__c is-pt">從主線拉一份</div>
+      <div class="fz-branch__c is-pt">從主線拉一份</div>
+
+      <div class="fz-branch__c is-main"></div>
+      <div class="fz-branch__c is-pt">改報名表畫面</div>
+      <div class="fz-branch__c is-pt">改名額規則</div>
+
+      <div class="fz-branch__c is-main is-pt"><b>併入甲的修改</b></div>
+      <div class="fz-branch__c is-pt">改好了，合併回主線</div>
+      <div class="fz-branch__c">還在改</div>
+
+      <div class="fz-branch__c is-main is-pt"><b>併入乙的修改</b></div>
+      <div class="fz-branch__c is-off"></div>
+      <div class="fz-branch__c is-pt">改好了，合併回主線</div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>甲和乙改的是不同檔案，工具會自動把兩邊的修改拼在一起，主線最後兩份心血都在。在分支上改壞了也不要緊，主線不受影響，其他人照常工作。</p>
+      <p>史旺姬練習時也該這樣做：先拉自己的分支，改壞了就整條丟掉，主線還是早上那份。</p>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：甲改了「報名表畫面」，乙改了「名額規則」，合併時會怎樣？</div>
+      <details class="ae-reveal"><summary>看答案</summary><div><b>工具自己就能合起來。</b>兩個人改的是不同的檔案，不會互相打架。就算是同一個檔案，只要改的是不同行，工具多半也拼得起來。真正需要人出面的，是下一節那種情況。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>每個人在自己的分支上改，改好再合併回主線，就不會互相蓋掉。</p>
+  </div>
+</section>
+
+<section id="conflict" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-signpost-split" aria-hidden="true"></i>兩個人改到同一行</span>
+      <h2>工具不知道要留誰的，就停下來問人</h2>
+    </div>
+    <div class="ae-prose">
+      <p>報名表最早的按鈕上只寫了兩個字：「送出」。週三，甲覺得太生硬，在自己的分支上把它改成「我要報名」。同一天，乙在檢查名額規則時，順手把同一顆按鈕改成「送出報名」。</p>
+      <p>甲先合併，沒事。輪到乙合併時，工具停了下來。兩個人改了同一行，它沒辦法判斷哪個才對。這種情況叫<b>衝突</b>（兩個人改了同一個地方，工具不知道要留誰的，得由人決定）。</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div><p class="ae-copybox"><span class="ae-copybox__label">甲的分支：按鈕文字</span>我要報名</p></div>
+      <div><p class="ae-copybox"><span class="ae-copybox__label">乙的分支：按鈕文字</span>送出報名</p></div>
+    </div>
+    <div class="fz-mock" role="img" aria-label="合併時出現的訊息示意：按鈕文字這一行兩邊都改了，請決定要留哪一個。">
+      <div class="fz-mock__bar"><i></i><i></i><i></i><span>合併乙的分支（示意）</span></div>
+      <div class="fz-mock__body">
+        <p class="fz-mock__msg fz-mock__msg--no">無法自動合併：「報名表畫面」的按鈕文字，兩邊都改了。請決定要留哪一個。</p>
+        <p class="fz-mock__field"><span>甲的版本</span><i>我要報名</i></p>
+        <p class="fz-mock__field"><span>乙的版本</span><i>送出報名</i></p>
+      </div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>出現衝突，不代表有人做錯事。這是工具在提醒：這裡有兩個說法，我不能替你們選。處理的方式是乙把兩邊並排看，跟甲討論，決定留哪一個，或寫一個新的版本，再完成合併。</p>
+      <p>按鈕上寫什麼字，其實不該由甲或乙決定。訪客看到什麼字，是主辦人和設計的事。衝突常常就是這樣把「沒講清楚的事」翻出來，這時候回去問主辦人，比兩個人私下猜好。這一次，主辦人選了「送出報名」。</p>
+    </div>
+    <p class="ae-tip"><b>怎麼讓衝突少一點？</b>分支不要拉太久。改好一小段就合併，兩邊差得越少，撞在同一行的機會就越小。</p>
+    <p class="ae-key"><small>只記一句</small>兩個人改到同一行叫衝突，工具會停下來，由人決定留哪個。</p>
+    <p class="ae-source">按鈕文字與對話為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="repo" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-cloud-upload" aria-hidden="true"></i>共用的那一份放在哪</span>
+      <h2>大家都連得到的地方：程式碼倉庫</h2>
+    </div>
+    <div class="ae-prose">
+      <p>前面一直說「大家共用的那一份」。它不能只放在史旺姬的電腦上，否則她下班關機，甲和乙就拿不到最新的版本。</p>
+      <p>這個地方叫<b>程式碼倉庫</b>（放整個專案和全部存檔點的地方）。它通常放在網路上，團隊裡每個人都連得到。倉庫裡不只有現在的檔案，從第一個存檔點到最新一個，所有紀錄都在裡面。</p>
+    </div>
+    <ol class="fz-flow" aria-label="一個人從倉庫拿程式碼、改完再放回去的四個步驟">
+      <li><b>拿下來</b><span>甲從倉庫把整個專案複製一份到自己的電腦，包含全部存檔點。</span></li>
+      <li><b>拉分支</b><span>在自己電腦上拉一條分支，開始改報名表畫面。</span></li>
+      <li><b>提交</b><span>改好一小段就存一個存檔點，寫一句說明。</span></li>
+      <li><b>送回去</b><span>把分支送回倉庫，請人看過之後，合併進主線。其他人下次拿下來，就看得到甲的修改。</span></li>
+    </ol>
+    <div class="ae-prose ae-mt">
+      <p>你在工程師的對話裡常會聽到兩個名字。<b>Git</b> 是很多團隊在用的版本控制工具，負責記存檔點、拉分支、做合併。<b>GitHub</b> 是一個放程式碼倉庫的網站，團隊把倉庫放在上面，大家連上去拿程式碼、送修改、互相留言。類似的網站不只一個，做的事情大同小異。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>程式碼倉庫是放整個專案和全部存檔點的地方，通常放在網路上，大家都連得到。</p>
+  </div>
+</section>
+
+<section id="review" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-shield-check" aria-hidden="true"></i>併回去之前</span>
+      <h2>合併之前，先給另一個人看過</h2>
+    </div>
+    <div class="ae-prose">
+      <p>乙改好名額規則，準備合併進主線。主線是大家共用的，也是之後要上線給訪客用的。所以合併之前多一道手續：請另一個人把這次的修改讀過一遍。這叫<b>程式碼審查</b>（合併前，請另一個人讀過這次修改的每一行）。</p>
+      <p>審查的人看到的，不是整個專案，是這一次改了哪幾行：哪些被刪掉、哪些是新加的。範圍小，才讀得仔細。這也是為什麼前面說「一個存檔點只做一件事」。</p>
+      <p>老師審查乙的修改時，留了兩則意見：「這裡把已報名人數簡寫成 n，半年後沒人知道 n 是什麼，直接寫成已報名人數。」「已報名 29 人時，最後一席同時來兩個人，這裡會不會兩個都收？主辦人說先送出的那位得到名額。」乙改好之後，老師才按下同意合併。</p>
+    </div>
+    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+      <div class="ae-yn" data-c="history"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>審查抓得到的</h3><p>看不懂的寫法：名字取得太隨便、一段做太多事。</p><p>漏掉的情況：最後一席同時來兩個人、電話沒填時會不會出錯。</p><p>跟大家約定不一致的地方：例如把名額 30 直接寫在規則裡，沒有放進設定。</p></div></div>
+      <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>審查不保證的</h3><p>讀過不等於跑過。審查的人用眼睛看，看起來對，跑起來仍可能錯。</p><p>第 31 個人到底擋不擋得住，要實際拿例子去試才知道。這件事叫測試，{% include ai-learn/chref.html module=mod slug="testing" label="第四幕" %}專門講。</p></div></div>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：史旺姬只是實習生，她也能審查別人的修改嗎？</div>
+      <details class="ae-reveal"><summary>看答案</summary><div><b>可以，而且很有用。</b>她看不懂的地方，下一個接手的人多半也看不懂，這本身就是意見。審查也是新人最快認識專案的方法：每天讀別人改了什麼，很快就知道東西放在哪。最後同不同意合併，可以交給老師決定。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>合併之前請另一個人讀過；它抓得到看不懂和漏掉的地方，但讀過不等於測過。</p>
+    <p class="ae-source">審查意見與對話為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="ai" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-terminal" aria-hidden="true"></i>現在有 AI 幫忙寫</span>
+      <h2>AI 會寫程式了，存檔點和審查反而更重要</h2>
+    </div>
+    <div class="ae-prose">
+      <p>現在 AI 已經能在編輯器裡幫忙寫程式碼，甚至一次改好幾個檔案。AI 進到編輯器的那一步，在<a href="{{ '/education/software-engineering/#y2021' | relative_url }}">軟體工程時間軸的 2021 年</a>那一站有寫。</p>
+      <p>寫的人換成 AI，這一幕的做法照樣需要。AI 寫得越快，改動越多，就越需要一個一個存檔點，改壞了退得回去；越需要在分支上改，不影響主線；越需要有人讀過，才合併進去。AI 進來之後還有哪些事變了，{% include ai-learn/chref.html module=mod slug="after-launch" label="第六幕" %}會詳細講。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>不管是人還是 AI 寫的，都要存檔點、走分支、給人看過再合併。</p>
+  </div>
+</section>
+
+<section id="quiz3" class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="C">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗 3／6：第三幕</span></div>
+      <p class="ae-quiz__q">乙要把自己的分支合併回主線時，工具停下來說：甲和乙都改了按鈕上的文字，無法自動合併。接下來最合理的做法是哪一個？</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>讓工具自動留下比較晚改的那一個</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>把乙的分支整條刪掉，請乙從頭重做</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>把兩個版本並排看，由人決定留哪個，拿不準就去問主辦人</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>先不合併，等報名頁上線之後再說</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> 兩個人改到同一行，就是<strong>衝突</strong>。工具停下來，正是因為它不該替人選。由人看過兩邊再決定；按鈕寫什麼字是給訪客看的，拿不準就交給主辦人決定。
+        <ul class="ae-quiz__why">
+          <li><b>A</b>：誰晚改就留誰，正是「後存的蓋掉先存的」，等於回到沒有分支的老問題。</li>
+          <li><b>B</b>：乙的分支裡還有名額規則的修改，整條刪掉會連沒衝突的部分一起丟掉。</li>
+          <li><b>D</b>：衝突不會自己消失。拖越久，兩邊差越多，撞在一起的地方只會更多。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>C。衝突要由人決定留哪個；按鈕文字是給訪客看的，拿不準就問主辦人。</div></details>
+      <p class="ae-quiz__hint">自學計分：先選定再看解答；答錯的話，回到上面的 <a href="#conflict" style="color:var(--ae-tip)">「兩個人改到同一行」</a> 重看一次。</p>
+    </div>
+  </div>
+</section>

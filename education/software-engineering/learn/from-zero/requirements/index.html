@@ -1,0 +1,289 @@
+---
+og_image: /assets/img/se-learn/h1-og.jpg
+og_image_width: 1200
+og_image_height: 630
+layout: ai-learn-chapter
+title: 想清楚要做什麼：額滿到底怎麼算
+seo_title: 需求與驗收條件是什麼？用「滿 30 人就關掉」學會把事情問清楚｜軟體工程從零開始第二幕
+description: 完全沒碰過程式也看得懂。主辦人一句「滿 30 人就關掉」藏著一串沒講的問題。學會用例子把需求問清楚，寫成做完可以一條一條核對的驗收條件，也寫下這一版不做什麼。
+keywords: 需求是什麼,驗收條件,邊界情況,規格,需求訪談,軟體工程入門,非本科,零基礎,史旺基
+permalink: /education/software-engineering/learn/from-zero/requirements/
+nav_active: education
+use_ai_learn: true
+ai_module: from-zero
+ai_chapter: requirements
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: 軟體工程學習分享
+    url: /education/software-engineering/
+  - name: 從零開始：一個報名頁是怎麼做出來的
+    url: /education/software-engineering/learn/from-zero/
+  - name: 想清楚要做什麼：額滿到底怎麼算
+    url: /education/software-engineering/learn/from-zero/requirements/
+lead: 主辦人說「滿 30 人就關掉」，聽起來已經講完了。這一幕還是不寫程式，只做一件事：動手之前，先把這七個字問清楚，再寫成做完可以一條一條核對的句子。
+question: 「滿 30 人就關掉」只有七個字，真的要做的時候，還有哪些事沒講？
+hero_map: 1
+outro: 第二幕到這裡：用例子把需求問清楚，寫成驗收條件，也寫下不做什麼。手上有了這一頁紙，下一幕才開始動手寫，並且處理三個人同時改同一份的問題。
+takeaways:
+  - 一句聽起來講完了的話，真的要做時會冒出一串沒講的問題。規則由主辦人決定，做的人不能自己猜。
+  - 猜錯的代價會越滾越大：動手前改一句話，上線後可能要拆掉一整套。
+  - 用例子問，不要用形容詞問。正常的、剛好在邊界的、不該發生的，三種例子各問一次。
+  - 需求是要軟體做到的事；驗收條件是做完可以用「是／否」一條一條核對的句子。
+  - 寫下這一版「不做什麼」，跟寫下要做什麼一樣重要。
+chapter_css: true
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "from-zero" | first %}
+
+<section id="unsaid" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-chat-dots" aria-hidden="true"></i>七個字裡沒講的事</span>
+      <h2>「滿 30 人就關掉」，還差一串答案</h2>
+    </div>
+    <div class="ae-prose">
+      <p>第一幕看過，報名頁裡最容易被小看的是規則。主辦人交代的規則只有一句：「滿 30 人就關掉。」他講完就去忙了，因為在他心裡，這件事已經很清楚。</p>
+      <p>史旺姬坐下來準備動手，才發現自己卡住了。她會做，只是有好幾個地方，不知道主辦人要的是哪一種。老師要她先把卡住的地方一條一條寫下來。</p>
+    </div>
+    <div class="fz-gap" role="img" aria-label="左邊是主辦人以為已經講完的一句話：滿 30 人就關掉。右邊列出實際上還要回答的六個問題。">
+      <div class="fz-gap__said">
+        <span class="fz-gap__cap">主辦人以為講完了</span>
+        <span class="fz-gap__quote">「滿 30 人就關掉。」</span>
+        <span class="fz-gap__note">七個字。在他腦中，答案都有了，只是沒說出口。</span>
+      </div>
+      <div class="fz-gap__ask">
+        <span class="fz-gap__cap">實際上還要回答的</span>
+        <ol>
+          <li>已經 29 人，最後一席同時來了兩個人，算誰的？</li>
+          <li>有人取消，空出來的名額要不要再放出來？</li>
+          <li>額滿之後，訪客打開報名頁會看到什麼？</li>
+          <li>額滿了還想報的人，要不要讓他排候補？</li>
+          <li>同一個人能不能報兩次？</li>
+          <li>截止日是週日。週日還沒到就額滿，或週日到了還沒額滿，各怎麼處理？</li>
+        </ol>
+      </div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>這六個問題，每一個都會改變程式要怎麼寫。而且每一個都沒有標準答案。換一堂課、換一個主辦人，答案就可能不一樣。</p>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：最後一席同時來了兩個人，你會給誰？</div>
+      <details class="ae-reveal"><summary>想好了再打開</summary><div>你怎麼想都可以，但都不算數。這堂課的主辦人決定：<b>先送出的那一位得到名額</b>，另一位看到「已額滿」。重點是這個答案只有他能給。你想到的也許很合理，可是不一定是他要的。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>一句聽起來講完了的話，真的要做時，背後還有一串沒說出口的答案。</p>
+  </div>
+</section>
+
+<section id="guess" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i>為什麼不能自己猜</span>
+      <h2>史旺姬猜了一個答案，做了一整套</h2>
+    </div>
+    <div class="ae-prose">
+      <p>第二個問題「有人取消要怎麼辦」，史旺姬覺得答案很明顯：有人退出，就讓排在後面的人自動補上。這樣最公平，主辦人也不用管。</p>
+      <p>於是她做了一整套：額滿後出現「加入候補」按鈕、候補要排順序、有人取消就自動寄信給下一位說「你遞補成功了」。做了三天，拿給主辦人看。</p>
+      <p>主辦人看完說：「我不要自動遞補。有人取消的時候通知我就好，候補的人我要自己打電話確認。」三天做的東西，大部分用不到。</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="fz-mock" role="img" aria-label="史旺姬猜的版本：額滿後的頁面有加入候補的按鈕，並寫著有人退出時系統會自動幫你補上。">
+        <div class="fz-mock__bar"><i></i><i></i><i></i><span>史旺姬猜的（示意）</span></div>
+        <div class="fz-mock__body">
+          <p class="fz-mock__title">月底的入門課</p>
+          <p class="fz-mock__seats">名額 30 人，還剩 <b>0</b> 個</p>
+          <p class="fz-mock__msg fz-mock__msg--ok">有人退出時，系統會自動幫你補上。</p>
+          <p class="fz-mock__btn">加入候補（目前排第 3 位）</p>
+        </div>
+      </div>
+      <div class="fz-mock" role="img" aria-label="主辦人要的版本：額滿後的頁面只顯示已額滿，沒有候補按鈕；有人取消時由系統通知主辦人。">
+        <div class="fz-mock__bar"><i></i><i></i><i></i><span>主辦人要的（示意）</span></div>
+        <div class="fz-mock__body">
+          <p class="fz-mock__title">月底的入門課</p>
+          <p class="fz-mock__seats">名額 30 人，還剩 <b>0</b> 個</p>
+          <p class="fz-mock__msg fz-mock__msg--no">已額滿</p>
+          <p class="fz-mock__seats">想候補的人直接聯絡主辦人；有人取消時，系統只通知主辦人，要不要找候補由他決定。</p>
+        </div>
+      </div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>這次她運氣還算好，是在上線前發現的。猜錯本身很常見，麻煩的是發現得越晚，要拆掉的東西越多：</p>
+    </div>
+    <ol class="fz-cost" aria-label="越晚發現猜錯，要拆掉的越多">
+      <li><b>動手前就問了</b><span>改一句話。什麼都不用拆。</span></li>
+      <li><b>做完才拿去問</b><span>候補按鈕、排序、自動寄信，三天的東西拆掉重做。</span></li>
+      <li><b>上線後才發現</b><span>已經有人收到「遞補成功」的信，主辦人得一個一個打電話道歉，名單還要人工整理。</span></li>
+    </ol>
+    <p class="ae-key"><small>只記一句</small>規則由提需求的人決定。做的人猜錯，越晚發現，要拆掉的越多。</p>
+    <p class="ae-source">例子為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="examples" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-list-check" aria-hidden="true"></i>怎麼問</span>
+      <h2>用例子問，不要用形容詞問</h2>
+    </div>
+    <div class="ae-prose">
+      <p>學到教訓的史旺姬去問主辦人：「額滿的處理要怎樣才算好？」主辦人說：「就合理一點、順一點。」這句話一樣做不出來。「合理」「順」是形容詞，每個人心裡的樣子都不同。</p>
+      <p>老師教她換一種問法：拿一個具體的情況去問。「已經有 30 個人，第 31 個人按下送出，他會看到什麼？」這種問題，主辦人一聽就能回答，答案也不會被誤會。</p>
+      <p>例子可以分三種。<b>正常的例子</b>是最常見的情況。<b>剛好在邊界的例子</b>是落在界線上、差一個就換結果的情況，這種情況有個名字叫<b>邊界情況</b>：第 30 個人還收，第 31 個人就不收，界線就在這兩個人之間。<b>不該發生的例子</b>是訪客填錯、重複、亂按的情況。錯誤最常躲在後兩種。</p>
+    </div>
+    <p class="edu-table-hint">表格可以左右滑動。</p>
+    <div class="edu-table-wrap">
+      <table class="edu-table">
+        <thead><tr><th scope="col">種類</th><th scope="col">例子</th><th scope="col">問主辦人的問題</th><th scope="col">他的答案</th></tr></thead>
+        <tbody>
+          <tr><td>正常的</td><td>已報名 27 人，第 28 個人來報名</td><td>他填好姓名和信箱送出，會看到什麼？</td><td>「報名成功」，人數變成 28。他會收到一封確認信。</td></tr>
+          <tr><td>邊界</td><td>已報名 29 人，第 30 個人來報名</td><td>最後一個名額，他報得到嗎？</td><td>報得到。報完之後頁面就改成「已額滿」。</td></tr>
+          <tr><td>邊界</td><td>已報名 30 人，第 31 個人打開頁面</td><td>他還能填表嗎？看到什麼？</td><td>不能送出，頁面顯示「已額滿」。沒有候補按鈕。</td></tr>
+          <tr><td>邊界</td><td>已報名 29 人，兩個人幾乎同時按下送出</td><td>名額只剩一個，給誰？</td><td>先送出的那一位得到名額，另一位看到「已額滿」。</td></tr>
+          <tr><td>不該發生的</td><td>同一個信箱報了第二次</td><td>要收第二筆嗎？</td><td>不收。告訴他「這個信箱已經報名過了」。</td></tr>
+          <tr><td>不該發生的</td><td>電話那一欄沒填</td><td>要擋下來嗎？</td><td>不用擋，電話本來就可以不填。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>注意最後一列。史旺姬以為「電話沒填」是不該發生的事，主辦人卻說沒關係。你以為有問題的，提需求的人可能覺得很正常；反過來也一樣。所以每一種都要問，不要替他決定。</p>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：這是哪一種例子？</div>
+      <details class="ae-reveal"><summary>已報名 28 人，第 29 個人來報名</summary><div><b>正常的。</b>還剩兩個名額，報完還剩一個，沒有碰到界線。</div></details>
+      <details class="ae-reveal"><summary>週日截止那天，第 30 個名額還空著</summary><div><b>邊界。</b>兩條界線（截止日和額滿）在這裡碰在一起。要先問主辦人：截止日和額滿，哪個算數？主辦人的答案是哪個先到就先關，所以週日一過，還有空位也不再收。</div></details>
+      <details class="ae-reveal"><summary>有人在姓名欄只打了一個空白</summary><div><b>不該發生的。</b>看起來有填，其實是空的。要問主辦人：這樣算不算有填？</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>問「第 31 個人會看到什麼」，不要問「額滿要怎樣才算好」。</p>
+  </div>
+</section>
+
+<section id="criteria" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-card-checklist" aria-hidden="true"></i>寫下來</span>
+      <h2>需求和驗收條件：把答案寫成能核對的句子</h2>
+    </div>
+    <div class="ae-prose">
+      <p>問到的答案要寫下來，不然過兩天大家記得的版本就不一樣了。寫的時候會用到兩個詞。</p>
+      <p><b>需求</b>是要這個軟體做到的事，由提需求的人決定。「滿 30 人就關掉」「名單要給我」都是需求。做的人可以提問、可以提建議，但不能替他決定。</p>
+      <p><b>驗收條件</b>是做完之後，可以一條一條核對「有沒有做到」的句子。像交屋時的點交清單：每一條打開來看，只有「是」或「否」兩種結果，不會有「差不多」。</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>核對不了的</h3><p>「報名要順暢。」</p><p>怎樣算順暢？主辦人覺得順，訪客可能覺得卡。做完之後，沒有人能回答「是」或「否」。</p></div></div>
+      <div class="ae-yn" data-c="history"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>核對得了的</h3><p>「已報名 30 人時，打開報名頁會看到『已額滿』，而且無法送出。」</p><p>把人數調到 30，打開頁面看一眼，就知道是或否。</p></div></div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>史旺姬把前面問到的答案，整理成這份報名頁的驗收條件：</p>
+    </div>
+    <p class="ae-copybox"><span class="ae-copybox__label">報名頁的驗收條件（示意）</span>1. 已報名 29 人時，第 30 個人送出報名，看到「報名成功」，人數變成 30。
+2. 已報名 30 人時，打開報名頁看到「已額滿」，無法送出。
+3. 已報名 29 人時，兩個人同時送出，先送出的那位報名成功，另一位看到「已額滿」。
+4. 用已經報過的信箱再報一次，看到「這個信箱已經報名過了」，名單沒有多一筆。
+5. 姓名或電子信箱沒填，無法送出，畫面指出是哪一欄；只有電話沒填，可以送出。
+6. 過了週日的報名截止時間，打開報名頁看到「報名已截止」，無法送出。
+7. 有人取消報名時，主辦人會收到一封通知信；名額不會自動給候補的人。
+8. 主辦人可以隨時取得目前的報名名單，裡面有每個人的姓名、信箱、電話。
+9. 報名成功後，報名的人會收到一封確認信。</p>
+    <div class="ae-prose ae-mt">
+      <p>每一條都有一個具體的情況，加上一個看得到的結果。之後要測試的時候，這九條就是現成的清單，第四幕會再用到。</p>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：這句能不能當驗收條件？</div>
+      <details class="ae-reveal"><summary>「額滿的提示要清楚易懂。」</summary><div><b>不能。</b>「清楚易懂」是形容詞，沒辦法回答是或否。改成「額滿時，頁面最上方顯示『已額滿』四個字」就可以核對了。</div></details>
+      <details class="ae-reveal"><summary>「截止前一天，要提醒一下。」</summary><div><b>不能。</b>沒說提醒誰、用什麼方式提醒，做完之後沒辦法回答是或否。要先回去問主辦人，問到答案再寫成有具體情況、有看得到結果的句子。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>需求說要做什麼；驗收條件讓大家用「是／否」核對有沒有做到。</p>
+    <p class="ae-source">驗收條件為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="not-doing" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-x-circle" aria-hidden="true"></i>不做什麼</span>
+      <h2>也要寫下「這一版不做什麼」</h2>
+    </div>
+    <div class="ae-prose">
+      <p>寫完要做的事，老師要史旺姬再寫一段：這一版不做什麼。她問，沒要做的事為什麼也要寫？</p>
+      <p>老師說，因為大家心裡都有「順便一起做」的念頭。主辦人可能以為報名時順便收錢；甲可能以為要做一個讓訪客改資料的頁面。沒寫下來，每個人就會照自己的想像去做或去等，最後有人多做、有人失望。</p>
+    </div>
+    <ol class="ae-numlist">
+      <li><span><b>不做線上付款。</b>這一版只收報名。</span></li>
+      <li><span><b>不做自動遞補。</b>有人取消只通知主辦人，候補由他人工確認。史旺姬做過的那一套，正式寫進「不做」。</span></li>
+      <li><span><b>不做修改報名資料。</b>填錯了要改，請訪客聯絡主辦人。</span></li>
+    </ol>
+    <div class="ae-prose ae-mt">
+      <p>寫下來之後，有兩個好處。第一，主辦人看到清單，如果他其實需要付款，現在就會說，不會等到上線那天。第二，做的人知道邊界在哪裡，不會花三天去做一個沒人要的功能。</p>
+      <p>「不做」指的是這一版先不做。等這一版用過了，再決定下一版要不要加。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>沒寫下「不做」，每個人就會照自己的想像去做或去等。</p>
+  </div>
+</section>
+
+<section id="onepage" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>這一步的成果</span>
+      <h2>這一步做完，手上有一頁紙</h2>
+    </div>
+    <div class="ae-prose">
+      <p>想清楚要做什麼，這一步的成果是一份文件。把需求寫下來的那份文件，常叫<b>規格</b>。它不用很長，報名頁這種大小，一頁紙就夠。</p>
+      <p>這一頁要拿給主辦人看過、點頭。點了頭，甲、乙、丙三個人就照同一份去做，有爭議時也回來看這一頁。</p>
+    </div>
+    <div class="fz-sheet" role="img" aria-label="報名頁的一頁紙，分成四段：要做什麼、不做什麼、驗收條件、還沒決定的事。">
+      <p class="fz-sheet__title">報名頁（第一版）</p>
+      <p class="fz-sheet__part"><b>要做什麼</b><span>讓大家上網報名一堂 30 人的課。欄位：姓名（必填）、電子信箱（必填，不能重複）、電話（可以不填）。滿 30 人顯示「已額滿」；週日截止。報名成功寄確認信。名單要給主辦人。</span></p>
+      <p class="fz-sheet__part"><b>不做什麼</b><span>線上付款、自動遞補、修改報名資料。</span></p>
+      <p class="fz-sheet__part"><b>驗收條件</b><span>上一節的九條。</span></p>
+      <p class="fz-sheet__part"><b>還沒決定的事</b><span>週日截止，是指週日幾點？取消報名要怎麼辦理？有人取消後，空出來的名額要不要重新開放？等主辦人回覆。</span></p>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>最後那一段「還沒決定的事」很重要。問不完是正常的，把還沒有答案的問題寫出來，就不會有人以為它已經決定了，自己先猜一個去做。</p>
+      <p>這一頁紙之後還有另一個讀者：AI。現在很多人會請 AI 幫忙寫程式，它跟第一幕的電腦不一樣：你沒講的，它會自己猜一個補上，而且不一定會告訴你。給它的說明寫得越清楚，它做出來的越接近你要的。這件事在<a href="{{ '/education/ai/learn/coding-agent-basics/' | relative_url }}">AI 寫程式上手</a>那一站有寫，這裡先不展開。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>想清楚的成果是一頁紙：要做什麼、不做什麼、驗收條件、還沒決定的事。</p>
+    <p class="ae-source">一頁紙的內容為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="history" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-compass" aria-hidden="true"></i>回頭看</span>
+      <h2>打字再快，也代替不了先決定要做什麼</h2>
+    </div>
+    <div class="ae-prose">
+      <p>史旺姬那三天的問題，換一個打字更快的人來做也一樣。他只會更快做出一套主辦人不要的東西。寫程式的速度和工具一直在進步，可是「到底要做什麼、怎樣才算對」這一步，還是得有人坐下來問清楚。</p>
+      <p>這個看法很早就有人說過。<a href="{{ '/education/software-engineering/#y1986' | relative_url }}">軟體工程時間軸的 1986 年</a>那一站有寫，<a href="{{ '/education/software-engineering/essence-and-accident/' | relative_url }}">本質與附帶的困難</a>那張圖解也畫了出來；六幕看完再回去讀，會更有感覺。</p>
+      <p>想清楚之後，就要開始動手寫了。{% include ai-learn/chref.html module=mod slug="writing-code" label="第三幕" %}講程式寫出來之後放在哪裡，以及三個人同時改同一份，怎麼不互相蓋掉。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>工具讓你做得更快，但決定做什麼，還是要先問清楚。</p>
+  </div>
+</section>
+
+<section id="quiz2" class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="A">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗 2／6：第二幕</span></div>
+      <p class="ae-quiz__q">史旺姬要替報名頁補一條驗收條件。下面哪一句，做完之後可以直接用「是／否」核對？</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>已報名 30 人時，第 31 個人打開報名頁，看到「已額滿」，無法送出。</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>額滿時要合理地處理多出來的人。</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>報名流程要簡單好用。</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>系統要盡量避免重複報名。</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> A 有具體的情況（已報名 30 人、第 31 個人）和看得到的結果（顯示「已額滿」、無法送出），照著做一次就知道是或否。
+        <ul class="ae-quiz__why">
+          <li><b>B</b>：「合理地處理」沒有說要怎麼處理，做的人只能猜。</li>
+          <li><b>C</b>：「簡單好用」是形容詞，每個人的標準不同。</li>
+          <li><b>D</b>：「盡量避免」沒有說擋不擋。可以改成「同一個信箱報第二次，名單不會多一筆」。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>A。它有具體的情況和看得到的結果，做完只要試一次就能回答是或否；其他三句都說不出怎樣算做到，核對不了。</div></details>
+      <p class="ae-quiz__hint">自學計分：先選定再看解答；答錯的話，回到上面的 <a href="#criteria" style="color:var(--ae-tip)">「需求和驗收條件」</a> 重看一次。</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+@import url("shared.css");
+
+/* 第三幕：專案資料夾示意 */
+.fz-tree { max-width: 460px; margin: 1.5rem auto 0; padding: 1.1rem 1.2rem 1.2rem; border: 2px solid #1c1a17; border-radius: 14px; background: #fffdf9; box-shadow: 8px 8px 0 rgba(28, 26, 23, .12); }
+.fz-tree__root { margin: 0 0 .6rem; display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.05rem; color: #1c1a17; }
+.fz-tree ul { list-style: none; margin: 0; padding: 0 0 0 1.1rem; border-left: 2px solid rgba(28, 26, 23, .25); display: grid; gap: 4px; }
+.fz-tree li { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr); gap: 6px; align-items: baseline; padding: .4rem .5rem; border-radius: 8px; }
+.fz-tree li i.bi { color: #8a5d00; }
+.fz-tree li b { font-weight: 700; color: #1c1a17; }
+.fz-tree li span { grid-column: 2; font-size: .86rem; line-height: 1.6; color: #5f5b53; }
+.fz-tree li.is-bad b { color: #1c1a17; }
+
+/* 第三幕：存檔點時間線 */
+.fz-commits { list-style: none; margin: 1.4rem 0 0; padding: 0 0 0 1.4rem; position: relative; display: grid; gap: 0; }
+.fz-commits::before { content: ""; position: absolute; left: .56rem; top: .6rem; bottom: .6rem; width: 3px; background: #1c1a17; }
+.fz-commits li { position: relative; padding: .7rem 0 .7rem .9rem; }
+.fz-commits li::before { content: ""; position: absolute; left: -1.25rem; top: 1rem; width: 1rem; height: 1rem; border-radius: 50%; background: #fffdf9; border: 3px solid #1c1a17; }
+.fz-commits li.is-here::before { background: #e5a300; border-color: #8a5d00; }
+.fz-commits b { display: block; font-weight: 800; color: #1c1a17; line-height: 1.5; }
+.fz-commits span { display: block; font-size: .86rem; line-height: 1.6; color: #5f5b53; }
+.fz-commits em { font-style: normal; font-size: .82rem; font-weight: 700; color: #8a5d00; }
+
+/* 第三幕：分支與合併示意（時間由上往下，三條線並排） */
+.fz-branch { margin: 1.4rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 2px solid #1c1a17; border-radius: 14px; overflow: hidden; background: #fffdf9; }
+.fz-branch__h { padding: .6rem .5rem; background: #1c1a17; color: #fffdf9; font-weight: 700; font-size: .86rem; text-align: center; }
+.fz-branch__h--main { color: #e5a300; }
+.fz-branch__c { position: relative; min-height: 3.4rem; padding: .55rem .5rem .55rem 1.6rem; font-size: .86rem; line-height: 1.55; color: #5f5b53; border-top: 1px dashed rgba(28, 26, 23, .18); }
+.fz-branch__c::after { content: ""; position: absolute; left: .7rem; top: 0; bottom: 0; width: 3px; background: #5f5b53; }
+.fz-branch__c.is-main::after { background: #e5a300; }
+.fz-branch__c.is-off::after { display: none; }
+.fz-branch__c.is-pt::before { content: ""; position: absolute; z-index: 1; left: .38rem; top: .75rem; width: .8rem; height: .8rem; border-radius: 50%; background: #fffdf9; border: 3px solid #5f5b53; }
+.fz-branch__c.is-main.is-pt::before { border-color: #8a5d00; background: #e5a300; }
+.fz-branch__c b { color: #1c1a17; }
+
+@media (max-width: 480px) {
+  .fz-branch__c { padding-left: 1.4rem; font-size: .8rem; }
+  .fz-branch__h { font-size: .78rem; padding: .55rem .3rem; }
+}
+
+/* 手機上分支示意放大字、避免單字落行 */
+@media (max-width: 860px) {
+  .fz-branch { grid-template-columns: 1.15fr 1fr 1fr; }
+  .fz-branch__c { font-size: .84rem; padding-right: 4px; }
+  .fz-branch__c b { text-wrap: balance; }
+}

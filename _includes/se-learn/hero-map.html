@@ -1,0 +1,14 @@
+{% comment %}
+  零基礎第一站（from-zero）各幕首屏右側的路線圖：五格＋開場，標出現在讀到哪一幕。
+  參數：step（0＝第一幕開場；1–5＝五格，對應第二到第六幕）
+{% endcomment %}
+{% assign hm_steps = "想清楚要做什麼|寫出來|知道對不對|送上線|知道有沒有變好" | split: "|" %}
+{% assign hm_cur = include.step | plus: 0 %}
+<div class="fz-heromap" role="img" aria-label="這份教材的路線：先認識軟體是什麼，再依序走過想清楚要做什麼、寫出來、知道對不對、送上線、知道有沒有變好五格。{% if hm_cur == 0 %}現在在開場。{% else %}現在在第 {{ hm_cur }} 格。{% endif %}">
+  <p class="fz-heromap__cap">一個報名頁，從想法到上線</p>
+  <ol>
+    <li class="{% if hm_cur == 0 %}is-here{% else %}is-done{% endif %}"><i>開場</i><b>軟體是什麼</b></li>
+    {% for s in hm_steps %}<li class="{% if forloop.index == hm_cur %}is-here{% elsif forloop.index < hm_cur %}is-done{% endif %}"><i>第 {{ forloop.index }} 格</i><b>{{ s }}</b></li>{% endfor %}
+  </ol>
+  <p class="fz-heromap__you">{% if hm_cur == 0 %}你在這裡：開場{% else %}你在這裡：第 {{ hm_cur }} 格{% endif %}</p>
+</div>
