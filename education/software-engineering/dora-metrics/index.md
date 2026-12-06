@@ -29,7 +29,7 @@ fig:
   caption: 圖 1：DORA 五項交付指標與兩組分法。名稱、定義與分組依據 DORA〈DORA’s software delivery performance metrics〉（頁面標示 2026-01-05 更新，2026-12-06 查閱）；中文定義為本頁白話改寫。
 illus:
   src: /assets/img/se-learn/dora-metrics.webp
-  alt: AI 生成插畫：水手服少女拿著記事板，看著牆上並排的五個儀表
+  alt: AI 生成插畫：牆上並排五個儀表，戴白色笑臉大帽的老師指著其中一個講解，史旺姬拿著記事板記錄
   width: 1536
   height: 1024
 takeaways:

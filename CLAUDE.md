@@ -57,4 +57,5 @@ Precedence when rules conflict: **user's live instruction > CLAUDE.md（適配�
 - `/human-design-reader` — 用本機引擎排人類圖並產出可核對的繁中解讀。
 - `/site-verify` — 建置＋真瀏覽器驗證頁面（桌機／390px），含上線後 CDN 驗證。
 - `/blast-radius`、`/interrogate`、`/ketchup` — 改動波及分析、Claude＋codex 交叉審查、長任務後補進度並列出待站主決定的事（皆改編自 pstack）。
+- `/retro` — 交付有落差或同類錯誤再犯時的事後檢討：不道歉、不保證，每條教訓落成可指出路徑的改動（測試＞skill 清單＞路由＞記憶）或明講不改的理由（改編自 rwa）。
 - gstack skills: after a visual / Human-Design-engine / perf change, *offer* the matching skill (don't run unprompted) — see `docs/gstack-skills.md`.

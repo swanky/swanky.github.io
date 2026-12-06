@@ -29,7 +29,7 @@ fig:
   caption: 圖 1：部署管線的四道關卡。依據 Martin Fowler〈DeploymentPipeline〉〈ContinuousDelivery〉（2013）與〈Continuous Integration〉（2024 修訂版）；四關的切法是本頁的整理，實際關卡數因團隊而異。
 illus:
   src: /assets/img/se-learn/deployment-pipeline.webp
-  alt: AI 生成插畫：包裹在輸送帶上依序通過幾道檢查閘門，水手服少女站在最後的按鈕旁
+  alt: AI 生成插畫：包裹在輸送帶上依序通過三道亮著綠勾的檢查閘門，史旺姬站在最後的金色按鈕旁；戴白色笑臉大帽的老師在旁邊看
   width: 1536
   height: 1024
 takeaways:

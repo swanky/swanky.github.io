@@ -29,7 +29,7 @@ fig:
   caption: 圖 1：軟體的兩種困難。依 Brooks〈No Silver Bullet〉1986 年技術報告整理，四個特性與右欄例子取自原文第 2、3 節；最下面「放到今天」一行是本頁的觀點，不是原文。
 illus:
   src: /assets/img/se-learn/essence-and-accident.webp
-  alt: AI 生成插畫：水手服少女拿著小槌子，敲著水面上露出的一小角冰山，水面下還有一大塊冰
+  alt: AI 生成插畫：桌上的玻璃水槽裡有一座冰山模型，水面上只露出一小角；戴白色笑臉大帽的老師伸手比向水槽裡的冰山，史旺姬拿著小木槌敲水面上那一小角
   width: 1536
   height: 1024
 takeaways:
