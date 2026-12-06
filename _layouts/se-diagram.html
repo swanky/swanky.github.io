@@ -1,0 +1,93 @@
+---
+layout: home
+---
+{%- comment -%}
+  軟體工程學習分享的圖解頁：一個概念一張圖。
+  front matter：
+    se_slug   對應 _data/se_learn.yml 的 diagrams[].slug（上一張／下一張由資料檔順序決定）
+    lead      首屏一段話：這件事為什麼跟讀者有關
+    define    一句白話定義
+    fig       { src, src_mobile, width, height, alt, caption }  桌機橫式＋手機直式兩張 SVG
+    illus     （選用）{ src, alt, width, height }  首屏插畫，webp 需附 -768.webp
+    takeaways 三到四條帶走的重點
+    sources   [{ title, by, url, note }]  出處，url 必須是實際開過的原始來源
+  內文寫在頁面本體（Markdown），小節用 h2。
+{%- endcomment -%}
+{% assign published = site.data.se_learn.diagrams | where: "status", "published" %}
+{% assign prev_item = nil %}{% assign next_item = nil %}{% assign found = false %}
+{% for d in published %}
+  {% if found and next_item == nil %}{% assign next_item = d %}{% endif %}
+  {% if d.slug == page.se_slug %}{% assign found = true %}{% endif %}
+  {% unless found %}{% assign prev_item = d %}{% endunless %}
+{% endfor %}
+<style>
+.se-diagram { max-width: 1000px; margin: 0 auto; }
+.se-diagram .ae-prose { max-width: 760px; margin: 0 auto; }
+.se-diagram .ae-prose h2 { font-size: 1.45rem; line-height: 1.5; margin: 2.4rem 0 .9rem; color: #10253d; font-weight: 800; }
+.se-diagram .ae-fig { margin: 0 0 2rem; }
+.se-define { max-width: 760px; margin: 0 auto 2rem; padding: 1.1rem 1.3rem; border-left: 5px solid #E5A300; background: #fff8e6; border-radius: 0 14px 14px 0; font-size: 1.1rem; line-height: 1.85; color: #10253d; }
+.se-define b { display: block; font-size: .82rem; letter-spacing: .08em; color: #7a5200; margin-bottom: .25rem; }
+.se-box { max-width: 760px; margin: 2.4rem auto 0; padding: 1.3rem 1.4rem; border: 1px solid #e7e2d8; border-radius: 16px; background: #fff; }
+.se-box h2 { font-size: 1.15rem; margin: 0 0 .8rem; color: #10253d; font-weight: 800; }
+.se-box ul { margin: 0; padding-left: 1.2rem; line-height: 1.9; color: #3b4654; }
+.se-box li + li { margin-top: .35rem; }
+.se-box small { color: #6b6459; }
+.se-nav { max-width: 760px; margin: 2.4rem auto 0; display: flex; flex-wrap: wrap; gap: .8rem; justify-content: space-between; }
+.se-nav a { flex: 1 1 220px; padding: .9rem 1.1rem; border: 1px solid #e7e2d8; border-radius: 14px; background: #fff; text-decoration: none; color: #10253d; font-weight: 700; line-height: 1.6; min-height: 44px; }
+.se-nav a small { display: block; font-weight: 500; color: #6b6459; }
+.se-nav a:hover { border-color: #E5A300; }
+.se-hero-illus { max-width: 720px; }
+.education-page .edu-hero.se-hero { min-height: 0; padding: 56px 0 48px; }
+.education-page .se-hero h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.25; }
+.education-page .se-hero + .edu-section { padding-top: 40px; }
+</style>
+<main id="main" class="education-page">
+  <section class="edu-hero se-hero">
+    <div class="edu-container edu-hero__grid">
+      <div class="edu-hero__content">
+        <span class="edu-hero__status">免費圖解・約 3 分鐘</span>
+        <span class="edu-eyebrow">Software Engineering</span>
+        <h1>{{ page.title }}</h1>
+        <p class="edu-hero__lead">{{ page.lead }}</p>
+      </div>
+      {% if page.illus %}{% include education/illus.html class="edu-illus se-hero-illus" src=page.illus.src alt=page.illus.alt width=page.illus.width height=page.illus.height eager=true label="AI 生成插畫" %}{% endif %}
+    </div>
+  </section>
+
+  <section class="edu-section">
+    <div class="edu-container">
+      <div class="se-diagram ae-page">
+        <p class="se-define"><b>一句話</b>{{ page.define }}</p>
+        <figure class="ae-fig">
+          <a class="portfolio-lightbox" data-gallery="se-{{ page.se_slug }}" data-type="image" href="{{ page.fig.src | relative_url }}">
+            <picture>
+              <source media="(max-width: 767px)" srcset="{{ page.fig.src_mobile | relative_url }}">
+              <img src="{{ page.fig.src | relative_url }}" width="{{ page.fig.width }}" height="{{ page.fig.height }}" alt="{{ page.fig.alt }}"{% unless page.illus %} loading="eager" fetchpriority="high"{% else %} loading="lazy"{% endunless %} decoding="async">
+            </picture>
+          </a>
+          <figcaption>{{ page.fig.caption }} <span class="ae-fig__zoom">點圖放大</span></figcaption>
+        </figure>
+        <div class="ae-prose">
+{{ content }}
+        </div>
+        {% if page.takeaways %}
+        <div class="se-box">
+          <h2>帶走這幾件事</h2>
+          <ul>{% for t in page.takeaways %}<li>{{ t }}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+        {% if page.sources %}
+        <div class="se-box">
+          <h2>出處</h2>
+          <ul>{% for s in page.sources %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a>{% if s.by %}，{{ s.by }}{% endif %}{% if s.note %}<br><small>{{ s.note }}</small>{% endif %}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+        <nav class="se-nav" aria-label="其他圖解">
+          {% if prev_item %}<a href="{{ prev_item.url | relative_url }}"><small>上一張</small>{{ prev_item.title }}</a>{% endif %}
+          {% if next_item %}<a href="{{ next_item.url | relative_url }}"><small>下一張</small>{{ next_item.title }}</a>{% endif %}
+          <a href="{{ '/education/software-engineering/' | relative_url }}"><small>回到</small>軟體工程學習分享</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+</main>

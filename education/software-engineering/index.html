@@ -1,0 +1,83 @@
+---
+layout: home
+title: 軟體工程學習分享
+seo_title: 軟體工程圖解：測試、持續整合、交付指標，一個概念一張圖
+description: 史旺基的軟體工程學習分享。給新手工程師、實習生與專案經理的免費圖解：一個概念一張圖，配上白話說明、例子與原始出處。
+keywords: 軟體工程,軟體工程入門,測試金字塔,持續整合,部署管線,DORA 指標,沒有銀彈,軟體測試,史旺基
+permalink: /education/software-engineering/
+og_image: /assets/img/se-learn/h1-og.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: 水手服少女指著發光的大看板，看板上畫著分層、流程與關係圖
+nav_active: education
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: 軟體工程學習分享
+    url: /education/software-engineering/
+---
+{% assign diagrams = site.data.se_learn.diagrams | where: "status", "published" %}
+<main id="main" class="education-page">
+  {% if site.data.se_learn.hero %}
+  {% include education/hero.html eyebrow="Free Learning" status="免費自學資源" title="軟體工程學習分享" lead="AI 寫程式越來越快，難的那一段反而更清楚：把要什麼講清楚、證明做出來的是對的、出錯了退得回來。這裡把這些基本功畫成圖，一個概念一張，三分鐘看懂一件事。" banner="/assets/img/se-learn/h1.webp" banner_width="1536" banner_height="1024" banner_alt=site.data.se_learn.hero.alt media_label="AI 生成插畫" primary_href="#diagrams" primary_label="從第一張圖開始" secondary_href="#articles" secondary_label="看相關文章" %}
+  {% else %}
+  {% include education/hero.html eyebrow="Free Learning" status="免費自學資源" title="軟體工程學習分享" lead="AI 寫程式越來越快，難的那一段反而更清楚：把要什麼講清楚、證明做出來的是對的、出錯了退得回來。這裡把這些基本功畫成圖，一個概念一張，三分鐘看懂一件事。" primary_href="#diagrams" primary_label="從第一張圖開始" secondary_href="#articles" secondary_label="看相關文章" %}
+  {% endif %}
+
+  <section class="edu-section edu-section--compact">
+    <div class="edu-container"><div class="edu-callout edu-callout--blue"><strong>適合誰：</strong>剛開始寫程式的工程師、實習生，還有要和工程團隊一起工作的專案經理。術語第一次出現都會附一句白話；每一頁最後列出原始出處，想深入可以自己去讀。</div></div>
+  </section>
+
+  <section id="diagrams" class="edu-section">
+    <div class="edu-container">
+      <header class="edu-section-head"><span class="edu-eyebrow">One Concept, One Diagram</span><h2>一個概念一張圖</h2><p>每一頁只講一件事：一張圖、一句白話定義、一個例子，再加上常見的走偏和明天就能做的小動作。不必照順序，挑你現在卡住的那一張看。</p></header>
+      <div class="edu-card-grid">
+        {% for d in diagrams %}
+        <article class="edu-card">
+          {% if d.illus %}{% capture d_img %}/assets/img/se-learn/{{ d.slug }}-768.webp{% endcapture %}<img class="edu-card__image" src="{{ d_img | relative_url }}" alt="" width="768" height="512" loading="lazy" decoding="async">{% else %}{% capture d_img %}/assets/img/se-learn/{{ d.slug }}.svg{% endcapture %}<img class="edu-card__image edu-card__image--contain" src="{{ d_img | relative_url }}" alt="" loading="lazy" decoding="async">{% endif %}
+          <div class="edu-badges"><span class="edu-badge">{{ d.topic }}</span><span class="edu-badge edu-badge--muted">約 3 分鐘</span></div>
+          <h3>{{ d.title }}</h3>
+          <p>{{ d.summary }}</p>
+          <a class="edu-card__link" href="{{ d.url | relative_url }}">看這張圖 →</a>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="edu-section edu-section--tint">
+    <div class="edu-container">
+      <header class="edu-section-head"><span class="edu-eyebrow">How To Read</span><h2>這些圖怎麼來的</h2><p>內容整理自史旺基準備軟體工程分享時做的研究筆記，重新畫成適合自己讀的圖解。</p></header>
+      <div class="edu-card-grid">
+        <article class="edu-card"><div class="edu-badges"><span class="edu-badge">01</span></div><h3>只畫查得到的</h3><p>掛在作者或機構名下的說法，都對過原始來源：原作者的文章、官方文件或研究報告。查不到原文的，不寫成別人說的。</p></article>
+        <article class="edu-card"><div class="edu-badges"><span class="edu-badge">02</span></div><h3>例子和出處分開標</h3><p>出處寫的是概念，例子和「放到今天怎麼看」多半是本頁加的。哪一句來自誰，圖說和頁尾都會寫清楚。</p></article>
+        <article class="edu-card"><div class="edu-badges"><span class="edu-badge">03</span></div><h3>工具會換，做法比較穩</h3><p>這裡不比較哪個工具好。測試怎麼分層、交付怎麼量、困難分哪兩種，這些換了工具還是用得上。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="articles" class="edu-section">
+    <div class="edu-container">
+      <header class="edu-section-head"><span class="edu-eyebrow">Related Articles</span><h2>想讀長一點的</h2><p>技術專欄裡談軟體工程的文章：測試先行、設計邊界、審查與驗證，以及 AI 進來之後這些基本功為什麼更重要。剛開始用 AI 寫程式的人，可以接著讀 <a href="{{ '/education/ai/learn/coding-agent-basics/' | relative_url }}">AI 寫程式上手</a>。</p></header>
+      {%- comment -%} 收錄規則：標籤含 software-engineering。site.posts 已是新到舊。卡片縮圖做法同 education/ai/index.html。 {%- endcomment -%}
+      {% assign se_articles = '' | split: '' %}
+      {% for post in site.posts %}{% if post.tags contains 'software-engineering' %}{% assign se_articles = se_articles | push: post %}{% endif %}{% endfor %}
+      {% assign card_thumbs = site.static_files | where_exp: "f", "f.path contains '-card.jpg'" | map: "path" %}
+      <div class="edu-card-grid">
+        {% for article in se_articles limit: 9 %}
+        <article class="edu-card">
+          {% if article.cover_image %}{% assign card_src = article.cover_image %}{% assign card_thumb = card_src | replace: '.jpg', '-card.jpg' | replace: '.jpeg', '-card.jpg' | replace: '.JPG', '-card.jpg' %}{% if card_thumb != card_src and card_thumbs contains card_thumb %}{% assign card_src = card_thumb %}{% endif %}<img class="edu-card__image" src="{{ card_src | relative_url }}" alt="{{ article.cover_alt | default: article.title }}" loading="lazy">{% endif %}
+          <div class="edu-badges"><span class="edu-badge edu-badge--muted">{{ article.date | date: "%Y-%m-%d" }}</span></div>
+          <h3>{{ article.title }}</h3>
+          {% if article.description %}<p>{{ article.description }}</p>{% endif %}
+          <a class="edu-card__link" href="{{ article.url | relative_url }}">閱讀文章 →</a>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="edu-section edu-section--dark"><div class="edu-container"><header class="edu-section-head"><span class="edu-eyebrow">For Teams</span><h2>想把方法帶進團隊？</h2><p>Agentic Engineering 企業培訓目前以試辦方案開放洽詢，談的是規格、驗證與交付怎麼接上 AI 寫程式的工作流。</p></header><a class="edu-btn edu-btn--light" href="{{ '/education/agentic-engineering/' | relative_url }}">查看企業試辦方案</a></div></section>
+</main>
