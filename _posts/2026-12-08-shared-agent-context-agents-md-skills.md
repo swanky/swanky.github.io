@@ -1,6 +1,6 @@
 ---
-title: "換 AI 工具不用重來：我怎麼讓 Hermes、Claude Code、Codex 共用同一套規則和技能"
-seo_title: "AGENTS.md、SKILL.md 怎麼跨工具共用？Claude Code、Codex、Hermes 多 agent 規則與技能管理實作"
+title: "換 AI 工具不用重來：我怎麼讓 Hermes Agent、Claude Code、Codex 共用同一套規則和技能"
+seo_title: "AGENTS.md、SKILL.md 怎麼跨工具共用？Claude Code、Codex、Hermes Agent 多 agent 規則與技能管理實作"
 date: 2026-12-08
 published: false
 categories: [technical]
@@ -24,6 +24,8 @@ extra_css: |
   .post-content .sc-table th { background: #FBF3DC; border-bottom: 3px solid #E5A300; text-align: left; padding: 9px 10px; line-height: 1.3; }
   .post-content .sc-table td { border-bottom: 1px solid #EEE9DD; padding: 8px 10px; vertical-align: top; line-height: 1.5; overflow-wrap: break-word; }
   .post-content .sc-table td:first-child, .post-content .sc-table th:first-child, .post-content .sc-yes, .post-content .sc-no { white-space: nowrap; }
+  .post-content .sc-table--practices th:first-child, .post-content .sc-table--practices td:first-child { white-space: normal; width: 26%; }
+  .post-content .sc-table--practices th:nth-child(2), .post-content .sc-table--practices td:nth-child(2) { width: 38%; }
   .post-content .sc-table tbody tr:nth-child(even) td { background: #FDFAF3; }
   .post-content .sc-yes { color: #2E8B57; font-weight: 800; }
   .post-content .sc-no { color: #D0573A; font-weight: 800; }
@@ -47,16 +49,16 @@ extra_css: |
 
 所以，帶得走的是你**寫下來**的東西。
 
-我自己的網站 repo，平常就有三個 AI 工具輪流進來做事：Claude Code、Codex，還有 Hermes。它們讀檔的方式各不相同，我也不想維護三份規則。這篇記錄我現在的做法：哪些東西放哪裡、怎麼檢查有沒有走樣、被糾正之後怎麼寫回去，以及共用之後多出來的資安風險。公開信講的是方向，這篇講的是一個人今天就能做到哪裡。
+我自己的網站，程式碼、文章和規則檔都放在同一個專案資料夾裡（工程師叫它 repo），平常就有三個 AI 工具輪流進來做事：Claude Code、Codex，還有 Hermes Agent。它們讀檔的方式各不相同，我也不想維護三份規則。這篇記錄我現在的做法：哪些東西放哪裡、怎麼檢查有沒有走樣、被糾正之後怎麼寫回去，以及共用之後多出來的資安風險。公開信講的是方向，這篇講的是一個人今天就能做到哪裡。
 
 <div class="article-tldr">
   <span class="article-tldr-label">30 秒結論</span>
   <ul>
     <li><strong>標準早就在跑，公開信是宣示</strong>：MCP、AGENTS.md、Agent Skills 已交給 Linux 基金會底下的中立組織管理。你要關心的不是誰簽了信，是自己的檔案用不用這些格式。</li>
-    <li><strong>同一個資料夾，三個工具讀到的檔案不一樣</strong>：Hermes 遇到 AGENTS.md 就不讀 CLAUDE.md；Claude Code 有 CLAUDE.md 就以它為準。共用規則只能放在大家都會讀的那一份。</li>
+    <li><strong>同一個資料夾，三個工具讀到的檔案不一樣</strong>：Hermes Agent 遇到 AGENTS.md 就不讀 CLAUDE.md；Claude Code 有 CLAUDE.md 就以它為準。共用規則只能放在大家都會讀的那一份。</li>
     <li><strong>一份總綱、幾行薄入口、一份技能正本</strong>：AGENTS.md 寫工具中立的規則，CLAUDE.md 只寫執行方式；技能用 SKILL.md 格式，其他位置用腳本產生鏡像，測試比對有沒有漂移。</li>
     <li><strong>規則檔是給 AI 的參考，不是強制</strong>：能測就交給測試，絕對禁止的交給權限設定，被糾正就寫回檔案、記憶排最後。各家官方文件也都這樣建議。共用的規則檔同時是共用的攻擊面，要當程式碼審。</li>
-    <li><strong>讀不到總綱的 agent，只能給通用答案</strong>：我用的 Grok Bot 讀不到這個 repo，它擬的健檢指令就撞上兩條站上規則。把總綱開給它，或把它的產出當草稿再對照。</li>
+    <li><strong>讀不到總綱的 agent，只能給通用答案</strong>：我用的 Grok Bot 讀不到這個專案資料夾，它擬的健檢指令就撞上兩條站上規則。把總綱開給它，或把它的產出當草稿再對照。</li>
   </ul>
 </div>
 
@@ -87,8 +89,8 @@ extra_css: |
 <details class="sc-gloss">
   <summary>先看名詞小抄（點開）</summary>
   <dl>
-    <dt>Agent（AI 代理）</dt><dd>會自己讀檔、改檔、跑指令，一步步把任務做完的 AI 工具。本文的三個例子是 Claude Code、Codex、Hermes。</dd>
-    <dt>repo（程式庫）</dt><dd>一個專案的全部檔案與修改紀錄。</dd>
+    <dt>Agent（AI 代理）</dt><dd>會自己讀檔、改檔、跑指令，一步步把任務做完的 AI 工具。本文的三個例子是 Claude Code、Codex、Hermes Agent。</dd>
+    <dt>專案資料夾（repo）</dt><dd>一個專案的全部檔案，以及每一次修改的紀錄。</dd>
     <dt>AGENTS.md</dt><dd>放在專案裡、寫給 AI 工具看的說明書，像是給 agent 讀的 README。</dd>
     <dt>CLAUDE.md</dt><dd>Claude Code 專用的同類檔案。</dd>
     <dt>技能（skill）</dt><dd>一個資料夾，裡面一份 SKILL.md 寫「什麼時候用、怎麼做」，可以附腳本和參考檔。AI 需要時才整份讀進來。</dd>
@@ -137,18 +139,18 @@ extra_css: |
   <tbody>
     <tr><td><strong>Claude Code</strong></td><td>CLAUDE.md；新版也能直接讀 AGENTS.md</td><td>預設只讀 CLAUDE.md。CLAUDE.md 裡寫一行 <code>@AGENTS.md</code>，就會把 AGENTS.md 一起載入 <a href="https://code.claude.com/docs/en/memory">[4]</a></td><td><code>.claude/skills/</code> <a href="https://code.claude.com/docs/en/memory">[4]</a></td></tr>
     <tr><td><strong>Codex</strong></td><td>AGENTS.md <a href="https://agents.md/">[2]</a></td><td>讀 AGENTS.md</td><td>從目前資料夾一路往上，掃每一層的 <code>.agents/skills/</code> <a href="https://learn.chatgpt.com/zh-Hant/docs/build-skills">[5]</a></td></tr>
-    <tr><td><strong>Hermes</strong></td><td>.hermes.md、AGENTS.md、CLAUDE.md 等都認得</td><td>只載入一種，先找到先用：AGENTS.md 排在 CLAUDE.md 前面，所以讀 AGENTS.md <a href="https://hermesagent.com/docs/user-guide/features/context-files">[7]</a></td><td>自己的技能目錄；另可用 <code>external_dirs</code> 掃描共用目錄 <a href="https://hermesagent.com/docs/user-guide/features/skills">[6]</a></td></tr>
+    <tr><td><strong>Hermes Agent</strong></td><td>.hermes.md、AGENTS.md、CLAUDE.md 等都認得</td><td>只載入一種，先找到先用：AGENTS.md 排在 CLAUDE.md 前面，所以讀 AGENTS.md <a href="https://hermesagent.com/docs/user-guide/features/context-files">[7]</a></td><td>自己的技能目錄；另可用 <code>external_dirs</code> 掃描共用目錄 <a href="https://hermesagent.com/docs/user-guide/features/skills">[6]</a></td></tr>
   </tbody>
 </table>
 </div>
 
 這張表最重要的一格，是第三欄。
 
-同一個 repo 裡同時放 AGENTS.md 和 CLAUDE.md，Claude Code 以 CLAUDE.md 為準，Hermes 卻只讀 AGENTS.md、看不到 CLAUDE.md。如果你把「文案不能出現雇主名」這種規則寫在 CLAUDE.md，Claude Code 會照做，Hermes 根本不知道有這條。
+同一個專案資料夾裡同時放 AGENTS.md 和 CLAUDE.md，Claude Code 以 CLAUDE.md 為準，Hermes Agent 卻只讀 AGENTS.md、看不到 CLAUDE.md。如果你把「文案不能出現雇主名」這種規則寫在 CLAUDE.md，Claude Code 會照做，Hermes Agent 根本不知道有這條。
 
 所以第一個原則很簡單：**要所有工具都遵守的規則，只能放在所有工具都會讀的那一份。** 以目前三家的讀法，那一份是 AGENTS.md。
 
-不只這三家。GitHub Copilot 也讀 AGENTS.md，而且同一個 repo 裡有多份時，**離正在改的檔案最近的那一份優先**；[[12]](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions) AGENTS.md 官網對巢狀檔案也是同樣的規則。[[2]](https://agents.md/) Gemini CLI 預設讀 GEMINI.md，要它讀 AGENTS.md，得在設定檔的 `context.fileName` 裡加上去。[[13]](https://geminicli.com/docs/cli/gemini-md/)
+不只這三家。GitHub Copilot 也讀 AGENTS.md，而且同一個專案資料夾裡有多份時，**離正在改的檔案最近的那一份優先**；[[12]](https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions) AGENTS.md 官網對巢狀檔案也是同樣的規則。[[2]](https://agents.md/) Gemini CLI 預設讀 GEMINI.md，要它讀 AGENTS.md，得在設定檔的 `context.fileName` 裡加上去。[[13]](https://geminicli.com/docs/cli/gemini-md/)
 
 讀法也會隨版本改變。Claude Code 的文件寫明，直接讀 AGENTS.md 需要 v2.1.277 以後的版本，有些情境讀不到，這時還是要從 CLAUDE.md 匯入。[[4]](https://code.claude.com/docs/en/memory) 這也是我不靠記憶、每次照官方文件核對的原因。
 
@@ -161,9 +163,9 @@ extra_css: |
 
 <figure>
   <a href="{{ '/assets/img/technical/shared-agent-context/shared-context-architecture.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="shared-agent-context" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/shared-agent-context/shared-context-architecture-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/shared-agent-context/shared-context-architecture.svg' | relative_url }}" alt="架構圖：Claude Code 透過 CLAUDE.md 匯入 AGENTS.md，Codex 與 Hermes 直接讀 AGENTS.md；AGENTS.md 是唯一的總綱，指向技能正本、Markdown 知識庫與自動檢查三樣共用資產；記憶、對話歷史與個人化設定留在各家平台，帶不走" width="960" height="640"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/shared-agent-context/shared-context-architecture-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/shared-agent-context/shared-context-architecture.svg' | relative_url }}" alt="架構圖：Claude Code 透過 CLAUDE.md 匯入 AGENTS.md，Codex 與 Hermes Agent 直接讀 AGENTS.md；AGENTS.md 是唯一的總綱，指向技能正本、Markdown 知識庫與自動檢查三樣共用資產；記憶、對話歷史與個人化設定留在各家平台，帶不走" width="960" height="640"></picture>
   </a>
-  <figcaption>自製圖解：我的網站 repo 目前的分工。工具讀檔規則依官方文件 <a href="https://code.claude.com/docs/en/memory">[4]</a><a href="https://learn.chatgpt.com/zh-Hant/docs/build-skills">[5]</a><a href="https://hermesagent.com/docs/user-guide/features/context-files">[7]</a>。</figcaption>
+  <figcaption>自製圖解：我的網站專案資料夾目前的分工。工具讀檔規則依官方文件 <a href="https://code.claude.com/docs/en/memory">[4]</a><a href="https://learn.chatgpt.com/zh-Hant/docs/build-skills">[5]</a><a href="https://hermesagent.com/docs/user-guide/features/context-files">[7]</a>。</figcaption>
 </figure>
 
 ### 總綱裡放什麼
@@ -175,7 +177,7 @@ extra_css: |
 3. 內容規範：語言、用詞、稱謂、哪些字永遠不能出現。
 4. 環境事實與既知陷阱：例如哪個背景程序會在操作空檔把檔案改回去。
 5. 共用技能的位置與同步方式。
-6. 跨 agent 原則：不覆蓋使用者沒提交的變更、不讀機密檔、repo 裡不寫死模型或 API 金鑰。
+6. 跨 agent 原則：不覆蓋使用者沒提交的變更、不讀機密檔、專案資料夾裡不寫死模型或 API 金鑰。
 
 這些規則不管誰來做都成立，所以放總綱。
 
@@ -212,7 +214,7 @@ extra_css: |
 
 ## 技能只留一份正本，鏡像交給腳本 {#skills}
 
-規則講「不能做什麼」，技能講「這件事怎麼做」：怎麼把 LinkedIn 文章逐字搬上網站、怎麼畫站上的圖解、怎麼用瀏覽器驗證頁面。我網站 repo 目前有十一個這樣的技能。
+規則講「不能做什麼」，技能講「這件事怎麼做」：怎麼把 LinkedIn 文章逐字搬上網站、怎麼畫站上的圖解、怎麼用瀏覽器驗證頁面。我的網站專案資料夾目前有十一個這樣的技能。
 
 技能用的是 Agent Skills 格式：一個資料夾，裡面至少有一份 SKILL.md，開頭用 YAML 寫 `name` 和 `description`，下面是 Markdown 寫的做法，可以附腳本和參考檔。[[3]](https://agentskills.io/specification) 我那個瀏覽器驗證技能的開頭長這樣：
 
@@ -231,7 +233,7 @@ description: 用真的瀏覽器驗證 swanky.github.io 的頁面：本機建置�
 麻煩在於三個工具找技能的地方不同。我的分工是：
 
 - **正本**放 `.agents/skills/<名稱>/`，Codex 本來就會掃這裡。[[5]](https://learn.chatgpt.com/zh-Hant/docs/build-skills)
-- **Hermes** 在使用者層設定裡用 `external_dirs` 加掃這個目錄。[[6]](https://hermesagent.com/docs/user-guide/features/skills)
+- **Hermes Agent** 在使用者層設定裡用 `external_dirs` 加掃這個目錄。[[6]](https://hermesagent.com/docs/user-guide/features/skills)
 - **Claude Code** 讀 `.claude/skills/`，所以由一支腳本 `tools/sync-agent-skills.mjs` 把正本複製過去，產生鏡像。
 
 鏡像最怕有人（或某個 agent）順手改了鏡像、沒改正本，兩邊從此分岔。所以同一支腳本有 `--check` 模式：逐位元組比對兩邊，有任何差異就回報失敗。我為了寫這篇，故意在鏡像裡加了一行，再跑一次：
@@ -250,13 +252,13 @@ $ node tools/sync-agent-skills.mjs --check
 還有兩件小事，讓技能真的能跨工具：
 
 - **技能裡的工具名要寫成能力，不寫成某家的指令。** 另一個工作區的 Codex 入口特別寫了一段翻譯規則：舊技能裡出現的 `Bash`、`Read`、`Write` 當成能力描述，用當下環境可用的工具達成；「Claude」若是指執行者，就讀成「目前的 AI agent」。新寫的技能，我盡量一開始就寫成工具中立。
-- **外部裝來的技能，記下來源與雜湊值。** 兩個工作區都有一份 `skills-lock.json`，記錄每個第三方技能從哪個 repo、哪個路徑來，以及內容的雜湊值。技能本質上是給 AI 執行的指令，來路要查得到，被改過要看得出來。下面講資安時會說為什麼這件事不是潔癖。
+- **外部裝來的技能，記下來源與雜湊值。** 兩個工作區都有一份 `skills-lock.json`，記錄每個第三方技能從哪個來源專案、哪個路徑來，以及內容的雜湊值。技能本質上是給 AI 執行的指令，來路要查得到，被改過要看得出來。下面講資安時會說為什麼這件事不是潔癖。
 
 ## 能機械判斷的規則，交給測試 {#lint}
 
 規則寫得再清楚，AI 還是會漏。不是它故意的，而是規則一長，總有幾條在某次任務裡沒被想起來。
 
-我的對策是：**能用程式判斷對錯的規則，就不要只寫在規則檔裡期待 AI 記得。** 網站 repo 的 `npm test` 裡有幾個例子：
+我的對策是：**能用程式判斷對錯的規則，就不要只寫在規則檔裡期待 AI 記得。** 網站專案資料夾的 `npm test` 裡有幾個例子：
 
 - **用詞**：RWA 的中文站上一律寫「現實世界資產」，另一種常見譯法不准出現。這條原本只寫在規則檔，現在由測試掃過所有公開頁面，出現就失敗。（所以這一段我也沒辦法把那個譯法寫出來給你看。）
 - **技能鏡像**：上一節的 `--check`。
@@ -276,7 +278,7 @@ $ node tools/sync-agent-skills.mjs --check
   <a href="{{ '/assets/img/technical/shared-agent-context/correction-loop.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="shared-agent-context" data-type="image">
     <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/shared-agent-context/correction-loop-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/shared-agent-context/correction-loop.svg' | relative_url }}" alt="流程圖：被指出落差後，先還原事實、找根因，再選修補層級，依序是測試或腳本、技能步驟、總綱路由、記憶；改完要證明測試先失敗後通過，下一次不論哪個工具接手都會讀到同一條規則" width="960" height="470"></picture>
   </a>
-  <figcaption>自製圖解：我網站 repo 裡 retro 技能的修補順序。</figcaption>
+  <figcaption>自製圖解：我網站專案資料夾裡 retro 技能的修補順序。</figcaption>
 </figure>
 
 四個層級由強到弱是：
@@ -286,7 +288,7 @@ $ node tools/sync-agent-skills.mjs --check
 3. **總綱的路由**：在 AGENTS.md 或薄入口補一條「遇到什麼情況，先讀哪份文件」。
 4. **記憶**：最後手段。
 
-記憶排最後，理由跟那封公開信講的是同一件事：記憶留在平台裡。我在 Claude Code 存的記憶，Codex 和 Hermes 看不到；換一台電腦，可能連 Claude Code 自己都看不到。retro 技能裡就寫著這句：教訓只留在記憶裡，其他工具和沒讀到那則記憶的 session 都看不到。
+記憶排最後，理由跟那封公開信講的是同一件事：記憶留在平台裡。我在 Claude Code 存的記憶，Codex 和 Hermes Agent 看不到；換一台電腦，可能連 Claude Code 自己都看不到。retro 技能裡就寫著這句：教訓只留在記憶裡，其他工具和沒讀到那則記憶的 session 都看不到。
 
 所以我會定期把記憶裡反覆出現的教訓「升級」成檔案：變成測試、變成技能裡的一個步驟，或變成總綱的一行。
 
@@ -294,10 +296,10 @@ $ node tools/sync-agent-skills.mjs --check
 
 規則和技能之外，還有一大塊是「背景知識」：網站架構怎麼分、設計語言是什麼、品牌手冊怎麼規定語氣。
 
-這些我全部用 Markdown 寫，放在 repo 裡：
+這些我全部用 Markdown 寫，放在專案資料夾裡：
 
-- **網站 repo**：`docs/` 底下有架構說明、設計系統和品牌手冊。公開的幾份跟著網站 repo 走；品牌手冊這類私人文件，放在 `docs/` 裡另一個不公開的 git repo 管版本。技能需要時直接寫路徑叫 AI 去讀，例如專欄技能會要求先讀品牌手冊的語氣與審稿清單。
-- **Hermes 工作區**：這是我放個人品牌素材的地方，目錄就是一條管線。`00_inbox` 收原始素材，整理成 `10_knowledge` 的知識卡，再長成 X 與 LinkedIn 的貼文，最後回饋到網站。最上層的 AGENTS.md 只寫邊界和流程，細節交給 README。另外有一個語氣技能，裡面放的不是步驟，而是語氣設定檔和寫作範例，本質上是一包知識。
+- **網站專案資料夾**：`docs/` 底下有架構說明、設計系統和品牌手冊。公開的幾份跟著網站專案資料夾走；品牌手冊這類私人文件，放在 `docs/` 裡另一個不公開的專案資料夾管版本。技能需要時直接寫路徑叫 AI 去讀，例如專欄技能會要求先讀品牌手冊的語氣與審稿清單。
+- **Hermes Agent 工作區**：這是我放個人品牌素材的地方，目錄就是一條管線。`00_inbox` 收原始素材，整理成 `10_knowledge` 的知識卡，再長成 X 與 LinkedIn 的貼文，最後回饋到網站。最上層的 AGENTS.md 只寫邊界和流程，細節交給 README。另外有一個語氣技能，裡面放的不是步驟，而是語氣設定檔和寫作範例，本質上是一包知識。
 
 選 Markdown 不是因為它多厲害，而是它**夠笨**：
 
@@ -305,7 +307,7 @@ $ node tools/sync-agent-skills.mjs --check
 - 進 git 就有 diff。AI 改了知識庫的哪一句，我審得到，也還原得回去。
 - 沒有任何一家廠商的格式要轉。哪天換工具，資料夾整包搬走就好。
 
-缺點也要講：Markdown 沒有權限分級，放進 repo 的東西，能讀 repo 的 agent 都讀得到。所以機密、金鑰、私人資料一開始就不放進這些目錄。這一條寫在總綱裡，但光寫還不夠，後面講安全時會說為什麼。
+缺點也要講：Markdown 沒有權限分級，放進專案資料夾的東西，能讀這個資料夾的 agent 都讀得到。所以機密、金鑰、私人資料一開始就不放進這些目錄。這一條寫在總綱裡，但光寫還不夠，後面講安全時會說為什麼。
 
 ## 拿官方最佳實踐來對照 {#practices}
 
@@ -316,7 +318,7 @@ OpenAI 寫他們用 Codex 開發產品的經驗時，說法很直接：他們不
 下面逐條對照。最後一欄是我這套現在的狀況，**還沒做到的也照寫**：
 
 <div class="sc-wrap">
-<table class="sc-table">
+<table class="sc-table sc-table--practices">
   <caption>官方建議與我的做法對照（行數為 2026-12-08 實測）</caption>
   <thead><tr><th>建議</th><th>出處</th><th>我這套怎麼做</th></tr></thead>
   <tbody>
@@ -328,7 +330,7 @@ OpenAI 寫他們用 Codex 開發產品的經驗時，說法很直接：他們不
     <tr><td>上下文有限，只留高訊號內容，其餘用路徑按需讀</td><td>Anthropic 上下文工程 <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">[20]</a></td><td>CLAUDE.md 的路由表：遇到什麼情況才讀哪份文件，開頭不預讀</td></tr>
     <tr><td>技能說明要寫「做什麼＋何時用」，用第三人稱；主檔 500 行內</td><td>Claude 平台的技能撰寫指南 <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">[21]</a></td><td>技能說明都寫了觸發時機；最長的一份 311 行</td></tr>
     <tr><td>最有價值的內容是「踩過的坑」：違反直覺的環境事實</td><td>Agent Skills 撰寫指南 <a href="https://agentskills.io/skill-creation/best-practices">[22]</a></td><td>總綱有一節「既知陷阱」，記的都是真的出過事的坑</td></tr>
-    <tr><td>用「有技能」和「沒技能」各跑一次，比較結果</td><td>Agent Skills 評估指南 <a href="https://agentskills.io/skill-creation/evaluating-skills">[23]</a>；Claude 指南也建議先寫評估再寫長文件 <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">[21]</a></td><td class="sc-no">還沒做。我的技能都是被糾正後改出來的，沒有做過有無對照</td></tr>
+    <tr><td>用「有技能」和「沒技能」各跑一次，比較結果</td><td>Agent Skills 評估指南 <a href="https://agentskills.io/skill-creation/evaluating-skills">[23]</a>；Claude 指南也建議先寫評估再寫長文件 <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">[21]</a></td><td><span class="sc-no">還沒做。</span>我的技能都是被糾正後改出來的，沒有做過有無對照</td></tr>
   </tbody>
 </table>
 </div>
@@ -363,8 +365,8 @@ Cloud Security Alliance 在 2026 年 10 月的研究筆記把這件事講得很�
   <caption>多工具共用規則的常見失敗模式</caption>
   <thead><tr><th>失敗模式</th><th>症狀</th><th>我的對策</th></tr></thead>
   <tbody>
-    <tr><td>入口長胖</td><td>有人把專案規則寫回 CLAUDE.md，Hermes 和 Codex 看不到</td><td>總綱寫明薄入口不得另訂專案規則；衝突一律當錯誤修</td></tr>
-    <tr><td>個人覆寫檔</td><td>放一份 CLAUDE.local.md，Claude Code 就不再直接讀 AGENTS.md <a href="https://code.claude.com/docs/en/memory">[4]</a>；Hermes 遇到 AGENTS.override.md 會用它取代 AGENTS.md <a href="https://hermesagent.com/docs/user-guide/features/context-files">[7]</a></td><td>個人覆寫檔不進版控，用之前知道它會蓋掉什麼</td></tr>
+    <tr><td>入口長胖</td><td>有人把專案規則寫回 CLAUDE.md，Hermes Agent 和 Codex 看不到</td><td>總綱寫明薄入口不得另訂專案規則；衝突一律當錯誤修</td></tr>
+    <tr><td>個人覆寫檔</td><td>放一份 CLAUDE.local.md，Claude Code 就不再直接讀 AGENTS.md <a href="https://code.claude.com/docs/en/memory">[4]</a>；Hermes Agent 遇到 AGENTS.override.md 會用它取代 AGENTS.md <a href="https://hermesagent.com/docs/user-guide/features/context-files">[7]</a></td><td>個人覆寫檔不進版控，用之前知道它會蓋掉什麼</td></tr>
     <tr><td>巢狀規則</td><td>子資料夾裡的 AGENTS.md 優先於根目錄那份 <a href="https://agents.md/">[2]</a></td><td>子資料夾只放該處專屬的補充，不重寫總綱</td></tr>
     <tr><td>讀法改版</td><td>工具更新後，讀檔規則跟你記得的不一樣</td><td>照官方文件核對，看啟動訊息實際載入了哪些檔</td></tr>
     <tr><td>總綱太長</td><td>上下文被規則佔滿，真正的任務反而塞不下</td><td>總綱只留硬規則，細節用路由按需讀</td></tr>
@@ -378,9 +380,9 @@ Cloud Security Alliance 在 2026 年 10 月的研究筆記把這件事講得很�
 
 ## 第四個 agent：讀不到總綱的那一個 {#outside}
 
-前面講的三個工具，都在我電腦上、打開同一個 repo 工作。但我最近也常用 Grok Bot。它住在 X 上，讀得到公開貼文，以及我開放給它的資料夾，讀不到我電腦的硬碟和這個 repo。這套分工我在〈[我讓兩個 AI 在私有倉庫裡互相留言，幫我把作品發上 X]({{ '/technical/grok-x-relay-experiment/' | relative_url }})〉寫過。
+前面講的三個工具，都在我電腦上、打開同一個專案資料夾工作。但我最近也常用 Grok Bot。它住在 X 上，讀得到公開貼文，以及我開放給它的資料夾，讀不到我電腦的硬碟和這個專案資料夾。這套分工我在〈[我讓兩個 AI 在私有倉庫裡互相留言，幫我把作品發上 X]({{ '/technical/grok-x-relay-experiment/' | relative_url }})〉寫過。
 
-寫這篇的同一天，我請 Grok Bot 幫我擬一份「全站健檢」的指令，再交給 Claude Code 執行。那份指令寫得很完整，有效能、無障礙、SEO、連結檢查、CI 五個項目，每項各開一個 PR。但交給讀得到總綱的 Claude Code 對照之後，有幾處跟我的 repo 對不上：
+寫這篇的同一天，我請 Grok Bot 幫我擬一份「全站健檢」的指令，再交給 Claude Code 執行。那份指令寫得很完整，有效能、無障礙、SEO、連結檢查、CI 五個項目，每項各開一個 PR。但交給讀得到總綱的 Claude Code 對照之後，有幾處跟我的專案對不上：
 
 - **分支名稱**：指令寫「不要推到 main」，但這個網站的部署分支叫 master，總綱的部署段就寫了。
 - **圖片轉檔**：指令建議把大圖轉成新格式。可是總綱規定文章 banner 一律保留原圖原畫質，不得轉檔取代。
@@ -391,7 +393,7 @@ Cloud Security Alliance 在 2026 年 10 月的研究筆記把這件事講得很�
 所以共用規則還要考慮一種情況：**不是每個 agent 都打開同一個資料夾。** 這次我做了第一步，第二步還沒做：
 
 - **它的產出當草稿，不當指令。** 讀不到總綱的 agent 寫的計畫，先交給讀得到總綱的 agent 對照規則、實際量測，再決定做哪些。這次的健檢就是這樣處理的。
-- **把總綱放到它讀得到的地方。** 我的 AGENTS.md 本來就在公開 repo 裡，沒有機密。下次要它擬跟這個網站有關的東西，可以先把總綱給它讀。總綱不放機密，交給外部的 agent 也不用擔心。
+- **把總綱放到它讀得到的地方。** 我的 AGENTS.md 本來就公開放在 GitHub 上，沒有機密。下次要它擬跟這個網站有關的東西，可以先把總綱給它讀。總綱不放機密，交給外部的 agent 也不用擔心。
 
 ## 帶得走的和帶不走的 {#portable}
 
@@ -404,7 +406,7 @@ Cloud Security Alliance 在 2026 年 10 月的研究筆記把這件事講得很�
   <tbody>
     <tr><td>專案規則</td><td>AGENTS.md（總綱）</td><td class="sc-yes">帶得走</td><td>工具專屬的內容留在薄入口，換工具時只重寫幾行</td></tr>
     <tr><td>技能</td><td>SKILL.md 正本＋鏡像</td><td class="sc-yes">帶得走</td><td>技能裡寫能力，不寫某家的工具名；同步檢查進測試</td></tr>
-    <tr><td>知識庫</td><td>repo 裡的 Markdown</td><td class="sc-yes">帶得走</td><td>機密不放進去</td></tr>
+    <tr><td>知識庫</td><td>專案資料夾裡的 Markdown</td><td class="sc-yes">帶得走</td><td>機密不放進去</td></tr>
     <tr><td>自動檢查</td><td><code>npm test</code>、檢查腳本</td><td class="sc-yes">帶得走</td><td>跟 AI 工具無關，誰改壞都會紅</td></tr>
     <tr><td>工具專屬設定</td><td>權限、hook、MCP 連線設定</td><td>要重設</td><td>設定檔各家格式不同；MCP 伺服器本身可共用，連線設定要各寫一份</td></tr>
     <tr><td>記憶</td><td>各家平台</td><td class="sc-no">大多帶不走</td><td>反覆出現的教訓定期升級成測試、技能或總綱</td></tr>
@@ -427,7 +429,7 @@ Cloud Security Alliance 在 2026 年 10 月的研究筆記把這件事講得很�
 4. **技能只留一份正本，同步檢查放進 CI。** 外部技能記來源與雜湊值，跟管第三方套件一樣。
 5. **規則能測就測。** 每次被糾正，先問這條能不能寫成檢查；能的話，規則檔裡就不用再多寫一段請 AI 小心。
 6. **規則檔當程式碼審，禁止事項交給權限。** AGENTS.md、SKILL.md 的改動要有人審；「不准讀機密」這種規則，用工具的權限設定強制，不能只寫成文字。
-7. **知識庫用純文字進版控。** 權限跟著 repo 走，機密從源頭就不放進去。
+7. **知識庫用純文字進版控。** 誰看得到，跟著專案資料夾的權限走，機密從源頭就不放進去。
 8. **把記憶和對話紀錄當成會消失的東西。** 重要的決定定期搬進檔案。
 
 這封公開信沒有時程，合作名單也還在招人。標準什麼時候真的互通，不是使用者能決定的事。使用者能決定的，是今天把規則寫在哪裡、用什麼格式寫、誰能改它。
