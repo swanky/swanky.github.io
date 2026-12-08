@@ -96,3 +96,12 @@ test('960px fallbacks excluded from the deploy are hosted in swanky/photo-fallba
   const changed = paths.filter((p) => hosted[p] !== index.get(p));
   assert.deepEqual(changed, [], `本機圖檔與 photo-fallbacks 上的不同：${changed.slice(0, 5).join(', ')}。${SYNC_HINT}`);
 });
+
+test('no page links straight to a 960px fallback that is not deployed', () => {
+  // 2026-12-09：這批圖主站不上線，頁面直接寫它的路徑會破圖（曾有一頁的放大圖連到 14-960.webp）。圖片請走 flickr/source.html／flickr/url.html。
+  const files = execFileSync('git', ['ls-files', '--', '*.html', '*.md', '*.liquid'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 }).trim().split('\n');
+  // 只抓「直接當網址輸出」的寫法（src／href 等屬性值，或接 relative_url／absolute_url）；當成 flickr/source.html 的 image= 參數傳入是正常用法。
+  const direct = /(?:(?:src|srcset|href|content)=["'](?:\{\{-?\s*["'])?\/assets\/img\/photography\/[^/"'\s]+\/(?:[A-Z]{3}-)?[0-9]{2}-960\.webp|\/assets\/img\/photography\/[^/"'\s]+\/(?:[A-Z]{3}-)?[0-9]{2}-960\.webp["']\s*\|\s*(?:relative|absolute)_url)/;
+  const bad = files.filter((f) => !f.startsWith('docs/') && existsSync(join(ROOT, f)) && direct.test(read(f)));
+  assert.deepEqual(bad, [], `直接引用了主站不部署的 -960 備援圖：${bad.slice(0, 5).join(', ')}`);
+});
