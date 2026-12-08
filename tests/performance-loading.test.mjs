@@ -143,6 +143,6 @@ test('_data/image_dims.json 的寬高與實際圖檔一致', () => {
   for (const [p, [w, h]] of entries) {
     const file = path.join(root, p);
     assert.ok(existsSync(file), `${p} 不存在`);
-    assert.deepEqual(imageSize(readFileSync(file), path.extname(p)), [w, h], p);
+    assert.deepEqual(imageSize(readFileSync(file), path.extname(p)), [w, h], `${p} 尺寸與 _data/image_dims.json 不符：換過圖請跑 node tools/build-image-dims.mjs`);
   }
 });

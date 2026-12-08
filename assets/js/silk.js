@@ -89,7 +89,11 @@ function mount(host) {
   };
   if (!ext) return finish();
   host.__silkPending = true;
-  const poll = () => (gl.getProgramParameter(prog, ext.COMPLETION_STATUS_KHR) ? finish() : setTimeout(poll, 32));
+  const until = performance.now() + 10000;
+  const poll = () => {
+    if (gl.isContextLost() || performance.now() > until) { delete host.__silkPending; return; } // 退回純 CSS 背景
+    if (gl.getProgramParameter(prog, ext.COMPLETION_STATUS_KHR)) finish(); else setTimeout(poll, 32);
+  };
   poll();
   return null;
 }
