@@ -63,19 +63,8 @@ void main(){
 const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const noGl = () => /(?:\?|&)nogl=1(?:&|$)/.test(location.search);
 
-function compile(gl, type, src) {
-  const s = gl.createShader(type);
-  gl.shaderSource(s, src);
-  gl.compileShader(s);
-  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-    gl.deleteShader(s);
-    return null;
-  }
-  return s;
-}
-
 function mount(host) {
-  if (host.__silk || noGl()) return null;
+  if (host.__silk || host.__silkPending || noGl()) return null;
   const palette = PALETTES[host.dataset.silk] || PALETTES.ink;
   const speed = Number(host.dataset.silkSpeed || 1) || 1;
   const canvas = document.createElement('canvas');
@@ -84,14 +73,28 @@ function mount(host) {
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'low-power', preserveDrawingBuffer: false });
   if (!gl) return null;
 
-  const vs = compile(gl, gl.VERTEX_SHADER, VERT);
-  const fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
-  if (!vs || !fs) return null;
+  // 有 KHR_parallel_shader_compile 時，shader 在背景編譯、主執行緒每 32ms 輪詢一次，
+  // 不用同步等編譯完成（2026-12 實測：同步編譯在手機模擬下是一段約 0.9 秒的長任務）。
+  // 編譯失敗會反映在 LINK_STATUS，finish() 檢查後安全退回純 CSS 背景。
+  const ext = gl.getExtension('KHR_parallel_shader_compile');
   const prog = gl.createProgram();
-  gl.attachShader(prog, vs);
-  gl.attachShader(prog, fs);
+  const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s); };
+  shader(gl.VERTEX_SHADER, VERT);
+  shader(gl.FRAGMENT_SHADER, FRAG);
   gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  const finish = () => {
+    delete host.__silkPending;
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+    return setup(host, gl, prog, canvas, palette, speed);
+  };
+  if (!ext) return finish();
+  host.__silkPending = true;
+  const poll = () => (gl.getProgramParameter(prog, ext.COMPLETION_STATUS_KHR) ? finish() : setTimeout(poll, 32));
+  poll();
+  return null;
+}
+
+function setup(host, gl, prog, canvas, palette, speed) {
   gl.useProgram(prog);
 
   const buf = gl.createBuffer();
@@ -188,8 +191,35 @@ function mountAll(root = document) {
   root.querySelectorAll('[data-silk]').forEach((el) => mount(el));
 }
 
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => mountAll());
-else mountAll();
+/*
+ * 延後啟動（2026-12 效能健檢）：建立 WebGL context＋編譯 shader 在手機上要數百毫秒，
+ * 原本在 DOMContentLoaded 就做，和首屏繪製、圖片解碼搶主執行緒。改成：
+ *   1. 等頁面 load 完、瀏覽器閒置（requestIdleCallback，最多等 2 秒）才開始；
+ *   2. 只有區塊進到視窗附近（上下 200px）才掛載，畫面外的深色帶不建 context；
+ * 掛載前深色帶顯示原本的 CSS 漸層底色，canvas 就緒後照舊淡入（.is-ready），最終外觀不變。
+ * reduce-motion 仍只畫一張靜態畫面（見 frame()）；動畫中仍維持畫面外／分頁隱藏即停。
+ */
+function mountWhenNear(root = document) {
+  const hosts = [...root.querySelectorAll('[data-silk]')];
+  if (!hosts.length || noGl()) return;
+  if (!('IntersectionObserver' in window)) { hosts.forEach((el) => mount(el)); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      mount(e.target);
+    });
+  }, { rootMargin: '200px 0px' });
+  hosts.forEach((el) => io.observe(el));
+}
+
+function whenIdleAfterLoad(fn) {
+  const idle = () => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 200));
+  if (document.readyState === 'complete') idle();
+  else window.addEventListener('load', idle, { once: true });
+}
+
+whenIdleAfterLoad(() => mountWhenNear());
 
 window.SwankySilk = { mount, mountAll, PALETTES };
 export { mount, mountAll, PALETTES };
