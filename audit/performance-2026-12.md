@@ -92,7 +92,7 @@ Lighthouse 的 bootup-time 會把「歸不到某支外部 JS 的主執行緒時�
 
 ## 八、需要站主決定的事
 
-1. **Search Console 擁有權驗證方式**（擋合併）：repo 裡沒有 `google-site-verification` meta，也沒有 `google*.html` 驗證檔，舊註解寫「Search Console 的擁有權驗證可能依賴 gtag.js 標籤」。如果 Search Console 目前是用「Google Analytics 代碼」驗證，改成程式插入後，Google 重新驗證時可能判定失敗。請站主到 Search Console →設定→擁有權驗證確認方式：若是 GA 代碼，建議先另外加一個「HTML 標記」驗證（屬 PR1 的 meta 範圍）再合併本 PR；不想處理就 revert GA 兩個 commit（3dd927c9、0fcf8d9e），silk 與 CSS／圖片的改動可單獨保留。
+1. **Search Console 擁有權驗證方式**（擋合併）：repo 裡沒有 `google-site-verification` meta，也沒有 `google*.html` 驗證檔，舊註解寫「Search Console 的擁有權驗證可能依賴 gtag.js 標籤」。如果 Search Console 目前是用「Google Analytics 代碼」驗證，改成程式插入後，Google 重新驗證時可能判定失敗。請站主到 Search Console →設定→擁有權驗證確認方式：若是 GA 代碼，建議先另外加一個「HTML 標記」驗證（屬 PR1 的 meta 範圍）再合併本 PR；不想處理就 revert GA 兩個 commit（3dd927c9、0fcf8d9e），並刪掉 `tests/performance-loading.test.mjs` 裡 5 項 gtag 測試；silk 與 CSS／圖片的改動可單獨保留。
 2. **不互動、很快離開的訪客的 page_view**：gtag.js 在 load 後 3.5 秒或第一次互動才載入。完全不捲動、不點、在這段時間內關掉頁面的訪客不會被計入 page_view（任何捲動、觸控都會立刻觸發載入）。可接受就維持；想要更保守可把 3.5 秒改短（例如 1.5 秒），代價是 Lighthouse 量測時 gtag.js 會落回首屏期間。
 3. **選項 A：silk 動畫的持續成本**（會改外觀或動態，未做）：
    - A1 手機版改成靜態一張（同 reduce-motion 的畫面）：預估手機主執行緒每秒省約 0.4 秒（模擬環境），Lighthouse 手機 TBT／分數再進一步；代價是手機看不到流動。
