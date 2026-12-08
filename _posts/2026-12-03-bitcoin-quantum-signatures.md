@@ -21,7 +21,7 @@ keywords: 比特幣,量子電腦,SHA-256,數位簽章,Taproot,後量子密碼學
 
 12 月 3 日下午，一位正在幫比特幣設計抗量子收款方式的開發者說，他也賣了幣。到了台灣時間晚上九點多，Bitstamp 上一枚比特幣約值 5.24 萬美元，早上八點還有 5.89 萬。Hunter 後來解釋，這筆錢準備付四天後的帳款，他手裡沒有內幕消息。若想知道錢包安不安全，還得往上游追：Cloudflare 收到的密碼學簡報，究竟公開了什麼？[[1]](https://x.com/cryptoquick/status/2128390215463293293)[[2]](https://x.com/cryptoquick/status/2128394022469468477)[[3]](https://x.com/cryptoquick/status/2128358312773357768)[[4]](https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=3600&limit=14&start=1796256000&end=1796306399)
 
-**截至 2026 年 12 月 3 日，這波消息裡沒有公開、可驗證的證據顯示，有人已用 AI 或量子電腦從比特幣公鑰算出私鑰。** 如果有一天真的做得到，只換掉 SHA-256 也保不住那筆錢。原因很具體：礦工按新規則記帳時，一筆用失守私鑰簽出的轉帳，照樣能通過舊簽章規則的檢查。要擋住冒簽，得讓網路接受能抵抗這類攻擊的新簽章，也讓原持有人趁舊鑰匙還能證明控制權時，把款項移過去。[[5]](https://developer.bitcoin.org/devguide/transactions.html)[[6]](https://bips.dev/360/)[[7]](https://research.google/pubs/securing-elliptic-curve-cryptocurrencies-against-quantum-vulnerabilities-resource-estimates-and-mitigations/)[[8]](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/)
+**截至 2026 年 12 月 3 日，這波消息裡沒有公開、可驗證的證據顯示，有人已用 AI 或量子電腦從比特幣公鑰算出私鑰。** 如果有一天真的做得到，只換掉 SHA-256 也保不住那筆錢。原因很具體：礦工按新規則記帳時，一筆用失守私鑰簽出的轉帳，照樣能通過舊簽章規則的檢查。要擋住冒簽，得讓網路接受能抵抗這類攻擊的新簽章，也讓原持有人趁舊鑰匙還能證明控制權時，把款項移過去。[[5]](https://developer.bitcoin.org/devguide/transactions.html)[[6]](https://bips.dev/360/)[[7]](https://web.archive.org/web/20260612142616/https://research.google/pubs/securing-elliptic-curve-cryptocurrencies-against-quantum-vulnerabilities-resource-estimates-and-mitigations/)[[8]](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/)
 
 <div class="article-tldr">
   <span class="article-tldr-label">30 秒結論</span>
@@ -159,7 +159,7 @@ SHA-256 在處理每一塊資料時，會重複混合資料 64 輪，這個數�
 
 ## 論文裡的「幾分鐘」從哪裡來？ {#evidence}
 
-2026 年 Google Quantum AI 等研究者對 256 位元橢圓曲線做了一次資源估算。他們假設採用超導量子位元、平面連接、實體錯誤率為千分之一，再把錯誤更正的成本算進去。在這組條件下，論文估出少於 50 萬個實體量子位元、分鐘等級的運算時間。「幾分鐘」回答的是符合條件的機器要跑多久。比特幣平均約十分鐘出一個區塊，一筆交易實際多久被收錄卻沒有固定答案。回想那筆書款：交易已廣播、公鑰已亮出來，收款人仍在等確認。研究者關心分鐘級的運算，正因為這兩段時間可能重疊。這是比較兩個時間尺度的估算，研究團隊並沒有用這台機器從比特幣交易取回私鑰。[[21]](https://developer.bitcoin.org/devguide/block_chain.html)[[7]](https://research.google/pubs/securing-elliptic-curve-cryptocurrencies-against-quantum-vulnerabilities-resource-estimates-and-mitigations/)
+2026 年 Google Quantum AI 等研究者對 256 位元橢圓曲線做了一次資源估算。他們假設採用超導量子位元、平面連接、實體錯誤率為千分之一，再把錯誤更正的成本算進去。在這組條件下，論文估出少於 50 萬個實體量子位元、分鐘等級的運算時間。「幾分鐘」回答的是符合條件的機器要跑多久。比特幣平均約十分鐘出一個區塊，一筆交易實際多久被收錄卻沒有固定答案。回想那筆書款：交易已廣播、公鑰已亮出來，收款人仍在等確認。研究者關心分鐘級的運算，正因為這兩段時間可能重疊。這是比較兩個時間尺度的估算，研究團隊並沒有用這台機器從比特幣交易取回私鑰。[[21]](https://developer.bitcoin.org/devguide/block_chain.html)[[7]](https://web.archive.org/web/20260612142616/https://research.google/pubs/securing-elliptic-curve-cryptocurrencies-against-quantum-vulnerabilities-resource-estimates-and-mitigations/)
 
 這次新聞裡還有另一種「快」：企業希望加快部署。Anthropic 在台灣時間 12 月 3 日上午發布八家公司（包括 Cloudflare、Google 和 OpenAI）的聯合聲明，呼籲組織盡速遷移到 NIST 的後量子標準。這就是 Cintas 引用的聲明。八家公司公開承諾協助遷移，與八家公司各自驗證過某種破解方法，是兩件分量完全不同的事。[[35]](https://x.com/AnthropicAI/status/2128328091781226844)[[28]](https://x.com/dr_cintas/status/2128360832358641836)
 
@@ -181,7 +181,7 @@ SHA-256 在處理每一塊資料時，會重複混合資料 64 輪，這個數�
 
 如果我是持有者，看到錢包跳出「已支援新格式」，我會先找發行說明裡的三個答案：網路已經啟用這條規則了嗎？更新後是只有新收款使用它，還是原來的款項也已移動？誰有權簽出搬移舊款項的那筆交易？這三個問題，同樣適合拿去問替你保管資產的服務商。[[5]](https://developer.bitcoin.org/devguide/transactions.html)[[6]](https://bips.dev/360/)
 
-回到那兩筆書款。如果出問題的是區塊的雜湊，六月那條路有用：大家認定舊帳，再換算法繼續記。但如果別人也能替賣家簽名，換了帳本，兩個簽名看起來還是一樣有效。這就是七月那筆「付給自己」的交易為什麼重要：趁舊簽名還分得出誰有權花錢，先替下一次付款換好規則。真正棘手的是多年沒打開的錢包；即使新規則已經上線，也沒有人能代替失聯的持有人簽出那筆交易。[[20]](https://bitcointalk.org/index.php?topic=202.msg2133#msg2133)[[19]](https://bitcointalk.org/index.php?topic=191.msg1585#msg1585)[[7]](https://research.google/pubs/securing-elliptic-curve-cryptocurrencies-against-quantum-vulnerabilities-resource-estimates-and-mitigations/)
+回到那兩筆書款。如果出問題的是區塊的雜湊，六月那條路有用：大家認定舊帳，再換算法繼續記。但如果別人也能替賣家簽名，換了帳本，兩個簽名看起來還是一樣有效。這就是七月那筆「付給自己」的交易為什麼重要：趁舊簽名還分得出誰有權花錢，先替下一次付款換好規則。真正棘手的是多年沒打開的錢包；即使新規則已經上線，也沒有人能代替失聯的持有人簽出那筆交易。[[20]](https://bitcointalk.org/index.php?topic=202.msg2133#msg2133)[[19]](https://bitcointalk.org/index.php?topic=191.msg1585#msg1585)[[7]](https://web.archive.org/web/20260612142616/https://research.google/pubs/securing-elliptic-curve-cryptocurrencies-against-quantum-vulnerabilities-resource-estimates-and-mitigations/)
 
 ## 參考資料
 
@@ -191,7 +191,7 @@ SHA-256 在處理每一塊資料時，會重複混合資料 64 輪，這個數�
 - **[4]** [Bitstamp 的 BTC／美元逐小時成交紀錄（12 月 3 日台灣時間 08:00 至 21:59）](https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=3600&limit=14&start=1796256000&end=1796306399)
 - **[5]** [比特幣開發指南：交易與未花費的輸出](https://developer.bitcoin.org/devguide/transactions.html)
 - **[6]** [BIP 360 草案：以支出條件的雜湊收款（P2MR）](https://bips.dev/360/)
-- **[7]** [Google Quantum AI 等作者的橢圓曲線量子運算資源估算](https://research.google/pubs/securing-elliptic-curve-cryptocurrencies-against-quantum-vulnerabilities-resource-estimates-and-mitigations/)
+- **[7]** [Google Quantum AI 等作者的橢圓曲線量子運算資源估算](https://web.archive.org/web/20260612142616/https://research.google/pubs/securing-elliptic-curve-cryptocurrencies-against-quantum-vulnerabilities-resource-estimates-and-mitigations/)
 - **[8]** [美國 ONCD、NSA 與 CISA 的聯合聲明](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/)
 - **[9]** [Bit Paine 說明自己的減持比例與原因](https://x.com/BitPaine/status/2128356400552374419)
 - **[10]** [Hunter Beast 同日下午回應賣出規模](https://x.com/cryptoquick/status/2128372864051286426)

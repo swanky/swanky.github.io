@@ -232,7 +232,7 @@ Blur 留下的問題是：我們把 NFT 做得越來越適合交易之後，有�
 - **[2]** [Blur Foundation：Governance](https://web.archive.org/web/20261013194034/https://docs.blur.foundation/governance.md)（治理權限，不是未來收入承諾）。
 - **[3]** [CoinDesk：Once-largest Ethereum NFT marketplace Blur is shutting down after volumes collapse 99%](https://www.coindesk.com/tech/2026/10/13/once-largest-ethereum-nft-marketplace-blur-is-shutting-down-after-volumes-collapse-99)（2026-10-13；本次可讀到搜尋索引中的報導內容，全文頁面未能直接開啟，用於交叉比對）。
 - **[4]** [Blur：官方市場首頁](https://blur.io/)（2026-10-13 查閱；產品宣傳與獎勵說明）。
-- **[5]** [Blur：Checks 系列交易頁](https://blur.io/collection/vv-checks)（只引用欄位區別，不引用即時價格）。
+- **[5]** [Blur：Checks 系列交易頁](https://blur.io/collection/vv-checks)（原連結已失效）（只引用欄位區別，不引用即時價格）。
 - **[6]** [OpenSea：Creator earnings — ERC721-C Compatibility on OpenSea](https://opensea.io/blog/articles/creator-earnings-erc721-c-compatibility-on-opensea)（2024-04-02）。
 - **[7]** [Paradigm：Blend — Perpetual Lending With NFT Collateral](https://www.paradigm.xyz/writing/blend)（2023-05-01；原始協議設計，不能取代個別貸款條件）。
 - **[8]** [OpenSea：OS2 正式版、跨 19 條鏈代幣交易與獎勵機制公告](https://opensea.io/blog/articles/opensea-announces-os2-is-now-out-of-beta-token-trading-fully-live-across-19-chains-new-rewards-program-launches-and-community-hub-revamped)（2025-05-29）。

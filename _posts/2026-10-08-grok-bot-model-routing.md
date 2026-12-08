@@ -98,12 +98,12 @@ related_posts:
 
 | 沒交代的事 | 為什麼重要 |
 | --- | --- |
-| 什麼時候生效 | 截至 10 月 7 日，SpaceXAI 的新聞頁與產品更新紀錄都還沒出現這項變更。[[8]](https://cellcog.ai/blog/grok-bot-claude-opus-5-5/)[[9]](https://www.thinkfacility.com/blog/grok-bot-will-use-claude-opus-midjourney-suno/) |
+| 什麼時候生效 | 截至 10 月 7 日，SpaceXAI 的新聞頁與產品更新紀錄都還沒出現這項變更。[[8]](https://cellcog.ai/blog/grok-bot-claude-opus-5-5/)[[9]](https://web.archive.org/web/20261030115830/https://www.thinkfacility.com/blog/grok-bot-will-use-claude-opus-midjourney-suno/) |
 | 哪些工作交給誰 | 沒有對應表。「文字給 Claude、圖給 Midjourney、音樂給 Suno」是大家依產品類別的推測。 |
 | 使用者能不能自己指定、能不能退出 | 沒提。這會決定「替你挑」是貼心服務，還是收走選擇權。 |
 | 資料會不會送到其他公司、留多久 | 沒提。對企業來說，這是能不能簽約的問題。 |
 | 怎麼計費 | 沒提。不同模型的價差可以差好幾倍（後面會算給你看）。 |
-| 被點名的三家怎麼說 | 截至報導截稿，Anthropic、Midjourney、Suno 都沒有公開回應。[[9]](https://www.thinkfacility.com/blog/grok-bot-will-use-claude-opus-midjourney-suno/)[[10]](https://gizmodo.com/grok-bot-is-now-a-model-router-as-spacex-continues-to-pivot-further-toward-ai-infrastructure-2000823057) |
+| 被點名的三家怎麼說 | 截至報導截稿，Anthropic、Midjourney、Suno 都沒有公開回應。[[9]](https://web.archive.org/web/20261030115830/https://www.thinkfacility.com/blog/grok-bot-will-use-claude-opus-midjourney-suno/)[[10]](https://gizmodo.com/grok-bot-is-now-a-model-router-as-spacex-continues-to-pivot-further-toward-ai-infrastructure-2000823057) |
 
 所以我會把它讀成一則**方向宣言**，而不是已經上線的產品規格。方向很清楚，細節全部待補。
 
@@ -317,7 +317,7 @@ AI 模型是按 token 計費的，可以把 token 想成模型讀寫的「字數
 
 貼文點名 Midjourney 和 Suno，等於公開承認了一件事：**通用的大型語言模型還沒有吃掉圖像和音樂。**
 
-有趣的是，SpaceXAI 自己其實有圖像和影片模型。Think Facility 指出，SpaceXAI 的新聞頁上就列著今年夏天推出的 Imagine Image 2.0 和 Imagine Video 1.5；被點名的三家裡，有兩家跟自家產品是重疊的。[[9]](https://www.thinkfacility.com/blog/grok-bot-will-use-claude-opus-midjourney-suno/) 願意在自家已有產品的領域採購外部服務，說明「結果導向」至少在口號上是認真的。
+有趣的是，SpaceXAI 自己其實有圖像和影片模型。Think Facility 指出，SpaceXAI 的新聞頁上就列著今年夏天推出的 Imagine Image 2.0 和 Imagine Video 1.5；被點名的三家裡，有兩家跟自家產品是重疊的。[[9]](https://web.archive.org/web/20261030115830/https://www.thinkfacility.com/blog/grok-bot-will-use-claude-opus-midjourney-suno/) 願意在自家已有產品的領域採購外部服務，說明「結果導向」至少在口號上是認真的。
 
 但這裡也有一個落地上的疑問。就我能查到的公開資料，Suno 在 7 月才宣布開始「探索」開發者 API、先從少數合作夥伴開始；[[23]](https://www.digitalmusicnews.com/2026/07/03/suno-is-opening-an-api-partner-program/) Midjourney 我也沒找到公開的自助式官方 API。如果路由要真的接上它們，大概需要個別的合作協議。這也是為什麼我會說：先把這則貼文當成方向，而不是規格。
 
@@ -399,7 +399,7 @@ AI 模型是按 token 計費的，可以把 token 想成模型讀寫的「字數
 - **[6]** [SpaceXAI Docs：Approvals, security, and privacy](https://docs.x.ai/grok-bot/approvals-security-and-privacy)
 - **[7]** [Cursor Docs：Grok Bot 方案與計費](https://cursor.com/help/grok-bot/plans)
 - **[8]** [CellCog：Grok Bot Will Route to Claude Opus 5.5, Musk Says](https://cellcog.ai/blog/grok-bot-claude-opus-5-5/)
-- **[9]** [Think Facility：Musk says Grok Bot will route tasks to Claude Opus 5.5, Midjourney and Suno](https://www.thinkfacility.com/blog/grok-bot-will-use-claude-opus-midjourney-suno/)
+- **[9]** [Think Facility：Musk says Grok Bot will route tasks to Claude Opus 5.5, Midjourney and Suno](https://web.archive.org/web/20261030115830/https://www.thinkfacility.com/blog/grok-bot-will-use-claude-opus-midjourney-suno/)
 - **[10]** [Gizmodo：Grok Bot Is Now a Model Router as SpaceX Continues to Pivot Further Toward AI Infrastructure](https://gizmodo.com/grok-bot-is-now-a-model-router-as-spacex-continues-to-pivot-further-toward-ai-infrastructure-2000823057)
 - **[11]** [RuntimeWire：SpaceX says Grok Bot will use rival AI models for different tasks](https://runtimewire.com/article/spacex-grok-bot-rival-model-routing)
 - **[12]** [Tbreak：Grok Bot switches to Claude Opus 5.5, adds Midjourney, Suno](https://tbreak.com/grok-bot-claude-opus-midjourney-suno/)
