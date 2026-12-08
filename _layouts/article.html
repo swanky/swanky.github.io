@@ -33,7 +33,9 @@ layout: default
 
       {% if page.hero_image and page.cover_image %}
       <div class="article-cover">
-        <img {% include flickr/source.html image=page.cover_image sizes="(max-width: 767px) 100vw, 700px" %} alt="{{ page.cover_alt | default: page.title }}">
+        {%- comment -%}首屏大圖＝LCP：fetchpriority=high、不 lazy；寬高取自 _data/image_dims.json（tools/build-image-dims.mjs；CSS 已是 width:100%＋height:auto，不會變形）{%- endcomment -%}
+        {%- assign cover_dims = site.data.image_dims[page.cover_image] %}
+        <img {% include flickr/source.html image=page.cover_image sizes="(max-width: 767px) 100vw, 700px" %} alt="{{ page.cover_alt | default: page.title }}"{% if cover_dims %} width="{{ cover_dims[0] }}" height="{{ cover_dims[1] }}"{% endif %} fetchpriority="high">
       </div>
       {% endif %}
 

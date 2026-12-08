@@ -80,11 +80,13 @@
   rel="stylesheet">
 
 <!-- Vendor CSS Files -->
-<link href="{{ '/assets/vendor/animate.css/animate.min.css' | relative_url }}" rel="stylesheet">
+{%- comment -%}animate.css（72KB、會擋首次繪製）已不載入：2026-12 效能健檢確認全站原始碼與建置結果都沒有任何 animate__ class 或其 keyframes。檔案仍留在 assets/vendor/。{%- endcomment %}
 <link href="{{ '/assets/vendor/aos/aos.css' | relative_url }}" rel="stylesheet">
 <link href="{{ '/assets/vendor/bootstrap/css/bootstrap.min.css' | relative_url }}" rel="stylesheet">
 <link href="{{ '/assets/vendor/bootstrap-icons/bootstrap-icons.css' | relative_url }}" rel="stylesheet">
-<link href="{{ '/assets/vendor/boxicons/css/boxicons.min.css' | relative_url }}" rel="stylesheet">
+{%- comment -%}boxicons 只用在頁尾社群圖示、分享鈕、首頁推薦語引號等首屏以下的小圖示：改成不擋首次繪製（先以 media=print 下載、載完切回 all）；站內覆寫 .bx 的規則選擇器都更具體，載入順序改變不影響外觀。{%- endcomment %}
+<link href="{{ '/assets/vendor/boxicons/css/boxicons.min.css' | relative_url }}" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="{{ '/assets/vendor/boxicons/css/boxicons.min.css' | relative_url }}" rel="stylesheet"></noscript>
 {% if page.use_glightbox %}<link href="{{ '/assets/vendor/glightbox/css/glightbox.min.css' | relative_url }}" rel="stylesheet">{% endif %}
 {% if page.preconnect_flickr or page.nav_active == 'photography' %}<link rel="preconnect" href="https://live.staticflickr.com">{% endif %}
 
