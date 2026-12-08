@@ -63,3 +63,96 @@
   .edu-hero__grid > .fz-mock { max-width: 360px; margin-top: 0; }
   .ae-page .edu-hero__grid:has(> .fz-mock) h1 { font-size: clamp(2.4rem, 3.9vw, 3.4rem); }
 }
+
+/* ===== 解說圖共用元件（2026-12-09）=====
+   每張解說圖的最外層都加 .fz-dg 與 data-dg：量測腳本靠 data-dg 數「這一頁有幾張解說圖」。
+   金色只留給「這一幕所在的格」；圖上的分類色用 data-c（沿用第一幕：畫面 history、規則 prompt、資料 mcp）。 */
+.fz-dg { margin: 1.6rem 0 0; padding: clamp(1rem, 2.4vw, 1.6rem); border: 2px solid #1c1a17; border-radius: 16px; background: #fff; box-shadow: 8px 8px 0 rgba(28, 26, 23, .08); }
+.fz-dg__cap { margin: 0 0 1.1rem; font-weight: 800; font-size: 1.06rem; line-height: 1.5; color: #1c1a17; }
+.fz-dg__cap small { display: block; margin-top: .15rem; font-weight: 400; font-size: .86rem; color: #5f5b53; }
+.fz-dg .fz-dg__note { margin: 1rem 0 0; font-size: .86rem; line-height: 1.7; color: #5f5b53; }
+.fz-dg p { margin: 0; }
+
+/* 節點卡 */
+.fz-n { position: relative; display: grid; align-content: start; gap: .4rem; padding: .95rem 1rem 1.05rem; border: 2px solid var(--c-ink, #1c1a17); border-radius: 12px; background: var(--c-soft, #fffdf9); min-width: 0; }
+.fz-n__h { display: flex; align-items: center; gap: .55rem; }
+.fz-n__h .bi { flex: none; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--c-ink, #1c1a17); color: #fff; font-size: 1.1rem; }
+.fz-n__h b { font-size: 1.1rem; line-height: 1.35; color: #1c1a17; }
+.fz-n__h small { display: block; font-size: .82rem; font-weight: 700; color: var(--c-ink, #5f5b53); }
+.fz-n > span, .fz-n > p { font-size: .93rem; line-height: 1.65; color: #3a3631; }
+.fz-n ul { margin: 0; padding: 0 0 0 1.1em; font-size: .93rem; line-height: 1.7; color: #3a3631; }
+.fz-n--plain { background: #fff; }
+.fz-n--dash { border-style: dashed; }
+.fz-n--bad { --c-ink: #8c2415; --c-soft: #fbe9e6; }
+.fz-n--ok { --c-ink: #1d5a2e; --c-soft: #e7f3ea; }
+.fz-big { font-size: 1.5rem !important; font-weight: 800; color: #1c1a17 !important; line-height: 1.2 !important; }
+
+/* 圓形編號（對應內文的步驟） */
+.fz-no { flex: none; display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; margin-right: .4rem; border-radius: 50%; background: #1c1a17; color: #fffdf9; font-style: normal; font-weight: 800; font-size: .88rem; vertical-align: -.2em; }
+.fz-step { display: flex; align-items: flex-start; font-weight: 700; color: #1c1a17 !important; }
+
+/* 小標籤 */
+.fz-chips { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0 !important; }
+.fz-chips li { padding: .28rem .65rem; border: 1.5px solid var(--c-ink, #1c1a17); border-radius: 999px; background: #fff; font-size: .9rem; line-height: 1.5; color: #1c1a17; }
+.fz-like { padding-top: .5rem; border-top: 1px dashed rgba(66, 52, 32, .3); font-size: .86rem !important; color: #5f5b53 !important; }
+
+/* 橫向流程：卡片之間自動畫箭頭；data-a 是箭頭上的字 */
+.fz-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2.6rem; align-items: stretch; }
+.fz-row > * { position: relative; }
+.fz-row > * + *::before { content: attr(data-a); position: absolute; right: calc(100% + 9px); bottom: 50%; width: calc(2.6rem - 13px); padding-bottom: 2px; border-bottom: 3px solid #1c1a17; font-size: .78rem; font-weight: 700; line-height: 1.3; text-align: center; color: #1c1a17; }
+.fz-row > * + *::after { content: ""; position: absolute; right: 100%; top: 50%; margin: -6.5px 2px 0 0; border: 7px solid transparent; border-left: 10px solid #1c1a17; border-right: 0; }
+.fz-row--lab { gap: 5.6rem; }
+.fz-row--lab > * + *::before { width: calc(5.6rem - 13px); }
+.fz-row--tight { gap: 1.7rem; }
+.fz-row--tight > * + *::before { width: calc(1.7rem - 13px); }
+
+/* 單獨一支箭頭（放在兩個節點之間，可帶說明） */
+.fz-ar { display: grid; gap: .3rem; align-content: center; justify-items: center; text-align: center; font-size: .86rem; font-weight: 700; line-height: 1.45; color: #1c1a17; }
+.fz-ar::after { content: ""; width: 100%; height: 12px; background: linear-gradient(#1c1a17, #1c1a17) left center / calc(100% - 9px) 3px no-repeat, conic-gradient(from 240deg at 100% 50%, #1c1a17 60deg, transparent 0) right center / 11px 12px no-repeat; }
+.fz-ar--l::after { transform: scaleX(-1); }
+.fz-ar--dash::after { background: repeating-linear-gradient(90deg, #1c1a17 0 7px, transparent 7px 12px) left center / calc(100% - 9px) 3px no-repeat, conic-gradient(from 240deg at 100% 50%, #1c1a17 60deg, transparent 0) right center / 11px 12px no-repeat; }
+.fz-ar--bad { color: #8c2415; }
+
+/* 分區外框（例如「在你手上」「另一台電腦上」） */
+.fz-zone { position: relative; padding: 1.9rem .9rem .9rem; border: 2px dashed rgba(66, 52, 32, .45); border-radius: 14px; background: #fbf8f1; }
+.fz-zone::before { content: attr(data-z); position: absolute; left: .9rem; top: .5rem; font-size: .82rem; font-weight: 800; letter-spacing: .04em; color: #5f5b53; }
+
+/* 五格地圖：加箭頭、起點與終點 */
+.fz-five { gap: 26px; }
+.fz-five li { position: relative; }
+.fz-five li + li::before { content: ""; position: absolute; left: -19px; top: 50%; margin-top: -7px; border: 7px solid transparent; border-left: 10px solid #1c1a17; border-right: 0; }
+.fz-five b .bi { display: block; margin-bottom: .3rem; font-size: 1.35rem; color: #1c1a17; }
+.fz-five em { justify-self: start; padding: .1rem .5rem; border-radius: 999px; background: #8c2415; color: #fff; font-style: normal; font-size: .76rem; font-weight: 700; }
+.fz-five em.is-fast { background: #1d5a2e; }
+.fz-ends { display: flex; justify-content: space-between; gap: 1rem; margin: 1.2rem 0 -.6rem; font-size: .88rem; font-weight: 700; color: #1c1a17; }
+.fz-ends span { padding: .35rem .8rem; border: 2px solid #1c1a17; border-radius: 999px; background: #fff; }
+
+/* 一步一步的流程：編號之間連一條線，看得出順序 */
+.fz-flow li + li::after { content: ""; position: absolute; left: calc(1rem - 1.5px); top: -1.05rem; height: 1.95rem; border-left: 3px solid #1c1a17; }
+
+/* 手機：表格改成一列一張卡（只在加了 .fz-stack 的表格上） */
+@media (max-width: 720px) {
+  .edu-table-hint:has(+ .edu-table-wrap > .fz-stack) { display: none; }
+  .edu-table-wrap:has(> .fz-stack) { overflow: visible; border: 0; background: none; box-shadow: none; }
+  table.fz-stack { min-width: 0 !important; width: 100%; border: 0; background: none; }
+  .fz-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fz-stack, .fz-stack tbody, .fz-stack tr, .fz-stack td, .fz-stack th { display: block; }
+  .fz-stack tr { margin: 0 0 .7rem; padding: .85rem 1rem; border: 1.5px solid rgba(66, 52, 32, .3); border-radius: 12px; background: #fff; }
+  .fz-stack td, .fz-stack tbody th { padding: 0 !important; border: 0 !important; background: none !important; text-align: left; }
+  .fz-stack td + td, .fz-stack tbody th + td { margin-top: .55rem; }
+  .fz-stack td[data-th]::before { content: attr(data-th); display: block; font-size: .78rem; font-weight: 800; color: #5f5b53; }
+}
+
+@media (max-width: 860px) {
+  .fz-dg { box-shadow: 5px 5px 0 rgba(28, 26, 23, .08); }
+  .fz-row, .fz-row--lab, .fz-row--tight { grid-auto-flow: row; grid-auto-columns: auto; gap: 2.5rem; }
+  .fz-row > * + *::before, .fz-row--lab > * + *::before, .fz-row--tight > * + *::before { right: auto; left: calc(50% + 14px); bottom: calc(100% + 8px); width: auto; max-width: 45%; padding: 0; border: 0; text-align: left; }
+  .fz-row > * + *::after { right: auto; left: 50%; top: -1.55rem; margin: 0 0 0 -7px; border: 7px solid transparent; border-top: 10px solid #1c1a17; border-bottom: 0; box-shadow: 0 -12px 0 -5.5px #1c1a17; }
+  .fz-ar { grid-template-columns: auto minmax(0, 1fr); justify-items: start; text-align: left; gap: .5rem; padding: .2rem 0 .2rem 1rem; }
+  .fz-ar::after { order: -1; width: 12px; height: 2.1rem; background: linear-gradient(#1c1a17, #1c1a17) center top / 3px calc(100% - 9px) no-repeat, conic-gradient(from -30deg at 50% 100%, #1c1a17 60deg, transparent 0) center bottom / 12px 11px no-repeat; transform: none; }
+  .fz-ar--l::after { transform: scaleY(-1); }
+  .fz-five { gap: 22px; }
+  .fz-five li + li::before { left: 1.4rem; top: -17px; margin: 0; border: 7px solid transparent; border-top: 10px solid #1c1a17; border-bottom: 0; }
+  .fz-ends { flex-direction: column; align-items: flex-start; margin-bottom: 0; }
+  .fz-ends--end { align-items: flex-end; margin-top: .9rem; }
+}
