@@ -508,6 +508,9 @@ html.tl-anim .tl-shrink__chart.is-in i { transform: none; }
 main.se-tl { overflow: clip; }
 /* 往上捲時全站導覽會回來、年份列往下讓位，左欄跟著多讓一點 */
 @media (min-width: 861px) { .tl-node__when { transition: top .3s ease; } html.tl-up .tl-node__when { top: 136px; } }
+/* 左欄黏著的範圍原本是整個 .tl-node：內文捲完後還繼續黏，疊到下一列滿版的引言與圖表上。
+   把年份欄與內文包進 .tl-node__main 自成一格，左欄走到內文結束就放開。 */
+.tl-node__main { grid-column: 1 / -1; display: grid; grid-template-columns: var(--tl-col); gap: 0 var(--tl-gap); align-items: start; }
 
 /* 首屏下方的分流：沒碰過程式的人先去入門教材 */
 .tl-start { background: var(--tl-cream); color: var(--tl-ink); border-bottom: 1px solid var(--tl-line); padding: clamp(18px, 2.4vw, 28px) 0; }

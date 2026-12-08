@@ -20,7 +20,7 @@ breadcrumbs:
 ---
 {% assign diagrams = site.data.se_learn.diagrams | where: "status", "published" %}
 {% assign tl = site.data.se_timeline %}
-<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261206-9">
+<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261208-1">
 {% assign ax = tl.axis %}
 {% assign allnodes = tl.acts[0].nodes | concat: tl.acts[1].nodes %}
 <main id="main" class="education-page se-tl">
@@ -74,6 +74,8 @@ breadcrumbs:
       {% assign seen = "" %}{% assign reached = false %}
       {% for m in allnodes %}{% if m.year == n.year %}{% assign reached = true %}{% endif %}{% unless reached %}{% assign seen = seen | append: m.cell | append: "," %}{% endunless %}{% endfor %}
       <article class="tl-node" id="y{{ n.year }}" data-y="{{ n.year }}">
+        {%- comment -%} 年份欄與內文包成一組：左欄只在這一組裡跟著捲，不會壓到下面滿版的引言與圖表。 {%- endcomment -%}
+        <div class="tl-node__main">
         <div class="tl-node__when">
           <p class="tl-node__year">{{ n.year }}</p>
           <p class="tl-node__label">{{ n.label }}</p>
@@ -94,6 +96,7 @@ breadcrumbs:
           {% if n.eg %}<aside class="tl-eg"><b>{{ tl.eg_label }}</b><p>{{ n.eg }}</p>{% if forloop.first and act.id == 'act1' %}<a href="{{ '/education/software-engineering/learn/from-zero/' | relative_url }}">這個報名頁的完整故事，寫在六幕的入門教材裡 →</a>{% endif %}</aside>{% endif %}
           <p class="tl-node__take">{% include education/kt.html t=n.take %}</p>
           {% assign nsrc = site.data.se_learn.timeline_sources | where: "y", n.year %}{% if nsrc.size > 0 %}<p class="tl-node__src">出處：{% for x in nsrc %}<a href="{{ x.url }}" target="_blank" rel="noopener">{{ x.title }}</a>{% unless forloop.last %}、{% endunless %}{% endfor %}</p>{% endif %}
+        </div>
         </div>
         {% if n.quote %}<blockquote class="tl-node__quote"><p lang="en">{{ n.quote.text }}</p>{% if n.quote.zh %}<p class="tl-node__quotezh">{{ n.quote.zh }}</p>{% endif %}<footer>{{ n.quote.by }}</footer></blockquote>{% endif %}
         {% if n.fig %}{% assign f = tl.figs[n.fig] %}{% assign dg = diagrams | where: "slug", n.diagram | first %}
