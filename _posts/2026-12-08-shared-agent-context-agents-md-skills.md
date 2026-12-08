@@ -19,7 +19,8 @@ extra_css: |
   .post-content .sc-table { min-width: 640px; width: 100%; border-collapse: collapse; font-size: 0.92em; margin: 0; }
   .post-content .sc-table caption { caption-side: top; text-align: left; color: #5F5B53; font-size: 0.92em; padding: 10px 14px 8px; }
   .post-content .sc-table th { background: #FBF3DC; border-bottom: 3px solid #E5A300; text-align: left; padding: 9px 10px; line-height: 1.3; }
-  .post-content .sc-table td { border-bottom: 1px solid #EEE9DD; padding: 8px 10px; vertical-align: top; line-height: 1.5; overflow-wrap: anywhere; }
+  .post-content .sc-table td { border-bottom: 1px solid #EEE9DD; padding: 8px 10px; vertical-align: top; line-height: 1.5; overflow-wrap: break-word; }
+  .post-content .sc-table td:first-child, .post-content .sc-table th:first-child, .post-content .sc-yes, .post-content .sc-no { white-space: nowrap; }
   .post-content .sc-table tbody tr:nth-child(even) td { background: #FDFAF3; }
   .post-content .sc-yes { color: #2E8B57; font-weight: 800; }
   .post-content .sc-no { color: #D0573A; font-weight: 800; }
