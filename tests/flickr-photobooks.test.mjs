@@ -13,13 +13,15 @@ const fallbacks = JSON.parse(read('assets/data/flickr-fallbacks.json'));
 
 test('Flickr CDN failures resolve to reviewed local copies of every mapped photo', () => {
   assert.deepEqual(Object.keys(fallbacks).sort(), Object.keys(photos).sort());
-  for (const [id, image] of Object.entries(fallbacks)) {
+  // 2026-12-09 起寫真集 -960 備援改由 swanky/photo-fallbacks 提供，對照值多一段 /photo-fallbacks 前綴（見 tests/deploy-size.test.mjs）。
+  const local = Object.fromEntries(Object.entries(fallbacks).map(([id, p]) => [id, p.replace(/^\/photo-fallbacks(?=\/)/, '')]));
+  for (const [id, image] of Object.entries(local)) {
     assert.equal(paths[image], id, `Fallback changes photo identity: ${id}`);
     assert.ok(existsSync(join(root, image)), `Missing fallback: ${image}`);
   }
   const book = JSON.parse(read('_data/nft_seven_eight.json'));
   // 2026-11-07 起原尺寸不部署，備援改用同一張照片的 -960 預覽（見 tests/deploy-size.test.mjs）。
-  for (const p of book.photos) assert.equal(fallbacks[p.flickr_id], p.image.replace(/\.webp$/, '-960.webp'));
+  for (const p of book.photos) assert.equal(fallbacks[p.flickr_id], '/photo-fallbacks' + p.image.replace(/\.webp$/, '-960.webp'));
 });
 
 test('Flickr mappings resolve existing assets to uncropped, correctly sized images of the same photo', () => {

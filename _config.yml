@@ -86,6 +86,18 @@ exclude:
   # tests/deploy-size.test.mjs guards that no fallback points at these.
   - "assets/img/photography/*/[0-9][0-9].webp"
   - "assets/img/photography/*/[A-Z][A-Z][A-Z]-[0-9][0-9].webp"
+  # 2026-12-09: the 960px fallbacks are not deployed here either (site was
+  # 1049MB, over the Pages 1GB limit; these were 344MB and grow 5MB per book).
+  # They stay in git and are served from the swanky/photo-fallbacks repo at
+  # /photo-fallbacks/ (tools/sync-photo-fallbacks.mjs); the fallback map adds
+  # that prefix (tools/flickr-static-map.mjs). tests/deploy-size.test.mjs guards
+  # that every fallback excluded here is hosted there.
+  - "assets/img/photography/*/[0-9][0-9]-960.webp"
+  - "assets/img/photography/*/[A-Z][A-Z][A-Z]-[0-9][0-9]-960.webp"
+  # 2026-12-09: the two Jin Ping Mei photobook PDFs moved to Release
+  # photobooks-2026-12-09 (_data/photography_downloads.json maps them).
+  - "jinpingmei/photobook/li-pinger-no-hurry/Li-Ping-Er-No-Hurry-36.pdf"
+  - "jinpingmei/photobook/li-pinger-vessel-of-light/Li-Ping-Er-Vessel-of-Light-20.pdf"
   # 2026-11-07: these six PDFs moved to Release photobooks-2026-11-07
   # (_data/photography_downloads.json maps them); tests/deploy-size.test.mjs.
   - "assets/downloads/swanky-ji-open-worlds/Swanky-Ji-Open-Worlds-36.pdf"
