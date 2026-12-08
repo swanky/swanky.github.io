@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="1254" viewBox="0 0 400 1254" role="img" aria-labelledby="layers-mobile-title layers-mobile-desc" font-family="'Noto Sans TC','Microsoft JhengHei UI','Microsoft JhengHei','PingFang TC',sans-serif">
+  <title id="layers-mobile-title">一個乘法，被拆成七層積木：骨架不動，一層疊一層換掉 FFT 的做法</title>
+  <desc id="layers-mobile-desc">由下往上：FFT 乘法骨架；寬度換成不同質數的乘積、放進多維盒子；小 FFT 用 Rader 與 Bluestein；各方向的蝴蝶同時做、換成 Walsh 轉換；斜向方向；d+1 條中央線與側線，多走 2d(d+1) 步、省 O(d³)；三次搬動疊成立方體；遞迴。每塊積木都是幾十年前就有的工具，每多一層就多一份額外成本。</desc>
+  <rect x="0" y="0" width="400" height="1254" fill="#FFFDF9"/>
+  <text x="24" y="44" font-size="22" fill="#232020" font-weight="700">一個乘法，被拆成七層積木</text>
+  <text x="24" y="72" font-size="15" fill="#5F5B53" font-weight="400">骨架不動，只換 FFT 的做法</text>
+  <text x="24" y="96" font-size="15" fill="#5F5B53" font-weight="700">↑ 由下往上，一層疊一層</text>
+  <rect x="24" y="114" width="352" height="70" rx="8" fill="#FAF5EA" stroke="rgba(66,52,32,0.14)" stroke-width="1.5"/>
+  <text x="40" y="142" font-size="15" fill="#232020" font-weight="700">最後得到：Walsh 批次工作量約</text>
+  <text x="40" y="168" font-size="16" fill="#8A5D00" font-weight="700" font-family="Consolas,'Cascadia Mono','Segoe UI Mono',monospace">O(N·log(N)^(1−2^−182))</text>
+  <rect x="24" y="192" width="352" height="96" rx="8" fill="#FFFDF9" stroke="rgba(66,52,32,0.14)" stroke-width="1.5"/>
+  <circle cx="54" cy="218" r="14" fill="#E5A300"/>
+  <text x="54" y="223" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">7</text>
+  <text x="78" y="225" font-size="18" fill="#232020" font-weight="700">遞迴</text>
+  <text x="40" y="256" font-size="15" fill="#232020" font-weight="400">最裡面的基本運算換成 Walsh</text>
+  <text x="40" y="278" font-size="15" fill="#232020" font-weight="400">轉換本身，一層套一層做下去</text>
+  <rect x="24" y="296" width="352" height="96" rx="8" fill="#FFFDF9" stroke="rgba(66,52,32,0.14)" stroke-width="1.5"/>
+  <circle cx="54" cy="322" r="14" fill="#E5A300"/>
+  <text x="54" y="327" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">6</text>
+  <text x="78" y="329" font-size="18" fill="#232020" font-weight="700">疊成立方體</text>
+  <text x="40" y="360" font-size="15" fill="#232020" font-weight="400">交換一組數值要三次搬動（shear），</text>
+  <text x="40" y="382" font-size="15" fill="#232020" font-weight="400">整個構造再用 tensor 疊成立方體</text>
+  <rect x="24" y="400" width="352" height="118" rx="8" fill="rgba(229,163,0,0.10)" stroke="#E5A300" stroke-width="2"/>
+  <circle cx="54" cy="426" r="14" fill="#E5A300"/>
+  <text x="54" y="431" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">5</text>
+  <text x="78" y="433" font-size="18" fill="#8A5D00" font-weight="700">中央線與側線</text>
+  <text x="40" y="464" font-size="15" fill="#232020" font-weight="400">d+1 條中央線（center wires）</text>
+  <text x="40" y="486" font-size="15" fill="#232020" font-weight="400">搬大部分資訊，側線（side wires）</text>
+  <text x="40" y="508" font-size="15" fill="#232020" font-weight="400">修正：多走 2d(d+1) 步，省 O(d³)</text>
+  <rect x="24" y="526" width="352" height="96" rx="8" fill="#FFFDF9" stroke="rgba(66,52,32,0.14)" stroke-width="1.5"/>
+  <circle cx="54" cy="552" r="14" fill="#E5A300"/>
+  <text x="54" y="557" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+  <text x="78" y="559" font-size="18" fill="#232020" font-weight="700">斜著走</text>
+  <text x="40" y="590" font-size="15" fill="#232020" font-weight="400">不只沿著軸，也沿斜向「方向」做</text>
+  <text x="40" y="612" font-size="15" fill="#232020" font-weight="400">跨三個軸的斜向方向約 d³/6 個</text>
+  <rect x="24" y="630" width="352" height="118" rx="8" fill="#FFFDF9" stroke="rgba(66,52,32,0.14)" stroke-width="1.5"/>
+  <circle cx="54" cy="656" r="14" fill="#E5A300"/>
+  <text x="54" y="661" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+  <text x="78" y="663" font-size="18" fill="#232020" font-weight="700">換成 Walsh 轉換</text>
+  <text x="40" y="694" font-size="15" fill="#232020" font-weight="400">各方向的蝴蝶運算同時做，</text>
+  <text x="40" y="716" font-size="15" fill="#232020" font-weight="400">換成 k 維 Walsh 轉換：</text>
+  <text x="40" y="738" font-size="15" fill="#232020" font-weight="400">2^k 個數排成 k 維立方體</text>
+  <rect x="24" y="756" width="352" height="96" rx="8" fill="#FFFDF9" stroke="rgba(66,52,32,0.14)" stroke-width="1.5"/>
+  <circle cx="54" cy="782" r="14" fill="#E5A300"/>
+  <text x="54" y="787" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+  <text x="78" y="789" font-size="18" fill="#232020" font-weight="700">Rader 小 FFT</text>
+  <text x="40" y="820" font-size="15" fill="#232020" font-weight="400">小 FFT 用 Rader（也用 Bluestein）</text>
+  <text x="40" y="842" font-size="15" fill="#232020" font-weight="400">單看不是最快，但能疊在一起做</text>
+  <rect x="24" y="860" width="352" height="118" rx="8" fill="#FFFDF9" stroke="rgba(66,52,32,0.14)" stroke-width="1.5"/>
+  <circle cx="54" cy="886" r="14" fill="#E5A300"/>
+  <text x="54" y="891" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+  <text x="78" y="893" font-size="18" fill="#232020" font-weight="700">質數乘積寬度</text>
+  <text x="40" y="924" font-size="15" fill="#232020" font-weight="400">寬度換成幾個不同質數的乘積，</text>
+  <text x="40" y="946" font-size="15" fill="#232020" font-weight="400">依餘數放進多維盒子，</text>
+  <text x="40" y="968" font-size="15" fill="#232020" font-weight="400">每個方向各做一次小 FFT</text>
+  <rect x="24" y="986" width="352" height="118" rx="8" fill="#FAF5EA" stroke="rgba(66,52,32,0.14)" stroke-width="1.5"/>
+  <circle cx="54" cy="1012" r="14" fill="#5F5B53"/>
+  <text x="54" y="1017" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle">0</text>
+  <text x="78" y="1019" font-size="18" fill="#232020" font-weight="700">FFT 乘法骨架</text>
+  <text x="40" y="1050" font-size="15" fill="#232020" font-weight="400">拆位數 → FFT → 逐格相乘</text>
+  <text x="40" y="1072" font-size="15" fill="#232020" font-weight="400">→ 反 FFT → 進位</text>
+  <text x="40" y="1094" font-size="15" fill="#5F5B53" font-weight="400">約六十年前就有，新方法保留骨架</text>
+  <rect x="24" y="1124" width="352" height="106" rx="8" fill="rgba(229,163,0,0.10)"/>
+  <rect x="24" y="1124" width="4" height="106" rx="0" fill="#E5A300"/>
+  <text x="40" y="1156" font-size="18" fill="#232020" font-weight="700">▸ 每塊積木都是</text>
+  <text x="58" y="1182" font-size="18" fill="#232020" font-weight="700">幾十年前就有的工具</text>
+  <text x="58" y="1208" font-size="15" fill="#5F5B53" font-weight="400">每多疊一層，就多一份額外成本</text>
+</svg>
