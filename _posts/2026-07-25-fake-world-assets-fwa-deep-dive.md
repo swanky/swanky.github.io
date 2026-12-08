@@ -128,7 +128,7 @@ FWA 的處理方式，是讓抽中權重與擔保金成反比：
 
 <figure style="margin:2em auto;text-align:center;max-width:1100px;">
   <a href="{{ '/assets/img/fake-world-assets-fwa-deep-dive/fwa-inverse-weight-pricing.svg' | relative_url }}" target="_blank" rel="noopener noreferrer">
-    <img src="{{ '/assets/img/fake-world-assets-fwa-deep-dive/fwa-inverse-weight-pricing.svg' | relative_url }}" alt="FWA 倒數權重與調和平均定價範例：0.05、0.5、5 ETH 三個部位的抽中機率約為 90.09%、9.01%、0.90%，調和平均擔保金約 0.135 ETH，加上預設 10% 後約為 0.149 ETH" style="width:100%;height:auto;border-radius:14px;">
+    <img loading="lazy" decoding="async" src="{{ '/assets/img/fake-world-assets-fwa-deep-dive/fwa-inverse-weight-pricing.svg' | relative_url }}" alt="FWA 倒數權重與調和平均定價範例：0.05、0.5、5 ETH 三個部位的抽中機率約為 90.09%、9.01%、0.90%，調和平均擔保金約 0.135 ETH，加上預設 10% 後約為 0.149 ETH" style="width:100%;height:auto;border-radius:14px;">
   </a>
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.7em;">圖二：作者簡化試算，假設池中只有三個部位；未含 VRF 服務費、Gas、滑價與池子變動，並非即時報價</figcaption>
 </figure>
@@ -197,7 +197,7 @@ FWA 的第一場壓力測試，是 15 天排放結束後，使用者還願不願
 
 <figure style="margin:2em auto;text-align:center;max-width:1100px;">
   <a href="{{ '/assets/img/fake-world-assets-fwa-deep-dive/fwa-token-economics-stress-test.svg' | relative_url }}" target="_blank" rel="noopener noreferrer">
-    <img src="{{ '/assets/img/fake-world-assets-fwa-deep-dive/fwa-token-economics-stress-test.svg' | relative_url }}" alt="FWA 代幣兩階段經濟：初始固定供應量分為 50% 市場、30% 十五天排放與 20% 快照申領；排放後的協議費回購預設為 0%，若啟用則買回代幣預設按 40%、40%、20% 分給存款人、抽卡者與銷毀，真正壓力測試是補貼退潮後抽卡需求能否維持" style="width:100%;height:auto;border-radius:14px;">
+    <img loading="lazy" decoding="async" src="{{ '/assets/img/fake-world-assets-fwa-deep-dive/fwa-token-economics-stress-test.svg' | relative_url }}" alt="FWA 代幣兩階段經濟：初始固定供應量分為 50% 市場、30% 十五天排放與 20% 快照申領；排放後的協議費回購預設為 0%，若啟用則買回代幣預設按 40%、40%、20% 分給存款人、抽卡者與銷毀，真正壓力測試是補貼退潮後抽卡需求能否維持" style="width:100%;height:auto;border-radius:14px;">
   </a>
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.7em;">圖三：代幣補貼可以啟動市場，不能替市場永久製造需求；回購路徑存在，也不代表回購開關已經打開</figcaption>
 </figure>

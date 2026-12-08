@@ -88,7 +88,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-reference-breakdown" data-type="image" href="{{ '/assets/img/ai-video/ai-video-reference-breakdown-waffle.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-reference-breakdown-waffle-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-reference-breakdown-waffle.svg' | relative_url }}" width="1200" height="720" alt="75 支有影片的參考案例裡，43 支我在筆記寫到無法從成片判斷是不是一次生成；社群上的 30 秒短片，背後可能是好幾段剪起來的">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-reference-breakdown-waffle.svg' | relative_url }}" width="1200" height="720" alt="75 支有影片的參考案例裡，43 支我在筆記寫到無法從成片判斷是不是一次生成；社群上的 30 秒短片，背後可能是好幾段剪起來的">
     </picture>
   </a>
   <figcaption>圖 2：75 支有影片的案例，每格一支；紅色是看不出是否一次生成的 43 支 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -149,7 +149,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-reference-breakdown" data-type="image" href="{{ '/assets/img/ai-video/ai-video-reference-breakdown-division.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-reference-breakdown-division-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-reference-breakdown-division.svg' | relative_url }}" width="1200" height="740" alt="拉片三方分工：程式像尺，量切點、秒數與畫面動多少；模型像眼睛，看代表畫格判斷景別、運鏡與畫面描述，但自己數切點會數錯；人抓漸變轉場、該動卻沒動與好不好看">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-reference-breakdown-division.svg' | relative_url }}" width="1200" height="740" alt="拉片三方分工：程式像尺，量切點、秒數與畫面動多少；模型像眼睛，看代表畫格判斷景別、運鏡與畫面描述，但自己數切點會數錯；人抓漸變轉場、該動卻沒動與好不好看">
     </picture>
   </a>
   <figcaption>圖 3：拉片分三方，各做自己擅長的事 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -192,7 +192,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-reference-breakdown" data-type="image" href="{{ '/assets/img/ai-video/ai-video-reference-breakdown-prompt-vs-cut.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-reference-breakdown-prompt-vs-cut-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-reference-breakdown-prompt-vs-cut.svg' | relative_url }}" width="1200" height="720" alt="提示詞要求在 3.5、7.5、11.0 秒切換鏡頭，實際量到的切點在 2.29、5.25、9.83 秒，差距 1.21、2.25、1.17 秒都不一樣，代表不是片頭被裁掉，而是模型沒照時間碼切">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-reference-breakdown-prompt-vs-cut.svg' | relative_url }}" width="1200" height="720" alt="提示詞要求在 3.5、7.5、11.0 秒切換鏡頭，實際量到的切點在 2.29、5.25、9.83 秒，差距 1.21、2.25、1.17 秒都不一樣，代表不是片頭被裁掉，而是模型沒照時間碼切">
     </picture>
   </a>
   <figcaption>圖 4：同一支參考影片，提示詞要求的切點與實際量到的切點 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -210,7 +210,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-reference-breakdown" data-type="image" href="{{ '/assets/img/ai-video/ai-video-reference-breakdown-ruler-vs-judge.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-reference-breakdown-ruler-vs-judge-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-reference-breakdown-ruler-vs-judge.svg' | relative_url }}" width="1200" height="720" alt="量尺，不是評審：拉片工具能確認鏡頭表資料一致，例如時間軸連續、秒數加總正確；但手有沒有崩、角色有沒有走樣、聲畫有沒有對上、好不好看，它證明不了，仍要人看">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-reference-breakdown-ruler-vs-judge.svg' | relative_url }}" width="1200" height="720" alt="量尺，不是評審：拉片工具能確認鏡頭表資料一致，例如時間軸連續、秒數加總正確；但手有沒有崩、角色有沒有走樣、聲畫有沒有對上、好不好看，它證明不了，仍要人看">
     </picture>
   </a>
   <figcaption>圖 5：「全部通過」只到虛線為止，下面那層要人看 <span class="ae-fig__zoom">點圖放大</span></figcaption>

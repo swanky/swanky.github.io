@@ -135,7 +135,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-model-comparison-method" data-type="image" href="{{ '/assets/img/ai-video/ai-video-model-comparison-method-difficulty.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-model-comparison-method-difficulty-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-model-comparison-method-difficulty.svg' | relative_url }}" width="1200" height="660" alt="考題難度從簡單到難：原地微笑、頭髮被風吹，幾乎每個模型都漂亮，比不出差異；衝刺、滑鏟過雷射、攝影機後退跟拍，同時考動作、物理、角色、運鏡四件事，才分得出高下。換成你的題目：商品片看標示有沒有變形、口播看臉有沒有走樣、對話看視線接不接得上。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-model-comparison-method-difficulty.svg' | relative_url }}" width="1200" height="660" alt="考題難度從簡單到難：原地微笑、頭髮被風吹，幾乎每個模型都漂亮，比不出差異；衝刺、滑鏟過雷射、攝影機後退跟拍，同時考動作、物理、角色、運鏡四件事，才分得出高下。換成你的題目：商品片看標示有沒有變形、口播看臉有沒有走樣、對話看視線接不接得上。">
     </picture>
   </a>
   <figcaption>圖 2：考題要選在難的那一端：最可能翻車、翻車代價最大的鏡頭。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -154,7 +154,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-model-comparison-method" data-type="image" href="{{ '/assets/img/ai-video/ai-video-model-comparison-method-bakeoff.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-model-comparison-method-bakeoff-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-model-comparison-method-bakeoff.svg' | relative_url }}" width="1200" height="760" alt="模型對打：同一張首幀、同一段指令、同樣 5 秒 16:9、原生聲音關閉，考題是滑鏟過雷射加攝影機後退跟拍。Seedance 2.5 動作、物理、角色、運鏡都過，判為通過；Grok Imagine Video 1.5 滑鏟變成跌倒、Seedance 2.0 人物不像第一格、Hailuo 3 只是蹲下穿過雷射，三支都是僅概念參考。結論：動作鏡交給 Seedance 2.5，低動態短鏡交給 Grok。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-model-comparison-method-bakeoff.svg' | relative_url }}" width="1200" height="760" alt="模型對打：同一張首幀、同一段指令、同樣 5 秒 16:9、原生聲音關閉，考題是滑鏟過雷射加攝影機後退跟拍。Seedance 2.5 動作、物理、角色、運鏡都過，判為通過；Grok Imagine Video 1.5 滑鏟變成跌倒、Seedance 2.0 人物不像第一格、Hailuo 3 只是蹲下穿過雷射，三支都是僅概念參考。結論：動作鏡交給 Seedance 2.5，低動態短鏡交給 Grok。">
     </picture>
   </a>
   <figcaption>圖 3：同一份考題交給四個模型，只有一支過關。結論不是選冠軍，而是一張「哪類鏡頭交給誰」的分工表（2026 年 8 月實測）。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -210,7 +210,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-model-comparison-method" data-type="image" href="{{ '/assets/img/ai-video/ai-video-model-comparison-method-cost.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-model-comparison-method-cost-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-model-comparison-method-cost.svg' | relative_url }}" width="1200" height="720" alt="只看每秒生成費，Grok 每秒 0.142 美元，比 Seedance 2.5 換算的每秒 0.233 美元便宜；改看每秒可用畫面成本，Seedance 2.5 五秒都能用，每秒約 0.233 美元，Grok 花了 0.71 美元卻一秒都不能用。同一個 5 秒 720p 動作鏡，2026 年 8 月實付。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-model-comparison-method-cost.svg' | relative_url }}" width="1200" height="720" alt="只看每秒生成費，Grok 每秒 0.142 美元，比 Seedance 2.5 換算的每秒 0.233 美元便宜；改看每秒可用畫面成本，Seedance 2.5 五秒都能用，每秒約 0.233 美元，Grok 花了 0.71 美元卻一秒都不能用。同一個 5 秒 720p 動作鏡，2026 年 8 月實付。">
     </picture>
   </a>
   <figcaption>圖 4：只看單價，Grok 比較便宜；改算每秒可用畫面的成本，結論就翻過來（同一個 5 秒 720p 動作鏡，2026 年 8 月實付）。 <span class="ae-fig__zoom">點圖放大</span></figcaption>

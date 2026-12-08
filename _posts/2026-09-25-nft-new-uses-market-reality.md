@@ -72,7 +72,7 @@ keywords: NFT, 2026 NFT 趨勢, Credits, Jack Butcher, FWA, TokenStrategy, OpenS
 
 <figure>
   <a href="{{ '/assets/img/technical/nft-new-uses-market-reality/market-windows.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="nft-new-uses" data-type="image">
-    <img src="{{ '/assets/img/technical/nft-new-uses-market-reality/market-windows.svg' | relative_url }}" alt="CryptoSlam 近七天成交額增加 52.97%，近三十天減少 69.13%；短期回升與較長期間低迷可以同時存在" loading="lazy">
+    <img width="1200" height="650" src="{{ '/assets/img/technical/nft-new-uses-market-reality/market-windows.svg' | relative_url }}" alt="CryptoSlam 近七天成交額增加 52.97%，近三十天減少 69.13%；短期回升與較長期間低迷可以同時存在" loading="lazy">
   </a>
   <figcaption>截至 2026 年 9 月 25 日上午的滾動視窗快照。成交額單位為美元，變化率沿用平台口徑；不是持有人報酬率。來源：<a href="https://www.cryptoslam.io">[13]</a>。點圖可放大。</figcaption>
 </figure>
@@ -121,7 +121,7 @@ Pudgy Penguins 在 9 月 3 日公布的八月回顧，提到 schleich 公仔與�
 
 <figure>
   <a href="{{ '/assets/img/technical/nft-new-uses-market-reality/credits-evolution.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="nft-new-uses" data-type="image">
-    <img src="{{ '/assets/img/technical/nft-new-uses-market-reality/credits-evolution.svg' | relative_url }}" alt="Credits 把付款紀錄轉為四個色版與完整作品；持有人可保留 Credit，或依規則燃燒 80 枚組成 Statement" loading="lazy">
+    <img width="1200" height="780" src="{{ '/assets/img/technical/nft-new-uses-market-reality/credits-evolution.svg' | relative_url }}" alt="Credits 把付款紀錄轉為四個色版與完整作品；持有人可保留 Credit，或依規則燃燒 80 枚組成 Statement" loading="lazy">
   </a>
   <figcaption>這裡有意思的是作品如何生成，以及收藏者能做什麼選擇。圖中幾何元素為機制示意，非實際 Credits 作品；組裝依官方開放時程與規則。來源：<a href="https://jack.art/credits">[2]</a>。點圖可放大。</figcaption>
 </figure>
@@ -146,7 +146,7 @@ TokenStrategy 的 NFT Strategies 文件列出一套通用設計：代幣買賣�
 
 <figure>
   <a href="{{ '/assets/img/technical/nft-new-uses-market-reality/strategy-cashflow.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="nft-new-uses" data-type="image">
-    <img src="{{ '/assets/img/technical/nft-new-uses-market-reality/strategy-cashflow.svg' | relative_url }}" alt="策略代幣交易產生費用，部分費用買入 NFT；NFT 必須另有買方承接，才有出售收入用於回購銷毀策略代幣" loading="lazy">
+    <img width="1200" height="840" src="{{ '/assets/img/technical/nft-new-uses-market-reality/strategy-cashflow.svg' | relative_url }}" alt="策略代幣交易產生費用，部分費用買入 NFT；NFT 必須另有買方承接，才有出售收入用於回購銷毀策略代幣" loading="lazy">
   </a>
   <figcaption>資金來自交易費與 NFT 的下一位買家，不是合約憑空創造收益。不同策略的費率與掛價須分別查驗。來源：<a href="https://docs.tokenstrategy.com/strategy-types/nft-strategies">[3]</a>。點圖可放大。</figcaption>
 </figure>
@@ -193,7 +193,7 @@ ERC-6551 的安全章節甚至直接描述這類風險：賣方先把資產放�
 
 <figure>
   <a href="{{ '/assets/img/technical/nft-new-uses-market-reality/ownership-layers.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="nft-new-uses" data-type="image">
-    <img src="{{ '/assets/img/technical/nft-new-uses-market-reality/ownership-layers.svg' | relative_url }}" alt="NFT 的持有紀錄、可以控制的帳戶或檔案，以及合約承諾的權利，必須分三層查驗，不能由鏈上持有推論永久保存或分潤" loading="lazy">
+    <img width="1200" height="830" src="{{ '/assets/img/technical/nft-new-uses-market-reality/ownership-layers.svg' | relative_url }}" alt="NFT 的持有紀錄、可以控制的帳戶或檔案，以及合約承諾的權利，必須分三層查驗，不能由鏈上持有推論永久保存或分潤" loading="lazy">
   </a>
   <figcaption>這是本文整理的查核框架：鏈上持有、技術控制與契約權利不能互相代替。參照 ERC-6551、StonkBrokers 與 Top Shot 的文件：<a href="https://eips.ethereum.org/EIPS/eip-6551">[12]</a>、<a href="https://stonkbrokers.io/home">[9]</a>、<a href="https://blog.nbatopshot.com/posts/authentic-permanent">[17]</a>。點圖可放大。</figcaption>
 </figure>

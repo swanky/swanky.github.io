@@ -194,7 +194,7 @@ ByteByteGo 原文主張把計畫、進度、工具結果與 checkpoint 外部化
 
 <figure style="margin:2em auto;text-align:center;max-width:1100px;">
   <a href="{{ '/assets/img/production-ai-agent-control-planes/production-agent-runtime-loop.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="production-ai-agent-control-planes" data-type="image">
-    <img src="{{ '/assets/img/production-ai-agent-control-planes/production-agent-runtime-loop.svg' | relative_url }}" alt="Production AI Agent 執行迴圈：載入版本化指令與狀態，模型提出動作，系統驗證證據與權限，通過後執行工具並保存收據，再依 Completion Contract 決定繼續、等待人工核准、交接或完成" style="width:100%;height:auto;border-radius:14px;">
+    <img loading="lazy" decoding="async" src="{{ '/assets/img/production-ai-agent-control-planes/production-agent-runtime-loop.svg' | relative_url }}" alt="Production AI Agent 執行迴圈：載入版本化指令與狀態，模型提出動作，系統驗證證據與權限，通過後執行工具並保存收據，再依 Completion Contract 決定繼續、等待人工核准、交接或完成" style="width:100%;height:auto;border-radius:14px;">
   </a>
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.7em;">圖二：模型負責提出判斷；確定性 Orchestrator 負責順序、狀態轉移、重試上限與停止條件；點圖可開啟原尺寸</figcaption>
 </figure>
@@ -235,7 +235,7 @@ Hermes Agent v0.19.0 的公開 Release 把 smart approvals、Bitwarden／1Passwo
 
 <figure style="margin:2em auto;text-align:center;max-width:1100px;">
   <a href="{{ '/assets/img/production-ai-agent-control-planes/risk-approval-handoff-matrix.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="production-ai-agent-control-planes" data-type="image">
-    <img src="{{ '/assets/img/production-ai-agent-control-planes/risk-approval-handoff-matrix.svg' | relative_url }}" alt="AI Agent 動作風險、核准與人工交接矩陣：讀取分析、本機可逆修改、對外共享寫入、不可逆或金錢動作分別對應不同自動化範圍、證據、核准與失敗處理" style="width:100%;height:auto;border-radius:14px;">
+    <img loading="lazy" decoding="async" src="{{ '/assets/img/production-ai-agent-control-planes/risk-approval-handoff-matrix.svg' | relative_url }}" alt="AI Agent 動作風險、核准與人工交接矩陣：讀取分析、本機可逆修改、對外共享寫入、不可逆或金錢動作分別對應不同自動化範圍、證據、核准與失敗處理" style="width:100%;height:auto;border-radius:14px;">
   </a>
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.7em;">圖三：自主程度應跟動作風險走，不該跟模型能力或使用者對它的好感走；點圖可開啟原尺寸</figcaption>
 </figure>

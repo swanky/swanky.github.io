@@ -22,7 +22,7 @@ keywords: 銀行虛擬資產保管, 入金確認數, 提幣告警, 帳務核對,
 
 十四分鐘後，應變團隊做了另一件事。他們讓同一個熱錢包在鏈上清除既有的程式委派。我把研究手記裡的兩筆交易查回公開區塊紀錄：建立委派的時間是凌晨 **04:20:59**，清除委派是 **08:10:35**，都換算成台灣時間。相隔的 3 小時 49 分 36 秒，是兩筆交易收錄的時間差。要算值班團隊花多久才發現、多久才採取行動，還需要內部告警和處置紀錄。[〔2〕](https://eth.blockscout.com/api/v2/transactions/0xad99264d5532ae0dd04b2004eebda05f25657e70dacb764f7ac8d4ccd051298b) [〔3〕](https://eth.blockscout.com/api/v2/transactions/0xafbf94c92a8d749988411669fa14d4f8866d9b4420b4ebd299f28e958dac7209)
 
-<figure><picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/diagrams/bank-crypto-release-timeline-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/diagrams/bank-crypto-release-timeline.svg' | relative_url }}" alt="幣安暫停提領後，先前廣播的轉帳在 07:56 完成，08:10 清除委派。" style="width:100%;height:auto"></picture><figcaption>依幣安初報整理，時間為台灣時間。清除委派的收據可在鏈上核對。</figcaption></figure>
+<figure><picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/diagrams/bank-crypto-release-timeline-mobile.svg' | relative_url }}"><img width="800" height="260" src="{{ '/assets/img/diagrams/bank-crypto-release-timeline.svg' | relative_url }}" alt="幣安暫停提領後，先前廣播的轉帳在 07:56 完成，08:10 清除委派。" style="width:100%;height:auto"></picture><figcaption>依幣安初報整理，時間為台灣時間。清除委派的收據可在鏈上核對。</figcaption></figure>
 
 這就是銀行導入虛擬資產時，「處理資訊」跨進「處理金流」的那一步。螢幕可以立即告訴客戶「已停用」，但值班主管要回答的是，**還有哪些錢能動、誰還能動、我手上有什麼證據？**
 
@@ -57,7 +57,7 @@ keywords: 銀行虛擬資產保管, 入金確認數, 提幣告警, 帳務核對,
 
 現在把這張真收據放進一個**假設的銀行作業情境**。銀行已核對這個地址分配給甲客戶。第一次收到通知時，系統記下該網路、交易編號與移轉事件序號；一分鐘後同一則通知重送。甲的帳上該有多少？仍是 1,000 USDC。第二次通知可以留下收件紀錄，卻沒有第二筆資產移轉可供入帳。若客戶歸屬不明，這 1,000 應先列待查，不能猜一位客戶入帳。
 
-<figure><picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/diagrams/bank-crypto-release-deposit-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/diagrams/bank-crypto-release-deposit.svg' | relative_url }}" alt="同一筆 1,000 USDC 入金收到兩次通知，客戶只入帳一次。" style="width:100%;height:auto"></picture><figcaption>教學示例。兩次通知共用同一筆鏈上移轉，歸屬不明先列待查。</figcaption></figure>
+<figure><picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/diagrams/bank-crypto-release-deposit-mobile.svg' | relative_url }}"><img width="800" height="282" loading="lazy" decoding="async" src="{{ '/assets/img/diagrams/bank-crypto-release-deposit.svg' | relative_url }}" alt="同一筆 1,000 USDC 入金收到兩次通知，客戶只入帳一次。" style="width:100%;height:auto"></picture><figcaption>教學示例。兩次通知共用同一筆鏈上移轉，歸屬不明先列待查。</figcaption></figure>
 
 韓國交易所 Bithumb 的事故讓這個小例子多了一層現實感。2026 年 2 月 6 日晚間，Bithumb 錯發比特幣。韓國金融委員會在 4 月公布檢查後的改善方案，包含每五分鐘比對帳本與錢包餘額、重大差異觸發自動停止，以及獎勵撥款時核對原定單位和數量。這裡有兩道不同的防線：逐筆核對能擋下重複記帳，總額核對能發現整本客戶帳承諾的資產已經對不上錢包。五分鐘是韓國該次方案的間隔，不能拿來當台灣銀行的通用標準。[〔7〕](https://www.fsc.go.kr/eng/pr010101/86230) [〔8〕](https://www.fsc.go.kr/eng/pr010101/86638)
 
@@ -97,7 +97,7 @@ keywords: 銀行虛擬資產保管, 入金確認數, 提幣告警, 帳務核對,
 
 錢的部分，最容易被誤讀的是「追回」。11 月 12 日，美國司法部公告，公私部門合計凍結逾 27 億美元，**其中**逾 12 億美元已取得法院授權，可予扣押或限制處分。這個「其中」值十幾億美元：兩個數字若相加，部分資產就被算了兩次。公告也沒有把這兩筆金額列為已返還客戶。幣安另外承諾承擔損失，描述的是公司用自己的資源補足缺口。[〔20〕](https://www.justice.gov/opa/pr/justice-department-announces-actions-disrupt-north-koreas-massive-theft-cryptocurrency) [〔1〕](https://www.binance.com/en/blog/community/3229153443759566763)
 
-<figure><picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/diagrams/bank-crypto-release-funds-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/diagrams/bank-crypto-release-funds.svg' | relative_url }}" alt="凍結逾 27 億美元的資產中，逾 12 億美元取得法院扣押或限制處分的授權。" style="width:100%;height:auto"></picture><figcaption>美國司法部 2026 年 11 月 12 日公告。框線表示包含關係，面積不代表金額。</figcaption></figure>
+<figure><picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/diagrams/bank-crypto-release-funds-mobile.svg' | relative_url }}"><img width="800" height="262" loading="lazy" decoding="async" src="{{ '/assets/img/diagrams/bank-crypto-release-funds.svg' | relative_url }}" alt="凍結逾 27 億美元的資產中，逾 12 億美元取得法院扣押或限制處分的授權。" style="width:100%;height:auto"></picture><figcaption>美國司法部 2026 年 11 月 12 日公告。框線表示包含關係，面積不代表金額。</figcaption></figure>
 
 如果由我編這份每日通報，我會逐筆記下原幣數量、估值時間、目前由誰控制、有沒有返還憑據，再另列公司實際補了多少。復業走另一條線：先保全紀錄、停用受影響的簽署權限、核對在途款項與舊地址；再按網路和資產做小額驗收，從核准、簽署、鏈上完成一路走到客戶帳核對。**追查可以持續數月；今天能否恢復一種資產的提領，要看今天這條路是否驗得過。**
 

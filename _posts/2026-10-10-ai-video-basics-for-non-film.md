@@ -107,7 +107,7 @@ AI 模型只是「製作」這一段裡的一種素材來源，跟實拍、錄�
   <a class="portfolio-lightbox" data-gallery="ai-video-basics-for-non-film" data-type="image" href="{{ '/assets/img/ai-video/ai-video-basics-for-non-film-ripple.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-basics-for-non-film-ripple-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-basics-for-non-film-ripple.svg' | relative_url }}" width="1200" height="640" alt="三種修改牽動的範圍：字幕錯字通常只動到後製；旁白日期改了可能牽動嘴型和片長，要從素材製作重做；角色改髮型，關鍵畫面、素材製作到後製都可能重做。已核准的檔案不覆寫，要改就出新版本、重新送審。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-basics-for-non-film-ripple.svg' | relative_url }}" width="1200" height="640" alt="三種修改牽動的範圍：字幕錯字通常只動到後製；旁白日期改了可能牽動嘴型和片長，要從素材製作重做；角色改髮型，關鍵畫面、素材製作到後製都可能重做。已核准的檔案不覆寫，要改就出新版本、重新送審。">
     </picture>
   </a>
   <figcaption>圖 2：同樣是「改一下」，牽動的站數差很多。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -166,7 +166,7 @@ AI 模型只是「製作」這一段裡的一種素材來源，跟實拍、錄�
   <a class="portfolio-lightbox" data-gallery="ai-video-basics-for-non-film" data-type="image" href="{{ '/assets/img/ai-video/ai-video-basics-for-non-film-storyboard-anatomy.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-basics-for-non-film-storyboard-anatomy-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-basics-for-non-film-storyboard-anatomy.svg' | relative_url }}" width="1200" height="790" alt="一格分鏡的解剖圖（示意，非實際委託）：第 3 鏡、成片用 4 秒、中近景平視、她放下手機並抬眼、攝影機固定、觀眾聽到雨聲和手機落桌、用途是讓觀眾知道她做了決定。用 AI 生成時再加參考圖、一致性規則、製作方式、驗收條件與備案，驗收條件在生成之前就寫好。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-basics-for-non-film-storyboard-anatomy.svg' | relative_url }}" width="1200" height="790" alt="一格分鏡的解剖圖（示意，非實際委託）：第 3 鏡、成片用 4 秒、中近景平視、她放下手機並抬眼、攝影機固定、觀眾聽到雨聲和手機落桌、用途是讓觀眾知道她做了決定。用 AI 生成時再加參考圖、一致性規則、製作方式、驗收條件與備案，驗收條件在生成之前就寫好。">
     </picture>
   </a>
   <figcaption>圖 3：一格分鏡的解剖：七件事，加上 AI 生成要多填的五欄（示意，非實際委託）。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -189,7 +189,7 @@ AI 模型只是「製作」這一段裡的一種素材來源，跟實拍、錄�
   <a class="portfolio-lightbox" data-gallery="ai-video-basics-for-non-film" data-type="image" href="{{ '/assets/img/ai-video/ai-video-basics-for-non-film-grid-traps.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-basics-for-non-film-grid-traps-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-basics-for-non-film-grid-traps.svg' | relative_url }}" width="1200" height="700" alt="九宮格分鏡的三個陷阱：切開後每格解析度很低，要重做單鏡參考；九格一起生會互相污染，服裝和人數可能悄悄改變；九格圖不是九支影片，不能整張丟給影片模型。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-basics-for-non-film-grid-traps.svg' | relative_url }}" width="1200" height="700" alt="九宮格分鏡的三個陷阱：切開後每格解析度很低，要重做單鏡參考；九格一起生會互相污染，服裝和人數可能悄悄改變；九格圖不是九支影片，不能整張丟給影片模型。">
     </picture>
   </a>
   <figcaption>圖 4：九宮格分鏡適合拿來檢查景別，生成時要回到一格一格的單鏡。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -219,7 +219,7 @@ AI 模型只是「製作」這一段裡的一種素材來源，跟實拍、錄�
   <a class="portfolio-lightbox" data-gallery="ai-video-basics-for-non-film" data-type="image" href="{{ '/assets/img/ai-video/ai-video-basics-for-non-film-subtitles.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-basics-for-non-film-subtitles-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-basics-for-non-film-subtitles.svg' | relative_url }}" width="1200" height="680" alt="字幕的三種交付：燒進畫面的字幕長在畫面裡、關不掉；影片加上另外交的字幕檔，可以開關、方便自動翻譯；必要時再加一份畫面不帶字的無字版。對方要字幕檔時，只交有字幕的影片不夠。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-basics-for-non-film-subtitles.svg' | relative_url }}" width="1200" height="680" alt="字幕的三種交付：燒進畫面的字幕長在畫面裡、關不掉；影片加上另外交的字幕檔，可以開關、方便自動翻譯；必要時再加一份畫面不帶字的無字版。對方要字幕檔時，只交有字幕的影片不夠。">
     </picture>
   </a>
   <figcaption>圖 5：燒進畫面的字幕、另外交的字幕檔，和無字版，是三種不同的交付物。 <span class="ae-fig__zoom">點圖放大</span></figcaption>

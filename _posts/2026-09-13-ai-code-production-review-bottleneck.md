@@ -116,7 +116,7 @@ Simon Willison 對兩種工作方式的區分很清楚：他把 vibe coding 限�
 
 <figure>
   <a href="{{ '/assets/img/technical/ai-code-production-review-bottleneck/prototype-product.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="code-delivery" data-type="image">
-    <img src="{{ '/assets/img/technical/ai-code-production-review-bottleneck/prototype-product.svg' | relative_url }}" alt="課程報名原型能展示付款成功；上線前還要驗證名額、重複通知、資料權限、退款與故障復原" loading="lazy">
+    <img width="1200" height="740" src="{{ '/assets/img/technical/ai-code-production-review-bottleneck/prototype-product.svg' | relative_url }}" alt="課程報名原型能展示付款成功；上線前還要驗證名額、重複通知、資料權限、退款與故障復原" loading="lazy">
   </a>
   <figcaption>本文自擬的課程報名情境。這些是需要補齊的驗證面向，不是所有產品一律照抄的開發清單。點圖可放大。</figcaption>
 </figure>
@@ -145,7 +145,7 @@ Orosz 在 9 月 8 日的審查專文中，整理了幾種團隊正在嘗試的�
 
 <figure>
   <a href="{{ '/assets/img/technical/ai-code-production-review-bottleneck/review-routing.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="code-delivery" data-type="image">
-    <img src="{{ '/assets/img/technical/ai-code-production-review-bottleneck/review-routing.svg' | relative_url }}" alt="修改先判斷風險，低風險走自動檢查與抽查，高風險要人工深入審查，風險不明先停止；證據足夠才逐步上線並持續監測" loading="lazy">
+    <img width="1200" height="970" src="{{ '/assets/img/technical/ai-code-production-review-bottleneck/review-routing.svg' | relative_url }}" alt="修改先判斷風險，低風險走自動檢查與抽查，高風險要人工深入審查，風險不明先停止；證據足夠才逐步上線並持續監測" loading="lazy">
   </a>
   <figcaption>參考 Orosz 整理的風險分級方向，延伸為本文的建議流程；不是通用合規標準，也不是讓模型自行核准。點圖可放大。<a href="https://newsletter.pragmaticengineer.com/p/what-is-happening-with-code-reviews">[7]</a></figcaption>
 </figure>
@@ -166,7 +166,7 @@ Orosz 在 9 月 8 日的審查專文中，整理了幾種團隊正在嘗試的�
 
 <figure>
   <a href="{{ '/assets/img/technical/ai-code-production-review-bottleneck/evidence-loop.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="code-delivery" data-type="image">
-    <img src="{{ '/assets/img/technical/ai-code-production-review-bottleneck/evidence-loop.svg' | relative_url }}" alt="業務規則轉成驗收案例，用已知錯誤確認測試抓得到，再交付實作；上線後的真實失敗回到下一版驗收案例" loading="lazy">
+    <img width="1200" height="770" src="{{ '/assets/img/technical/ai-code-production-review-bottleneck/evidence-loop.svg' | relative_url }}" alt="業務規則轉成驗收案例，用已知錯誤確認測試抓得到，再交付實作；上線後的真實失敗回到下一版驗收案例" loading="lazy">
   </a>
   <figcaption>本文建議的驗證循環。測試通過是一份證據，不是安全保證；真實使用的失敗要能回到下一版測試。點圖可放大。</figcaption>
 </figure>

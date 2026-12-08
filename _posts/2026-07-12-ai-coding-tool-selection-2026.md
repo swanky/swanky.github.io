@@ -87,7 +87,7 @@ Claude Code、Codex、Cursor、OpenCode、Hermes Agent，各自有自己的設�
 對企業導入或長期個人工作流，我會把 AI Coding 系統拆成九層：
 
 <figure style="margin:1.8em auto;text-align:center;max-width:1100px;">
-  <img src="{{ '/assets/img/ai-coding-selection-2026/nine-layer-framework.svg' | relative_url }}" alt="AI Coding 選型九層決策框架：業務目標、操作介面、Agent harness、LLM、推論供應商、Gateway、專案知識、執行治理、評估營運" style="width:100%;height:auto;border-radius:12px;">
+  <img width="1200" height="900" src="{{ '/assets/img/ai-coding-selection-2026/nine-layer-framework.svg' | relative_url }}" alt="AI Coding 選型九層決策框架：業務目標、操作介面、Agent harness、LLM、推論供應商、Gateway、專案知識、執行治理、評估營運" style="width:100%;height:auto;border-radius:12px;">
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.6em;">圖一：模型只是其中一層，任何一層接近零，benchmark 再高都救不了導入</figcaption>
 </figure>
 
@@ -207,7 +207,7 @@ Restricted data 的答案，很多時候不是挑一個自稱更隱私的 SaaS�
 我不建議一開始就做「Claude 9.5 分、Codex 9.3 分」這種看起來精確的表格。先設 knockout gates，比較誠實。
 
 <figure style="margin:1.8em auto;text-align:center;max-width:1100px;">
-  <img src="{{ '/assets/img/ai-coding-selection-2026/selection-funnel.svg' | relative_url }}" alt="企業 AI Coding 選型漏斗：先用資料、身分、權限、稽核與平台條件淘汰，再以相同真實任務 pilot 比較 accepted-task economics，最後形成核准組合與退出方案" style="width:100%;height:auto;border:1px solid #e2e8f0;border-radius:12px;">
+  <img width="1200" height="660" loading="lazy" decoding="async" src="{{ '/assets/img/ai-coding-selection-2026/selection-funnel.svg' | relative_url }}" alt="企業 AI Coding 選型漏斗：先用資料、身分、權限、稽核與平台條件淘汰，再以相同真實任務 pilot 比較 accepted-task economics，最後形成核准組合與退出方案" style="width:100%;height:auto;border:1px solid #e2e8f0;border-radius:12px;">
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.6em;">圖二：企業要先問「能不能安全使用」，再問「工程師喜不喜歡」</figcaption>
 </figure>
 
@@ -282,7 +282,7 @@ OpenRouter 的價值很明確：一組 API 與帳務使用多模型、選 provid
 Claude Pro、Cursor Pro、Copilot Pro，或 OpenRouter 上每百萬 token 幾毛錢，都是入場價格，不是總成本。
 
 <figure style="margin:1.8em auto;text-align:center;max-width:1100px;">
-  <img src="{{ '/assets/img/ai-coding-selection-2026/accepted-task-economics.svg' | relative_url }}" alt="每個被接受任務的成本：席次與 API、人工修正與 review、重試等待回滾、平台維運治理，以及預期事故風險" style="width:100%;height:auto;border-radius:12px;">
+  <img width="1200" height="650" loading="lazy" decoding="async" src="{{ '/assets/img/ai-coding-selection-2026/accepted-task-economics.svg' | relative_url }}" alt="每個被接受任務的成本：席次與 API、人工修正與 review、重試等待回滾、平台維運治理，以及預期事故風險" style="width:100%;height:auto;border-radius:12px;">
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.6em;">圖三：低價模型多跑五次，再讓資深工程師修半小時，通常不便宜</figcaption>
 </figure>
 

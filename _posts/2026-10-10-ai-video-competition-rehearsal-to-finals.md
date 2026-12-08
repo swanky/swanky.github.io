@@ -113,7 +113,7 @@ AI 助手原本建議再用廢圖測更高的上限，我否決了：多測最�
   <a class="portfolio-lightbox" data-gallery="ai-video-competition-rehearsal-to-finals" data-type="image" href="{{ '/assets/img/ai-video/ai-video-competition-rehearsal-to-finals-countdown.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-competition-rehearsal-to-finals-countdown-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-competition-rehearsal-to-finals-countdown.svg' | relative_url }}" width="1200" height="720" alt="從交件時間往回推的六段排程：拆規則、故事與分鏡、小測試並設預算上限、正式生成、粗剪並找人看、最後一小時只做低風險修正；只有中間兩段花錢">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-competition-rehearsal-to-finals-countdown.svg' | relative_url }}" width="1200" height="720" alt="從交件時間往回推的六段排程：拆規則、故事與分鏡、小測試並設預算上限、正式生成、粗剪並找人看、最後一小時只做低風險修正；只有中間兩段花錢">
     </picture>
   </a>
   <figcaption>圖 2：從交件時間往回推，只有中間兩段花錢 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -142,7 +142,7 @@ AI 助手原本建議再用廢圖測更高的上限，我否決了：多測最�
   <a class="portfolio-lightbox" data-gallery="ai-video-competition-rehearsal-to-finals" data-type="image" href="{{ '/assets/img/ai-video/ai-video-competition-rehearsal-to-finals-seams.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-competition-rehearsal-to-finals-seams-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-competition-rehearsal-to-finals-seams.svg' | relative_url }}" width="1200" height="760" alt="接點跳一下的五種修法像一座階梯：聲音先接、短溶接、統一色調、移接點都不花生成費，最貴的補生成過場放最後；修完也要量，聲音交疊曾讓聲音比畫面早約 0.2 秒">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-competition-rehearsal-to-finals-seams.svg' | relative_url }}" width="1200" height="760" alt="接點跳一下的五種修法像一座階梯：聲音先接、短溶接、統一色調、移接點都不花生成費，最貴的補生成過場放最後；修完也要量，聲音交疊曾讓聲音比畫面早約 0.2 秒">
     </picture>
   </a>
   <figcaption>圖 3：接點的五種修法，從最便宜的往上修 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -197,7 +197,7 @@ AI 助手原本建議再用廢圖測更高的上限，我否決了：多測最�
   <a class="portfolio-lightbox" data-gallery="ai-video-competition-rehearsal-to-finals" data-type="image" href="{{ '/assets/img/ai-video/ai-video-competition-rehearsal-to-finals-critic.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-competition-rehearsal-to-finals-critic-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-competition-rehearsal-to-finals-critic.svg' | relative_url }}" width="1200" height="720" alt="AI 評分與人的判斷：盲審分數原版 6 分、修兩輪都是 5.5 分；AI 評審只拿到抽出的畫格與聲音波形圖，看不到動態、聽不到同步；最後由人看完整片，交原本核准的那一版">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-competition-rehearsal-to-finals-critic.svg' | relative_url }}" width="1200" height="720" alt="AI 評分與人的判斷：盲審分數原版 6 分、修兩輪都是 5.5 分；AI 評審只拿到抽出的畫格與聲音波形圖，看不到動態、聽不到同步；最後由人看完整片，交原本核准的那一版">
     </picture>
   </a>
   <figcaption>圖 4：分數拿來排序問題，交哪一版由人決定 <span class="ae-fig__zoom">點圖放大</span></figcaption>

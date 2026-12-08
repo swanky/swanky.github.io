@@ -71,7 +71,7 @@ keywords: DHH, pencils down, Rails World 2026, AI 接受度, AI 寫程式, 手�
 
 <figure>
   <a href="{{ '/assets/img/technical/dhh-pencils-down-ai-adoption/acceptance-layers.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="dhh-pencils-down" data-type="image">
-    <img src="{{ '/assets/img/technical/dhh-pencils-down-ai-adoption/acceptance-layers.svg' | relative_url }}" alt="AI 的工具使用、產出信任與產業論述認同是三個獨立問題；一個人可以使用工具但不同意預測" loading="lazy">
+    <img width="1200" height="790" src="{{ '/assets/img/technical/dhh-pencils-down-ai-adoption/acceptance-layers.svg' | relative_url }}" alt="AI 的工具使用、產出信任與產業論述認同是三個獨立問題；一個人可以使用工具但不同意預測" loading="lazy">
   </a>
   <figcaption>每天使用 AI，仍然可以要求檢查產出，也可以不同意講者的預測。這是三種不同的判斷。點圖可放大。</figcaption>
 </figure>
@@ -112,7 +112,7 @@ keywords: DHH, pencils down, Rails World 2026, AI 接受度, AI 寫程式, 手�
 
 <figure>
   <a href="{{ '/assets/img/technical/dhh-pencils-down-ai-adoption/claim-levels.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="dhh-pencils-down" data-type="image">
-    <img src="{{ '/assets/img/technical/dhh-pencils-down-ai-adoption/claim-levels.svg' | relative_url }}" alt="DHH 的主張分成公司政策、多數公司的經濟判斷、年底近乎全面適用的預測；範圍擴大需要另外提出證據" loading="lazy">
+    <img width="1200" height="790" src="{{ '/assets/img/technical/dhh-pencils-down-ai-adoption/claim-levels.svg' | relative_url }}" alt="DHH 的主張分成公司政策、多數公司的經濟判斷、年底近乎全面適用的預測；範圍擴大需要另外提出證據" loading="lazy">
   </a>
   <figcaption>公司的政策、對多數企業的判斷、對年底的預測，涵蓋範圍不同，不能靠同一個成功案例全部證明。點圖可放大。<a href="https://x.com/dhh/status/2102936073642869121">[1]</a> <a href="https://www.youtube.com/watch?v=vDjW_dRyKXY&amp;t=2440s">[2]</a></figcaption>
 </figure>
@@ -149,7 +149,7 @@ DHH 接著引用中美對 AI 的態度差距：中國 93%、美國 36%，並把�
 
 <figure>
   <a href="{{ '/assets/img/technical/dhh-pencils-down-ai-adoption/optimism-poll.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="dhh-pencils-down" data-type="image">
-    <img src="{{ '/assets/img/technical/dhh-pencils-down-ai-adoption/optimism-poll.svg' | relative_url }}" alt="在知道 AI 的受訪者中，預期 AI 對本國人民大致有幫助的比例，中國為 93%、美國為 36%；這不是 AI 使用率" loading="lazy">
+    <img width="1200" height="790" src="{{ '/assets/img/technical/dhh-pencils-down-ai-adoption/optimism-poll.svg' | relative_url }}" alt="在知道 AI 的受訪者中，預期 AI 對本國人民大致有幫助的比例，中國為 93%、美國為 36%；這不是 AI 使用率" loading="lazy">
   </a>
   <figcaption>Microsoft–Gallup 2026 調查：知道 AI 的受訪者中，預期 AI 對本國人民大致有幫助的比例。其餘回答不能一律當成「有害」。點圖可放大。<a href="https://news.gallup.com/poll/714593/optimism-globally-widespread-despite-uneven.aspx">[6]</a> <a href="https://datawrapper.dwcdn.net/jqaHd/4/dataset.csv">[7]</a></figcaption>
 </figure>
@@ -172,7 +172,7 @@ DHH 認為這種態度差距會成為競爭優勢，我能理解他的推論。�
 
 <figure>
   <a href="{{ '/assets/img/technical/dhh-pencils-down-ai-adoption/delivery-economics.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="dhh-pencils-down" data-type="image">
-    <img src="{{ '/assets/img/technical/dhh-pencils-down-ai-adoption/delivery-economics.svg' | relative_url }}" alt="以模型、準備、審查、返工及維運總成本，除以通過同一驗收門檻的交付數量，而不是以生成程式行數判斷效率" loading="lazy">
+    <img width="1200" height="790" src="{{ '/assets/img/technical/dhh-pencils-down-ai-adoption/delivery-economics.svg' | relative_url }}" alt="以模型、準備、審查、返工及維運總成本，除以通過同一驗收門檻的交付數量，而不是以生成程式行數判斷效率" loading="lazy">
   </a>
   <figcaption>比較同類任務，把準備、審查、返工與維運一起算進去，再看每份合格交付的成本。不同難度的功能，不能當成等值的一件。點圖可放大。</figcaption>
 </figure>

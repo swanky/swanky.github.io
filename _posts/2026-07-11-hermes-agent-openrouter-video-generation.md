@@ -64,7 +64,7 @@ cta_context: agentic
 第三層是本機後製：**FFmpeg、Pillow 與 Edge TTS**。字幕、圖片 contain、模糊延伸背景、旁白、音量正規化、串接鏡頭與技術驗證，都在本機完成，不再消耗 OpenRouter 額度。
 
 <figure style="margin:1.8em auto;text-align:center;max-width:1100px;">
-  <img src="{{ '/assets/img/hermes-openrouter-video/pipeline.svg' | relative_url }}" alt="Hermes Agent 串接 OpenRouter 影片生成工作流：GPT-5.6 Sol 負責編排，本機 plugin 呼叫 OpenRouter 與 Seedance，完成後由 FFmpeg、Pillow、Edge TTS 後製並驗證" style="width:100%;height:auto;border-radius:10px;">
+  <img width="1200" height="640" src="{{ '/assets/img/hermes-openrouter-video/pipeline.svg' | relative_url }}" alt="Hermes Agent 串接 OpenRouter 影片生成工作流：GPT-5.6 Sol 負責編排，本機 plugin 呼叫 OpenRouter 與 Seedance，完成後由 FFmpeg、Pillow、Edge TTS 後製並驗證" style="width:100%;height:auto;border-radius:10px;">
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.6em;">圖一：模型、付費 API 與本機後製各自坐在不同位置</figcaption>
 </figure>
 
