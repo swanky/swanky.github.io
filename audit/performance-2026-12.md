@@ -52,6 +52,8 @@ Lighthouse 的 bootup-time 會把「歸不到某支外部 JS 的主執行緒時�
 | `/technical/rag-graphrag-agentic-rag-jinpingmei/` | 桌機 | 98 → **99** | 889 → 825 | 0.000 → 0.000 | 0 → 0 | 889 → 805 | 3/3 |
 
 - 基準數字取自 `results/baseline/lh.json`（基準報告第二節），改後取自 `results/audit-performance-2026-12/lh.json`（皆在 audit-tools 目錄下），同一台機器、同一支腳本、同一組 9 頁；每格 3 次全部成功。
+- **同一工作階段的改前對照（較公平）**：基準表的數字是另一個時段量的；本 PR 開工前用同一份未修改的建置、同一台機器單次量首頁手機為 Perf 52／51、TBT 559／598ms（單次，非 3 次中位數）。以此對照，首頁手機可歸因於本 PR 的進步約 +18 分（52→70），而不是表上的 +29；其他頁沒有同時段的改前數字。
+- **GA 的成本是「移到量測區間之後」，不是消失**：改後的 Lighthouse 主執行緒拆解已看不到 gtag.js，因為它在 load 後 3.5 秒或第一次互動才載入，落在量測區間外。真實訪客仍會付這段成本，只是不再和首屏繪製、第一次點擊搶時間。
 - **手機 TBT 全面歸零或接近零**（首頁 1,050→10ms、`/technical/` 1,324→179ms、顧問頁 625→0ms）；手機分數 +2～+31，首頁 41→70、`/technical/` 44→75。
 - FCP 全部頁面約提早 0.4–0.9 秒（animate.css 不再載入、boxicons 不擋繪製）。
 - CLS：`/technical/ai-agent-consulting/` 手機 0.003→0.040（仍在 0.1「良好」門檻內）。單次拆解顯示位移來源是首屏標題 `<em>` 等網頁字型換上時的字形差（cause：Web font loaded，Lato／Noto Serif TC），不是圖片；首次繪製提早後，字型換上的時間點落進了量測區間。要再壓可考慮字型 `size-adjust` 或預載字型檔，會動到字型呈現，列為選項 C。
@@ -106,6 +108,8 @@ Lighthouse 的 bootup-time 會把「歸不到某支外部 JS 的主執行緒時�
 6. **文章內文的圖片**（未做）：部分文章內文的 `<img>`（多為 SVG 圖解）沒有 `loading="lazy"` 與寬高，分散在各篇 Markdown；要逐篇改文章原始檔，建議另開 PR 用腳本處理。
 
 ## 九、驗證指令與輸出摘要
+
+（`audit-toolsesultsudit-performance-2026-12\` 裡的 `*.mjs` 是量測腳本的留存副本，相對路徑以 `scratchpad\perf-work\` 為準，僅供參考、不能在該目錄直接執行。）
 
 - `npm test`：`ℹ tests 606 / ℹ pass 606 / ℹ fail 0`（基準 597 項＋本 PR 新增 9 項）。
 - 建置：`bundle exec jekyll build -d _site`（最終建置 10 分 16 秒，無錯誤）。
