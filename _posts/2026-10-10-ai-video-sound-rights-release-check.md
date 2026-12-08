@@ -92,7 +92,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-sound-rights-release-check" data-type="image" href="{{ '/assets/img/ai-video/ai-video-sound-rights-release-check-stems.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-sound-rights-release-check-stems-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-sound-rights-release-check-stems.svg' | relative_url }}" width="1200" height="796" alt="六條音軌分開調：旁白出現時，音樂漸變降低約 6 dB、環境音降低約 3 dB，說完再慢慢回升；擬音不動，推動劇情的聲音不跟著壓小">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-sound-rights-release-check-stems.svg' | relative_url }}" width="1200" height="796" alt="六條音軌分開調：旁白出現時，音樂漸變降低約 6 dB、環境音降低約 3 dB，說完再慢慢回升；擬音不動，推動劇情的聲音不跟著壓小">
     </picture>
   </a>
   <figcaption>圖 2：人聲一出現，音樂與環境音漸變讓位 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -150,7 +150,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-sound-rights-release-check" data-type="image" href="{{ '/assets/img/ai-video/ai-video-sound-rights-release-check-rights-gates.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-sound-rights-release-check-rights-gates-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-sound-rights-release-check-rights-gates.svg' | relative_url }}" width="1200" height="770" alt="每個聲音來源都要過五道閘門，任何一道答不出來就是「待確認」，不能推論成通過；五題都答得出來才可以公開">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-sound-rights-release-check-rights-gates.svg' | relative_url }}" width="1200" height="770" alt="每個聲音來源都要過五道閘門，任何一道答不出來就是「待確認」，不能推論成通過；五題都答得出來才可以公開">
     </picture>
   </a>
   <figcaption>圖 3：五道閘門，一道答不出來就停 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -175,7 +175,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-sound-rights-release-check" data-type="image" href="{{ '/assets/img/ai-video/ai-video-sound-rights-release-check-release.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-sound-rights-release-check-release-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-sound-rights-release-check-release.svg' | relative_url }}" width="1200" height="830" alt="上傳前分開檢查 AI 揭露、權利表、上傳包；權利表只用已驗證、有條件、擋下三種狀態；最後由人在核准不公開上傳、核准公開發布、退回修改、停止四個選項裡決定">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-sound-rights-release-check-release.svg' | relative_url }}" width="1200" height="830" alt="上傳前分開檢查 AI 揭露、權利表、上傳包；權利表只用已驗證、有條件、擋下三種狀態；最後由人在核准不公開上傳、核准公開發布、退回修改、停止四個選項裡決定">
     </picture>
   </a>
   <figcaption>圖 4：上傳前三件事分開查，最後由人在四個選項裡做決定 <span class="ae-fig__zoom">點圖放大</span></figcaption>

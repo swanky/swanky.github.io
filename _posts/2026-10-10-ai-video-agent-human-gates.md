@@ -113,7 +113,7 @@ AI 助手可以提建議、準備草稿、執行已核准的工作。但這四�
   <a class="portfolio-lightbox" data-gallery="ai-video-agent-human-gates" data-type="image" href="{{ '/assets/img/ai-video/ai-video-agent-human-gates-pipeline-gates.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-agent-human-gates-pipeline-gates-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-agent-human-gates-pipeline-gates.svg' | relative_url }}" width="1200" height="710" alt="影片產線從劇本、時間、關鍵畫面、預算到生成、審片、發布；五道人工關卡像旗子插在花錢與發布之前：先定長度、人核准畫面、報價與上限、只送可公開的素材、發布另外核准">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-agent-human-gates-pipeline-gates.svg' | relative_url }}" width="1200" height="710" alt="影片產線從劇本、時間、關鍵畫面、預算到生成、審片、發布；五道人工關卡像旗子插在花錢與發布之前：先定長度、人核准畫面、報價與上限、只送可公開的素材、發布另外核准">
     </picture>
   </a>
   <figcaption>圖 2：人工關卡插在花錢與發布之前 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -146,7 +146,7 @@ AI 助手可以提建議、準備草稿、執行已核准的工作。但這四�
   <a class="portfolio-lightbox" data-gallery="ai-video-agent-human-gates" data-type="image" href="{{ '/assets/img/ai-video/ai-video-agent-human-gates-fingerprint.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-agent-human-gates-fingerprint-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-agent-human-gates-fingerprint.svg' | relative_url }}" width="1200" height="690" alt="核准畫面時記下檔案指紋，送出前把要送的畫面再算一次指紋比對，一致才放行，對不上就擋下並用白話說明原因">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-agent-human-gates-fingerprint.svg' | relative_url }}" width="1200" height="690" alt="核准畫面時記下檔案指紋，送出前把要送的畫面再算一次指紋比對，一致才放行，對不上就擋下並用白話說明原因">
     </picture>
   </a>
   <figcaption>圖 3：「審 A、送 B」怎麼被擋下 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -170,7 +170,7 @@ AI 助手可以提建議、準備草稿、執行已核准的工作。但這四�
   <a class="portfolio-lightbox" data-gallery="ai-video-agent-human-gates" data-type="image" href="{{ '/assets/img/ai-video/ai-video-agent-human-gates-records.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-agent-human-gates-records-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-agent-human-gates-records.svg' | relative_url }}" width="1200" height="730" alt="同時送 8 支時，共用一份清單會互相蓋掉，實測掉 3 到 6 筆；改成一支一份、只新建不覆寫的紀錄，全部留得住">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-agent-human-gates-records.svg' | relative_url }}" width="1200" height="730" alt="同時送 8 支時，共用一份清單會互相蓋掉，實測掉 3 到 6 筆；改成一支一份、只新建不覆寫的紀錄，全部留得住">
     </picture>
   </a>
   <figcaption>圖 4：共用一份清單 vs 一支一份紀錄（掉幾筆為示意） <span class="ae-fig__zoom">點圖放大</span></figcaption>

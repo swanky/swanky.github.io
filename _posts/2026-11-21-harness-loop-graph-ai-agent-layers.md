@@ -129,7 +129,7 @@ OpenAI 的〈Harness engineering〉是很好的例子。他們用 Codex 做一�
 
 <figure>
   <a href="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/harness-six.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="harness-loop-graph" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/harness-six-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/harness-six.svg' | relative_url }}" alt="執行框架的六個部分：任務契約、導覽地圖、工具、記憶、圍牆、執行軌跡。下方標示執行順序：模型提議，模型以外的規則檢查，工具才執行；模型不能自己核准自己造成的後果" width="840" height="456"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/harness-six-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/harness-six.svg' | relative_url }}" alt="執行框架的六個部分：任務契約、導覽地圖、工具、記憶、圍牆、執行軌跡。下方標示執行順序：模型提議，模型以外的規則檢查，工具才執行；模型不能自己核准自己造成的後果" width="840" height="456"></picture>
   </a>
   <figcaption>自製圖解，依原文「真正的執行框架由什麼組成」重畫。<a href="https://x.com/0xWhitemon/status/2119430401701621865">[1]</a></figcaption>
 </figure>
@@ -190,7 +190,7 @@ OpenAI 的〈Harness engineering〉是很好的例子。他們用 Codex 做一�
 
 <figure>
   <a href="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/loop-anatomy.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="harness-loop-graph" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/loop-anatomy-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/loop-anatomy.svg' | relative_url }}" alt="迴圈圖：產出、檢查、回饋、修正四步繞著目標與完成條件轉。三個出口：測試通過就完成；同一結果出現兩次就升級處理；重試或額度用完就停" width="840" height="476"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/loop-anatomy-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/loop-anatomy.svg' | relative_url }}" alt="迴圈圖：產出、檢查、回饋、修正四步繞著目標與完成條件轉。三個出口：測試通過就完成；同一結果出現兩次就升級處理；重試或額度用完就停" width="840" height="476"></picture>
   </a>
   <figcaption>自製圖解，依原文「迴圈的組成」重畫。<a href="https://x.com/0xWhitemon/status/2119430401701621865">[1]</a></figcaption>
 </figure>
@@ -219,7 +219,7 @@ OpenAI 的〈Harness engineering〉是很好的例子。他們用 Codex 做一�
 
 <figure>
   <a href="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/evidence-strength.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="harness-loop-graph" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/evidence-strength-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/evidence-strength.svg' | relative_url }}" alt="證據強度由強到弱：機器判定，例如測試結束碼為 0；可觀察，例如執行軌跡顯示真的跑了測試；獨立，例如另一個上下文的審查者；自我回報，例如看起來沒問題。迴圈只要接受最後一種，就是自我回報迴圈" width="840" height="440"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/evidence-strength-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/evidence-strength.svg' | relative_url }}" alt="證據強度由強到弱：機器判定，例如測試結束碼為 0；可觀察，例如執行軌跡顯示真的跑了測試；獨立，例如另一個上下文的審查者；自我回報，例如看起來沒問題。迴圈只要接受最後一種，就是自我回報迴圈" width="840" height="440"></picture>
   </a>
   <figcaption>自製圖解，依原文「不同證據的強度不相同」重畫。長條只表示排序，不是分數。<a href="https://x.com/0xWhitemon/status/2119430401701621865">[1]</a></figcaption>
 </figure>
@@ -269,7 +269,7 @@ Karpathy 3 月開源的 autoresearch，是我看過把迴圈寫得最清楚的�
 
 <figure>
   <a href="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/ticket-graph.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="harness-loop-graph" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/ticket-graph-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/ticket-graph.svg' | relative_url }}" alt="工作圖：問題單先界定範圍，再分成修登入驗證、稽核帳務、稽核管理功能、更新文件四件事平行執行，各自有迴圈；結果用一般程式合併，經過依復原代價設定的驗收關卡，最後開 PR" width="840" height="466"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/ticket-graph-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/ticket-graph.svg' | relative_url }}" alt="工作圖：問題單先界定範圍，再分成修登入驗證、稽核帳務、稽核管理功能、更新文件四件事平行執行，各自有迴圈；結果用一般程式合併，經過依復原代價設定的驗收關卡，最後開 PR" width="840" height="466"></picture>
   </a>
   <figcaption>自製圖解，依原文「把一張任務單改畫成工作圖」重畫。<a href="https://x.com/0xWhitemon/status/2119430401701621865">[1]</a></figcaption>
 </figure>
@@ -293,7 +293,7 @@ Karpathy 3 月開源的 autoresearch，是我看過把迴圈寫得最清楚的�
 
 <figure>
   <a href="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/undo-gate.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="harness-loop-graph" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/undo-gate-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/undo-gate.svg' | relative_url }}" alt="依復原代價分三級：一鍵就能復原的文件、測試、單一函式，綠燈就放行；要花工夫收拾的共用函式、登入驗證、資料結構，要綠燈、執行軌跡加第二意見；收不回來的資料庫遷移、刪除、寄信、動到錢，一定要人簽名" width="840" height="396"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/undo-gate-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/harness-loop-graph-ai-agent-layers/undo-gate.svg' | relative_url }}" alt="依復原代價分三級：一鍵就能復原的文件、測試、單一函式，綠燈就放行；要花工夫收拾的共用函式、登入驗證、資料結構，要綠燈、執行軌跡加第二意見；收不回來的資料庫遷移、刪除、寄信、動到錢，一定要人簽名" width="840" height="396"></picture>
   </a>
   <figcaption>自製圖解，依原文的三級關卡重畫。<a href="https://x.com/0xWhitemon/status/2119430401701621865">[1]</a></figcaption>
 </figure>

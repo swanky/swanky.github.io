@@ -67,7 +67,7 @@ Minecraft 創作者 Markus「Notch」Persson 有個奇妙的購物需求。11 �
 
 這裡可以借一道地牢的門來理解。設計關卡的人希望把門拖到走廊盡頭，存檔，重新打開，門還在原位。這就是一個編輯器可以當場演給同事看的功能。至於玩家打開那扇門時，應該先聽見怪物腳步，還是先看見寶箱？兩種版本的程式都能跑，哪一種更好玩，得讓人走進去才知道。這是我舉的例子，也是我覺得他挑工具當起點很合理的地方。
 
-<figure><img src="{{ '/assets/img/technical/notch-claude-game-engine/timeline.svg' | relative_url }}" alt="7 月 14 日拒絕 AI，7 月 21 日考慮試做工具，11 月 20 日展示舊引擎，11 月 23 日詢問額度與速度。" style="width:100%;height:auto"><figcaption>七月還在列想做的工具，十一月已經拿得出畫面。兩段發言相隔四個月。</figcaption></figure>
+<figure><img width="380" height="244" src="{{ '/assets/img/technical/notch-claude-game-engine/timeline.svg' | relative_url }}" alt="7 月 14 日拒絕 AI，7 月 21 日考慮試做工具，11 月 20 日展示舊引擎，11 月 23 日詢問額度與速度。" style="width:100%;height:auto"><figcaption>七月還在列想做的工具，十一月已經拿得出畫面。兩段發言相隔四個月。</figcaption></figure>
 
 ## 九月，他已經拿方塊世界做壓力測試 {#九月他已經拿方塊世界做壓力測試}
 
@@ -129,7 +129,7 @@ Notch 後來直接回了一句「Yeah, I changed my mind.」他在另一則回�
 
 看這張介面，比讀「自然語言開發」六個字容易。學生可以拿自己的成品來操作，再回對話欄要求修改。想像你交出一個週末餐點規劃器：選餐後看見熱量總數變了，還得再把餐點移除，看數字會不會回去。倘若只交代「照著做一個差不多的」，模型可能畫得很像，直到有人取消一餐，才發現帳根本算不回來。這個操作例子是我的，研究者實際採用的則是預先訂好的功能評分規準。[論文第 3、7 節][7]
 
-<figure><img src="{{ '/assets/img/technical/notch-claude-game-engine/eth-tasks.svg' | relative_url }}" alt="滿分換算為 100 分，重做範例平均 46 分、增加功能 55 分、從無用途提示的介面還原規則 34 分。" style="width:100%;height:auto"><figcaption>三題各給 15 分鐘。依論文表 2 的平均分數乘以 100 重繪；這是功能得分，並非完成任務的人數比例。</figcaption></figure>
+<figure><img width="440" height="285" loading="lazy" decoding="async" src="{{ '/assets/img/technical/notch-claude-game-engine/eth-tasks.svg' | relative_url }}" alt="滿分換算為 100 分，重做範例平均 46 分、增加功能 55 分、從無用途提示的介面還原規則 34 分。" style="width:100%;height:auto"><figcaption>三題各給 15 分鐘。依論文表 2 的平均分數乘以 100 重繪；這是功能得分，並非完成任務的人數比例。</figcaption></figure>
 
 我覺得三題中最接近 Notch 的，是重做一個已知範例。對學生來說，能試的只有眼前的介面；對 Notch 來說，舊引擎的行為之外，還多了一份「我當年為什麼這樣寫」的記憶。反過來看，當題目拿掉熟悉的用途，學生還得先猜出畫面在幹嘛，這題的平均分數只剩 34 分。三道題的內容各不相同，這個差距不能單獨歸因於拿掉用途提示，但它很適合拿來提醒帶團隊的人：把工作交出去時，多留一個可操作的舊範例，接手的人就多一個可以拿來問問題的對象。[論文表 2][7]
 
@@ -139,7 +139,7 @@ Notch 後來直接回了一句「Yeah, I changed my mind.」他在另一則回�
 
 研究機構 METR 做過一個很像樣的對照。2025 年上半年，16 位熟悉自家開源專案的開發者，拿出 246 件原本就要做的工作，隨機分派哪些可以用 AI。動手前，大家預期能少花 24% 的時間；做完再問，他們仍估計省了 20%。實際記錄下來，允許用 AI 的任務平均多花了 19% 的時間。這批人主要用 Cursor 搭配當時的 Claude 3.5 或 3.7 Sonnet。[METR 實驗設計與結果][4]
 
-<figure><img src="{{ '/assets/img/technical/notch-claude-game-engine/time.svg' | relative_url }}" alt="以不用 AI 的工時為 100，事前預估為 76，事後體感為 80，實際工時為 119。" style="width:100%;height:auto"><figcaption>把不用 AI 的工時設為 100，將 METR 公布的相對變化換算成同一把尺。前兩條是受試者估計，最後一條才是實測。資料見 METR 初次實驗。</figcaption></figure>
+<figure><img width="380" height="244" loading="lazy" decoding="async" src="{{ '/assets/img/technical/notch-claude-game-engine/time.svg' | relative_url }}" alt="以不用 AI 的工時為 100，事前預估為 76，事後體感為 80，實際工時為 119。" style="width:100%;height:auto"><figcaption>把不用 AI 的工時設為 100，將 METR 公布的相對變化換算成同一把尺。前兩條是受試者估計，最後一條才是實測。資料見 METR 初次實驗。</figcaption></figure>
 
 故事還有下半場。研究團隊想用更新的工具再測一次，卻碰到招募問題：有些開發者已經不願意抽到「這題不能用 AI」，也有人把自認最適合 AI 的工作留在實驗外。當最有可能受益的人和任務都可能缺席，研究就很難估出工具究竟幫了多少。METR 在 2026 年 2 月公開說明了這個限制。[METR 後續實驗紀錄][5]
 

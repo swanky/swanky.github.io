@@ -73,8 +73,8 @@ keywords: AI 安全, Vitalik Buterin, Scott Alexander, SURA, Plan C, Anthropic, 
 Vitalik 引用 Oliver Habryka 的思想實驗：即使有兩家一模一樣的 Anthropic，只要對領先的六到十二個月該拿來做什麼意見不同，它們仍可能繼續競賽。一家怕對方把寶貴時間花錯，另一家會有一模一樣的理由。Scott 其實歡迎能互相驗證的停手承諾。早在 2018 年，OpenAI 的憲章也寫過，若另一個重視安全的計畫接近成功，就停止競爭、轉而協助對方；判斷細節要看個案。這幾個字正好點出難處：對方夠不夠安全，由誰認定？[[1]](https://www.lesswrong.com/posts/xikGZ8fuhdG6DApAo/against-sura) [[2]](https://vitalik.eth.limo/general/2026/11/28/contra_scott_on_sura.html) [[10]](https://openai.com/charter/)
 
 <figure>
-  <a class="portfolio-lightbox d-none d-md-block" data-gallery="plan-c-wide" data-type="image" href="{{ '/assets/img/technical/ai-safety-who-can-stop-the-race/plan-c-desktop.svg' | relative_url }}"><img src="{{ '/assets/img/technical/ai-safety-who-can-stop-the-race/plan-c-desktop.svg' | relative_url }}" alt="Scott 的備案需要領先者彼此信任。Vitalik 設想雙方都認為對方不夠謹慎，結果兩家都繼續競爭。" loading="lazy"></a>
-  <a class="portfolio-lightbox d-block d-md-none" data-gallery="plan-c-narrow" data-type="image" href="{{ '/assets/img/technical/ai-safety-who-can-stop-the-race/plan-c-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/ai-safety-who-can-stop-the-race/plan-c-mobile.svg' | relative_url }}" alt="當兩家公司互信，可以約好把領先時間用來研究安全。當雙方都怕對方先推出模型，各自都有理由繼續。" loading="lazy"></a>
+  <a class="portfolio-lightbox d-none d-md-block" data-gallery="plan-c-wide" data-type="image" href="{{ '/assets/img/technical/ai-safety-who-can-stop-the-race/plan-c-desktop.svg' | relative_url }}"><img width="824" height="356" src="{{ '/assets/img/technical/ai-safety-who-can-stop-the-race/plan-c-desktop.svg' | relative_url }}" alt="Scott 的備案需要領先者彼此信任。Vitalik 設想雙方都認為對方不夠謹慎，結果兩家都繼續競爭。" loading="lazy"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-gallery="plan-c-narrow" data-type="image" href="{{ '/assets/img/technical/ai-safety-who-can-stop-the-race/plan-c-mobile.svg' | relative_url }}"><img width="400" height="583" src="{{ '/assets/img/technical/ai-safety-who-can-stop-the-race/plan-c-mobile.svg' | relative_url }}" alt="當兩家公司互信，可以約好把領先時間用來研究安全。當雙方都怕對方先推出模型，各自都有理由繼續。" loading="lazy"></a>
   <figcaption>同樣是怕不夠謹慎的對手先做出來，彼此認不認可對方的判斷，會導向兩個結果。依 Scott 與 Vitalik 的文章整理。點圖可放大。</figcaption>
 </figure>
 
@@ -157,8 +157,8 @@ Vitalik 自己的回答有兩層。一是後代可能永久失去自主，和滅
 封面兩邊的光層，畫的是 Vitalik 在文末故意提得很具體的一個思想實驗。假設西雅圖和溫哥華各有一家法律、股東、營運都彼此獨立的機構。一方保管並訓練模型底部三分之一的層，另一方保管頂部三分之二。原文沒有指定哪個城市拿哪一份。資料先經過前一段計算，再把中間結果傳給後一段，才能得到完整輸出。雙方各握一部分權重，沒有單一地點組裝整個模型。兩座城市距離近，是要讓來回傳送資料的延遲有機會低到足以提供服務。這仍是一個待驗證的設計。[[2]](https://vitalik.eth.limo/general/2026/11/28/contra_scott_on_sura.html)
 
 <figure>
-  <a class="portfolio-lightbox d-none d-md-block" data-gallery="split-wide" data-type="image" href="{{ '/assets/img/technical/ai-safety-who-can-stop-the-race/split-control-desktop.svg' | relative_url }}"><img src="{{ '/assets/img/technical/ai-safety-who-can-stop-the-race/split-control-desktop.svg' | relative_url }}" alt="兩個獨立機構分持模型層，運作需要雙方配合，任一家都能單獨停機。" loading="lazy"></a>
-  <a class="portfolio-lightbox d-block d-md-none" data-gallery="split-narrow" data-type="image" href="{{ '/assets/img/technical/ai-safety-who-can-stop-the-race/split-control-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/ai-safety-who-can-stop-the-race/split-control-mobile.svg' | relative_url }}" alt="模型的前三分之一與後三分之二分開保管。雙方必須合作才能執行完整模型，任一方都能停機。" loading="lazy"></a>
+  <a class="portfolio-lightbox d-none d-md-block" data-gallery="split-wide" data-type="image" href="{{ '/assets/img/technical/ai-safety-who-can-stop-the-race/split-control-desktop.svg' | relative_url }}"><img width="824" height="339" src="{{ '/assets/img/technical/ai-safety-who-can-stop-the-race/split-control-desktop.svg' | relative_url }}" alt="兩個獨立機構分持模型層，運作需要雙方配合，任一家都能單獨停機。" loading="lazy"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-gallery="split-narrow" data-type="image" href="{{ '/assets/img/technical/ai-safety-who-can-stop-the-race/split-control-mobile.svg' | relative_url }}"><img width="400" height="463" src="{{ '/assets/img/technical/ai-safety-who-can-stop-the-race/split-control-mobile.svg' | relative_url }}" alt="模型的前三分之一與後三分之二分開保管。雙方必須合作才能執行完整模型，任一方都能停機。" loading="lazy"></a>
   <figcaption>封面中的兩支紅色停機拉桿，把單方否決權畫成看得見的裝置。這張圖則說明拉桿為何有用，以及它管不到哪裡。依 Vitalik 的跨國分持構想整理。點圖可放大。</figcaption>
 </figure>
 

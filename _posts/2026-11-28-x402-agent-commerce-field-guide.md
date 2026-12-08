@@ -119,7 +119,7 @@ keywords: agentic payment, AI Agent 付款, x402, HTTP 402, AP2, Agentic Commerc
 
 <figure>
   <a href="{{ '/assets/img/technical/x402-agent-commerce-field-guide/shopping-journey.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="x402-agent-commerce" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/x402-agent-commerce-field-guide/shopping-journey-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/x402-agent-commerce-field-guide/shopping-journey.svg' | relative_url }}" alt="購物旅程六步：問、找、比、查授權、試戴，這五步 AI 都做了；第六步付款，是我自己到購物網站結帳。"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/x402-agent-commerce-field-guide/shopping-journey-mobile.svg' | relative_url }}"><img width="828" height="538" src="{{ '/assets/img/technical/x402-agent-commerce-field-guide/shopping-journey.svg' | relative_url }}" alt="購物旅程六步：問、找、比、查授權、試戴，這五步 AI 都做了；第六步付款，是我自己到購物網站結帳。"></picture>
   </a>
   <figcaption>自製圖解，依我和 ChatGPT 的兩段對話整理（2026-11-28）。</figcaption>
 </figure>
@@ -194,7 +194,7 @@ Agent 手上有一個裝著穩定幣的錢包，遇到要收費的服務就直�
 
 <figure>
   <a href="{{ '/assets/img/technical/x402-agent-commerce-field-guide/agentic-payment-timeline.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="x402-agent-commerce" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/x402-agent-commerce-field-guide/agentic-payment-timeline-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/x402-agent-commerce-field-guide/agentic-payment-timeline.svg' | relative_url }}" alt="2025 年 4 月到 2026 年 11 月的時間軸，分成代你刷卡、按次付費、規則與事故三條軌道；多數大動作集中在 2025 年 9 月之後，2026 年 11 月有三則消費端與企業端的新進展。"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/x402-agent-commerce-field-guide/agentic-payment-timeline-mobile.svg' | relative_url }}"><img width="828" height="1864" loading="lazy" decoding="async" src="{{ '/assets/img/technical/x402-agent-commerce-field-guide/agentic-payment-timeline.svg' | relative_url }}" alt="2025 年 4 月到 2026 年 11 月的時間軸，分成代你刷卡、按次付費、規則與事故三條軌道；多數大動作集中在 2025 年 9 月之後，2026 年 11 月有三則消費端與企業端的新進展。"></picture>
   </a>
   <figcaption>自製圖解。各事件的出處見正文與文末參考資料。</figcaption>
 </figure>
@@ -214,7 +214,7 @@ Agent 手上有一個裝著穩定幣的錢包，遇到要收費的服務就直�
 
 <figure>
   <a href="{{ '/assets/img/technical/x402-agent-commerce-field-guide/agentic-payment-layers.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="x402-agent-commerce" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/x402-agent-commerce-field-guide/agentic-payment-layers-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/x402-agent-commerce-field-guide/agentic-payment-layers.svg' | relative_url }}" alt="Agent 付款的四層：找商品與下單、授權、身分、付款與結算。多數協定只管其中一層，同層正面較勁的只有少數幾組。"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/x402-agent-commerce-field-guide/agentic-payment-layers-mobile.svg' | relative_url }}"><img width="828" height="954" loading="lazy" decoding="async" src="{{ '/assets/img/technical/x402-agent-commerce-field-guide/agentic-payment-layers.svg' | relative_url }}" alt="Agent 付款的四層：找商品與下單、授權、身分、付款與結算。多數協定只管其中一層，同層正面較勁的只有少數幾組。"></picture>
   </a>
   <figcaption>自製圖解。分層是我的整理，不是官方分類。</figcaption>
 </figure>
@@ -288,7 +288,7 @@ x402 做的事，就是把這個空了很久的位置補起來。官方的定位
 
 <figure>
   <a href="{{ '/assets/img/technical/x402-agent-commerce-field-guide/payment-flow.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="x402-agent-commerce" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/x402-agent-commerce-field-guide/payment-flow-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/x402-agent-commerce-field-guide/payment-flow.svg' | relative_url }}" alt="x402 付款流程：買方要資料，賣方回 402 與報價單；買方簽付款授權後再要一次，賣方請代驗代結服務驗證並結算，最後回 200，資料在回應內容、結算結果在表頭。"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/x402-agent-commerce-field-guide/payment-flow-mobile.svg' | relative_url }}"><img width="960" height="938" loading="lazy" decoding="async" src="{{ '/assets/img/technical/x402-agent-commerce-field-guide/payment-flow.svg' | relative_url }}" alt="x402 付款流程：買方要資料，賣方回 402 與報價單；買方簽付款授權後再要一次，賣方請代驗代結服務驗證並結算，最後回 200，資料在回應內容、結算結果在表頭。"></picture>
   </a>
   <figcaption>自製圖解，依 x402 官方文件的流程重畫。<a href="https://docs.x402.org/core-concepts/facilitator">出處</a></figcaption>
 </figure>
@@ -382,7 +382,7 @@ x402 做的事，就是把這個空了很久的位置補起來。官方的定位
 
 <figure>
   <a href="{{ '/assets/img/technical/x402-agent-commerce-field-guide/site-architecture.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="x402-agent-commerce" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/x402-agent-commerce-field-guide/site-architecture-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/x402-agent-commerce-field-guide/site-architecture.svg' | relative_url }}" alt="個人網站接上 x402 的架構：展示站維持不動，另外部署一支付費服務；Agent 直接呼叫付費服務，由代驗代結服務把 USDC 結算到賣方的收款地址。虛線是之後才加的模組。"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/x402-agent-commerce-field-guide/site-architecture-mobile.svg' | relative_url }}"><img width="960" height="812" loading="lazy" decoding="async" src="{{ '/assets/img/technical/x402-agent-commerce-field-guide/site-architecture.svg' | relative_url }}" alt="個人網站接上 x402 的架構：展示站維持不動，另外部署一支付費服務；Agent 直接呼叫付費服務，由代驗代結服務把 USDC 結算到賣方的收款地址。虛線是之後才加的模組。"></picture>
   </a>
   <figcaption>自製圖解。這是我的規劃，還沒有部署。</figcaption>
 </figure>
@@ -443,7 +443,7 @@ x402 做的事，就是把這個空了很久的位置補起來。官方的定位
 
 <figure>
   <a href="{{ '/assets/img/technical/x402-agent-commerce-field-guide/buyer-paths.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="x402-agent-commerce" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/x402-agent-commerce-field-guide/buyer-paths-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/x402-agent-commerce-field-guide/buyer-paths.svg' | relative_url }}" alt="買方三條路：程式直接付、現成的付款工具、自己做付款閘道。跑這條測試流程，三條路都需要有測試用 USDC 且能簽名的錢包、寫在程式裡的支出上限，以及人的核准。"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/x402-agent-commerce-field-guide/buyer-paths-mobile.svg' | relative_url }}"><img width="960" height="744" loading="lazy" decoding="async" src="{{ '/assets/img/technical/x402-agent-commerce-field-guide/buyer-paths.svg' | relative_url }}" alt="買方三條路：程式直接付、現成的付款工具、自己做付款閘道。跑這條測試流程，三條路都需要有測試用 USDC 且能簽名的錢包、寫在程式裡的支出上限，以及人的核准。"></picture>
   </a>
   <figcaption>自製圖解。順序是我的規劃。</figcaption>
 </figure>
@@ -494,7 +494,7 @@ x402 做的事，就是把這個空了很久的位置補起來。官方的定位
 
 <figure>
   <a href="{{ '/assets/img/technical/x402-agent-commerce-field-guide/three-layers.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="x402-agent-commerce" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/x402-agent-commerce-field-guide/three-layers-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/x402-agent-commerce-field-guide/three-layers.svg' | relative_url }}" alt="三層模型：付款層回答誰付了多少，存證層回答買的是什麼，權利層回答現在誰有權使用。查一次資料只需要付款層；可轉讓、或要讓別家服務驗證的使用權才需要權利層。"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/x402-agent-commerce-field-guide/three-layers-mobile.svg' | relative_url }}"><img width="960" height="512" loading="lazy" decoding="async" src="{{ '/assets/img/technical/x402-agent-commerce-field-guide/three-layers.svg' | relative_url }}" alt="三層模型：付款層回答誰付了多少，存證層回答買的是什麼，權利層回答現在誰有權使用。查一次資料只需要付款層；可轉讓、或要讓別家服務驗證的使用權才需要權利層。"></picture>
   </a>
   <figcaption>自製圖解。</figcaption>
 </figure>
@@ -604,7 +604,7 @@ x402 做的事，就是把這個空了很久的位置補起來。官方的定位
 
 <figure>
   <a href="{{ '/assets/img/technical/x402-agent-commerce-field-guide/roadmap.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="x402-agent-commerce" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/x402-agent-commerce-field-guide/roadmap-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/x402-agent-commerce-field-guide/roadmap.svg' | relative_url }}" alt="五個階段：測試網付第一筆、私有內容與訂單、NFT 授權、讓 Agent 找得到、正式主網。目前在第一階段：賣方程式已在本機回出 402 與正確報價，還沒付過任何一筆。"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/x402-agent-commerce-field-guide/roadmap-mobile.svg' | relative_url }}"><img width="1088" height="476" loading="lazy" decoding="async" src="{{ '/assets/img/technical/x402-agent-commerce-field-guide/roadmap.svg' | relative_url }}" alt="五個階段：測試網付第一筆、私有內容與訂單、NFT 授權、讓 Agent 找得到、正式主網。目前在第一階段：賣方程式已在本機回出 402 與正確報價，還沒付過任何一筆。"></picture>
   </a>
   <figcaption>自製圖解。每個階段下方是過關條件。</figcaption>
 </figure>

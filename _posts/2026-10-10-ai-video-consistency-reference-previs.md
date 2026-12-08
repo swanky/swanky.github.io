@@ -122,7 +122,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-consistency-reference-previs" data-type="image" href="{{ '/assets/img/ai-video/ai-video-consistency-reference-previs-two-gates.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-consistency-reference-previs-two-gates-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-consistency-reference-previs-two-gates.svg' | relative_url }}" width="1200" height="760" alt="量產前的兩關：角色定裝圖（全身正面加臉部近照）、風格定調圖（一張完整場景），核准並綁定版本後才量產、先做三張試點；臉、髮型、服裝或固定道具一改，舊核准就失效，要重審。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-consistency-reference-previs-two-gates.svg' | relative_url }}" width="1200" height="760" alt="量產前的兩關：角色定裝圖（全身正面加臉部近照）、風格定調圖（一張完整場景），核准並綁定版本後才量產、先做三張試點；臉、髮型、服裝或固定道具一改，舊核准就失效，要重審。">
     </picture>
   </a>
   <figcaption>圖 2：先過角色定裝圖、風格定調圖兩關，核准綁定版本才量產；外觀一改就回到起點。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -160,7 +160,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-consistency-reference-previs" data-type="image" href="{{ '/assets/img/ai-video/ai-video-consistency-reference-previs-mode-choice.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-consistency-reference-previs-mode-choice-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-consistency-reference-previs-mode-choice.svg' | relative_url }}" width="1200" height="860" alt="依最在意的事選路：精確構圖與人數用首幀模式，但首幀缺點也會被鎖住；很快保住長相用參考圖模式，但放棄逐格控制；空間站位複雜，先用白模排練。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-consistency-reference-previs-mode-choice.svg' | relative_url }}" width="1200" height="860" alt="依最在意的事選路：精確構圖與人數用首幀模式，但首幀缺點也會被鎖住；很快保住長相用參考圖模式，但放棄逐格控制；空間站位複雜，先用白模排練。">
     </picture>
   </a>
   <figcaption>圖 3：三個路標：在意構圖人數走首幀、在意快速保住長相走參考圖、空間複雜先白模排練。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -178,7 +178,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-consistency-reference-previs" data-type="image" href="{{ '/assets/img/ai-video/ai-video-consistency-reference-previs-drift-row.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-consistency-reference-previs-drift-row-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-consistency-reference-previs-drift-row.svg' | relative_url }}" width="1200" height="720" alt="五張同比例、同裁切的示意角色剪影排成一排，用頭頂、眼睛高度、配件位置三條對齊線掃過，第四張的金色別針從左邊換到右邊。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-consistency-reference-previs-drift-row.svg' | relative_url }}" width="1200" height="720" alt="五張同比例、同裁切的示意角色剪影排成一排，用頭頂、眼睛高度、配件位置三條對齊線掃過，第四張的金色別針從左邊換到右邊。">
     </picture>
   </a>
   <figcaption>圖 4：同比例排成一排（示意剪影），用對齊線一掃，第四張的別針換邊就跑出來了。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -220,7 +220,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-consistency-reference-previs" data-type="image" href="{{ '/assets/img/ai-video/ai-video-consistency-reference-previs-previs.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-consistency-reference-previs-previs-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-consistency-reference-previs-previs.svg' | relative_url }}" width="1200" height="820" alt="白模預演四步：定任務、排空間與動線、排攝影機路徑、輸出快速預覽檢查時長；白模只管空間、時間和機位，角色長相與美術交給參考圖。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-consistency-reference-previs-previs.svg' | relative_url }}" width="1200" height="820" alt="白模預演四步：定任務、排空間與動線、排攝影機路徑、輸出快速預覽檢查時長；白模只管空間、時間和機位，角色長相與美術交給參考圖。">
     </picture>
   </a>
   <figcaption>圖 5：白模預演四步。白模只管空間、時間和機位，角色長相交給參考圖。 <span class="ae-fig__zoom">點圖放大</span></figcaption>

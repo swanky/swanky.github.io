@@ -276,7 +276,7 @@ $ node tools/sync-agent-skills.mjs --check
 
 <figure>
   <a href="{{ '/assets/img/technical/shared-agent-context/correction-loop.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="shared-agent-context" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/shared-agent-context/correction-loop-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/shared-agent-context/correction-loop.svg' | relative_url }}" alt="流程圖：被指出落差後，先還原事實、找根因，再選修補層級，依序是測試或腳本、技能步驟、總綱路由、記憶；改完要證明測試先失敗後通過，下一次不論哪個工具接手都會讀到同一條規則" width="960" height="470"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/shared-agent-context/correction-loop-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/shared-agent-context/correction-loop.svg' | relative_url }}" alt="流程圖：被指出落差後，先還原事實、找根因，再選修補層級，依序是測試或腳本、技能步驟、總綱路由、記憶；改完要證明測試先失敗後通過，下一次不論哪個工具接手都會讀到同一條規則" width="960" height="470"></picture>
   </a>
   <figcaption>自製圖解：我網站專案資料夾裡 retro 技能的修補順序。</figcaption>
 </figure>

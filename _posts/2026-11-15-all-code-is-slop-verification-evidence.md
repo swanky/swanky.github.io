@@ -131,7 +131,7 @@ Lauren Tan（網路上叫 Poteto）在 11 月 11 日的 AI Engineer CODE 大會�
 
 <figure>
   <a href="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/trust-loops.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="all-code-is-slop" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/trust-loops-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/trust-loops.svg' | relative_url }}" alt="低信任的循環：AI 寫爛程式，人來驗證，找到問題再回頭，多數人卡在這裡。高信任的循環：AI 寫好程式，AI 自己驗證，找到問題再回頭。兩邊差在程式的品質，和誰來驗證" width="840" height="332"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/trust-loops-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/trust-loops.svg' | relative_url }}" alt="低信任的循環：AI 寫爛程式，人來驗證，找到問題再回頭，多數人卡在這裡。高信任的循環：AI 寫好程式，AI 自己驗證，找到問題再回頭。兩邊差在程式的品質，和誰來驗證" width="840" height="332"></picture>
   </a>
   <figcaption>依演講投影片「help agents write good code」重繪，中文為本文翻譯。來源：<a href="https://www.youtube.com/watch?v=ZZ19zhYnDKY&t=3781s">[2]</a></figcaption>
 </figure>
@@ -147,7 +147,7 @@ Lauren Tan（網路上叫 Poteto）在 11 月 11 日的 AI Engineer CODE 大會�
 
 <figure>
   <a href="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/effort-pyramid.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="all-code-is-slop" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/effort-pyramid-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/effort-pyramid.svg' | relative_url }}" alt="倒金字塔四層，由上到下：程式本身、機器自動跑的檢查、驗證、文字。前兩層結果是確定的，糾正 AI 先放這裡；需要判斷的事才留在後兩層" width="840" height="348"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/effort-pyramid-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/effort-pyramid.svg' | relative_url }}" alt="倒金字塔四層，由上到下：程式本身、機器自動跑的檢查、驗證、文字。前兩層結果是確定的，糾正 AI 先放這裡；需要判斷的事才留在後兩層" width="840" height="348"></picture>
   </a>
   <figcaption>自製示意圖，依演講內容重畫，不是原投影片。來源：<a href="https://www.youtube.com/watch?v=ZZ19zhYnDKY&t=3781s">[2]</a></figcaption>
 </figure>
@@ -178,7 +178,7 @@ React 官方文件到今天仍把 Effect 定位成「和 React 以外的系統�
 
 <figure>
   <a href="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/review-shift.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="all-code-is-slop" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/review-shift-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/review-shift.svg' | relative_url }}" alt="審查的對象換了：以前人逐行看程式修改，量一大就看不完；Lauren Tan 的團隊改看 AI 交出的操作影片、截圖、狀態圖與數學驗證結果，問的是它有沒有做到我要的事" width="840" height="392"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/review-shift-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/review-shift.svg' | relative_url }}" alt="審查的對象換了：以前人逐行看程式修改，量一大就看不完；Lauren Tan 的團隊改看 AI 交出的操作影片、截圖、狀態圖與數學驗證結果，問的是它有沒有做到我要的事" width="840" height="392"></picture>
   </a>
   <figcaption>自製示意圖，依演講內容整理，不是原投影片。右欄四項是她點名的驗證產物。來源：<a href="https://www.youtube.com/watch?v=ZZ19zhYnDKY&t=4260s">[2]</a></figcaption>
 </figure>
@@ -193,7 +193,7 @@ React 官方文件到今天仍把 Effect 定位成「和 React 以外的系統�
 
 <figure>
   <a href="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/four-checks.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="all-code-is-slop" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/four-checks-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/four-checks.svg' | relative_url }}" alt="四種驗證各回答一個問題：跑起來操作，回答這條路走不走得通；性質測試，回答亂點一通會不會打破規則；模型檢查，回答事件換個順序會不會出事；數學證明，回答這個演算法是否一定算對。每一種通過，都不代表其他三種也通過" width="840" height="472"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/four-checks-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/four-checks.svg' | relative_url }}" alt="四種驗證各回答一個問題：跑起來操作，回答這條路走不走得通；性質測試，回答亂點一通會不會打破規則；模型檢查，回答事件換個順序會不會出事；數學證明，回答這個演算法是否一定算對。每一種通過，都不代表其他三種也通過" width="840" height="472"></picture>
   </a>
   <figcaption>自製示意圖。四種做法是演講點名的，「不代表什麼」是我依各工具官方文件補的。來源：<a href="https://www.youtube.com/watch?v=ZZ19zhYnDKY&t=4320s">[2]</a>、<a href="https://github.com/antithesishq/bombadil">[6]</a>、<a href="https://lamport.azurewebsites.net/tla/high-level-view.html">[8]</a>、<a href="https://lean-lang.org/theorem_proving_in_lean4/Introduction/">[9]</a></figcaption>
 </figure>
@@ -216,7 +216,7 @@ React 官方文件到今天仍把 Effect 定位成「和 React 以外的系統�
 
 <figure>
   <a href="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/cancel-race.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="all-code-is-slop" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/cancel-race-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/cancel-race.svg' | relative_url }}" alt="同樣是產生報表後按下取消：如果做好了的訊息先到，結果是已完成；如果取消成功的訊息先到，結果是已取消。同樣的事件，順序不同，結果不同" width="840" height="440"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/cancel-race-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/cancel-race.svg' | relative_url }}" alt="同樣是產生報表後按下取消：如果做好了的訊息先到，結果是已完成；如果取消成功的訊息先到，結果是已取消。同樣的事件，順序不同，結果不同" width="840" height="440"></picture>
   </a>
   <figcaption>自製示意圖，作者設計的簡化例子。真實系統還有重送、多台裝置同步等情況，這裡都省略了。</figcaption>
 </figure>
@@ -247,7 +247,7 @@ React 官方文件到今天仍把 Effect 定位成「和 React 以外的系統�
 
 <figure>
   <a href="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/test-stages.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="all-code-is-slop" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/test-stages-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/test-stages.svg' | relative_url }}" alt="測試分四個階段：上線前在自己的環境測，有 20 項；部署、發布、發布後三個階段都在正式環境裡測，分別有 6 項、5 項、11 項" width="840" height="236"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/test-stages-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/test-stages.svg' | relative_url }}" alt="測試分四個階段：上線前在自己的環境測，有 20 項；部署、發布、發布後三個階段都在正式環境裡測，分別有 6 項、5 項、11 項" width="840" height="236"></picture>
   </a>
   <figcaption>自製示意圖，依演講投影片上的清單計數。分類架構出自 Cindy Sridharan。來源：<a href="https://www.youtube.com/watch?v=ZZ19zhYnDKY&t=4380s">[2]</a>、<a href="https://copyconstruct.medium.com/testing-in-production-the-safe-way-18ca102d0ef1">[10]</a></figcaption>
 </figure>
@@ -298,7 +298,7 @@ React 官方文件到今天仍把 Effect 定位成「和 React 以外的系統�
 
 <figure>
   <a href="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/who-owned.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="all-code-is-slop" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/who-owned-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/who-owned.svg' | relative_url }}" alt="長條圖：42 項檢查以主要負責的人計，開發工程師 17 項、維運人員 13 項、測試人員 3 項、產品經理或需求方 3 項、設計師或使用者研究員 2 項、架構師或技術主管 2 項、資安人員 1 項、稽核人員 1 項" width="840" height="412"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/who-owned-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/who-owned.svg' | relative_url }}" alt="長條圖：42 項檢查以主要負責的人計，開發工程師 17 項、維運人員 13 項、測試人員 3 項、產品經理或需求方 3 項、設計師或使用者研究員 2 項、架構師或技術主管 2 項、資安人員 1 項、稽核人員 1 項" width="840" height="412"></picture>
   </a>
   <figcaption>自製圖表。主要負責人是我依常見分工做的歸類，不是演講內容；各家公司分工不同。</figcaption>
 </figure>
@@ -311,7 +311,7 @@ React 官方文件到今天仍把 Effect 定位成「和 React 以外的系統�
 
 <figure>
   <a href="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/stage-handoff.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="all-code-is-slop" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/stage-handoff-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/stage-handoff.svg' | relative_url }}" alt="四個階段的分工：上線前 AI 自己做完並交出證據，人看證據、定規格；部署時 AI 寫腳本讀結果，人決定何時跑；發布時 AI 盯數字提建議，人事先寫死退回條件；發布後 AI 大量閱讀整理線索，人下結論、管權限" width="840" height="388"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/stage-handoff-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/stage-handoff.svg' | relative_url }}" alt="四個階段的分工：上線前 AI 自己做完並交出證據，人看證據、定規格；部署時 AI 寫腳本讀結果，人決定何時跑；發布時 AI 盯數字提建議，人事先寫死退回條件；發布後 AI 大量閱讀整理線索，人下結論、管權限" width="840" height="388"></picture>
   </a>
   <figcaption>自製示意圖，是我的建議，不是演講內容。各階段的技能與工具數量依下方卡片統計。</figcaption>
 </figure>
@@ -1097,7 +1097,7 @@ Google 的做法可以當對照。《Software Engineering at Google》把測試�
 
 <figure>
   <a href="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/revert-rate.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="all-code-is-slop" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/revert-rate-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/revert-rate.svg' | relative_url }}" alt="有錯的 PR 有三種下場：整條被回退、另開一條 PR 補上、還沒被發現。回退率只算到第一種，約 0.5%" width="840" height="316"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/revert-rate-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/revert-rate.svg' | relative_url }}" alt="有錯的 PR 有三種下場：整條被回退、另開一條 PR 補上、還沒被發現。回退率只算到第一種，約 0.5%" width="840" height="316"></picture>
   </a>
   <figcaption>自製示意圖，三格的實際比例沒有公開。0.5% 為團隊自述。來源：<a href="https://www.youtube.com/watch?v=ZZ19zhYnDKY&t=4500s">[2]</a></figcaption>
 </figure>

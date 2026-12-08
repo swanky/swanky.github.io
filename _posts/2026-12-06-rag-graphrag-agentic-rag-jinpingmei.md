@@ -80,7 +80,7 @@ RAG（Retrieval-Augmented Generation，檢索增強生成）的意思是：模�
 
 <figure>
   <a href="{{ '/assets/img/technical/rag-graphrag-agentic-rag-jinpingmei/three-questions-flow.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="rag-jinpingmei" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/rag-graphrag-agentic-rag-jinpingmei/three-questions-flow-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/rag-graphrag-agentic-rag-jinpingmei/three-questions-flow.svg' | relative_url }}" alt="本文三道實測題各自怎麼找到證據：題一問砒霜從哪來，把一百回切成 2,873 段轉成向量後找最像的 5 段，第 1 名就是第五回那一段；題二問武大之死牽連的人後來的下場，改用網站角色頁既有的人物關係，從武植出發走一步找到王婆、西門慶、潘金蓮、武松，結局寫在第 79、87 回；題三問武松為什麼沒被判死刑，第一輪 5 段只拿到判決、改供詞、刺配，檢查後改問西門慶透過誰打點府尹，第 1 名才是打點鏈" width="760" height="752"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/rag-graphrag-agentic-rag-jinpingmei/three-questions-flow-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/rag-graphrag-agentic-rag-jinpingmei/three-questions-flow.svg' | relative_url }}" alt="本文三道實測題各自怎麼找到證據：題一問砒霜從哪來，把一百回切成 2,873 段轉成向量後找最像的 5 段，第 1 名就是第五回那一段；題二問武大之死牽連的人後來的下場，改用網站角色頁既有的人物關係，從武植出發走一步找到王婆、西門慶、潘金蓮、武松，結局寫在第 79、87 回；題三問武松為什麼沒被判死刑，第一輪 5 段只拿到判決、改供詞、刺配，檢查後改問西門慶透過誰打點府尹，第 1 名才是打點鏈" width="760" height="752"></picture>
   </a>
   <figcaption>自製圖解，內容是本文三道實測題的實際過程（bge-small-zh-v1.5，取前 5 段）。題二的人物關係取自本站角色頁，題三第二輪的問題由我手動改寫。虛線框是事先備好的資料。</figcaption>
 </figure>
@@ -133,7 +133,7 @@ Agentic RAG 則是把檢索放進 agent 的迴圈：規劃、檢索、檢查結�
 
 <figure>
   <a href="{{ '/assets/img/technical/rag-graphrag-agentic-rag-jinpingmei/wuda-graph.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="rag-jinpingmei" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/rag-graphrag-agentic-rag-jinpingmei/wuda-graph-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/rag-graphrag-agentic-rag-jinpingmei/wuda-graph.svg' | relative_url }}" alt="從武植出發走一步的關係圖：王婆出主意下毒，第 87 回被武松所殺；西門慶拿來砒霜，第 79 回三十三歲病死；潘金蓮親手下毒，第 87 回被武松殺死祭兄；武松是親弟弟、負責追查，第 87 回殺嫂後投梁山。對照：同一題直接做向量檢索，前 20 段全落在第 1 到 10 回，西門慶病死那段排第 665 名" width="760" height="526"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/rag-graphrag-agentic-rag-jinpingmei/wuda-graph-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/rag-graphrag-agentic-rag-jinpingmei/wuda-graph.svg' | relative_url }}" alt="從武植出發走一步的關係圖：王婆出主意下毒，第 87 回被武松所殺；西門慶拿來砒霜，第 79 回三十三歲病死；潘金蓮親手下毒，第 87 回被武松殺死祭兄；武松是親弟弟、負責追查，第 87 回殺嫂後投梁山。對照：同一題直接做向量檢索，前 20 段全落在第 1 到 10 回，西門慶病死那段排第 665 名" width="760" height="526"></picture>
   </a>
   <figcaption>自製圖解。關係依本站角色頁，下場依第七十九回、第八十七回原文；向量檢索名次為本文實測（bge-small-zh-v1.5）。</figcaption>
 </figure>
@@ -158,7 +158,7 @@ Agentic RAG 要做的，就是在作答前多問一句「還缺什麼」。我�
 
 <figure>
   <a href="{{ '/assets/img/technical/rag-graphrag-agentic-rag-jinpingmei/agentic-followup.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="rag-jinpingmei" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/rag-graphrag-agentic-rag-jinpingmei/agentic-followup-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/rag-graphrag-agentic-rag-jinpingmei/agentic-followup.svg' | relative_url }}" alt="追問的五個步驟：第一輪檢索拿回知縣受賄擬判絞、府尹改寫供詞並下令提西門慶到案、最後刺配孟州；檢查時發現還缺西門慶為什麼沒事；第二輪改問西門慶透過誰打點府尹，第一名就是關鍵段落；再檢查，親家陳宅、楊提督、蔡太師到府尹的鏈條齊了；作答：府尹人情兩盡，武松免死刺配，西門慶與潘金蓮免提" width="760" height="686"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/rag-graphrag-agentic-rag-jinpingmei/agentic-followup-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/rag-graphrag-agentic-rag-jinpingmei/agentic-followup.svg' | relative_url }}" alt="追問的五個步驟：第一輪檢索拿回知縣受賄擬判絞、府尹改寫供詞並下令提西門慶到案、最後刺配孟州；檢查時發現還缺西門慶為什麼沒事；第二輪改問西門慶透過誰打點府尹，第一名就是關鍵段落；再檢查，親家陳宅、楊提督、蔡太師到府尹的鏈條齊了；作答：府尹人情兩盡，武松免死刺配，西門慶與潘金蓮免提" width="760" height="686"></picture>
   </a>
   <figcaption>自製圖解，依第十回原文與本文實測（bge-small-zh-v1.5）。第二輪的問題由我手動改寫，不是 agent 產品自動產生。</figcaption>
 </figure>

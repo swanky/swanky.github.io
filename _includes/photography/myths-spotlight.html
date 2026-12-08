@@ -13,11 +13,11 @@
 {%- assign pam_total = 0 -%}{%- for v in pam.volumes -%}{%- assign pb = site.data[v.data] -%}{%- assign pam_total = pam_total | plus: pb.count -%}{%- endfor -%}
 {%- assign pam_last_idx = pam_last.volume | minus: 1 -%}
 <article class="pa-myths" aria-labelledby="pa-myths-title">
-  <div class="pa-myths__grid" role="list" aria-label="《神話未完成》各冊封面">
+  <div class="pa-myths__grid" role="group" aria-label="《神話未完成》各冊封面">
     {%- for v in pam.volumes -%}
     {%- assign pb = site.data[v.data] -%}{%- assign pb_idx = pb.volume | minus: 1 -%}
     {%- capture pb_no %}{% if pb.volume < 10 %}0{% endif %}{{ pb.volume }}{% endcapture -%}
-    <a role="listitem" href="{{ v.url | relative_url }}" title="第{{ pam_names[pb_idx] }}冊《{{ pb.title }}》"><img src="{{ '/assets/img/photography/' | append: pb.slug | append: '/cover-card.jpg' | relative_url }}" alt="第{{ pam_names[pb_idx] }}冊《{{ pb.title }}》封面" width="640" height="360" loading="lazy" decoding="async"><span>VOL.{{ pb_no }}</span></a>
+    <a href="{{ v.url | relative_url }}" title="第{{ pam_names[pb_idx] }}冊《{{ pb.title }}》"><img src="{{ '/assets/img/photography/' | append: pb.slug | append: '/cover-card.jpg' | relative_url }}" alt="第{{ pam_names[pb_idx] }}冊《{{ pb.title }}》封面" width="640" height="360" loading="lazy" decoding="async"><span>VOL.{{ pb_no }}</span></a>
     {%- endfor -%}
   </div>
   <div class="pa-myths__copy">

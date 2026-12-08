@@ -114,7 +114,7 @@ cta_context: photography
   <a class="portfolio-lightbox" data-gallery="photobook-pages-say-less" data-type="image" href="{{ '/assets/img/photo-notes/photobook-pages-say-less-words-move.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/photo-notes/photobook-pages-say-less-words-move-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/photo-notes/photobook-pages-say-less-words-move.svg' | relative_url }}" width="1200" height="760" alt="《窗外還亮著》改版只動版面：照片頁的標題搬進書末圖目錄，全書字數從 1,661 字減到 559 字；留下來的只有每章一行章名，和書末的署名與作品說明">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/photo-notes/photobook-pages-say-less-words-move.svg' | relative_url }}" width="1200" height="760" alt="《窗外還亮著》改版只動版面：照片頁的標題搬進書末圖目錄，全書字數從 1,661 字減到 559 字；留下來的只有每章一行章名，和書末的署名與作品說明">
     </picture>
   </a>
   <figcaption>圖 2：照片頁不留字，標題搬到書末的圖目錄 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -203,7 +203,7 @@ cta_context: photography
   <a class="portfolio-lightbox" data-gallery="photobook-pages-say-less" data-type="image" href="{{ '/assets/img/photo-notes/photobook-pages-say-less-cover-and-flip.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/photo-notes/photobook-pages-say-less-cover-and-flip-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/photo-notes/photobook-pages-say-less-cover-and-flip.svg' | relative_url }}" width="1200" height="750" alt="示意圖：把書裡的字都遮起來，只看照片從頭再翻一次，問三個問題：不看章名還感覺得到章節換了嗎？每一張還說得出它為什麼在這個位置嗎？有沒有哪一張，拿掉圖說就說不出它要表達什麼？">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/photo-notes/photobook-pages-say-less-cover-and-flip.svg' | relative_url }}" width="1200" height="750" alt="示意圖：把書裡的字都遮起來，只看照片從頭再翻一次，問三個問題：不看章名還感覺得到章節換了嗎？每一張還說得出它為什麼在這個位置嗎？有沒有哪一張，拿掉圖說就說不出它要表達什麼？">
     </picture>
   </a>
   <figcaption>圖 3：把字遮起來再翻一次，問自己三個問題（示意） <span class="ae-fig__zoom">點圖放大</span></figcaption>

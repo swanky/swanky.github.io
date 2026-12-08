@@ -88,7 +88,7 @@ cta_context: photography
   <a class="portfolio-lightbox" data-gallery="japanese-photography-history-primer" data-type="image" href="{{ '/assets/img/photo-notes/japanese-photography-history-primer-shinko.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/photo-notes/japanese-photography-history-primer-shinko-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/photo-notes/japanese-photography-history-primer-shinko.svg' | relative_url }}" width="1200" height="720" alt="新興寫真不是單一風格，至少三條路：把物件拍得客觀精準、記錄人們的生活、不用相機讓相紙感光或把照片剪貼組合">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/photo-notes/japanese-photography-history-primer-shinko.svg' | relative_url }}" width="1200" height="720" alt="新興寫真不是單一風格，至少三條路：把物件拍得客觀精準、記錄人們的生活、不用相機讓相紙感光或把照片剪貼組合">
     </picture>
   </a>
   <figcaption>圖 2：新興寫真的三條路（只用圖示表示，不是作品） <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -106,7 +106,7 @@ cta_context: photography
   <a class="portfolio-lightbox" data-gallery="japanese-photography-history-primer" data-type="image" href="{{ '/assets/img/photo-notes/japanese-photography-history-primer-stance.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/photo-notes/japanese-photography-history-primer-stance-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/photo-notes/japanese-photography-history-primer-stance.svg' | relative_url }}" width="1200" height="720" alt="同樣拍人，木村伊兵衛旁觀、從自由角度瞬間捕捉表情；土門拳站在正面徹底凝視，在緊張中按下快門">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/photo-notes/japanese-photography-history-primer-stance.svg' | relative_url }}" width="1200" height="720" alt="同樣拍人，木村伊兵衛旁觀、從自由角度瞬間捕捉表情；土門拳站在正面徹底凝視，在緊張中按下快門">
     </picture>
   </a>
   <figcaption>圖 3：木村伊兵衛與土門拳的兩種站法（站位示意，不是作品畫面） <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -130,7 +130,7 @@ cta_context: photography
   <a class="portfolio-lightbox" data-gallery="japanese-photography-history-primer" data-type="image" href="{{ '/assets/img/photo-notes/japanese-photography-history-primer-are-bure-boke.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/photo-notes/japanese-photography-history-primer-are-bure-boke-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/photo-notes/japanese-photography-history-primer-are-bure-boke.svg' | relative_url }}" width="1200" height="720" alt="同一個圓點畫成三種不清楚：粗粒像覆了一層沙、晃動拖出殘影、失焦邊緣化開；不是拍壞，而是拒絕當時習以為常的美感">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/photo-notes/japanese-photography-history-primer-are-bure-boke.svg' | relative_url }}" width="1200" height="720" alt="同一個圓點畫成三種不清楚：粗粒像覆了一層沙、晃動拖出殘影、失焦邊緣化開；不是拍壞，而是拒絕當時習以為常的美感">
     </picture>
   </a>
   <figcaption>圖 4：アレ・ブレ・ボケ的概念示意（不是作品） <span class="ae-fig__zoom">點圖放大</span></figcaption>

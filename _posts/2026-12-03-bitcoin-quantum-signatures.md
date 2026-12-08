@@ -97,8 +97,8 @@ keywords: 比特幣,量子電腦,SHA-256,數位簽章,Taproot,後量子密碼學
 連「雜湊被破解」都得多問一句。找出**任意兩份**摘要相同的資料，叫碰撞；給定**某個摘要**，要求找出符合它的輸入，叫找原像。挖礦的題目又不同：礦工嘗試不同區塊標頭，只要算出的數值不高於當時的門檻就合格。假設你要偷換昨天那一頁，卻想保留後面所有頁指向它的摘要。原來的頁面已經固定，你得另外找一頁內容不同、摘要卻與它一模一樣。這叫找「第二原像」，比任選兩頁來湊成一對碰撞多了一個限制。[[22]](https://csrc.nist.gov/glossary/term/second_preimage_resistance)[[21]](https://developer.bitcoin.org/devguide/block_chain.html)
 
 <figure>
-  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="bitcoin-quantum" href="{{ '/assets/img/technical/bitcoin-quantum-signatures/hash-questions.svg' | relative_url }}"><img src="{{ '/assets/img/technical/bitcoin-quantum-signatures/hash-questions.svg' | relative_url }}" alt="碰撞可以任選兩份資料，找原像須命中指定摘要，挖礦只須讓數值落在門檻以內。" class="img-fluid"></a>
-  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="bitcoin-quantum-mobile" href="{{ '/assets/img/technical/bitcoin-quantum-signatures/hash-questions-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/bitcoin-quantum-signatures/hash-questions-mobile.svg' | relative_url }}" alt="碰撞可以任選兩份資料，找原像須命中指定摘要，挖礦只須讓數值落在門檻以內。" class="img-fluid"></a>
+  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="bitcoin-quantum" href="{{ '/assets/img/technical/bitcoin-quantum-signatures/hash-questions.svg' | relative_url }}"><img width="840" height="427" src="{{ '/assets/img/technical/bitcoin-quantum-signatures/hash-questions.svg' | relative_url }}" alt="碰撞可以任選兩份資料，找原像須命中指定摘要，挖礦只須讓數值落在門檻以內。" class="img-fluid"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="bitcoin-quantum-mobile" href="{{ '/assets/img/technical/bitcoin-quantum-signatures/hash-questions-mobile.svg' | relative_url }}"><img width="400" height="646" loading="lazy" decoding="async" src="{{ '/assets/img/technical/bitcoin-quantum-signatures/hash-questions-mobile.svg' | relative_url }}" alt="碰撞可以任選兩份資料，找原像須命中指定摘要，挖礦只須讓數值落在門檻以內。" class="img-fluid"></a>
   <figcaption>讀圖時先遮住答案，看每一題事先給了什麼。目標能不能自己挑，會改變題目的難度。</figcaption>
 </figure>
 
@@ -117,8 +117,8 @@ SHA-256 在處理每一塊資料時，會重複混合資料 64 輪，這個數�
 再回到礦工手上那個區塊。要替它找到合格的數值，理論上可以用一種叫 Grover 的量子搜尋法。假設一般搜尋平均要試一萬次才命中，理想量子搜尋需要的次數大約是百次這個量級。這個平方根關係說的是搜尋步驟，換算成礦機跑幾秒，還得比較每一步的實際耗時及平行運算能力。即使某個礦工真的更快找到合格區塊，其他節點仍會檢查裡面的交易是否有權花那筆錢。[[21]](https://developer.bitcoin.org/devguide/block_chain.html)[[5]](https://developer.bitcoin.org/devguide/transactions.html)[[25]](https://csrc.nist.gov/Projects/post-quantum-cryptography/faqs)
 
 <figure>
-  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="bitcoin-quantum" href="{{ '/assets/img/technical/bitcoin-quantum-signatures/signature-and-mining.svg' | relative_url }}"><img src="{{ '/assets/img/technical/bitcoin-quantum-signatures/signature-and-mining.svg' | relative_url }}" alt="交易簽章用來核對花錢授權，區塊標頭的雜湊用來核對挖礦門檻。" class="img-fluid"></a>
-  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="bitcoin-quantum-mobile" href="{{ '/assets/img/technical/bitcoin-quantum-signatures/signature-and-mining-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/bitcoin-quantum-signatures/signature-and-mining-mobile.svg' | relative_url }}" alt="交易簽章用來核對花錢授權，區塊標頭的雜湊用來核對挖礦門檻。" class="img-fluid"></a>
+  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="bitcoin-quantum" href="{{ '/assets/img/technical/bitcoin-quantum-signatures/signature-and-mining.svg' | relative_url }}"><img width="840" height="273" loading="lazy" decoding="async" src="{{ '/assets/img/technical/bitcoin-quantum-signatures/signature-and-mining.svg' | relative_url }}" alt="交易簽章用來核對花錢授權，區塊標頭的雜湊用來核對挖礦門檻。" class="img-fluid"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="bitcoin-quantum-mobile" href="{{ '/assets/img/technical/bitcoin-quantum-signatures/signature-and-mining-mobile.svg' | relative_url }}"><img width="400" height="415" loading="lazy" decoding="async" src="{{ '/assets/img/technical/bitcoin-quantum-signatures/signature-and-mining-mobile.svg' | relative_url }}" alt="交易簽章用來核對花錢授權，區塊標頭的雜湊用來核對挖礦門檻。" class="img-fluid"></a>
   <figcaption>同一筆付款要過兩種檢查。提高出塊速度，不會替一筆欠缺授權的交易補上有效簽名。</figcaption>
 </figure>
 
@@ -138,8 +138,8 @@ SHA-256 在處理每一塊資料時，會重複混合資料 64 輪，這個數�
 假設你賣了兩本二手書，兩個買家各付一筆比特幣。錢包首頁會把兩筆加成一個餘額，可是帳本仍分別記著兩筆還沒花掉的收款。每一筆在帳本上都留有支出條件。常見條件用一對數學上相關的鑰匙：你保管的**私鑰**負責簽名，**公鑰**讓任何節點都能驗證。傳統交易用的 ECDSA 和 Taproot 用的 Schnorr，簽名規則不同，但都依賴同一條叫 secp256k1 的橢圓曲線。假如日後有足夠強的容錯量子電腦，Shor 演算法威脅的就是從公鑰回推出私鑰這道難題。[[5]](https://developer.bitcoin.org/devguide/transactions.html)[[26]](https://bips.dev/341/)[[6]](https://bips.dev/360/)
 
 <figure>
-  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="bitcoin-quantum" href="{{ '/assets/img/technical/bitcoin-quantum-signatures/public-key-visibility.svg' | relative_url }}"><img src="{{ '/assets/img/technical/bitcoin-quantum-signatures/public-key-visibility.svg' | relative_url }}" alt="首次收款時，P2PK 和 Taproot 都公開公鑰，P2WPKH 在這筆輸出先公開公鑰的雜湊。" class="img-fluid"></a>
-  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="bitcoin-quantum-mobile" href="{{ '/assets/img/technical/bitcoin-quantum-signatures/public-key-visibility-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/bitcoin-quantum-signatures/public-key-visibility-mobile.svg' | relative_url }}" alt="首次收款時，P2PK 和 Taproot 都公開公鑰，P2WPKH 在這筆輸出先公開公鑰的雜湊。" class="img-fluid"></a>
+  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="bitcoin-quantum" href="{{ '/assets/img/technical/bitcoin-quantum-signatures/public-key-visibility.svg' | relative_url }}"><img width="840" height="350" loading="lazy" decoding="async" src="{{ '/assets/img/technical/bitcoin-quantum-signatures/public-key-visibility.svg' | relative_url }}" alt="首次收款時，P2PK 和 Taproot 都公開公鑰，P2WPKH 在這筆輸出先公開公鑰的雜湊。" class="img-fluid"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="bitcoin-quantum-mobile" href="{{ '/assets/img/technical/bitcoin-quantum-signatures/public-key-visibility-mobile.svg' | relative_url }}"><img width="400" height="530" loading="lazy" decoding="async" src="{{ '/assets/img/technical/bitcoin-quantum-signatures/public-key-visibility-mobile.svg' | relative_url }}" alt="首次收款時，P2PK 和 Taproot 都公開公鑰，P2WPKH 在這筆輸出先公開公鑰的雜湊。" class="img-fluid"></a>
   <figcaption>看的是這筆收款寫進鏈上的資料。同一把公鑰若早已在別處公開，就要把那段歷史一起算進去。</figcaption>
 </figure>
 
