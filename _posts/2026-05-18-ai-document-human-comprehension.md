@@ -12,9 +12,10 @@ keywords: AI 文件生成, Markdown vs HTML, 審查介面, 人類理解, Agentic
 cover_alt: "角色指向螢幕上的文件流程，桌面另有筆記、圖表與兩台電腦。"
 seo_title: "我們不缺 AI 寫的文件，我們缺願意被讀完的文件"
 cta_context: agentic
+mid_cta: false  # 小標由 ### 改 ## 後 h2 變多；不在舊文中段新增 CTA
 ---
 
-### 從 AI 生成文件，到人類理解介面
+## 從 AI 生成文件，到人類理解介面
 
 最近讀到 Claude Code 團隊成員 Thariq Shihipar 寫的《The unreasonable effectiveness of HTML》，加上 Andrej Karpathy 的回應，讓我突然有種恍然大悟的感覺，原來很多業界頂尖也都沒有很想仔細看 AI 生了什麼內容因為真的太累人。
 
@@ -24,7 +25,7 @@ cta_context: agentic
 
 ---
 
-### Markdown 為什麼一直是首選？
+## Markdown 為什麼一直是首選？
 
 因為它「方便人類編輯」。
 
@@ -40,7 +41,7 @@ cta_context: agentic
 
 ---
 
-### 真正昂貴的不是寫文件
+## 真正昂貴的不是寫文件
 
 最近我在團隊內推動 Claude Code、Example Mapping、OpenSpec 跟 Superpowers Skill，深刻體會到：
 
@@ -54,7 +55,7 @@ cta_context: agentic
 
 ---
 
-### 我現在的想法：文件要分兩種角色
+## 我現在的想法：文件要分兩種角色
 
 - **Markdown 給 AI 與工作流程用**
 - **HTML 給人類審查與決策用**
@@ -81,7 +82,7 @@ Markdown 沒被取代，它仍然適合被 Git 管、被 AI 讀、被工程師�
 
 ---
 
-### Karpathy 的觀點把這件事再拉高一層
+## Karpathy 的觀點把這件事再拉高一層
 
 他的重點不是「HTML 比 Markdown 好」，而是在談人類與 AI 之間的輸入輸出頻寬。
 
@@ -97,7 +98,7 @@ raw text → Markdown → HTML → interactive simulation
 
 ---
 
-### 對 IT 團隊真正的意義
+## 對 IT 團隊真正的意義
 
 在企業裡，真正昂貴的從來不是文件產生。
 
@@ -119,7 +120,7 @@ AI 已經把產文件的成本砍到極低。
 
 ---
 
-### 文件的新定位
+## 文件的新定位
 
 所以我現在會這樣定位：
 
@@ -138,7 +139,7 @@ AI 讓文件生成變便宜。但人的理解與決策，仍然非常昂貴。
 
 ---
 
-### 相關資源
+## 相關資源
 
 - 原文 Thariq Shihipar：[https://x.com/trq212/status/2052809885763747935](https://x.com/trq212/status/2052809885763747935)
 - HTML 範例集：[https://thariqs.github.io/html-effectiveness/](https://thariqs.github.io/html-effectiveness/)
