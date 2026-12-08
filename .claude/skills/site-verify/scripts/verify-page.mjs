@@ -101,6 +101,11 @@ try {
           innerWidth: window.innerWidth,
           images: imgs.length,
           broken,
+          // 表格欄被擠成一兩個字寬（2026-12-08：nowrap 的首欄把「出處」欄擠成直排，溢出檢查抓不到）
+          squeezedCells: [...document.querySelectorAll('td, th')]
+            .filter((c) => c.offsetParent && c.textContent.trim().length > 6
+              && c.clientWidth < parseFloat(getComputedStyle(c).fontSize) * 3.5)
+            .map((c) => `${c.clientWidth}px「${c.textContent.trim().slice(0, 12)}」`),
         };
       });
       const slug = path.replace(/^\/|\/$/g, '').replace(/[^\w.-]+/g, '_') || 'home';
@@ -114,6 +119,7 @@ try {
       if (facts.scrollWidth > facts.innerWidth) problems.push(`橫向溢出 ${facts.scrollWidth}>${facts.innerWidth}`);
       if (facts.broken.length) problems.push(`${facts.broken.length} 張破圖`);
       if (facts.h1 !== 1) problems.push(`H1 有 ${facts.h1} 個`);
+      if (facts.squeezedCells.length) problems.push(`${facts.squeezedCells.length} 個表格欄位被擠窄：${facts.squeezedCells.slice(0, 3).join('、')}`);
       results.push({ url, viewport: vp.name, status, ...facts, pageErrors, consoleErrors, screenshot: shot, problems });
       await ctx.close();
     }

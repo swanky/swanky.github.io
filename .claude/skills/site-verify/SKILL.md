@@ -54,7 +54,7 @@ cat <工作目錄>/verify.log
 - 每個路徑跑桌機 1280px 與手機 390px 兩次，每次一張整頁截圖。
 - Git Bash 會把 `/technical/` 這類參數改寫成 `C:/Program Files/Git/technical/`；腳本會自動還原，也可以在指令前加 `MSYS_NO_PATHCONV=1`，或省略開頭的 `/`。
 - 腳本已處理的已知陷阱：關掉 AOS 進場動畫、lazy 圖改 eager 並等 `decode()`、等字型載入、擋 GA 請求不污染數據。
-- 判 FAIL 的條件：非 200、pageerror、`scrollWidth > innerWidth`、破圖、H1 不是剛好一個。`console.error` 只記數字不判 FAIL，數字大於 0 時打開 `report.json` 看內容。
+- 判 FAIL 的條件：非 200、pageerror、`scrollWidth > innerWidth`、破圖、H1 不是剛好一個、表格欄位被擠到不到 3.5 個字寬（表格放在可橫捲的框裡時，頁面不會溢出，只有這項抓得到）。`console.error` 只記數字不判 FAIL，數字大於 0 時打開 `report.json` 看內容。
 - 腳本找不到 playwright 或瀏覽器時 exit 2，訊息會列出試過的路徑；可用環境變數 `PLAYWRIGHT_MODULE`、`CHROME_PATH` 指定。不要用 `msedge` channel，會靜默卡死。
 - 互動流程（點按鈕、填表、下載、lightbox）不在腳本範圍：用 Playwright 在真實頁面上跑 `page.evaluate`。在 Claude Code 用 Playwright MCP 時，要用 `browser_run_code_unsafe`，`browser_evaluate` 跑在 about:blank 上。
 
