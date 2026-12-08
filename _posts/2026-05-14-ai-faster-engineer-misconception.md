@@ -12,9 +12,10 @@ keywords: Claude Code, Agentic AI, 工程紀律, Example Mapping, OpenSpec, TDD,
 cover_alt: "多位角色在地圖和白板前討論，桌上以引擎和道路模型呈現軟體開發工具。"
 seo_title: "把 AI 當成「更快的工程師」，是 IT 團隊最貴的誤解"
 cta_context: agentic
+mid_cta: false  # 小標由 ### 改 ## 後 h2 變多；不在舊文中段新增 CTA
 ---
 
-### 核心論點
+## 核心論點
 
 推動 Claude Code 進團隊後，我更確認一件事：
 
@@ -29,15 +30,15 @@ cta_context: agentic
 
 尤其在企業級系統，「看起來可以跑」這四個字遠遠不夠。
 
-### 團隊的實踐工作鏈
+## 團隊的實踐工作鏈
 
-#### 【RM → SA】Example Mapping：把需求拆清楚
+### 【RM → SA】Example Mapping：把需求拆清楚
 
 不急著開 Jira ticket，先讓 PO、SA、RD、QA 對「什麼叫完成」有共同語言。規則、例子、邊界、未回答的問題，全部攤開。
 
 需求模糊，AI 寫得再快也是錯的方向；需求清楚，AI 才有機會跑在正確軌道上。
 
-#### 【SA → SD】OpenSpec：把規格寫成 AI 也看得懂的形式
+### 【SA → SD】OpenSpec：把規格寫成 AI 也看得懂的形式
 
 過去文件主要寫給人看，現在它也是 AI 的工作地圖。
 
@@ -46,7 +47,7 @@ cta_context: agentic
 
 規格不只是溝通工具，更是 AI 協作的護欄。
 
-#### 【PG 階段】Claude Code + Superpower Skill：把 AI 放上軌道
+### 【PG 階段】Claude Code + Superpower Skill：把 AI 放上軌道
 
 讓 AI 依照 TDD 節奏、既有架構 pattern、CLAUDE.md 規範前進。
 
@@ -54,7 +55,7 @@ cta_context: agentic
 
 軌道對了，速度才有意義；軌道錯了，速度只是把錯誤放大的乘數。
 
-#### 【交付前】用 Gates 自動把關
+### 【交付前】用 Gates 自動把關
 
 - 單元測試、整合測試、E2E、Playwright
 - Lint、型別檢查、CI
@@ -64,7 +65,7 @@ cta_context: agentic
 >
 > **沒有煞車的加速器，不是生產力，是風險放大器。**
 
-### 工作方式的轉變
+## 工作方式的轉變
 
 我們從關心「使用率」，變成關心「組織有沒有準備好，讓 AI 跑得快又跑得穩」：
 
@@ -76,7 +77,7 @@ cta_context: agentic
 
 這些問題沒有快答案，但每一題都決定了 AI 協作的天花板。
 
-### Agentic AI 時代的 IT 團隊架構圖
+## Agentic AI 時代的 IT 團隊架構圖
 
 ```
 🔧 Claude Code         = 引擎
@@ -89,7 +90,7 @@ cta_context: agentic
 
 少了任何一塊，AI 都可能從「助手」變成「技術債製造機」。
 
-### 結論
+## 結論
 
 AI 協作不是一次性的工具導入，而是一套**新的工程操作系統**。
 

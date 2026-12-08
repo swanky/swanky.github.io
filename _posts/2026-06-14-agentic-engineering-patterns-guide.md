@@ -14,6 +14,7 @@ description: "Simon Willison 把「代理式工程」整理成一份指南。我
 keywords: Agentic Engineering,Simon Willison,Claude Code,vibe coding,AI coding,coding agent,subagents,TDD,提示詞,技術領導,團隊導入AI,史旺基,Swanky Studio
 cover_alt: "黑底封面寫著「Agentic Engineering Patterns 實戰指南導讀」，右側終端機列出書中主題。"
 cta_context: agentic
+mid_cta: false  # 小標由 ### 改 ## 後 h2 變多；不在舊文中段新增 CTA
 ---
 
 關於 AI 寫程式的內容，現在多到爆炸。但老實說，大部分都是技巧型的——這個快捷鍵、那個外掛、某個 prompt 模板——很實用，可是過幾個月工具一改版就半數失效。
@@ -28,7 +29,7 @@ cta_context: agentic
 
 ---
 
-### 先把詞講清楚：agentic engineering 不是 vibe coding
+## 先把詞講清楚：agentic engineering 不是 vibe coding
 
 Simon 對「代理式工程（agentic engineering）」的定義很樸素：**借助程式代理（coding agent）來開發軟體**。而他對「代理（agent）」的定義更精煉：
 
@@ -50,7 +51,7 @@ vibe coding（憑感覺寫程式）這個詞是 Andrej Karpathy 提出的，原�
 
 ---
 
-### 整份指南最該被框起來的一句：好程式仍有成本
+## 整份指南最該被框起來的一句：好程式仍有成本
 
 如果這份指南只能記一句話，我會選這句的概念：
 
@@ -69,7 +70,7 @@ vibe coding（憑感覺寫程式）這個詞是 Andrej Karpathy 提出的，原�
 
 ---
 
-### 想把 AI 用好，先懂它怎麼運作
+## 想把 AI 用好，先懂它怎麼運作
 
 很多人用 coding agent 像在用黑盒子。Simon 花了一整章拆解它的內部：說到底，就是 **LLM ＋ 系統提示（system prompt）＋ 一組工具，在一個迴圈裡反覆對話**；他也解釋了 token 快取為什麼重要。
 
@@ -79,7 +80,7 @@ vibe coding（憑感覺寫程式）這個詞是 Andrej Karpathy 提出的，原�
 
 ---
 
-### 測試與 QA：把「自我驗證」變成預設
+## 測試與 QA：把「自我驗證」變成預設
 
 整份指南有三章都在談測試，這個比重本身就是一種主張。它們講紅燈／綠燈 TDD、講「先把測試跑起來」、講**代理式手動測試**——讓代理用瀏覽器自動化自己去點、自己驗 UI、自己截圖記錄過程。
 
@@ -93,7 +94,7 @@ vibe coding（憑感覺寫程式）這個詞是 Andrej Karpathy 提出的，原�
 
 ---
 
-### 理解陌生程式碼的新玩法
+## 理解陌生程式碼的新玩法
 
 這部分對接手舊系統、帶新人的人特別有感。Simon 介紹了用 AI 做**線性逐步導覽**與**互動式解說**——讓 AI 針對一段陌生的程式碼或一份資料，產生一份一次性的、甚至可互動的解說（有時就是一個小工具），幫你快速建立理解。
 
@@ -101,7 +102,7 @@ vibe coding（憑感覺寫程式）這個詞是 Andrej Karpathy 提出的，原�
 
 ---
 
-### 附錄才是隱藏寶藏：把提示詞當資產，和一條紅線
+## 附錄才是隱藏寶藏：把提示詞當資產，和一條紅線
 
 很多人會跳過附錄，但這份指南的附錄我認為價值最高。Simon 把自己日常在用的幾個 prompt 直接公開——校稿、寫圖片替代文字（alt text）、從 podcast 逐字稿挑金句、用 Claude 做可攜的小工具。
 
@@ -118,7 +119,7 @@ vibe coding（憑感覺寫程式）這個詞是 Andrej Karpathy 提出的，原�
 
 ---
 
-### 結語：在喧囂裡，它給的是不會過時的原則
+## 結語：在喧囂裡，它給的是不會過時的原則
 
 我讀完最大的感受是：這份指南真正珍貴的，不是任何一個單一技巧，而是它**刻意只萃取原則**。工具每幾個月就換一輪，但「好程式仍有成本」「給 AI 自我驗證的迴路」「把提示詞變資產」「掛名的內容自己寫」這些，會跟著你很久。它還是一份會持續更新的活文件——這本身就是面對這個領域該有的態度：與其追逐技巧，不如沉澱原則。
 
