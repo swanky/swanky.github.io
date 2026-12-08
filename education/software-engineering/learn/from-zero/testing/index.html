@@ -89,6 +89,27 @@ chapter_css: true
     <div class="ae-prose ae-mt">
       <p>已報名 27、28、29 人的時候，兩種寫法的結果完全一樣。只有人數剛好卡在 30 的那一下，差別才會露出來。這種卡在邊界上的地方，最容易藏 bug。</p>
     </div>
+    <figure class="fz-dg" data-dg aria-label="數線圖：新的一位按下送出時，已報名 27、28、29 人，寫成小於 30 才收和寫成小於等於 30 才收，結果都是收下；已報名 30 人時才分開，小於 30 才收會擋下並顯示已額滿，小於等於 30 才收卻顯示報名成功，人數變成 31。">
+      <figcaption class="fz-dg__cap">27、28、29 都一樣，卡在 30 那一下才分開<small>新的一位按下送出時，已經報名了幾人</small></figcaption>
+      <div class="fz-ts-line">
+        <p class="fz-ts-line__h">已報名</p>
+        <p class="fz-ts-line__n">27 人</p>
+        <p class="fz-ts-line__n">28 人</p>
+        <p class="fz-ts-line__n">29 人</p>
+        <p class="fz-ts-line__n is-edge">30 人</p>
+        <p class="fz-ts-line__h">寫成「小於 30 才收」<small>對的版本</small></p>
+        <p>收下</p>
+        <p>收下</p>
+        <p>收下</p>
+        <p class="is-ok">擋下，顯示「已額滿」</p>
+        <p class="fz-ts-line__h">寫成「小於等於 30 才收」<small>錯的版本</small></p>
+        <p>收下</p>
+        <p>收下</p>
+        <p>收下</p>
+        <p class="is-bad">顯示「報名成功」，人數變成 31</p>
+      </div>
+      <p class="fz-dg__note">這種卡在邊界上的地方，最容易藏 bug。</p>
+    </figure>
     <div class="ae-widget ae-widget--flat ae-mt">
       <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：這是四種來源裡的哪一種？</div>
       <details class="ae-reveal"><summary>主辦人用平板開報名頁，看不到送出按鈕</summary><div><b>換個裝置就出事。</b>程式在史旺姬的電腦上沒問題，換了螢幕大小就出事。寫的人很難想到每一種裝置。</div></details>
@@ -111,18 +132,36 @@ chapter_css: true
       <p>自己點一遍有兩個問題。第一，人只會試自己想到的情況。史旺姬試的是最順的那一條路：欄位都填好、名額還很多。出錯的地方往往在她沒想到的那幾條路上。</p>
       <p>第二，每改一次就要重點一遍。今天點過沒問題，明天乙改了名額規則，昨天點過的那些都可能受影響。第二幕寫好的驗收條件，就是現成的清單。下面先拿其中七種情況來看：</p>
     </div>
+    <figure class="fz-dg" data-dg aria-label="路徑圖：先拿其中七種報名情況來看。史旺姬點過的只有正常報名那一條，欄位都填好、名額還很多。老師問的是第 31 人和漏填姓名；第 31 人要先湊滿 30 筆才試得到；兩人同時搶最後一席，一個人點不出來，要兩個人同時按。">
+      <figcaption class="fz-dg__cap">先看其中七種情況，她只點了最順的那一條<small>出錯的地方，往往在她沒想到的那幾條路上</small></figcaption>
+      <div class="fz-ts-paths">
+        <div class="fz-n fz-n--plain fz-ts-paths__start">
+          <p class="fz-n__h"><i class="bi bi-window" aria-hidden="true"></i><b>打開報名頁<small>每一條都要填一次、按一次、看一次結果</small></b></p>
+        </div>
+        <ol>
+          <li class="is-lit"><b>正常報名</b><em class="fz-ts-tag">史旺姬點過的那條：欄位都填好、名額還很多</em></li>
+          <li><b>漏填姓名</b><em class="fz-ts-tag">老師問的</em></li>
+          <li><b>電話留白</b></li>
+          <li><b>重複信箱</b></li>
+          <li><b>第 30 人</b></li>
+          <li><b>第 31 人</b><em class="fz-ts-tag">老師問的</em><em class="fz-ts-tag">要先湊滿 30 筆報名才試得到</em></li>
+          <li><b>兩人同時搶最後一席</b><em class="fz-ts-tag fz-ts-tag--dash">一個人點不出來，要兩個人同時按</em></li>
+        </ol>
+      </div>
+      <p class="fz-dg__note">報名頁每改一次，就要把這七條從頭點一遍。</p>
+    </figure>
     <p class="edu-table-hint">表格可以左右滑動。</p>
     <div class="edu-table-wrap">
-      <table class="edu-table">
+      <table class="edu-table fz-stack">
         <thead><tr><th scope="col">試什麼</th><th scope="col">預期看到什麼</th></tr></thead>
         <tbody>
-          <tr><td><b>正常報名</b>：姓名、信箱都填好</td><td>顯示「報名成功」，人數加 1。</td></tr>
-          <tr><td><b>漏填姓名</b></td><td>擋下來，提醒要填姓名；這筆不收，人數不變。</td></tr>
-          <tr><td><b>電話留白</b></td><td>照樣報名成功，因為電話可以不填。</td></tr>
-          <tr><td><b>重複信箱</b>：用已經報過的信箱再報一次</td><td>擋下來，提醒這個信箱報過了；人數不變。</td></tr>
-          <tr><td><b>第 30 人</b>：已報名 29 人時再來一位</td><td>報名成功，人數變 30。</td></tr>
-          <tr><td><b>第 31 人</b>：已報名 30 人時再來一位</td><td>顯示「已額滿」，人數還是 30。</td></tr>
-          <tr><td><b>兩人同時搶最後一席</b>：已報名 29 人，兩個人幾乎同時按送出</td><td>先送出的那一位報名成功；另一位看到「已額滿」；人數停在 30。</td></tr>
+          <tr><td><b>正常報名</b>：姓名、信箱都填好</td><td data-th="預期看到什麼">顯示「報名成功」，人數加 1。</td></tr>
+          <tr><td><b>漏填姓名</b></td><td data-th="預期看到什麼">擋下來，提醒要填姓名；這筆不收，人數不變。</td></tr>
+          <tr><td><b>電話留白</b></td><td data-th="預期看到什麼">照樣報名成功，因為電話可以不填。</td></tr>
+          <tr><td><b>重複信箱</b>：用已經報過的信箱再報一次</td><td data-th="預期看到什麼">擋下來，提醒這個信箱報過了；人數不變。</td></tr>
+          <tr><td><b>第 30 人</b>：已報名 29 人時再來一位</td><td data-th="預期看到什麼">報名成功，人數變 30。</td></tr>
+          <tr><td><b>第 31 人</b>：已報名 30 人時再來一位</td><td data-th="預期看到什麼">顯示「已額滿」，人數還是 30。</td></tr>
+          <tr><td><b>兩人同時搶最後一席</b>：已報名 29 人，兩個人幾乎同時按送出</td><td data-th="預期看到什麼">先送出的那一位報名成功；另一位看到「已額滿」；人數停在 30。</td></tr>
         </tbody>
       </table>
     </div>
@@ -168,6 +207,30 @@ chapter_css: true
     </div>
     <div class="ae-prose ae-mt">
       <p>每個測試都是同樣三段：先把情況準備好，做一個動作，再寫下應該看到什麼。電腦跑的時候，會把「應該」和「實際」一條一條比對。「準備：已報名 30 人」這種事，人要報 30 次，電腦一下就準備好了。</p>
+    </div>
+    <figure class="fz-dg" data-dg aria-label="結構圖：每個自動測試都是同樣三段。以剛好額滿為例：準備，已報名 30 人；動作，再來一位報名；應該，顯示已額滿、人數還是 30。電腦跑的時候，把應該和實際一條一條比對。">
+      <figcaption class="fz-dg__cap">每個測試都是同樣三段，電腦再拿「應該」去對「實際」<small>以「剛好額滿」那個測試為例</small></figcaption>
+      <div class="fz-row fz-row--lab">
+        <div class="fz-n fz-n--plain">
+          <p class="fz-n__h"><i class="fz-no">1</i><b>準備<small>先把情況準備好</small></b></p>
+          <span>已報名 30 人</span>
+        </div>
+        <div class="fz-n fz-n--plain" data-a="然後">
+          <p class="fz-n__h"><i class="fz-no">2</i><b>動作<small>做一個動作</small></b></p>
+          <span>再來一位報名</span>
+        </div>
+        <div class="fz-n fz-n--plain" data-a="寫下">
+          <p class="fz-n__h"><i class="fz-no">3</i><b>應該<small>應該看到什麼</small></b></p>
+          <span>顯示「已額滿」，人數還是 30</span>
+        </div>
+        <div class="fz-n" data-c="slate" data-a="跑的時候">
+          <p class="fz-n__h"><i class="bi bi-check2-all" aria-hidden="true"></i><b>電腦比對<small>一條一條比</small></b></p>
+          <span>「應該」對「實際」</span>
+        </div>
+      </div>
+      <p class="fz-dg__note">「準備：已報名 30 人」這種事，人要報 30 次，電腦一下就準備好了。</p>
+    </figure>
+    <div class="ae-prose ae-mt">
       <p>下面是跑完之後的結果示意。那天乙的名額規則還是寫成「小於等於 30」：</p>
     </div>
     <div class="fz-run" role="img" aria-label="自動測試結果示意：正常報名、漏填姓名、電話留白、重複信箱、第 30 人五條通過；第 31 人應該額滿這一條沒過，預期顯示已額滿、人數還是 30，實際顯示報名成功、人數變成 31。">
@@ -198,6 +261,26 @@ chapter_css: true
     <div class="ae-prose">
       <p>過了幾天，輪到做第二幕就定好的那一條：有人取消時通知主辦人。信由丙負責寄；乙要改的是名額規則那一段，讓它在有人取消時叫寄信的程式去通知。新功能他自己試過，取消一筆，主辦人就收到通知，可以用。</p>
       <p>問題是，他改的時候順手整理了檢查欄位的那幾行，結果電話變成非填不可。沒有人想到要去試電話，因為這次改的是名額。</p>
+    </div>
+    <figure class="fz-dg" data-dg aria-label="因果圖：乙改名額規則，讓有人取消時叫寄信的程式通知主辦人，新功能他自己試過可以用；他順手整理了檢查欄位的那幾行；結果電話變成非填不可，沒有人想到要去試電話。">
+      <figcaption class="fz-dg__cap">改的是名額，壞的是電話<small>原本好好的功能，因為別處的修改而壞掉</small></figcaption>
+      <div class="fz-row fz-row--lab">
+        <div class="fz-n" data-c="prompt">
+          <p class="fz-n__h"><i class="bi bi-signpost-split" aria-hidden="true"></i><b>乙改名額規則<small>這次改的是名額</small></b></p>
+          <span>讓它在有人取消時，叫寄信的程式去通知主辦人。</span>
+          <p class="fz-ts-ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>新功能他自己試過，可以用</p>
+        </div>
+        <div class="fz-n fz-n--plain" data-a="順手">
+          <p class="fz-n__h"><i class="bi bi-wrench" aria-hidden="true"></i><b>整理檢查欄位的那幾行<small>乙改的時候順手整理的</small></b></p>
+        </div>
+        <div class="fz-n fz-n--bad" data-a="結果">
+          <p class="fz-n__h"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><b>電話變成非填不可<small>電話原本可以不填</small></b></p>
+          <span>沒有人想到要去試電話，因為這次改的是名額。</span>
+        </div>
+      </div>
+      <p class="fz-dg__note">只試新功能，看不到第三格；整套測試重跑一次才抓得到，結果在下面。</p>
+    </figure>
+    <div class="ae-prose ae-mt">
       <p>這種改了新的、弄壞舊的情況，叫<b>回歸</b>：原本好好的功能，因為別處的修改而壞掉。還好乙改完之後，把整套自動測試重跑了一次：</p>
     </div>
     <div class="fz-run" role="img" aria-label="加了取消通知之後重跑的結果示意：電話留白這一條沒過，預期照樣報名成功，實際顯示請填寫電話、這筆沒收；其餘六條通過，包括新加的取消時通知主辦人。">
@@ -232,6 +315,46 @@ chapter_css: true
       <p>要知道合起來能不能用，得先把大家的程式碼湊成一個真的能跑的報名頁。程式碼是分散在好幾個檔案裡的文字，要先把它們整理、接在一起，電腦才能當成一個報名頁來執行。這一步叫<b>建置</b>：把大家寫的程式碼整理、組裝成可以實際執行的成品。</p>
       <p>有了建置，再往前一步，就是<b>持續整合</b>（continuous integration）：每個人的修改頻繁併回共用的那一份，每次併入都自動建置、自動跑全部測試。誰的修改讓測試沒過，當天就知道，而且知道是哪一次修改。</p>
     </div>
+    <figure class="fz-dg" data-dg aria-label="流程圖：甲把改好的報名表畫面合併回大家共用的那一份，接著自動建置，把甲、乙、丙的程式碼組裝成一個能跑的報名頁，再自動跑全部測試。「通知信寄得出去」這一條測試沒過，系統通知甲是他這次的修改造成的；甲當天對欄位名稱、修好，再合併一次，這次全部通過。圖上編號對應下面五步。">
+      <figcaption class="fz-dg__cap">一合併就自動組起來、測一遍；沒過，當天就回到甲手上<small>圖上的編號，對應下面五步</small></figcaption>
+      <div class="fz-ts-ci">
+        <div class="fz-n fz-n--plain fz-ts-ci__p1">
+          <p class="fz-n__h"><i class="bi bi-person" aria-hidden="true"></i><b>甲<small>改好了</small></b></p>
+          <p>報名表的畫面</p>
+        </div>
+        <p class="fz-ar fz-ts-ci__a1"><span><i class="fz-no">1</i>合併</span></p>
+        <div class="fz-n fz-ts-ci__p2" data-c="navy">
+          <p class="fz-n__h"><i class="bi bi-folder2-open" aria-hidden="true"></i><b>共用的那一份<small>大家的修改都併回這裡</small></b></p>
+        </div>
+        <p class="fz-ar fz-ts-ci__a2"><span>自動</span></p>
+        <div class="fz-n fz-ts-ci__p3" data-c="slate">
+          <i class="fz-no">2</i>
+          <p class="fz-n__h"><i class="bi bi-box-seam" aria-hidden="true"></i><b>自動建置<small>組裝成能跑的報名頁</small></b></p>
+          <ul class="fz-chips"><li>甲的</li><li>乙的</li><li>丙的</li></ul>
+        </div>
+        <p class="fz-ar fz-ts-ci__a3"><span>自動</span></p>
+        <div class="fz-n fz-ts-ci__p4" data-c="slate">
+          <i class="fz-no">3</i>
+          <p class="fz-n__h"><i class="bi bi-check2-all" aria-hidden="true"></i><b>自動測試<small>全部測試跑一遍</small></b></p>
+          <p>連乙和丙寫的那些也一起跑</p>
+        </div>
+        <p class="fz-ts-v fz-ts-v--bad fz-ts-ci__v1"><span>有一條沒過</span></p>
+        <div class="fz-n fz-n--bad fz-ts-ci__p5">
+          <i class="fz-no">4</i>
+          <p class="fz-n__h"><i class="bi bi-bell" aria-hidden="true"></i><b>通知<small>沒過的是「通知信寄得出去」</small></b></p>
+        </div>
+        <p class="fz-ar fz-ar--l fz-ts-ci__a4"><span>告訴甲：是他這次的修改造成的</span></p>
+        <div class="fz-n fz-n--plain fz-ts-ci__p6">
+          <i class="fz-no">5</i>
+          <p class="fz-n__h"><i class="bi bi-wrench" aria-hidden="true"></i><b>甲修好<small>當天就去對欄位名稱</small></b></p>
+        </div>
+        <p class="fz-ts-v fz-ts-v--up fz-ts-ci__v2"><span>再合併一次<em class="fz-ts-only-m">，再自動建置、自動測試</em></span></p>
+        <p class="fz-ar fz-ts-ci__a5"><span>這次</span></p>
+        <div class="fz-n fz-n--ok fz-ts-ci__p7">
+          <p class="fz-n__h"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><b>全部通過<small>修好再合併的那一次</small></b></p>
+        </div>
+      </div>
+    </figure>
     <ol class="fz-flow" aria-label="一次合併之後自動發生的五個步驟">
       <li><b>甲</b><span>把改好的報名表畫面，合併回大家共用的那一份。</span></li>
       <li><b>自動建置</b><span>把甲、乙、丙的程式碼組裝成一個能跑的報名頁。</span></li>
@@ -239,6 +362,21 @@ chapter_css: true
       <li><b>通知</b><span>有一條沒過：「通知信寄得出去」。系統告訴甲，是他這次的修改造成的。</span></li>
       <li><b>甲</b><span>當天就去對欄位名稱，修好之後再合併一次，這次全部通過。</span></li>
     </ol>
+    <figure class="fz-dg" data-dg aria-label="對比圖：拖很久才合，一次要合的修改一大堆，出事的時候要從裡面找出是誰的哪一行，很花時間；每天小量地合，每次只差一點點，壞了也很好找。">
+      <figcaption class="fz-dg__cap">合得越勤，每次差得越少，壞了越好找</figcaption>
+      <div class="fz-ts-vs">
+        <div class="fz-n fz-n--bad">
+          <p class="fz-n__h"><i class="bi bi-hourglass-split" aria-hidden="true"></i><b>拖很久才合<small>一次要合的修改越多</small></b></p>
+          <p class="fz-ts-pile" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+          <span>出事的時候，要從一大堆修改裡找出是誰的哪一行，很花時間。</span>
+        </div>
+        <div class="fz-n fz-n--ok">
+          <p class="fz-n__h"><i class="bi bi-arrow-repeat" aria-hidden="true"></i><b>每天小量地合<small>每次只差一點點</small></b></p>
+          <p class="fz-ts-pile" aria-hidden="true"><i></i></p>
+          <span>壞了也很好找。</span>
+        </div>
+      </div>
+    </figure>
     <div class="ae-prose ae-mt">
       <p>為什麼要「頻繁」？拖越久才合，一次要合的修改越多。出事的時候，要從一大堆修改裡找出是誰的哪一行，很花時間。每天小量地合，每次只差一點點，壞了也很好找。</p>
       <p>寫自動測試、頻繁整合這些習慣，共同的目標是把「知道自己錯了」的時間縮短。它們是怎麼普及開來的，<a href="{{ '/education/software-engineering/#y2001' | relative_url }}">軟體工程時間軸的 2001 年</a>那一站有寫。</p>
@@ -258,10 +396,21 @@ chapter_css: true
     <div class="ae-prose">
       <p>測試有大有小。最小的只檢查一條規則，例如「已報名 30 人時不收」，跑得很快，可以寫很多條。最大的從打開頁面、填表、送出，一路走到收到通知信，最接近訪客真的在用的樣子。它跑得慢，壞的時候也比較難看出是哪一段出問題，所以少做幾條。</p>
     </div>
-    <div class="ae-grid ae-grid--start" style="--cols:2">
-      <div class="ae-card" data-c="history"><div class="ae-card__icon"><i class="bi bi-rulers" aria-hidden="true"></i></div><h3>小的規則檢查：多做</h3><p>一次只看一條規則。跑得快，沒過的時候一眼就知道是哪條規則壞了。</p></div>
-      <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-window" aria-hidden="true"></i></div><h3>從頭點到尾的流程：少做</h3><p>像訪客一樣把整個報名走完。最真實，但慢，壞了也要花時間找原因。</p></div>
-    </div>
+    <figure class="fz-dg" data-dg aria-label="兩層寬窄圖：下層寬，是小的規則檢查，一次只看一條規則，例如已報名 30 人時不收，跑得快，可以寫很多條，沒過的時候一眼就知道是哪條規則壞了，所以多做。上層窄，是從頭點到尾的流程，像訪客一樣打開頁面、填表、送出，一路走到收到通知信，最真實，但慢，壞了也要花時間找原因，所以少做，但一定要有。">
+      <figcaption class="fz-dg__cap">下面寬、上面窄：小檢查多做，整條流程少做<small>越寬，代表寫得越多條</small></figcaption>
+      <div class="fz-ts-layers">
+        <div class="fz-ts-layer fz-ts-layer--top" data-c="history">
+          <p class="fz-n__h"><i class="bi bi-window" aria-hidden="true"></i><b>從頭點到尾的流程：少做<small>像訪客一樣把整個報名走完</small></b></p>
+          <div class="fz-ts-walk"><span>打開頁面</span><span>填表</span><span>送出</span><span>收到通知信</span></div>
+          <ul class="fz-chips"><li>最真實</li><li>但慢</li><li>壞了也要花時間找原因</li><li>少做，但一定要有</li></ul>
+        </div>
+        <div class="fz-ts-layer fz-ts-layer--base" data-c="prompt">
+          <p class="fz-n__h"><i class="bi bi-rulers" aria-hidden="true"></i><b>小的規則檢查：多做<small>一次只看一條規則，例如「已報名 30 人時不收」</small></b></p>
+          <p class="fz-ts-ticks" aria-hidden="true"><i class="bi bi-check-circle-fill"></i><i class="bi bi-check-circle-fill"></i><i class="bi bi-check-circle-fill"></i><i class="bi bi-check-circle-fill"></i><i class="bi bi-check-circle-fill"></i><i class="bi bi-check-circle-fill"></i><i class="bi bi-check-circle-fill"></i><i class="bi bi-check-circle-fill"></i><i class="bi bi-check-circle-fill"></i><i class="bi bi-check-circle-fill"></i><i class="bi bi-check-circle-fill"></i><i class="bi bi-check-circle-fill"></i></p>
+          <ul class="fz-chips"><li>跑得快</li><li>可以寫很多條</li><li>沒過的時候，一眼就知道是哪條規則壞了</li></ul>
+        </div>
+      </div>
+    </figure>
     <div class="ae-prose ae-mt">
       <p>這種「下面多、上面少」的分法，常畫成一座金字塔。金字塔其實還有中間一層，它在檢查什麼、做反了會怎樣，<a href="{{ '/education/software-engineering/test-pyramid/' | relative_url }}">測試金字塔那張圖解</a>有畫。</p>
     </div>
@@ -278,6 +427,40 @@ chapter_css: true
     <div class="ae-prose">
       <p>測試全部打勾，能說明一件事：你寫下來的那些例子，程式都照預期跑了。有兩件事它沒辦法告訴你。</p>
     </div>
+    <figure class="fz-dg" data-dg aria-label="範圍圖：測試全部打勾，只說明你寫下來的那些例子程式都照預期跑了。圈外有兩件事它不知道：一，沒人寫成測試的例子，例如兩個人同時搶最後一席；二，訪客覺得好不好用，例如已額滿這行字太小。所以要分工：機器檢查已經知道答案的事，人去找還沒想到的問題。編號對應下面兩點。">
+      <figcaption class="fz-dg__cap">全部打勾，只代表圈子裡面都對<small>圖上的編號，對應下面兩點</small></figcaption>
+      <div class="fz-ts-scope">
+        <div class="fz-zone" data-z="圈內：測試檢查得到的">
+          <div class="fz-n fz-n--ok">
+            <p class="fz-n__h"><i class="bi bi-check2-all" aria-hidden="true"></i><b>你寫下來的例子<small>全部打勾</small></b></p>
+            <span>程式都照預期跑了。</span>
+          </div>
+        </div>
+        <div class="fz-zone" data-z="圈外：測試不知道的">
+          <div class="fz-ts-scope__out">
+            <div class="fz-n fz-n--dash fz-n--plain">
+              <p class="fz-step"><i class="fz-no">1</i>沒人寫的例子</p>
+              <span>如果沒人寫「兩個人同時搶最後一席」這條測試，這種情況就算會出錯，測試照樣全部打勾。</span>
+            </div>
+            <div class="fz-n fz-n--dash fz-n--plain">
+              <p class="fz-step"><i class="fz-no">2</i>好不好用</p>
+              <span>「已額滿」有顯示出來，可是這行字太小，手機上有人沒看到，一直按送出。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="fz-ts-split__lab">所以要分工</p>
+      <div class="fz-ts-split">
+        <div class="fz-n" data-c="slate">
+          <p class="fz-n__h"><i class="bi bi-cpu" aria-hidden="true"></i><b>機器<small>檢查已經知道答案的事</small></b></p>
+          <span>每次都檢查，不會累也不會跳過。</span>
+        </div>
+        <div class="fz-n" data-c="navy">
+          <p class="fz-n__h"><i class="bi bi-person-check" aria-hidden="true"></i><b>人<small>去找還沒想到的問題</small></b></p>
+          <ul class="fz-chips"><li>用平板開開看</li><li>故意亂填</li><li>請主辦人自己實際報一次</li></ul>
+        </div>
+      </div>
+    </figure>
     <ol class="ae-numlist">
       <li><span><b>它只檢查你想到的例子。</b>如果沒人寫「兩個人同時搶最後一席」這條測試，這種情況就算會出錯，測試照樣全部打勾。</span></li>
       <li><span><b>它不知道訪客覺得好不好用。</b>測試確認「已額滿」有顯示出來，卻不會告訴你這行字太小，手機上有人沒看到，一直按送出。</span></li>

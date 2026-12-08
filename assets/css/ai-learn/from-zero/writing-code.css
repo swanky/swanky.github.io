@@ -9,6 +9,7 @@
 .fz-tree li b { font-weight: 700; color: #1c1a17; }
 .fz-tree li span { grid-column: 2; font-size: .86rem; line-height: 1.6; color: #5f5b53; }
 .fz-tree li.is-bad b { color: #1c1a17; }
+.fz-tree li em { grid-column: 2; justify-self: start; padding: .1rem .55rem; border-radius: 999px; background: #1c1a17; color: #fffdf9; font-style: normal; font-size: .78rem; font-weight: 700; }
 
 /* 第三幕：存檔點時間線 */
 .fz-commits { list-style: none; margin: 1.4rem 0 0; padding: 0 0 0 1.4rem; position: relative; display: grid; gap: 0; }
@@ -20,26 +21,76 @@
 .fz-commits span { display: block; font-size: .86rem; line-height: 1.6; color: #5f5b53; }
 .fz-commits em { font-style: normal; font-size: .82rem; font-weight: 700; color: #8a5d00; }
 
-/* 第三幕：分支與合併示意（時間由上往下，三條線並排） */
-.fz-branch { margin: 1.4rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 2px solid #1c1a17; border-radius: 14px; overflow: hidden; background: #fffdf9; }
-.fz-branch__h { padding: .6rem .5rem; background: #1c1a17; color: #fffdf9; font-weight: 700; font-size: .86rem; text-align: center; }
-.fz-branch__h--main { color: #e5a300; }
-.fz-branch__c { position: relative; min-height: 3.4rem; padding: .55rem .5rem .55rem 1.6rem; font-size: .86rem; line-height: 1.55; color: #5f5b53; border-top: 1px dashed rgba(28, 26, 23, .18); }
-.fz-branch__c::after { content: ""; position: absolute; left: .7rem; top: 0; bottom: 0; width: 3px; background: #5f5b53; }
-.fz-branch__c.is-main::after { background: #e5a300; }
-.fz-branch__c.is-off::after { display: none; }
-.fz-branch__c.is-pt::before { content: ""; position: absolute; z-index: 1; left: .38rem; top: .75rem; width: .8rem; height: .8rem; border-radius: 50%; background: #fffdf9; border: 3px solid #5f5b53; }
-.fz-branch__c.is-main.is-pt::before { border-color: #8a5d00; background: #e5a300; }
-.fz-branch__c b { color: #1c1a17; }
+/* ===== 解說圖（2026-12-09）===== */
 
-@media (max-width: 480px) {
-  .fz-branch__c { padding-left: 1.4rem; font-size: .8rem; }
-  .fz-branch__h { font-size: .78rem; padding: .55rem .3rem; }
-}
+/* 改壞了：沒有版本控制 vs 有版本控制 */
+.fz-wc-vs { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.2rem; align-items: stretch; }
+.fz-wc-vs .fz-tree { max-width: none; margin: 0; border-color: #8c2415; background: #fbe9e6; box-shadow: none; }
+.fz-wc-vs .fz-tree__root { color: #8c2415; }
+.fz-wc-vs .fz-tree__root .bi, .fz-wc-vs .fz-tree li i.bi { color: #8c2415; }
+.fz-wc-file { display: flex; align-items: center; gap: .5rem; padding: .55rem .75rem; border: 2px solid var(--c-ink); border-radius: 10px; background: #fff; font-size: 1rem !important; }
+.fz-wc-file .bi { color: var(--c-ink); }
+.fz-wc-vs .fz-chips li { border-color: var(--c-ink); font-weight: 700; }
 
-/* 手機上分支示意放大字、避免單字落行 */
+/* 一個存檔點放大：工具自動記 vs 要靠人寫 */
+.fz-wc-card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+.fz-wc-kv { display: grid; gap: .6rem; margin: 0; }
+.fz-wc-kv > div { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: .6rem; align-items: baseline; padding: .55rem .75rem; border: 1.5px solid rgba(28, 26, 23, .25); border-radius: 10px; background: #fff; }
+.fz-wc-kv dt { display: flex; align-items: center; gap: .4rem; font-size: .86rem; font-weight: 800; color: #5f5b53; }
+.fz-wc-kv dd { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.55; color: #1c1a17; }
+.fz-wc-why { display: grid; gap: .7rem; align-content: start; border-color: #1c1a17; border-style: solid; background: #fffdf9; }
+.fz-wc-why::before { color: #1c1a17; }
+.fz-wc-why .fz-wc-kv > div { border: 2px solid #1c1a17; }
+.fz-wc-why .fz-wc-kv dt { color: #1c1a17; }
+
+/* 分支與合併：左邊三條軌道（主線、甲、乙），右邊一欄字；時間由上往下 */
+.fz-wcg { --lane: 2.4rem; --dy: 1.35rem; max-width: 640px; margin: 0 auto; }
+.fz-wcg__r { position: relative; display: grid; grid-template-columns: repeat(3, var(--lane)) minmax(0, 1fr); align-items: stretch; }
+.fz-wcg__r > i { position: relative; min-height: 3.5rem; }
+.fz-wcg__r > i::before { content: ""; display: none; position: absolute; left: calc(50% - 2.5px); top: 0; bottom: 0; width: 5px; background: var(--c, #1c1a17); }
+.fz-wcg__r > i.is-on::before { display: block; }
+.fz-wcg__r > i.is-top::before { display: block; bottom: auto; height: var(--dy); }
+.fz-wcg__r > i.is-bot::before { display: block; top: var(--dy); }
+.fz-wcg__r > i.is-pt::after { content: ""; position: absolute; z-index: 2; left: 50%; top: var(--dy); width: 1.15rem; height: 1.15rem; margin: -.575rem 0 0 -.575rem; border-radius: 50%; background: #fff; border: 3.5px solid var(--c-ink, #1c1a17); box-sizing: border-box; }
+.fz-wcg__r > i.is-mg::after { background: #1c1a17; }
+.fz-wcg__r > p { padding: .7rem 0 .85rem .9rem; border-top: 1px dashed rgba(28, 26, 23, .18); }
+.fz-wcg__r > p b { display: block; font-size: 1rem; line-height: 1.5; color: #1c1a17; }
+.fz-wcg__r > p small { display: block; margin-top: .1rem; font-size: .86rem; line-height: 1.55; color: #5f5b53; }
+.fz-wcg__r--h > span { padding: 0 0 .5rem; font-size: .78rem; font-weight: 800; line-height: 1.3; text-align: center; color: var(--c-ink, #1c1a17); }
+.fz-wcg__r--h > span:last-child { padding-left: .9rem; text-align: left; color: #5f5b53; }
+/* 橫向連接線：--a、--b 是軌道編號（0 主線、1 甲、2 乙） */
+.fz-wcg__x { position: absolute; z-index: 1; top: calc(var(--dy) - 2px); left: calc(var(--lane) * (var(--a) + .5)); width: calc(var(--lane) * (var(--b) - var(--a))); height: 4px; background: var(--c, #1c1a17); }
+.fz-wcg__x::after { content: ""; position: absolute; top: 50%; margin-top: -6px; border: 6px solid transparent; }
+.fz-wcg__x--out::after { right: .55rem; border-left: 9px solid var(--c, #1c1a17); border-right: 0; }
+.fz-wcg__x--in::after { left: .55rem; border-right: 9px solid var(--c, #1c1a17); border-left: 0; }
+
+/* 程式碼倉庫位置圖：甲的電腦｜箭頭｜倉庫（中央）｜箭頭｜其他人的電腦 */
+.fz-wc-repo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(7.5rem, .55fr) minmax(0, 1.15fr) minmax(6.5rem, .5fr) minmax(0, .7fr); gap: .8rem; align-items: stretch; }
+.fz-wc-repo > .fz-zone { display: grid; align-content: center; }
+.fz-wc-repo__mid { display: grid; gap: 1.6rem; align-content: center; }
+.fz-wc-repo .fz-step { gap: 0; font-size: .98rem; line-height: 1.45; }
+.fz-wc-repo .fz-step small { display: block; margin-top: .15rem; font-size: .86rem; font-weight: 400; line-height: 1.55; color: #3a3631; }
+.fz-wc-trunk { position: relative; display: flex; justify-content: space-between; margin: .4rem .2rem .1rem; }
+.fz-wc-trunk::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; background: var(--c-ink, #1c1a17); }
+.fz-wc-trunk i { position: relative; width: .95rem; height: .95rem; border-radius: 50%; background: #fff; border: 3px solid var(--c-ink, #1c1a17); }
+.fz-wc-trunk i:last-child { background: var(--c-ink, #1c1a17); }
+.fz-wc-mini { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.5rem; margin: .2rem 0 0; padding: .6rem .7rem; border: 1.5px dashed rgba(28, 26, 23, .35); border-radius: 10px; background: #fff; }
+.fz-wc-mini li { position: relative; font-size: .9rem; font-weight: 700; line-height: 1.5; color: #1c1a17; }
+.fz-wc-mini li + li::before { content: "→"; position: absolute; left: -1.15rem; font-weight: 800; }
+.fz-wc-mini li:first-child::before { content: "4"; display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; margin-right: .35rem; border-radius: 50%; background: #1c1a17; color: #fffdf9; font-size: .78rem; vertical-align: .05em; }
+.fz-wc-others { display: grid; gap: .6rem; }
+.fz-wc-others .fz-n { margin: 0; padding: .6rem .7rem; }
+
+/* 審查：乙的修改 → 老師的意見 → 同意合併 */
+.fz-wc-rv { grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr) minmax(0, .7fr); }
+.fz-wc-rv .fz-chips .fz-wc-del { text-decoration: line-through; color: #5f5b53; }
+.fz-wc-say { position: relative; padding: .6rem .8rem; border: 1.5px solid rgba(28, 26, 23, .3); border-radius: 12px 12px 12px 3px; background: #fffdf9; font-size: .93rem !important; line-height: 1.65; color: #1c1a17 !important; }
+.fz-wc-btn { justify-self: start; margin-top: .3rem !important; padding: .45rem 1rem; border-radius: 8px; background: #1d5a2e; color: #fff !important; font-weight: 800; font-size: .95rem !important; }
+
 @media (max-width: 860px) {
-  .fz-branch { grid-template-columns: 1.15fr 1fr 1fr; }
-  .fz-branch__c { font-size: .84rem; padding-right: 4px; }
-  .fz-branch__c b { text-wrap: balance; }
+  .fz-wc-vs, .fz-wc-card, .fz-wc-repo, .fz-wc-rv { grid-template-columns: minmax(0, 1fr); }
+  .fz-wc-repo__mid { gap: .2rem; }
+  .fz-wc-kv > div { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  .fz-wcg { --lane: 2.1rem; }
+  .fz-wcg__r > p b { font-size: .96rem; }
 }

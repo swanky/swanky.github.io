@@ -100,7 +100,7 @@ chapter_css: true
       <p>程式實際在跑的地方，叫做<b>環境</b>。同一個報名頁，通常同時住在好幾個環境裡。每個環境各有一份程式，彼此分開，改了其中一份，其他份不會跟著變。</p>
       <p>最常見的是下面這三個，新版本依序往下一個環境走：</p>
     </div>
-    <ol class="fz-envs" aria-label="三個環境依序是：開發環境、測試環境、正式環境">
+    <ol class="fz-envs" data-dg aria-label="三個環境依序是：開發環境、測試環境、正式環境">
       <li><i class="bi bi-pencil-square" aria-hidden="true"></i><b>開發環境</b><em>誰看得到：只有你</em><span><b>你自己電腦上的那一份。</b>史旺姬改截止日，就是在這裡改。改壞了也沒關係，別人看不到。</span></li>
       <li><i class="bi bi-shield-check" aria-hidden="true"></i><b>測試環境</b><em>誰看得到：團隊裡的人</em><span><b>長得像訪客在用的那一份、但不對外的地方。</b>上線前先放在這裡試，確認新版本在「真的伺服器」上也跑得起來。</span></li>
       <li class="is-live"><i class="bi bi-globe" aria-hidden="true"></i><b>正式環境</b><em>誰看得到：所有訪客</em><span><b>訪客實際在用的那一份。</b>朋友截圖裡的報名頁，就是從這裡來的。這裡出錯，30 個名額的報名就會受影響。</span></li>
@@ -125,6 +125,31 @@ chapter_css: true
       <p>其中最重要的一次，是部署到正式環境，這叫做<b>上線</b>。上線之後，訪客打開報名頁，看到的就是新版本。</p>
       <p>還記得第一幕那台一直開著的電腦嗎？{% include ai-learn/chref.html module=mod slug="what-is-software" anchor="where" label="第一幕講過的伺服器" %}，就是正式環境住的地方。訪客按下送出，是那台伺服器在照規則判斷。所以要讓訪客看到週日，得把改好的程式放到那台伺服器上，讓它換成新版本來跑。</p>
     </div>
+    <figure class="fz-dg" data-dg aria-label="流程圖：截止日改成週日的新版本，從開發環境部署到測試環境，再部署到正式環境，部署到正式環境就是上線；訪客重新打開報名頁，看到截止日週日。編號對應下面四步。">
+      <figcaption class="fz-dg__cap">同一個「週日」，要部署兩次才到得了訪客眼前<small>圖上的編號，對應下面四步</small></figcaption>
+      <div class="fz-row fz-row--lab">
+        <div class="fz-n fz-n--plain">
+          <p class="fz-n__h"><i class="bi bi-pencil-square" aria-hidden="true"></i><b>開發環境<small>只有你看得到</small></b></p>
+          <p class="fz-step"><i class="fz-no">1</i>史旺姬改好，存成新版本</p>
+          <p class="fz-sp-tag">截止日：週日</p>
+        </div>
+        <div class="fz-n fz-n--plain" data-a="部署">
+          <p class="fz-n__h"><i class="bi bi-shield-check" aria-hidden="true"></i><b>測試環境<small>不對外</small></b></p>
+          <p class="fz-step"><i class="fz-no">2</i>團隊的人打開看看、試報名一次</p>
+          <p class="fz-sp-tag">截止日：週日</p>
+        </div>
+        <div class="fz-n fz-n--plain" data-a="部署＝上線">
+          <p class="fz-n__h"><i class="bi bi-globe" aria-hidden="true"></i><b>正式環境<small>訪客在用的伺服器</small></b></p>
+          <p class="fz-step"><i class="fz-no">3</i>新版本放上去，這一步就是上線</p>
+          <p class="fz-sp-tag">截止日：週日</p>
+        </div>
+        <div class="fz-n fz-n--ok" data-a="重新打開">
+          <p class="fz-n__h"><i class="bi bi-phone" aria-hidden="true"></i><b>訪客<small>傳截圖的朋友</small></b></p>
+          <p class="fz-step"><i class="fz-no">4</i>截止日變成週日，可以報名了</p>
+          <p class="fz-sp-tag">截止日：週日</p>
+        </div>
+      </div>
+    </figure>
     <ol class="fz-flow" aria-label="截止日從改好到訪客看見的四個步驟">
       <li><b>開發環境</b><span>史旺姬在自己電腦上把截止日改成週日，存成一個新版本（第三幕講的存檔點）。</span></li>
       <li><b>部署到測試環境</b><span>新版本先放到不對外的測試環境，團隊的人打開看看、試報名一次。</span></li>
@@ -145,12 +170,41 @@ chapter_css: true
       <p>以前很多團隊的上線方式，是準備一份操作文件，到了上線那天，由一個人照著文件一步一步做：把新的檔案複製到伺服器上、修改設定、把伺服器重新啟動。</p>
       <p>步驟本身不難。難的是每一步都靠人手，而人會累、會分心、會看錯行。常見的狀況有這幾種：</p>
     </div>
-    <ol class="ae-numlist">
-      <li><span><b>漏搬一個檔。</b>史旺姬改了截止日，也順手改了一個顯示用的檔案，上線時只複製了第一個。結果頁面一半新、一半舊。</span></li>
-      <li><span><b>設定寫錯。</b>測試環境和正式環境的設定不一樣，例如通知信要從哪個信箱寄出。手動改的時候抄錯一個字，信就寄不出去。</span></li>
-      <li><span><b>每個人做法不一樣。</b>甲習慣先重新啟動再複製，乙習慣反過來。同一份文件，兩個人做出兩種結果。</span></li>
-      <li><span><b>出事時分不清原因。</b>上線後報名失敗，到底是程式寫錯了，還是哪一步漏做了？沒有人記得自己剛才每一步做了什麼。</span></li>
-    </ol>
+    <figure class="fz-dg" data-dg aria-label="出事點標註圖：操作文件有三步，複製檔案、修改設定、重新啟動伺服器。第一步可能漏搬一個檔，頁面一半新一半舊；第二步可能設定抄錯，信寄不出去；甲和乙複製與重新啟動的順序相反，做出兩種結果；上線後報名失敗，分不清是程式寫錯還是哪一步漏做。">
+      <figcaption class="fz-dg__cap">步驟不難，出事的是人手搬的那幾個地方<small>操作文件上的三步，和四個常見狀況各出在哪裡</small></figcaption>
+      <p class="fz-sp-doc"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>操作文件：上線那天，由一個人照著一步一步做</p>
+      <div class="fz-sp-man">
+        <div class="fz-n fz-n--plain fz-sp-st">
+          <p class="fz-n__h"><i class="bi bi-files" aria-hidden="true"></i><b>把新的檔案複製到伺服器上</b></p>
+        </div>
+        <div class="fz-n fz-n--bad fz-sp-pin">
+          <p class="fz-step"><i class="fz-no">1</i>漏搬一個檔</p>
+          <p>史旺姬改了截止日，也順手改了一個顯示用的檔案，上線時只複製了第一個。</p>
+          <p class="fz-sp-res">結果：頁面一半新、一半舊</p>
+        </div>
+        <div class="fz-n fz-n--plain fz-sp-st">
+          <p class="fz-n__h"><i class="bi bi-sliders" aria-hidden="true"></i><b>修改設定</b></p>
+        </div>
+        <div class="fz-n fz-n--bad fz-sp-pin">
+          <p class="fz-step"><i class="fz-no">2</i>設定寫錯</p>
+          <p>測試環境和正式環境的設定不一樣，例如通知信要從哪個信箱寄出。手動改的時候抄錯一個字。</p>
+          <p class="fz-sp-res">結果：信就寄不出去</p>
+        </div>
+        <div class="fz-n fz-n--plain fz-sp-st">
+          <p class="fz-n__h"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i><b>把伺服器重新啟動</b></p>
+        </div>
+        <div class="fz-n fz-n--bad fz-sp-pin">
+          <p class="fz-step"><i class="fz-no">3</i>每個人做法不一樣</p>
+          <p class="fz-sp-who"><b>甲</b>習慣先重新啟動，再複製</p>
+          <p class="fz-sp-who"><b>乙</b>習慣反過來：先複製，再重新啟動</p>
+          <p class="fz-sp-res">結果：同一份文件，兩個人做出兩種結果</p>
+        </div>
+      </div>
+      <div class="fz-n fz-n--bad fz-sp-after">
+        <p class="fz-step"><i class="fz-no">4</i>出事時分不清原因</p>
+        <p>上線後報名失敗，到底是<b>程式寫錯了</b>，還是<b>哪一步漏做了</b>？沒有人記得自己剛才每一步做了什麼。</p>
+      </div>
+    </figure>
     <div class="ae-widget ae-widget--flat ae-mt">
       <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：問題出在哪裡？</div>
       <details class="ae-reveal"><summary>測試環境試報名都沒問題，上線後通知信卻一封都沒寄出去。可能是什麼原因？</summary><div><b>很可能是正式環境的設定沒改好。</b>程式在測試環境跑得好好的，表示程式本身大概沒錯。兩邊不一樣的地方是設定，例如寄信用的帳號。手動上線時漏改或抄錯，就會出現這種「測試沒事、上線才壞」的情況。</div></details>
@@ -171,16 +225,40 @@ chapter_css: true
       <p>到這裡可以把三幕串起來：提交 → 給人審查 → 合併回主線 → 建置 → 跑測試 → 部署到測試環境 → 人確認 → 部署到正式環境。前三步是第三幕講的，後五步就是管線的關卡。</p>
       <p>史旺姬把截止日改成週日，存好、給人看過、合併回主線之後，接下來會依序經過這五關：</p>
     </div>
-    <ol class="fz-gates" aria-label="部署管線的五道關卡">
-      <li><b>建置</b><span>把程式碼組裝成可以實際執行的成品（第四幕講過）。組不起來就停。</span></li>
-      <li><b>跑測試</b><span>自動測試整套重跑一次：第 31 個人還擋得住嗎？同一個信箱還報不了兩次嗎？</span></li>
-      <li><b>部署到測試環境</b><span>把成品放到不對外的測試環境，讓它真的跑起來。</span></li>
-      <li class="is-human"><b>人確認</b><span>團隊的人在測試環境打開報名頁，看截止日是不是週日、試報名一次。</span></li>
-      <li><b>部署到正式環境</b><span>確認沒問題，用同樣的方式放上訪客在用的伺服器。</span></li>
-    </ol>
-    <p class="fz-gates__stop"><b>任何一關沒過就停。</b>例如這次修改不小心讓第 31 個人也報得進去，第二關的測試就會失敗，新版本根本走不到訪客那裡。</p>
+    <figure class="fz-dg" data-dg aria-label="八步流程圖：前三步是第三幕講的提交、給人審查、合併回主線；後五步是部署管線的關卡：建置、跑測試、部署到測試環境、人確認、部署到正式環境。任何一關沒過就停，例如第 31 個人也報得進去，第二關的測試就會失敗，新版本走不到訪客那裡。">
+      <figcaption class="fz-dg__cap">八步串成一條路，哪一關沒過就停在那裡<small>前三步是第三幕講的，後五步就是管線的關卡</small></figcaption>
+      <div class="fz-zone" data-z="前三步：第三幕講的">
+        <div class="fz-row">
+          <div class="fz-n fz-n--plain"><p class="fz-n__h"><i class="bi bi-save" aria-hidden="true"></i><b>提交<small>存好</small></b></p></div>
+          <div class="fz-n fz-n--plain"><p class="fz-n__h"><i class="bi bi-people" aria-hidden="true"></i><b>給人審查<small>給人看過</small></b></p></div>
+          <div class="fz-n fz-n--plain"><p class="fz-n__h"><i class="bi bi-intersect" aria-hidden="true"></i><b>合併回主線</b></p></div>
+        </div>
+      </div>
+      <p class="fz-sp-down">接下來依序經過這五關</p>
+      <div class="fz-zone" data-z="後五步：部署管線的關卡">
+        <div class="fz-sp-gates">
+          <div class="fz-n fz-n--plain"><p class="fz-sp-gno">第 1 關</p><p class="fz-n__h"><i class="bi bi-hammer" aria-hidden="true"></i><b>建置</b></p><span>把程式碼組裝成可以實際執行的成品（第四幕講過）。組不起來就停。</span></div>
+          <div class="fz-n fz-n--plain"><p class="fz-sp-gno">第 2 關</p><p class="fz-n__h"><i class="bi bi-clipboard-check" aria-hidden="true"></i><b>跑測試</b></p><span>自動測試整套重跑一次：第 31 個人還擋得住嗎？同一個信箱還報不了兩次嗎？</span></div>
+          <div class="fz-n fz-n--bad fz-sp-stop"><p class="fz-step"><i class="bi bi-x-octagon" aria-hidden="true"></i>任何一關沒過就停</p><span>例如這次修改不小心讓第 31 個人也報得進去，第二關的測試就會失敗，新版本根本走不到訪客那裡。</span></div>
+          <div class="fz-n fz-n--plain"><p class="fz-sp-gno">第 3 關</p><p class="fz-n__h"><i class="bi bi-shield-check" aria-hidden="true"></i><b>部署到測試環境</b></p><span>把成品放到不對外的測試環境，讓它真的跑起來。</span></div>
+          <div class="fz-n" data-c="navy"><p class="fz-sp-gno">第 4 關・由人來做</p><p class="fz-n__h"><i class="bi bi-person-check" aria-hidden="true"></i><b>人確認</b></p><span>團隊的人在測試環境打開報名頁，看截止日是不是週日、試報名一次。</span></div>
+          <div class="fz-n fz-n--plain"><p class="fz-sp-gno">第 5 關</p><p class="fz-n__h"><i class="bi bi-globe" aria-hidden="true"></i><b>部署到正式環境</b></p><span>確認沒問題，用同樣的方式放上訪客在用的伺服器。</span></div>
+        </div>
+      </div>
+    </figure>
     <div class="ae-prose ae-mt">
-      <p>這樣做的好處，正好對應上一節的四個狀況。機器每次都搬一樣的檔案，不會漏；設定寫在固定的地方，不用每次手抄；不管誰按下開始，走的都是同一條路；每一關做了什麼都有紀錄，出事時一查就知道停在哪裡。</p>
+      <p>這樣做的好處，正好對應上一節的四個狀況：</p>
+    </div>
+    <figure class="fz-dg" data-dg aria-label="對照圖：上一節的四個狀況，交給管線之後各自解決。漏搬一個檔，機器每次都搬一樣的檔案；設定寫錯，設定寫在固定的地方；每個人做法不一樣，不管誰按下開始都走同一條路；出事時分不清原因，每一關做了什麼都有紀錄。">
+      <figcaption class="fz-dg__cap">上一節的四個狀況，交給管線之後，各有對應的解法<small>編號對應上一節的出事點</small></figcaption>
+      <div class="fz-sp-fix">
+        <div><p class="fz-sp-was"><i class="fz-no">1</i>漏搬一個檔</p><p class="fz-sp-now"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>機器每次都搬一樣的檔案，不會漏</p></div>
+        <div><p class="fz-sp-was"><i class="fz-no">2</i>設定寫錯</p><p class="fz-sp-now"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>設定寫在固定的地方，不用每次手抄</p></div>
+        <div><p class="fz-sp-was"><i class="fz-no">3</i>每個人做法不一樣</p><p class="fz-sp-now"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>不管誰按下開始，走的都是同一條路</p></div>
+        <div><p class="fz-sp-was"><i class="fz-no">4</i>出事時分不清原因</p><p class="fz-sp-now"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>每一關做了什麼都有紀錄，出事時一查就知道停在哪裡</p></div>
+      </div>
+    </figure>
+    <div class="ae-prose ae-mt">
       <p>注意第四關是「人確認」。自動化把重複、容易出錯的部分交給機器，人留下來，專心做機器做不到的判斷。</p>
       <p>每一關在做什麼、為什麼要這樣排，<a href="{{ '/education/software-engineering/deployment-pipeline/' | relative_url }}">部署管線的圖解頁</a>那一站有寫。</p>
     </div>
@@ -231,7 +309,25 @@ chapter_css: true
       <p>就算有部署管線，還是可能有漏網之魚。假設某次上線之後，主辦人打電話來：「現在有人說按了送出，畫面整個空白。」這時候第一件事該做什麼？</p>
       <p>答案是<b>退回上一版</b>：把正式環境換回上一個沒問題的版本。第三幕講過，每改好一段就存一個存檔點，{% include ai-learn/chref.html module=mod slug="writing-code" label="第三幕的存檔點" %}在這裡派上用場。上一版就是一個現成的存檔點，換回去之後，訪客很快又能正常報名。退回的是程式；出事那段時間已經記下的報名資料不會跟著消失，要另外檢查。</p>
     </div>
-    <div class="ae-grid ae-grid--start" style="--cols:2">
+    <figure class="fz-dg" data-dg aria-label="版本圖：上一版是沒問題的版本，也是現成的存檔點；上線新版本之後，按了送出畫面整個空白。先把正式環境退回上一版，訪客很快又能正常報名。退回的是程式，出事那段時間已經記下的報名資料不會跟著消失，要另外檢查。">
+      <figcaption class="fz-dg__cap">新版本出事，先換回上一個存檔點，訪客很快又能報名</figcaption>
+      <div class="fz-sp-back">
+        <div class="fz-n fz-n--ok">
+          <p class="fz-n__h"><i class="bi bi-save" aria-hidden="true"></i><b>上一版<small>沒問題的版本・現成的存檔點</small></b></p>
+          <p>換回去之後，訪客很快又能正常報名</p>
+        </div>
+        <div class="fz-sp-back__mid">
+          <p class="fz-ar">上線新版本</p>
+          <p class="fz-ar fz-ar--l"><span><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> 第一件事：退回上一版</span></p>
+        </div>
+        <div class="fz-n fz-n--bad">
+          <p class="fz-n__h"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><b>新版本<small>漏網之魚</small></b></p>
+          <p>主辦人來電：「現在有人說按了送出，畫面整個空白。」</p>
+        </div>
+      </div>
+      <p class="fz-dg__note"><b>退回的是程式；</b>出事那段時間已經記下的報名資料不會跟著消失，要另外檢查。</p>
+    </figure>
+    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
       <div class="ae-yn" data-c="history"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>先恢復，再找原因</h3><p>先退回上一版，讓報名恢復正常。訪客能報名了，大家再冷靜下來，看這次修改到底哪裡出了問題。</p></div></div>
       <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>邊壞邊修</h3><p>讓正式環境繼續壞著，一群人急著找是哪一行寫錯。找的這段時間，每一位想報名的人都卡在空白畫面，名額可能就這樣流失。</p></div></div>
     </div>
@@ -252,15 +348,45 @@ chapter_css: true
     <div class="ae-prose">
       <p>最後一個習慣，和「多久上線一次」有關。比較下面兩種做法：</p>
     </div>
+    <figure class="fz-dg" data-dg aria-label="對照圖：一次改一件小事就上線，這次只有截止日改成週日，出事時馬上知道是它，退回也只少這一個改動；累積一個月才一起上線，截止日、按鈕文字、通知信內容、名額規則等幾十個改動一起上，出事要一個一個找，一退就全部退掉，週日的截止日可能要等到月底才看得到。">
+      <figcaption class="fz-dg__cap">同樣出一次事：一件改動一眼就找到，幾十件綁在一起就得一個一個翻</figcaption>
+      <div class="fz-sp-lanes">
+        <p class="fz-sp-lane__name"><i class="bi bi-bullseye" aria-hidden="true"></i>一次改一件小事就上線</p>
+        <div class="fz-row fz-row--lab">
+          <div class="fz-n fz-n--plain">
+            <p class="fz-n__h"><i class="bi bi-pencil-square" aria-hidden="true"></i><b>這次改了什麼<small>只有一件事</small></b></p>
+            <ul class="fz-chips"><li>截止日改成週日</li></ul>
+          </div>
+          <div class="fz-n fz-n--ok" data-a="改好、檢查過就上線">
+            <p class="fz-n__h"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><b>如果出事</b></p>
+            <p>只改了一件事，馬上知道是它造成的。</p>
+            <p>退得乾淨，只少了這一個改動。</p>
+          </div>
+        </div>
+        <p class="fz-sp-lane__name"><i class="bi bi-calendar-month" aria-hidden="true"></i>累積一個月才一起上線</p>
+        <div class="fz-row fz-row--lab">
+          <div class="fz-n fz-n--plain">
+            <p class="fz-n__h"><i class="bi bi-box-seam" aria-hidden="true"></i><b>這次改了什麼<small>幾十個改動一起上</small></b></p>
+            <ul class="fz-chips"><li>截止日</li><li>按鈕文字</li><li>通知信內容</li><li>名額規則</li><li>……</li></ul>
+          </div>
+          <div class="fz-n fz-n--bad" data-a="等到月底一起上線">
+            <p class="fz-n__h"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><b>如果出事</b></p>
+            <p>要從幾十個改動裡，一個一個找是哪一個。</p>
+            <p>一退就把其他幾十個沒問題的改動也一起退掉。</p>
+          </div>
+        </div>
+      </div>
+      <p class="fz-dg__note">訪客等多久：一件一件上，週日的截止日改好、檢查過就能送到；累積起來上，可能要等到月底才看得到。</p>
+    </figure>
     <p class="edu-table-hint">表格可以左右滑動。</p>
     <div class="edu-table-wrap">
-      <table class="edu-table">
+      <table class="edu-table fz-stack">
         <thead><tr><th scope="col"></th><th scope="col">一次改一件小事就上線</th><th scope="col">累積一個月才一起上線</th></tr></thead>
         <tbody>
-          <tr><td><b>這次上線改了什麼</b></td><td>只有「截止日改成週日」一件事。</td><td>截止日、按鈕文字、通知信內容、名額規則……幾十個改動一起上。</td></tr>
-          <tr><td><b>出事時找原因</b></td><td>只改了一件事，馬上知道是它造成的。</td><td>要從幾十個改動裡，一個一個找是哪一個。</td></tr>
-          <tr><td><b>退回上一版</b></td><td>退得乾淨，只少了這一個改動。</td><td>一退就把其他幾十個沒問題的改動也一起退掉。</td></tr>
-          <tr><td><b>訪客等多久</b></td><td>改好、檢查過就能送到。</td><td>週日的截止日，可能要等到月底才看得到。</td></tr>
+          <tr><td><b>這次上線改了什麼</b></td><td data-th="一次改一件小事就上線">只有「截止日改成週日」一件事。</td><td data-th="累積一個月才一起上線">截止日、按鈕文字、通知信內容、名額規則……幾十個改動一起上。</td></tr>
+          <tr><td><b>出事時找原因</b></td><td data-th="一次改一件小事就上線">只改了一件事，馬上知道是它造成的。</td><td data-th="累積一個月才一起上線">要從幾十個改動裡，一個一個找是哪一個。</td></tr>
+          <tr><td><b>退回上一版</b></td><td data-th="一次改一件小事就上線">退得乾淨，只少了這一個改動。</td><td data-th="累積一個月才一起上線">一退就把其他幾十個沒問題的改動也一起退掉。</td></tr>
+          <tr><td><b>訪客等多久</b></td><td data-th="一次改一件小事就上線">改好、檢查過就能送到。</td><td data-th="累積一個月才一起上線">週日的截止日，可能要等到月底才看得到。</td></tr>
         </tbody>
       </table>
     </div>

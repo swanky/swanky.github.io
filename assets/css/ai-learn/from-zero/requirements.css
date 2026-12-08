@@ -1,38 +1,122 @@
 @import url("shared.css");
 
-/* 第二幕：主辦人以為講完了／實際上要回答的 */
-.fz-gap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 14px; margin-top: 1.4rem; }
-.fz-gap__said, .fz-gap__ask { margin: 0; padding: 1.1rem 1.2rem 1.25rem; border-radius: 14px; }
-.fz-gap__said { display: grid; align-content: start; gap: .6rem; background: #1c1a17; color: #fffdf9; }
-.fz-gap__ask { border: 2px solid #1c1a17; background: #fffdf9; }
-.fz-gap__cap { display: block; font-size: .82rem; font-weight: 700; letter-spacing: .08em; }
-.fz-gap__said .fz-gap__cap { color: #e5a300; }
-.fz-gap__ask .fz-gap__cap { color: #8a5d00; }
-.fz-gap__quote { font-size: 1.45rem; font-weight: 800; line-height: 1.5; }
-.fz-gap__note { font-size: .9rem; line-height: 1.7; color: rgba(255, 253, 249, .75); }
-.fz-gap__ask ol { margin: .6rem 0 0; padding-left: 1.4em; display: grid; gap: .45rem; }
-.fz-gap__ask li { line-height: 1.7; color: #1c1a17; }
-
-/* 越晚發現，要拆掉的越多 */
-.fz-cost { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: 8px; }
+/* 越晚發現，要拆掉的越多（第三段是出事的那一段，用紅） */
+.fz-cost { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .fz-cost li { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 6px 14px; align-items: center; }
 .fz-cost b { font-size: .95rem; color: #1c1a17; }
-.fz-cost span { display: block; padding: .55rem .75rem; border-left: 6px solid #e5a300; background: rgba(229, 163, 0, .12); line-height: 1.65; color: #1c1a17; }
+.fz-cost span { display: block; padding: .55rem .75rem; border-left: 6px solid #1c1a17; background: #f3efe7; line-height: 1.65; color: #1c1a17; }
 .fz-cost li:nth-child(1) span { width: 55%; }
 .fz-cost li:nth-child(2) span { width: 78%; }
-.fz-cost li:nth-child(3) span { width: 100%; border-left-color: #8a5d00; background: rgba(229, 163, 0, .24); }
+.fz-cost li:nth-child(3) span { width: 100%; border-left-color: #8c2415; background: #fbe9e6; color: #8c2415; font-weight: 700; }
+.fz-rq-late { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: .9rem; align-items: stretch; }
+.fz-rq-late__ar { position: relative; display: grid; justify-items: center; margin: 0; padding-bottom: 12px; }
+.fz-rq-late__ar::before { content: ""; position: absolute; top: 0; bottom: 10px; left: 50%; margin-left: -1.5px; border-left: 3px solid #1c1a17; }
+.fz-rq-late__ar::after { content: ""; position: absolute; bottom: 0; left: 50%; margin-left: -7px; border: 7px solid transparent; border-top: 11px solid #1c1a17; border-bottom: 0; }
+.fz-rq-late__ar span { position: relative; z-index: 1; align-self: center; padding: .3rem 0; background: #fff; writing-mode: vertical-rl; font-size: .86rem; font-weight: 800; letter-spacing: .12em; color: #1c1a17; }
+
+/* 一對多：七個字拉出六個問題 */
+.fz-rq-fan { display: grid; grid-template-columns: minmax(0, .9fr) 8rem minmax(0, 1.9fr); gap: 1rem; align-items: center; }
+.fz-rq-fan__said { display: grid; gap: .6rem; padding: 1.1rem 1.2rem 1.25rem; border-radius: 14px; background: #1c1a17; color: #fffdf9; }
+.fz-rq-fan__cap { font-size: .82rem; font-weight: 700; letter-spacing: .08em; color: rgba(255, 253, 249, .72); }
+.fz-rq-fan__quote { font-size: 1.4rem; font-weight: 800; line-height: 1.5; }
+.fz-rq-fan__note { font-size: .9rem; line-height: 1.7; color: rgba(255, 253, 249, .75); }
+.fz-rq-fan__qs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.fz-rq-fan__qs li { display: grid; grid-template-columns: 2.3rem minmax(0, 1fr); gap: .6rem; align-items: start; padding: .7rem .8rem; border: 2px solid #1c1a17; border-radius: 12px; background: #fffdf9; }
+.fz-rq-fan__qs li > .bi { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 2px solid #1c1a17; font-size: 1.05rem; color: #1c1a17; }
+.fz-rq-fan__qs li > span { font-size: .93rem; line-height: 1.65; color: #1c1a17; }
+.fz-rq-fan__qs .fz-no { width: 1.45rem; height: 1.45rem; font-size: .78rem; margin-right: .3rem; }
+
+/* 數線圖：第幾個來報名的人，界線在第 30 與第 31 之間 */
+.fz-rq-nl { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.5fr) 2.6rem minmax(0, 1.15fr); gap: .9rem .8rem; align-items: stretch; }
+.fz-rq-nl__axis { min-width: 0; }
+.fz-rq-nl__axis--in { grid-column: 1 / 3; grid-row: 1; }
+.fz-rq-nl__axis--out { grid-column: 4; grid-row: 1; }
+.fz-rq-nl__a { grid-column: 1; grid-row: 2; }
+.fz-rq-nl__b { grid-column: 2; grid-row: 2; }
+.fz-rq-nl__c1 { grid-column: 2; grid-row: 3; }
+.fz-rq-nl__cut { grid-column: 3; grid-row: 1 / 4; }
+.fz-rq-nl__d { grid-column: 4; grid-row: 2; }
+.fz-rq-nl__c2 { grid-column: 4; grid-row: 3; }
+.fz-rq-nl__side { height: 1.6rem; margin: 0 0 .4rem !important; font-size: .86rem; font-weight: 800; letter-spacing: .08em; line-height: 1.6rem; color: #1c1a17; }
+.fz-rq-nl__axis--out .fz-rq-nl__side { text-align: center; color: #5f5b53; }
+.fz-rq-nl__ticks { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.fz-rq-nl__ticks::before { content: ""; position: absolute; left: 0; right: -2.1rem; top: 1.3rem; margin-top: -1.5px; border-top: 3px solid #1c1a17; }
+.fz-rq-nl__axis--in .fz-rq-nl__ticks::before { left: 12.5%; }
+.fz-rq-nl__axis--out .fz-rq-nl__ticks::before { left: -2.1rem; right: 50%; border-top-style: dashed; }
+.fz-rq-nl__ticks li { position: relative; display: grid; justify-items: center; gap: .35rem; }
+.fz-rq-nl__ticks b { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #1c1a17; color: #fffdf9; font-size: 1.05rem; font-weight: 800; }
+.fz-rq-nl__axis--out .fz-rq-nl__ticks b { border: 3px dashed #1c1a17; background: #fff; color: #1c1a17; }
+.fz-rq-nl__ticks span { font-size: .8rem; font-weight: 700; color: #5f5b53; }
+.fz-rq-nl__cut { position: relative; display: grid; justify-items: center; align-content: start; }
+.fz-rq-nl__cut::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; margin-left: -2.5px; border-left: 5px solid #1c1a17; border-radius: 3px; }
+.fz-rq-nl__cut span { position: relative; z-index: 1; padding: .15rem .35rem; border-radius: 6px; background: #1c1a17; color: #fffdf9; font-size: .8rem; font-weight: 800; line-height: 1.3rem; white-space: nowrap; }
+.fz-rq-nl .fz-n { height: 100%; gap: .5rem; }
+.fz-rq-nl__d .fz-n, .fz-rq-nl__c2 .fz-n { background: #f3efe7; }
+.fz-rq-tag { justify-self: start; padding: .05rem .55rem; border: 1.5px solid #1c1a17; border-radius: 999px; background: #fff; font-size: .76rem !important; font-weight: 800; color: #1c1a17 !important; }
+.fz-rq-nl__case { font-weight: 800; color: #1c1a17 !important; }
+.fz-rq-res { display: inline-block; margin-right: .45rem; padding: .05rem .55rem; border-radius: 6px; background: #1c1a17; color: #fffdf9; font-size: .86rem; font-weight: 800; }
+.fz-rq-res--ok { background: #e7f3ea; color: #1d5a2e; }
+.fz-rq-nl__off { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: 1.4rem; }
+
+/* 一條驗收條件的解剖 */
+.fz-rq-cut2 { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .8rem; align-items: stretch; }
+.fz-rq-part { display: grid; align-content: start; gap: .5rem; padding: 1rem 1.1rem; border: 2px solid var(--c-ink, #1c1a17); border-radius: 12px; background: var(--c-soft, #fffdf9); }
+.fz-rq-part__lab { display: flex; align-items: center; gap: .4rem; font-size: .84rem; font-weight: 800; letter-spacing: .06em; color: var(--c-ink, #1c1a17); }
+.fz-rq-part b { font-size: 1.15rem; line-height: 1.55; color: #1c1a17; }
+.fz-rq-part--dark { background: #1c1a17; }
+.fz-rq-part--dark .fz-rq-part__lab { color: rgba(255, 253, 249, .75); }
+.fz-rq-part--dark b { color: #fffdf9; }
+.fz-rq-plus { align-self: center; font-size: 1.8rem; font-weight: 800; color: #1c1a17; }
+.fz-rq-how { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; margin-top: 1.1rem; }
+.fz-rq-how .fz-ar { flex: 0 1 20rem; }
+.fz-rq-yn { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; }
+.fz-rq-yn li { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .8rem; border: 2px solid #1c1a17; border-radius: 999px; background: #fff; font-weight: 800; color: #1c1a17; }
+.fz-rq-yn li::before { content: ""; width: .95rem; height: .95rem; border: 2px solid currentColor; border-radius: 3px; }
+.fz-rq-yn li.is-no { border-style: dashed; border-color: #8c2415; background: #fbe9e6; color: #8c2415; text-decoration: line-through; }
+.fz-rq-yn li.is-no::before { display: none; }
+
+/* 點交清單：九條，每條旁邊是空的是／否格 */
+.fz-rq-check { list-style: none; margin: 0; padding: 0; counter-reset: rqc; }
+.fz-rq-check li { counter-increment: rqc; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto; gap: .4rem .8rem; align-items: center; padding: .6rem 0; border-top: 1px dashed rgba(66, 52, 32, .3); line-height: 1.65; color: #1c1a17; }
+.fz-rq-check li:first-child { border-top: 0; }
+.fz-rq-check li::before { content: counter(rqc); display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #1c1a17; color: #fffdf9; font-weight: 800; font-size: .86rem; }
+.fz-rq-check__yn { display: flex; gap: .7rem; }
+.fz-rq-check__yn i { display: inline-flex; align-items: center; gap: .3rem; font-style: normal; font-size: .86rem; font-weight: 700; color: #5f5b53; }
+.fz-rq-check__yn i::before { content: ""; width: 1.05rem; height: 1.05rem; border: 2px solid #1c1a17; border-radius: 3px; background: #fff; }
+
+/* 範圍圖：框內做、框外不做 */
+.fz-rq-scope { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 2.25fr); gap: 1.2rem; align-items: stretch; }
+.fz-rq-scope__in { display: grid; align-content: center; justify-items: center; gap: .5rem; padding: 1.2rem; border: 3px solid #1c1a17; border-radius: 14px; background: #fffdf9; text-align: center; }
+.fz-rq-scope__lab { font-size: .82rem; font-weight: 800; letter-spacing: .06em; color: #5f5b53; }
+.fz-rq-scope__big { display: flex; align-items: center; gap: .45rem; font-size: 1.35rem; font-weight: 800; color: #1c1a17; }
+.fz-rq-scope__out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.fz-rq-scope__out .fz-n { background: #fff; }
 
 /* 一頁紙 */
 .fz-sheet { max-width: 640px; margin: 1.4rem auto 0; padding: 1.3rem 1.4rem 1.5rem; border: 2px solid #1c1a17; border-radius: 6px; background: #fffdf9; box-shadow: 8px 8px 0 rgba(28, 26, 23, .12); }
 .fz-sheet__title { margin: 0 0 .9rem; font-weight: 800; font-size: 1.15rem; color: #1c1a17; }
 .fz-sheet__part { margin: 0; padding: .7rem 0; border-top: 1px solid rgba(66, 52, 32, .2); }
-.fz-sheet__part b { display: block; margin-bottom: .25rem; font-size: .9rem; color: #8a5d00; }
+.fz-sheet__part b { display: block; margin-bottom: .25rem; font-size: .9rem; color: #1c1a17; }
 .fz-sheet__part span { display: block; line-height: 1.75; color: #1c1a17; }
+.fz-dg .fz-sheet { margin-top: 0; box-shadow: 6px 6px 0 rgba(28, 26, 23, .1); }
+.fz-rq-nod { margin-top: 1.6rem; }
+.fz-rq-nod .fz-n { align-content: center; }
 
-@media (max-width: 760px) {
-  .fz-gap { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 860px) {
   .fz-cost li { grid-template-columns: minmax(0, 1fr); }
   .fz-cost li span { width: 100% !important; }
+  .fz-rq-fan, .fz-rq-fan__qs, .fz-rq-cut2, .fz-rq-scope, .fz-rq-scope__out, .fz-rq-nl__off { grid-template-columns: minmax(0, 1fr); }
+  .fz-rq-plus { justify-self: center; line-height: 1; }
+  .fz-rq-how { flex-direction: column; align-items: flex-start; }
+  .fz-rq-how .fz-ar { flex: none; }
+  .fz-rq-check li { grid-template-columns: 2.2rem minmax(0, 1fr); }
+  .fz-rq-check__yn { grid-column: 2; }
+  /* 數線圖改單欄：還收那一側在上，界線改成橫線，不收那一側在下 */
+  .fz-rq-nl { grid-template-columns: minmax(0, 1fr); }
+  .fz-rq-nl > * { grid-column: 1 !important; grid-row: auto !important; }
+  .fz-rq-nl__cut { min-height: 2.2rem; align-content: center; }
+  .fz-rq-nl__cut::before { top: 50%; bottom: auto; left: 0; right: 0; margin: -2.5px 0 0; border-left: 0; border-top: 5px solid #1c1a17; }
+  .fz-rq-nl__ticks::before { right: 0; }
+  .fz-rq-nl__axis--in .fz-rq-nl__ticks::before { right: 12.5%; }
+  .fz-rq-nl__axis--out .fz-rq-nl__ticks::before { display: none; }
 }
-
-.fz-gap__said { display: grid; align-content: center; }

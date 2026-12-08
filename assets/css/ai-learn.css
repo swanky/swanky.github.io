@@ -659,10 +659,11 @@ a.ae-chapter-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px r
 /* 三段訓練：桌機三段並列（分頁只給手機） */
 @media (min-width: 992px) {
   .ae-tabs--wide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2rem; row-gap: 1rem; }
-  .ae-tabs--wide [role="tablist"] { display: contents; }
-  .ae-tabs--wide [role="tab"] { cursor: default; background: var(--ae-llm-ink); color: #fff; }
-  .ae-tabs--wide [role="tab"] .bi { color: #fff; }
-  .ae-tabs--wide [role="tabpanel"], .ae-tabs--wide [role="tabpanel"][hidden] { display: flex !important; flex-direction: column-reverse; justify-content: flex-end; gap: 1rem; grid-row: 2; }
+  /* 桌機時腳本會把 role 拿掉（三段並列不是分頁），所以選擇器要同時認 data 屬性 */
+  .ae-tabs--wide [role="tablist"], .ae-tabs--wide [data-ae-tablist] { display: contents; }
+  .ae-tabs--wide [role="tab"], .ae-tabs--wide [data-ae-tab] { cursor: default; background: var(--ae-llm-ink); color: #fff; opacity: 1; }
+  .ae-tabs--wide [role="tab"] .bi, .ae-tabs--wide [data-ae-tab] .bi { color: #fff; }
+  .ae-tabs--wide [role="tabpanel"], .ae-tabs--wide [role="tabpanel"][hidden], .ae-tabs--wide [data-ae-panel], .ae-tabs--wide [data-ae-panel][hidden] { display: flex !important; flex-direction: column-reverse; justify-content: flex-end; gap: 1rem; grid-row: 2; }
   .ae-tabs--wide .ae-dg__title { grid-column: 1 / -1; }
 }
 

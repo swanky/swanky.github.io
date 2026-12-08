@@ -20,7 +20,7 @@ breadcrumbs:
 ---
 {% assign diagrams = site.data.se_learn.diagrams | where: "status", "published" %}
 {% assign tl = site.data.se_timeline %}
-<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261208-1">
+<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261209-1">
 {% assign ax = tl.axis %}
 {% assign allnodes = tl.acts[0].nodes | concat: tl.acts[1].nodes %}
 <main id="main" class="education-page se-tl">
@@ -84,6 +84,7 @@ breadcrumbs:
             <p><span>這一站，要解決的是</span>{{ n.stuck }}</p>
             {% assign haspast = false %}{% for c in ax.cells %}{% assign cs = c.n | append: "" %}{% if seen contains cs and n.cell != c.n %}{% assign haspast = true %}{% endif %}{% endfor %}<small class="tl-mini__key">{% if n.cell == 'all' %}<i class="is-all"></i>五格都卡，還沒有哪一格先解開{% elsif n.cell == 'none' %}<i class="is-none"></i>機器還沒進到這條軸{% else %}<i></i>這一站{% if haspast %}<i class="is-past"></i>前面走過的格{% endif %}{% endif %}</small>
           </div>
+          {% include se-learn/node-viz.html year=n.year %}
         </div>
         <div class="tl-node__body">
           <h3>{% include education/kt.html t=n.title %}</h3>
@@ -100,7 +101,7 @@ breadcrumbs:
         </div>
         {% if n.quote %}<blockquote class="tl-node__quote"><p lang="en">{{ n.quote.text }}</p>{% if n.quote.zh %}<p class="tl-node__quotezh">{{ n.quote.zh }}</p>{% endif %}<footer>{{ n.quote.by }}</footer></blockquote>{% endif %}
         {% if n.fig %}{% assign f = tl.figs[n.fig] %}{% assign dg = diagrams | where: "slug", n.diagram | first %}
-        <figure class="tl-fig tl-fig--{{ f.kind }}">
+        <figure class="tl-fig tl-fig--{{ f.kind }}" data-dg>
           <figcaption class="tl-fig__h">{{ f.title }}</figcaption>
           {% if f.kind == 'cols' %}
           <div class="tl-fig__cols">{% for c in f.cols %}<section><h4>{{ c.h }}</h4><p>{{ c.sub }}</p><ul>{% for it in c.items %}<li>{{ it }}</li>{% endfor %}</ul>{% if c.mark %}<p class="tl-fig__mark">{{ c.mark }}</p>{% endif %}</section>{% endfor %}</div>
@@ -130,7 +131,7 @@ breadcrumbs:
       </header>
       <ol class="ax-mini ax-mini--wide" aria-label="第一幕停過的格子">{% for c in ax.cells %}<li class="{% if tl.acts[0].gap_cell == c.n %}is-gap{% else %}is-past{% endif %}"><span>{{ c.short }}</span><b>{% for n in tl.acts[0].nodes %}{% if n.cell == c.n %}{{ n.year }}{% endif %}{% endfor %}{% if tl.acts[0].gap_cell == c.n %}沒人停過{% endif %}</b></li>{% endfor %}</ol>
       <p class="ax__note ax__note--ink">{{ ax.note }}</p>
-      <figure class="tl-shrink__chart">
+      <figure class="tl-shrink__chart" data-dg>
         <figcaption class="tl-fig__h">{{ tl.shrink.title }}<span>{{ tl.shrink.lead }}</span></figcaption>
         <ol>
           {% for s in tl.shrink.steps %}<li style="--w: {{ s.w }}%"><b>{{ s.t }}</b><div><i></i><span>{{ s.d }}</span></div></li>{% endfor %}
@@ -240,6 +241,8 @@ breadcrumbs:
   new IntersectionObserver(function(es){ var past=!es[0].isIntersecting; spy.classList.toggle('is-show', past); root.classList.toggle('tl-past-hero', past); },{rootMargin:'-80px 0px 0px 0px'}).observe(document.querySelector('.tl-hero'));
   var last=window.scrollY; window.addEventListener('scroll',function(){ var y=window.scrollY; if(Math.abs(y-last)<6) return; root.classList.toggle('tl-up', y<last); last=y; },{passive:true});
   set('1968');
+  var tk=document.querySelector('.tl-viz__tokens');
+  if(tk){ var arc=function(){ var a=tk.querySelector('.is-a'), b=tk.querySelector('.is-b'), i=tk.querySelector('i'); if(!a||!b||!i) return; var l=a.offsetLeft+a.offsetWidth/2, r=b.offsetLeft+b.offsetWidth/2; i.style.left=l+'px'; i.style.right=(tk.clientWidth-r)+'px'; }; arc(); window.addEventListener('resize',arc); if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(arc); } }
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){ root.classList.add('tl-anim'); var rv=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); rv.unobserve(e.target); } }); },{rootMargin:'0px 0px -12% 0px'}); [].forEach.call(document.querySelectorAll('.tl-node__when,.tl-node__body,.tl-node__quote,.tl-fig,.tl-reality__row,.ax-now li,.tl-lib__list li,.tl-posts li,.tl-next li,.tl-shrink__chart'),function(n){ rv.observe(n); }); }
 })();
 </script>
