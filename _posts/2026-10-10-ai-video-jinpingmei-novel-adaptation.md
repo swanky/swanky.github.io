@@ -116,7 +116,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-jinpingmei-novel-adaptation" data-type="image" href="{{ '/assets/img/ai-video/ai-video-jinpingmei-novel-adaptation-gates.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-jinpingmei-novel-adaptation-gates-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-jinpingmei-novel-adaptation-gates.svg' | relative_url }}" width="1200" height="750" alt="十道關卡依序是取材範圍、事件對照、劇本、聲音、分鏡畫面、全部圖片、粗剪、最終檢查、核准上片、覆盤；聲音比分鏡先鎖定；粗剪發現台詞錯就退回劇本關；機器檢查通過不等於人工核准">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-jinpingmei-novel-adaptation-gates.svg' | relative_url }}" width="1200" height="750" alt="十道關卡依序是取材範圍、事件對照、劇本、聲音、分鏡畫面、全部圖片、粗剪、最終檢查、核准上片、覆盤；聲音比分鏡先鎖定；粗剪發現台詞錯就退回劇本關；機器檢查通過不等於人工核准">
     </picture>
   </a>
   <figcaption>圖 2：十道關卡的順序，以及退回與核准的兩條規則 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -143,7 +143,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-jinpingmei-novel-adaptation" data-type="image" href="{{ '/assets/img/ai-video/ai-video-jinpingmei-novel-adaptation-canon-sheet.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-jinpingmei-novel-adaptation-canon-sheet-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-jinpingmei-novel-adaptation-canon-sheet.svg' | relative_url }}" width="1200" height="760" alt="第八集的取材清單：取材鎖在第四十回與第四十一回，列出六個關鍵事件逐一核對，並先寫好三條敏感內容的拍法">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-jinpingmei-novel-adaptation-canon-sheet.svg' | relative_url }}" width="1200" height="760" alt="第八集的取材清單：取材鎖在第四十回與第四十一回，列出六個關鍵事件逐一核對，並先寫好三條敏感內容的拍法">
     </picture>
   </a>
   <figcaption>圖 3：開工第一張紙：取材清單（以第八集為例） <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -169,7 +169,7 @@ AI 助手第一次補的旁白，寫成了一份解說稿。我沒讓它送出�
   <a class="portfolio-lightbox" data-gallery="ai-video-jinpingmei-novel-adaptation" data-type="image" href="{{ '/assets/img/ai-video/ai-video-jinpingmei-novel-adaptation-narration-v1-v2.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-jinpingmei-novel-adaptation-narration-v1-v2-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-jinpingmei-novel-adaptation-narration-v1-v2.svg' | relative_url }}" width="1200" height="750" alt="第八集從第一版約 4 分鐘、很多畫面沒有旁白，經過一份沒送出的解說稿，改成第二版 6 分 14 秒、14 段故事旁白、字幕標出說話者並拿掉配樂">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-jinpingmei-novel-adaptation-narration-v1-v2.svg' | relative_url }}" width="1200" height="750" alt="第八集從第一版約 4 分鐘、很多畫面沒有旁白，經過一份沒送出的解說稿，改成第二版 6 分 14 秒、14 段故事旁白、字幕標出說話者並拿掉配樂">
     </picture>
   </a>
   <figcaption>圖 4：第八集第一版到第二版，中間發生了什麼 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -200,7 +200,7 @@ AI 助手第一次補的旁白，寫成了一份解說稿。我沒讓它送出�
   <a class="portfolio-lightbox" data-gallery="ai-video-jinpingmei-novel-adaptation" data-type="image" href="{{ '/assets/img/ai-video/ai-video-jinpingmei-novel-adaptation-prompt-vs-actual.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-jinpingmei-novel-adaptation-prompt-vs-actual-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-jinpingmei-novel-adaptation-prompt-vs-actual.svg' | relative_url }}" width="1200" height="810" alt="提示詞要三顆木球，畫面只生出兩顆，紀錄照畫面寫實際兩顆；連戲檢查：包袱一開始用哪隻手提，後面出門的鏡頭也沿用同一隻手">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-jinpingmei-novel-adaptation-prompt-vs-actual.svg' | relative_url }}" width="1200" height="810" alt="提示詞要三顆木球，畫面只生出兩顆，紀錄照畫面寫實際兩顆；連戲檢查：包袱一開始用哪隻手提，後面出門的鏡頭也沿用同一隻手">
     </picture>
   </a>
   <figcaption>圖 5：照畫面寫紀錄，不照提示詞寫 <span class="ae-fig__zoom">點圖放大</span></figcaption>

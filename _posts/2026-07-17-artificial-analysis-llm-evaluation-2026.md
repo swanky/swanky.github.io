@@ -109,7 +109,7 @@ v4.1 分成四大類：
 | General | 18% | 知識正確率、避免幻覺與長文件整合 |
 
 <figure style="margin:2em auto;text-align:center;max-width:1100px;">
-  <img src="{{ '/assets/img/artificial-analysis-llm-evaluation-2026/aa-index-v41.svg' | relative_url }}" alt="Artificial Analysis Intelligence Index v4.1 權重圖：Agents 34%、Coding 24%、Scientific 24%、General 18%" style="width:100%;height:auto;border-radius:14px;">
+  <img width="1200" height="640" src="{{ '/assets/img/artificial-analysis-llm-evaluation-2026/aa-index-v41.svg' | relative_url }}" alt="Artificial Analysis Intelligence Index v4.1 權重圖：Agents 34%、Coding 24%、Scientific 24%、General 18%" style="width:100%;height:auto;border-radius:14px;">
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.7em;">圖一：Agent 任務已占最大權重，模型競爭正從回答問題轉向完成工作</figcaption>
 </figure>
 
@@ -140,7 +140,7 @@ v4.1 由九項評測組成：
 評估不是一條由低分走向高分的直線，而是一張逐層收斂的地圖。
 
 <figure style="margin:2em auto;text-align:center;max-width:1100px;">
-  <img src="{{ '/assets/img/artificial-analysis-llm-evaluation-2026/aa-evaluation-map.svg' | relative_url }}" alt="2026 LLM 評估地圖：從人類偏好、綜合能力、專項能力、營運品質到私有業務評估，最後形成模型、Provider、Harness 與 Routing 的部署決策" style="width:100%;height:auto;border-radius:14px;">
+  <img width="1200" height="820" loading="lazy" decoding="async" src="{{ '/assets/img/artificial-analysis-llm-evaluation-2026/aa-evaluation-map.svg' | relative_url }}" alt="2026 LLM 評估地圖：從人類偏好、綜合能力、專項能力、營運品質到私有業務評估，最後形成模型、Provider、Harness 與 Routing 的部署決策" style="width:100%;height:auto;border-radius:14px;">
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.7em;">圖二：越接近真正的部署決策，越不能只靠公開排行榜</figcaption>
 </figure>
 
@@ -180,7 +180,7 @@ Reasoning Model 讓「回應速度」變得更難描述。收到第一個 token�
 | Cost per Task | 每個評估任務的 token 成本 | 模型工作量與經濟性 | 不等於成功業務任務成本 |
 
 <figure style="margin:2em auto;text-align:center;max-width:1100px;">
-  <img src="{{ '/assets/img/artificial-analysis-llm-evaluation-2026/aa-latency-metrics.svg' | relative_url }}" alt="LLM 延遲指標圖：請求送出後依序經過排隊與首 token、答案前推理、正式答案輸出，最後才是完整任務時間；TTFT、TTFA、Output Speed 與 E2E Time 衡量不同階段" style="width:100%;height:auto;border-radius:14px;">
+  <img width="1200" height="650" loading="lazy" decoding="async" src="{{ '/assets/img/artificial-analysis-llm-evaluation-2026/aa-latency-metrics.svg' | relative_url }}" alt="LLM 延遲指標圖：請求送出後依序經過排隊與首 token、答案前推理、正式答案輸出，最後才是完整任務時間；TTFT、TTFA、Output Speed 與 E2E Time 衡量不同階段" style="width:100%;height:auto;border-radius:14px;">
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.7em;">圖三：每秒輸出速度只量到最後一段，不能代表完整體驗</figcaption>
 </figure>
 

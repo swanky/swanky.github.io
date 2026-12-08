@@ -134,7 +134,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-camera-language-prompt" data-type="image" href="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-shot-sizes.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-shot-sizes-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-shot-sizes.svg' | relative_url }}" width="1200" height="700" alt="同一個人的四種景別：建立鏡頭用寬景交代地點、中景腰部以上、中近景胸口以上、特寫最吃臉部一致性；攝影機離人越近，景別越緊。寫指令時英文術語加上看得到的範圍，例如 medium shot, waist up。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-shot-sizes.svg' | relative_url }}" width="1200" height="700" alt="同一個人的四種景別：建立鏡頭用寬景交代地點、中景腰部以上、中近景胸口以上、特寫最吃臉部一致性；攝影機離人越近，景別越緊。寫指令時英文術語加上看得到的範圍，例如 medium shot, waist up。">
     </picture>
   </a>
   <figcaption>圖 2：景別決定觀眾現在看到多少；攝影機離人越近，景別越緊。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -151,7 +151,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-camera-language-prompt" data-type="image" href="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-dolly-vs-zoom.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-dolly-vs-zoom-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-dolly-vs-zoom.svg' | relative_url }}" width="1200" height="720" alt="推軌與變焦對照：推軌是攝影機整台往前移，前景跑得比背景快；變焦是攝影機不動、整張畫面均勻放大。要推軌，指令要寫出前景、主體、背景三層。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-dolly-vs-zoom.svg' | relative_url }}" width="1200" height="720" alt="推軌與變焦對照：推軌是攝影機整台往前移，前景跑得比背景快；變焦是攝影機不動、整張畫面均勻放大。要推軌，指令要寫出前景、主體、背景三層。">
     </picture>
   </a>
   <figcaption>圖 3：推軌和變焦的差別，在背景有沒有「湧過來」。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -176,7 +176,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-camera-language-prompt" data-type="image" href="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-dialogue-split.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-dialogue-split-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-dialogue-split.svg' | relative_url }}" width="1200" height="740" alt="同一段兩人對話的兩種做法：把過肩、反打、反應塞進一句指令，常得到鏡頭裡偷切、人物瞬移；在分鏡階段拆成 A 過肩、B 過肩、反應鏡頭三格，分別生成再剪接。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-dialogue-split.svg' | relative_url }}" width="1200" height="740" alt="同一段兩人對話的兩種做法：把過肩、反打、反應塞進一句指令，常得到鏡頭裡偷切、人物瞬移；在分鏡階段拆成 A 過肩、B 過肩、反應鏡頭三格，分別生成再剪接。">
     </picture>
   </a>
   <figcaption>圖 4：兩人對話，拆成三格分鏡再剪，比塞進一句指令可靠。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -190,7 +190,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-camera-language-prompt" data-type="image" href="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-oner-route.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-oner-route-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-oner-route.svg' | relative_url }}" width="1200" height="780" alt="一鏡到底的路線：30 秒例子從雨夜街道經換景節拍到沙漠，再經換景節拍到太空站，指令寫成逐秒時間軸。路線至少寫從哪裡開始、經過哪個門口、在哪裡轉彎、誰從背景穿過、光線在哪裡變色，服裝與道具全程不變。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-oner-route.svg' | relative_url }}" width="1200" height="780" alt="一鏡到底的路線：30 秒例子從雨夜街道經換景節拍到沙漠，再經換景節拍到太空站，指令寫成逐秒時間軸。路線至少寫從哪裡開始、經過哪個門口、在哪裡轉彎、誰從背景穿過、光線在哪裡變色，服裝與道具全程不變。">
     </picture>
   </a>
   <figcaption>圖 5：一鏡到底要寫出整條路線；我的 30 秒例子，是把每一次換景排進逐秒時間軸。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -250,7 +250,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-camera-language-prompt" data-type="image" href="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-cheatsheet.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-cheatsheet-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-cheatsheet.svg' | relative_url }}" width="1200" height="954" alt="鏡頭語言速查卡：第一層的景別、運鏡、移焦、光線、框中框寫進指令，一鏡只給一個主要運鏡；第二層的過肩、反應鏡頭、交叉剪輯、蒙太奇、慢動作、一鏡到底、溶接、淡入淡出寫進分鏡表；第三層的類型、敘事技法與調色寫進全片風格，定一次每一鏡沿用。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-camera-language-prompt-cheatsheet.svg' | relative_url }}" width="1200" height="954" alt="鏡頭語言速查卡：第一層的景別、運鏡、移焦、光線、框中框寫進指令，一鏡只給一個主要運鏡；第二層的過肩、反應鏡頭、交叉剪輯、蒙太奇、慢動作、一鏡到底、溶接、淡入淡出寫進分鏡表；第三層的類型、敘事技法與調色寫進全片風格，定一次每一鏡沿用。">
     </picture>
   </a>
   <figcaption>圖 6：鏡頭語言速查卡，寫指令前對一下這個詞該放哪裡。 <span class="ae-fig__zoom">點圖放大</span></figcaption>

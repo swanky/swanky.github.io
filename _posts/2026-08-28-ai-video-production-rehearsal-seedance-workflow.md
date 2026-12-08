@@ -78,7 +78,7 @@ OpenRouter 的影片 API 本來就是非同步工作：先送出生成任務（j
 
 <figure style="margin:2em auto;text-align:center;max-width:1100px;">
   <a class="portfolio-lightbox" data-gallery="ai-video-rehearsal" href="{{ '/assets/img/ai-video-production-rehearsal/production-gates.svg' | relative_url }}">
-    <img src="{{ '/assets/img/ai-video-production-rehearsal/production-gates.svg' | relative_url }}" alt="AI 影片彩排流程：題目與角色圖先經低成本測試、分鏡與成本核准，再送付費生成；生成後逐鏡檢查品質、完成後製與交件驗證，不合格鏡頭回到最近的安全關卡" style="width:100%;height:auto;border-radius:14px;">
+    <img width="1200" height="720" src="{{ '/assets/img/ai-video-production-rehearsal/production-gates.svg' | relative_url }}" alt="AI 影片彩排流程：題目與角色圖先經低成本測試、分鏡與成本核准，再送付費生成；生成後逐鏡檢查品質、完成後製與交件驗證，不合格鏡頭回到最近的安全關卡" style="width:100%;height:auto;border-radius:14px;">
   </a>
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.7em;">圖一：生成不是終點。每個昂貴或無法回頭的步驟前，都要先設一個能停下來檢查、也能退回上一版的關卡。點圖可開啟原尺寸。</figcaption>
 </figure>
@@ -147,7 +147,7 @@ Seedance 2.5 的官方模型頁把它定位在長篇敘事、多模態參考、�
 
 <figure style="margin:2em auto;text-align:center;max-width:1100px;">
   <a class="portfolio-lightbox" data-gallery="ai-video-rehearsal" href="{{ '/assets/img/ai-video-production-rehearsal/control-modes.svg' | relative_url }}">
-    <img src="{{ '/assets/img/ai-video-production-rehearsal/control-modes.svg' | relative_url }}" alt="首幀、首尾幀與參考圖驅動三種 AI 影片控制模式比較：首幀鎖起點、首尾幀鎖起終點、參考圖驅動鎖角色與風格；先用低成本探針確認最不確定的部分" style="width:100%;height:auto;border-radius:14px;">
+    <img width="1200" height="720" loading="lazy" decoding="async" src="{{ '/assets/img/ai-video-production-rehearsal/control-modes.svg' | relative_url }}" alt="首幀、首尾幀與參考圖驅動三種 AI 影片控制模式比較：首幀鎖起點、首尾幀鎖起終點、參考圖驅動鎖角色與風格；先用低成本探針確認最不確定的部分" style="width:100%;height:auto;border-radius:14px;">
   </a>
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.7em;">圖二：先問「我要控制什麼」，再選 API 模式；不要把所有圖片輸入都當成同一件事。</figcaption>
 </figure>
@@ -245,7 +245,7 @@ Seedance 會逐張檢查 `input_references`。同一角色的不同角度，有�
 
 <figure style="margin:2em auto;text-align:center;max-width:1100px;">
   <a class="portfolio-lightbox" data-gallery="ai-video-rehearsal" href="{{ '/assets/img/ai-video-production-rehearsal/reference-failure-map.svg' | relative_url }}">
-    <img src="{{ '/assets/img/ai-video-production-rehearsal/reference-failure-map.svg' | relative_url }}" alt="AI 影片參考圖的三種失敗與對策：寫實圖片被擋時先做低成本探針並略過問題圖；卡通與擬真混用造成風格漂移時只保留同風格參考；tall 等模糊形容詞造成比例拉長時改用可量化身形約束" style="width:100%;height:auto;border-radius:14px;">
+    <img width="1200" height="760" loading="lazy" decoding="async" src="{{ '/assets/img/ai-video-production-rehearsal/reference-failure-map.svg' | relative_url }}" alt="AI 影片參考圖的三種失敗與對策：寫實圖片被擋時先做低成本探針並略過問題圖；卡通與擬真混用造成風格漂移時只保留同風格參考；tall 等模糊形容詞造成比例拉長時改用可量化身形約束" style="width:100%;height:auto;border-radius:14px;">
   </a>
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.7em;">圖四：參考圖不是越多越好。先分類失敗，再決定刪圖、降人數，還是換控制方式。</figcaption>
 </figure>
@@ -271,7 +271,7 @@ Seedance 會逐張檢查 `input_references`。同一角色的不同角度，有�
 
 <figure style="margin:2em auto;text-align:center;max-width:1100px;">
   <a class="portfolio-lightbox" data-gallery="ai-video-rehearsal" href="{{ '/assets/img/ai-video-production-rehearsal/cost-and-rolls.svg' | relative_url }}">
-    <img src="{{ '/assets/img/ai-video-production-rehearsal/cost-and-rolls.svg' | relative_url }}" alt="AI 影片彩排成本圖：US$64.11 中有 US$56.02 花在 REROLL 雙風格長片，預算控制靠生成前估價、每鏡兩次上限與人工核准第三次生成" style="width:100%;height:auto;border-radius:14px;">
+    <img width="1200" height="720" loading="lazy" decoding="async" src="{{ '/assets/img/ai-video-production-rehearsal/cost-and-rolls.svg' | relative_url }}" alt="AI 影片彩排成本圖：US$64.11 中有 US$56.02 花在 REROLL 雙風格長片，預算控制靠生成前估價、每鏡兩次上限與人工核准第三次生成" style="width:100%;height:auto;border-radius:14px;">
   </a>
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.7em;">圖五：成本的大頭不是 API 呼叫次數，而是長秒數鏡頭與重抽。例外要可見，也要有人負責。</figcaption>
 </figure>

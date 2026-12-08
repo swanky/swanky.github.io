@@ -120,7 +120,7 @@ keywords: Polymarket, 預測市場, 九合一選舉, 2026 縣市長選舉, Brier
 
 <figure>
   <a href="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/taiwan-map.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="tw-election-polymarket" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/taiwan-map-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/taiwan-map.svg' | relative_url }}" alt="兩張台灣地圖並排。左圖依投票日早上市場最看好的人所屬政黨上色，右圖依開票第一名所屬政黨上色。22 個縣市裡只有雲林、台中、新北三個地方顏色不一樣。"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/taiwan-map-mobile.svg' | relative_url }}"><img width="1200" height="750" src="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/taiwan-map.svg' | relative_url }}" alt="兩張台灣地圖並排。左圖依投票日早上市場最看好的人所屬政黨上色，右圖依開票第一名所屬政黨上色。22 個縣市裡只有雲林、台中、新北三個地方顏色不一樣。"></picture>
   </a>
   <figcaption>自製圖表。左圖為 Polymarket 公開的歷史價格（2026-11-28 08:00），右圖依中選會開票資料（截至 11-29）。縣市界線取自內政部國土測繪中心「直轄市、縣市界線」開放資料（政府資料開放授權條款第 1 版），經簡化後繪製。</figcaption>
 </figure>
@@ -129,7 +129,7 @@ keywords: Polymarket, 預測市場, 九合一選舉, 2026 縣市長選舉, Brier
 
 <figure>
   <a href="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/scorecard.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="tw-election-polymarket" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/scorecard-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/scorecard.svg' | relative_url }}" alt="22 個縣市依市場價格由高到低排列。市場最看好的人在 19 個縣市開票第一名；沒中的三個是雲林（82%）、台中（75%）、新北（約 64%）。價格九成以上的 9 個縣市全中。"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/scorecard-mobile.svg' | relative_url }}"><img width="1200" height="880" loading="lazy" decoding="async" src="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/scorecard.svg' | relative_url }}" alt="22 個縣市依市場價格由高到低排列。市場最看好的人在 19 個縣市開票第一名；沒中的三個是雲林（82%）、台中（75%）、新北（約 64%）。價格九成以上的 9 個縣市全中。"></picture>
   </a>
   <figcaption>自製圖表。價格為 Polymarket 公開的歷史價格（2026-11-28 08:00，台北時間）；結果依中選會開票資料（截至 11-29）。</figcaption>
 </figure>
@@ -189,7 +189,7 @@ keywords: Polymarket, 預測市場, 九合一選舉, 2026 縣市長選舉, Brier
 
 <figure>
   <a href="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/yes-no-share.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="tw-election-polymarket" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/yes-no-share-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/yes-no-share.svg' | relative_url }}" alt="一道是非題有「會」和「不會」兩種憑證。到期前「會」賣 70 美分、「不會」賣 30 美分；到期後答對的每份換回 1 美元，答錯歸零。70 美分可以粗讀成七成的機會。"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/yes-no-share-mobile.svg' | relative_url }}"><img width="960" height="492" loading="lazy" decoding="async" src="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/yes-no-share.svg' | relative_url }}" alt="一道是非題有「會」和「不會」兩種憑證。到期前「會」賣 70 美分、「不會」賣 30 美分；到期後答對的每份換回 1 美元，答錯歸零。70 美分可以粗讀成七成的機會。"></picture>
   </a>
   <figcaption>自製圖解。70 美分是示意數字。</figcaption>
 </figure>
@@ -221,7 +221,7 @@ keywords: Polymarket, 預測市場, 九合一選舉, 2026 縣市長選舉, Brier
 
 <figure>
   <a href="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/win-vs-share.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="tw-election-polymarket" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/win-vs-share-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/win-vs-share.svg' | relative_url }}" alt="一條鐘形曲線表示選前對領先幅度的估計：最可能領先 6 個百分點，標準差 4 個百分點。曲線落在零右邊的面積約 93%，就是勝選機率。得票率只領先一點點，勝選機率也可以很高。"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/win-vs-share-mobile.svg' | relative_url }}"><img width="1200" height="560" loading="lazy" decoding="async" src="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/win-vs-share.svg' | relative_url }}" alt="一條鐘形曲線表示選前對領先幅度的估計：最可能領先 6 個百分點，標準差 4 個百分點。曲線落在零右邊的面積約 93%，就是勝選機率。得票率只領先一點點，勝選機率也可以很高。"></picture>
   </a>
   <figcaption>自製圖解。領先 6 個百分點、標準差 4 個百分點是我設的示意數字，不是任何一個縣市的實際估計。</figcaption>
 </figure>
@@ -283,7 +283,7 @@ keywords: Polymarket, 預測市場, 九合一選舉, 2026 縣市長選舉, Brier
 
 <figure>
   <a href="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/brier-bars.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="tw-election-polymarket" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/brier-bars-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/brier-bars.svg' | relative_url }}" alt="22 個縣市各自的 Brier 分數長條圖。雲林、台中、新北三條特別長，合計占全部平方誤差將近七成；其餘 19 條大多很短。"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/brier-bars-mobile.svg' | relative_url }}"><img width="1200" height="816" loading="lazy" decoding="async" src="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/brier-bars.svg' | relative_url }}" alt="22 個縣市各自的 Brier 分數長條圖。雲林、台中、新北三條特別長，合計占全部平方誤差將近七成；其餘 19 條大多很短。"></picture>
   </a>
   <figcaption>自製圖表，作者計算。長條越長，代表這一題被記得越重。</figcaption>
 </figure>
@@ -387,7 +387,7 @@ keywords: Polymarket, 預測市場, 九合一選舉, 2026 縣市長選舉, Brier
 
 <figure>
   <a href="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/election-night.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="tw-election-polymarket" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/election-night-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/election-night.svg' | relative_url }}" alt="開票夜三條價格線。新北蘇巧慧、台中江啟臣的價格在投票截止後一小時內從七成左右掉到一成以下；雲林張嘉郡的價格多次穿過五成，晚上十點以後才跌到接近零。"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/election-night-mobile.svg' | relative_url }}"><img width="1200" height="600" loading="lazy" decoding="async" src="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/election-night.svg' | relative_url }}" alt="開票夜三條價格線。新北蘇巧慧、台中江啟臣的價格在投票截止後一小時內從七成左右掉到一成以下；雲林張嘉郡的價格多次穿過五成，晚上十點以後才跌到接近零。"></picture>
   </a>
   <figcaption>自製圖表。價格為 Polymarket 公開的歷史價格，每 20 分鐘取一筆；橫軸是台北時間。新北、台中兩題在 11 月 29 日凌晨 1 點 03 到 04 分結案，線畫到結案前最後一筆。</figcaption>
 </figure>
@@ -470,7 +470,7 @@ Polymarket 的文件寫得很清楚：畫面上顯示的機率，是最高買價
 
 <figure>
   <a href="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/trust-boundary.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="tw-election-polymarket" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/trust-boundary-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/trust-boundary.svg' | relative_url }}" alt="預測市場從出價到兌回的五個階段：交易者各自判斷、鏈下的委託簿配對、鏈上記帳、認定結果、鏈上兌回。區塊鏈能證明帳沒被改；結果由誰認定靠規則、保證金和投票；價格準不準沒有人保證。"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/trust-boundary-mobile.svg' | relative_url }}"><img width="960" height="768" loading="lazy" decoding="async" src="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/trust-boundary.svg' | relative_url }}" alt="預測市場從出價到兌回的五個階段：交易者各自判斷、鏈下的委託簿配對、鏈上記帳、認定結果、鏈上兌回。區塊鏈能證明帳沒被改；結果由誰認定靠規則、保證金和投票；價格準不準沒有人保證。"></picture>
   </a>
   <figcaption>自製圖解，依 Polymarket 與 UMA 的公開文件整理。這是概念圖，不是完整的系統規格。</figcaption>
 </figure>
@@ -509,7 +509,7 @@ Polymarket 的文件寫得很清楚：畫面上顯示的機率，是最高買價
 
 <figure>
   <a href="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/resolution-flow.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="tw-election-polymarket" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/resolution-flow-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/resolution-flow.svg' | relative_url }}" alt="認定結果的流程：提案者押保證金提出結果，2 小時內沒人異議就通過；有人異議則重新提案，第二次仍被異議才進入討論期與 UMA 代幣持有人投票，整段約 4 到 6 天。雲林縣長這一題已經有人提出異議。"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/resolution-flow-mobile.svg' | relative_url }}"><img width="944" height="840" loading="lazy" decoding="async" src="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/resolution-flow.svg' | relative_url }}" alt="認定結果的流程：提案者押保證金提出結果，2 小時內沒人異議就通過；有人異議則重新提案，第二次仍被異議才進入討論期與 UMA 代幣持有人投票，整段約 4 到 6 天。雲林縣長這一題已經有人提出異議。"></picture>
   </a>
   <figcaption>自製圖解，依 Polymarket 與 UMA 的公開文件整理；雲林的狀態為 2026-11-29 早上擷取。</figcaption>
 </figure>

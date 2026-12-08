@@ -99,7 +99,7 @@ K3 最搶眼的數字是 **2.8 兆總參數**。
 Moonshot 為此加入 Quantile Balancing、平衡式 expert parallel training 與 Stable LatentMoE。這些名字聽起來很研究，但實際處理的是同一件事：**模型很大不稀奇，能讓 896 個專家不要在分散式系統裡互相等到下班，才是工程。**
 
 <figure style="margin:2em auto;text-align:center;max-width:1100px;">
-  <img src="{{ '/assets/img/kimi-k3-open-frontier/kimi-k3-architecture.svg' | relative_url }}" alt="Kimi K3 系統架構圖：文字、圖片與長上下文先經 KDA 和 AttnRes，再由 Stable LatentMoE 從 896 個專家中選擇 16 個，交給 Agent Harness 執行；底層使用 MXFP4 權重、MXFP8 activation 與 64 個以上加速器" style="width:100%;height:auto;border-radius:14px;">
+  <img width="1200" height="760" src="{{ '/assets/img/kimi-k3-open-frontier/kimi-k3-architecture.svg' | relative_url }}" alt="Kimi K3 系統架構圖：文字、圖片與長上下文先經 KDA 和 AttnRes，再由 Stable LatentMoE 從 896 個專家中選擇 16 個，交給 Agent Harness 執行；底層使用 MXFP4 權重、MXFP8 activation 與 64 個以上加速器" style="width:100%;height:auto;border-radius:14px;">
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.7em;">圖一：K3 的能力來自模型、路由、Harness 與推論底座共同作用，不是單看 2.8 兆參數</figcaption>
 </figure>
 
@@ -178,7 +178,7 @@ K3 領先的項目包括：
 | GDPval-AA v2 Elo | 1668 | Claude Fable 5：1760 |
 
 <figure style="margin:2em auto;text-align:center;max-width:1100px;">
-  <img src="{{ '/assets/img/kimi-k3-open-frontier/kimi-k3-benchmark-radar.svg' | relative_url }}" alt="Kimi K3、Claude Fable 5 與 GPT-5.6 Sol 六項官方評測雷達圖；K3 在 Program Bench、Automation Bench 與 BrowseComp 領先，在 DeepSWE、Terminal-Bench 與 FrontierSWE 未領先" style="width:100%;height:auto;border-radius:14px;">
+  <img width="1200" height="780" loading="lazy" decoding="async" src="{{ '/assets/img/kimi-k3-open-frontier/kimi-k3-benchmark-radar.svg' | relative_url }}" alt="Kimi K3、Claude Fable 5 與 GPT-5.6 Sol 六項官方評測雷達圖；K3 在 Program Bench、Automation Bench 與 BrowseComp 領先，在 DeepSWE、Terminal-Bench 與 FrontierSWE 未領先" style="width:100%;height:auto;border-radius:14px;">
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.7em;">圖二：K3 的形狀是局部領先、局部落後；各評測使用條件不同，不能把面積當成綜合總分</figcaption>
 </figure>
 
@@ -201,7 +201,7 @@ Artificial Analysis 對 K3 的快照更接近一盆冷水：
 Artificial Analysis 在 Kimi 官方 API 的 10K 輸入工作負載上，量到約 1.99 秒收到第一個 token，但模型在正式答案前平均先推理約 32.25 秒，因此 **第一個可讀答案 token 約要等 34.24 秒**；生成到 500 token 的端到端時間約 42.30 秒。這組數字比「62 token／秒」更接近人真正坐在螢幕前的感受：它開始講話後不算慢，但開口前會想很久。
 
 <figure style="margin:2em auto;text-align:center;max-width:1100px;">
-  <img src="{{ '/assets/img/kimi-k3-open-frontier/kimi-k3-latency-anatomy.svg' | relative_url }}" alt="Kimi K3 延遲拆解：1.99 秒收到第一個 token，答案前推理約 32.25 秒，約 34.24 秒看到第一個正式答案 token，生成至 500 token 約 42.30 秒" style="width:100%;height:auto;border-radius:14px;">
+  <img width="1200" height="620" loading="lazy" decoding="async" src="{{ '/assets/img/kimi-k3-open-frontier/kimi-k3-latency-anatomy.svg' | relative_url }}" alt="Kimi K3 延遲拆解：1.99 秒收到第一個 token，答案前推理約 32.25 秒，約 34.24 秒看到第一個正式答案 token，生成至 500 token 約 42.30 秒" style="width:100%;height:auto;border-radius:14px;">
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.7em;">圖三：62 token／秒只描述開始輸出後的速度；互動體驗還要看第一個答案出現時間</figcaption>
 </figure>
 
@@ -242,7 +242,7 @@ K3 官方 API 每百萬 token 的價格是：
 如果用 70% 快取命中輸入、20% 一般輸入、10% 輸出的示意組合計算，加權價格是每百萬混合 token **US$2.31**。這個數字只有在你的工作負載真的接近該比例時才有意義。
 
 <figure style="margin:2em auto;text-align:center;max-width:1100px;">
-  <img src="{{ '/assets/img/kimi-k3-open-frontier/kimi-k3-token-economics.svg' | relative_url }}" alt="Kimi K3 API 成本圖：快取命中輸入每百萬 token 0.30 美元、未命中輸入 3 美元、輸出 15 美元；以 70 比 20 比 10 的 token 組合計算，混合價格為 2.31 美元，其中輸出只占 10% token 卻占約 65% 成本" style="width:100%;height:auto;border-radius:14px;">
+  <img width="1200" height="700" loading="lazy" decoding="async" src="{{ '/assets/img/kimi-k3-open-frontier/kimi-k3-token-economics.svg' | relative_url }}" alt="Kimi K3 API 成本圖：快取命中輸入每百萬 token 0.30 美元、未命中輸入 3 美元、輸出 15 美元；以 70 比 20 比 10 的 token 組合計算，混合價格為 2.31 美元，其中輸出只占 10% token 卻占約 65% 成本" style="width:100%;height:auto;border-radius:14px;">
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.7em;">圖四：輸出只占示意 token mix 的 10%，卻貢獻約 65% 成本；K3 的冗長會直接吃掉快取優勢</figcaption>
 </figure>
 

@@ -129,7 +129,7 @@ AI 影片的生成服務回「完成」，只代表它交了一個檔案給你�
   <a class="portfolio-lightbox" data-gallery="ai-video-quality-review-three-verdicts" data-type="image" href="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-checklist.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-checklist-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-checklist.svg' | relative_url }}" width="1200" height="740" alt="示意的變身鏡檢查清單共七條，每條都能對著畫面打勾；角色身分與雙臂完整展開是金色核心項，核心項一條不成立就只能是僅概念參考。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-checklist.svg' | relative_url }}" width="1200" height="740" alt="示意的變身鏡檢查清單共七條，每條都能對著畫面打勾；角色身分與雙臂完整展開是金色核心項，核心項一條不成立就只能是僅概念參考。">
     </picture>
   </a>
   <figcaption>圖 2：一張檢查清單長這樣（示意）。金色的核心項只要一條不成立，這一鏡最好也只是僅概念參考。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -143,7 +143,7 @@ AI 影片的生成服務回「完成」，只代表它交了一個檔案給你�
   <a class="portfolio-lightbox" data-gallery="ai-video-quality-review-three-verdicts" data-type="image" href="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-rewrite.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-rewrite-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-rewrite.svg' | relative_url }}" width="1200" height="720" alt="電影感、8K、毛孔級細節、很悲傷這類詞看完也無法打勾，要改寫成數量、方向、相對位置、動作與表演都看得到的句子，例如兔耳耳機一對、雙臂真的展開。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-rewrite.svg' | relative_url }}" width="1200" height="720" alt="電影感、8K、毛孔級細節、很悲傷這類詞看完也無法打勾，要改寫成數量、方向、相對位置、動作與表演都看得到的句子，例如兔耳耳機一對、雙臂真的展開。">
     </picture>
   </a>
   <figcaption>圖 3：形容詞像一團霧，看完也打不了勾；改寫成看得到的句子才驗得了。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -163,7 +163,7 @@ AI 影片的生成服務回「完成」，只代表它交了一個檔案給你�
   <a class="portfolio-lightbox" data-gallery="ai-video-quality-review-three-verdicts" data-type="image" href="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-three-passes.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-three-passes-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-three-passes.svg' | relative_url }}" width="1200" height="660" alt="完整看三遍再下結論：第一遍當觀眾不暫停，第二遍對清單逐條打勾並在手部、嘴型、剪接點暫停，第三遍用手機小螢幕再看一遍。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-three-passes.svg' | relative_url }}" width="1200" height="660" alt="完整看三遍再下結論：第一遍當觀眾不暫停，第二遍對清單逐條打勾並在手部、嘴型、剪接點暫停，第三遍用手機小螢幕再看一遍。">
     </picture>
   </a>
   <figcaption>圖 4：同一支片看三遍，每一遍換一種眼睛。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -193,7 +193,7 @@ AI 影片的生成服務回「完成」，只代表它交了一個檔案給你�
   <a class="portfolio-lightbox" data-gallery="ai-video-quality-review-three-verdicts" data-type="image" href="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-where-wrong.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-where-wrong-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-where-wrong.svg' | relative_url }}" width="1200" height="770" alt="判了不能用先打開首幀圖：道具、服裝、構圖或身分特徵在第一格就錯了，先修圖；首幀對但動作沒發生、方向相反或倒放、鏡頭亂動，才改指令重新生成。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-where-wrong.svg' | relative_url }}" width="1200" height="770" alt="判了不能用先打開首幀圖：道具、服裝、構圖或身分特徵在第一格就錯了，先修圖；首幀對但動作沒發生、方向相反或倒放、鏡頭亂動，才改指令重新生成。">
     </picture>
   </a>
   <figcaption>圖 5：不能用的鏡頭，先打開第一格對照角色設定，就分得出要修圖還是改指令。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -242,7 +242,7 @@ AI 放大（超解析度）的白話意思是：用模型去「猜」放大後�
   <a class="portfolio-lightbox" data-gallery="ai-video-quality-review-three-verdicts" data-type="image" href="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-upscale.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-upscale-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-upscale.svg' | relative_url }}" width="1200" height="900" alt="畫質放大的五道關卡：素材有核心缺陷就回頭修；尺寸夠也清楚就跳過；動畫風、結構對但偏軟才做小段比較、先試 2 倍；擬真人物不用動畫專用模型；環境或成本不划算就跳過。放大後要重新驗收。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-quality-review-three-verdicts-upscale.svg' | relative_url }}" width="1200" height="900" alt="畫質放大的五道關卡：素材有核心缺陷就回頭修；尺寸夠也清楚就跳過；動畫風、結構對但偏軟才做小段比較、先試 2 倍；擬真人物不用動畫專用模型；環境或成本不划算就跳過。放大後要重新驗收。">
     </picture>
   </a>
   <figcaption>圖 6：要不要畫質放大，由上往下過五道關卡；只有第三關通往「值得試」。 <span class="ae-fig__zoom">點圖放大</span></figcaption>

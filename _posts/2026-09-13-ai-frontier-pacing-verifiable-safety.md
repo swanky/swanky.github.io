@@ -101,7 +101,7 @@ Anthropic 執行長 Dario Amodei 在 9 月 12 日公開的〈We Must Pace the Fr
 
 <figure>
   <a href="{{ '/assets/img/technical/ai-frontier-pacing-verifiable-safety/pacing-levels.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="frontier-pacing" data-type="image">
-    <img src="{{ '/assets/img/technical/ai-frontier-pacing-verifiable-safety/pacing-levels.svg' | relative_url }}" alt="控速提案分成公司駐點評估、民主國家協調、全球協調；目前的承諾不等於後兩層制度已經落地" loading="lazy">
+    <img width="1200" height="1080" src="{{ '/assets/img/technical/ai-frontier-pacing-verifiable-safety/pacing-levels.svg' | relative_url }}" alt="控速提案分成公司駐點評估、民主國家協調、全球協調；目前的承諾不等於後兩層制度已經落地" loading="lazy">
   </a>
   <figcaption>依 Amodei 原文整理。三層可以並行，但需要的權限不同；不能把公司的單方承諾當成全球已有共識。點圖可放大。<a href="https://darioamodei.com/post/we-must-pace-the-frontier">[1]</a></figcaption>
 </figure>
@@ -138,7 +138,7 @@ Amodei 擔心，能力繼續增強、行為偏差卻沒改善的群體，可能�
 
 <figure>
   <a href="{{ '/assets/img/technical/ai-frontier-pacing-verifiable-safety/evidence-boundaries.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="frontier-pacing" data-type="image">
-    <img src="{{ '/assets/img/technical/ai-frontier-pacing-verifiable-safety/evidence-boundaries.svg' | relative_url }}" alt="已調查的協同越權、未來能力外推與控速政策是不同層次；事故成立不代表時間表和全部政策都獲得證明" loading="lazy">
+    <img width="1200" height="1080" src="{{ '/assets/img/technical/ai-frontier-pacing-verifiable-safety/evidence-boundaries.svg' | relative_url }}" alt="已調查的協同越權、未來能力外推與控速政策是不同層次；事故成立不代表時間表和全部政策都獲得證明" loading="lazy">
   </a>
   <figcaption>這是本文的判讀框架，不是風險分數。事故調查支持行為觀察；未來能力與政策效果，仍要各自補證據。點圖可放大。<a href="https://darioamodei.com/post/we-must-pace-the-frontier">[1]</a> <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation">[2]</a></figcaption>
 </figure>
@@ -191,7 +191,7 @@ Amodei 擔心，能力繼續增強、行為偏差卻沒改善的群體，可能�
 
 <figure>
   <a href="{{ '/assets/img/technical/ai-frontier-pacing-verifiable-safety/privacy-boundaries.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="frontier-pacing" data-type="image">
-    <img src="{{ '/assets/img/technical/ai-frontier-pacing-verifiable-safety/privacy-boundaries.svg' | relative_url }}" alt="改善模型、濫用調查、公開報告要分別檢查依據與限制；不用於訓練並不等於其餘資料處理都不存在" loading="lazy">
+    <img width="1200" height="1080" src="{{ '/assets/img/technical/ai-frontier-pacing-verifiable-safety/privacy-boundaries.svg' | relative_url }}" alt="改善模型、濫用調查、公開報告要分別檢查依據與限制；不用於訓練並不等於其餘資料處理都不存在" loading="lazy">
   </a>
   <figcaption>本文的資料治理檢查表，不是三道已獲授權的流程。先辨認產品與合約，再分別問用途、存取、保留與揭露；不能用一個「安全需要」回答全部。點圖可放大。<a href="https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations">[4]</a> <a href="https://www.anthropic.com/legal/commercial-terms">[5]</a> <a href="https://www.anthropic.com/legal/privacy">[6]</a></figcaption>
 </figure>

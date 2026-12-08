@@ -132,7 +132,7 @@ IDE 退場和審查失靈這兩件事，我在〈[AI 寫得出程式，不代表
   <a class="portfolio-lightbox" data-gallery="agent-parallel-verification-first" data-type="image" href="{{ '/assets/img/technical/agent-parallel-verification-first/parallel-check.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/technical/agent-parallel-verification-first/parallel-check-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/technical/agent-parallel-verification-first/parallel-check.svg' | relative_url }}" width="1200" height="760" alt="派工前三個問題：任務能不能自己驗收，不能就先補驗收條件；任務之間有沒有依賴，有就排隊做；會不會改到同一處，不會就在主線上一起改，會就各開獨立工作區，做完合併並刪掉工作區">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/technical/agent-parallel-verification-first/parallel-check.svg' | relative_url }}" width="1200" height="760" alt="派工前三個問題：任務能不能自己驗收，不能就先補驗收條件；任務之間有沒有依賴，有就排隊做；會不會改到同一處，不會就在主線上一起改，會就各開獨立工作區，做完合併並刪掉工作區">
     </picture>
   </a>
   <figcaption>圖 2：派工前的三個問題（本文依原文整理的判斷順序） <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -160,7 +160,7 @@ worktree 是 Git 內建的功能：同一個專案，多開幾個各自獨立的
   <a class="portfolio-lightbox" data-gallery="agent-parallel-verification-first" data-type="image" href="{{ '/assets/img/technical/agent-parallel-verification-first/model-tiers.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/technical/agent-parallel-verification-first/model-tiers-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/technical/agent-parallel-verification-first/model-tiers.svg' | relative_url }}" width="1200" height="700" alt="一個任務的分工：人定義需求與驗收標準；強模型寫設計文件；便宜的子 Agent 照文件分頭執行並跑自動測試；強模型驗收；人抽查並負責登入、憑證、推上線這類身分動作。若沒有特別設定，子 Agent 常沿用主 Agent 的模型">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/technical/agent-parallel-verification-first/model-tiers.svg' | relative_url }}" width="1200" height="700" alt="一個任務的分工：人定義需求與驗收標準；強模型寫設計文件；便宜的子 Agent 照文件分頭執行並跑自動測試；強模型驗收；人抽查並負責登入、憑證、推上線這類身分動作。若沒有特別設定，子 Agent 常沿用主 Agent 的模型">
     </picture>
   </a>
   <figcaption>圖 3：貴的模型放在頭尾，便宜的模型放在中間；身分動作留給人 <span class="ae-fig__zoom">點圖放大</span></figcaption>

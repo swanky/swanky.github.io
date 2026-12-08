@@ -70,7 +70,7 @@ Lauren 從烤派談起。買蘋果、備料、組裝、進烤箱，最後還得�
 
 現在回到那封時間對不上的信。Lauren 建議拿幾個真的出過差錯、或熟手臨時換了做法的例子，讓助手說說會怎麼處理。聽到回答後再補規則，比坐下來一次窮舉所有可能情況容易得多。
 
-<figure><picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/diagrams/poteto-work-handoff-booking-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/diagrams/poteto-work-handoff-booking.svg' | relative_url }}" alt="信件與預約紀錄的時間不一致，先查核；欠資料時保留同一筆待辦，確認後再核對預約與通知。" style="width:100%;height:auto"></picture><figcaption>圖一．依 Lauren 的預約例子整理。哪份資料有決定權，要由熟悉店務的人交代。</figcaption></figure>
+<figure><picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/diagrams/poteto-work-handoff-booking-mobile.svg' | relative_url }}"><img width="800" height="310" src="{{ '/assets/img/diagrams/poteto-work-handoff-booking.svg' | relative_url }}" alt="信件與預約紀錄的時間不一致，先查核；欠資料時保留同一筆待辦，確認後再核對預約與通知。" style="width:100%;height:auto"></picture><figcaption>圖一．依 Lauren 的預約例子整理。哪份資料有決定權，要由熟悉店務的人交代。</figcaption></figure>
 
 她把「預約完成」說得很具體：**店裡要正確存好這一筆，客人也要收到對應的確認。** 只看寄件匣，查不到店裡究竟留了哪個時段；只看預約畫面，也無法知道客人拿到的是哪個時間。忙碌的一天裡，最容易消失的是夾在中間的那一筆：還在等客人補資料，今天沒有結案，明天換人處理。
 
@@ -83,7 +83,7 @@ Lauren 從烤派談起。買蘋果、備料、組裝、進烤箱，最後還得�
 
 光看完工時間，很難分辨客人把時間花在哪裡。她建議留下幾個普通卻有用的時刻：客人何時到店、何時和服務人員說上話、何時交出鑰匙，以及維修何時動工、何時結束。這些紀錄可以來自店員在手機上隨手登記的小工具，不必等到店裡先有一套龐大的系統。
 
-<figure><picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/diagrams/poteto-work-handoff-repair-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/diagrams/poteto-work-handoff-repair.svg' | relative_url }}" alt="修車服務的五個時點，從客人抵達、接待、交鑰匙到動工、完工，可分段檢查等候與維修時間。" style="width:100%;height:auto"></picture><figcaption>圖二．五個時點依先後排列。到店至接待的等候時間、動工至完工的維修工時，都要用當天的實際紀錄計算。</figcaption></figure>
+<figure><picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/diagrams/poteto-work-handoff-repair-mobile.svg' | relative_url }}"><img width="800" height="265" loading="lazy" decoding="async" src="{{ '/assets/img/diagrams/poteto-work-handoff-repair.svg' | relative_url }}" alt="修車服務的五個時點，從客人抵達、接待、交鑰匙到動工、完工，可分段檢查等候與維修時間。" style="width:100%;height:auto"></picture><figcaption>圖二．五個時點依先後排列。到店至接待的等候時間、動工至完工的維修工時，都要用當天的實際紀錄計算。</figcaption></figure>
 
 同樣一句「等很久」，可能要找完全不同的人來談。若客人站在櫃檯許久才有人招呼，把修車手腳練快也幫不了那一段。若鑰匙很快就收了、車卻遲遲沒動工，下一個值得查的是收車之後的安排。時間能幫忙定位問題，原因仍要回到當天情況核對。
 

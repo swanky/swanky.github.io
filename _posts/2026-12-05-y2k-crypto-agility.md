@@ -71,8 +71,8 @@ keywords: Y2K,千禧蟲,後量子密碼學,PQC,Crypto Agility,密碼敏捷性,CB
 1993 年 9 月 6 日，Peter de Jager 在《Computerworld》發表〈Doomsday 2000〉，舉了一個很好懂的例子：他 1955 年出生，1993 年電腦拿 93 減 55，算出他 38 歲；到了 2000 年，電腦會拿 00 減 55，算出他是負 55 歲。利息、年資、排程、排序，只要用到時間差，都會踩到同一個坑。
 
 <figure class="ae-fig">
-  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/two-digit.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/two-digit.svg' | relative_url }}" alt="兩位數年份的減法：1993 年拿 93 減 55 得到 38 歲，2000 年拿 00 減 55 得到負 55 歲。"></a>
-  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/two-digit-m.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/two-digit-m.svg' | relative_url }}" alt="兩位數年份的減法：1993 年拿 93 減 55 得到 38 歲，2000 年拿 00 減 55 得到負 55 歲。"></a>
+  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/two-digit.svg' | relative_url }}"><img width="1200" height="495" src="{{ '/assets/img/technical/y2k-crypto-agility/two-digit.svg' | relative_url }}" alt="兩位數年份的減法：1993 年拿 93 減 55 得到 38 歲，2000 年拿 00 減 55 得到負 55 歲。"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/two-digit-m.svg' | relative_url }}"><img width="400" height="582" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/two-digit-m.svg' | relative_url }}" alt="兩位數年份的減法：1993 年拿 93 減 55 得到 38 歲，2000 年拿 00 減 55 得到負 55 歲。"></a>
   <figcaption>圖 1：de Jager 1993 年文章裡的例子。同一行減法，換一個年份就算出負的年齡。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
 </figure>
 
@@ -102,8 +102,8 @@ keywords: Y2K,千禧蟲,後量子密碼學,PQC,Crypto Agility,密碼敏捷性,CB
 參議院報告自己也沒有把話說滿。它承認嵌入式晶片的故障率遠低於原先的預測：依 1999 年最後一季的測試分析，推估值是 0.001%，而 1998 年底到 1999 年初的預估是 2% 到 3%。委員會的結論仍然是，這樣的投入有必要。[[7]](https://www.govinfo.gov/content/pkg/GOVPUB-Y1_3-PURL-LPS90964/pdf/GOVPUB-Y1_3-PURL-LPS90964.pdf)
 
 <figure class="ae-fig">
-  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/y2k-ledger.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/y2k-ledger.svg' | relative_url }}" alt="Y2K 的三本帳：美國估計花費 1,000 億美元；24 個主要聯邦部門任務關鍵系統的合規率從 21% 升到 99.9%；跨年後仍有衛星地面站故障與 50,475 筆錯誤日期請款。"></a>
-  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/y2k-ledger-m.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/y2k-ledger-m.svg' | relative_url }}" alt="Y2K 的三本帳：美國估計花費 1,000 億美元；24 個主要聯邦部門任務關鍵系統的合規率從 21% 升到 99.9%；跨年後仍有衛星地面站故障與 50,475 筆錯誤日期請款。"></a>
+  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/y2k-ledger.svg' | relative_url }}"><img width="1200" height="653" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/y2k-ledger.svg' | relative_url }}" alt="Y2K 的三本帳：美國估計花費 1,000 億美元；24 個主要聯邦部門任務關鍵系統的合規率從 21% 升到 99.9%；跨年後仍有衛星地面站故障與 50,475 筆錯誤日期請款。"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/y2k-ledger-m.svg' | relative_url }}"><img width="400" height="923" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/y2k-ledger-m.svg' | relative_url }}" alt="Y2K 的三本帳：美國估計花費 1,000 億美元；24 個主要聯邦部門任務關鍵系統的合規率從 21% 升到 99.9%；跨年後仍有衛星地面站故障與 50,475 筆錯誤日期請款。"></a>
   <figcaption>圖 2：三組數字口徑不同，不能互相換算：花費是美國的估計，合規率只算列管的任務關鍵系統，事故只列了報告裡的兩件。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
 </figure>
 
@@ -118,8 +118,8 @@ keywords: Y2K,千禧蟲,後量子密碼學,PQC,Crypto Agility,密碼敏捷性,CB
 兩年對六十小時，這個對比很容易變成「AI 把加密破解了」的標題。把公開資料攤開來，其實是三件成熟度差很多的事。
 
 <figure class="ae-fig">
-  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/three-layers.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/three-layers.svg' | relative_url }}" alt="三層威脅：AI 找實作漏洞已是現在的事；AI 參與找新的數學攻擊已有研究，但還沒有讓現行標準失效；量子電腦對 RSA 與 ECC 的理論威脅清楚，所需機器尚未實現。"></a>
-  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/three-layers-m.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/three-layers-m.svg' | relative_url }}" alt="三層威脅：AI 找實作漏洞已是現在的事；AI 參與找新的數學攻擊已有研究，但還沒有讓現行標準失效；量子電腦對 RSA 與 ECC 的理論威脅清楚，所需機器尚未實現。"></a>
+  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/three-layers.svg' | relative_url }}"><img width="1200" height="548" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/three-layers.svg' | relative_url }}" alt="三層威脅：AI 找實作漏洞已是現在的事；AI 參與找新的數學攻擊已有研究，但還沒有讓現行標準失效；量子電腦對 RSA 與 ECC 的理論威脅清楚，所需機器尚未實現。"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/three-layers-m.svg' | relative_url }}"><img width="400" height="764" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/three-layers-m.svg' | relative_url }}" alt="三層威脅：AI 找實作漏洞已是現在的事；AI 參與找新的數學攻擊已有研究，但還沒有讓現行標準失效；量子電腦對 RSA 與 ECC 的理論威脅清楚，所需機器尚未實現。"></a>
   <figcaption>圖 3：同一則「AI 威脅密碼學」的新聞，先問它講的是哪一層。概念示意，非量測。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
 </figure>
 
@@ -132,8 +132,8 @@ keywords: Y2K,千禧蟲,後量子密碼學,PQC,Crypto Agility,密碼敏捷性,CB
 第二層到了 11 月又多一章，而且很容易被揉成一句「Anthropic 公布了破解方法」，漏掉先交給同行審查的那兩週。按日期拆開來是這樣：
 
 <figure class="ae-fig">
-  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/events.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/events.svg' | relative_url }}" alt="2026 年的時間線：5 月 14 日 HAWK 進第三輪，7 月 28 日 Anthropic 發表，7 月 29 日 HAWK 撤回，10 月 27 日 NIST IR 8547 定稿，11 月 16 日私下分享格密碼結果，11 月 30 日 Anthropic 公布演算法、CIRG 同日評估，12 月 1 日 Nature 報導與預印本。"></a>
-  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/events-m.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/events-m.svg' | relative_url }}" alt="2026 年的時間線：5 月 14 日 HAWK 進第三輪，7 月 28 日 Anthropic 發表，7 月 29 日 HAWK 撤回，10 月 27 日 NIST IR 8547 定稿，11 月 16 日私下分享格密碼結果，11 月 30 日 Anthropic 公布演算法、CIRG 同日評估，12 月 1 日 Nature 報導與預印本。"></a>
+  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/events.svg' | relative_url }}"><img width="1200" height="680" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/events.svg' | relative_url }}" alt="2026 年的時間線：5 月 14 日 HAWK 進第三輪，7 月 28 日 Anthropic 發表，7 月 29 日 HAWK 撤回，10 月 27 日 NIST IR 8547 定稿，11 月 16 日私下分享格密碼結果，11 月 30 日 Anthropic 公布演算法、CIRG 同日評估，12 月 1 日 Nature 報導與預印本。"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/events-m.svg' | relative_url }}"><img width="400" height="771" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/events-m.svg' | relative_url }}" alt="2026 年的時間線：5 月 14 日 HAWK 進第三輪，7 月 28 日 Anthropic 發表，7 月 29 日 HAWK 撤回，10 月 27 日 NIST IR 8547 定稿，11 月 16 日私下分享格密碼結果，11 月 30 日 Anthropic 公布演算法、CIRG 同日評估，12 月 1 日 Nature 報導與預印本。"></a>
   <figcaption>圖 4：11 月 16 日是私下分享；11 月 30 日才公開，審查小組的評估同一天發布。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
 </figure>
 
@@ -173,8 +173,8 @@ keywords: Y2K,千禧蟲,後量子密碼學,PQC,Crypto Agility,密碼敏捷性,CB
 線路中間有人把整段加密過的流量抄了一份。他現在解不開，也不打算現在解。他只是把它存進硬碟，等。
 
 <figure class="ae-fig">
-  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/journey.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/journey.svg' | relative_url }}" alt="一份密文的旅程：今天加密傳出，途中被抄走存放，等到破解能力出現的那一天被解開；同一天之後，舊的簽章也可能被仿冒。升級只保護升級之後的資料。"></a>
-  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/journey-m.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/journey-m.svg' | relative_url }}" alt="一份密文的旅程：今天加密傳出，途中被抄走存放，等到破解能力出現的那一天被解開；同一天之後，舊的簽章也可能被仿冒。升級只保護升級之後的資料。"></a>
+  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/journey.svg' | relative_url }}"><img width="1200" height="472" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/journey.svg' | relative_url }}" alt="一份密文的旅程：今天加密傳出，途中被抄走存放，等到破解能力出現的那一天被解開；同一天之後，舊的簽章也可能被仿冒。升級只保護升級之後的資料。"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/journey-m.svg' | relative_url }}"><img width="400" height="775" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/journey-m.svg' | relative_url }}" alt="一份密文的旅程：今天加密傳出，途中被抄走存放，等到破解能力出現的那一天被解開；同一天之後，舊的簽章也可能被仿冒。升級只保護升級之後的資料。"></a>
   <figcaption>圖 5：假設的例子。抄走的那一刻沒有任何警報，損害發生在很多年後。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
 </figure>
 
@@ -190,8 +190,8 @@ Y2K 沒有這種角色。把兩件事並排，下表左欄是 1999 年以前的 
 | 有沒有結束日 | 大致有 | 沒有；新演算法也可能再出弱點 |
 
 <figure class="ae-fig">
-  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/deadline.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/deadline.svg' | relative_url }}" alt="Y2K 的準備期有確定終點 2000 年 1 月 1 日；密碼遷移的終點是一段不確定的區間，突破可能落在其中任何位置。"></a>
-  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/deadline-m.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/deadline-m.svg' | relative_url }}" alt="Y2K 的準備期有確定終點 2000 年 1 月 1 日；密碼遷移的終點是一段不確定的區間，突破可能落在其中任何位置。"></a>
+  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/deadline.svg' | relative_url }}"><img width="1200" height="608" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/deadline.svg' | relative_url }}" alt="Y2K 的準備期有確定終點 2000 年 1 月 1 日；密碼遷移的終點是一段不確定的區間，突破可能落在其中任何位置。"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/deadline-m.svg' | relative_url }}"><img width="400" height="527" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/deadline-m.svg' | relative_url }}" alt="Y2K 的準備期有確定終點 2000 年 1 月 1 日；密碼遷移的終點是一段不確定的區間，突破可能落在其中任何位置。"></a>
   <figcaption>圖 6：Y2K 的工程師知道還剩幾天，這次的工程師只有一段區間。概念示意，不是對破解時間的預測。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
 </figure>
 
@@ -214,8 +214,8 @@ Y2K 沒有這種角色。把兩件事並排，下表左欄是 1999 年以前的 
 只要 **X + Y > Z**，資料就會在還沒過保密期時暴露。NIST 的 `IR 8547` 把它叫做 Mosca's theorem。我在這篇寫成「Mosca 不等式」，因為它是一條規劃用的經驗法則，三個量裡有兩個是估計，沒有什麼需要被證明。
 
 <figure class="ae-fig">
-  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/mosca.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/mosca.svg' | relative_url }}" alt="Mosca 不等式：保密年限 X 加遷移年限 Y 若大於破解能力出現的時間 Z，超出的那一段就是暴露期。後果分兩邊：先竊取後解密傷的是機密性，現在信任稍後偽造傷的是簽章的可信度。"></a>
-  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/mosca-m.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/mosca-m.svg' | relative_url }}" alt="Mosca 不等式：保密年限 X 加遷移年限 Y 若大於破解能力出現的時間 Z，超出的那一段就是暴露期。後果分兩邊：先竊取後解密傷的是機密性，現在信任稍後偽造傷的是簽章的可信度。"></a>
+  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/mosca.svg' | relative_url }}"><img width="1200" height="693" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/mosca.svg' | relative_url }}" alt="Mosca 不等式：保密年限 X 加遷移年限 Y 若大於破解能力出現的時間 Z，超出的那一段就是暴露期。後果分兩邊：先竊取後解密傷的是機密性，現在信任稍後偽造傷的是簽章的可信度。"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/mosca-m.svg' | relative_url }}"><img width="400" height="678" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/mosca-m.svg' | relative_url }}" alt="Mosca 不等式：保密年限 X 加遷移年限 Y 若大於破解能力出現的時間 Z，超出的那一段就是暴露期。後果分兩邊：先竊取後解密傷的是機密性，現在信任稍後偽造傷的是簽章的可信度。"></a>
   <figcaption>圖 7：X、Y 你自己估得出來，Z 沒有人知道。圖上的年數是為了說明而設的假設值，不是預測。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
 </figure>
 
@@ -259,8 +259,8 @@ AI 並沒有讓這張表上的傳統演算法一夕失效。破解雜湊、偽�
 NIST 為這件事寫了一份白皮書《Considerations for Achieving Crypto Agility: Strategies and Practices》（CSWP 39），2025 年 12 月 19 日初版，2026 年 6 月 29 日的更新版取代了初版。它的定義涵蓋協定、應用程式、軟體、硬體、韌體與基礎設施，條件是替換的同時要保住安全與持續營運。[[20]](https://www.nist.gov/publications/considerations-achieving-crypto-agility-strategies-and-practices-0)[[21]](https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final) 金管會的指引用的詞是「加密敏捷性」，講的是同一件事，並且直接寫明不宜只把目標放在一次性替換演算法。[[15]](https://law.fsc.gov.tw/LawContent.aspx?id=GL004329)
 
 <figure class="ae-fig">
-  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/agility.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/agility.svg' | relative_url }}" alt="左邊是演算法寫死在業務程式裡，要換就得逐一改程式。右邊把業務邏輯、密碼服務介面與政策、金鑰管理、演算法實作分成四層，最底層可以抽換。"></a>
-  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/agility-m.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/agility-m.svg' | relative_url }}" alt="左邊是演算法寫死在業務程式裡，要換就得逐一改程式。右邊把業務邏輯、密碼服務介面與政策、金鑰管理、演算法實作分成四層，最底層可以抽換。"></a>
+  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/agility.svg' | relative_url }}"><img width="1200" height="786" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/agility.svg' | relative_url }}" alt="左邊是演算法寫死在業務程式裡，要換就得逐一改程式。右邊把業務邏輯、密碼服務介面與政策、金鑰管理、演算法實作分成四層，最底層可以抽換。"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/agility-m.svg' | relative_url }}"><img width="400" height="949" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/agility-m.svg' | relative_url }}" alt="左邊是演算法寫死在業務程式裡，要換就得逐一改程式。右邊把業務邏輯、密碼服務介面與政策、金鑰管理、演算法實作分成四層，最底層可以抽換。"></a>
   <figcaption>圖 8：差別在「換演算法」要動幾個地方。概念示意，實際做得到多少，受鏈的協定、硬體安全模組、雲端服務與往來對象的支援程度限制。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
 </figure>
 
@@ -289,8 +289,8 @@ OWASP 的 CycloneDX 規格把 CBOM 列為支援的清單類型之一，這份規
 拿那份合約來數，它從寄出到歸檔，至少經過五把鎖：
 
 <figure class="ae-fig">
-  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/cbom-example.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/cbom-example.svg' | relative_url }}" alt="假設的合約經過五把鎖：連線的金鑰交換、伺服器憑證、電子簽章、檔案加密、備份加密。前三把是遷移重點，後兩把用對稱加密，急迫性不同。密碼資產清單就是把這張表寫下來。"></a>
-  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/cbom-example-m.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/cbom-example-m.svg' | relative_url }}" alt="假設的合約經過五把鎖：連線的金鑰交換、伺服器憑證、電子簽章、檔案加密、備份加密。前三把是遷移重點，後兩把用對稱加密，急迫性不同。密碼資產清單就是把這張表寫下來。"></a>
+  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/cbom-example.svg' | relative_url }}"><img width="1200" height="660" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/cbom-example.svg' | relative_url }}" alt="假設的合約經過五把鎖：連線的金鑰交換、伺服器憑證、電子簽章、檔案加密、備份加密。前三把是遷移重點，後兩把用對稱加密，急迫性不同。密碼資產清單就是把這張表寫下來。"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/cbom-example-m.svg' | relative_url }}"><img width="400" height="720" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/cbom-example-m.svg' | relative_url }}" alt="假設的合約經過五把鎖：連線的金鑰交換、伺服器憑證、電子簽章、檔案加密、備份加密。前三把是遷移重點，後兩把用對稱加密，急迫性不同。密碼資產清單就是把這張表寫下來。"></a>
   <figcaption>圖 9：假設的例子，演算法是常見配置，不代表任何特定公司。一張密碼資產清單，就是把每一把鎖寫成一列。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
 </figure>
 
@@ -334,8 +334,8 @@ Y2K 留下最實用的東西是演練。我會辦一次桌上推演：假設某�
 [[19]](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf)[[11]](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography)
 
 <figure class="ae-fig">
-  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/schedules.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/schedules.svg' | relative_url }}" alt="上排是金管會參考指引的四段建議時程，2026 到 2035 年，屬建議、沒有法定截止日。下排是美國聯邦的 2030、2031、2035 年期限，約束對象是美國聯邦機關。"></a>
-  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/schedules-m.svg' | relative_url }}"><img src="{{ '/assets/img/technical/y2k-crypto-agility/schedules-m.svg' | relative_url }}" alt="上排是金管會參考指引的四段建議時程，2026 到 2035 年，屬建議、沒有法定截止日。下排是美國聯邦的 2030、2031、2035 年期限，約束對象是美國聯邦機關。"></a>
+  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/schedules.svg' | relative_url }}"><img width="1200" height="848" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/schedules.svg' | relative_url }}" alt="上排是金管會參考指引的四段建議時程，2026 到 2035 年，屬建議、沒有法定截止日。下排是美國聯邦的 2030、2031、2035 年期限，約束對象是美國聯邦機關。"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/schedules-m.svg' | relative_url }}"><img width="400" height="1198" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/schedules-m.svg' | relative_url }}" alt="上排是金管會參考指引的四段建議時程，2026 到 2035 年，屬建議、沒有法定截止日。下排是美國聯邦的 2030、2031、2035 年期限，約束對象是美國聯邦機關。"></a>
   <figcaption>圖 10：兩條時間軸的年份很像，效力和適用對象不同。上排依金管會參考指引，下排依 NIST IR 8547。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
 </figure>
 

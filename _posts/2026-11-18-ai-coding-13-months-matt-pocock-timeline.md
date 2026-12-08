@@ -173,7 +173,7 @@ Artificial Analysis 是一家獨立的 AI 評測機構，用同一套考題測�
 
 <figure>
   <a href="{{ '/assets/img/technical/ai-coding-13-months-matt-pocock-timeline/frontier.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="ai-coding-13-months" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/ai-coding-13-months-matt-pocock-timeline/frontier-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/ai-coding-13-months-matt-pocock-timeline/frontier.svg' | relative_url }}" alt="Artificial Analysis 寫程式代理評比節錄：Claude Code 搭 Fable 5.2 開次高 58.5 分、搭 Opus 5.5 開最高 58.2 分、搭 Fable 5.2 開高 58.2 分，前段班擠在約 3 分之內；Fable 5.2 開到最高反而是 55.7 分，每件任務 44 美元。GPT-6.2 Astra 53.5 分、GPT-6.2 Sol 48.6 分，成本最低。" width="840" height="508"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/ai-coding-13-months-matt-pocock-timeline/frontier-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/ai-coding-13-months-matt-pocock-timeline/frontier.svg' | relative_url }}" alt="Artificial Analysis 寫程式代理評比節錄：Claude Code 搭 Fable 5.2 開次高 58.5 分、搭 Opus 5.5 開最高 58.2 分、搭 Fable 5.2 開高 58.2 分，前段班擠在約 3 分之內；Fable 5.2 開到最高反而是 55.7 分，每件任務 44 美元。GPT-6.2 Astra 53.5 分、GPT-6.2 Sol 48.6 分，成本最低。" width="840" height="508"></picture>
   </a>
   <figcaption>自製圖表，數字取自 Artificial Analysis Coding Agent Index（2026-11-18 讀取），節錄 8 個組合；未列入第 2 名、同時混用兩家模型的 Devin Fusion（58.4 分）。分數與成本是不同單位，各畫在自己的尺上。來源：<a href="https://artificialanalysis.ai/agents/coding">[4]</a></figcaption>
 </figure>
@@ -248,7 +248,7 @@ Matt 用的詞是 dark factory，原指燈都不用開、全自動運轉的工�
 
 <figure>
   <a href="{{ '/assets/img/technical/ai-coding-13-months-matt-pocock-timeline/review-layers.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="ai-coding-13-months" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/ai-coding-13-months-matt-pocock-timeline/review-layers-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/ai-coding-13-months-matt-pocock-timeline/review-layers.svg' | relative_url }}" alt="四種審查各回答一個問題：看結果，問有沒有幫到人；看證據，問有沒有照要求做；看計畫與設計，問方向對不對；讀程式碼，問這是不是我願意負責的寫法。風險越高，往下疊越多層。" width="840" height="474"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/ai-coding-13-months-matt-pocock-timeline/review-layers-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/ai-coding-13-months-matt-pocock-timeline/review-layers.svg' | relative_url }}" alt="四種審查各回答一個問題：看結果，問有沒有幫到人；看證據，問有沒有照要求做；看計畫與設計，問方向對不對；讀程式碼，問這是不是我願意負責的寫法。風險越高，往下疊越多層。" width="840" height="474"></picture>
   </a>
   <figcaption>自製示意圖。四種審查對象整理自 No AI Slop 宣言第 17、18 條與 Lauren Tan 的演講；「依風險往下疊」是我的歸納。來源：<a href="https://gist.github.com/dexhorthy/4cc96f01be5b1208519e75dad250a948">[23]</a></figcaption>
 </figure>

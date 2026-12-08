@@ -79,7 +79,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-cost-control" data-type="image" href="{{ '/assets/img/ai-video/ai-video-cost-control-shot-flow.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-cost-control-shot-flow-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-cost-control-shot-flow.svg' | relative_url }}" width="1200" height="780" alt="一顆鏡頭的花錢流程：先看報價單、人核准這一張報價才生成；能用就記帳，不能用先寫失敗原因、改輸入再送，第三次要新報價並由人單獨放行；失敗也要記帳。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-cost-control-shot-flow.svg' | relative_url }}" width="1200" height="780" alt="一顆鏡頭的花錢流程：先看報價單、人核准這一張報價才生成；能用就記帳，不能用先寫失敗原因、改輸入再送，第三次要新報價並由人單獨放行；失敗也要記帳。">
     </picture>
   </a>
   <figcaption>圖 2：每一次花錢之前都有人點頭，每一次花完都有一列帳。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -102,7 +102,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-cost-control" data-type="image" href="{{ '/assets/img/ai-video/ai-video-cost-control-quote.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-cost-control-quote-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-cost-control-quote.svg' | relative_url }}" width="1200" height="920" alt="示意報價單列出拍什麼、模型、秒數、解析度、畫面比例、版本數、單價、這次估價、目前累計、第幾次與可能風險；改了解析度、秒數、版本數或提示詞，就要重新核准。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-cost-control-quote.svg' | relative_url }}" width="1200" height="920" alt="示意報價單列出拍什麼、模型、秒數、解析度、畫面比例、版本數、單價、這次估價、目前累計、第幾次與可能風險；改了解析度、秒數、版本數或提示詞，就要重新核准。">
     </picture>
   </a>
   <figcaption>圖 3：一張報價單的欄位（示意）。金色欄位一改，就是新報價。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -120,7 +120,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-cost-control" data-type="image" href="{{ '/assets/img/ai-video/ai-video-cost-control-reroll.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-cost-control-reroll-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-cost-control-reroll.svg' | relative_url }}" width="1200" height="720" alt="只換亂數設定重送，等於同一張彩券買兩次；應該先寫下失敗屬於構圖、角色走樣、動作破綻、首幀或人數哪一類，再改提示詞、首幀或秒數。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-cost-control-reroll.svg' | relative_url }}" width="1200" height="720" alt="只換亂數設定重送，等於同一張彩券買兩次；應該先寫下失敗屬於構圖、角色走樣、動作破綻、首幀或人數哪一類，再改提示詞、首幀或秒數。">
     </picture>
   </a>
   <figcaption>圖 4：只換亂數重送，像同一張彩券買兩次；寫下原因再改輸入，才是重新瞄準。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -169,7 +169,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-cost-control" data-type="image" href="{{ '/assets/img/ai-video/ai-video-cost-control-usable-second.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-cost-control-usable-second-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-cost-control-usable-second.svg' | relative_url }}" width="1200" height="760" alt="每可用秒成本＝所有嘗試的實付（成功、失敗、淘汰都算）÷ 最後真正剪進成片的秒數；方向參考永遠不算可用秒數，有條件可用的要修好用上才算。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-cost-control-usable-second.svg' | relative_url }}" width="1200" height="760" alt="每可用秒成本＝所有嘗試的實付（成功、失敗、淘汰都算）÷ 最後真正剪進成片的秒數；方向參考永遠不算可用秒數，有條件可用的要修好用上才算。">
     </picture>
   </a>
   <figcaption>圖 5：分子把失敗和淘汰的錢都算進去，分母只算真正剪進成片的秒數。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -220,7 +220,7 @@ hero_image: true
   <a class="portfolio-lightbox" data-gallery="ai-video-cost-control" data-type="image" href="{{ '/assets/img/ai-video/ai-video-cost-control-ledger.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-video/ai-video-cost-control-ledger-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/ai-video/ai-video-cost-control-ledger.svg' | relative_url }}" width="1200" height="660" alt="帳本兩段實付：賽前彩排 64.11 美元、正式比賽 60.82 美元，合計 124.93 美元；圖片生成的既有訂閱額度、自己電腦上的剪接混音、時間與設備都沒算進去。">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/ai-video/ai-video-cost-control-ledger.svg' | relative_url }}" width="1200" height="660" alt="帳本兩段實付：賽前彩排 64.11 美元、正式比賽 60.82 美元，合計 124.93 美元；圖片生成的既有訂閱額度、自己電腦上的剪接混音、時間與設備都沒算進去。">
     </picture>
   </a>
   <figcaption>圖 6：兩段實付加起來約 US$125；訂閱、時間、設備不在這個數字裡。 <span class="ae-fig__zoom">點圖放大</span></figcaption>

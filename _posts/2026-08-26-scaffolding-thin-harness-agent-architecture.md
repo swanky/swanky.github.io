@@ -90,7 +90,7 @@ Tibo 把這種情況叫做 **Capability Overhang**：模型能力已經跳升，
 
 <figure>
   <a href="{{ '/assets/img/technical/scaffolding-thin-harness-agent-architecture/scaffolding-decay-matrix.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="scaffolding-thin-harness-agent-architecture" data-type="image">
-    <img src="{{ '/assets/img/technical/scaffolding-thin-harness-agent-architecture/scaffolding-decay-matrix.svg' | relative_url }}" alt="AI Agent 架構折舊矩陣：Prompt hack、固定 Router、人工 Context 壓縮與 Retry spaghetti 容易隨模型進步折舊；規格、測試、權限、版本與決策紀錄則會繼續放大更強模型的能力" loading="lazy">
+    <img width="1200" height="760" src="{{ '/assets/img/technical/scaffolding-thin-harness-agent-architecture/scaffolding-decay-matrix.svg' | relative_url }}" alt="AI Agent 架構折舊矩陣：Prompt hack、固定 Router、人工 Context 壓縮與 Retry spaghetti 容易隨模型進步折舊；規格、測試、權限、版本與決策紀錄則會繼續放大更強模型的能力" loading="lazy">
   </a>
   <figcaption>真正要問的不是「要不要工程」，而是模型升級後，這項工程會放大能力，還是繼續把模型鎖在舊假設裡。點圖可開啟原尺寸。</figcaption>
 </figure>
@@ -145,7 +145,7 @@ OpenAI 在 8 月 19 日公開 Codex 的 Open Agent Harness 時，把 Harness 定
 
 <figure>
   <a href="{{ '/assets/img/technical/scaffolding-thin-harness-agent-architecture/thin-harness-stack.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="scaffolding-thin-harness-agent-architecture" data-type="image">
-    <img src="{{ '/assets/img/technical/scaffolding-thin-harness-agent-architecture/thin-harness-stack.svg' | relative_url }}" alt="薄 Harness 三層架構：應用層提供真實工作介面、業務脈絡、工具與權限；Harness 管理狀態、Context、工具迴圈、Sandbox、核准、失敗與證據；模型理解任務並自己決定路徑" loading="lazy">
+    <img width="1200" height="780" src="{{ '/assets/img/technical/scaffolding-thin-harness-agent-architecture/thin-harness-stack.svg' | relative_url }}" alt="薄 Harness 三層架構：應用層提供真實工作介面、業務脈絡、工具與權限；Harness 管理狀態、Context、工具迴圈、Sandbox、核准、失敗與證據；模型理解任務並自己決定路徑" loading="lazy">
   </a>
   <figcaption>Thin Harness 是減少脆弱假設，不是拿掉測試、安全、核准與稽核。點圖可開啟原尺寸。</figcaption>
 </figure>
@@ -193,7 +193,7 @@ OpenAI 那篇文章裡，我覺得最值得注意的不是 Notebook 本身，而
 
 <figure>
   <a href="{{ '/assets/img/technical/scaffolding-thin-harness-agent-architecture/artifact-driven-agent-loop.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="scaffolding-thin-harness-agent-architecture" data-type="image">
-    <img src="{{ '/assets/img/technical/scaffolding-thin-harness-agent-architecture/artifact-driven-agent-loop.svg' | relative_url }}" alt="Artifact-driven Agent 工作循環：從持久 Goal 與 Spec 產生 Agent Plan，只在高影響決策卡人工核准，執行後保存測試證據、決策紀錄與可搜尋 Artifact，再供下一次執行重用" loading="lazy">
+    <img width="1200" height="760" src="{{ '/assets/img/technical/scaffolding-thin-harness-agent-architecture/artifact-driven-agent-loop.svg' | relative_url }}" alt="Artifact-driven Agent 工作循環：從持久 Goal 與 Spec 產生 Agent Plan，只在高影響決策卡人工核准，執行後保存測試證據、決策紀錄與可搜尋 Artifact，再供下一次執行重用" loading="lazy">
   </a>
   <figcaption>Memory 不只是在聊天視窗裡「記得你」。工作型 Memory 要能被搜尋、驗證、比較與重跑。點圖可開啟原尺寸。</figcaption>
 </figure>

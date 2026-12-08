@@ -230,7 +230,7 @@ Hermes 有一組 hook，也就是讓插件在特定時刻插進來執行的掛�
 
 <figure>
   <a href="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/gate.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="hermes-hackathon" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/gate-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/gate.svg' | relative_url }}" alt="流程圖：模型決定呼叫工具後，先經過 pre_tool_call 關口，插件可以放行、改寫、擋下或交給人核准，之後工具才執行。下方列出關口看不到的四條路：Codex 原生執行、TUI 側邊 agent、輔助模型呼叫、腳本內部行為" width="840" height="464"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/gate-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/gate.svg' | relative_url }}" alt="流程圖：模型決定呼叫工具後，先經過 pre_tool_call 關口，插件可以放行、改寫、擋下或交給人核准，之後工具才執行。下方列出關口看不到的四條路：Codex 原生執行、TUI 側邊 agent、輔助模型呼叫、腳本內部行為" width="840" height="464"></picture>
   </a>
   <figcaption>自製圖解。關口行為依 Hermes 官方 hook 文件<a href="https://github.com/NousResearch/hermes-agent/blob/8af19a9f30982abfaec61f9e62d660f4ab7d42f3/website/docs/user-guide/features/hooks.md#L556">[12]</a>；看不到的路依各作者 README 自述。</figcaption>
 </figure>
@@ -320,7 +320,7 @@ issue 裡請我至少比五件事：關口還是提示、人為核准、最小�
 
 <figure>
   <a href="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/deny-or-allow.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="hermes-hackathon" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/deny-or-allow-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/deny-or-allow.svg' | relative_url }}" alt="三欄對照：預設擋下的有 Plan Mode、Seedguard、Mandate、Promise Keeper；交給人的有 Foreman；預設放行的有 safe-swap 與 Hermes Canvas。下方註明平台本身也不一致：Hermes 的 pre_tool_call 出錯會擋，middleware 出錯會放行，Codex hook 回傳不支援的欄位時照樣執行" width="840" height="502"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/deny-or-allow-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/deny-or-allow.svg' | relative_url }}" alt="三欄對照：預設擋下的有 Plan Mode、Seedguard、Mandate、Promise Keeper；交給人的有 Foreman；預設放行的有 safe-swap 與 Hermes Canvas。下方註明平台本身也不一致：Hermes 的 pre_tool_call 出錯會擋，middleware 出錯會放行，Codex hook 回傳不支援的欄位時照樣執行" width="840" height="502"></picture>
   </a>
   <figcaption>自製圖解。依各專案程式與 README、Hermes 與 Codex 官方文件整理。</figcaption>
 </figure>
@@ -468,7 +468,7 @@ Foreman 拿第一名，但 README 沒有任何效果數字，只有一個案例�
 
 <figure>
   <a href="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/check-order.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="hermes-hackathon" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/check-order-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/check-order.svg' | relative_url }}" alt="流程圖：模型送出 rm -r build 後依序經過四步。第一步守門插件檢查，看到原始指令；第二步套用另一個插件的改寫；第三步 Hermes 內建核准規則，看到改寫後的指令；第四步工具執行。缺口 A：守門插件沒看到最後版本，Plan Mode 與 Promise Keeper 的 README 都列了這一點。缺口 B：內建規則沒看到原始指令，safe-swap 把 rm -r 改成搬移後，不再命中遞迴刪除要核准的規則" width="840" height="384"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/check-order-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/check-order.svg' | relative_url }}" alt="流程圖：模型送出 rm -r build 後依序經過四步。第一步守門插件檢查，看到原始指令；第二步套用另一個插件的改寫；第三步 Hermes 內建核准規則，看到改寫後的指令；第四步工具執行。缺口 A：守門插件沒看到最後版本，Plan Mode 與 Promise Keeper 的 README 都列了這一點。缺口 B：內建規則沒看到原始指令，safe-swap 把 rm -r 改成搬移後，不再命中遞迴刪除要核准的規則" width="840" height="384"></picture>
   </a>
   <figcaption>自製圖解。四步的先後順序，是我把 Plan Mode<a href="https://github.com/100yenadmin/hermes-plan-mode/blob/4619a8dca04451bf628f849897bddf0b90669eb2/README.md#L762">[5]</a>、Promise Keeper<a href="https://github.com/MokiMeow/promise-keeper/blob/ab91fee21f607d5515a8e007cf615fc285718dd0/README.md#L39">[15]</a>、safe-swap<a href="https://github.com/itsolaph/hermes-safe-swap/blob/6e66f5fe6651e25951fcd3592a7ac2e75787e7f6/README.md">[13]</a> 三位作者的自述拼起來的，我沒有重跑。</figcaption>
 </figure>

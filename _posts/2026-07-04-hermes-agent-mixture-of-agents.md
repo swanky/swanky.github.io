@@ -237,7 +237,7 @@ OpenClaw 代表另一條路線：以個人自主助理與 skills 生態為主。
 這是我最想先做起來的應用。骨架大致是：
 
 <figure style="margin:1.6em auto;text-align:center;max-width:680px;">
-  <img src="{{ '/assets/img/hermes-moa/research-radar.svg' | relative_url }}" alt="AI Agent 研究雷達 pipeline 流程圖：Cron 每日觸發三路 Scout（News／Paper／GitHub）平行蒐集，匯整成研究摘要後經 Skeptic 反方檢查、MoA aggregator 整合，最後產出網站長文草稿、LinkedIn 觀點文與 X Thread 三種輸出" style="width:100%;height:auto;border:1px solid #eef0f2;border-radius:8px;">
+  <img loading="lazy" decoding="async" src="{{ '/assets/img/hermes-moa/research-radar.svg' | relative_url }}" alt="AI Agent 研究雷達 pipeline 流程圖：Cron 每日觸發三路 Scout（News／Paper／GitHub）平行蒐集，匯整成研究摘要後經 Skeptic 反方檢查、MoA aggregator 整合，最後產出網站長文草稿、LinkedIn 觀點文與 X Thread 三種輸出" style="width:100%;height:auto;border:1px solid #eef0f2;border-radius:8px;">
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.6em;">圖二：AI Agent 研究雷達——同一套骨架換掉資料來源與目標，就能變成顧問案源雷達</figcaption>
 </figure>
 
@@ -404,7 +404,7 @@ Hermes、OpenClaw、Claude Code、OpenAI Agents SDK 這類工具越強，越不�
 因此，比較務實的做法是按風險分級處理，用權限等級決定自動化程度：
 
 <figure style="margin:1.6em auto;text-align:center;max-width:720px;">
-  <img src="{{ '/assets/img/hermes-moa/risk-governance.svg' | relative_url }}" alt="Agent 風險治理分級圖：依 Agent 能力研判風險等級，低風險允許自動執行、中風險需人工審閱、高風險僅限人工核准、極高風險不自動化" style="width:100%;height:auto;border:1px solid #eef0f2;border-radius:8px;">
+  <img loading="lazy" decoding="async" src="{{ '/assets/img/hermes-moa/risk-governance.svg' | relative_url }}" alt="Agent 風險治理分級圖：依 Agent 能力研判風險等級，低風險允許自動執行、中風險需人工審閱、高風險僅限人工核准、極高風險不自動化" style="width:100%;height:auto;border:1px solid #eef0f2;border-radius:8px;">
   <figcaption style="font-size:0.85rem;color:#6b7280;margin-top:0.6em;">圖三：用權限等級決定自動化程度——能力越高、越接近不可逆操作，越要保留人工把關</figcaption>
 </figure>
 

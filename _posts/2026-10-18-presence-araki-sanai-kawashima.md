@@ -91,7 +91,7 @@ cta_context: photography
   <a class="portfolio-lightbox" data-gallery="presence-araki-sanai-kawashima" data-type="image" href="{{ '/assets/img/photo-notes/presence-araki-sanai-kawashima-two-journeys.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/photo-notes/presence-araki-sanai-kawashima-two-journeys-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/photo-notes/presence-araki-sanai-kawashima-two-journeys.svg' | relative_url }}" width="1200" height="650" alt="1971 年的蜜月之旅，和後來陽子生病到離世的照片，在 1991 年出版的《感傷之旅・冬之旅》裡放進同一本書">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/photo-notes/presence-araki-sanai-kawashima-two-journeys.svg' | relative_url }}" width="1200" height="650" alt="1971 年的蜜月之旅，和後來陽子生病到離世的照片，在 1991 年出版的《感傷之旅・冬之旅》裡放進同一本書">
     </picture>
   </a>
   <figcaption>圖 2：兩段旅程，收進《センチメンタルな旅・冬の旅》 <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -114,7 +114,7 @@ cta_context: photography
   <a class="portfolio-lightbox" data-gallery="presence-araki-sanai-kawashima" data-type="image" href="{{ '/assets/img/photo-notes/presence-araki-sanai-kawashima-triptych.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/photo-notes/presence-araki-sanai-kawashima-triptych-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/photo-notes/presence-araki-sanai-kawashima-triptych.svg' | relative_url }}" width="1200" height="720" alt="選片示意：兩排都是出發、途中、離開三格，只把中間的空椅子換成兩杯飲料，故事就從一個人在等變成有人來過">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/photo-notes/presence-araki-sanai-kawashima-triptych.svg' | relative_url }}" width="1200" height="720" alt="選片示意：兩排都是出發、途中、離開三格，只把中間的空椅子換成兩杯飲料，故事就從一個人在等變成有人來過">
     </picture>
   </a>
   <figcaption>圖 3：只換中間一張，故事就變了（選片示意，不是任何作品） <span class="ae-fig__zoom">點圖放大</span></figcaption>
@@ -138,7 +138,7 @@ cta_context: photography
   <a class="portfolio-lightbox" data-gallery="presence-araki-sanai-kawashima" data-type="image" href="{{ '/assets/img/photo-notes/presence-araki-sanai-kawashima-sightlines.svg' | relative_url }}">
     <picture>
       <source media="(max-width: 767px)" srcset="{{ '/assets/img/photo-notes/presence-araki-sanai-kawashima-sightlines-m.svg' | relative_url }}">
-      <img src="{{ '/assets/img/photo-notes/presence-araki-sanai-kawashima-sightlines.svg' | relative_url }}" width="1200" height="720" alt="俯視示意：面對面時相機和被拍的人視線撞在一起；站到對方旁邊後，兩人一起看向同一個方向，例如朝陽">
+      <img loading="lazy" decoding="async" src="{{ '/assets/img/photo-notes/presence-araki-sanai-kawashima-sightlines.svg' | relative_url }}" width="1200" height="720" alt="俯視示意：面對面時相機和被拍的人視線撞在一起；站到對方旁邊後，兩人一起看向同一個方向，例如朝陽">
     </picture>
   </a>
   <figcaption>圖 4：從面對面，走到對方身旁（俯視示意，不是作品） <span class="ae-fig__zoom">點圖放大</span></figcaption>
