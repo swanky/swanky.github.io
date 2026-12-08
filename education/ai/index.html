@@ -77,7 +77,7 @@ breadcrumbs:
       <div class="edu-card-grid">
         {% for article in sorted_articles %}
         <article class="edu-card">
-          {% if article.cover_image %}{% assign card_src = article.cover_image %}{% assign card_thumb = card_src | replace: '.jpg', '-card.jpg' | replace: '.jpeg', '-card.jpg' | replace: '.JPG', '-card.jpg' %}{% if card_thumb != card_src and card_thumbs contains card_thumb %}{% assign card_src = card_thumb %}{% endif %}<img class="edu-card__image" src="{{ card_src | relative_url }}" alt="{{ article.cover_alt | default: article.title }}" loading="lazy">{% endif %}
+          {% if article.cover_image %}{% assign card_src = article.cover_image %}{% assign card_thumb = card_src | replace: '.jpg', '-card.jpg' | replace: '.jpeg', '-card.jpg' | replace: '.JPG', '-card.jpg' %}{% if card_thumb != card_src and card_thumbs contains card_thumb %}{% assign card_src = card_thumb %}{% endif %}{% assign card_dims = site.data.image_dims[card_src] %}<img class="edu-card__image" src="{{ card_src | relative_url }}" alt="{{ article.cover_alt | default: article.title }}"{% if card_dims %} width="{{ card_dims[0] }}" height="{{ card_dims[1] }}"{% endif %} loading="lazy" decoding="async">{% endif %}
           <div class="edu-badges"><span class="edu-badge edu-badge--muted">{{ article.date | date: "%Y-%m-%d" }}</span></div>
           <h3>{{ article.title }}</h3>
           {% if article.description %}<p>{{ article.description }}</p>{% endif %}
