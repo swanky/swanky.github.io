@@ -10,6 +10,7 @@ const SERVICE_PAGES = [
   'technical/ai-agent-consulting/index.html',
   'technical/web3-consulting/index.html',
   'technical/ai-visual-production/index.html',
+  'enterprise/index.html',
   'education/modeling/index.html', // 課程頁：用 Course，不另加 Service（見 _includes/service-jsonld.html 註解）
 ];
 
