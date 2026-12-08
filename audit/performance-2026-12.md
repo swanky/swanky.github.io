@@ -109,7 +109,8 @@ Lighthouse 的 bootup-time 會把「歸不到某支外部 JS 的主執行緒時�
 
 ## 九、驗證指令與輸出摘要
 
-（`audit-toolsesultsudit-performance-2026-12\` 裡的 `*.mjs` 是量測腳本的留存副本，相對路徑以 `scratchpad\perf-work\` 為準，僅供參考、不能在該目錄直接執行。）
+（`audit-tools
+（audit-tools 目錄下 `results/audit-performance-2026-12/` 裡的 `*.mjs` 是量測腳本的留存副本，原本放在 scratchpad 的 `perf-work/`，相對路徑以那裡為準，僅供參考、不能在該目錄直接執行。）
 
 - `npm test`：`ℹ tests 606 / ℹ pass 606 / ℹ fail 0`（基準 597 項＋本 PR 新增 9 項）。
 - 建置：`bundle exec jekyll build -d _site`（最終建置 10 分 16 秒，無錯誤）。
