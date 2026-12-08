@@ -77,7 +77,7 @@ Blur 要停用官方網站了。這個消息讓我想到的，不只是又一個
 
 對一般使用者，差別仍然很大。**合約還在，不等於原本那個好用的產品還在。**誰整理掛單、誰找到對手、誰維護操作介面，都是另一層工作。不能因為底層程式仍可執行，就假設會有人接手原本的服務。
 
-治理權也是如此。基金會文件確實列出社群可設定市場與借貸協議費率的權限，但「能決定是否收費」和「有足夠交易可以收費」是兩件事。[[2]](https://docs.blur.foundation/governance.md)
+治理權也是如此。基金會文件確實列出社群可設定市場與借貸協議費率的權限，但「能決定是否收費」和「有足夠交易可以收費」是兩件事。[[2]](https://web.archive.org/web/20261013194034/https://docs.blur.foundation/governance.md)
 
 本文資料截點為 2026 年 10 月 13 日。關站消息已比對 The Block 與 CoinDesk 的報導；原始 X 公告在本次查閱時無法直接讀取，因此時程以媒體轉述標示，不假裝是親自讀到原文。[[1]](https://www.theblock.co/news/ecosystems/2026-10-12-blur-nft-marketplace-shutting-down-frontend-blend-418363)[[3]](https://www.coindesk.com/tech/2026/10/13/once-largest-ethereum-nft-marketplace-blur-is-shutting-down-after-volumes-collapse-99)
 
@@ -157,7 +157,7 @@ Abstract 10 月 6 日更新的官方服務條款，也已加入停止營運與�
 
 同樣由 Blur 創辦人 Pacman 推動的 Blast，10 月 2 日公布的理由更直接：維持網路的成本高過收入，看不到可持續的經營路徑。報導所列的 **10 月 26 日，是一般網站提取入口的截止日**；之後需要直接透過以太坊上的橋接合約處理，不能誤寫成那一天所有資產都自動消失。[[11]](https://www.theblock.co/news/business/2026-10-02-blast-ethereum-layer-2-shutting-down-417583)[[1]](https://www.theblock.co/news/ecosystems/2026-10-12-blur-nft-marketplace-shutting-down-frontend-blend-418363)
 
-本次查閱時，Blast 官方網站已顯示正在結束營運，要求使用者把資產移回以太坊，並提示提取約需一天。這也提醒我們：退出不是按一下就全部完成的事。[[12]](https://blast.io/en/bridge)
+本次查閱時，Blast 官方網站已顯示正在結束營運，要求使用者把資產移回以太坊，並提示提取約需一天。這也提醒我們：退出不是按一下就全部完成的事。[[12]](https://web.archive.org/web/20261014055809/https://blast.io/en/bridge)
 
 ### 再往外看，連 Lisk 也在收鏈、換生意
 
@@ -229,7 +229,7 @@ Blur 留下的問題是：我們把 NFT 做得越來越適合交易之後，有�
 ## 參考資料
 
 - **[1]** [The Block：Blur to shut down frontend next month as NFT trading volume dwindles](https://www.theblock.co/news/ecosystems/2026-10-12-blur-nft-marketplace-shutting-down-frontend-blend-418363)（2026-10-12；公告轉述與月成交額資料）。
-- **[2]** [Blur Foundation：Governance](https://docs.blur.foundation/governance.md)（治理權限，不是未來收入承諾）。
+- **[2]** [Blur Foundation：Governance](https://web.archive.org/web/20261013194034/https://docs.blur.foundation/governance.md)（治理權限，不是未來收入承諾）。
 - **[3]** [CoinDesk：Once-largest Ethereum NFT marketplace Blur is shutting down after volumes collapse 99%](https://www.coindesk.com/tech/2026/10/13/once-largest-ethereum-nft-marketplace-blur-is-shutting-down-after-volumes-collapse-99)（2026-10-13；本次可讀到搜尋索引中的報導內容，全文頁面未能直接開啟，用於交叉比對）。
 - **[4]** [Blur：官方市場首頁](https://blur.io/)（2026-10-13 查閱；產品宣傳與獎勵說明）。
 - **[5]** [Blur：Checks 系列交易頁](https://blur.io/collection/vv-checks)（只引用欄位區別，不引用即時價格）。
@@ -239,7 +239,7 @@ Blur 留下的問題是：我們把 NFT 做得越來越適合交易之後，有�
 - **[9]** [The Block：Pudgy Penguins-backed Ethereum L2 Abstract to shut down after losing “tens of millions”](https://www.theblock.co/news/ecosystems/2026-10-06-abstract-ethereum-layer-2-shutting-down-pudgy-penguins-igloo-417855)（2026-10-06；團隊公告與執行長說法的報導）。
 - **[10]** [Abstract：Terms of Service，第 12.5 節停止營運安排](https://abs.xyz/terms-of-service)（2026-10-06 更新；僅引用官方收尾安排，不作法律效力判斷）。
 - **[11]** [The Block：Blast to wind down network as costs exceed revenue](https://www.theblock.co/news/business/2026-10-02-blast-ethereum-layer-2-shutting-down-417583)（2026-10-02；10 月 26 日為一般網站提取入口期限）。
-- **[12]** [Blast：官方停止營運與提取提示](https://blast.io/en/bridge)（2026-10-13 查閱）。
+- **[12]** [Blast：官方停止營運與提取提示](https://web.archive.org/web/20261014055809/https://blast.io/en/bridge)（2026-10-13 查閱）。
 - **[13]** [Lisk：Introducing the New Lisk](https://lisk.com/blog/posts/introducing-the-new-lisk/)（2026 年 8 月；鏈關閉時程與企業財務服務轉向）。
 - **[14]** [Adam Weitsman：週末購入 117 隻 Pudgy Penguins 的原始貼文](https://x.com/AdamWeitsman/status/2109414248711381383)（UTC 2026-10-11 22:42，台灣時間 10 月 12 日；透過 X 公開嵌入資料及貼文擷取服務核對文字）。
 - **[15]** [CCN：Adam Weitsman Buys 117 Pudgy Penguins](https://www.ccn.com/news/crypto/adam-weitsman-buys-117-pudgy-penguins-nft-sales/)（2026-10-12；人物背景與購買消息的交叉比對）。
