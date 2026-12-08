@@ -190,6 +190,6 @@ cta_context: photography
 - **[5]** [東京國立近代美術館：Nakahira Takuma: Burn—Overflow](https://www.momat.go.jp/en/exhibitions/556)：《Provoke》創辦成員、三期、アレ・ブレ・ボケ、1973 年的自我批判。
 - **[6]** [Tate：Photobooks: Provoke](https://www.tate.org.uk/visit/tate-modern/display/artist-and-society/photobooks-provoke)：「一種新的攝影語言」。
 - **[7]** [森山大道官方網站：Biography](https://www.moriyamadaido.com/en/biography/)：1968、1972 年的出版。
-- **[8]** [卡提耶－布列松基金會：Yutaka Takanashi（2012 展覽）](https://www.henricartierbresson.org/en/expositions/yuka-takanashi-2/)：高梨豐是《Provoke》創辦成員，卻沒有走向刻意模糊的浪漫放任。
+- **[8]** [卡提耶－布列松基金會：Yutaka Takanashi（2012 展覽）](https://web.archive.org/web/20260712094232/https://www.henricartierbresson.org/en/expositions/yuka-takanashi-2/)：高梨豐是《Provoke》創辦成員，卻沒有走向刻意模糊的浪漫放任。
 - **[9]** [MoMA：Nobuyoshi Araki, Untitled from "Sentimental Journey, Winter Journey"](https://www.moma.org/collection/works/128437)：1971 年作品館藏。
 - **[10]** [深瀬昌久官方網站：Ravens](https://masahisafukase.com/ravens-2018/)：《鴉》1975–1986 年拍攝、1986 年初版。
