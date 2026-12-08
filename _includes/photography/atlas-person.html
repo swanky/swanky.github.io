@@ -8,6 +8,8 @@
 {%- endcomment -%}
 {%- assign p = include.p -%}
 {%- assign zone = site.data.photo_learn -%}
+{%- comment -%} 一人一頁時頁首 h1 之後沒有人名 h2，段落標題用 h2 才不會跳級；多人同頁維持 h3 {%- endcomment -%}
+{%- if include.single %}{% assign atlas_hn = "h2" %}{% else %}{% assign atlas_hn = "h3" %}{% endif -%}
 <section class="photo-author-light atlas-person{% if include.single %} atlas-person--single{% endif %}" id="{{ p.id }}" aria-labelledby="{% if include.single %}atlas-title{% else %}{{ p.id }}-name{% endif %}">
   <div class="photo-author-shell">
     <header class="atlas-person-head{% if p.portrait %} has-portrait{% endif %}">
@@ -31,10 +33,10 @@
     </header>
 
     <div class="post-content pl-ch-body atlas-body">
-      <h3 class="atlas-h">生平：只寫查得到的</h3>
+      <{{ atlas_hn }} class="atlas-h">生平：只寫查得到的</{{ atlas_hn }}>
       {{ p.bio }}
 
-      <h3 class="atlas-h">作品導覽<small>{{ p.works.size }} 件</small></h3>
+      <{{ atlas_hn }} class="atlas-h">作品導覽<small>{{ p.works.size }} 件</small></{{ atlas_hn }}>
       {% if p.works_intro %}<p>{{ p.works_intro }}</p>{% endif %}
       {% if p.figure %}
       <figure class="atlas-figure">
@@ -48,7 +50,7 @@
       {% if p.works_after %}{{ p.works_after }}{% endif %}
 
       {% if p.videos %}
-      <h3 class="atlas-h">影音<small>{{ p.videos.size }} 支</small></h3>
+      <{{ atlas_hn }} class="atlas-h">影音<small>{{ p.videos.size }} 支</small></{{ atlas_hn }}>
       <div class="atlas-videos">
       {%- for v in p.videos %}
         {%- if v.link_only %}
@@ -60,7 +62,7 @@
       </div>
       {% endif %}
 
-      <h3 class="atlas-h">拍照的人可以帶走什麼</h3>
+      <{{ atlas_hn }} class="atlas-h">拍照的人可以帶走什麼</{{ atlas_hn }}>
       <div class="pl-mine atlas-take"><b>我的看法</b>
         <ol>
           {%- for t in p.take %}
@@ -105,7 +107,7 @@
       {%- endcapture -%}
       {%- assign rel_html = rel_html | strip -%}
       {% if rel_html != '' %}
-      <h3 class="atlas-h">在這個專區繼續讀</h3>
+      <{{ atlas_hn }} class="atlas-h">在這個專區繼續讀</{{ atlas_hn }}>
       <ul class="atlas-related">
         {{ rel_html }}
       </ul>
