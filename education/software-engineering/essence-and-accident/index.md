@@ -50,8 +50,8 @@ sources:
 
 <figure class="sd-dg" data-dg>
 <figcaption class="sd-dg__cap">程式很快寫完，接著是三天的「這不是我要的」</figcaption>
-<div class="sd-steps"><span><b>程式很快寫完</b>寫的速度從來不是瓶頸</span><span class="is-key"><b>接著是三天的「這不是我要的」</b>瓶頸在寫之前</span></div>
-<p class="sd-dg__note">換了更快的鍵盤、更聰明的編輯器、甚至 AI，金色這一段常常沒有跟著縮短。</p>
+<div class="sd-steps"><span><b>程式很快寫完</b></span><span class="is-key"><b>接著是三天的「這不是我要的」</b></span></div>
+<p class="sd-dg__note">寫的速度從來不是瓶頸，瓶頸在寫之前。換了更快的鍵盤、更聰明的編輯器、甚至 AI，這段時間常常沒有跟著縮短。</p>
 </figure>
 
 Brooks 在 1986 年的技術報告裡講得更直接：「we see no silver bullet. There is no single development, in either technology or management technique, which by itself promises even one order of magnitude improvement in productivity, in reliability, in simplicity.」白話：看不到任何單一的技術或管理方法，能自己讓生產力、可靠度、簡潔度進步十倍（order of magnitude，數量級，也就是十倍）。銀彈是傳說中能一槍解決狼人的子彈，這裡比喻一招治好所有問題的萬靈丹。
