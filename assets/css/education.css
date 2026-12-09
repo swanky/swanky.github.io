@@ -436,3 +436,16 @@
 @media (max-width: 767.98px) { .edu-topic-grid { grid-template-columns: 1fr; } }
 .edu-course-row__media--covers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: center; padding: clamp(14px, 2.4vw, 26px); background: #0f1528; }
 .edu-course-row__media--covers img { width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+
+/* 手機：加了 .fz-stack 的表格改成一列一張卡，不用左右滑（三個學習區共用，2026-12-09） */
+@media (max-width: 720px) {
+  .edu-table-hint:has(+ .edu-table-wrap > .fz-stack) { display: none; }
+  .edu-table-wrap:has(> .fz-stack) { overflow: visible; border: 0; background: none; box-shadow: none; }
+  table.fz-stack { min-width: 0 !important; width: 100%; border: 0; background: none; }
+  .fz-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fz-stack, .fz-stack tbody, .fz-stack tr, .fz-stack td, .fz-stack th { display: block; }
+  .fz-stack tr { margin: 0 0 .7rem; padding: .85rem 1rem; border: 1.5px solid rgba(66, 52, 32, .3); border-radius: 12px; background: #fff; }
+  .fz-stack td, .fz-stack tbody th { padding: 0 !important; border: 0 !important; background: none !important; text-align: left; }
+  .fz-stack td + td, .fz-stack tbody th + td { margin-top: .55rem; }
+  .fz-stack td[data-th]::before { content: attr(data-th); display: block; font-size: .78rem; font-weight: 800; color: #5f5b53; }
+}
