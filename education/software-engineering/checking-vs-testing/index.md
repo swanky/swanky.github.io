@@ -62,6 +62,14 @@ Michael Bolton 在 2009 年提過一個好用的區分：檢查（checking）和
 
 Bolton 在文中指出，這類簡單的判定多半機器就能做（machine-decidable）。所以分工的原則很直接：能重複、能明確判定對錯的，寫成自動化，每次改動都跑。
 
+<figure class="sd-dg" data-dg>
+<figcaption class="sd-dg__cap">常見的分法：四類工作，兩類給機器，兩類留給人</figcaption>
+<div class="sd-bins">
+<div class="is-machine"><p class="sd-bins__h"><i class="bi bi-cpu" aria-hidden="true"></i><span>交給機器<small>能重複、能明確判定對錯</small></span></p><p class="sd-item"><b>每一版都要重跑的主流程</b>例如登入：接進每次改動都會跑的自動流程</p><p class="sd-item"><b>計算規則和邊界值</b>例如欄位剛好填到上限：用單元測試，最快也最便宜</p></div>
+<div class="is-human"><p class="sd-bins__h"><i class="bi bi-person" aria-hidden="true"></i><span>留給人<small>要有人去試、去看、去想</small></span></p><p class="sd-item"><b>新功能第一次驗收、試用體驗</b></p><p class="sd-item"><b>要不要接受上線</b>由業務負責人決定；這是判斷，不是規則</p></div>
+</div>
+</figure>
+
 常見做法大概是這樣分：
 
 - 每一版都要重跑的主流程，例如登入，接進每次改動都會跑的自動流程。

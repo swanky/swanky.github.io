@@ -48,6 +48,12 @@ sources:
 
 你一定看過這種場面：程式很快寫完，接著是三天的「這不是我要的」。寫的速度從來不是瓶頸，瓶頸在寫之前。換了更快的鍵盤、更聰明的編輯器、甚至 AI，這段時間常常沒有跟著縮短。
 
+<figure class="sd-dg" data-dg>
+<figcaption class="sd-dg__cap">程式很快寫完，接著是三天的「這不是我要的」</figcaption>
+<div class="sd-steps"><span><b>程式很快寫完</b>寫的速度從來不是瓶頸</span><span class="is-key"><b>接著是三天的「這不是我要的」</b>瓶頸在寫之前</span></div>
+<p class="sd-dg__note">換了更快的鍵盤、更聰明的編輯器、甚至 AI，金色這一段常常沒有跟著縮短。</p>
+</figure>
+
 Brooks 在 1986 年的技術報告裡講得更直接：「we see no silver bullet. There is no single development, in either technology or management technique, which by itself promises even one order of magnitude improvement in productivity, in reliability, in simplicity.」白話：看不到任何單一的技術或管理方法，能自己讓生產力、可靠度、簡潔度進步十倍（order of magnitude，數量級，也就是十倍）。銀彈是傳說中能一槍解決狼人的子彈，這裡比喻一招治好所有問題的萬靈丹。
 
 ## Brooks 怎麼分：本質與附帶
@@ -59,6 +65,8 @@ Brooks 在 1986 年的技術報告裡講得更直接：「we see no silver bulle
 本質的難，他列了四個特性：複雜、得配合別人訂的規定、一直在變、看不見。最難的一件，是決定到底要做什麼。
 
 反過來，他說過去最有成效的三個進步：高階語言、分時系統（多人同時共用一台電腦，送出後很快就看到結果）、整合的程式環境（把寫程式要用的工具接在一起），削掉的都是附帶的困難。關鍵在摘要那道算術：除非附帶的工作占了全部力氣的九成以上，否則把它壓到零，也換不到十倍。
+
+（最上面那張圖的「位元、暫存器」是機器內部的細節：位元是用 0 或 1 表示的一單位資料，暫存器是處理器裡暫放資料的位置。用高階語言寫程式時，通常不用自己處理這些。）
 
 ## 常見誤讀：這篇不是在說工具沒用
 

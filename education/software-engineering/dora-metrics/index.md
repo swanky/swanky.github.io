@@ -64,6 +64,17 @@ DORA（網站是 dora.dev）整理出的軟體交付指標，把這件事拆成�
 
 ## 常見走偏
 
+<figure class="sd-dg" data-dg>
+<figcaption class="sd-dg__cap">四種常見走偏，和它帶來的問題</figcaption>
+<div class="sd-pairs">
+<p><i class="bi bi-people" aria-hidden="true"></i><span><b>拿來比團隊</b>跟其他團隊或組織競爭<small>（另外提醒：性質差很多的系統硬比，容易誤導）</small></span><u aria-hidden="true">→</u><em>目標是讓自己的團隊隨時間進步</em></p>
+<p><i class="bi bi-person-badge" aria-hidden="true"></i><span><b>拿來評個人</b>數字跟考績綁在一起<small>（這一條是本頁的建議，不是 DORA 指南的原話）</small></span><u aria-hidden="true">→</u><em>大家會去衝數字，而不是改善工作</em></p>
+<p><i class="bi bi-bullseye" aria-hidden="true"></i><span><b>設成目標</b>「年底前每個應用程式都要一天部署好幾次」</span><u aria-hidden="true">→</u><em><span class="sd-split" aria-hidden="true"><i></i>→<i class="is-s"></i><i class="is-s"></i><i class="is-s"></i></span>常見例子：把一次部署拆成三次，部署頻率變好看，交付沒有變好</em></p>
+<p><i class="bi bi-eye" aria-hidden="true"></i><span><b>只盯一個</b>只衝快、不管穩</span><u aria-hidden="true">→</u><em>問題只是被推到正式環境</em></p>
+</div>
+<p class="sd-dg__note">官方建議挑幾個彼此會互相拉扯的指標一起看。</p>
+</figure>
+
 第一種：拿來比團隊。DORA 指南寫得很直接，目標是讓自己的團隊隨時間進步，不是跟其他團隊或組織競爭。它另外提醒，性質差很多的系統不要硬比：手機 App 和大型主機系統的數字放在一起，容易誤導。
 
 第二種：拿來評個人。這一條不是 DORA 指南的原話，是我的建議：數字一旦跟考績綁在一起，大家會去衝數字，而不是改善工作。
