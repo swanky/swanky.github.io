@@ -32,6 +32,46 @@ breadcrumbs:
 {% assign cab = site.data.ai_learn.modules | where: "slug", "coding-agent-basics" | first %}
 {% capture progress_keys %}{% for ch in mod.chapters %}{% if ch.status == 'published' %}{{ mod.slug }}/{{ ch.slug }},{% endif %}{% endfor %}{% endcapture %}
 <main id="main" class="education-page ae-page" data-act="skill">
+  <style>
+    /* 目錄頁解說圖（前綴 sti-）：四格說明書標註圖、六幕路線圖 */
+    .ae-page :where([data-dg] p) { margin: 0; }
+    .ae-page [data-dg] .ae-dg__caption { margin-top: 1.1rem; }
+    .ae-page .sti-circ { flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; display: inline-grid; place-items: center; background: var(--ae-skill-ink); color: #fff; font-weight: 800; font-size: .92rem; line-height: 1; }
+    .ae-page .sti-vs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-bottom: 1.4rem; }
+    .ae-page .sti-vs__row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .6rem .8rem; border-radius: 12px; border: 2px solid var(--c); background: var(--c-soft); font-size: .95rem; font-weight: 700; color: var(--ae-ink); }
+    .ae-page .sti-vs__row b { padding: .1rem .6rem; border-radius: 999px; background: var(--c-ink); color: #fff; }
+    .ae-page .sti-vs__row .bi { color: var(--ae-navy); }
+    .ae-page .sti-doc { --doc-w: 52%; position: relative; padding: 0 0 .7rem; }
+    .ae-page .sti-doc::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--doc-w); border: 2.5px solid var(--ae-navy); border-top-width: 8px; border-top-color: var(--ae-skill); border-radius: 16px; background: #fff; }
+    .ae-page .sti-doc__title { position: relative; display: flex; align-items: center; gap: .45rem; padding: .75rem 1rem .3rem; width: var(--doc-w); box-sizing: border-box; font-weight: 800; color: var(--ae-navy); }
+    .ae-page .sti-ln { position: relative; display: grid; grid-template-columns: var(--doc-w) minmax(1.5rem, 1fr) minmax(0, 18rem); align-items: center; padding: .3rem 0; }
+    .ae-page .sti-ln__txt { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .55rem; margin: 0 .8rem !important; padding: .5rem .7rem; border-radius: 10px; background: var(--ae-skill-soft); font-size: .92rem; line-height: 1.5; color: var(--ae-body); }
+    .ae-page .sti-ln__txt b { color: var(--ae-navy); font-size: 1rem; }
+    .ae-page .sti-ln__lead { position: relative; height: 0; border-top: 2.5px dashed var(--ae-skill); }
+    .ae-page .sti-ln__lead::before { content: ""; position: absolute; left: -5px; top: -6.5px; width: 9px; height: 9px; border-radius: 50%; background: var(--ae-skill); }
+    .ae-page .sti-ln__note { padding: .4rem .7rem; border-radius: 10px; border: 2px solid var(--ae-navy); background: #fff; font-size: .92rem; font-weight: 700; line-height: 1.5; color: var(--ae-navy); }
+    .ae-page .sti-route { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.6rem; }
+    .ae-page .sti-zone { position: relative; padding: 2.3rem .9rem 1rem; border: 2px dashed var(--c); border-radius: 16px; background: var(--c-soft); }
+    .ae-page .sti-zone + .sti-zone::before { content: "\F138"; font-family: "bootstrap-icons"; position: absolute; left: -1.95rem; top: 50%; transform: translateY(-50%); font-size: 1.5rem; line-height: 1; color: var(--ae-navy); }
+    .ae-page .sti-zone__label { position: absolute; left: .9rem; top: .55rem; display: flex; align-items: center; gap: .4rem; font-weight: 800; font-size: 1rem; color: var(--c-ink); }
+    .ae-page .sti-stops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem; }
+    .ae-page .sti-stops li { position: relative; display: flex; flex-direction: column; align-items: center; gap: .4rem; padding: .7rem .5rem; border: 2.5px solid var(--ae-navy); border-radius: 12px; background: #fff; text-align: center; font-size: .95rem; font-weight: 800; line-height: 1.4; color: var(--ae-navy); }
+    .ae-page .sti-stops li + li::before { content: "\F138"; font-family: "bootstrap-icons"; position: absolute; left: -1.5rem; top: 50%; transform: translateY(-50%); font-size: 1.15rem; font-weight: 400; line-height: 1; color: var(--ae-navy); }
+    @media (max-width: 991px) {
+      .ae-page .sti-route { grid-template-columns: 1fr; gap: 2.4rem; }
+      .ae-page .sti-zone + .sti-zone::before { content: "\F128"; left: 50%; top: -1.85rem; transform: translateX(-50%); }
+    }
+    @media (max-width: 767px) {
+      .ae-page .sti-vs { grid-template-columns: 1fr; }
+      .ae-page .sti-doc { --doc-w: 100%; }
+      .ae-page .sti-ln { grid-template-columns: 1fr; gap: .35rem; }
+      .ae-page .sti-ln__lead { display: none; }
+      .ae-page .sti-ln__note { margin: 0 .8rem; }
+      .ae-page .sti-stops { grid-template-columns: 1fr; gap: 1.6rem; }
+      .ae-page .sti-stops li { flex-direction: row; justify-content: center; }
+      .ae-page .sti-stops li + li::before { content: "\F128"; left: 50%; top: -1.4rem; transform: translateX(-50%); }
+    }
+  </style>
   <section class="edu-hero">
     <div class="edu-container edu-hero__grid">
       <div class="edu-hero__content">
@@ -99,6 +139,21 @@ breadcrumbs:
   <section id="four" class="edu-section">
     <div class="edu-container">
       <header class="edu-section-head"><span class="edu-eyebrow">Four Boxes</span><h2>一份說明書，四格就夠</h2><p>模板要你每次貼；Skill 存成一份說明書，AI 自己判斷這次要不要翻開。這個單元把一份說明書拆成四格，之後每學一招，都會落在其中一格。</p></header>
+      <figure class="ae-dg" data-dg>
+        <figcaption class="ae-dg__title"><i class="bi bi-journal-bookmark" aria-hidden="true"></i>一份說明書，四格就夠</figcaption>
+        <div class="sti-vs">
+          <p class="sti-vs__row" data-c="slate"><b>模板</b><span>要你每次貼</span></p>
+          <p class="sti-vs__row" data-c="skill"><b>Skill</b><span>存成一份說明書</span><i class="bi bi-arrow-right" aria-hidden="true"></i><span>AI 自己判斷這次要不要翻開</span></p>
+        </div>
+        <div class="sti-doc">
+          <p class="sti-doc__title"><i class="bi bi-journal-text" aria-hidden="true"></i>說明書</p>
+          <div class="sti-ln"><p class="sti-ln__txt"><span class="sti-circ">①</span><b>什麼時候用</b>你平常會怎麼開口交代這件事</p><span class="sti-ln__lead" aria-hidden="true"></span><p class="sti-ln__note">AI 靠這一句決定要不要翻開這份說明書</p></div>
+          <div class="sti-ln"><p class="sti-ln__txt"><span class="sti-circ">②</span><b>步驟與例外</b>照順序做哪些事</p><span class="sti-ln__lead" aria-hidden="true"></span><p class="sti-ln__note">遇到資料不齊、對不上的時候怎麼辦</p></div>
+          <div class="sti-ln"><p class="sti-ln__txt"><span class="sti-circ">③</span><b>交出什麼</b>成品長什麼樣子</p><span class="sti-ln__lead" aria-hidden="true"></span><p class="sti-ln__note">怎樣才算做完</p></div>
+          <div class="sti-ln"><p class="sti-ln__txt"><span class="sti-circ">④</span><b>哪些要問我</b>寄出、花錢、刪檔這類收不回來的事</p><span class="sti-ln__lead" aria-hidden="true"></span><p class="sti-ln__note">一定要你說「可以」</p></div>
+        </div>
+        <p class="ae-dg__caption">四格是史旺基的整理，不是官方格式。</p>
+      </figure>
       <div class="ae-grid" style="--cols:4">
         <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-chat-dots" aria-hidden="true"></i></div><h3>① 什麼時候用</h3><p>你平常會怎麼開口交代這件事。AI 靠這一句決定要不要翻開這份說明書。</p></div>
         <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-list-ol" aria-hidden="true"></i></div><h3>② 步驟與例外</h3><p>照順序做哪些事；遇到資料不齊、對不上的時候怎麼辦。</p></div>
@@ -136,6 +191,16 @@ breadcrumbs:
   <section id="chapters" class="edu-section">
     <div class="edu-container">
       <header class="edu-section-head"><span class="edu-eyebrow">Six Acts</span><h2>六幕，從看懂到自己寫</h2><p>前三幕是「看」：它怎麼運作、別人寫對了什麼、網路上有哪些；後三幕是「用」：串成流程、挑選別人的、寫下自己的。</p></header>
+      <figure class="ae-dg" data-dg>
+        <figcaption class="ae-dg__title"><i class="bi bi-map" aria-hidden="true"></i>六幕的路線：前三幕看，後三幕用</figcaption>
+        <div class="sti-route">
+          <div class="sti-zone" data-c="skill"><p class="sti-zone__label"><i class="bi bi-eye" aria-hidden="true"></i>看</p>
+            <ol class="sti-stops"><li><span class="sti-circ">1</span>它怎麼運作</li><li><span class="sti-circ">2</span>別人寫對了什麼</li><li><span class="sti-circ">3</span>網路上有哪些</li></ol></div>
+          <div class="sti-zone" data-c="key"><p class="sti-zone__label"><i class="bi bi-pencil-square" aria-hidden="true"></i>用</p>
+            <ol class="sti-stops"><li><span class="sti-circ">4</span>串成流程</li><li><span class="sti-circ">5</span>挑選別人的</li><li><span class="sti-circ">6</span>寫下自己的</li></ol></div>
+        </div>
+        <p class="ae-dg__caption">圈號是第幾幕；可以照順序讀，也可以挑卡住的那一幕。</p>
+      </figure>
       <ol class="ae-chapters">
         {% for ch in mod.chapters %}
         <li>
