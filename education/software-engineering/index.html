@@ -20,7 +20,7 @@ breadcrumbs:
 ---
 {% assign diagrams = site.data.se_learn.diagrams | where: "status", "published" %}
 {% assign tl = site.data.se_timeline %}
-<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261209-1">
+<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261209-2">
 {% assign ax = tl.axis %}
 {% assign allnodes = tl.acts[0].nodes | concat: tl.acts[1].nodes %}
 <main id="main" class="education-page se-tl">
@@ -153,6 +153,16 @@ breadcrumbs:
           <p><b>{{ r.n1 }}</b>{% if r.l1 %}<span>{{ r.l1 }}</span>{% endif %}</p>
           {% if r.n2 %}<p class="is-2"><b>{{ r.n2 }}</b><span>{{ r.l2 }}</span></p>{% endif %}
         </div>
+        {% if r.bars %}
+        <figure class="tl-bars tl-bars--{{ r.bars.kind }}" data-dg>
+          <figcaption class="tl-fig__h">{{ r.bars.title }}</figcaption>
+          {% if r.bars.scale %}<p class="tl-bars__scale" aria-hidden="true"><span>← {{ r.bars.scale[0] }}</span><span>{{ r.bars.scale[1] }}</span><span>{{ r.bars.scale[2] }} →</span></p>{% endif %}
+          <ol>
+            {% for it in r.bars.items %}<li class="{% if it.side %}is-{{ it.side }}{% endif %}{% if it.soft %} is-soft{% endif %}"><b>{{ it.l }}</b><div class="tl-bars__track"><i style="--w: {% if r.bars.kind == 'diverge' %}{{ it.w | times: 100 | divided_by: 30.0 }}{% else %}{{ it.w }}{% endif %}%"></i></div><span>{{ it.v }}</span></li>{% endfor %}
+          </ol>
+          <p class="tl-shrink__chartnote">{{ r.bars.note }}</p>
+        </figure>
+        {% endif %}
         <div class="tl-reality__txt"><h3>{% include education/kt.html t=r.h %}</h3><p>{{ r.p }}</p><small>{{ r.by }}</small></div>
       </article>
       {% endfor %}
@@ -165,7 +175,7 @@ breadcrumbs:
         <p class="tl-act__no">現在</p>
         <h2 id="tl-now-h"><span class="kt">金點回到</span><span class="kt">「知道對不對」</span><br><span class="kt">下一站是</span><span class="kt">「送上線」</span></h2>
       </header>
-      <ol class="ax-now">
+      <ol class="ax-now" data-dg aria-label="五格軸：金點現在停在「知道對不對」，下一站是「送上線」；每一格寫著現在由誰做與明天可以做的一件事">
         {% for c in ax.cells %}<li class="{% if c.state %}is-{{ c.state }}{% endif %}"><i>{% if c.state == 'current' %}多數團隊現在卡在這裡{% elsif c.state == 'next' %}下一站{% else %}第 {{ c.n }} 格{% endif %}</i><b>{{ c.name | replace: "｜", "" }}</b><em><span>現在由誰做</span>{{ c.who }}</em><p>{{ c.now }}</p><p class="ax-now__do"><span>明天可以做的一件事</span>{{ c.do }}</p></li>{% endfor %}
       </ol>
       <p class="ax__note">「現在由誰做」是示意，不是量測數據。{{ ax.note }}</p>
@@ -178,6 +188,10 @@ breadcrumbs:
       <div class="tl-now__do">
         <h3><span class="kt">六個</span><span class="kt">看得見的行為</span></h3>
         <p>做到哪些事，別人一看就知道你在用先進的方式做軟體？沒有一件需要特定的工具。每一件都顧著五格裡的某一格。</p>
+        <figure class="tl-bmap" data-dg>
+          <figcaption>六個行為，各顧五格裡的哪一格</figcaption>
+          <ol>{% for c in ax.cells %}<li><span>第 {{ c.n }} 格</span><b>{{ c.name | replace: "｜", "" }}</b><ul>{% for b in tl.behaviours %}{% if b.cell == c.n %}<li>{{ b.h }}</li>{% endif %}{% endfor %}</ul></li>{% endfor %}</ol>
+        </figure>
         <ol class="tl-now__list">
           {% assign prevc = 0 %}{% for b in tl.behaviours %}{% assign bc = ax.cells | where: "n", b.cell | first %}<li{% if b.cell == prevc %} class="is-same"{% endif %}>{% assign prevc = b.cell %}<i>顧第 {{ b.cell }} 格<span>{{ bc.name | replace: "｜", "" }}</span></i><b>{{ b.h }}</b><p>{{ b.p }}</p></li>{% endfor %}
         </ol>
@@ -243,6 +257,6 @@ breadcrumbs:
   set('1968');
   var tk=document.querySelector('.tl-viz__tokens');
   if(tk){ var arc=function(){ var a=tk.querySelector('.is-a'), b=tk.querySelector('.is-b'), i=tk.querySelector('i'); if(!a||!b||!i) return; var l=a.offsetLeft+a.offsetWidth/2, r=b.offsetLeft+b.offsetWidth/2; i.style.left=l+'px'; i.style.right=(tk.clientWidth-r)+'px'; }; arc(); window.addEventListener('resize',arc); if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(arc); } }
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){ root.classList.add('tl-anim'); var rv=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); rv.unobserve(e.target); } }); },{rootMargin:'0px 0px -12% 0px'}); [].forEach.call(document.querySelectorAll('.tl-node__when,.tl-node__body,.tl-node__quote,.tl-fig,.tl-reality__row,.ax-now li,.tl-lib__list li,.tl-posts li,.tl-next li,.tl-shrink__chart'),function(n){ rv.observe(n); }); }
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){ root.classList.add('tl-anim'); var rv=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); rv.unobserve(e.target); } }); },{rootMargin:'0px 0px -12% 0px'}); [].forEach.call(document.querySelectorAll('.tl-node__when,.tl-node__body,.tl-node__quote,.tl-fig,.tl-bars,.tl-bmap,.tl-reality__row,.ax-now li,.tl-lib__list li,.tl-posts li,.tl-next li,.tl-shrink__chart'),function(n){ rv.observe(n); }); }
 })();
 </script>

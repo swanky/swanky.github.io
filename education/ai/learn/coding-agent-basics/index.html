@@ -30,6 +30,45 @@ breadcrumbs:
 {% assign basics = site.data.ai_learn.modules | where: "slug", "ai-basics" | first %}
 {% capture progress_keys %}{% for ch in mod.chapters %}{% if ch.status == 'published' %}{{ mod.slug }}/{{ ch.slug }},{% endif %}{% endfor %}{% endcapture %}
 <main id="main" class="education-page ae-page" data-act="skill">
+  <style>
+    /* 目錄頁解說圖（cabi-）：每張最外層 .ae-dg.cabi-dg[data-dg]；文字皆取自本頁 */
+    .cabi-dg { margin: 0 0 1.75rem; }
+    .cabi-dg p { margin: 0; }
+    .cabi-n { position: relative; display: grid; align-content: start; gap: .35rem; min-width: 0; padding: .9rem 1rem; border: 2.5px solid var(--ae-navy); border-radius: 14px; background: var(--c-soft, #fff); color: var(--ae-navy); line-height: 1.6; overflow-wrap: anywhere; }
+    .cabi-n b { font-size: 1.05rem; line-height: 1.4; }
+    .cabi-n b .bi { margin-right: .3rem; color: var(--c-ink, var(--ae-navy)); }
+    .cabi-n > span { font-size: .93rem; color: #3c4b5c; }
+    .cabi-n > small { font-size: .82rem; font-weight: 700; color: var(--ae-slate-ink); }
+    .cabi-n--plain { background: #fff; }
+    .cabi-n--q { background: #fff; border-style: dashed; }
+    .cabi-act { justify-self: start; padding: .1rem .6rem; border-radius: 999px; background: var(--c-ink, var(--ae-navy)); color: #fff !important; font-size: .82rem !important; font-weight: 700; }
+    .cabi-chip { justify-self: start; display: inline-flex; align-items: center; gap: .3rem; padding: .12rem .55rem; border-radius: 8px; background: var(--ae-skill-soft); color: var(--ae-skill-ink) !important; font-size: .82rem !important; font-weight: 700; }
+    .cabi-ar { display: grid; gap: .3rem; align-content: center; justify-items: center; min-width: 0; text-align: center; font-size: .85rem; font-weight: 700; line-height: 1.45; color: var(--ae-navy); }
+    .cabi-ar::after { content: ""; width: 100%; min-width: 2.4rem; height: 12px; background: linear-gradient(var(--ae-navy), var(--ae-navy)) left center / calc(100% - 9px) 3px no-repeat, conic-gradient(from 240deg at 100% 50%, var(--ae-navy) 60deg, transparent 0) right center / 11px 12px no-repeat; }
+    .cabi-rule { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem .8rem; padding: .8rem 1rem; border: 2.5px solid var(--ae-navy); border-radius: 14px; background: var(--ae-skill-soft); color: var(--ae-navy); text-align: center; }
+    .cabi-rule b { font-size: 1.1rem; }
+    .cabi-rule > span:not(.cabi-act) { font-weight: 700; color: var(--ae-skill-ink); }
+    .cabi-row, .cabi-reads { display: grid; grid-template-columns: minmax(0, 1fr) minmax(5rem, 7.5rem) minmax(0, 1fr) minmax(5rem, 7.5rem) minmax(0, 1fr); gap: .5rem; align-items: center; }
+    .cabi-reads { align-items: stretch; margin: .2rem 0; }
+    .cabi-reads span { display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.6rem; font-size: .85rem; font-weight: 700; color: var(--ae-skill-ink); }
+    .cabi-reads span::before { content: ""; width: 12px; height: 2.4rem; flex: none; background: linear-gradient(var(--ae-skill-ink), var(--ae-skill-ink)) center top / 3px calc(100% - 9px) no-repeat, conic-gradient(from -30deg at 50% 100%, var(--ae-skill-ink) 60deg, transparent 0) center bottom / 12px 11px no-repeat; }
+    .cabi-reads span:last-child { grid-column: 5; }
+    .cabi-row { align-items: stretch; }
+    .cabi-row > .cabi-ar { align-self: center; }
+    .cabi-paths { display: grid; gap: 1.1rem; }
+    .cabi-path { display: grid; grid-template-columns: minmax(0, 1fr) minmax(2.6rem, 3.5rem) minmax(0, 1.2fr) minmax(2.6rem, 3.5rem) minmax(0, 1fr); gap: .5rem; align-items: stretch; }
+    .cabi-path > .cabi-ar, .cabi-path > .cabi-goals { align-self: center; }
+    .cabi-goals { list-style: none; margin: 0; padding: .7rem .8rem; display: grid; gap: .45rem; border-radius: 14px; background: var(--ae-cream); border: 2px solid var(--ae-line); }
+    .cabi-goals li { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); gap: .5rem; align-items: center; font-weight: 700; color: var(--ae-navy); line-height: 1.5; }
+    .cabi-goals li b { width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; background: var(--ae-key-ink); color: #fff; font-size: .85rem; }
+    @media (max-width: 767px) {
+      .cabi-row, .cabi-path { grid-template-columns: minmax(0, 1fr); }
+      .cabi-reads { display: none; }
+      .cabi-ar { grid-template-columns: auto minmax(0, 1fr); justify-items: start; justify-content: center; text-align: left; gap: .55rem; padding: .25rem 0; }
+      .cabi-ar::after { order: -1; width: 12px; min-width: 0; height: 2rem; background: linear-gradient(var(--ae-navy), var(--ae-navy)) center top / 3px calc(100% - 9px) no-repeat, conic-gradient(from -30deg at 50% 100%, var(--ae-navy) 60deg, transparent 0) center bottom / 12px 11px no-repeat; }
+      .cabi-rule { margin-bottom: .9rem; }
+    }
+  </style>
   <section class="edu-hero">
     <div class="edu-container edu-hero__grid">
       <div class="edu-hero__content">
@@ -56,6 +95,18 @@ breadcrumbs:
   <section class="edu-section edu-section--tint">
     <div class="edu-container">
       <header class="edu-section-head"><span class="edu-eyebrow">Two Questions</span><h2>兩個最先卡住的地方</h2><p>史旺姬（史旺基的原創虛擬角色，在這份教材裡是公司的實習生）接手一個小專案：讀書會的報名網站。她請 AI 幫忙改程式，兩週內遇到兩件事。（故事為虛構）</p></header>
+      <figure class="ae-dg cabi-dg" data-dg>
+        <figcaption class="ae-dg__title"><i class="bi bi-diagram-3" aria-hidden="true"></i>規則檔記「每次都要知道的事」，進度檔記「這次做到哪裡」</figcaption>
+        <div class="cabi-rule" data-c="skill"><span class="cabi-act">第一幕</span><b><i class="bi bi-journal-text" aria-hidden="true"></i>規則檔</b><span>每次都要知道的事</span></div>
+        <div class="cabi-reads" aria-hidden="true"><span>開工就讀到</span><span>開工就讀到</span></div>
+        <div class="cabi-row">
+          <div class="cabi-n cabi-n--plain"><b>一場對話</b><span>請 AI 幫忙改程式</span><span class="cabi-chip">開工就讀到規則檔</span></div>
+          <div class="cabi-ar">留下交接紀錄</div>
+          <div class="cabi-n" data-c="agent"><span class="cabi-act">第二幕</span><b><i class="bi bi-arrow-left-right" aria-hidden="true"></i>進度檔</b><span>這次做到哪裡</span></div>
+          <div class="cabi-ar">知道從哪裡接</div>
+          <div class="cabi-n cabi-n--plain"><b>下一場對話</b><span class="cabi-chip">開工就讀到規則檔</span></div>
+        </div>
+      </figure>
       <div class="ae-grid" style="--cols:2">
         <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-journal-text" aria-hidden="true"></i></div><h3>「你跑過測試了嗎？」她問了第四次</h3><p>AI 每次都回「改好了」，她每次都得追問。換一場對話，又要從頭提醒。第一幕把這句話寫進專案，讓它開工就讀到。</p></div>
         <div class="ae-card" data-c="agent"><div class="ae-card__icon"><i class="bi bi-arrow-left-right" aria-hidden="true"></i></div><h3>開完會回來，只看到「已完成」</h3><p>它是把東西改好了，還是真的打開來確認過？第二幕教你留下交接紀錄，讓下一場對話知道從哪裡接。</p></div>
@@ -70,7 +121,7 @@ breadcrumbs:
       <div class="ae-grid" style="--cols:3">
         <div class="ae-card" data-c="tip"><div class="ae-card__icon"><i class="bi bi-patch-check" aria-hidden="true"></i></div><h3>工具行為都有出處</h3><p>Claude Code 和 Codex 會怎麼讀規則、能還原什麼，都附官方文件連結，可以自己點開核對。</p></div>
         <div class="ae-card" data-c="tip"><div class="ae-card__icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></div><h3>範本可以直接抄</h3><p>第一幕有一份兩句話的規則檔和一份可擴充的骨架；第二幕有一則可以照著寫的交接紀錄。</p></div>
-        <div class="ae-card" data-c="tip"><div class="ae-card__icon"><i class="bi bi-person-workspace" aria-hidden="true"></i></div><h3>例子是虛構的小專案</h3><p>全程用「讀書會報名網站」當例子。換成你的專案時，把指令和頁面換成你實際在用的。</p></div>
+        <div class="ae-card" data-c="tip"><div class="ae-card__icon"><i class="bi bi-person" aria-hidden="true"></i></div><h3>例子是虛構的小專案</h3><p>全程用「讀書會報名網站」當例子。換成你的專案時，把指令和頁面換成你實際在用的。</p></div>
       </div>
       <div class="ae-mt">
         <p style="font-weight:800;color:var(--ae-navy);margin:0 0 .7rem">學完之後，你能做到這四件事：</p>
@@ -88,6 +139,26 @@ breadcrumbs:
   <section id="chapters" class="edu-section edu-section--tint">
     <div class="edu-container">
       <header class="edu-section-head"><span class="edu-eyebrow">Two Acts</span><h2>兩幕：先讓它記得規矩，再讓它接得回來</h2></header>
+      <figure class="ae-dg cabi-dg" data-dg>
+        <figcaption class="ae-dg__title"><i class="bi bi-signpost-split" aria-hidden="true"></i>卡住的地方 → 讀哪一幕 → 學完能做到</figcaption>
+        <div class="cabi-paths">
+          <div class="cabi-path">
+            <div class="cabi-n cabi-n--q"><small>卡住</small><b>「你跑過測試了嗎？」她問了第四次</b></div>
+            <div class="cabi-ar"></div>
+            <div class="cabi-n" data-c="skill"><span class="cabi-act">第一幕</span><b>先讓它記得規矩</b><span>把這句話寫進專案，讓它開工就讀到</span></div>
+            <div class="cabi-ar"></div>
+            <ol class="cabi-goals"><li><b>1</b>寫出第一份規則檔</li><li><b>2</b>判斷一條規則該放哪裡</li></ol>
+          </div>
+          <div class="cabi-path">
+            <div class="cabi-n cabi-n--q"><small>卡住</small><b>開完會回來，只看到「已完成」</b></div>
+            <div class="cabi-ar"></div>
+            <div class="cabi-n" data-c="agent"><span class="cabi-act">第二幕</span><b>再讓它接得回來</b><span>留下交接紀錄，讓下一場對話知道從哪裡接</span></div>
+            <div class="cabi-ar"></div>
+            <ol class="cabi-goals" start="3"><li><b>3</b>留下別人接得住的進度</li><li><b>4</b>離開前講好何時該停</li></ol>
+          </div>
+        </div>
+        <p class="ae-dg__caption">兩幕可以照順序讀，也可以只讀卡住的那一幕。</p>
+      </figure>
       <ol class="ae-chapters">
         {% for ch in mod.chapters %}
         <li>

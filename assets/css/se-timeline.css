@@ -612,3 +612,45 @@ main.se-tl { overflow: clip; }
 @media (max-width: 430px) { .tl-viz { padding-inline: 14px; } .tl-viz__tokens { gap: 2px; } .tl-viz__tokens span { padding: 4px 2px; font-size: .72rem; } .tl-viz__loop { gap: 14px; padding-inline: 8px; } .tl-viz__loop li { font-size: .78rem; } .tl-viz__loop li + li::before { left: -11px; } }
 /* 視窗不夠高時，左欄不要黏住，免得小圖的下半截被切掉 */
 @media (max-height: 800px) and (min-width: 861px) { .tl-node__when { position: static; } }
+
+/* 金色在這一頁只代表「瓶頸」，下面兩種圖都不用金色。
+   「寫變快之後，量到了什麼」的長條對照（2026-12-09）：長度依百分比等比例；diverge 以中間零線分左右，每邊滿格 30% */
+.se-tl .tl-bars { margin: clamp(28px, 4vw, 56px) 0 0; padding-top: clamp(20px, 2.4vw, 32px); border-top: 2px solid var(--tl-text); }
+.tl-bars ol { margin-top: clamp(14px, 1.8vw, 22px); }
+.tl-bars li { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr) minmax(0, 13em); gap: 8px clamp(14px, 2.4vw, 32px); align-items: center; padding: clamp(12px, 1.5vw, 18px) 0; border-top: 1px solid var(--tl-line); }
+.tl-bars li b { font-weight: 700; font-size: 1rem; line-height: 1.5; color: var(--tl-text); }
+.tl-bars li span { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.4; color: var(--tl-text); }
+.tl-bars__track { position: relative; height: clamp(18px, 2vw, 26px); background: rgba(66, 52, 32, .07); }
+.tl-bars__track i { position: absolute; top: 0; bottom: 0; left: 0; width: var(--w); background: var(--tl-ink); }
+.tl-bars .is-soft .tl-bars__track i { background: repeating-linear-gradient(135deg, var(--tl-ink) 0 3px, transparent 3px 7px); outline: 1.5px solid var(--tl-ink); outline-offset: -1.5px; }
+.tl-bars--diverge .tl-bars__track::after { content: ""; position: absolute; left: 50%; top: -8px; bottom: -8px; border-left: 2px solid var(--tl-text); }
+.tl-bars--diverge .tl-bars__track i { width: calc(var(--w) / 2); }
+.tl-bars--diverge .is-less .tl-bars__track i { left: auto; right: 50%; }
+.tl-bars--diverge .is-more .tl-bars__track i { left: 50%; }
+.tl-bars__scale { display: grid; grid-template-columns: 1fr auto 1fr; margin: clamp(14px, 1.8vw, 22px) 0 0; padding: 0 calc(13em + clamp(14px, 2.4vw, 32px)) 0 calc(9em + clamp(14px, 2.4vw, 32px)); font-size: .82rem; font-weight: 700; letter-spacing: .04em; color: var(--tl-muted); }
+.tl-bars__scale span:last-child { text-align: right; }
+.tl-bars__scale + ol { margin-top: 8px; }
+@media (max-width: 760px) {
+  .tl-bars li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .tl-bars__scale { padding: 0; }
+}
+html.tl-anim :is(.tl-bars, .tl-bmap) { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+html.tl-anim :is(.tl-bars, .tl-bmap).is-in { opacity: 1; transform: none; }
+
+/* 六個行為落在哪一格（深色區）：五格橫排，每格底下掛它顧的行為；沒有行為的格子留空並標明 */
+.se-tl .tl-bmap { margin: clamp(24px, 3vw, 40px) 0 clamp(8px, 2vw, 24px); padding-top: clamp(18px, 2.2vw, 28px); border-top: 2px solid #fffdf9; }
+.tl-bmap figcaption { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.4; color: #fffdf9; }
+.tl-bmap > ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: clamp(14px, 1.8vw, 22px); }
+.tl-bmap > ol > li { display: grid; align-content: start; gap: 6px; padding-top: 12px; border-top: 10px solid var(--tl-line-dark); }
+.tl-bmap > ol > li:has(ul li) { border-top-color: #fffdf9; }
+.tl-bmap span { font-size: .8rem; letter-spacing: .06em; color: var(--tl-on-dark); }
+.tl-bmap b { font-size: clamp(.95rem, 1.3vw, 1.1rem); line-height: 1.4; color: #fffdf9; }
+.tl-bmap ul { display: grid; gap: 6px; margin-top: 6px; }
+.tl-bmap ul li { padding: .45rem .6rem; border: 1.5px solid rgba(255, 253, 249, .7); font-size: .95rem; font-weight: 700; line-height: 1.45; color: #fffdf9; }
+.tl-bmap ul:empty::after { content: "這六件沒有落在這一格"; font-size: .86rem; line-height: 1.6; color: var(--tl-on-dark); }
+@media (max-width: 760px) {
+  .tl-bmap > ol { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .tl-bmap > ol > li { grid-template-columns: 4.2em minmax(0, 1fr); gap: 4px 12px; padding: 12px 0 12px 12px; border-top: 0; border-left: 8px solid var(--tl-line-dark); margin-bottom: 6px; }
+  .tl-bmap > ol > li:has(ul li) { border-left-color: #fffdf9; }
+  .tl-bmap ul { grid-column: 1 / -1; margin-top: 2px; }
+}
