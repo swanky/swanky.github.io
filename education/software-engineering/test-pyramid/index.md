@@ -72,6 +72,16 @@ sources:
 
 Google Testing Blog 2015 年的文章還點了另一種：沙漏。那篇文章把中間層叫整合測試、最上層叫端到端測試（從頭到尾模擬使用者操作），大致對應圖上的服務層與介面層。沙漏是下面有很多單元測試，中間該用整合測試的地方，卻直接拿端到端測試去補。
 
+<figure class="sd-dg" data-dg>
+<figcaption class="sd-dg__cap">同樣三層，三種輪廓</figcaption>
+<div class="sd-shapes">
+<div class="sd-shape"><b>金字塔<small>越下層越多</small></b><div class="sd-shape__stack"><span class="is-thin" style="--w:44%">介面</span><span style="--w:70%">服務</span><span style="--w:100%">單元</span></div></div>
+<div class="sd-shape"><b>冰淇淋甜筒<small>把金字塔倒過來，上重下輕</small></b><div class="sd-shape__stack"><span style="--w:100%">畫面操作腳本：幾乎全是</span><span style="--w:70%" aria-hidden="true">&nbsp;</span><span class="is-thin" style="--w:44%">單元測試：寥寥無幾</span></div><p>常見的結果：跑一次一小時、三天兩頭壞，最後沒人相信紅燈。</p></div>
+<div class="sd-shape"><b>沙漏<small>中間改用最上層去補</small></b><div class="sd-shape__stack"><span style="--w:100%">端到端測試：拿來補中間</span><span class="is-thin" style="--w:44%">整合測試：該用卻沒用</span><span style="--w:100%">單元測試：很多</span></div></div>
+</div>
+<p class="sd-dg__note">輪廓是示意，橫條寬窄不是實際比例。甜筒是 Fowler 的形容；沙漏是 Google Testing Blog 2015 年的文章點出的另一種，它把中間層叫整合測試、最上層叫端到端測試。</p>
+</figure>
+
 那比例該多少？那篇文章說，Google 常給的初步猜測是 70／20／10：七成單元、兩成整合、一成端到端。但它也講明，每個團隊的比例會不同，重點是維持金字塔的形狀。這個數字是起點，不是考核指標。
 
 ## 明天可以怎麼開始
