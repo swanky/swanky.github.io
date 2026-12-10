@@ -1,0 +1,106 @@
+---
+layout: default
+---
+{%- comment -%}
+知識庫條目版型。條目檔放 education/crypto/wiki/<slug>.md，front matter：
+  wiki: web3／wiki_id（＝slug）／title／summary（一句話）／category（_data/web3_wiki.yml 的 id）
+  verified（最後查核日）／related（其他條目的 wiki_id 陣列）／deep（連回專欄：title、url、note）
+  illus（src：1536×1024 的 .webp，同目錄要有 -768.webp；alt 以「AI 生成插畫：」開頭）
+  figure（src、src_m、width、height、width_m、height_m、alt、caption）／sources（name、url、note）
+「提到這一條的條目」由其他條目的 related 自動反查，不用手填。
+{%- endcomment -%}
+{%- assign wiki = site.data.web3_wiki -%}
+{%- assign entries = site.pages | where: "wiki", page.wiki -%}
+{%- assign cat = wiki.categories | where: "id", page.category | first -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "主頁", "item": "{{ '/' | absolute_url }}"},
+    {"@type": "ListItem", "position": 2, "name": "教育訓練", "item": "{{ '/education/' | absolute_url }}"},
+    {"@type": "ListItem", "position": 3, "name": "Web3 學習分享", "item": "{{ '/education/crypto/' | absolute_url }}"},
+    {"@type": "ListItem", "position": 4, "name": {{ wiki.title | jsonify }}, "item": "{{ wiki.url | absolute_url }}"},
+    {"@type": "ListItem", "position": 5, "name": {{ page.title | jsonify }}, "item": "{{ page.url | absolute_url }}"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DefinedTerm",
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.summary | jsonify }},
+  "url": "{{ page.url | absolute_url }}",
+  "inDefinedTermSet": {"@type": "DefinedTermSet", "name": {{ wiki.title | jsonify }}, "url": "{{ wiki.url | absolute_url }}"}
+}
+</script>
+<main id="main" class="education-page">
+  {% include wiki/style.html %}
+  <article class="wk-entry">
+    <div class="wk-narrow">
+      <nav class="wk-crumb" aria-label="所在位置"><a href="{{ '/education/crypto/' | relative_url }}">Web3 學習分享</a> › <a href="{{ wiki.url | relative_url }}">{{ wiki.title }}</a>{% if cat %} › <a href="{{ wiki.url | relative_url }}#{{ cat.id }}">{{ cat.name }}</a>{% endif %}</nav>
+      <h1>{{ page.title }}</h1>
+      <p class="wk-summary">{{ page.summary }}</p>
+      <p class="wk-meta">{% if page.verified %}<span>最後查核：<time datetime="{{ page.verified | date: '%Y-%m-%d' }}">{{ page.verified | date: '%Y-%m-%d' }}</time></span>{% endif %}{% if cat %}<span>分類：{{ cat.name }}</span>{% endif %}</p>
+
+      {% if page.illus %}
+      {% include education/illus.html class="edu-illus wk-illus" src=page.illus.src alt=page.illus.alt width=1536 height=1024 eager=true label="AI 生成情境示意圖" %}
+      {% endif %}
+
+      {% if page.figure %}
+      <figure class="wk-fig">
+        <picture>
+          {% if page.figure.src_m %}<source media="(max-width: 767px)" srcset="{{ page.figure.src_m | relative_url }}"{% if page.figure.width_m %} width="{{ page.figure.width_m }}" height="{{ page.figure.height_m }}"{% endif %}>{% endif %}
+          <img src="{{ page.figure.src | relative_url }}" width="{{ page.figure.width }}" height="{{ page.figure.height }}" alt="{{ page.figure.alt | escape }}" decoding="async">
+        </picture>
+        {% if page.figure.caption %}<figcaption>{{ page.figure.caption }}</figcaption>{% endif %}
+      </figure>
+      {% endif %}
+
+      <div class="wk-body">
+        {{ content }}
+      </div>
+
+      {% if page.deep %}
+      <section class="wk-block" aria-labelledby="wk-deep">
+        <h2 id="wk-deep">想讀完整的來龍去脈</h2>
+        <ul class="wk-links">
+          {% for d in page.deep %}<li><a href="{{ d.url | relative_url }}">{{ d.title }}</a>{% if d.note %}<span>{{ d.note }}</span>{% endif %}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if page.related %}
+      <section class="wk-block" aria-labelledby="wk-related">
+        <h2 id="wk-related">相關條目</h2>
+        <ul class="wk-links">
+          {% for rid in page.related %}{% assign r = entries | where: "wiki_id", rid | first %}{% if r %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a><span>{{ r.summary }}</span></li>{% endif %}{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% assign backlinks = '' | split: '' %}
+      {% for e in entries %}{% if e.related contains page.wiki_id %}{% unless page.related contains e.wiki_id %}{% assign backlinks = backlinks | push: e %}{% endunless %}{% endif %}{% endfor %}
+      {% if backlinks.size > 0 %}
+      <section class="wk-block" aria-labelledby="wk-back">
+        <h2 id="wk-back">還有這些條目提到它</h2>
+        <ul class="wk-links">
+          {% for r in backlinks %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a><span>{{ r.summary }}</span></li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if page.sources %}
+      <section class="wk-block" aria-labelledby="wk-src">
+        <h2 id="wk-src">出處</h2>
+        <ol class="wk-sources">
+          {% for s in page.sources %}<li>{% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}{% if s.note %}（{{ s.note }}）{% endif %}</li>{% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+
+      <p class="wk-foot">這是一份持續增補的筆記：每一條只講一個觀念，附上出處與最後查核日期，內容有變動就更新日期。本文是教學整理，不構成投資、法律或稅務建議。<br><a href="{{ wiki.url | relative_url }}">← 回 {{ wiki.title }} 總索引</a></p>
+    </div>
+  </article>
+</main>
