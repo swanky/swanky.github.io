@@ -107,9 +107,12 @@ export const CITIES = [
   { zh: '奈洛比', en: 'Nairobi', aliases: [], tz: 'Africa/Nairobi', group: '中東與非洲' },
 ];
 
-// 搜尋：正規化（臺→台、去空白、轉小寫）後做子字串比對，台灣群組優先
+// 搜尋：正規化後做子字串比對，台灣群組優先。
+// 正規化＝全形轉半形（NFKC：「Ｔｏｋｙｏ」「１」）、轉小寫、臺→台、去空白、去掉不影響地名的標點
+// （句點、引號、括號——「Washington DC」也能對到「Washington D.C.」）。兩邊都套同一套，比對對稱。
 function normalize(s) {
-  return s.toLowerCase().replace(/臺/g, '台').replace(/\s+/g, '');
+  return String(s).normalize('NFKC').toLowerCase().replace(/臺/g, '台').replace(/\s+/g, '')
+    .replace(/[.'"()\[\]「」『』。]/g, '');
 }
 
 export function searchCities(query, limit = 12) {
@@ -128,7 +131,91 @@ export function searchCities(query, limit = 12) {
 // ②台灣縣市：以縣市名開頭（「台北市大安區」「taipei city」）或候選全在台灣（全台同一時區，排盤只用時區）。
 // 國外城市只認完全相同——子字串太鬆（「san」會對到洛杉磯、「漢」對到首爾），寧可請訪客點清單。
 const TAIWAN = { zh: '台灣', en: 'Taiwan', aliases: [], tz: 'Asia/Taipei', group: '台灣' };
+// 分隔符號容錯：「Tokyo, Japan」「東京，日本」「高雄／台灣」。含分隔符號就先分段，再整串判斷：
+//   每一段都必須認得——是城市，或是那座城市所屬國家／地區的名稱；城市段落必須全在同一時區。
+//   有任何一段認不得（「Paris, Texas」「London, Ontario」「Moscow, Idaho」）或互相矛盾
+//   （「台北, 東京」「高雄路, 首爾」）一律不猜，回 null，請訪客從清單點選。
+const SEPARATORS = /[,、;/|]+/;
+// 國家／地區名稱 → 該國在城市庫裡的時區（只用來確認「城市, 國家」對得上，不會單獨帶入）
+const COUNTRIES = [
+  [['台灣', 'taiwan', '中華民國', 'roc'], ['Asia/Taipei']],
+  [['日本', 'japan'], ['Asia/Tokyo']],
+  [['韓國', '南韓', 'korea', 'southkorea'], ['Asia/Seoul']],
+  [['中國', '中國大陸', 'china', 'prc'], ['Asia/Shanghai']],
+  [['香港', 'hongkong'], ['Asia/Hong_Kong']],
+  [['澳門', 'macau', 'macao'], ['Asia/Macau']],
+  [['新加坡', 'singapore'], ['Asia/Singapore']],
+  [['馬來西亞', 'malaysia'], ['Asia/Kuala_Lumpur']],
+  [['泰國', 'thailand'], ['Asia/Bangkok']],
+  [['越南', 'vietnam'], ['Asia/Ho_Chi_Minh']],
+  [['菲律賓', 'philippines'], ['Asia/Manila']],
+  [['印尼', 'indonesia'], ['Asia/Jakarta']],
+  [['印度', 'india'], ['Asia/Kolkata']],
+  [['阿聯', '阿聯酋', 'uae', 'unitedarabemirates'], ['Asia/Dubai']],
+  [['美國', 'usa', 'us', 'unitedstates', 'unitedstatesofamerica', 'america'],
+    ['America/New_York', 'America/Chicago', 'America/Denver', 'America/Phoenix', 'America/Los_Angeles', 'America/Anchorage', 'Pacific/Honolulu']],
+  [['加拿大', 'canada'], ['America/Vancouver', 'America/Toronto']],
+  [['墨西哥', 'mexico'], ['America/Mexico_City']],
+  [['巴西', 'brazil'], ['America/Sao_Paulo']],
+  [['阿根廷', 'argentina'], ['America/Argentina/Buenos_Aires']],
+  [['英國', 'uk', 'unitedkingdom', 'england', 'greatbritain'], ['Europe/London']],
+  [['法國', 'france'], ['Europe/Paris']],
+  [['德國', 'germany'], ['Europe/Berlin']],
+  [['荷蘭', 'netherlands'], ['Europe/Amsterdam']],
+  [['比利時', 'belgium'], ['Europe/Brussels']],
+  [['瑞士', 'switzerland'], ['Europe/Zurich']],
+  [['奧地利', 'austria'], ['Europe/Vienna']],
+  [['義大利', 'italy'], ['Europe/Rome']],
+  [['西班牙', 'spain'], ['Europe/Madrid']],
+  [['葡萄牙', 'portugal'], ['Europe/Lisbon']],
+  [['愛爾蘭', 'ireland'], ['Europe/Dublin']],
+  [['瑞典', 'sweden'], ['Europe/Stockholm']],
+  [['丹麥', 'denmark'], ['Europe/Copenhagen']],
+  [['挪威', 'norway'], ['Europe/Oslo']],
+  [['芬蘭', 'finland'], ['Europe/Helsinki']],
+  [['波蘭', 'poland'], ['Europe/Warsaw']],
+  [['捷克', 'czech', 'czechia', 'czechrepublic'], ['Europe/Prague']],
+  [['希臘', 'greece'], ['Europe/Athens']],
+  [['土耳其', 'turkey', 'türkiye', 'turkiye'], ['Europe/Istanbul']],
+  [['俄羅斯', 'russia'], ['Europe/Moscow']],
+  [['澳洲', '澳大利亞', 'australia'], ['Australia/Sydney', 'Australia/Melbourne', 'Australia/Brisbane', 'Australia/Perth']],
+  [['紐西蘭', 'newzealand'], ['Pacific/Auckland']],
+  [['以色列', 'israel'], ['Asia/Jerusalem']],
+  [['埃及', 'egypt'], ['Africa/Cairo']],
+  [['南非', 'southafrica'], ['Africa/Johannesburg']],
+  [['肯亞', 'kenya'], ['Africa/Nairobi']],
+];
+function countryTzs(part) {
+  const q = normalize(part);
+  const hit = COUNTRIES.find(([names]) => names.some((n) => normalize(n) === q));
+  return hit ? hit[1] : null;
+}
+
 export function matchCity(query) {
+  const raw = String(query || '').normalize('NFKC');
+  if (!SEPARATORS.test(raw)) return matchCityExact(raw);
+  const parts = raw.split(SEPARATORS).map((p) => p.trim()).filter(Boolean);
+  if (!parts.length) return null;
+  const cities = [];
+  const regions = [];
+  let unknown = 0;
+  for (const part of parts) {
+    const c = matchCityExact(part);
+    if (c && c !== TAIWAN) { cities.push(c); continue; }
+    const tzs = countryTzs(part);
+    if (tzs) { regions.push(tzs); continue; }
+    if (c) { cities.push(c); continue; } // 只打「台灣」也能當城市（全台同一時區）
+    unknown += 1; // 認不得的段落：只有台灣地名後面接行政區（「台北市, 大安區」）才放行，見下方
+  }
+  if (!cities.length) return null;
+  const tz = cities[0].tz;
+  if (unknown && tz !== 'Asia/Taipei') return null; // 國外城市有一段認不得：不猜（Paris, Texas 不是巴黎）
+  if (!cities.every((c) => c.tz === tz)) return null;
+  if (!regions.every((tzs) => tzs.includes(tz))) return null;
+  return cities[0];
+}
+
+function matchCityExact(query) {
   const q = normalize(query || '');
   if (!q) return null;
   if (q === '台灣' || q === 'taiwan') return TAIWAN;

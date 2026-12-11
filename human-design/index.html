@@ -82,6 +82,11 @@ extra_css: |
   .hd-btn-generate { width: 100%; margin-top: 6px; }
   .hd-error { background: #fdecec; border: 1px solid #f5c6c6; color: #b53636; border-radius: 8px; padding: 12px 14px; font-size: 0.9rem; margin-top: 14px; display: none; }
   .hd-error.is-show { display: block; }
+  /* 欄位旁錯誤提示（hd-form.js 產生）：放在欄位標題與輸入框之間，手機鍵盤與城市清單都不會蓋到 */
+  .hd-field { scroll-margin-top: 88px; }
+  .hd-field-error { margin: 0 0 7px; padding: 8px 11px; border-left: 3px solid #b53636; border-radius: 6px; background: #fdecec; color: #8f2424; font-size: .84rem; line-height: 1.55; }
+  .hd-field-error[hidden] { display: none; }
+  .hd-field [aria-invalid="true"] { border-color: #c94a4a; box-shadow: 0 0 0 3px rgba(201,74,74,.12); }
   #hd-result { display: none; }
   .hd-brief-panel { max-width: 1000px; margin: 26px auto 6px; background: #fff; border: 1px solid var(--c-line); border-radius: 16px; padding: 22px 24px; }
   @media (max-width: 600px) { .hd-brief-panel { padding: 18px 12px; } }
@@ -189,10 +194,24 @@ extra_css: |
   .hd-offer-copy h3 { margin: 0 0 10px; color: #111; font-size: 1.35rem; line-height: 1.45; font-weight: 750; }
   .hd-offer-copy h3 span { color: #8B5E00; }
   .hd-offer-lead { margin: 0; color: #5f5a50; font-size: .94rem; line-height: 1.75; }
-  .hd-offer-points { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 20px; }
-  .hd-offer-point { min-width: 0; padding: 13px 13px 12px; border: 1px solid #eee5d2; border-radius: 10px; background: #fffaf0; }
-  .hd-offer-point strong { display: block; margin-bottom: 4px; color: #2c2924; font-size: .87rem; }
-  .hd-offer-point span { display: block; color: #756e61; font-size: .79rem; line-height: 1.55; }
+  /* 免費 vs 報告對照：左淡（已拿到）右金（多出來的），一眼分出兩者 */
+  .hd-offer-compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 18px; }
+  .hd-offer-col { min-width: 0; padding: 13px 14px 12px; border: 1px solid #eee5d2; border-radius: 10px; background: #faf8f3; }
+  .hd-offer-col.is-report { border-color: #E5A300; background: #fffaf0; }
+  .hd-offer-col-title { margin: 0 0 6px; color: #2c2924; font-size: .87rem; font-weight: 750; }
+  .hd-offer-col.is-free .hd-offer-col-title { color: #5f5a50; }
+  .hd-offer-col ul { list-style: none; margin: 0; padding: 0; }
+  .hd-offer-col li { position: relative; padding: 3px 0 3px 19px; color: #5f5a50; font-size: .8rem; line-height: 1.5; }
+  .hd-offer-col li::before { content: '✓'; position: absolute; left: 0; top: 3px; color: #8a8275; font-weight: 800; }
+  .hd-offer-col.is-report li { color: #3b3730; }
+  .hd-offer-col.is-report li::before { content: '＋'; color: #8B5E00; }
+  /* 次要按鈕：白底金框（主按鈕是右側實心金），手機拇指好按 */
+  .hd-offer-preview-btn { display: block; width: 100%; min-height: 46px; margin-top: 14px; padding: 11px 16px; border: 1.5px solid #E5A300; border-radius: 10px; background: #fff; color: #6b4600; font: inherit; font-size: .9rem; font-weight: 700; text-align: center; cursor: pointer; transition: .2s; }
+  .hd-offer-preview-btn:hover { background: #fff4d3; }
+  .hd-offer-preview-btn:focus-visible { outline: 3px solid rgba(229,163,0,.35); outline-offset: 2px; }
+  .hd-offer-steps { margin: 12px 0 0; padding-left: 1.3em; color: rgba(255,255,255,.72); font-size: .76rem; line-height: 1.55; }
+  .hd-offer-steps li { margin-bottom: 3px; }
+  .hd-offer-steps li::marker { color: #F5C53B; font-weight: 700; }
   .hd-offer-action { display: flex; flex-direction: column; justify-content: center; padding: 28px; background: #232020; color: #fff; }
   .hd-offer-action-label { margin: 0 0 5px; color: #F5C53B; font-size: .76rem; font-weight: 800; letter-spacing: .08em; }
   .hd-offer-price { margin: 0 0 3px; color: #fff; font-size: 1.75rem; line-height: 1.2; font-weight: 800; }
@@ -208,11 +227,10 @@ extra_css: |
   .hd-report-topic input:focus-visible + span { outline: 3px solid rgba(245,197,59,.45); outline-offset: 2px; }
   .hd-result-report-cta { display: block; width: 100%; padding: 13px 16px; border: 0; border-radius: 10px; background: #E5A300; color: #111; font-size: .93rem; font-weight: 750; text-align: center; text-decoration: none; transition: .22s; }
   .hd-result-report-cta:hover { background: #F5C53B; color: #111; text-decoration: none; transform: translateY(-1px); }
-  .hd-offer-safe-note { margin: 9px 0 0; color: rgba(255,255,255,.62); font-size: .75rem; line-height: 1.5; text-align: center; }
-  .hd-offer-free-link { display: block; margin-top: 13px; color: #F5C53B; font-size: .8rem; text-align: center; text-decoration: none; }
+  .hd-offer-free-link { display: block; margin-top: 10px; padding: 8px 0; color: #F5C53B; font-size: .8rem; text-align: center; text-decoration: none; }
   .hd-offer-free-link:hover { color: #fff; text-decoration: underline; }
-  .hd-report-preview { border-top: 1px solid #eee5d2; background: #fffdf8; }
-  .hd-report-preview > summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 22px; color: #5c5549; cursor: pointer; list-style: none; font-size: .88rem; font-weight: 700; }
+  .hd-report-preview { border-top: 1px solid #eee5d2; background: #fffdf8; scroll-margin-top: 76px; }
+  .hd-report-preview > summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 52px; padding: 16px 22px; color: #5c5549; cursor: pointer; list-style: none; font-size: .88rem; font-weight: 700; }
   .hd-report-preview > summary::-webkit-details-marker { display: none; }
   .hd-report-preview > summary::after { content: '＋'; flex: 0 0 auto; color: #8B5E00; font-size: 1.15rem; }
   .hd-report-preview[open] > summary::after { content: '－'; }
@@ -394,10 +412,10 @@ extra_css: |
     .hd-readout-grid { grid-template-columns: 1fr; }
     .hd-glossary-grid { grid-template-columns: 1fr; }
     .hd-result-offer-grid { grid-template-columns: 1fr; }
-    .hd-offer-points { grid-template-columns: 1fr; gap: 7px; margin-top: 15px; }
-    .hd-offer-point { display: grid; grid-template-columns: 84px 1fr; align-items: start; gap: 8px; padding: 9px 10px; }
-    .hd-offer-point strong { margin: 0; }
-    .hd-offer-point span { line-height: 1.45; }
+    .hd-offer-compare { grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
+    .hd-offer-col { padding: 10px 12px; }
+    .hd-offer-col li { padding: 2px 0 2px 18px; line-height: 1.45; }
+    .hd-offer-preview-btn { min-height: 48px; }
     .hd-report-preview-grid { grid-template-columns: 1fr; }
     .hd-offer-copy { padding: 21px 20px; }
     .hd-offer-copy h3 { font-size: 1.22rem; line-height: 1.38; }
@@ -556,7 +574,7 @@ extra_css: |
         </div>
 
         <div class="hd-field">
-          <label>出生地點</label>
+          <label for="hd-city-search">出生地點</label>
           <div class="hd-city-wrap">
             <input type="text" class="hd-city-input" id="hd-city-search" placeholder="輸入城市名稱，例如：台北、Tokyo、紐約" autocomplete="off">
             <div class="hd-city-list" id="hd-city-list" role="listbox"></div>
@@ -596,7 +614,7 @@ extra_css: |
 
         <button class="hd-btn-generate" id="hd-submit">生成我的人類圖</button>
         <p class="hd-submit-note">不用登入，也不必留下電子郵件；免費結果會完整顯示。</p>
-        <div class="hd-error" id="hd-error"></div>
+        <div class="hd-error" id="hd-error" role="alert"></div>
       </div>
     </div>
   </section>
@@ -675,10 +693,9 @@ extra_css: |
       <!-- Layer 1 續：設計重點白話展開 -->
       <div id="hd-readout"></div>
 
-      <!-- 免費結果結束後的下一步。GA4 2026-08-16～09-14：96 次成功排盤，合盤只被點 3 次（3.1%）、
-           更新通知 0 次。原因不是缺功能，是位置——合盤原本混在「下載／複製連結／重新輸入」那排
-           工具按鈕裡，讀起來像工具列不像下一步；工具館入口在 hero（結果之前），排完盤往下捲不會
-           經過。這裡不新增任何機制，只把三個既有入口收攏到使用者剛拿到結果的那一屏。 -->
+      <!-- 免費結果結束後的下一步。合盤原本混在「下載／複製連結／重新輸入」那排工具按鈕裡，
+           讀起來像工具列不像下一步；工具館入口在 hero（結果之前），排完盤往下捲不會經過。
+           這裡不新增任何機制，只把三個既有入口收攏到使用者剛拿到結果的那一屏。 -->
       <section class="hd-next-steps" aria-labelledby="hd-next-steps-title">
         <h3 id="hd-next-steps-title">拿到圖之後，還可以這樣用</h3>
         <div class="hd-next-grid">
@@ -703,12 +720,27 @@ extra_css: |
           <div class="hd-offer-copy">
             <span class="hd-offer-kicker">根據你剛生成的結果</span>
             <h3 id="hd-result-offer-title">從「<span id="hd-report-personal-key">你的類型 × 內在權威</span>」開始，回答這張圖怎麼用在工作裡</h3>
-            <p class="hd-offer-lead">免費結果已完整保留。深度報告不再重複名詞，而是把你的圖翻成職涯、帶人與做決定時可以實際觀察的做法。</p>
-            <div class="hd-offer-points">
-              <div class="hd-offer-point"><strong>做決定時</strong><span>分清楚什麼值得回應、什麼該先等一下。</span></div>
-              <div class="hd-offer-point"><strong>安排工作時</strong><span>看見你的發揮方式、耗損來源與合適節奏。</span></div>
-              <div class="hd-offer-point"><strong>和人協作時</strong><span>理解別人怎麼讀你，也避免把自己的節奏套在對方身上。</span></div>
+            <p class="hd-offer-lead">免費結果已完整保留，上面的內容都能繼續看、下載。深度報告不再重複名詞，而是依你選的主題，把這張圖翻成做決定、安排工作與和人協作時可以實際觀察的做法。</p>
+            <div class="hd-offer-compare">
+              <div class="hd-offer-col is-free">
+                <p class="hd-offer-col-title">免費排盤已經給你</p>
+                <ul>
+                  <li>類型、內在權威、人生角色、定義的白話說明</li>
+                  <li>九大中心、已定義通道、輪迴交叉與行星位置</li>
+                  <li>可下載的人類圖圖卡與分享連結</li>
+                </ul>
+              </div>
+              <div class="hd-offer-col is-report">
+                <p class="hd-offer-col-title">深度報告多了這些</p>
+                <ul>
+                  <li>把四個核心結果翻成職場與生活的具體做法</li>
+                  <li>針對你選的主題（職涯定位或帶人協作）逐項拆解</li>
+                  <li>容易被誤解的地方，與最該留意的能量盲點</li>
+                  <li>7 天自我觀察清單，用日常情境驗證圖上的描述</li>
+                </ul>
+              </div>
             </div>
+            <button type="button" class="hd-offer-preview-btn" id="hd-report-preview-open" aria-controls="hd-report-preview" aria-expanded="false">先看報告長什麼樣：3 頁內容示意 ↓</button>
           </div>
           <div class="hd-offer-action">
             <p class="hd-offer-action-label">主題式深度報告</p>
@@ -722,12 +754,16 @@ extra_css: |
               </div>
             </fieldset>
             <a class="hd-result-report-cta" id="hd-result-report-cta" href="mailto:swanky.hsiao@gmail.com?subject={{ '人類圖深度報告申請' | url_encode }}">申請我的深度報告 →</a>
-            <p class="hd-offer-safe-note">只會開啟你的電子郵件草稿，送出前可修改；不會自動付款。</p>
-            <a class="hd-offer-free-link" href="#hd-layer2">繼續看完整免費解讀 ↓</a>
+            <ol class="hd-offer-steps" aria-label="按下申請之後">
+              <li>開啟已附上排盤摘要的郵件草稿，送出前可修改；不會自動付款。</li>
+              <li>回信和你確認主題、出生資料與付款方式。</li>
+              <li>確認後 3 個工作天內交付報告。</li>
+            </ol>
+            <a class="hd-offer-free-link" id="hd-offer-free-link" href="#hd-layer2">先不用，繼續看完整免費解讀 ↓</a>
           </div>
         </div>
         <details class="hd-report-preview" id="hd-report-preview">
-          <summary><span>先看 3 張報告內容示意 <small>不含客戶資料</small></span></summary>
+          <summary><span>報告內容示意：3 頁範例 <small>不含客戶資料，點開看看</small></span></summary>
           <div class="hd-report-preview-body">
             <div class="hd-report-preview-grid">
               <div class="hd-report-sample">

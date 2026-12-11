@@ -12,6 +12,7 @@ import { CENTERS } from './hd-data-centers.js';
 import { THEMES_V2 } from './hd-theme.js';
 import { CATEGORY_TEXTS, CENTER_DYNAMIC_TEXTS, SUMMARY_CARDS, HOW_TO_READ, METHOD_NOTE } from './hd-composite-texts.js';
 import { createBirthForm } from './hd-form.js';
+import { validateBirthInput, errorMessage, validationEventParams, FIELD_LABELS } from './hd-form-validate.js';
 import { exportCompositeSvg, exportCompositeTransparentPng, exportCompositeBrandCard, exportCompositeSocialCard } from './hd-export-compose.js';
 import { $, setHTML, on, gtag } from '../core/core-dom.js';
 
@@ -22,6 +23,8 @@ const CAT_ORDER = ['electromagnetic', 'companionship', 'dominance', 'compromise'
 const state = { composite: null, chartA: null, chartB: null, nameA: '', nameB: '', view: 'merged', relation: '' };
 let formA = null;
 let formB = null;
+let failedSubmits = 0;
+const FORM_HINTS = { manualHint: '手動時區與稱呼', unknownHint: '不確定出生時間' };
 
 // 稱呼是使用者輸入——回傳原文；凡進 innerHTML 的插值點各自 esc（mailto／檔名／aria 用原文）
 function nameOf(side) {
@@ -50,34 +53,63 @@ function showError(msg) {
   const e = $('hdc-error');
   if (e) { e.textContent = msg; e.classList.add('is-show'); }
 }
-function clearError() { $('hdc-error')?.classList.remove('is-show'); }
+function clearError() {
+  const e = $('hdc-error');
+  if (!e) return;
+  e.classList.remove('is-show');
+  e.textContent = '';
+}
+// A、B 兩邊的欄位錯誤都修好時，下方摘要跟著收起
+function onFormErrorsChange() {
+  if (formA && formB && !formA.errorFields.length && !formB.errorFields.length) clearError();
+}
 
 // ---- 提交 ----
+// 送出失敗：A、B 兩邊一起檢查、一起標出（不必修完 A 才發現 B 也有問題），
+// 捲到畫面上第一個出錯欄位（手機版會先把那一方的卡片滑進來）。
+// GA 一次送出只送一筆：第一個錯誤的欄位／類型＋error_person（a／b）＋兩邊合計 error_count。
+function reportValidationErrors(failed, { calcMessage = '' } = {}) {
+  const parts = [];
+  for (const { side, errors } of failed) {
+    const typed = side.form.cityText();
+    for (const err of errors) side.form.showFieldError(err.field, errorMessage(err, { typed, calcMessage, ...FORM_HINTS }), err.type);
+    parts.push(`${side.label}的「${[...new Set(errors.map((err) => FIELD_LABELS[err.field]))].join('」「')}」`);
+  }
+  showError(`還差一步：請依提示修正${parts.join('，以及')}，改好後再按一次「生成我們的合盤」。`);
+  failedSubmits += 1;
+  const all = failed.flatMap((f) => f.errors);
+  const params = validationEventParams(all, { attempt: failedSubmits, person: failed[0].side.key });
+  if (params) gtag('event', 'hd_form_validation_error', { ...params, form: 'relationship', from_page: '/human-design/relationship/' });
+  failed[0].side.form.focusField(failed[0].errors[0].field);
+}
+
 function onSubmit() {
   clearError();
   const sides = [
     { key: 'a', form: formA, label: '你（A）' },
     { key: 'b', form: formB, label: '對方（B）' },
   ];
+  const resolved = {};
+  const failed = [];
+  for (const s of sides) {
+    s.form.clearAllErrors();
+    const input = s.form.readInput();
+    const tz = s.form.resolveTz();
+    const unknown = s.form.isUnknownTime();
+    const errors = validateBirthInput({ input, unknownTime: unknown, tzResolved: tz, cityText: s.form.cityText() });
+    if (errors.length) failed.push({ side: s, errors });
+    else resolved[s.key] = { input, tz, unknown };
+  }
+  if (failed.length) { reportValidationErrors(failed); return; }
+
   const charts = {};
   for (const s of sides) {
-    const input = s.form.readInput();
-    if (!input.day) { showError(`${s.label}：請完整選擇出生日期。`); return; }
-    const tz = s.form.resolveTz();
-    if (!tz) {
-      const typed = ($(`hd-${s.key}-city-search`)?.value || '').trim();
-      gtag('event', 'hd_form_validation_error', { field: 'birthplace', reason: typed ? 'unmatched' : 'empty', form: 'relationship', from_page: '/human-design/relationship/' });
-      showError(typed
-        ? `${s.label}：對不到「${typed}」，請從跳出來的清單點選城市；清單沒有的話，選同一個國家的大城市，或打開「手動時區與稱呼」指定時區。`
-        : `${s.label}：請輸入出生地點並從清單點選，或打開「手動時區與稱呼」指定時區。`);
-      return;
-    }
-    const unknown = s.form.isUnknownTime();
+    const { input, tz, unknown } = resolved[s.key];
     const eff = unknown ? { ...input, hour: 12, minute: 0 } : input;
     try {
       charts[s.key] = { chart: computeChart({ ...eff, tz }), unknown };
     } catch (err) {
-      if (err instanceof HdError) { showError(`${s.label}：${err.message}`); return; }
+      if (err instanceof HdError) { reportValidationErrors([{ side: s, errors: [{ field: 'birth_date', type: 'calc_failed' }] }], { calcMessage: err.message }); return; }
       showError(`${s.label}：計算時發生未預期的錯誤，請確認輸入並重試。`);
       console.error(err);
       return;
@@ -291,14 +323,15 @@ function onReportCta(pos) {
   const body = encodeURIComponent(
     `你好，我想申請人類圖合盤深度報告（NT$1,080 早鳥）。\n\n雙方稱呼：${nameOf('a')} × ${nameOf('b')}\n${relation}\n（請回信附上兩人的出生年月日、時間與地點；或直接附上本頁下載的合盤圖卡檔案即可，圖卡已內含排盤所需資料。）`,
   );
-  gtag('event', 'hd_relationship_report_cta', { position: pos });
+  // 參數只放固定列舉：位置＋關係情境（下拉選單的固定選項）；稱呼等輸入不進 GA
+  gtag('event', 'hd_relationship_report_cta', { position: pos, relation_context: state.relation || '(none)', unknown_time: !!state.anyUnknown });
   location.href = `mailto:swanky.hsiao@gmail.com?subject=${subject}&body=${body}`;
 }
 
 // ---- boot ----
 function boot() {
-  formA = createBirthForm({ prefix: 'hd-a' });
-  formB = createBirthForm({ prefix: 'hd-b' });
+  formA = createBirthForm({ prefix: 'hd-a', onErrorsChange: onFormErrorsChange });
+  formB = createBirthForm({ prefix: 'hd-b', onErrorsChange: onFormErrorsChange });
   formA.init();
   formB.init();
   applyCarryOver();

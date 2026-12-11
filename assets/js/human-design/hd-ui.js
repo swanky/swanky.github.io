@@ -2,6 +2,8 @@
 import { computeChart, computeChartSamples, computeChartUncertainty } from './hd-engine.js';
 import { HdError } from './hd-astro.js';
 import { createBirthForm } from './hd-form.js';
+import { isOfferSeen, OFFER_THRESHOLDS } from './hd-offer-visibility.js';
+import { validateBirthInput, errorMessage, validationEventParams, FIELD_LABELS } from './hd-form-validate.js';
 import { mountChartCard, renderChartCard, exportChartPng } from './hd-svg.js';
 import { toHumanDesignChart } from './hd-adapter.js';
 import { renderBodygraph } from './hd-bodygraph.js';
@@ -23,9 +25,12 @@ const state = {
   sel: null,
   reportOfferViewed: false,
   reportPreviewTracked: false,
+  failedSubmits: 0,
 };
-// 表單（年月日時分/城市/手動時區/未知時間）＝hd-form.js factory；tz 與城市標籤狀態在 form 內
-const form = createBirthForm({ prefix: 'hd' });
+// 表單（年月日時分/城市/手動時區/未知時間）＝hd-form.js factory；tz 與城市標籤狀態在 form 內。
+// 欄位錯誤全部修好時，下方的錯誤摘要跟著收起。
+const form = createBirthForm({ prefix: 'hd', onErrorsChange: (fields) => { if (!fields.length) clearError(); } });
+const FORM_HINTS = { manualHint: '更多選項', unknownHint: '我不知道確切出生時間' };
 
 // ---- Feature flag：bodygraph v2（新管線）vs v1（舊 SVG DOM）----
 // 預設 v2；URL 覆寫：?bodygraph=v1 強制舊版、?bodygraph=v2 強制新版。
@@ -47,7 +52,27 @@ function showError(msg) {
   e.textContent = msg;
   e.classList.add('is-show');
 }
-function clearError() { $('hd-error')?.classList.remove('is-show'); }
+function clearError() {
+  const e = $('hd-error');
+  if (!e) return;
+  e.classList.remove('is-show');
+  e.textContent = '';
+}
+
+// 送出失敗：每個出錯欄位旁顯示白話說明，下方摘要列出要改哪幾欄，並捲到第一個出錯欄位。
+// auto＝分享連結自動排盤（不是訪客按的）：只顯示提示，不搶焦點、不計入「第幾次送出失敗」。
+function reportValidationErrors(errors, { auto = false, calcMessage = '' } = {}) {
+  const typed = form.cityText();
+  for (const err of errors) form.showFieldError(err.field, errorMessage(err, { typed, calcMessage, ...FORM_HINTS }), err.type);
+  const labels = [...new Set(errors.map((err) => FIELD_LABELS[err.field]))];
+  showError(errors[0].type === 'calc_failed'
+    ? '這次沒有算出來：請看上方出生日期旁的說明，確認後再按一次「生成我的人類圖」。'
+    : `還差一步：請依上方提示修正「${labels.join('」「')}」，改好後再按一次「生成我的人類圖」。`);
+  if (!auto) state.failedSubmits += 1;
+  const params = validationEventParams(errors, { attempt: Math.max(1, state.failedSubmits) });
+  if (params) gtag('event', 'hd_form_validation_error', { ...params, ...(auto ? { trigger: 'shared_link' } : {}), from_page: '/human-design/' });
+  if (!auto) form.focusField(errors[0].field);
+}
 
 function initFormTracking() {
   const card = document.querySelector('#hd-form .hd-form-card');
@@ -63,16 +88,14 @@ function initFormTracking() {
   events.forEach((eventName) => card.addEventListener(eventName, track, true));
 }
 
-function onSubmit() {
+function onSubmit({ auto = false } = {}) {
   clearError();
+  form.clearAllErrors();
   const input = form.readInput();
   const tz = form.resolveTz();
-  if (!tz) {
-    const typed = ($('hd-city-search')?.value || '').trim();
-    gtag('event', 'hd_form_validation_error', { field: 'birthplace', reason: typed ? 'unmatched' : 'empty', from_page: '/human-design/' });
-    showError(typed
-      ? `對不到「${typed}」，請從跳出來的清單點選城市；清單沒有的話，選同一個國家的大城市，或打開「更多選項」手動指定時區。`
-      : '請輸入出生地點並從清單點選，或打開「更多選項」手動指定時區。');
+  const errors = validateBirthInput({ input, unknownTime: form.isUnknownTime(), tzResolved: tz, cityText: form.cityText() });
+  if (errors.length) {
+    reportValidationErrors(errors, { auto });
     return;
   }
   const unknownTime = form.isUnknownTime();
@@ -91,7 +114,7 @@ function onSubmit() {
     }
     gtag('event', 'hd_chart_generated', { unknown_time: unknownTime, uncertainty_minutes: uncertaintyMinutes, from_page: '/human-design/' });
   } catch (err) {
-    if (err instanceof HdError) showError(err.message);
+    if (err instanceof HdError) reportValidationErrors([{ field: 'birth_date', type: 'calc_failed' }], { auto, calcMessage: err.message });
     else { showError('計算時發生未預期的錯誤，請確認輸入並重試。'); console.error(err); }
   }
 }
@@ -117,8 +140,7 @@ function mountHdBrief() {
 
 function renderResult(chart, stability) {
   state.lastChart = chart;
-  state.reportOfferViewed = false;
-  state.reportPreviewTracked = false;
+  resetReportOfferTracking();
   const { input, tzInfo } = chart;
   const dateStr = `${input.year}/${String(input.month).padStart(2, '0')}/${String(input.day).padStart(2, '0')} ${String(input.hour).padStart(2, '0')}:${String(input.minute).padStart(2, '0')}`;
   setHTML('hd-meta', `出生：${dateStr}　|　時區：${tzInfo.labelZh}${form.cityLabel ? '（' + form.cityLabel + '）' : ''}`);
@@ -296,24 +318,59 @@ function trackReportCta(position) {
   });
 }
 
+// 報告區事件規則（每次排盤各自重算）：
+// - hd_report_offer_viewed：區塊真的出現在畫面上才算（判斷規則見 hd-offer-visibility.js）。
+//   排盤前結果區是隱藏的、也沒有 lastChart，不會觸發；同一次排盤只送一次。
+// - hd_report_preview_opened：同一次排盤第一次展開示意才送；entry 分辨是從上方按鈕還是下方摺疊列打開。
+// - hd_report_cta：每次點申請按鈕都送（每次點都會開一封郵件草稿）；排盤前沒有結果可帶，不送。
+let offerObserver = null;
+let previewEntry = 'summary';
+
+function resetReportOfferTracking() {
+  state.reportOfferViewed = false;
+  state.reportPreviewTracked = false;
+  // 換一張圖＝新的一次排盤：收起上一張圖展開過的示意，重新觀察區塊（觀察器重新掛上會立即回報目前可見狀態）
+  const preview = $('hd-report-preview');
+  if (preview?.open) preview.open = false;
+  const offer = $('hd-result-offer');
+  if (offerObserver && offer) { offerObserver.unobserve(offer); offerObserver.observe(offer); }
+}
+
 function initReportOfferTracking() {
   const offer = $('hd-result-offer');
   if (offer && typeof IntersectionObserver !== 'undefined') {
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.35);
+    offerObserver = new IntersectionObserver((entries) => {
+      const visible = entries.some((entry) => isOfferSeen(entry, window.innerHeight || 0));
       if (!visible || !state.lastChart || state.reportOfferViewed) return;
       state.reportOfferViewed = true;
       gtag('event', 'hd_report_offer_viewed', { type: state.lastChart.type });
-    }, { threshold: [0.35] });
-    observer.observe(offer);
+    }, { threshold: OFFER_THRESHOLDS });
+    offerObserver.observe(offer);
   }
 
   const preview = $('hd-report-preview');
+  const previewBtn = $('hd-report-preview-open');
+  const syncPreviewBtn = () => previewBtn?.setAttribute('aria-expanded', preview?.open ? 'true' : 'false');
+  syncPreviewBtn();
   preview?.addEventListener('toggle', () => {
+    syncPreviewBtn();
+    const entry = previewEntry;
+    previewEntry = 'summary';
     if (!preview.open || !state.lastChart || state.reportPreviewTracked) return;
     state.reportPreviewTracked = true;
-    gtag('event', 'hd_report_preview_opened', { type: state.lastChart.type, position: 'result' });
+    gtag('event', 'hd_report_preview_opened', { type: state.lastChart.type, position: 'result', entry });
   });
+  // 上方的「先看報告長什麼樣」按鈕：展開下方示意並捲過去（手機上不必先滑過整個申請區）
+  on('hd-report-preview-open', 'click', () => {
+    if (!preview) return;
+    if (!preview.open) { previewEntry = 'inline_button'; preview.open = true; syncPreviewBtn(); }
+    preview.scrollIntoView({ block: 'start', behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    // 焦點移到示意的摺疊列：鍵盤與讀屏使用者從這裡接著往下讀（捲動已由上一行處理）
+    const summary = preview.querySelector('summary');
+    try { summary?.focus({ preventScroll: true }); } catch (_) { summary?.focus(); }
+  });
+  // 「繼續看完整免費解讀」：順手把收合的深入區展開，點了就看得到內容
+  on('hd-offer-free-link', 'click', () => { const l2 = $('hd-layer2'); if (l2) l2.open = true; });
 
   document.querySelectorAll('input[name="hd-report-topic"]').forEach((input) => {
     input.addEventListener('change', updateReportOffer);
@@ -682,7 +739,7 @@ function applyHash() {
   form.setTime(h, mi);
   if (p.get('tz')) form.tz = p.get('tz');
   else if (p.get('o') !== null) form.setManualOffset(p.get('o'));
-  onSubmit();
+  onSubmit({ auto: true });
 }
 
 function init() {
@@ -695,7 +752,7 @@ function init() {
   if (resEl) resEl.classList.add(state.v2 ? 'is-v2' : 'is-v1');
   if (state.v2) { initTabs(); initBgInteraction(); }
   else $('hd-layer2')?.setAttribute('open', ''); // v1：Layer 2 攤平（維持舊觀）
-  on('hd-submit', 'click', onSubmit);
+  on('hd-submit', 'click', () => onSubmit());
   // 未知時間的時分停用鉤已由 form.init() 內建
   on('hd-download-png', 'click', onDownloadPng); // v1 單鈕（v2 由 CSS 隱藏）
   // v2 匯出四式（按鈕在 HTML，v1 模式由 CSS 隱藏；handler 皆先檢查 state.lastChart）
