@@ -44,7 +44,7 @@ sources:
     note: 2026-12-11 讀取，核對區塊鏈是多台電腦共同更新的公開資料庫、ETH 是以太坊的原生加密貨幣、送出交易要附一筆 ETH 給網路。
   - name: 以太坊官網〈Layer 2 是什麼〉與第二層網路列表
     url: https://ethereum.org/en/layer-2/learn/
-    note: 2026-12-11 讀取，核對第二層是延伸以太坊的另一條區塊鏈、把多筆交易打包後將交易資料送到第一層。同日另開 ethereum.org/en/layer-2/networks/（頁面標題 Ethereum Layer 2 Explore networks），核對 Base 列在名單內；同一份名單也列了以太坊主網。
+    note: 2026-12-11 讀取，核對第二層是延伸以太坊的另一條區塊鏈、把一整批交易壓縮後當成一筆交易送到第一層（原文：A rollup posts a whole batch of layer 2 transactions to layer 1 as one transaction）、交易資料送到第一層而執行在第二層做。同日另開 ethereum.org/en/layer-2/networks/（頁面標題 Ethereum Layer 2 Explore networks），核對 Base 列在名單內；同一份名單也列了以太坊主網。
   - name: Base 官方部落格〈How Base is secured in layers〉（2026-11-24）
     url: https://www.base.org/blog/secured-in-layers
     note: 2026-12-11 讀取，核對 Base 把交易資料發布到以太坊、提款前狀態要先在以太坊上被證明、以太坊上的合約可以檢查證明。同日另開 docs.base.org/get-started/base，核對 Base 由 Coinbase 打造。
@@ -62,7 +62,7 @@ Base 是 Coinbase 這家公司打造的另一條鏈。它自己處理交易，�
 
 ## 一個例子
 
-假設社團收到一筆活動費，付款的同學說紀錄在 Base。你打開查以太坊紀錄的網頁，把編號貼進去卻查不到。Base 送到以太坊的是很多筆交易打包在一起的資料，不會讓每一筆都能用原來的編號在以太坊查到。那筆活動費的明細要到 Base 的紀錄裡找。這時可以請同學把網路名稱和那筆明細一起傳來。
+假設社團收到一筆活動費，付款的同學說紀錄在 Base。你打開查以太坊紀錄的網頁，把編號貼進去卻查不到。Base 雖然會送資料到以太坊，但以太坊官網說，第二層是把一整批交易壓縮後，當成一筆交易送過去。以太坊那邊記的是那一整批，活動費不會單獨列成一筆。那筆活動費的明細要到 Base 的紀錄裡找。這時可以請同學把網路名稱和那筆明細一起傳來。
 
 ## 要注意的地方
 
