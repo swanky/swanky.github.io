@@ -1,0 +1,230 @@
+---
+og_image: /assets/img/web3-learn/defi-and-stablecoins/c2-og.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: "AI 生成插畫：溫室裡的抽屜櫃，老師提燈照進半開的抽屜，史旺姬拿著清單核對。"
+layout: ai-learn-chapter
+title: 發行商：那一美元放在哪、誰能換回、誰在管
+seo_title: 穩定幣的準備金放在哪？誰能兌回、發行商能凍結嗎、美國歐盟台灣怎麼管｜DeFi 與穩定幣第二幕
+description: 留準備的穩定幣，那一美元放在發行公司那裡。準備由什麼組成、每月的準備證明在證明什麼、誰有資格直接兌回、發行商為什麼能凍結地址，以及美國、歐盟、台灣的法律條文各要求了什麼、公司出事時持有人排在哪（標查核年月）。不推薦任何幣，不是投資建議。
+keywords: 穩定幣準備金,準備證明,穩定幣兌回,穩定幣凍結,GENIUS Act,MiCA,虛擬資產服務法,穩定幣法規,穩定幣發行商倒閉,零基礎,史旺基
+permalink: /education/crypto/learn/defi-and-stablecoins/issuer/
+nav_active: education
+use_ai_learn: true
+ai_module: defi-and-stablecoins
+ai_chapter: issuer
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: Web3 學習分享
+    url: /education/crypto/
+  - name: DeFi 與穩定幣：沒有銀行櫃台的換幣、借錢和利息，靠什麼撐著
+    url: /education/crypto/learn/defi-and-stablecoins/
+  - name: 發行商：那一美元放在哪、誰能換回、誰在管
+    url: /education/crypto/learn/defi-and-stablecoins/issuer/
+lead: 備忘第 2 題。社長問得很直接：「如果那家公司倒了呢？」史旺姬打開兩家發行商的條款，再翻美國、歐盟和台灣的法條。
+question: 那一美元放在發行公司那裡。公司出事，手上的幣怎麼辦？誰在管它？
+hero_illus:
+  code: C2
+  src: /assets/img/web3-learn/defi-and-stablecoins/c2.webp
+  width: 1536
+  height: 1024
+  alt: "AI 生成插畫：夜晚的玻璃溫室裡有一整面木頭抽屜櫃，戴白色笑臉大帽的老師提著燈照進一個半開的抽屜，裡面是一疊疊金幣和成捆的紙鈔；實習生史旺姬蹲在旁邊拿著勾選清單，伸手指著抽屜上空白的銘牌核對。"
+  desc: 一個個抽屜是準備放的地方，清單是條款與法條
+outro: 第二幕到這裡：穩定幣背後是一家公司和一組條款。接下來廠商改口說也收另一種幣，有人說「去換幣池換一下就好」——下一幕看沒有櫃台的換幣池，怎麼把價格算出來。
+takeaways:
+  - 留準備的穩定幣，那一美元放在發行公司那裡；條款寫明放在哪、由什麼組成。
+  - 每月的準備證明，說的是報告指定時點的數字，不是之後的保證。
+  - 只有符合資格的客戶能直接兌回；發行商能凍結地址，但追不回已送出的轉帳。
+  - 美國、歐盟、台灣的條文都要求準備、兌回、不付利息；2026-12-11 查核時只有歐盟的已適用，美國的 2027-01-18 生效，台灣的施行日未定。
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "defi-and-stablecoins" | first %}
+{% assign st1 = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
+{% assign st3 = site.data.ai_learn.modules | where: "slug", "ethereum-tokens-nft" | first %}
+
+<section id="where" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-building" aria-hidden="true"></i>準備放在哪</span>
+      <h2>那一美元放在哪：兩家條款各寫了什麼</h2>
+    </div>
+    <p class="ae-tip"><b>讀完這一幕，你能：</b>讀一份穩定幣的條款或新聞時，找出四件事：準備放在哪、誰能直接兌回、誰能凍結、受哪一國哪一條法律管。</p>
+    <p class="ae-tip ae-mt"><b>所以對你有什麼差別：</b>留準備的穩定幣，其實是你對一家公司的請求；公司的條款，加上所在地的法律（前提是那部法律已經適用、這種幣也是依它發行的），決定你排在哪。它不是你的銀行帳戶，也沒有存款保險。</p>
+    <div class="ae-prose ae-mt">
+      <p>這一幕解備忘第 2 題。{% include ai-learn/chref.html module=mod slug="peg" anchor="three-ways" label="第一幕" %}說，留準備的那一種，流通在外的每一枚，發行公司都留著值一美元的資產撐著，叫<b>準備資產</b>（簡稱準備）。那它放在哪裡、由什麼組成？史旺姬把 USDC 和 USDT 兩家發行商的條款並排看，只抄條款原文寫到的，不評論哪一家比較好。</p>
+      <p>先講兩家一樣的地方：兩家的條款都寫，流通在外的每一枚，背後都有等值的資產撐著（USDC 寫「等值的美元計價資產」，USDT 寫「等於面額的資產」）。差在那些資產是什麼、放在哪，下表逐項並排。表裡會出現「貨幣市場基金」：把很多人的錢集中起來，買短期政府債券這類資產的基金。</p>
+    </div>
+    <div class="ae-datatable-wrap">
+      <table class="ae-datatable ae-datatable--text">
+        <caption class="visually-hidden">兩種留準備的穩定幣，條款怎麼寫準備、兌回與保障</caption>
+        <thead><tr><th scope="col">問題</th><th scope="col">USDC 的條款與官網</th><th scope="col">USDT 的條款</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">準備由什麼組成</th><td>一美元或等值的美元計價資產；官網自述，多數準備投資在一檔向美國證券交易委員會註冊的政府貨幣市場基金</td><td>現金、約當現金（很快能換成現金的資產）和其他資產，可能包含來自關係企業的應收貸款</td></tr>
+          <tr><th scope="row">放在哪</th><td>放在美國受監理的金融機構，與發行公司自己的錢分開的帳戶</td><td>條款沒寫放在哪家機構</td></tr>
+          <tr><th scope="row">誰能直接兌回</th><td>開了發行商客戶帳戶的人；沒開的人不算客戶，不能找它兌回</td><td>發行商驗證過的客戶，有最低金額等要求</td></tr>
+          <tr><th scope="row">有沒有政府擔保或保險</th><td>條款寫，放在發行商客戶帳戶裡的 USDC 不受存款保險保障</td><td>條款寫，不由任何政府支持，也沒有發行商或關係企業提供的保險</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="ae-reveal ae-mt"><summary>表裡三個詞，白話是什麼、為什麼要留意</summary><div><p>這一格是教材的白話與提醒，不是條款原文。</p><p><b>貨幣市場基金：</b>上面說過，是買短期政府債券這類資產的基金。準備放在這裡，要換成現金，得先把基金賣出或贖回。</p><p><b>約當現金：</b>很快能換成現金的資產，但還不是現金本身。</p><p><b>關係企業的應收貸款：</b>發行商借給和自己有關係的公司、等對方還的錢。能不能如期收回，要看借款的那家公司。</p><p><b>為什麼要留意：</b>同樣叫「準備」，現金、基金、借給別人的錢，要變回美元的快慢和把握不一樣。{% include ai-learn/chref.html module=mod slug="peg" anchor="depeg" label="第一幕的 2023 年那次" %}就是準備一時領不出來。條款寫了哪幾種，就照那幾種去理解，不要自己補成「全是現金」。</p></div></details>
+    <p class="ae-key"><small>只記一句</small>那一美元放在發行公司那裡；放在哪、由什麼組成，條款寫了多少就是多少。</p>
+    <p class="ae-source">出處：Circle〈USDC Terms〉（頁面標示 2026-10-15 更新；“USDC is fully backed by an equivalent amount of U.S. Dollar-denominated assets held by Circle with U.S. regulated financial institutions in segregated accounts apart from Circle’s corporate funds”；“Users Type B are not customers of Circle”；“USDC held in your Circle Mint account is not subject to deposit insurance protection”）；Circle〈USDC〉產品說明頁（“The majority of the USDC reserve is invested in … an SEC-registered 2a-7 government money market fund.”）；Tether〈Terms of Service〉（頁面標示 2026-02-26 更新；“Each Tether Token in circulation is 100% backed by an amount of assets (“Reserves”) equal to the stated value of the Tether Token.”；“The Reserves are comprised of cash, cash equivalents and other assets and may include loan receivables and other assets from Affiliates.”；“you must be a verified customer of Tether”；“subject to minimum redemption amounts and other requirements”；“Tether Tokens are not legal tender and are not backed by any Government or protected through any insurance provided by Tether or any of its Affiliates.”）（皆 2026-12-11 開啟原文核對；發行商頁面僅作出處，不是推薦，故不附連結）。條目整理見 Web3 知識庫〈<a href="{{ '/education/crypto/wiki/stablecoin-usdc/' | relative_url }}">穩定幣與 USDC</a>〉、〈<a href="{{ '/education/crypto/wiki/stablecoin-types/' | relative_url }}">穩定幣都說自己值一美元，它們靠什麼撐住？</a>〉。</p>
+  </div>
+</section>
+
+<section id="attest" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-clipboard-check" aria-hidden="true"></i>準備證明</span>
+      <h2>每月的準備證明，證明的是哪一刻</h2>
+    </div>
+    <div class="ae-prose">
+      <p>USDC 的發行商說，它每月公布一份由四大會計師事務所之一出具的報告，確認準備的價值大於等於流通在外的幣，這份報告一般叫<b>準備證明</b>。史旺姬打開最新一份（2026 年 10 月）來看：會計師查的，是報告寫明的兩個時點，10 月 23 日和 10 月 30 日的晚上 11 點 59 分（世界標準時間）。</p>
+      <p>所以它證明的是「那兩個時點，準備的價值不少於流通量」，不是「之後每一天都夠」，也不是「隨時都領得出來」。{% include ai-learn/chref.html module=mod slug="peg" anchor="depeg" label="第一幕的 2023 年那次" %}，準備在帳上都有，卻有一部分放在倒閉的銀行裡，一時領不出來。</p>
+    </div>
+    <p class="ae-tip ae-mt"><b>讀準備證明，先看三件事：</b>查的是哪一天、哪個時刻；誰出具的；比的是什麼（準備的價值和流通量）。報告上的日期，就是它能替你說話的範圍。</p>
+    <p class="ae-key"><small>只記一句</small>準備證明說的是報告指定時點的數字，不是之後的保證。</p>
+    <p class="ae-source">出處：Circle〈USDC〉產品說明頁（“Circle publishes monthly reserve attestations by a Big Four accounting firm.”）；Circle 透明度頁（“a Big Four accounting firm provides monthly third-party assurance that the value of USDC reserves are greater than the amount of USDC in circulation.”）；2026 年 10 月〈Independent Accountants’ Report〉與所附〈USDC Reserve Report〉（“as of October 23, 2026 and October 30, 2026 at 11:59pm Coordinated Universal Time (the “Report Dates”)”；“the Fair Value of Assets Held in USDC Reserve is equal to or greater than USDC in Circulation at the Report Dates”）（皆 2026-12-11 開啟原文核對；發行商頁面與報告僅作出處，不是推薦，故不附連結）。</p>
+  </div>
+</section>
+
+<section id="redeem" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-signpost-split" aria-hidden="true"></i>誰能兌回</span>
+      <h2>誰能直接找發行商換回美元</h2>
+    </div>
+    <div class="ae-prose">
+      <p>拿穩定幣找發行商換回法定貨幣，叫<b>兌回</b>。{% include ai-learn/chref.html module=mod slug="peg" anchor="pull-back" label="第一幕" %}已經看過，能不能兌回，決定你是那個「把價格拉回來的人」，還是只能賣給市場的人。兩家的條款都把門檻寫在前面：要開發行商的客戶帳戶，或成為它驗證過的客戶；USDT 另有最低金額等要求；兩家兌回都寫明，適用時要扣費用。</p>
+      <p>社團如果收了穩定幣，幣是在社團自己的錢包裡，社團不是發行商的客戶。分分看，下面四種持有人，誰能直接找發行商換？</p>
+    </div>
+    <div class="ae-widget" data-ae-sort>
+      <div class="ae-widget__label"><i class="bi bi-controller" aria-hidden="true"></i>分分看</div>
+      <h3>這四種持有人，誰能直接找發行商換回美元？</h3>
+      <div class="ae-sort__items">
+        <div class="ae-sort__item" data-answer="can"><strong>開了發行商客戶帳戶、通過審核的一家公司</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="can" aria-pressed="false">能直接找發行商換</button><button type="button" class="ae-btn" data-pick="market" aria-pressed="false">只能賣給市場</button></div><p class="ae-sort__feedback" hidden><b></b> 它是發行商的客戶，可以照條款直接兌回（適用時扣費用）。</p></div>
+        <div class="ae-sort__item" data-answer="market"><strong>在自己錢包裡收到 100 枚的攝影社</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="can" aria-pressed="false">能直接找發行商換</button><button type="button" class="ae-btn" data-pick="market" aria-pressed="false">只能賣給市場</button></div><p class="ae-sort__feedback" hidden><b></b> 社團沒有發行商的客戶帳戶，條款寫明不算客戶、不能找它兌回；要換錢只能賣給市場。</p></div>
+        <div class="ae-sort__item" data-answer="market"><strong>在交易所買了幣、放在交易所帳戶裡的社員</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="can" aria-pressed="false">能直接找發行商換</button><button type="button" class="ae-btn" data-pick="market" aria-pressed="false">只能賣給市場</button></div><p class="ae-sort__feedback" hidden><b></b> 他的帳戶開在交易所，不在發行商那裡；要換回美元，是透過交易所賣掉，價格看當下的市場。</p></div>
+        <div class="ae-sort__item" data-answer="can"><strong>通過發行商驗證、符合最低金額的機構客戶</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="can" aria-pressed="false">能直接找發行商換</button><button type="button" class="ae-btn" data-pick="market" aria-pressed="false">只能賣給市場</button></div><p class="ae-sort__feedback" hidden><b></b> 驗證過、也達到最低金額，就是條款裡能直接兌回的那種客戶。</p></div>
+      </div>
+    </div>
+    <p class="ae-key"><small>只記一句</small>能直接兌回的，是發行商的合格客戶；社團收到的幣，只能賣給市場。</p>
+    <p class="ae-source">出處：Circle〈USDC Terms〉（“You may not redeem USDC with Circle unless and until you open a Circle Mint account.”；“redeem such USDC at a rate of one USD ($1) per one (1) USDC, less fees where applicable.”）；Tether〈Terms of Service〉（“you must be a verified customer of Tether”；“subject to minimum redemption amounts and other requirements”；兌回價 “less fees, where applicable”）（皆 2026-12-11 開啟原文核對；僅作出處，不是推薦）。四種持有人為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="freeze" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-key-fill" aria-hidden="true"></i>發行商的開關</span>
+      <h2>發行商能凍結地址，但追不回已送出的轉帳</h2>
+    </div>
+    <div class="ae-prose">
+      <p>{% include ai-learn/chref.html module=st1 slug="keys" anchor="who-holds" label="第 1 站第三幕〈錢包〉" %}說過一個例外：「例外是 USDT 這類由公司發行的幣：發行的公司可以凍結特定地址」。這一段看條款怎麼寫這個開關。</p>
+      <p>USDC 的條款寫，發行商保留「封鎖」特定地址的權利，也可以擋下幣轉進、轉出某個地址；USDT 的條款寫，發行商可以依法律要求，或在它判斷必要時，凍結你持有的幣。兩家用的詞不同，說的是同一件事，這一站都叫<b>凍結</b>：被凍結之後，那個地址的幣轉不出去。</p>
+      <p>但凍結只管之後。同一份 USDC 條款也寫：轉帳送出就不能撤回，發行商沒有能力撤回或召回已經送出的交易。轉錯地址，只能請收款的一方另外轉回來（見知識庫〈<a href="{{ '/education/crypto/wiki/who-refunds/' | relative_url }}">付款出錯，誰能把錢退回來？</a>〉）。</p>
+      <p>還有一件事和收幣直接相關：同一個名字的穩定幣，可以發在好幾條鏈（好幾本各記各的區塊鏈帳本，見{% include ai-learn/chref.html module=st1 slug="coins" anchor="stablecoin" label="第 1 站第二幕〈代幣〉" %}）上，在每條鏈上是不同的合約，各自有發行商的開關。認一種代幣要認它的<b>合約地址</b>（那份智能合約在帳上的地址），不認名字（{% include ai-learn/chref.html module=st3 slug="standards" anchor="same-name" label="第 3 站第三幕〈代幣標準〉" %}講過同名的代幣怎麼分）。社團真要收，先跟廠商講好是哪一條鏈上的哪一個合約地址。</p>
+    </div>
+    <p class="ae-tip ae-tip--warn"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><span><b>凍結不等於追回：</b>發行商能讓一個地址的幣轉不出去，卻撤不回已經送出的轉帳。付錯了，發行商幫不上忙。</span></p>
+    <p class="ae-key"><small>只記一句</small>發行商能凍結地址，管的是之後；已送出的轉帳，它也撤不回。</p>
+    <p class="ae-source">出處：Circle〈USDC Terms〉（“Circle reserves the right to “block” certain USDC addresses”；“Circle reserves the right to block the transfer of USDC to and from an address on chain as permitted under the blocklisting policy.”；“such transaction is irreversible and Circle does not have the ability to reverse or recall any transaction once initiated.”）；Tether〈Terms of Service〉（“Tether may … freeze any Tether Tokens held by you … as required by applicable Law or where Tether, in its sole discretion, determines it is prudent to do so”）（皆 2026-12-11 開啟原文核對；僅作出處，不是推薦）；第 1 站第三幕原句。</p>
+  </div>
+</section>
+
+<section id="rules" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-journal-check" aria-hidden="true"></i>三地法條</span>
+      <h2>美國、歐盟、台灣的法條各要求了什麼</h2>
+    </div>
+    <div class="ae-prose">
+      <p>社長接著問：「有沒有人管？」史旺姬只抄法條原文寫的，並標上她查核的日期（2026-12-11）。法條會修、生效狀態會變，要用的時候，請回原文再查一次。</p>
+      <p><b>先講結論：</b>三地的條文要的東西很像——只有拿到許可的人能發、要留準備、持有人要換得回去、發行人不准付利息。差在細節，以及最要緊的一件：<b>從哪天開始算數</b>。查核當天，只有歐盟那一部已經適用；美國那一部 2027-01-18 才生效；台灣那一部已公布、施行日還沒定。</p>
+      <p>這一段只寫條文怎麼規定、查核那天生效了沒，不判斷今天哪一種幣已經受到哪一部法律管。點分頁看三地，每一頁都是同樣五個問題。</p>
+    </div>
+    <div class="ae-dg ae-tabs ae-tabs--wide" data-ae-tabs>
+      <div role="tablist" aria-label="三地的穩定幣法條">
+        <button type="button" role="tab" id="ds-issuer-tab-1" aria-controls="ds-issuer-panel-1" aria-selected="true"><i class="bi bi-flag" aria-hidden="true"></i>美國</button>
+        <button type="button" role="tab" id="ds-issuer-tab-2" aria-controls="ds-issuer-panel-2" aria-selected="false"><i class="bi bi-flag" aria-hidden="true"></i>歐盟</button>
+        <button type="button" role="tab" id="ds-issuer-tab-3" aria-controls="ds-issuer-panel-3" aria-selected="false"><i class="bi bi-flag" aria-hidden="true"></i>台灣</button>
+      </div>
+      <div role="tabpanel" id="ds-issuer-panel-1" aria-labelledby="ds-issuer-tab-1"><div><h3>美國：支付型穩定幣的聯邦法律（2025-07-18 簽署，2027-01-18 生效；查核時尚未生效）</h3><p><b>誰能發：</b>在美國發行支付型穩定幣（拿來付款用、承諾照固定金額換回的那種穩定幣），限於取得許可的發行人。</p><p><b>準備：</b>至少一比一的準備，限於現金、可以隨時提領的銀行存款、93 天內到期的美國國庫券（美國政府發行的短期債券）等；每月在網站公布準備的組成，並請會計師事務所檢查。</p><p><b>能不能換回：</b>發行人要公開兌回政策，訂出及時兌回的程序，並用白話揭露所有申購、兌回的費用。</p><p><b>能不能付利息：</b>發行人不得只因為你持有、使用或留著這種幣，就付你任何形式的利息或收益。條文也明寫：這種幣不由美國政府擔保，也不受聯邦存款保險保障。</p><p><b>何時適用：</b>條文（第 20 條）寫，生效日取兩個日子裡比較早的那一天：一是簽署後滿 18 個月，二是主管機關發布最終施行規則後滿 120 天。換句話說，最晚就是簽署後 18 個月。美國貨幣監理署（管全國性銀行的聯邦機關）2026-10-23 發布的最終規則載明，這部法律的生效日是 2027-01-18。所以截至 2026-12-11 查核，它還沒有生效。</p></div></div>
+      <div role="tabpanel" id="ds-issuer-panel-2" aria-labelledby="ds-issuer-tab-2" hidden><div><h3>歐盟：加密資產市場規則（電子貨幣代幣的部分）</h3><p><b>誰能發：</b>以一種官方貨幣的價值為參考、想維持價值穩定的加密資產，法規叫「電子貨幣代幣」；要在歐盟對大眾發售、或申請上架交易，原則上必須是發行人本身，而且取得信用機構（例如銀行）或電子貨幣機構（專門發行電子貨幣的業者）的許可。</p><p><b>準備：</b>發行人收到、並依電子貨幣的相關規定保全的資金，至少三成要存在信用機構的獨立帳戶（只放這筆錢、和其他錢分開的帳戶），其餘投資在安全、低風險、容易變現、同一種貨幣的資產。</p><p><b>能不能換回：</b>持有人對發行人有請求權（可以要求發行人履行的權利）；持有人要求時，發行人要隨時照面額兌回；兌回不得收費（法規另訂的情形除外）。</p><p><b>能不能付利息：</b>發行人不得給利息；提供相關服務的業者（替人買賣、保管這類幣的業者）也不得給。</p><p><b>何時適用：</b>電子貨幣代幣這一部分，從 2024-06-30 起適用；查核時已經適用。</p></div></div>
+      <div role="tabpanel" id="ds-issuer-panel-3" aria-labelledby="ds-issuer-tab-3" hidden><div><h3>台灣：《虛擬資產服務法》（2026-07-22 公布，查核時尚未生效）</h3><p><b>誰能發：</b>在我國發行穩定幣，要向主管機關申請許可，主管機關許可前要先和中央銀行商量、取得同意；發行人限股份有限公司。</p><p><b>準備：</b>要維持十足的準備資產，存在境內的金融機構，和發行人自己的財產分開；除了另外繳存的準備金，要全數信託給金融機構保管（交給金融機構代管，不放在發行人自己手上），並定期查核；發行人除了主管機關規定的情形，不得動用這筆準備。</p><p><b>能不能換回：</b>照面額發行、照面額贖回；不得拒絕持有人申請贖回，收到申請後要儘速完成（其他法律或主管機關另有規定的除外）。</p><p><b>能不能付利息：</b>發行人不得支付任何形式的利息或收益。</p><p><b>何時適用：</b>全國法規資料庫的頁首標示「本法規部分或全部條文尚未生效」；施行日期依條文由行政院定。截至 2026-12-11 查核，尚未生效。</p></div></div>
+    </div>
+    <p class="ae-tip ae-mt"><b>三地的共同點：</b>都要求留準備、要讓人換回、不准發行人付利息。差在細節：誰能發、準備放什麼、兌回要不要收費，以及從哪天開始算數——查核時歐盟的已適用，美國的 2027-01-18 生效，台灣的施行日未定。這些條文管的是依那一地法律取得許可發行的幣；所以就算條文生效了，你手上那一種幣受不受某條法律保護，還要看它是不是依那條法律許可發行的。兩件事都確認之前，不能直接說它「受保障」。</p>
+    <p class="ae-key"><small>只記一句</small>三地條文都要求準備、兌回、不付利息；查核時只有歐盟的已適用，美國的 2027-01-18 生效，台灣的施行日未定。</p>
+    <p class="ae-source">出處：美國 Public Law 119-27（GENIUS Act）〈<a href="https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm" target="_blank" rel="noopener">GovInfo 條文</a>〉（Approved July 18, 2025；第 2 條支付型穩定幣的定義：“(i) that is, or is designed to be, used as a means of payment or settlement; and (ii) the issuer of which-- (I) is obligated to convert, redeem, or repurchase for a fixed amount of monetary value”；第 3 條(a)：“It shall be unlawful for any person other than a permitted payment stablecoin issuer to issue a payment stablecoin in the United States.”；第 4 條(a)(1)(A)：“maintain identifiable reserves backing the outstanding payment stablecoins … on an at least 1 to 1 basis”，可用資產含 “Treasury bills, notes, or bonds … with a remaining maturity of 93 days or less”；(a)(1)(B)：“publicly disclose the issuer's redemption policy”、“procedures for timely redemption”、“disclose in plain language all fees associated with purchasing or redeeming”；(a)(1)(C)：“publish the monthly composition of the issuer's reserves on the website of the issuer”；(a)(3)：每月 “examined by a registered public accounting firm”；(a)(11)：“No permitted payment stablecoin issuer or foreign payment stablecoin issuer shall pay the holder of any payment stablecoin any form of interest or yield … solely in connection with the holding, use, or retention of such payment stablecoin.”；(e)(1)：“Payment stablecoins shall not be backed by the full faith and credit of the United States, guaranteed by the United States Government, subject to deposit insurance by the Federal Deposit Insurance Corporation”；第 20 條：“shall take effect on the earlier of (1) the date that is 18 months after the date of enactment of this Act; or (2) the date that is 120 days after the date on which the primary Federal payment stablecoin regulators issue any final regulations implementing this Act.”）；美國貨幣監理署（Office of the Comptroller of the Currency）最終規則〈<a href="https://www.federalregister.gov/documents/2026/10/23/2026-21706/implementing-the-guiding-and-establishing-national-innovation-for-us-stablecoins-act-for-the" target="_blank" rel="noopener">Implementing the Guiding and Establishing National Innovation for U.S. Stablecoins Act for the Issuance of Stablecoins by Entities Subject to the Jurisdiction of the Office of the Comptroller of the Currency</a>〉（Federal Register 2026-10-23，文號 2026-21706，91 FR 67000；“The GENIUS Act will be effective on January 18, 2027”；“Because this final rule is the first final rule issued by a primary Federal payment stablecoin regulator implementing the Act and 120 days following it would be later than January 18, 2027, January 18, 2027, will be the effective date of the Act.”）；歐盟 Regulation (EU) 2023/1114（MiCA）〈<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114" target="_blank" rel="noopener">EUR-Lex 條文</a>〉（第 3 條：“‘electronic money token’ or ‘e-money token’ means a type of crypto-asset that purports to maintain a stable value by referencing the value of one official currency”；第 48 條第 1 項：發行人須 “authorised as a credit institution or as an electronic money institution”；第 49 條：“Holders of e-money tokens shall have a claim against the issuers”、“shall redeem it, at any time and at par value”、“the redemption of e-money tokens shall not be subject to a fee”；第 50 條：“issuers of e-money tokens shall not grant interest in relation to e-money tokens”、“Crypto-asset service providers shall not grant interest”；第 54 條：“Funds received by issuers of e-money tokens in exchange for e-money tokens and safeguarded in accordance with Article 7(1) of Directive 2009/110/EC shall comply with the following: (a) at least 30 % of the funds received is always deposited in separate accounts in credit institutions”；第 149 條第 3 項：“Titles III and IV shall apply from 30 June 2024.”，電子貨幣代幣規定在第四編）；全國法規資料庫〈<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400163" target="_blank" rel="noopener">虛擬資產服務法</a>〉（公布日期「民國 115 年 07 月 22 日」；頁首「※本法規部分或全部條文尚未生效，最後生效日期：未定」；「依第 56 條規定：施行日期，由行政院定之」；第 3 條第 6 款穩定幣定義；第 34 條「在我國發行穩定幣，應由發行人向主管機關申請許可」「應會商中央銀行同意」「以股份有限公司為限」；第 36 條「應設置與維持十足之準備資產，儲存於境內之金融機構，且該準備資產應與其自有財產分別獨立」「應全數信託予金融機構保管」「除符合主管機關規定之事由外，不得動用第一項之準備資產」；第 37 條「應以面額發行及贖回穩定幣」「不得支付任何形式之利息或收益」「不得拒絕穩定幣持有人申請贖回」）（皆 2026-12-11 開啟原文核對）。</p>
+  </div>
+</section>
+
+<section id="if-fails" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-shield-exclamation" aria-hidden="true"></i>公司出事時</span>
+      <h2>發行商倒了，持有人排在哪</h2>
+    </div>
+    <div class="ae-prose">
+      <p>回到社長那句「如果那家公司倒了呢？」條文和條款寫了這些，史旺姬只抄原文，不推論實際能拿回多少、要等多久：</p>
+    </div>
+    <ul class="ae-iconlist">
+      <li data-c="history"><i class="bi bi-flag" aria-hidden="true"></i><span><b>美國條文（2027-01-18 生效，查核時尚未生效）：</b>取得許可的發行人進入破產程序時，持有人就規定要留的準備資產，求償順位排在發行人和其他債權人前面，持有人之間按比例分。</span></li>
+      <li data-c="llm"><i class="bi bi-flag" aria-hidden="true"></i><span><b>台灣條文（查核時尚未生效）：</b>發行人破產時，準備資產不算進它的破產財產，持有人對準備資產有優先受償的權利；不是持有人的人，不能對準備資產主張任何權利。</span></li>
+      <li data-c="key"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><span><b>發行商條款：</b>USDT 的條款寫，它不由任何政府支持，也沒有發行商提供的保險；USDC 的條款寫，放在發行商客戶帳戶裡的幣不受存款保險保障。</span></li>
+    </ul>
+    <div class="ae-prose ae-mt">
+      <p><b>那社團手上那種幣，現在排在哪？</b>老實說，教材回答不了，只能告訴你要查哪兩件事。條文寫了順位，但要用得上，得同時成立：一、那一部法律已經對這家發行人生效；二、這種幣是依那一部法律取得許可發行的。查核那天（2026-12-11），美國和台灣那兩部都還沒生效，所以條文裡的順位，還不能直接套到社團手上的幣。教材能確認的，只有條文內容和法規網站上標的狀態。</p>
+      <p>所以史旺姬在備忘第 2 題寫下的是一個要問的問題，不是答案：「這種幣受哪裡的法律管？那部法律現在適用了沒？」問清楚之前，只能把它當成對一家公司的請求，照它的條款走。</p>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：這兩句對嗎？</div>
+      <details class="ae-reveal"><summary>「法律說持有人優先受償，就等於一定拿得回一美元。」</summary><div><b>不等於。</b>條文排的是順位：準備資產先分給持有人。準備夠不夠、要等多久，條文沒有保證；這也不是存款保險，沒有誰在額度內替你賠。何況美國、台灣那兩部，查核時都還沒生效。</div></details>
+      <details class="ae-reveal"><summary>「準備證明每個月都有，就不用擔心了。」</summary><div><b>報告說的是指定時點。</b>它證明那幾個時點準備的價值不少於流通量，不保證之後每一天都夠、隨時都領得出來。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>條文排的是受償順位，不是金額保證，也不是存款保險；先問那部法律適用了沒、這種幣是不是依它發行的。</p>
+    <p class="ae-source">出處：美國 Public Law 119-27〈<a href="https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm" target="_blank" rel="noopener">GovInfo 條文</a>〉第 11 條(a)（生效日見上方「三地法條」出處的貨幣監理署最終規則）（“the claim of a person holding payment stablecoins issued by the permitted payment stablecoin issuer shall have priority, on a ratable basis with the claims of other persons holding such payment stablecoins, over the claims of the permitted payment stablecoin issuer and any other holder of claims against the permitted payment stablecoin issuer, with respect to required payment stablecoin reserves”）；全國法規資料庫〈<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400163" target="_blank" rel="noopener">虛擬資產服務法</a>〉第 38 條（「非穩定幣持有人不得對第三十六條第一項之準備資產為任何之請求或行使其他權利」「穩定幣發行人破產時，第三十六條第一項之準備資產不屬於其破產財團，穩定幣持有人對於該準備資產，有優先受清償之權」；頁首標示尚未生效）；Tether〈Terms of Service〉（“not backed by any Government or protected through any insurance provided by Tether or any of its Affiliates”）；Circle〈USDC Terms〉（“USDC held in your Circle Mint account is not subject to deposit insurance protection”）（皆 2026-12-11 開啟原文核對；發行商條款僅作出處，不是推薦）。</p>
+  </div>
+</section>
+
+<section id="deeper" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-layers" aria-hidden="true"></i>往深一層</span>
+      <h2>往深一層：準備生的利息，歸誰</h2>
+    </div>
+    <div class="ae-prose">
+      <p>趕時間可以先跳過，但它是第五幕的伏筆。</p>
+    </div>
+    <details class="ae-reveal"><summary>準備放著會生利息，為什麼持有人拿不到？</summary><div><p>USDC 的條款寫，發行商可以把準備放在會生利息的帳戶或工具裡，但持有人無權拿這些利息；USDC 本身不替持有人產生利息或報酬。再加上前面看到的，美國、歐盟、台灣的條文都不准發行人付利息給持有人（美國、台灣那兩部查核時尚未生效，而且管的是依該法許可發行的幣）。</p><p>所以，看到「穩定幣放進去就能領利息」的廣告，先問是誰付的：至少就 USDC 的條款來說，持有人拿不到準備生的利息。那筆利息從哪來，{% include ai-learn/chref.html module=mod slug="yield" anchor="law-link" label="第五幕" %}拆開來看。</p></div></details>
+    <p class="ae-key"><small>只記一句</small>準備生的利息不歸持幣的人；看到廣告上的利息，先問是誰付的。</p>
+    <p class="ae-source">出處：Circle〈USDC Terms〉（“While Circle may hold the USDC Reserves in interest-bearing accounts or other yield-generating instruments, you acknowledge that you are not entitled to any interest or other returns earned on such funds. USDC does not itself generate any interest or return for holders of USDC”；2026-12-11 開啟原文核對；僅作出處，不是推薦）；三地條文見上方「三地法條」出處。</p>
+  </div>
+</section>
+
+<section id="quiz2" class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="D">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗 2／6：第二幕</span></div>
+      <p class="ae-quiz__q">社長讀到新聞：「台灣的《虛擬資產服務法》要求穩定幣發行人維持十足準備，持有人優先受償。」他問史旺姬：社團現在收新台幣穩定幣，是不是就受這些條文保障？史旺姬怎麼回最準？</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>是，法律公布那天起條文就全部適用，社團現在收這種幣可以完全放心</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>是，優先受償就等於存款保險，發行商倒了，政府會照面額賠給社團</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>不是，台灣目前根本沒有任何一部法律在管穩定幣，那些只是草案的說法</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>先查法規資料庫有沒有標示生效，再看這種幣是不是依這部法許可發行</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> D。截至 2026-12-11 查核，法規資料庫標示這部法律「部分或全部條文尚未生效」，施行日期由行政院定；就算之後施行，條文保護的也是依這部法律許可發行的穩定幣。
+        <ul class="ae-quiz__why">
+          <li><b>A</b>：錯。公布不等於施行；查核時法規資料庫標示尚未生效。</li>
+          <li><b>B</b>：錯。條文排的是受償順位，不是存款保險，也沒有寫政府會賠。</li>
+          <li><b>C</b>：錯。法律已經公布了，只是查核時還沒生效，不是草案。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>D。先查施行狀態，再查這種幣是不是依這部法律許可發行。公布不等於施行（A 錯），優先受償不是存款保險（B 錯），法律已公布、不是草案（C 錯）。</div></details>
+      <p class="ae-quiz__hint">自學計分：先選定再看解答；答錯的話，回到上面的 <a href="#rules" style="color:var(--ae-tip)">「三地法條」</a> 或 <a href="#if-fails" style="color:var(--ae-tip)">「公司出事時」</a> 重看一次。</p>
+    </div>
+  </div>
+</section>

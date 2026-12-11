@@ -1,0 +1,218 @@
+---
+og_image: /assets/img/web3-learn/defi-and-stablecoins/c3-og.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: "AI 生成插畫：兩個連通的水槽，一邊倒水另一邊水位較低，老師扶著管子，史旺姬蹲著看刻度。"
+layout: ai-learn-chapter
+title: 換幣池：沒有櫃台，價格怎麼算出來
+seo_title: 換幣池怎麼報價？恆定乘積、價格衝擊與滑價用小數字算一次｜DeFi 與穩定幣第三幕
+description: 鏈上換幣常常不是跟另一個人成交，而是跟一個放著兩種代幣的池子換，價格照公式算。用 20 枚對 20 枚的小池子自己算一次：換到幾枚、為什麼一次換得越多越吃虧、報價和成交價為什麼有落差、價格怎麼被拉回市價，以及手續費給了誰。
+keywords: 換幣池是什麼,流動性池,自動造市,AMM,恆定乘積,x*y=k,價格衝擊,滑價,流動性提供者,去中心化交易所怎麼報價,DeFi 入門,零基礎,史旺基
+permalink: /education/crypto/learn/defi-and-stablecoins/swap/
+nav_active: education
+use_ai_learn: true
+use_glightbox: true
+ai_module: defi-and-stablecoins
+ai_chapter: swap
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: Web3 學習分享
+    url: /education/crypto/
+  - name: DeFi 與穩定幣：沒有銀行櫃台的換幣、借錢和利息，靠什麼撐著
+    url: /education/crypto/learn/defi-and-stablecoins/
+  - name: 換幣池：沒有櫃台，價格怎麼算出來
+    url: /education/crypto/learn/defi-and-stablecoins/swap/
+lead: 備忘第 3 題。第 3 站講迷因幣時提過換幣池：池子裡放兩種代幣，照一條公式自動報價。這次史旺姬要把那條公式拿出來，用很小的數字自己算一遍。
+question: 廠商改口說也收另一種穩定幣，有人說「去換幣池換一下就好」。池子怎麼報價？換多換少一樣划算嗎？
+hero_illus:
+  code: C3
+  src: /assets/img/web3-learn/defi-and-stablecoins/c3.webp
+  width: 1536
+  height: 1024
+  alt: "AI 生成插畫：兩個以管子連通的透明水槽，上方水管往左邊的藍色水槽倒水，右邊金色水槽的水位明顯比較低；戴白色笑臉大帽的老師一手扶著連通管、一手搭在左槽邊緣，實習生史旺姬蹲在右槽旁，手貼著玻璃看刻度。"
+  desc: 一邊多了，另一邊就少；被拿走越多的那一邊越貴
+outro: 第三幕到這裡：換幣池用公式報價，越換越貴。下一題是國外同好傳來的截圖：他把幣押進一個借貸程式借出穩定幣，畫面一直跳警示——下一幕看押進去的東西跌了會怎樣。
+takeaways:
+  - 換幣池裡放著兩種代幣，你跟池子換，價格照公式算。
+  - 恆定乘積：兩種存量相乘不變，被拿走越多的那一種越貴。
+  - 一次換的量相對池子越大，換到的平均價格越差；滑價是報價和成交的落差。
+  - 池子的價格靠套利的人拉回市價；換幣手續費歸流動性提供者。
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "defi-and-stablecoins" | first %}
+{% assign st1 = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
+{% assign st3 = site.data.ai_learn.modules | where: "slug", "ethereum-tokens-nft" | first %}
+
+<section id="recall" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-arrow-left-right" aria-hidden="true"></i>沒有櫃台</span>
+      <h2>不是跟另一個人換，是跟一個池子換</h2>
+    </div>
+    <p class="ae-tip"><b>讀完這一幕，你能：</b>看到換幣畫面上的「預估可得」「價格衝擊」「最多接受差多少」三欄時，說得出各是什麼，以及為什麼一次換很多會吃虧。</p>
+    <p class="ae-tip ae-mt"><b>所以對你有什麼差別：</b>看到換幣畫面上的數字，你分得出哪個是公式先算好的、哪個是你這一筆把價格推動的、哪個是送出之後才可能變的；也不會再把池子報的價，當成外面的「市價」。</p>
+    <div class="ae-prose ae-mt">
+      <p>廠商回信了：除了原本說的那種穩定幣，也收另一種。群組裡有人接話：「去換幣池換一下就好。」這是備忘的第 3 題：池子怎麼報價？換多換少一樣划算嗎？</p>
+      <p>{% include ai-learn/chref.html module=st1 slug="exchange" anchor="two-kinds" label="第 1 站第四幕〈交易所〉" %}講去中心化交易所時說：「你用自己保管的錢包連上去，跟網路上的其他人直接換。」說得更細一點：常見的做法，是跟一個<b>池子</b>換。池子裡的幣是其他人先放進去的，你不用等另一個人掛單出價、再跟你成交。</p>
+      <p>{% include ai-learn/chref.html module=st3 slug="memecoin" anchor="traps" label="第 3 站第六幕〈迷因幣〉" %}提過這種池子，叫<b>換幣池</b>（也有人叫流動性池）：「池子裡放著兩種代幣，你放進一種、拿走另一種，不用等真人跟你成交，機器照一條事先寫好的公式自動報價。」這種由程式照公式報價、取代買賣雙方掛單的做法，叫<b>自動造市</b>。這一幕就把那條公式拿出來算。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>在換幣池換幣，對手是池子；價格不是誰喊的，是公式照池子裡還剩多少算出來的。</p>
+    <p class="ae-source">出處：一套換幣程式的官方文件：Uniswap 開發者文件〈How Uniswap Works〉（developers.uniswap.org；“Instead of relying on order books, Uniswap is an automated market maker (AMM)”；“a trader interacts with the pool directly instead of matching against another user's posted order.”），2026-12-11 開啟原文核對；僅作出處，不是推薦。機制整理見 Web3 知識庫〈<a href="{{ '/education/crypto/wiki/defi-how-it-works/' | relative_url }}">沒有銀行行員，鏈上的借錢和換幣是誰在處理？</a>〉。廠商回信與群組對話為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="pool" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-droplet-half" aria-hidden="true"></i>誰放幣進去</span>
+      <h2>池子裡的幣從哪來：三個角色</h2>
+    </div>
+    <div class="ae-prose">
+      <p>池子裡的兩種代幣，是有人為了賺手續費放進去的。任何人把一對代幣存進池子，就成了<b>流動性提供者</b>；換幣的人每換一筆付一點手續費，這筆錢歸他們。池子本身是一份<a href="{{ '/education/crypto/wiki/smart-contract/' | relative_url }}">智能合約</a>：收到代幣，就照寫好的公式算出該給多少、記下帳。</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:3">
+      <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-arrow-left-right" aria-hidden="true"></i></div><h3>換幣的人</h3><p><b>放進：</b>甲幣，加上一筆手續費。<br><b>拿走：</b>乙幣，數量由公式算。<br>不必等另一個人出價，隨時能換。</p></div>
+      <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-droplet" aria-hidden="true"></i></div><h3>流動性提供者</h3><p><b>放進：</b>甲、乙兩種代幣。<br><b>拿走：</b>換幣的人付的手續費，照放進去的份額分；領回時拿回自己那一份。<br>兩種代幣的價格比例一變，他也可能虧，第五幕會算。</p></div>
+      <div class="ae-card" data-c="mcp"><div class="ae-card__icon"><i class="bi bi-calculator" aria-hidden="true"></i></div><h3>換幣池合約</h3><p><b>做什麼：</b>保管兩種代幣、照公式報價、收手續費、記帳。<br>它是程式，照寫的跑；沒有櫃台人員，也沒有人替你喊價。</p></div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>不管是來換幣，還是放幣進去，都要先把代幣交給池子的合約。這一步通常要先按一次<b>授權</b>（讓那份合約之後能從你的帳上代轉這種代幣）。{% include ai-learn/chref.html module=st3 slug="approvals" anchor="why-exists" label="第 3 站第五幕〈授權〉" %}寫過：「以太坊官方文件寫，要把 ERC-20 代幣存進一份合約，用的就是這個組合：你先授權那份合約，再由合約自己把點數轉過去。」那一幕講的範圍規則照樣適用：先看授權給誰、最多多少，只授權需要的數量。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>池子裡的幣是流動性提供者放的；換幣的人付手續費給他們，池子合約照公式報價。</p>
+    <p class="ae-source">出處：一套換幣程式的官方文件：Uniswap 開發者文件〈How Uniswap Works〉（“Uniswap manages liquidity pools, each made up of reserves of two ERC-20 tokens”；“Anyone can become a liquidity provider (LP) by depositing token pairs into a pool.”）、〈Glossary〉（“A liquidity provider (LP) is someone who deposits ERC-20 tokens into a liquidity pool.”；“Liquidity providers take on price risk and are compensated with trading fees.”）、〈Fees〉（“Fees are distributed pro-rata”）（皆 developers.uniswap.org，2026-12-11 開啟原文核對；僅作出處，不是推薦）；ethereum.org〈<a href="https://ethereum.org/en/developers/docs/standards/tokens/erc-20/" target="_blank" rel="noopener">ERC-20 Token Standard</a>〉（“approve(..) &amp; transferFrom(..) pattern is used to deposit ERC-20 tokens to contracts instead.”；開發者文件，僅作出處，不是推薦）；ethereum.org〈<a href="https://ethereum.org/en/guides/how-to-revoke-token-access/" target="_blank" rel="noopener">How to revoke smart contract access to your crypto funds</a>〉（“only approve what you need”；該指南列的查詢與撤銷工具僅作出處，不是推薦）（皆 2026-12-11 開啟原文核對）。</p>
+  </div>
+</section>
+
+<section id="formula" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-calculator" aria-hidden="true"></i>自己算</span>
+      <h2>恆定乘積：兩種存量相乘，換完還是一樣</h2>
+    </div>
+    <div class="ae-prose">
+      <p>先講白話：池子裡兩種代幣的數量相乘，答案要一直保持一樣。一套換幣程式的官方文件寫，它的池子就用這條叫<b>恆定乘積</b>的公式算價：池子裡兩種代幣的存量相乘，這個乘積在每一筆交易之後都要維持不變（或變大）。寫成式子是 x × y ＝ k。</p>
+      <p>用很小的數字試一次。池子裡有甲幣 20 枚、乙幣 20 枚，相乘是 400。假設有人放進 5 枚甲，甲變成 25 枚；要讓乘積還是 400，乙只能剩 16 枚，所以他拿走 4 枚乙（先不算手續費）：</p>
+    </div>
+    <p class="ae-copybox"><span class="ae-copybox__label">算式（示意數字，不是任何真實服務的設定或報價）</span>放進前：甲 20 枚 × 乙 20 枚 ＝ 400
+放進 5 枚甲：甲變成 20 ＋ 5 ＝ 25 枚
+乙要剩：400 ÷ 25 ＝ 16 枚
+拿走的乙：20 － 16 ＝ 4 枚</p>
+    <div class="ae-prose ae-mt">
+      <p>照放進前 1 比 1 的比例，5 枚甲「應該」換到 5 枚乙，實際只拿到 4 枚。換完之後，池子裡剩甲 25 枚、乙 16 枚，兩種存量的比例變了：池子現在的報價是 1 枚乙值 25 ÷ 16 ＝ 1.5625 枚甲，比原本的 1 枚甲貴。<b>被拿走越多的那一種，越貴。</b></p>
+    </div>
+    <figure class="ae-fig ae-mt">
+      <a class="portfolio-lightbox" data-gallery="defi-and-stablecoins-swap" data-type="image" href="{{ '/assets/img/diagrams/defi-and-stablecoins/ds-pool-swap.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/diagrams/defi-and-stablecoins/ds-pool-swap-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/diagrams/defi-and-stablecoins/ds-pool-swap.svg' | relative_url }}" width="1040" height="520" loading="lazy" alt="恆定乘積算一次。換之前，池子裡甲 20 枚、乙 20 枚，相乘 400。放進 5 枚甲之後，甲變 25 枚，乙只能剩 16 枚，相乘還是 400，所以拿走 4 枚乙。照放進前的比例應得 5 枚，實際拿到 4 枚。示意數字，不計手續費。">
+        </picture>
+      </a>
+      <figcaption>圖：放進 5 枚甲，乘積仍是 400，乙只能剩 16 枚，所以只拿到 4 枚。依一套換幣程式官方文件的恆定乘積公式自行計算（2026-12-11 查），示意數字，不計手續費。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <details class="ae-reveal ae-mt"><summary>往深一層：每個池子都用這條公式嗎？</summary><div>不一定。同一份文件寫，這套程式後來的版本讓放幣的人自己選一段價格範圍，公式只在那段範圍裡適用。這一幕只用最基本的版本，因為「被拿走越多越貴」的道理是一樣的。</div></details>
+    <p class="ae-key"><small>只記一句</small>恆定乘積：兩種存量相乘不變；被拿走越多的那一種，越貴。</p>
+    <p class="ae-source">出處：一套換幣程式的官方文件：Uniswap 開發者文件〈How Uniswap Works〉（“The pool prices tokens algorithmically using a constant product formula: x * y = k”；“k is the invariant, a value that must stay constant (or increase) after every trade.”；“As one asset is traded for the other, the relative price shifts”；“In v3 and v4, this formula applies within each LP's chosen price range”）、〈Uniswap v2 Pricing〉（“The ratio of tokens in the pool, in combination with the constant product formula, ultimately determine the price that a swap executes at.”）（皆 developers.uniswap.org，舊網址已轉址至此，2026-12-11 開啟原文核對；僅作出處，不是推薦）。20／20 池與放進 5 枚是本教材的示意數字，以 Node.js 自行驗算。換幣的例子為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="impact" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-graph-down" aria-hidden="true"></i>一次換多少</span>
+      <h2>一次換得越多，平均價格越差：價格衝擊</h2>
+    </div>
+    <div class="ae-prose">
+      <p>同一個 20／20 的池子，放進 1 枚甲和放進 5 枚甲，吃虧的程度差很多。第三列接在第二列之後：池子已經被換成 25／16，再放 5 枚甲。</p>
+    </div>
+    <div class="ae-datatable-wrap">
+      <table class="ae-datatable ae-datatable--text">
+        <caption class="visually-hidden">同一個池子，一次放進不同數量的甲幣，各拿到幾枚乙幣、平均每枚乙花幾枚甲</caption>
+        <thead><tr><th scope="col">這一筆</th><th scope="col">換之前的池子（甲／乙）</th><th scope="col">拿到幾枚乙</th><th scope="col">平均每枚乙花幾枚甲</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">從 20／20 放進 1 枚甲</th><td>20／20</td><td>約 0.95 枚</td><td>1.05 枚</td></tr>
+          <tr><th scope="row">從 20／20 放進 5 枚甲</th><td>20／20</td><td>4 枚</td><td>1.25 枚</td></tr>
+          <tr><th scope="row">接著再放進 5 枚甲</th><td>25／16</td><td>約 2.67 枚</td><td>1.875 枚</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="edu-table-hint">表格可以左右滑動。示意數字，不計手續費。</p>
+    <div class="ae-prose ae-mt">
+      <p><b>這裡有兩個數字，別混在一起。</b>以放進 5 枚甲那一筆為例：</p>
+    </div>
+    <ul class="ae-iconlist">
+      <li data-c="prompt"><i class="bi bi-calculator" aria-hidden="true"></i><span><b>你這一筆的平均成交價：</b>付 5 枚甲、拿到 4 枚乙，平均每枚乙花 5 ÷ 4 ＝ 1.25 枚甲。這是你實際付的，也就是表裡第二列最後一格。換幣畫面上的「預估可得」，就是公式照當下的池子先算出來、你會拿到幾枚（這一筆是 4 枚）。</span></li>
+      <li data-c="skill"><i class="bi bi-droplet-half" aria-hidden="true"></i><span><b>換完之後池子的報價：</b>池子剩甲 25、乙 16，下一個人來換，起點是 1 枚乙值 25 ÷ 16 ＝ 1.5625 枚甲。這是池子「現在」報的價，比你這一筆的平均還貴，因為你這一筆一路把價格往上推。</span></li>
+    </ul>
+    <div class="ae-prose ae-mt">
+      <p>放 1 枚，幾乎照 1 比 1 成交；放 5 枚，平均每枚乙貴了兩成五；池子已經被換過一輪再放 5 枚，就更貴。一套換幣程式的官方文件寫，換的量相對池子的深度（池子裡有多少存量）越大，價格被推得越多，這叫<b>價格衝擊</b>；小筆的交易，成交價就接近當下的報價。同樣大小的一筆，池子越深，衝擊越小。英文叫 price impact，中文也有人譯成「價格影響」，說的是同一件事。</p>
+      <p>接回社團的情境：如果要把收到的一種穩定幣換成廠商要的另一種，同樣換這麼多，池子裡的存量越大，你這一筆相對就越小，平均成交價和換之前的報價差得越少；池子小、換得多，就差得多（示意的道理，實際差多少要看當下的池子）。</p>
+    </div>
+    <p class="ae-tip ae-mt"><b>滑價是另一個落差：</b>你按下送出，到交易真的成交之間，價格可能又變了，例如有人搶先換了一筆。報價和實際成交價之間的落差，叫<b>滑價</b>。有的換幣程式讓你先設好「最多接受差多少」：成交價超出這個範圍，整筆就不成交，也不會換。</p>
+    <p class="ae-key"><small>只記一句</small>一次換的量相對池子越大，平均價格越差；滑價是送出後到成交前，價格又變了。</p>
+    <p class="ae-source">出處：一套換幣程式的官方文件：Uniswap 開發者文件〈How Uniswap Works〉（“This formula means that larger trades relative to pool depth move the price more (known as price impact), while smaller trades execute closer to the current spot price.”）、〈Understanding Swaps on Uniswap〉（“The greater the liquidity available at a given price, the lower the price impact for a given swap size.”；“Slippage is the term we use to describe alterations to a given price that could occur while a submitted transaction is pending.”；“If the execution price ends up outside of the accepted slippage range, the transaction will fail, and the swap will not occur.”）（皆 developers.uniswap.org，2026-12-11 開啟原文核對；僅作出處，不是推薦）。同一份文件的〈Glossary〉把滑價定義得更寬：送出時預期的價格與實際成交價的總落差，可能也包含價格衝擊；本教材把兩者分開講，方便看懂畫面上的兩欄。表中數字依本幕的示意池以 Node.js 自行驗算（1 ÷ 0.9524 ＝ 1.05；5 ÷ 4 ＝ 1.25；5 ÷ 2.6667 ＝ 1.875）。</p>
+  </div>
+</section>
+
+<section id="back-to-market" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>拉回市價</span>
+      <h2>池子不查外面的價格，靠套利的人拉回來</h2>
+    </div>
+    <div class="ae-prose">
+      <p>池子不會自己去查外面的價格；它只認公式，和每一筆進來的換幣。那一筆換完之後，池子裡甲 25、乙 16，報價變成 1 枚乙值 1.5625 枚甲。假設外面其他地方還是 1 比 1，這時就有價差可賺：有人在外面用甲幣 1 比 1 買到乙，再把乙拿進池子換出比較多的甲。一直有人這樣做，池子裡的乙變多、甲變少，比例就慢慢回到和外面差不多。</p>
+      <p>這和{% include ai-learn/chref.html module=mod slug="peg" anchor="pull-back" label="第一幕" %}說的<b>套利</b>是同一個道理：同一樣東西在兩個地方價錢不同，有人低買高賣賺價差，兩邊的價格就被拉近。一套換幣程式的文件也寫，因為有套利，池子裡兩種代幣的比例通常接近外面的市價。</p>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：池子的價格聽誰的？</div>
+      <details class="ae-reveal"><summary>池子的價格是誰決定的？</summary><div><b>公式，加上每一筆換幣。</b>沒有人在後台喊價；每一筆換幣改變兩種存量，公式就照新的存量報下一個價。外面的市價，是靠套利的人一筆一筆換進來，才反映到池子裡。</div></details>
+      <details class="ae-reveal"><summary>如果一直沒有人來套利呢？</summary><div><b>池子的報價就可能一直偏著。</b>文件說的是「通常」接近市價，前提是有人來套利。沒有人來，照池子報價換的人，就可能換到比外面差的價格。所以換之前，先看畫面上的報價和價格衝擊。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>池子只看公式和每一筆換幣；它的價格靠套利的人拉回市價。</p>
+    <p class="ae-source">出處：一套換幣程式的官方文件：Uniswap 開發者文件〈Uniswap v2 Pricing〉（“Because of arbitrage, it's typically the case that the ratio of the intra-block reserves of a pair is close to the "true" market price.”）、〈Understanding Returns〉（價格在外面變動後，“The Uniswap contract should reflect this change as well after some arbitrage.”）（皆 developers.uniswap.org，2026-12-11 開啟原文核對；僅作出處，不是推薦）。外面 1 比 1 的價格為教材假設，示意數字。</p>
+  </div>
+</section>
+
+<section id="fees" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-cash" aria-hidden="true"></i>手續費</span>
+      <h2>手續費給了誰</h2>
+    </div>
+    <div class="ae-prose">
+      <p>一套換幣程式的官方文件寫，每一筆換幣都要付手續費，這筆錢歸放幣進池子的流動性提供者，照各自放進去的份額分；經治理程序（由有決定權的人決定）開啟之後，還可以另收一部分，歸這套程式本身。費率依池子和版本而不同，這裡不寫數字。</p>
+      <p>流動性提供者賺的是手續費，承擔的是價格變動的風險：池子裡兩種代幣的價格比例一變，他領回的東西可能比當初單純拿著還少。{% include ai-learn/chref.html module=mod slug="yield" anchor="il" label="第五幕" %}會用小數字算這一段。</p>
+    </div>
+    <p class="ae-tip ae-mt"><b>三種落差，別混在一起：</b>手續費是每一筆另外付的一小筆；價格衝擊是你這一筆把價格推動了；滑價是送出之後、成交之前，價格又變了。換之前，三樣都要看。</p>
+    <p class="ae-key"><small>只記一句</small>換幣的手續費歸流動性提供者；他們賺手續費，也承擔價格變動的風險。</p>
+    <p class="ae-source">出處：一套換幣程式的官方文件：Uniswap 開發者文件〈Fees〉（“Every Uniswap swap pays a fee. That fee compensates liquidity providers (LPs) for the capital they deposit into pools, and in some cases a portion goes to the protocol itself.”）、〈How Uniswap Works〉（“Swap fees are configured by pool and protocol version. These fees accrue to LPs, and protocol fees may apply when enabled through governance.”）、〈Glossary〉（“Liquidity providers take on price risk and are compensated with trading fees.”）（皆 developers.uniswap.org，2026-12-11 開啟原文核對；僅作出處，不是推薦）。手續費與協定費用的分法整理見 Web3 知識庫〈<a href="{{ '/education/crypto/wiki/defi-how-it-works/' | relative_url }}">沒有銀行行員，鏈上的借錢和換幣是誰在處理？</a>〉「往深一層」。換幣的情境為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="quiz3" class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="A">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗 3／6：第三幕</span></div>
+      <p class="ae-quiz__q">換幣池裡有甲、乙各 20 枚。小蔡說：「現在 1 比 1，我一次放 5 枚甲，就能拿到 5 枚乙。」照恆定乘積（不計手續費），他實際能拿走幾枚乙？</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>4 枚：甲變 25 枚，乙剩 16 枚，乘積仍是 400</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>5 枚：池子照按下那一刻 1 比 1 的價格，一次成交到底</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>4.5 枚：換幣池固定扣一成的滑價，其餘照 1 比 1 給</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>2.5 枚：池子會先把一半留給放幣進去的流動性提供者</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> A。放進 5 枚甲，甲變 25 枚；乘積要維持 400，乙只能剩 400 ÷ 25 ＝ 16 枚，所以拿走 20 － 16 ＝ 4 枚。
+        <ul class="ae-quiz__why">
+          <li><b>B</b>：錯。價格會隨這一筆移動，越換越貴，不會整筆照 1 比 1 成交。</li>
+          <li><b>C</b>：錯。少拿多少由公式和換的量決定，不是固定比例；滑價是送出後到成交前價格又變了，不是固定扣的費用。</li>
+          <li><b>D</b>：錯。流動性提供者拿的是每筆另外收的一小筆手續費，不是一半。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>A。25 × 16 ＝ 400，所以乙剩 16 枚、拿走 4 枚。價格會隨這一筆移動（B 錯）；少拿多少看公式和換的量，滑價也不是固定扣一成（C 錯）；手續費是另外收的一小筆，不是一半（D 錯）。</div></details>
+      <p class="ae-quiz__hint">自學計分：先選定再看解答；答錯的話，回到上面的 <a href="#formula" style="color:var(--ae-tip)">「自己算」</a>、<a href="#impact" style="color:var(--ae-tip)">「一次換多少」</a> 或 <a href="#fees" style="color:var(--ae-tip)">「手續費」</a> 重看一次。</p>
+    </div>
+  </div>
+</section>
