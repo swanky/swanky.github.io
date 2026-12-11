@@ -1,9 +1,9 @@
 ---
 layout: home
 title: Web3 知識庫
-seo_title: Web3 知識庫：AI 代理付款、預測市場與區塊鏈名詞白話解釋｜史旺基
-description: 史旺基的 Web3 知識庫。一個觀念一條，用白話解釋 AI 代理付款、x402、穩定幣、預測市場、Brier 分數與預言機，每條附出處與最後查核日期，並連到站上的教學頁與專欄。
-keywords: Web3 知識庫,區塊鏈名詞解釋,AI 代理付款,x402,穩定幣,預測市場,Polymarket,Brier 分數,預言機,史旺基
+seo_title: Web3 知識庫：區塊鏈、穩定幣、AI 代理付款與預測市場的白話解釋｜史旺基
+description: 史旺基的 Web3 知識庫。不用先懂任何東西：從你遇到的一件事開始讀，或直接查名詞。區塊鏈、錢包、穩定幣、AI 代理付款、預測市場都用白話和生活比喻解釋，每條附出處與最後查核日期。
+keywords: Web3 知識庫,區塊鏈名詞解釋,區塊鏈是什麼,錢包,穩定幣,AI 代理付款,x402,預測市場,Brier 分數,預言機,史旺基
 permalink: /education/crypto/wiki/
 nav_active: education
 hero_alt: "AI 生成插畫：一面發光的知識卡片牆，卡片之間用金色光線連成一張知識地圖；戴白色笑臉大帽的老師指著其中一張卡片，實習生史旺姬從牆上抽出一張發光卡片。"
@@ -18,38 +18,81 @@ breadcrumbs:
     url: /education/crypto/wiki/
 ---
 {%- assign wiki = site.data.web3_wiki -%}
-{%- assign entries = site.pages | where: "wiki", "web3" | sort: "title" -%}
+{%- assign entries = site.web3_wiki -%}
+{%- assign paths = entries | where: "kind", "path" | sort: "order" -%}
+{%- assign terms = entries | where: "kind", "term" | sort: "order" -%}
+{%- assign concepts = entries | where_exp: "e", "e.kind != 'path'" | where_exp: "e", "e.kind != 'term'" -%}
+{%- assign k_path = wiki.kinds | where: "id", "path" | first -%}
+{%- assign k_term = wiki.kinds | where: "id", "term" | first -%}
+{%- assign k_concept = wiki.kinds | where: "id", "concept" | first -%}
 <main id="main" class="education-page">
   {% include wiki/style.html %}
-  {% capture wk_lead %}一個觀念一條，每條幾分鐘讀完。看到不懂的名詞就點進去，條目之間互相連結；想讀完整的來龍去脈，再跟著連結去看專欄。目前共 {{ entries.size }} 條，持續增補。{% endcapture %}
-  {% include education/hero.html eyebrow="Knowledge Base" status="免費自學・隨查隨讀" title="Web3 知識庫" lead=wk_lead banner="/assets/img/web3-wiki/hero.webp" banner_alt=page.hero_alt banner_width=1536 banner_height=1024 %}
+  {% capture wk_lead %}網購付了錢，賣家卻說沒收到；AI 說可以幫你下單；新聞說某個網站「九成看好」誰會贏。這些事背後的詞，像區塊鏈、錢包、穩定幣、預測市場，這裡用白話一條一條解釋。不用先懂任何東西，從你遇到的一件事開始讀，或直接查一個詞。{% endcapture %}
+  {% include education/hero.html eyebrow="Knowledge Base" status="免費・不用註冊・不用先懂任何東西" title="Web3 知識庫" lead=wk_lead banner="/assets/img/web3-wiki/hero.webp" banner_alt=page.hero_alt banner_width=1536 banner_height=1024 %}
 
   <section class="edu-section edu-section--compact">
     <div class="edu-container">
-      <div class="edu-callout edu-callout--blue"><strong>這份知識庫怎麼來的？</strong>是我備課、演講和寫專欄時累積的筆記，和 AI 一起整理成條目，再由我核對定稿。每條都附出處與最後查核日期；只有媒體報導、沒有原始文件的地方會直接寫明。內容是教學整理，不構成投資、法律或稅務建議。</div>
-      <label class="wk-search" style="margin-top:24px"><i class="bi bi-search" aria-hidden="true"></i><input id="wk-q" type="search" placeholder="輸入想查的詞，例如：穩定幣、x402、Brier" autocomplete="off" aria-label="搜尋條目"></label>
+      <label class="wk-search"><i class="bi bi-search" aria-hidden="true"></i><input id="wk-q" type="search" placeholder="查一個詞，或輸入你遇到的事。例如：錢包、寄貨、AI 幫我買、九成會贏" autocomplete="off" aria-label="搜尋條目"></label>
       <p class="wk-count" id="wk-count" aria-live="polite"></p>
-      <nav class="wk-jump" aria-label="分類">
-        {% for c in wiki.categories %}<a href="#{{ c.id }}">{{ c.name }}</a>{% endfor %}
+      <nav class="wk-doors" aria-label="三種讀法">
+        <a href="#{{ k_path.anchor }}"><i class="bi {{ k_path.icon }}" aria-hidden="true"></i><b>從一件事開始</b><span>{{ paths.size }} 個情境，照順序讀</span></a>
+        <a href="#{{ k_term.anchor }}"><i class="bi {{ k_term.icon }}" aria-hidden="true"></i><b>查一個詞</b><span>{{ terms.size }} 個名詞，半分鐘一個</span></a>
+        <a href="#{{ k_concept.anchor }}"><i class="bi {{ k_concept.icon }}" aria-hidden="true"></i><b>想懂為什麼</b><span>{{ concepts.size }} 條觀念，附例子與出處</span></a>
       </nav>
     </div>
   </section>
 
-  <section class="edu-section" style="padding-top:0">
+  {% if paths.size > 0 %}
+  <section class="edu-section wk-zone" id="{{ k_path.anchor }}">
     <div class="edu-container">
+      <header class="wk-zone__head"><span class="edu-eyebrow">Start Here</span><h2>從你遇到的一件事開始</h2><p>挑一個你遇過的狀況，照順序讀兩三條就有答案。第一次來，從這裡開始最省力。</p></header>
+      <ul class="wk-paths">
+        {% for e in paths %}
+        <li data-wk="{{ e.title | escape }} {{ e.summary | escape }} {{ e.aliases | join: ' ' | escape }}">
+          <a href="{{ e.url | relative_url }}">
+            {% if e.illus %}<img src="{{ e.illus.src | replace: '.webp', '-768.webp' | relative_url }}" alt="" width="768" height="512" loading="lazy" decoding="async">{% endif %}
+            <span class="wk-paths__body">
+              <span class="wk-paths__meta">{{ e.steps.size }} 步{% if e.needs %}・{{ e.needs }}{% endif %}</span>
+              <strong>{{ e.title }}</strong>
+              <span>{{ e.summary }}</span>
+              <em>開始讀 <i class="bi bi-arrow-right" aria-hidden="true"></i></em>
+            </span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if terms.size > 0 %}
+  <section class="edu-section edu-section--tint wk-zone" id="{{ k_term.anchor }}">
+    <div class="edu-container">
+      <header class="wk-zone__head"><span class="edu-eyebrow">Glossary</span><h2>查一個詞</h2><p>{{ k_term.lead }}讀別的條目時遇到這些詞，點一下也會先跳出這句解釋。完全沒碰過的話，照順序從前五個讀起，後面的詞會用到它們。</p></header>
+      <ul class="wk-terms">
+        {% for e in terms %}
+        <li data-wk="{{ e.title | escape }} {{ e.summary | escape }} {{ e.aliases | join: ' ' | escape }}"><a href="{{ e.url | relative_url }}"><strong>{{ e.plain_title | default: e.title }}</strong><span>{{ e.summary }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="edu-section wk-zone" id="{{ k_concept.anchor }}">
+    <div class="edu-container">
+      <header class="wk-zone__head"><span class="edu-eyebrow">Concepts</span><h2>想懂為什麼</h2><p>{{ k_concept.lead }}標著「適合先讀」的幾條，不用任何基礎。</p></header>
       {% for c in wiki.categories %}
-      {% assign c_entries = entries | where: "category", c.id | sort: "order" %}
+      {% assign c_entries = concepts | where: "category", c.id | sort: "order" %}
+      {% if c_entries.size > 0 %}
       <section class="wk-cat" id="{{ c.id }}">
-        <div class="wk-cat__head"><i class="bi {{ c.icon }}" aria-hidden="true"></i><h2>{{ c.name }}</h2></div>
+        <div class="wk-cat__head"><i class="bi {{ c.icon }}" aria-hidden="true"></i><h3>{{ c.name }}</h3></div>
         <p>{{ c.lead }}</p>
-        {% if c_entries.size > 0 %}
         <ul class="wk-list">
-          {% for e in c_entries %}<li data-wk="{{ e.title | escape }} {{ e.summary | escape }} {{ e.aliases | join: ' ' | escape }}"><a href="{{ e.url | relative_url }}"><strong>{{ e.title }}</strong><span>{{ e.summary }}</span></a></li>{% endfor %}
+          {% for e in c_entries %}<li data-wk="{{ e.title | escape }} {{ e.plain_title | escape }} {{ e.summary | escape }} {{ e.aliases | join: ' ' | escape }}"><a href="{{ e.url | relative_url }}"><strong>{{ e.plain_title | default: e.title }}{% if e.starter %}<b class="wk-first">適合先讀</b>{% endif %}</strong><span>{{ e.summary }}</span></a></li>{% endfor %}
         </ul>
-        {% endif %}
         {% if c.links or c.posts %}
         <div class="wk-more">
-          <h3>{% if c_entries.size > 0 %}延伸閱讀：站上的教學頁與專欄{% else %}這個主題目前收在教學頁與專欄{% endif %}</h3>
+          <h4>延伸閱讀：站上的教學頁與專欄</h4>
           <ul>
             {% for l in c.links %}<li data-wk="{{ l.title | escape }}"><a href="{{ l.url | relative_url }}">{{ l.title }}</a></li>{% endfor %}
             {% for slug in c.posts %}{% assign matches = site.posts | where_exp: "p", "p.url contains slug" %}{% for article in matches limit: 1 %}<li data-wk="{{ article.title | escape }}"><a href="{{ article.url | relative_url }}">{{ article.title }}</a></li>{% endfor %}{% endfor %}
@@ -57,28 +100,40 @@ breadcrumbs:
         </div>
         {% endif %}
       </section>
+      {% endif %}
       {% endfor %}
     </div>
   </section>
 
-  {% assign recent = entries | sort: "verified" | reverse %}
-  {% if recent.size > 0 %}
   <section class="edu-section edu-section--tint">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">Recently Checked</span><h2>最近查核過的條目</h2><p>數字、規則與產品狀態會變。每條標的是我最後一次打開出處核對的日期。</p></header>
-      <ul class="wk-recent">
-        {% for e in recent limit: 8 %}<li><time datetime="{{ e.verified | date: '%Y-%m-%d' }}">{{ e.verified | date: '%Y-%m-%d' }}</time><a href="{{ e.url | relative_url }}">{{ e.title }}</a></li>{% endfor %}
-      </ul>
+      <header class="wk-zone__head"><span class="edu-eyebrow">More On This Site</span><h2>這些主題，站上有長文可以讀</h2><p>下面幾個主題還沒有拆成條目，先收在專欄與教學頁。篇幅比較長，適合已經有一點概念之後讀。</p></header>
+      {% for c in wiki.categories %}
+      {% assign c_entries = concepts | where: "category", c.id %}
+      {% if c_entries.size == 0 %}
+      <div class="wk-more wk-more--topic" id="{{ c.id }}">
+        <h3><i class="bi {{ c.icon }}" aria-hidden="true"></i>{{ c.name }}</h3>
+        <ul>
+          {% for l in c.links %}<li data-wk="{{ l.title | escape }}"><a href="{{ l.url | relative_url }}">{{ l.title }}</a></li>{% endfor %}
+          {% for slug in c.posts %}{% assign matches = site.posts | where_exp: "p", "p.url contains slug" %}{% for article in matches limit: 1 %}<li data-wk="{{ article.title | escape }}"><a href="{{ article.url | relative_url }}">{{ article.title }}</a></li>{% endfor %}{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      {% endfor %}
     </div>
   </section>
-  {% endif %}
 
   <section class="edu-section">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">Where Next</span><h2>想照順序學，不想查名詞？</h2></header>
-      <div class="edu-cta__actions edu-cta__actions--start">
+      <div class="edu-callout edu-callout--blue"><strong>這份知識庫怎麼來的？</strong>是我備課、演講和寫專欄時累積的筆記，和 AI 一起整理成條目，再由我核對定稿。每條都附出處與最後查核日期；只有媒體報導、沒有原始文件的地方會直接寫明。內容是教學整理，不構成投資、法律或稅務建議。</div>
+      {% assign recent = entries | sort: "verified" | reverse %}
+      <h2 class="wk-recent__h">最近查核過的條目</h2>
+      <ul class="wk-recent">
+        {% for e in recent limit: 6 %}<li><time datetime="{{ e.verified | date: '%Y-%m-%d' }}">{{ e.verified | date: '%Y-%m-%d' }}</time><a href="{{ e.url | relative_url }}">{{ e.plain_title | default: e.title }}</a></li>{% endfor %}
+      </ul>
+      <div class="edu-cta__actions edu-cta__actions--start" style="margin-top:28px">
         <a class="edu-btn" href="{{ '/education/crypto/' | relative_url }}">回 Web3 學習分享</a>
-        <a class="edu-btn edu-btn--ghost" href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}">從錢包和交易所讀起</a>
+        <a class="edu-btn edu-btn--ghost" href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}">圖解：錢包和交易所差在哪</a>
       </div>
     </div>
   </section>
@@ -88,11 +143,11 @@ breadcrumbs:
   var q=document.getElementById('wk-q'),count=document.getElementById('wk-count');
   if(!q)return;
   var items=[].slice.call(document.querySelectorAll('[data-wk]'));
-  var cats=[].slice.call(document.querySelectorAll('.wk-cat'));
+  var groups=[].slice.call(document.querySelectorAll('.wk-cat,.wk-more--topic,.wk-zone'));
   q.addEventListener('input',function(){
     var k=q.value.trim().toLowerCase(),n=0;
     items.forEach(function(li){var hit=!k||li.getAttribute('data-wk').toLowerCase().indexOf(k)>-1;li.classList.toggle('wk-hide',!hit);if(hit)n++;});
-    cats.forEach(function(c){c.classList.toggle('wk-hide',!!k&&!c.querySelector('[data-wk]:not(.wk-hide)'));});
+    groups.forEach(function(c){c.classList.toggle('wk-hide',!!k&&!c.querySelector('[data-wk]:not(.wk-hide)'));});
     count.textContent=k?(n?'找到 '+n+' 筆':'沒有符合的條目，換個說法試試'):'';
   });
 })();

@@ -2,16 +2,28 @@
 layout: default
 ---
 {%- comment -%}
-知識庫條目版型。條目檔放 education/crypto/wiki/<slug>.md，front matter：
-  wiki: web3／wiki_id（＝slug）／title／summary（一句話）／category（_data/web3_wiki.yml 的 id）
-  verified（最後查核日）／related（其他條目的 wiki_id 陣列）／deep（連回專欄：title、url、note）
-  illus（src：1536×1024 的 .webp，同目錄要有 -768.webp；alt 以「AI 生成插畫：」開頭）
-  figure（src、src_m、width、height、width_m、height_m、alt、caption）／sources（name、url、note）
-「提到這一條的條目」由其他條目的 related 自動反查，不用手填。
+知識庫條目版型。條目檔放 _web3_wiki/<slug>.md（collection：web3_wiki），網址 /education/crypto/wiki/<slug>/。
+共用 front matter：
+  wiki: web3／wiki_id（＝slug）／kind（term 名詞｜concept 觀念｜path 情境，沒寫＝concept）
+  title／plain_title（索引用的白話標題，沒寫就用 title）／summary（一句話）／aliases（搜尋用別名）
+  category（_data/web3_wiki.yml 的 id）／verified（最後查核日）
+  takeaways（「讀完你會知道」，2–3 條）／needs（門檻一句，例：會看百分比就能讀）
+  prereq（先懂這幾個詞：名詞條目的 wiki_id，最多 3 個）／related（其他條目 wiki_id）
+  deep（連回專欄：title、url、note）／sources（name、url、note）
+  illus（src：.webp，同目錄要有 -768.webp；alt 以「AI 生成插畫：」開頭；width、height 沒寫＝1536×1024）
+  figure（src、src_m、width、height、width_m、height_m、alt、caption）
+名詞（kind: term）另有：analogy（title、text：生活比喻卡）／confused（常被搞混：name、text，可加 id 連到條目）
+情境（kind: path）另有：steps（id：條目 wiki_id、why：為什麼讀這條、stop：讀到哪裡就夠）／after（讀完之後能回答的那句話）
+「還有這些條目提到它」由其他條目的 related、prereq 自動反查，不用手填。
+正文裡連到名詞條目的連結，會變成「點一下先看一句話解釋」的小卡（沒有 JavaScript 時就是一般連結）。
+正文的「## 往深一層」會收合成可展開的進階區塊。
 {%- endcomment -%}
 {%- assign wiki = site.data.web3_wiki -%}
-{%- assign entries = site.pages | where: "wiki", page.wiki -%}
-{%- assign cat = wiki.categories | where: "id", page.category | first -%}
+{%- assign entries = site.web3_wiki -%}
+{%- assign kind = page.kind | default: "concept" -%}
+{%- assign kind_meta = wiki.kinds | where: "id", kind | first -%}
+{%- assign terms = entries | where: "kind", "term" -%}
+{%- assign minutes = content | strip_html | strip_newlines | size | divided_by: 420 | plus: 1 -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -25,6 +37,7 @@ layout: default
   ]
 }
 </script>
+{% if kind == "term" %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,17 +48,61 @@ layout: default
   "inDefinedTermSet": {"@type": "DefinedTermSet", "name": {{ wiki.title | jsonify }}, "url": "{{ wiki.url | absolute_url }}"}
 }
 </script>
+{% else %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.summary | jsonify }},
+  "url": "{{ page.url | absolute_url }}",
+  "inLanguage": "zh-TW",
+  "isAccessibleForFree": true,
+  "isPartOf": {"@type": "CreativeWorkSeries", "name": {{ wiki.title | jsonify }}, "url": "{{ wiki.url | absolute_url }}"}
+}
+</script>
+{% endif %}
 <main id="main" class="education-page">
   {% include wiki/style.html %}
-  <article class="wk-entry">
+  <article class="wk-entry wk-entry--{{ kind }}">
     <div class="wk-narrow">
-      <nav class="wk-crumb" aria-label="所在位置"><a href="{{ '/education/crypto/' | relative_url }}">Web3 學習分享</a> › <a href="{{ wiki.url | relative_url }}">{{ wiki.title }}</a>{% if cat %} › <a href="{{ wiki.url | relative_url }}#{{ cat.id }}">{{ cat.name }}</a>{% endif %}</nav>
+      <nav class="wk-crumb" aria-label="所在位置"><a href="{{ '/education/crypto/' | relative_url }}">Web3 學習分享</a> › <a href="{{ wiki.url | relative_url }}">{{ wiki.title }}</a>{% if kind_meta %} › <a href="{{ wiki.url | relative_url }}#{{ kind_meta.anchor }}">{{ kind_meta.name }}</a>{% endif %}</nav>
+
+      <p class="wk-tags">
+        {% if kind_meta %}<span class="wk-tag wk-tag--{{ kind }}"><i class="bi {{ kind_meta.icon }}" aria-hidden="true"></i>{{ kind_meta.name }}</span>{% endif %}
+        {% if kind != "path" %}<span class="wk-tag">約 {{ minutes }} 分鐘</span>{% endif %}
+        {% if page.needs %}<span class="wk-tag">{{ page.needs }}</span>{% endif %}
+      </p>
       <h1>{{ page.title }}</h1>
-      <p class="wk-summary">{{ page.summary }}</p>
-      <p class="wk-meta">{% if page.verified %}<span>最後查核：<time datetime="{{ page.verified | date: '%Y-%m-%d' }}">{{ page.verified | date: '%Y-%m-%d' }}</time></span>{% endif %}{% if cat %}<span>分類：{{ cat.name }}</span>{% endif %}</p>
+      <p class="wk-summary">{% if kind == "term" %}<b>一句話</b>{% endif %}{{ page.summary }}</p>
+
+      {% if page.prereq %}
+      <div class="wk-prereq">
+        <b>先懂這幾個詞，會比較好讀</b>
+        <ul>
+          {% for pid in page.prereq %}{% assign t = entries | where: "wiki_id", pid | first %}{% if t %}<li><a href="{{ t.url | relative_url }}">{{ t.plain_title | default: t.title }}</a></li>{% endif %}{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      {% if page.takeaways %}
+      <div class="wk-take">
+        <b>{% if kind == "path" %}走完這條路，你會知道{% else %}讀完你會知道{% endif %}</b>
+        <ul>{% for t in page.takeaways %}<li>{{ t }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}
 
       {% if page.illus %}
-      {% include education/illus.html class="edu-illus wk-illus" src=page.illus.src alt=page.illus.alt width=1536 height=1024 eager=true label="AI 生成情境示意圖" %}
+      {% assign iw = page.illus.width | default: 1536 %}{% assign ih = page.illus.height | default: 1024 %}
+      {% include education/illus.html class="edu-illus wk-illus" src=page.illus.src alt=page.illus.alt width=iw height=ih eager=true label="AI 生成情境示意圖" %}
+      {% endif %}
+
+      {% if page.analogy %}
+      <aside class="wk-analogy" aria-label="生活比喻">
+        <span class="wk-analogy__label"><i class="bi bi-lightbulb" aria-hidden="true"></i>用生活裡的東西想</span>
+        {% if page.analogy.title %}<strong>{{ page.analogy.title }}</strong>{% endif %}
+        <p>{{ page.analogy.text }}</p>
+      </aside>
       {% endif %}
 
       {% if page.figure %}
@@ -58,9 +115,38 @@ layout: default
       </figure>
       {% endif %}
 
-      <div class="wk-body">
+      {% if kind == "path" and page.steps %}
+      <ol class="wk-steps">
+        {% for s in page.steps %}{% assign e = entries | where: "wiki_id", s.id | first %}{% if e %}
+        {% assign ek = e.kind | default: "concept" %}{% assign ekm = wiki.kinds | where: "id", ek | first %}
+        <li class="wk-step">
+          <span class="wk-step__n" aria-hidden="true">{{ forloop.index }}</span>
+          <div class="wk-step__body">
+            <span class="wk-step__kind">第 {{ forloop.index }} 步，共 {{ page.steps.size }} 步・{{ ekm.name }}</span>
+            <a class="wk-step__title" href="{{ e.url | relative_url }}">{{ e.plain_title | default: e.title }}</a>
+            <p>{{ s.why }}</p>
+            {% if s.stop %}<p class="wk-step__stop"><i class="bi bi-flag" aria-hidden="true"></i>{{ s.stop }}</p>{% endif %}
+          </div>
+        </li>
+        {% endif %}{% endfor %}
+      </ol>
+      {% if page.after %}<p class="wk-after"><b>走完之後，你應該能自己回答：</b>{{ page.after }}</p>{% endif %}
+      {% endif %}
+
+      <div class="wk-body" id="wk-body">
         {{ content }}
       </div>
+
+      {% if page.confused %}
+      <section class="wk-block" aria-labelledby="wk-confused">
+        <h2 id="wk-confused">常被搞混的詞</h2>
+        <dl class="wk-confused">
+          {% for c in page.confused %}{% assign ce = nil %}{% if c.id %}{% assign ce = entries | where: "wiki_id", c.id | first %}{% endif %}
+          <div><dt>{% if ce %}<a href="{{ ce.url | relative_url }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</dt><dd>{{ c.text }}</dd></div>
+          {% endfor %}
+        </dl>
+      </section>
+      {% endif %}
 
       {% if page.deep %}
       <section class="wk-block" aria-labelledby="wk-deep">
@@ -73,20 +159,20 @@ layout: default
 
       {% if page.related %}
       <section class="wk-block" aria-labelledby="wk-related">
-        <h2 id="wk-related">相關條目</h2>
+        <h2 id="wk-related">{% if kind == "term" %}這個詞用在哪裡{% else %}相關條目{% endif %}</h2>
         <ul class="wk-links">
-          {% for rid in page.related %}{% assign r = entries | where: "wiki_id", rid | first %}{% if r %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a><span>{{ r.summary }}</span></li>{% endif %}{% endfor %}
+          {% for rid in page.related %}{% assign r = entries | where: "wiki_id", rid | first %}{% if r %}<li><a href="{{ r.url | relative_url }}">{{ r.plain_title | default: r.title }}</a><span>{{ r.summary }}</span></li>{% endif %}{% endfor %}
         </ul>
       </section>
       {% endif %}
 
       {% assign backlinks = '' | split: '' %}
-      {% for e in entries %}{% if e.related contains page.wiki_id %}{% unless page.related contains e.wiki_id %}{% assign backlinks = backlinks | push: e %}{% endunless %}{% endif %}{% endfor %}
+      {% for e in entries %}{% if e.wiki_id != page.wiki_id %}{% assign hit = false %}{% if e.related contains page.wiki_id or e.prereq contains page.wiki_id %}{% assign hit = true %}{% endif %}{% if hit %}{% unless page.related contains e.wiki_id %}{% assign backlinks = backlinks | push: e %}{% endunless %}{% endif %}{% endif %}{% endfor %}
       {% if backlinks.size > 0 %}
       <section class="wk-block" aria-labelledby="wk-back">
         <h2 id="wk-back">還有這些條目提到它</h2>
-        <ul class="wk-links">
-          {% for r in backlinks %}<li><a href="{{ r.url | relative_url }}">{{ r.title }}</a><span>{{ r.summary }}</span></li>{% endfor %}
+        <ul class="wk-links wk-links--compact">
+          {% for r in backlinks %}<li><a href="{{ r.url | relative_url }}">{{ r.plain_title | default: r.title }}</a></li>{% endfor %}
         </ul>
       </section>
       {% endif %}
@@ -100,7 +186,48 @@ layout: default
       </section>
       {% endif %}
 
-      <p class="wk-foot">這是一份持續增補的筆記：每一條只講一個觀念，附上出處與最後查核日期，內容有變動就更新日期。本文是教學整理，不構成投資、法律或稅務建議。<br><a href="{{ wiki.url | relative_url }}">← 回 {{ wiki.title }} 總索引</a></p>
+      <p class="wk-foot">{% if page.verified %}最後查核：<time datetime="{{ page.verified | date: '%Y-%m-%d' }}">{{ page.verified | date: '%Y-%m-%d' }}</time>。{% endif %}這是一份持續增補的筆記，附上出處與最後查核日期，內容有變動就更新日期。本文是教學整理，不構成投資、法律或稅務建議。<br><a href="{{ wiki.url | relative_url }}">← 回 {{ wiki.title }} 總索引</a></p>
     </div>
   </article>
 </main>
+<script type="application/json" id="wk-terms">{ {% for t in terms %}{{ t.url | relative_url | jsonify }}:{"t":{{ t.title | jsonify }},"s":{{ t.summary | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %} }</script>
+<script>
+(function(){
+  var body=document.getElementById('wk-body');if(!body)return;
+  /* 「往深一層」收合成進階區塊 */
+  [].slice.call(body.querySelectorAll('h2')).forEach(function(h){
+    if(h.textContent.trim()!=='往深一層')return;
+    var d=document.createElement('details');d.className='wk-deeper';
+    var s=document.createElement('summary');
+    s.innerHTML='<span class="wk-deeper__t">往深一層</span><span class="wk-deeper__s">進階：想知道實際機制再打開，跳過也不影響理解</span>';
+    d.appendChild(s);
+    var n=h.nextSibling,box=document.createElement('div');box.className='wk-deeper__body';
+    while(n&&!(n.nodeType===1&&n.tagName==='H2')){var nx=n.nextSibling;box.appendChild(n);n=nx;}
+    d.appendChild(box);h.parentNode.replaceChild(d,h);
+    if(location.hash){try{if(box.querySelector(location.hash))d.open=true;}catch(e){}}
+  });
+  /* 名詞小卡：點一下先看一句話，再決定要不要進條目 */
+  var map={};try{map=JSON.parse(document.getElementById('wk-terms').textContent);}catch(e){}
+  var here=location.pathname,tip=null,owner=null;
+  function close(){if(tip){tip.remove();tip=null;}if(owner){owner.setAttribute('aria-expanded','false');owner=null;}}
+  [].slice.call(body.querySelectorAll('a[href]')).forEach(function(a){
+    var p=a.getAttribute('href').split('#')[0];
+    if(!map[p]||p===here)return;
+    a.classList.add('wk-term');a.setAttribute('aria-expanded','false');
+    a.addEventListener('click',function(ev){
+      if(owner===a){return;}
+      ev.preventDefault();close();
+      tip=document.createElement('span');tip.className='wk-tip';tip.setAttribute('role','note');
+      var b=document.createElement('b');b.textContent=map[p].t;
+      var t=document.createElement('span');t.textContent=map[p].s;
+      var l=document.createElement('a');l.href=a.href;l.textContent='看完整解釋 →';
+      var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','關閉');x.textContent='×';
+      x.addEventListener('click',function(e){e.stopPropagation();close();a.focus();});
+      tip.appendChild(x);tip.appendChild(b);tip.appendChild(t);tip.appendChild(l);
+      a.insertAdjacentElement('afterend',tip);owner=a;a.setAttribute('aria-expanded','true');
+    });
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&owner){var o=owner;close();o.focus();}});
+  document.addEventListener('click',function(e){if(tip&&!tip.contains(e.target)&&e.target!==owner&&!(owner&&owner.contains(e.target)))close();});
+})();
+</script>
