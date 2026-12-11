@@ -1,0 +1,222 @@
+---
+og_image: /assets/img/web3-learn/rwa-prediction-web3/c2-og.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: "AI 生成插畫：渡輪登船梯前船員拿著名冊，史旺姬彎身看，老師在上方舉著大銅鑰匙。"
+layout: ai-learn-chapter
+title: 白名單：為什麼這種代幣不是誰都能收
+seo_title: 為什麼有些代幣轉不過去？白名單、凍結、強制轉移，以及台灣怎麼看具證券性質的代幣｜現實世界資產、預測市場與 Web3 第二幕
+description: 股票、債券這類資產記上帳以後，轉帳前要先檢查收款人合不合格。白名單、凍結和強制轉移怎麼寫進規則、誰握著這個權限；台灣怎麼看具證券性質的代幣、《虛擬資產服務法》生效了沒（標查核日）。不推薦任何產品，不是投資建議。
+keywords: 合規型代幣,白名單,代幣凍結,強制轉移,證券型代幣,STO,具證券性質的虛擬通貨,有價證券,虛擬資產服務法,零基礎,史旺基
+permalink: /education/crypto/learn/rwa-prediction-web3/compliance/
+nav_active: education
+use_ai_learn: true
+use_glightbox: true
+ai_module: rwa-prediction-web3
+ai_chapter: compliance
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: Web3 學習分享
+    url: /education/crypto/
+  - name: 現實世界資產、預測市場與 Web3：把帳本外的事記上帳，誰說了算
+    url: /education/crypto/learn/rwa-prediction-web3/
+  - name: 白名單：為什麼這種代幣不是誰都能收
+    url: /education/crypto/learn/rwa-prediction-web3/compliance/
+lead: 史旺姬查了廣告上那種代幣的說明，看到一句「僅限通過身分審核的地址持有」。第 4 站說過發行商能凍結地址。這次她想弄懂：為什麼要這樣設計，誰握著那把鑰匙？
+question: 為什麼有些代幣，我想轉給你還轉不過去？
+hero_illus:
+  code: C2
+  src: /assets/img/web3-learn/rwa-prediction-web3/c2.webp
+  width: 1536
+  height: 1024
+  alt: "AI 生成插畫：夜晚港口的渡輪登船梯前，穿制服的船員拿著名冊指向梯上，幾只發光的綠色行李箱已經上了登船梯，幾只深色行李箱被紅色絨繩攔在梯下；實習生史旺姬彎身看著名冊，戴白色笑臉大帽的老師站在上方欄杆邊，高舉一把大銅鑰匙。"
+  desc: 名冊是白名單，被攔下的行李是轉不過去的代幣，銅鑰匙是管理者的權限
+outro: 第二幕到這裡：資產上鏈以後，規則和管理者還在。下一幕換一種完全不同的東西：把「未來會不會發生」寫成合約，價格又在說什麼。
+takeaways:
+  - 合規型代幣在轉帳前檢查收款人，不合格就擋下。
+  - 白名單、凍結、強制轉移的權限，握在發行人和它指派的代理人手上。
+  - 股票、債券的規定不會因為記上帳就消失：美國主管機關幕僚說記錄方式不影響證券法的適用；台灣是由金管會的令把具證券性質的代幣定為有價證券。
+  - 台灣的《虛擬資產服務法》查核日（2026-12-11）尚未生效；具證券性質的代幣 2019 年起就照證券規定。
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "rwa-prediction-web3" | first %}
+{% assign st1 = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
+{% assign st3 = site.data.ai_learn.modules | where: "slug", "ethereum-tokens-nft" | first %}
+{% assign st4 = site.data.ai_learn.modules | where: "slug", "defi-and-stablecoins" | first %}
+
+<section id="recall" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>先回想</span>
+      <h2>穩定幣是出事後凍結，這種代幣是轉帳前就檢查</h2>
+    </div>
+    <p class="ae-tip"><b>讀完這一幕，你能：</b>遇到「這枚代幣只有通過審核的人能收」或「發行商可以凍結」時，知道這是設計不是故障，並能說出這代表你要信任誰。</p>
+    <p class="ae-tip ae-mt"><b>所以對你有什麼差別：</b>這類代幣的「擁有」比一般代幣多了一個管理者：他能讓你收不到、轉不出，甚至把你的代幣移走。你得先知道他是誰、照什麼規則動手、受哪裡的法律管。</p>
+    <div class="ae-prose ae-mt">
+      <p>這一幕解說明第 2 題。史旺姬順著小蔡那則廣告去查同類代幣的說明，看到一句她沒想過的話：「僅限通過身分審核的地址持有」。也就是說，她就算想收，也未必收得到。</p>
+      <p>{% include ai-learn/chref.html module=st4 slug="issuer" anchor="freeze" label="第 4 站第二幕〈發行商〉" %}看過類似的東西：穩定幣的發行商可以凍結地址，被凍結之後，那個地址的幣轉不出去。那是出了狀況之後才動手。這一幕的代幣不一樣：<b>每一筆轉帳送出之前</b>，規則就先查一遍，不合格的根本轉不過去。</p>
+      <p>這種代幣通常出現在{% include ai-learn/chref.html module=mod slug="tokenize" anchor="rights" label="第一幕" %}說的證券這一類：股票、債券記到帳上。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>穩定幣的凍結是出了狀況才動手；這一幕的代幣，每一筆轉帳之前就先查。</p>
+    <p class="ae-source">出處：第 4 站第二幕〈發行商〉的凍結一段。「僅限通過身分審核的地址持有」是教材示意的說明文字，情境虛構。</p>
+  </div>
+</section>
+
+<section id="check" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-list-check" aria-hidden="true"></i>三道關卡</span>
+      <h2>轉帳送出之前，先過三道關卡</h2>
+    </div>
+    <div class="ae-prose">
+      <p>一般的代幣照共同規格寫，轉帳時只看轉出的人餘額夠不夠；收款人是誰，規格不管。股票、債券不一樣：證券相關法規和發行時的約定，可能限制誰能買，或規定一段時間內不能賣。所以把它們記到帳上時，要在轉帳那一刻先問「這筆准不准」。把這道檢查寫進規則的代幣，知識庫統稱<a href="{{ '/education/crypto/wiki/compliant-token-standards/' | relative_url }}">合規型代幣</a>。</p>
+      <p>其中一套已經定案的技術標準，寫明了一筆轉帳要符合哪些條件。史旺姬把它整理成三道關卡（先後是她整理的順序，這套標準要求的是每一項都要符合）。關卡裡第一次出現的詞：<b>白名單</b>，是事先審核通過、可以收這種代幣的地址名單。按「下一步」看：</p>
+    </div>
+    <div class="ae-dg" data-ae-steps data-loop-to="1">
+      <p class="ae-dg__title"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i>按「下一步」看一筆轉帳怎麼過關</p>
+      <div class="ae-steps">
+        <div class="ae-step" data-status="第 1 關：收款人在白名單上嗎？收款地址要通過身分審核、列在名冊上，才收得到。"><span class="ae-num">1</span><h3>收款人在白名單上？</h3><div class="ae-mini"><i class="bi bi-person-check" aria-hidden="true"></i><span class="ae-chip">身分審核過、列在名冊上</span></div><p>收款地址要先通過身分審核、列在這種代幣的名冊上，才收得到。</p></div>
+        <div class="ae-step" data-status="第 2 關：地址被凍結了嗎？寄件或收件的地址被凍結，或整個代幣被暫停，這筆就轉不動。"><span class="ae-num">2</span><h3>地址被凍結了？</h3><div class="ae-mini"><i class="bi bi-lock-fill" aria-hidden="true"></i><span class="ae-chip">寄件、收件都要沒被凍結</span></div><p>寄件或收件的地址被凍結，或整個代幣被暫停，這筆就轉不動。</p></div>
+        <div class="ae-step" data-status="第 3 關：超出規則了嗎？例如每人最多能持有多少、持有人數有沒有上限。"><span class="ae-num">3</span><h3>超出規則？</h3><div class="ae-mini"><i class="bi bi-clipboard-check" aria-hidden="true"></i><span class="ae-chip ae-chip--next">發行人訂的規則</span></div><p>例如每人最多能持有多少、持有人數有沒有上限，由發行人訂。</p></div>
+        <div class="ae-step" data-status="結果：三關都通過才放行；任何一關不過就擋下，這筆轉帳失敗。"><span class="ae-num">4</span><h3>放行，或擋下</h3><div class="ae-mini"><i class="bi bi-signpost-split" aria-hidden="true"></i><span class="ae-chip ae-chip--blue">一關不過就失敗</span></div><p>三關都通過才放行；任何一關不過就擋下，這筆轉帳失敗，代幣留在原地址。</p></div>
+      </div>
+      <div class="ae-steps-controls">
+        <button type="button" class="ae-btn" data-step="prev">← 上一步</button>
+        <button type="button" class="ae-btn ae-btn--primary" data-step="next">下一步 →</button>
+        <span class="ae-steps-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <figure class="ae-fig ae-mt">
+      <a class="portfolio-lightbox" data-gallery="rwa-prediction-web3-compliance" data-type="image" href="{{ '/assets/img/diagrams/rwa-prediction-web3/rpw-transfer-checks.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/diagrams/rwa-prediction-web3/rpw-transfer-checks-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/diagrams/rwa-prediction-web3/rpw-transfer-checks.svg' | relative_url }}" width="1040" height="506" loading="lazy" alt="一筆轉帳送出後，依序檢查收款人在白名單上嗎、地址被凍結了沒、有沒有超出規則；三關都通過才放行，任何一關不過就擋下，這筆轉帳失敗。白名單、凍結和規則由管理者設定，也就是發行人和它指派的代理人，它們也能強制轉移。">
+        </picture>
+      </a>
+      <figcaption>圖：三關都過才放行，一關不過就擋下；名單、凍結和規則握在管理者手上。依知識庫〈合規型代幣標準〉與技術標準原文整理。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <p class="ae-tip ae-mt"><b>轉不過去是設計，不是故障：</b>規則擋下的轉帳，不是區塊鏈壞了，也不是錢包出錯；是這種代幣本來就只准合格的地址收。</p>
+    <p class="ae-key"><small>只記一句</small>轉不過去時，先想到的不是鏈壞了，而是哪一關沒過。</p>
+    <p class="ae-source">出處：Web3 知識庫〈<a href="{{ '/education/crypto/wiki/compliant-token-standards/' | relative_url }}">合規型代幣標準：ERC-3643、ERC-1404、ERC-7943 與 CMTAT</a>〉（一般代幣規格只檢查餘額；證券的法規與約定可能限制誰能買、鎖定期內不能賣；條目 2026-12-11 查核）；ERC-3643〈<a href="https://eips.ethereum.org/EIPS/eip-3643" target="_blank" rel="noopener">T-REX - Token for Regulated EXchanges</a>〉（技術標準，僅作出處，不是推薦；狀態 Final；轉帳條件：“The receiver MUST be whitelisted on the Identity Registry and verified”、“The sender’s wallet MUST NOT be frozen”、“The receiver’s wallet MUST NOT be frozen”、“The token MUST NOT be paused”、“The transfer MUST respect all the rules of compliance defined in the Compliance smart contract”；規則舉例：“a fixed maximum number of token holders”、“a maximum amount of tokens per investor”）（2026-12-11 開啟原文核對）。三關的先後是教材整理的順序。</p>
+  </div>
+</section>
+
+<section id="who-holds" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-key-fill" aria-hidden="true"></i>誰握著鑰匙</span>
+      <h2>白名單、凍結、強制轉移：誰能做，你要信任誰</h2>
+    </div>
+    <div class="ae-prose">
+      <p>三道關卡不是自己長出來的，有人在管。同一份技術標準規定，這種代幣要有兩種管理角色：<b>發行人</b>（標準裡叫「擁有者」，指管這枚代幣的一方，<b>不是</b>持有代幣的你）和它指派的<b>代理人</b>；名單、凍結、規則，都由他們設定。其中最需要知道的是<b>強制轉移</b>：握有管理權限的一方，不經持有人簽名，就把代幣從一個地址移到另一個地址。</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:3">
+      <div class="ae-card" data-c="history"><div class="ae-card__icon"><i class="bi bi-person-badge" aria-hidden="true"></i></div><h3>白名單</h3><p><b>誰能做：</b>發行人和它指派的代理人管名單；身分由發行人信任的審核者驗證。</p><p><b>為什麼要：</b>證券只准合格的人持有。</p><p><b>你要信任誰：</b>審核身分的人，和管名單的人。</p></div>
+      <div class="ae-card" data-c="llm"><div class="ae-card__icon"><i class="bi bi-lock-fill" aria-hidden="true"></i></div><h3>凍結</h3><p><b>誰能做：</b>發行人或它指派的代理人，可以凍結整個地址或其中一部分，也能暫停整個代幣。</p><p><b>為什麼要：</b>標準寫，可以用來因應法規要求，或代幣、持有人的狀況改變。</p><p><b>你要信任誰：</b>按下凍結的人，和他照的那份規則。</p></div>
+      <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-arrow-left-right" aria-hidden="true"></i></div><h3>強制轉移</h3><p><b>誰能做：</b>代理人，不需要持有人簽名。</p><p><b>為什麼要：</b>先講對你有利的一面：標準要求，持有人弄丟私鑰時，要能把代幣復原。另一面是：標準也要求要有強制轉移的功能，管理的一方能不經你簽名，就把代幣移走，像管理處拿備用鑰匙開箱（教材的比喻）。拿來做什麼，由發行人的規則決定。</p><p><b>你要信任誰：</b>握這把鑰匙的人不出錯、不被盜，也照規則用。</p></div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>這把鑰匙和{% include ai-learn/chref.html module=st4 slug="risks" anchor="who-changes" label="第 4 站第六幕〈出錯找誰〉" %}講的管理金鑰（能改合約規則的那把鑰匙）是同一類問題：權限在誰手上、他出錯或被盜會怎樣。{% include ai-learn/chref.html module=mod slug="tokenize" anchor="what" label="第一幕" %}引過的那份摘要（國際清算銀行底下的金融穩定學院，替金融穩定委員會 2024 年 10 月的報告寫的）也把私鑰管理不當，列為代幣化在操作上容易出事的地方之一。</p>
+      <p>連記帳的那條鏈，也可能是有人管的。{% include ai-learn/chref.html module=st3 slug="gas" anchor="layer2" label="第 3 站第二幕〈手續費〉" %}說過：「第二層把很多筆打包送回以太坊、分攤手續費，但它也有自己要信任的地方。」代幣化資產也一樣：同一份摘要寫，多數代幣化專案用的是有集中控管的<b>許可制帳本</b>。比特幣、以太坊那種照規則誰都能加入記帳的，是公開的鏈；許可制的帳本只有被接受的成員能參與記帳，外人不能自由加入，像要有會員證才能進的俱樂部（教材的比喻；詳見知識庫〈<a href="{{ '/education/crypto/wiki/l1-l2-private-chains/' | relative_url }}">第一層、第二層與私有鏈</a>〉）。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>這種代幣多了一位握鑰匙的管理者；你收不收得到、轉不轉得出，要看他和他照的規則。</p>
+    <p class="ae-source">出處：ERC-3643〈<a href="https://eips.ethereum.org/EIPS/eip-3643" target="_blank" rel="noopener">T-REX - Token for Regulated EXchanges</a>〉（技術標準，僅作出處，不是推薦；“MUST define an Agent role and an Owner (token issuer) role”；“the owner having the responsibility of appointing agents”；“MUST be able to force transfers from an Agent wallet”；“MUST be able to freeze tokens on the wallet of investors if needed, partially or totally”；“MUST have the possibility to pause the token”；“token pausing and freezing, which can be used to manage the token in response to regulatory requirements or changes in the status of the token or its holders”；“MUST have a recovery system in case an investor loses access to his private key”；“additional functions to enable the owner or their appointed agents to manage supply, transfer rules, lockups, and any other requirements in the management of a security”；身分由 “trusted claim issuers” 簽發的證明驗證）（2026-12-11 開啟原文核對）；國際清算銀行金融穩定學院〈<a href="https://www.bis.org/publications/fsi-summary-financial-stability-implications-tokenisation-executive-summary" target="_blank" rel="noopener">Financial stability implications of tokenisation - Executive Summary</a>〉（這一頁是金融穩定委員會 2024 年 10 月報告〈The Financial Stability Implications of Tokenisation〉的摘要；“Most projects use permissioned DLT platforms with centralised control”；“Vulnerabilities arise from smart contract errors, private key mismanagement”）（2026-12-11 開啟原文核對）；第 3 站第二幕〈手續費〉原句；Web3 知識庫〈<a href="{{ '/education/crypto/wiki/compliant-token-standards/' | relative_url }}">合規型代幣標準</a>〉（能凍結、能強制移轉，代表有人握有這些權限）、〈<a href="{{ '/education/crypto/wiki/l1-l2-private-chains/' | relative_url }}">第一層、第二層與私有鏈</a>〉（公開的鏈照規則誰都能加入；許可制區塊鏈只有被接受的成員能參與記帳）。俱樂部與備用鑰匙是教材的比喻。</p>
+  </div>
+</section>
+
+<section id="why-rules" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-journal-check" aria-hidden="true"></i>為什麼要這樣</span>
+      <h2>證券本來就有「誰能持有」的規矩，記上帳也還在</h2>
+    </div>
+    <div class="ae-prose">
+      <p>史旺姬一開始覺得白名單很刁難：代幣不就是要誰都能轉嗎？查下去才發現，方向剛好相反。股票、債券本來就有「誰可以買、誰可以收」的規定，例如要先通過身分審核、某些商品只賣給合格的投資人。那套技術標準在說明為什麼要這樣設計時寫得很直白：證券型的代幣，不能像一般代幣那樣誰都能轉，要確保只有合格的投資人能持有。</p>
+      <p>美國主管機關的幕僚也這樣看。第一幕引過的美國證券交易委員會幕僚聲明寫：證券用什麼形式發行、持有人記在鏈上還是鏈下，都不影響美國聯邦證券法的適用。這仍是美國的幕僚看法，自述沒有法律效力，不能拿來推論台灣或其他地方；各地規定不同，台灣的情形見下一段。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>白名單不是發行商故意刁難，是證券原本就有的「誰能持有」，跟著搬到了帳上。</p>
+    <p class="ae-source">出處：ERC-3643〈<a href="https://eips.ethereum.org/EIPS/eip-3643" target="_blank" rel="noopener">T-REX - Token for Regulated EXchanges</a>〉（技術標準，僅作出處，不是推薦；Motivation：“These tokens cannot be permissionless like utility tokens; they must be permissioned to track ownership and ensure that only eligible investors can hold tokens.”）；美國證券交易委員會公司財務部、投資管理部、交易與市場部〈<a href="https://www.sec.gov/newsroom/speeches-statements/corp-fin-statement-tokenized-securities-012826" target="_blank" rel="noopener">Statement on Tokenized Securities</a>〉（2026-01-28；“The format in which a security is issued or the methods by which holders are recorded (e.g., onchain vs. offchain) does not affect application of the federal securities laws.”；“This statement, like all staff statements, has no legal force or effect”）（皆 2026-12-11 開啟原文核對）；Web3 知識庫〈<a href="{{ '/education/crypto/wiki/compliant-token-standards/' | relative_url }}">合規型代幣標準</a>〉。</p>
+  </div>
+</section>
+
+<section id="tw" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-flag" aria-hidden="true"></i>台灣怎麼看</span>
+      <h2>在台灣：具證券性質的代幣，和還沒生效的《虛擬資產服務法》</h2>
+    </div>
+    <p class="ae-key"><small>先講結論</small>① 具流通性、又符合四項投資性質（見下面第一個分頁）的代幣：台灣 2019 年起把它當成證券交易法的<b>有價證券</b>（股票、債券這類投資憑證），照證券的規定管。<br>② 新法《虛擬資產服務法》2026 年 7 月公布；查核日 2026-12-11，全國法規資料庫仍標「尚未生效」，施行日由行政院定。<br>③ 新法說的「虛擬資產」，是用於支付或投資目的的代幣；上面 ① 那種有價證券和不可替代的代幣，不在裡面。</p>
+    <div class="ae-prose ae-mt">
+      <p>結論裡的有價證券，指證券交易法管的股票、債券這類投資憑證，發行和買賣都有證券的規矩。下面三個分頁，每一頁都分兩行：條文怎麼寫、查核日生效了沒。法條會修、生效狀態會變，要用的時候請回原文再查一次。</p>
+      <p>{% include ai-learn/chref.html module=st1 slug="exchange" anchor="kyc" label="第 1 站第四幕〈交易所〉" %}提過這部新法：「2026-06-30 立法院三讀通過《虛擬資產服務法》，施行後改成許可制，施行日由行政院另定，在那之前仍看登記。」到這一站的查核日，施行日還沒定。這一幕補上它和這一站有關的一條：第 3 條怎麼定義「虛擬資產」。</p>
+    </div>
+    <div class="ae-dg ae-tabs ae-tabs--wide" data-ae-tabs>
+      <div role="tablist" aria-label="台灣怎麼看代幣">
+        <button type="button" role="tab" id="rpw-cmp-tab-1" aria-controls="rpw-cmp-panel-1" aria-selected="true"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>具證券性質的代幣</button>
+        <button type="button" role="tab" id="rpw-cmp-tab-2" aria-controls="rpw-cmp-panel-2" aria-selected="false"><i class="bi bi-journal-text" aria-hidden="true"></i>虛擬資產的定義</button>
+        <button type="button" role="tab" id="rpw-cmp-tab-3" aria-controls="rpw-cmp-panel-3" aria-selected="false"><i class="bi bi-calendar-check" aria-hidden="true"></i>查核日生效狀態</button>
+      </div>
+      <div role="tabpanel" id="rpw-cmp-panel-1" aria-labelledby="rpw-cmp-tab-1"><div><h3>金管會 2019 年的令：具證券性質的代幣是有價證券</h3><p><b>條文怎麼寫：</b>金融監督管理委員會（金管會）依證券交易法第 6 條第 1 項，核定「具證券性質之虛擬通貨」為有價證券。令文的意思是：用密碼學和分散式帳本這類技術，表彰可以用數位方式儲存、交換或移轉的價值，<b>具流通性</b>，又有下面四項投資性質的：一、有人出資；二、出資到一個共同的事業或計畫；三、出資的人期待獲利；四、獲利主要靠發行人或第三人的努力。金管會 2022 年的新聞稿用 STO 稱它。</p><p><b>查核日生效了沒：</b>令文寫「本令自即日生效」，2019-07-03 起生效；查核日金管會網站仍刊載這道令。</p></div></div>
+      <div role="tabpanel" id="rpw-cmp-panel-2" aria-labelledby="rpw-cmp-tab-2" hidden><div><h3>《虛擬資產服務法》第 3 條：哪些不算虛擬資產</h3><p><b>簡單說：</b>新法說的「虛擬資產」，是用數位方式表彰價值、<b>用於支付或投資目的</b>的代幣；下面列的幾種不算。</p><p><b>條文怎麼寫：</b>虛擬資產指用密碼學和分散式帳本這類技術，表彰可以用數位方式儲存、交換或移轉的價值，而且用於支付或投資目的的東西。但不包括：數位形式的新臺幣、外國貨幣和大陸地區、香港、澳門發行的貨幣，<b>有價證券</b>和依其他法令發行的金融資產，以及表彰的價值不可替代的「非同質化代幣」（第 3 站講的那種每一枚都不一樣的代幣）。</p><p><b>查核日生效了沒：</b>尚未生效（見第三個分頁）。</p></div></div>
+      <div role="tabpanel" id="rpw-cmp-panel-3" aria-labelledby="rpw-cmp-tab-3" hidden><div><h3>查核日 2026-12-11 的狀態</h3><p><b>金管會 2019 年的令：</b>已生效（2019-07-03 起），查核日金管會網站仍刊載。</p><p><b>《虛擬資產服務法》：</b>2026-07-22 公布全文 56 條。全國法規資料庫頁首標示「本法規部分或全部條文尚未生效，最後生效日期：未定」；依第 56 條，施行日期由行政院定。查核日尚未生效。</p></div></div>
+    </div>
+    <figure class="ae-fig ae-mt">
+      <a class="portfolio-lightbox" data-gallery="rwa-prediction-web3-compliance" data-type="image" href="{{ '/assets/img/diagrams/rwa-prediction-web3/rpw-tw-sort.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/diagrams/rwa-prediction-web3/rpw-tw-sort-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/diagrams/rwa-prediction-web3/rpw-tw-sort.svg' | relative_url }}" width="1040" height="590" loading="lazy" alt="在台灣，一枚代幣大致分三路。具證券性質的，是有價證券，照證券交易法，金管會的令 2019-07-03 生效，也不算《虛擬資產服務法》說的虛擬資產。不可替代的代幣，不在《虛擬資產服務法》的虛擬資產定義內。其他用於支付或投資的，是《虛擬資產服務法》說的虛擬資產，但這部法律查核日 2026-12-11 尚未生效。">
+        </picture>
+      </a>
+      <figcaption>圖：先問具不具證券性質，再看《虛擬資產服務法》第 3 條；那部法律查核日尚未生效。教材整理的分法，個別代幣怎麼歸類由主管機關與法院認定。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <p class="ae-source">出處：金融監督管理委員會〈<a href="https://www.fsc.gov.tw/ch/home.jsp?id=97&amp;parentpath=0%2C2&amp;mcustomize=multimessage_view.jsp&amp;dataserno=201907030002&amp;dtable=NewsLaw" target="_blank" rel="noopener">發布核定具證券性質之虛擬通貨為證券交易法所稱之有價證券之令</a>〉（金管證發字第1080321164號，2019-07-03；「依據證券交易法第六條第一項規定，核定具證券性質之虛擬通貨為證券交易法所稱之有價證券。」「係指運用密碼學及分散式帳本技術或其他類似技術，表彰得以數位方式儲存、交換或移轉之價值，且具流通性及下列投資性質者：(一)出資人出資。(二)出資於一共同事業或計畫。(三)出資人有獲取利潤之期待。(四)利潤主要取決於發行人或第三人之努力。」「本令自即日生效。」）；全國法規資料庫〈<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400163" target="_blank" rel="noopener">虛擬資產服務法</a>〉（公布日期「民國 115 年 07 月 22 日」；頁首「※本法規部分或全部條文尚未生效，最後生效日期：未定」；「依第 56 條規定：施行日期，由行政院定之。」；第 3 條第 1 款：「虛擬資產：指運用密碼學及分散式帳本技術或其他類似技術，表彰得以數位方式儲存、交換或移轉之價值，且用於支付或投資目的者。但不包括以下資產：（一）數位型式之新臺幣、外國貨幣及大陸地區、香港或澳門發行之貨幣、有價證券及依其他法令發行之金融資產。（二）表彰之價值具不可代替性之非同質化代幣。」）（皆 2026-12-11 開啟原文核對）；第 1 站第四幕〈交易所〉原句。</p>
+  </div>
+</section>
+
+<section id="mine" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-patch-question" aria-hidden="true"></i>我手上這個</span>
+      <h2>我手上這一枚，算哪一種？</h2>
+    </div>
+    <div class="ae-prose">
+      <p>先講實話：一枚代幣算不算「具證券性質」，要看四項投資性質，個別情形最後由主管機關和法院認定；一般人多半沒辦法自己下定論。但你可以照三步走，走到哪一步卡住，就知道自己該停在哪。</p>
+    </div>
+    <div class="ae-widget ae-widget--flat">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：拿到一枚陌生的代幣，第一步做什麼？</div>
+      <details class="ae-reveal"><summary>第一步：找發行文件</summary><div><b>看它說自己是什麼。</b>發行人是誰、你拿到的是哪一種權利（第一幕的三種做法）、受哪一國的法律管、有沒有白名單或凍結的規定。文件寫清楚了，才有東西可以對照。</div></details>
+      <details class="ae-reveal"><summary>第二步：找不到發行人是誰、權利是什麼，怎麼辦？</summary><div><b>停在這裡，這本身就是答案。</b>連誰答應了你什麼都查不到，就沒有人可以找；這一枚代表什麼，無從判斷。</div></details>
+      <details class="ae-reveal"><summary>第三步：在台灣，它受什麼規定？</summary><div><b>具證券性質的，照證券的規定。</b>金管會 2022 年 3 月的新聞稿寫：除了具證券性質的虛擬通貨（STO）是有價證券、要遵循證券交易法以外，其他虛擬通貨和由它衍生的商品，都不是金管會核准發行的金融商品。這是 2022 年的說法；《虛擬資產服務法》查核日尚未生效，生效後要回頭再查。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>找不到發行人是誰、權利寫在哪，這件事本身就是答案。</p>
+    <p class="ae-source">出處：金融監督管理委員會新聞稿〈<a href="https://www.fsc.gov.tw/ch/home.jsp?id=96&amp;parentpath=0,2&amp;mcustomize=news_view.jsp&amp;dataserno=202203040001&amp;dtable=News" target="_blank" rel="noopener">金管會呼籲民眾審慎評估虛擬資產的風險</a>〉（2022-03-04；「除「具證券性質之虛擬通貨」(STO)為證券交易法所稱的有價證券，應遵循證券交易法相關規定外，其他種類的虛擬通貨或由其衍生之相關商品(如期權、保證金交易等)，都不是金管會核准發行的金融商品」）（2026-12-11 開啟原文核對）；金管會 2019 年的令與《虛擬資產服務法》見上一段出處。三步是教材整理的判斷順序。</p>
+  </div>
+</section>
+
+<section id="quiz2" class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="A">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗 2／6：第二幕</span></div>
+      <p class="ae-quiz__q">阿哲想把一枚「只限審核通過的地址持有」的代幣轉給史旺姬，轉帳失敗。最可能的原因是什麼？</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>史旺姬的地址不在這枚代幣的白名單上</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>區塊鏈壞了，所以這筆轉帳沒被記上帳本</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>阿哲的私鑰被盜，別人搶先把代幣轉走了</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>台灣法律規定所有代幣都不准轉給別人</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> A。這種代幣在轉帳前先查收款人；史旺姬沒通過審核、不在名單上，規則就把這筆擋下。
+        <ul class="ae-quiz__why">
+          <li><b>B</b>：錯。轉帳被規則擋下，是設計如此，不是鏈壞掉。</li>
+          <li><b>C</b>：錯。題目沒有任何被盜的跡象；限定持有的代幣，最常見的失敗原因是收款人沒通過審核。</li>
+          <li><b>D</b>：錯。沒有這種規定；台灣是要求具證券性質的代幣照證券的規定。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>A。這種代幣轉帳前先查收款人在不在名單上。擋下是設計，不是鏈壞掉（B 錯）；題目沒有被盜跡象（C 錯）；台灣沒有「代幣都不准轉」的規定（D 錯）。</div></details>
+      <p class="ae-quiz__hint">自學計分：先選定再看解答。這種代幣和一般代幣，在轉帳這件事上差在哪？答錯的話，回到上面的 <a href="#check" style="color:var(--ae-tip)">「三道關卡」</a> 或 <a href="#tw" style="color:var(--ae-tip)">「台灣怎麼看」</a> 重看一次。</p>
+    </div>
+  </div>
+</section>

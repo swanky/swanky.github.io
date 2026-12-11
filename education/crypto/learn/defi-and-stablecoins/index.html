@@ -29,6 +29,7 @@ breadcrumbs:
 {% assign st1 = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
 {% assign st2 = site.data.ai_learn.modules | where: "slug", "bitcoin-and-cryptography" | first %}
 {% assign st3 = site.data.ai_learn.modules | where: "slug", "ethereum-tokens-nft" | first %}
+{% assign st5 = site.data.ai_learn.modules | where: "slug", "rwa-prediction-web3" | first %}
 {% capture progress_keys %}{% for ch in mod.chapters %}{% if ch.status == 'published' %}{{ mod.slug }}/{{ ch.slug }},{% endif %}{% endfor %}{% endcapture %}
 <main id="main" class="education-page ae-page" data-act="history">
   <section class="edu-hero">
@@ -185,9 +186,10 @@ breadcrumbs:
 
   <section class="edu-section edu-section--tint">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">What's Next</span><h2>六幕讀完，接著可以看</h2><p>這是目前 Web3 學習分享的最後一站。</p></header>
+      <header class="edu-section-head"><span class="edu-eyebrow">What's Next</span><h2>六幕讀完，接著可以看</h2><p>{% if st5 and st5.status == 'published' %}還有最後一站。{% else %}這是目前 Web3 學習分享的最後一站。{% endif %}</p></header>
+      {% if st5 and st5.status == 'published' %}{% include ai-learn/next-station.html module=st5 note="一枚代幣代表的是哪一份權利、預測市場的價格怎麼讀又由誰判定答案，以及 Web3 這個詞的主張和限制；最後把五站收成一張問題表。" %}{% endif %}
       <div class="ae-grid" style="--cols:2">
-        <a class="ae-card ae-card--link" data-c="history" href="{{ '/education/crypto/' | relative_url }}"><div class="ae-card__icon"><i class="bi bi-signpost-split" aria-hidden="true"></i></div><h3>回 Web3 學習分享</h3><p>四站教材、知識庫和專欄的入口。想複習錢包與交易所、比特幣，或智能合約與代幣，從這裡挑一站回去看。</p><p class="ae-term__link">回入口 →</p></a>
+        <a class="ae-card ae-card--link" data-c="history" href="{{ '/education/crypto/' | relative_url }}"><div class="ae-card__icon"><i class="bi bi-signpost-split" aria-hidden="true"></i></div><h3>回 Web3 學習分享</h3><p>各站教材、知識庫和專欄的入口。想複習錢包與交易所、比特幣，或智能合約與代幣，從這裡挑一站回去看。</p><p class="ae-term__link">回入口 →</p></a>
         <a class="ae-card ae-card--link" data-c="mcp" href="{{ '/education/crypto/wiki/' | relative_url }}"><div class="ae-card__icon"><i class="bi bi-journal-check" aria-hidden="true"></i></div><h3>Web3 知識庫</h3><p>想單獨查某個名詞：穩定幣、預言機、智能合約寫錯了會怎樣、付款出錯誰能退，每一條都附出處，可以自己查證。</p><p class="ae-term__link">查知識庫 →</p></a>
       </div>
     </div>
