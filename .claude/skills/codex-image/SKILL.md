@@ -130,6 +130,14 @@ prompt 一律附參考圖 `assets/img/brand/swanky-mascot-live-ref.jpg`
 `one wholesome adult Taiwanese young woman (clearly over 18), gentle and bright expression —`,
 外觀描述其餘照 §1.2;全文不得出現 high-school、teen、about 17 等字眼。
 
+**參考圖要真的送進生圖工具(2026-12-11 知識庫插畫實測)**:只用 `codex exec -i <圖>` 把參考圖附在訊息上還不夠。
+codex 的 image_gen 說明寫著「生成全新圖時不要帶參考圖」,它會照做,生圖模型只拿到文字轉述,角色就走樣
+(帽子、外套花紋、臉都不對)。做法:
+- prompt 裡寫明「這是以附圖為輸入的參考生成,必須把附上的每一張圖一起送進生圖工具」,**不要點名任何參數**
+  (直接要求填 `referenced_image_paths` 會被拒絕生圖)。
+- 每次生完到 codex 的紀錄檔確認那次生圖呼叫真的帶了參考圖路徑;沒帶就作廢重生,不要拿去驗收。
+- 輸出比例偶爾不照要求(要 3:2 卻給 1672×941):裁切會切到角色就重生,不要硬裁。
+
 實測有效的反制:圖內文字一律在 prompt 尾端寫死
 `STRICTLY NO text, NO letters, NO Chinese characters, NO numbers, NO watermark, NO logo`
 (中文字生成幾乎必為亂碼);需要「禁止」語意時用符號描述
