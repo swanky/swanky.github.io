@@ -17,7 +17,7 @@
   const page = data.pages[pageNo - 1];
   const panel = page?.panels?.[panelNo - 1];
   const hashId = location.hash.slice(1);
-  const originPanel = panel && (panel.source || page.source) === hashId;
+  const originPanel = panel && ((panel.source || page.source) === hashId || panel.extraSource === hashId);
   const jumpBack = document.getElementById('return-origin');
   if (originPanel) {
     jumpBack.href = panelLink(pageNo, panelNo);
@@ -27,21 +27,22 @@
   const linked = new Set();
   for (const [pi, page] of data.pages.entries()) {
     for (const [fi, frame] of page.panels.entries()) {
-      const id = frame.source || page.source;
-      if (linked.has(id)) continue;
-      const paragraph = document.getElementById(id);
-      if (!paragraph) continue;
-      linked.add(id);
-      const link = document.createElement('a');
-      if (originPanel && id === hashId) {
-        link.href = jumpBack.href;
-        link.textContent = jumpBack.textContent;
-      } else {
-        link.href = panelLink(pi + 1, fi + 1);
-        link.textContent = '讀這段漫畫';
+      for (const id of [frame.source || page.source, frame.extraSource]) {
+        if (!id || linked.has(id)) continue;
+        const paragraph = document.getElementById(id);
+        if (!paragraph) continue;
+        linked.add(id);
+        const link = document.createElement('a');
+        if (originPanel && id === hashId) {
+          link.href = jumpBack.href;
+          link.textContent = jumpBack.textContent;
+        } else {
+          link.href = panelLink(pi + 1, fi + 1);
+          link.textContent = '讀這段漫畫';
+        }
+        link.className = 'jpm-comic-paragraph';
+        paragraph.after(link);
       }
-      link.className = 'jpm-comic-paragraph';
-      paragraph.after(link);
     }
   }
 })();
