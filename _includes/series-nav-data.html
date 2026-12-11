@@ -1,0 +1,14 @@
+{%- comment -%}
+系列導覽框的共用資料（由 series-nav.html 以 include_cached 引入，整次建置只算一次）。
+每篇文章各自掃一遍 site.pages 找兩個系列頁很慢（文章 126 篇時約 280 秒），所以把結果壓成一行字串：
+  已發表文章網址清單 ‖ Agentic 系列名單 ‖ AI 影片系列名單
+系列名單的格式：各組以「;;」分隔，每組是「組名::slug,slug,…」（組名取 heading 的「 — 」之前）。
+名單的唯一來源仍是兩個系列頁的 front matter（agentic_groups／series_groups）。
+{%- endcomment -%}
+{%- assign snd_hub_agentic = site.pages | where: "url", "/technical/agentic-engineering/" | first -%}
+{%- assign snd_hub_video = site.pages | where: "url", "/technical/ai-video/" | first -%}
+{{- site.posts | map: 'url' | join: '|' | append: '|' -}}
+‖
+{%- for group in snd_hub_agentic.agentic_groups -%}{{ group.heading | split: ' — ' | first }}::{{ group.posts | join: ',' }}{% unless forloop.last %};;{% endunless %}{%- endfor -%}
+‖
+{%- for group in snd_hub_video.series_groups -%}{{ group.heading | split: ' — ' | first }}::{{ group.posts | join: ',' }}{% unless forloop.last %};;{% endunless %}{%- endfor -%}

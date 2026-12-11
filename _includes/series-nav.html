@@ -11,9 +11,10 @@
    放在第一個系列框內；本篇不在任何系列時單獨成框。
 {%- endcomment -%}
 {%- assign sn_slug = page.url | split: '/' | last -%}
-{%- assign sn_post_urls = site.posts | map: 'url' | join: '|' | append: '|' -%}
-{%- assign sn_hub_agentic = site.pages | where: "url", "/technical/agentic-engineering/" | first -%}
-{%- assign sn_hub_video = site.pages | where: "url", "/technical/ai-video/" | first -%}
+{%- comment -%} 名單與文章網址清單整次建置只算一次，見 series-nav-data.html（讀 agentic_groups／series_groups）。 {%- endcomment -%}
+{%- capture sn_data -%}{% include_cached series-nav-data.html %}{%- endcapture -%}
+{%- assign sn_data = sn_data | split: '‖' -%}
+{%- assign sn_post_urls = sn_data[0] | strip -%}
 
 {%- assign sn_chapter = nil -%}
 {%- if page.ai_learn -%}
@@ -30,12 +31,12 @@
 {%- assign sn_rendered = 0 -%}
 {%- for sn_n in (1..2) -%}
   {%- if sn_n == 1 -%}
-    {%- assign sn_groups = sn_hub_agentic.agentic_groups -%}
+    {%- assign sn_groups = sn_data[1] | strip | split: ';;' -%}
     {%- assign sn_hub_url = '/technical/agentic-engineering/' -%}
     {%- assign sn_hub_name = 'Agentic Engineering 系列' -%}
     {%- assign sn_label = '系列導覽' -%}
   {%- else -%}
-    {%- assign sn_groups = sn_hub_video.series_groups -%}
+    {%- assign sn_groups = sn_data[2] | strip | split: ';;' -%}
     {%- assign sn_hub_url = '/technical/ai-video/' -%}
     {%- assign sn_hub_name = 'AI 影片製作筆記' -%}
     {%- assign sn_label = 'AI 影片製作筆記系列導覽' -%}
@@ -47,14 +48,16 @@
   {%- assign sn_next = '' -%}
   {%- assign sn_last_seen = '' -%}
   {%- for group in sn_groups -%}
-    {%- for slug in group.posts -%}
+    {%- assign sn_gparts = group | split: '::' -%}
+    {%- assign sn_gposts = sn_gparts[1] | split: ',' -%}
+    {%- for slug in sn_gposts -%}
       {%- assign sn_needle = '/' | append: slug | append: '/|' -%}
       {%- if sn_post_urls contains sn_needle -%}
         {%- assign sn_total = sn_total | plus: 1 -%}
         {%- if sn_index > 0 and sn_next == '' -%}{%- assign sn_next = slug -%}{%- endif -%}
         {%- if slug == sn_slug -%}
           {%- assign sn_index = sn_total -%}
-          {%- assign sn_group = group.heading | split: ' — ' | first -%}
+          {%- assign sn_group = sn_gparts[0] -%}
           {%- assign sn_prev = sn_last_seen -%}
         {%- endif -%}
         {%- assign sn_last_seen = slug -%}

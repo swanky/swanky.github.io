@@ -51,8 +51,11 @@ test('系列導覽 include 存在，且 article layout 在延伸閱讀之前引�
 
 test('系列導覽的名單只從 Agentic Engineering 系列頁讀，不另存一份', () => {
   const nav = read('_includes/series-nav.html');
-  assert.match(nav, /site\.pages \| where: "url", "\/technical\/agentic-engineering\/"/);
-  assert.match(nav, /agentic_groups/);
+  // 名單在 series-nav-data.html 讀一次（include_cached，整次建置只算一次），來源仍是系列頁的 front matter
+  const data = read('_includes/series-nav-data.html');
+  assert.match(nav, /include_cached series-nav-data\.html/);
+  assert.match(data, /site\.pages \| where: "url", "\/technical\/agentic-engineering\/"/);
+  assert.match(data, /agentic_groups/);
   assert.match(nav, /site\.data\.ai_learn\.modules/);
 });
 
@@ -79,8 +82,10 @@ function aiVideoLists() {
 
 test('系列導覽也讀 AI 影片製作筆記系列頁的 series_groups，且只計入已發表文章', () => {
   const nav = read('_includes/series-nav.html');
-  assert.match(nav, /site\.pages \| where: "url", "\/technical\/ai-video\/"/);
-  assert.match(nav, /series_groups/);
+  const data = read('_includes/series-nav-data.html');
+  assert.match(data, /site\.pages \| where: "url", "\/technical\/ai-video\/"/);
+  assert.match(data, /series_groups/);
+  assert.match(data, /site\.posts \| map: 'url'/, '文章網址清單應取自 site.posts（只含已發表文章）');
   assert.match(nav, /sn_post_urls contains sn_needle/, '系列編號應只計入 site.posts 找得到的文章');
 });
 
