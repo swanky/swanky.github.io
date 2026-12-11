@@ -39,7 +39,8 @@ function walk(dir) {
 }
 
 const modules = loadModules();
-const pages = walk('education/ai/learn');
+// AI 區之外，掛在同一套版型下的其他學習區（_data/ai_learn.yml 的 zone）也一起檢查
+const pages = ['education/ai/learn', 'education/software-engineering/learn', 'education/crypto/learn'].flatMap((d) => (existsSync(join(REPO_ROOT, d)) ? walk(d) : []));
 
 test('yml 至少有一個單元，且每個單元都有章節', () => {
   assert.ok(Object.keys(modules).length > 0);

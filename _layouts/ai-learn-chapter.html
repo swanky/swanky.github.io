@@ -6,9 +6,11 @@ layout: home
   ai_module（單元 slug）, ai_chapter（章節 slug）, lead, question,
   hero_illus（{src, alt, code, desc}）, takeaways（章末重點陣列）
   章節順序、標題、識別色、上下章連結都從 _data/ai_learn.yml 取。
+  module 可選欄位：team_title／team_note／team_href／team_service（章末團隊區塊）、further_intro（延伸學習的說明），沒填用預設值。
 {% endcomment %}
 {% assign mod = site.data.ai_learn.modules | where: "slug", page.ai_module | first %}
 {% assign chapters = mod.chapters %}
+{% assign team_service = mod.team_service | default: "agentic_engineering_training" %}
 {% for ch in chapters %}{% if ch.slug == page.ai_chapter %}{% assign cur = ch %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
 {% assign prev_i = idx | minus: 1 %}
 {% assign next_i = idx | plus: 1 %}
@@ -36,7 +38,7 @@ layout: home
         <span class="ae-lesson__tag"><i class="bi bi-compass" aria-hidden="true"></i>延伸學習</span>
         <h2 id="further-title">想再多懂一點：{{ cur.title | split: '：' | first }}</h2>
       </div>
-      <div class="ae-prose"><p>先把這一幕讀完、小測驗做完，再挑一兩個來看。「官方」是 AI 公司自己出的入門資料；「史旺基專欄」是站上的進階文章，用到比較多工程術語。</p></div>
+      <div class="ae-prose"><p>{% if mod.further_intro %}{{ mod.further_intro }}{% else %}先把這一幕讀完、小測驗做完，再挑一兩個來看。「官方」是 AI 公司自己出的入門資料；「史旺基專欄」是站上的進階文章，用到比較多工程術語。{% endif %}</p></div>
       <div class="ae-further__list">
         {% for f in cur.further %}{% assign head = f.url | slice: 0, 4 %}
         <a class="ae-further__item" data-kind="{{ f.kind }}" href="{% if head == 'http' %}{{ f.url }}{% else %}{{ f.url | relative_url }}{% endif %}"{% if head == 'http' %} target="_blank" rel="noopener"{% endif %}>
@@ -61,8 +63,8 @@ layout: home
           <p>{% if mod.team_note %}{{ mod.team_note }}{% else %}這份教材來自一場企業內部分享。若你想替團隊安排 AI 導入課程，可以先看企業培訓的做法與時數，或直接留下需求。{% endif %}</p>
         </div>
         <div class="ae-teamcta__actions">
-          <a class="edu-btn" href="{{ '/education/agentic-engineering/' | relative_url }}" onclick="if(window.gtag){gtag('event','service_page_click',{service:'agentic_engineering_training',cta_position:'ai_learn_chapter',from_page:'{{ page.url }}'});}">查看企業培訓方案</a>
-          <a class="edu-btn edu-btn--ghost" href="{{ '/contact/' | relative_url }}?service=agentic_engineering_training&amp;from=ai_learn" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'ai_learn',service:'agentic_engineering_training',cta_position:'ai_learn_chapter',from_page:'{{ page.url }}'});}">直接留下需求</a>
+          <a class="edu-btn" href="{{ mod.team_href | default: '/education/agentic-engineering/' | relative_url }}" onclick="if(window.gtag){gtag('event','service_page_click',{service:'{{ team_service }}',cta_position:'ai_learn_chapter',from_page:'{{ page.url }}'});}">查看企業培訓方案</a>
+          <a class="edu-btn edu-btn--ghost" href="{{ '/contact/' | relative_url }}?service={{ team_service }}&amp;from=ai_learn" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'ai_learn',service:'{{ team_service }}',cta_position:'ai_learn_chapter',from_page:'{{ page.url }}'});}">直接留下需求</a>
         </div>
       </div>
     </div>
