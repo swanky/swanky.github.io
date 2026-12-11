@@ -1,0 +1,247 @@
+---
+og_image: /assets/img/web3-learn/ethereum-tokens-nft/c4-og.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: "AI 生成插畫：敞開的大拱窗外是雲海，遠方雲上浮著一座亮燈的倉庫；實習生史旺姬舉著一枚大金色紀念章，章上拉出一條細細的金色光線穿出窗外連到倉庫，光線中段冒著火花快要斷掉，戴白色笑臉大帽的老師撐開一把紫色大傘護住那一段。"
+layout: ai-learn-chapter
+title: 擁有：紀念章的照片放在哪，你又擁有到哪裡
+seo_title: NFT 的圖存在哪？買 NFT 有著作權嗎？看懂照片放哪裡與使用權｜以太坊、代幣與 NFT 第四幕
+description: 一枚 NFT 在帳上記的是哪一份合約的幾號歸誰；照片通常放在帳本以外，帳上只留一個指向它的位置。照片放在哪裡、誰在顧、斷掉會怎樣，以及持有紀念章和能不能拿照片去印、去賣，為什麼是兩回事。
+keywords: NFT 圖片存在哪,NFT 著作權,NFT 是什麼,鏈外儲存,IPFS,CID,描述資料,metadata,ERC-721,NFT 圖片打不開,零基礎,史旺基
+permalink: /education/crypto/learn/ethereum-tokens-nft/ownership/
+nav_active: education
+use_ai_learn: true
+use_glightbox: true
+ai_module: ethereum-tokens-nft
+ai_chapter: ownership
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: Web3 學習分享
+    url: /education/crypto/
+  - name: 以太坊、代幣與 NFT：帳上能跑程式之後，多了什麼、要小心什麼
+    url: /education/crypto/learn/ethereum-tokens-nft/
+  - name: 擁有：紀念章的照片放在哪，你又擁有到哪裡
+    url: /education/crypto/learn/ethereum-tokens-nft/ownership/
+lead: 檢查表第四題。第 1 站第二幕留過一句話：紀念章上的圖通常放在帳本以外，持有不等於拿到著作權。這次要發的是真的紀念章、印的是社員真的作品，史旺姬得把這句話拆開寫清楚。
+question: 紀念章章面上印的是參展作品。那張照片放在哪裡？拿到紀念章的人，可以把照片印成明信片賣嗎？
+hero_illus:
+  code: C4
+  src: /assets/img/web3-learn/ethereum-tokens-nft/c4.webp
+  width: 1536
+  height: 1024
+  alt: "AI 生成插畫：敞開的大拱窗外是雲海，遠方雲上浮著一座亮燈的倉庫；實習生史旺姬舉著一枚大金色紀念章，章上拉出一條細細的金色光線穿出窗外連到倉庫，光線中段冒著火花快要斷掉，戴白色笑臉大帽的老師撐開一把紫色大傘護住那一段。"
+  desc: 紀念章在手上，照片放在遠方別人的倉庫，中間那條線會斷
+outro: 第四幕到這裡：持有的是帳上那一號，照片和使用方式要另外問。接下來的領取頁面，要大家「連錢包、按授權」，下一幕看按下去等於同意了什麼。
+takeaways:
+  - 帳上記的是「哪份合約的幾號歸誰」，照片通常放在帳本以外。
+  - 從帳到照片常見要走三段，後兩段放在別人那裡；第一段能不能被換，看合約怎麼寫。
+  - 用指紋當位址，驗得出是不是原件，但不保證有人一直存著。
+  - 持有紀念章不等於能用照片；能做什麼，要看作者另外寫了什麼。
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "ethereum-tokens-nft" | first %}
+{% assign st1 = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
+{% assign st2 = site.data.ai_learn.modules | where: "slug", "bitcoin-and-cryptography" | first %}
+
+<section id="on-ledger" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-receipt" aria-hidden="true"></i>帳上記什麼</span>
+      <h2>帳上記的是「哪份合約的幾號歸誰」</h2>
+    </div>
+    <div class="ae-prose">
+      <p>社長的第四題：章面上印的是參展作品，那張照片放在哪？拿到紀念章的人，能把照片印成明信片賣嗎？</p>
+    </div>
+    <p class="ae-tip"><b>讀完這一幕你能做什麼：</b>看到一枚 NFT 時，你會問三題：照片放在哪、放的地方誰在顧、持有的人被允許拿照片做什麼。</p>
+    <p class="ae-tip ae-mt"><b>所以對我有什麼差別：</b>帳上的紀錄改不動，不代表照片永遠打得開；持有一枚 NFT，也不代表能拿那張圖去印、去賣，要看創作者另外寫了什麼。</p>
+    <div class="ae-prose ae-mt">
+      <p>{% include ai-learn/chref.html module=st1 slug="coins" anchor="tokens" label="第 1 站第二幕" %}留過一句話：紀念章上的圖，通常放在帳本以外的地方；持有七號紀念章，不會自動拿到那張圖的著作權或使用權。這一幕把這句話拆開。</p>
+      <p>先看帳上記了什麼。照上一幕的 ERC-721，一枚紀念章在帳上是三樣東西：<b>哪一份合約</b>（合約地址）、<b>幾號</b>（編號）、<b>歸哪個地址</b>。合約地址加編號，在同一條鏈上認得出唯一的一枚（見知識庫〈<a href="{{ '/education/crypto/wiki/nft/' | relative_url }}">NFT</a>〉）。</p>
+      <p>照片不在這三樣裡。規格另外留了一個<b>選用</b>的欄位：合約可以替每一號記一個「位置」，指向這一號的<b>描述資料</b>（metadata）。描述資料是一份小小的說明：這一號叫什麼、怎麼介紹、照片在哪裡。選用的意思是，有的合約根本不提供。</p>
+    </div>
+    <p class="ae-copybox"><span class="ae-copybox__label">帳上關於第 12 號的紀錄（示意）</span>哪一份合約：0x3B8E…D41C（社展紀念章的合約地址）
+幾號：12
+歸誰：參展社員的地址
+描述資料在哪：一個指向帳本以外的位置（選用）</p>
+    <p class="ae-key"><small>只記一句</small>帳上記的是「哪份合約的幾號歸誰」；照片不在這三樣裡，帳上頂多留一個指向它的位置。</p>
+    <p class="ae-source">出處：<a href="https://eips.ethereum.org/EIPS/eip-721" target="_blank" rel="noopener">ERC-721: Non-Fungible Token Standard</a>（“The pair (contract address, uint256 tokenId) will then be a globally unique and fully-qualified identifier for a specific asset on an Ethereum chain.”；“The metadata extension is OPTIONAL for ERC-721 smart contracts”；tokenURI “The URI may point to a JSON file that conforms to the "ERC721 Metadata JSON Schema".”），2026-12-11 開啟原文核對；亦見 <a href="{{ '/education/crypto/wiki/nft/' | relative_url }}">Web3 知識庫〈NFT〉</a>。合約地址與第 12 號為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="three-hops" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-link-45deg" aria-hidden="true"></i>從帳到照片</span>
+      <h2>從帳走到照片，常見要走三段</h2>
+    </div>
+    <div class="ae-prose">
+      <p>社員打開錢包，看到第 12 號紀念章上的照片。這張照片是怎麼「走」到畫面上的？常見的做法是三段：</p>
+    </div>
+    <div class="ae-dg" data-ae-steps data-loop-to="1">
+      <p class="ae-dg__title"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i>按「下一步」，從帳上一路走到照片</p>
+      <div class="ae-steps">
+        <div class="ae-step" data-status="第 1 段：帳上的位置。合約裡替第 12 號記了一個位置，寫著描述資料放在哪。這一段記在大家一起核對的帳上。"><span class="ae-num">1</span><h3>帳上的位置</h3><div class="ae-mini"><i class="bi bi-file-earmark-code" aria-hidden="true"></i><span class="ae-chip">記在帳上</span></div><p>合約替第 12 號記了一個位置：「描述資料在這裡」。</p></div>
+        <div class="ae-step" data-status="第 2 段：描述資料。照著位置找到一份小檔案，寫著名稱、說明，以及照片放在哪。這份檔案放在帳本以外。"><span class="ae-num">2</span><h3>描述資料</h3><div class="ae-mini"><i class="bi bi-card-text" aria-hidden="true"></i><span class="ae-chip ae-chip--next">帳本以外</span></div><p>一份小檔案：名稱、說明，和「照片在這裡」。</p></div>
+        <div class="ae-step" data-status="第 3 段：照片檔。照著描述資料寫的位置，才找到照片本身。照片也放在帳本以外。"><span class="ae-num">3</span><h3>照片檔</h3><div class="ae-mini"><i class="bi bi-image" aria-hidden="true"></i><span class="ae-chip ae-chip--next">帳本以外</span></div><p>照著描述資料寫的位置，才拿到照片本身。</p></div>
+      </div>
+      <div class="ae-steps-controls">
+        <button type="button" class="ae-btn" data-step="prev">← 上一步</button>
+        <button type="button" class="ae-btn ae-btn--primary" data-step="next">下一步 →</button>
+        <span class="ae-steps-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>這不是社展才有的情況。美國專利商標局和著作權局 2024 年交給國會的報告寫，跟 NFT 相連的作品絕大多數存放在帳本以外，帳上那一筆只指向作品，或指向一個寫明作品在哪的位置。作品檔案放在帳本以外、帳上只記指向它的位置，這種放法叫<b>鏈外儲存</b>。</p>
+    </div>
+    <figure class="ae-fig">
+      <a class="portfolio-lightbox" data-gallery="ethereum-tokens-nft-ownership" data-type="image" href="{{ '/assets/img/diagrams/ethereum-tokens-nft/eth-nft-hops.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/diagrams/ethereum-tokens-nft/eth-nft-hops-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/diagrams/ethereum-tokens-nft/eth-nft-hops.svg' | relative_url }}" width="1040" height="448" loading="lazy" alt="從帳到照片的三段。第一段在帳上：合約地址加第 12 號，記著描述資料在哪；合約若留了更改功能，這個位置也能換。第二段是帳本以外的描述資料，寫著名稱、說明和照片在哪。第三段是帳本以外的照片檔。第二、三段各標一個斷點：放的地方關站、搬走，或沒人繼續保存。底部說明：帳上第 12 號歸誰的紀錄還在，照片卻可能打不開。">
+        </picture>
+      </a>
+      <figcaption>圖：三段裡只有第一段記在帳上，後兩段放在別人那裡。依 ERC-721 規格與美國專利商標局、著作權局 2024 年報告整理，自製示意圖。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <p class="ae-tip ae-tip--warn ae-mt"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><span><b>只有第一段在帳上：</b>後兩段放在別人那裡。就連第一段那個位置，也不一定永遠不變：ERC-721 的規格寫明，這個位置可以隨時間改變。合約有沒有留這個功能、誰能用，回到{% include ai-learn/chref.html module=mod slug="contract" anchor="three-questions" label="第一幕的「誰能改」" %}去問。</span></p>
+    <p class="ae-key"><small>只記一句</small>從帳到照片常見要走三段；只有第一段記在帳上，後兩段放在別人那裡。</p>
+    <p class="ae-source">出處：<a href="https://www.copyright.gov/policy/nft-study/Joint-USPTO-USCO-Report-on-NFTs-and-Intellectual-Property.pdf" target="_blank" rel="noopener">美國專利商標局與著作權局〈Non-Fungible Tokens and Intellectual Property: A Report to Congress〉</a>（2024 年 3 月 12 日致國會；PDF 第 28 頁，報告頁碼 18：“The vast majority of works associated with NFTs are stored off-chain, with the ledger entry pointing to the work directly or to a uniform resource identifier detailing where it is located.”），2026-12-11 下載全文核對；<a href="https://eips.ethereum.org/EIPS/eip-721" target="_blank" rel="noopener">ERC-721</a>（描述資料的格式有 name、description、image 三欄，image 是 “A URI pointing to a resource with mime type image/*”；〈Metadata Choices〉“The URI MAY be mutable (i.e. it changes from time to time).”），2026-12-11 開啟原文核對。第 12 號為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="who-keeps" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-box-seam" aria-hidden="true"></i>誰在顧</span>
+      <h2>照片放在誰那裡，就靠誰一直顧著</h2>
+    </div>
+    <div class="ae-prose">
+      <p>既然照片多半不在帳上，下一個問題就是：放在誰那裡？前面那份報告列的放法，有一般的網站（用網址找得到的地方）、用內容找檔案的存放網路，也有整份作品直接放進帳本裡的。社展能選的，大致是下面四種。翻開每一張，看誰在顧、斷了會怎樣：</p>
+    </div>
+    <div class="ae-myths-tools"><button type="button" class="ae-btn" data-ae-flip-all="#who-keeps-cards" aria-pressed="false">全部翻開</button></div>
+    <div class="ae-myths" id="who-keeps-cards">
+      <div class="ae-flip" data-c="mcp"><div class="ae-flip__inner">
+        <div class="ae-flip__face"><span class="ae-myth__tag">放法一</span><h3>放在服務商的網站</h3><p class="ae-flip__hint">誰在顧？翻面看 ↻</p></div>
+        <div class="ae-flip__face ae-flip__face--back"><span class="ae-myth__tag">放法一</span><h3>靠服務商</h3><p>服務商一直營運、不搬家、不改檔，照片就在。對方關站或搬走，連結就可能打不開；檔案被換掉，社員也不一定知道。</p></div>
+      </div></div>
+      <div class="ae-flip" data-c="history"><div class="ae-flip__inner">
+        <div class="ae-flip__face"><span class="ae-myth__tag">放法二</span><h3>放在社團自己租的網站空間</h3><p class="ae-flip__hint">誰在顧？翻面看 ↻</p></div>
+        <div class="ae-flip__face ae-flip__face--back"><span class="ae-myth__tag">放法二</span><h3>靠社團自己</h3><p>不用看服務商臉色，可是要有人一直記得續約、付錢。空間到期沒續，照片一樣打不開。</p></div>
+      </div></div>
+      <div class="ae-flip" data-c="prompt"><div class="ae-flip__inner">
+        <div class="ae-flip__face"><span class="ae-myth__tag">放法三</span><h3>放在不靠單一公司的共用存放網路（IPFS 是其中一種）</h3><p class="ae-flip__hint">誰在顧？翻面看 ↻</p></div>
+        <div class="ae-flip__face ae-flip__face--back"><span class="ae-myth__tag">放法三</span><h3>靠願意保存它的電腦</h3><p>檔案可以同時存在很多台電腦上，不只靠一家。可是要有人固定保存，沒人保存的檔案可能被清掉。下一段細講。</p></div>
+      </div></div>
+      <div class="ae-flip" data-c="skill"><div class="ae-flip__inner">
+        <div class="ae-flip__face"><span class="ae-myth__tag">放法四</span><h3>整張照片寫進帳本</h3><p class="ae-flip__hint">誰在顧？翻面看 ↻</p></div>
+        <div class="ae-flip__face ae-flip__face--back"><span class="ae-myth__tag">放法四</span><h3>靠帳本本身</h3><p>照片跟著帳一起存在每台記帳的電腦上。報告寫作品也可以這樣放，但絕大多數不是這樣放。</p></div>
+      </div></div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>史旺姬在檢查表旁邊寫了一個假設的情況。服務商建議：照片放在社團自己租的網站空間就好。半年後，負責續約的社員交接時漏了這件事，空間到期關掉了。</p>
+      <p>帳上，第 12 號紀念章還記在原來那位社員的地址下，一筆都沒少。可是打開紀念章，照片那一格是空的。<b>帳本沒有出錯，斷的是放照片的那一段。</b>所以檢查表第四題的第一行是：照片放在哪裡、誰負責顧、顧到什麼時候。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>照片放在誰那裡，就要靠誰一直顧著；帳上的紀錄還在，不代表照片打得開。</p>
+    <p class="ae-source">出處：<a href="https://www.copyright.gov/policy/nft-study/Joint-USPTO-USCO-Report-on-NFTs-and-Intellectual-Property.pdf" target="_blank" rel="noopener">美國專利商標局與著作權局 2024 年報告</a>（PDF 第 17 頁，報告頁碼 7：“The assets or entitlements associated with an NFT can be stored on- or off-chain.”，帳外的位置可以是實體地點、集中式的存放系統（例如網址）或去中心化的存放系統（例如 IPFS）；PDF 第 28 頁，報告頁碼 18：on-chain 時作品的副本和代幣一起放在區塊鏈上、絕大多數作品放在帳外），2026-12-11 下載全文核對；ERC-721〈Metadata Choices〉（位置可以隨時間改變）；ethereum.org〈<a href="https://ethereum.org/en/developers/docs/storage/" target="_blank" rel="noopener">Decentralized Storage</a>〉（和單一公司營運的集中式伺服器不同，去中心化存放由許多人各存一部分；靠合約約定保存的資料 “must be refunded or renewed whenever they run out to keep the data persisted”；該頁列的存放平台僅作出處，不是推薦），2026-12-11 開啟原文核對。帳本記得到什麼、記不到什麼，見 <a href="{{ '/education/crypto/wiki/ledger-guarantees/' | relative_url }}">Web3 知識庫〈公開帳本能證明什麼？〉</a>。網站空間到期是教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="fingerprint-address" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-hash" aria-hidden="true"></i>用內容當位址</span>
+      <h2>用內容算出位址：驗得出原件，不保證有人存著</h2>
+    </div>
+    <div class="ae-prose">
+      <p>放法三值得多看一眼，因為很多人以為它就是「永久保存」。</p>
+      <p>先想一個生活裡的例子。告訴朋友「那本書在我家書櫃第三層」，說的是<b>放在哪</b>：書一搬走，這句話就不準了。告訴他「找封底條碼是這一串的那本書」，說的是<b>是哪一本</b>：不管它在哪家書店，條碼都一樣，拿起來一對就知道是不是。差別在於，書的條碼是另外印上去的；下面這種位址，是直接從檔案內容算出來的。</p>
+      <p>一般的網址說的是「放在哪台機器的哪個資料夾」，機器搬家，網址就可能失效。有一種叫 IPFS 的存放網路換了一個做法：用檔案的內容算出一串位址，叫 <b>CID</b>（本教材叫它<b>內容指紋位址</b>）。它的官方文件寫，這串位址是根據內容的密碼學雜湊算出來的，也就是{% include ai-learn/chref.html module=st2 slug="fingerprint" anchor="three-traits" label="第 2 站第一幕" %}講的數位指紋；內容有任何不同，算出來的位址就不同。</p>
+      <p>所以拿到一個檔案，照同樣的方法再算一次，就驗得出是不是原來那一份。可是文件也寫，這串位址<b>不說檔案放在哪</b>。</p>
+      <p>這兩句並不矛盾，就像書的條碼：拿到一本書，對條碼就知道是不是那一本；可是條碼本身不會告訴你，現在哪一家書店還有貨。內容指紋位址管的是「是不是」，不管「在哪裡、還在不在」。</p>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：社長追問了兩題</div>
+      <details class="ae-reveal"><summary>紀念章的照片用內容指紋位址存，是不是就永遠打得開？</summary><div><b>不是。</b>位址只說「是哪一份」，不保證還有人存著。IPFS 的文件寫，每台電腦的空間有限，得清掉一些之前暫存的資料，騰出空間給新的資料；要讓檔案留下，得有人把它「釘選」起來，可以用自己的電腦，也可以付錢請保存服務代勞。文件也提醒，第三方的保存服務不保證會一直營運。</div></details>
+      <details class="ae-reveal"><summary>有人把照片偷偷修了一下再存進去，原本那串位址會指到修過的照片嗎？</summary><div><b>不會。</b>內容改了，位址就不同；原本那串位址找得到的仍是原檔，找不到就是找不到，不會變成另一張照片。可是別忘了上一段：帳上那個「描述資料在哪」的位置，如果合約允許更改，有權限的人可以把它整個換成另一串位址。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>用內容指紋當位址，驗得出是不是原件，但不保證一直有人存著。</p>
+    <p class="ae-source">出處：IPFS Docs〈<a href="https://docs.ipfs.tech/concepts/content-addressing/" target="_blank" rel="noopener">Content Identifiers (CIDs)</a>〉（“It doesn't indicate where the content is stored, but it forms a kind of address based on the content itself.”“CIDs are based on the content's cryptographic hash.”“Any difference in the content will produce a different CID.”；同頁也說明 CID 不等於單純的檔案雜湊，同一份檔案用不同設定存入，可能得到不同的 CID）；IPFS Docs〈<a href="https://docs.ipfs.tech/concepts/persistence/" target="_blank" rel="noopener">Persistence, permanence, and pinning</a>〉（“Storage is finite, so nodes need to clear out some of their previously cached resources to make room for new resources.”“data can be pinned to one or more IPFS nodes”“There is no guarantee that these third party companies will continue to maintain their pinning service.”；該頁列的保存服務僅作出處，不是推薦）。以上 2026-12-11 開啟原文核對。書與條碼的比喻、修照片的情境為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="rights" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-shield-lock" aria-hidden="true"></i>能用到哪裡</span>
+      <h2>持有紀念章，不等於能拿照片去賣</h2>
+    </div>
+    <div class="ae-prose">
+      <p>第四題的後半：拿到第 7 號紀念章的社員，能把照片印成明信片賣嗎？</p>
+      <p>前面那份報告整理各方意見時寫，大家最常提出的擔憂，是買的人搞不清楚 NFT 牽涉哪些智慧財產權：有人會把「買了跟作品相連的 NFT」當成「擁有作品的權利」；就算是懂行的人，也常看不出某一枚附帶了哪些權利，因為市場上很少有清楚揭露的共同做法。這裡說的權利，本教材叫<b>作品使用權</b>：拿作品去印、去賣、去改的許可。報告自己的說明也寫，代幣本身沒有任何東西會自動把作品的權利一起轉過去。</p>
+      <p>所以答案說得直白一點：<b>作者沒有另外寫明可以，就當作不行。</b>拿到紀念章，不會順便拿到印照片、賣照片的許可。</p>
+      <p>知識庫〈<a href="{{ '/education/crypto/wiki/payment-receipt-rights/' | relative_url }}">付款、收據、使用權，各能證明什麼？</a>〉講得更白：轉帳紀錄說明你付了錢，收據說明你買的是哪張照片；想把照片印成月曆來賣，得看攝影師答應你怎麼用。</p>
+      <p>所以史旺姬在檢查表上寫：發行前，請每位作者寫明「持有紀念章的人可以做什麼」，例如「個人收藏、分享到社群可以；印製販售要另外問作者」，和合約地址公告在同一個地方。</p>
+    </div>
+    <div class="ae-widget ae-mt" data-ae-sort>
+      <div class="ae-widget__label"><i class="bi bi-controller" aria-hidden="true"></i>分分看</div>
+      <h3>社員對紀念章的四種說法，哪些對？</h3>
+      <div class="ae-sort__items">
+        <div class="ae-sort__item" data-answer="no"><strong>「我持有第 7 號，就能把照片印成明信片賣。」</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="yes" aria-pressed="false">對</button><button type="button" class="ae-btn" data-pick="no" aria-pressed="false">不對</button></div><p class="ae-sort__feedback" hidden><b></b> 持有紀念章，不會自動拿到照片的使用權。能不能印來賣，要看作者寫了什麼。</p></div>
+        <div class="ae-sort__item" data-answer="yes"><strong>「我持有第 7 號，帳上記的是第 7 號歸我的地址。」</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="yes" aria-pressed="false">對</button><button type="button" class="ae-btn" data-pick="no" aria-pressed="false">不對</button></div><p class="ae-sort__feedback" hidden><b></b> 這正是帳上記的：哪一份合約的第 7 號，歸哪個地址。</p></div>
+        <div class="ae-sort__item" data-answer="no"><strong>「服務商關站，帳上第 7 號歸我的紀錄就跟著消失。」</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="yes" aria-pressed="false">對</button><button type="button" class="ae-btn" data-pick="no" aria-pressed="false">不對</button></div><p class="ae-sort__feedback" hidden><b></b> 帳上的紀錄還在；可能打不開的，是放在服務商那裡的描述資料或照片。</p></div>
+        <div class="ae-sort__item" data-answer="no"><strong>「照片連結打不開，就證明這枚紀念章是假的。」</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="yes" aria-pressed="false">對</button><button type="button" class="ae-btn" data-pick="no" aria-pressed="false">不對</button></div><p class="ae-sort__feedback" hidden><b></b> 真假要看合約地址；照片打不開，可能只是放照片的那一段斷了。</p></div>
+      </div>
+    </div>
+    <p class="ae-key"><small>只記一句</small>持有紀念章不等於能用照片；能做什麼，要看作者另外寫了什麼。</p>
+    <p class="ae-source">出處：<a href="https://www.copyright.gov/policy/nft-study/Joint-USPTO-USCO-Report-on-NFTs-and-Intellectual-Property.pdf" target="_blank" rel="noopener">美國專利商標局與著作權局 2024 年報告</a>（PDF 第 8 頁，報告頁碼 iv，摘要整理各方意見：“The most common concern raised about NFTs, however, was the prevalence of consumer confusion about the IP rights implicated in their creation or transfer.”“Unsophisticated consumers may conflate the purchase of an NFT associated with a digital good with ownership of IP rights in that good.”“there are few marketplace standards for clear disclosure by NFT sellers”；PDF 第 18 頁，報告頁碼 8：“there is nothing inherent to a token that would automatically transfer the rights in an associated asset.”），2026-12-11 下載全文核對；<a href="{{ '/education/crypto/wiki/payment-receipt-rights/' | relative_url }}">Web3 知識庫〈付款、收據、使用權，各能證明什麼？〉</a>。作者授權的寫法與「沒寫明就當作不行」的建議為教材示意，不是法律意見；情境虛構。</p>
+  </div>
+</section>
+
+<section id="deeper" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-layers" aria-hidden="true"></i>往深一層</span>
+      <h2>往深一層：轉手紀錄記了什麼</h2>
+    </div>
+    <div class="ae-prose">
+      <p>這一段給想多知道一點的人，趕時間可以先跳過。</p>
+    </div>
+    <details class="ae-reveal">
+      <summary>紀念章轉手時，帳上會留下什麼？看得出是賣掉還是送人嗎？</summary>
+      <div>
+        <p><b>一筆三欄的轉移紀錄。</b>ERC-721 規定，某一號不管用什麼方式換了持有人，合約都要發出一筆公開的轉移紀錄，欄位只有三個：從哪個地址、到哪個地址、哪一號。新發出的紀念章，「從哪個地址」那欄是零。</p>
+        <p><b>這筆紀錄沒有價格欄。</b>所以光看它，看不出第 12 號是賣掉還是送人；同一筆交易裡有沒有另外付錢，要另外查。</p>
+        <p><b>想看技術全貌：</b>合約、描述資料到 IPFS 的完整技術堆疊，見史旺基專欄〈<a href="{{ '/technical/nft-token-standards/' | relative_url }}">NFT 怎麼存在區塊鏈上？從 ERC-721 到 IPFS 的技術堆疊</a>〉（用到比較多工程術語）。</p>
+      </div>
+    </details>
+    <p class="ae-key"><small>只記一句</small>規格規定的轉移紀錄只記「從誰、到誰、哪一號」，沒有價格。</p>
+    <p class="ae-source">出處：<a href="https://eips.ethereum.org/EIPS/eip-721" target="_blank" rel="noopener">ERC-721</a>（<code>event Transfer(address indexed _from, address indexed _to, uint256 indexed _tokenId)</code>；“This emits when ownership of any NFT changes by any mechanism. This event emits when NFTs are created (<code>from</code> == 0) and destroyed (<code>to</code> == 0).”），2026-12-11 開啟原文核對。轉手情境為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="quiz4" class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="C">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗 4／6：第四幕</span></div>
+      <p class="ae-quiz__q">社展紀念章發出半年後，有人反映第 12 號的照片打不開了。查了帳，第 12 號仍然記在他的地址下。最可能是哪裡出了問題？</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>帳本被人改了，第 12 號被偷走</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>紀念章是假的，因為真的 NFT 照片永遠打得開</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>放照片或描述資料的地方關了、搬了，或沒有人繼續保存</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>他沒有那張照片的著作權，所以看不到</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> C。帳上的紀錄還在，斷的是帳本以外的那兩段：放描述資料或照片的地方關站、搬走，或沒有人繼續保存。
+        <ul class="ae-quiz__why">
+          <li><b>A</b>：帳上紀錄還在，第 12 號仍歸他，沒有被偷走。</li>
+          <li><b>B</b>：照片多半放在帳本以外，放的地方會斷；打不開不代表是假的，真假要看合約地址。</li>
+          <li><b>D</b>：看不看得到跟著作權無關。著作權管的是能不能拿去用，這裡是存放出了問題。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>C。帳上第 12 號的紀錄還在；照片和描述資料多半放在帳本以外，放的地方關了、搬了或沒人保存，照片就可能打不開。</div></details>
+      <p class="ae-quiz__hint">自學計分：先選定再看解答；答錯的話，回到上面的 <a href="#on-ledger" style="color:var(--ae-tip)">「帳上記什麼」</a>、<a href="#three-hops" style="color:var(--ae-tip)">「從帳走到照片」</a>、<a href="#who-keeps" style="color:var(--ae-tip)">「照片放在誰那裡」</a> 或 <a href="#rights" style="color:var(--ae-tip)">「能用到哪裡」</a> 重看一次。</p>
+    </div>
+  </div>
+</section>

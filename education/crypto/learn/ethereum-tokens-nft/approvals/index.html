@@ -1,0 +1,262 @@
+---
+og_image: /assets/img/web3-learn/ethereum-tokens-nft/c5-og.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: "AI 生成插畫：一扇半開的未來感門縫裡伸出一隻白色機械手臂，掌心朝上等著；實習生史旺姬伸手遞出一把小金鑰匙，另一手垂著提起一整串鑰匙，戴白色笑臉大帽的老師站在她身旁，輕輕按住她提著整串鑰匙的那隻手腕。"
+layout: ai-learn-chapter
+title: 授權：按下「同意」，到底同意了什麼
+seo_title: 錢包跳出「授權」要按嗎？不限額授權、簽名陷阱與陌生空投一次看懂｜以太坊、代幣與 NFT 第五幕
+description: 錢包跳出授權或簽名請求時，按下去到底同意了什麼？授權是讓別人之後能代你轉幣，不只是眼前這一筆；不限額授權和「整份合約都交給它管」的風險在哪、簽一則訊息為什麼可能跟付款一樣重要、撤銷授權要付手續費，以及錢包裡冒出的陌生 NFT 怎麼認。
+keywords: 代幣授權,approve 風險,不限額授權,撤銷授權,setApprovalForAll,簽名詐騙,permit 簽名,陌生空投,假領取頁面,錢包安全,零基礎,史旺基
+permalink: /education/crypto/learn/ethereum-tokens-nft/approvals/
+nav_active: education
+use_ai_learn: true
+use_glightbox: true
+ai_module: ethereum-tokens-nft
+ai_chapter: approvals
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: Web3 學習分享
+    url: /education/crypto/
+  - name: 以太坊、代幣與 NFT：帳上能跑程式之後，多了什麼、要小心什麼
+    url: /education/crypto/learn/ethereum-tokens-nft/
+  - name: 授權：按下「同意」，到底同意了什麼
+    url: /education/crypto/learn/ethereum-tokens-nft/approvals/
+lead: 檢查表第五題。同一天，第 2 站那位用比特幣買二手鏡頭的國外同好，傳來一張截圖：他的錢包裡多了一枚沒見過的 NFT，名字寫著「恭喜得獎，點這裡領取」。史旺姬沒有點，先把授權這件事弄懂。
+question: 領取頁面要大家「先連錢包、再按授權」。按下去，等於同意了什麼？
+hero_illus:
+  code: C5
+  src: /assets/img/web3-learn/ethereum-tokens-nft/c5.webp
+  width: 1536
+  height: 1024
+  alt: "AI 生成插畫：一扇半開的未來感門縫裡伸出一隻白色機械手臂，掌心朝上等著；實習生史旺姬伸手遞出一把小金鑰匙，另一手垂著提起一整串鑰匙，戴白色笑臉大帽的老師站在她身旁，輕輕按住她提著整串鑰匙的那隻手腕。"
+  desc: 交出去的是一把，還是整串
+outro: 第五幕到這裡：按下同意之前，先看它要的範圍；簽名也一樣。最後一題回到群組：小蔡說的「社團迷因幣」，誰都能發，這句話代表什麼？
+takeaways:
+  - 授權是讓另一個地址之後能代轉你的代幣，不是只同意眼前這一筆；不撤銷就一直有效。
+  - 範圍由小到大：只轉這一筆、限額、不限額、整份合約裡的每一號。
+  - 有些簽名本身就是授權；把每一個簽名請求，都當成付款一樣看。
+  - 錢包裡冒出的陌生代幣常是誘餌；撤銷授權要付手續費，撤銷前被轉走的追不回。
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "ethereum-tokens-nft" | first %}
+{% assign st1 = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
+{% assign st2 = site.data.ai_learn.modules | where: "slug", "bitcoin-and-cryptography" | first %}
+
+<section id="not-one-transfer" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-key" aria-hidden="true"></i>不只這一筆</span>
+      <h2>授權同意的，是「之後的很多筆」</h2>
+    </div>
+    <div class="ae-prose">
+      <p>社長的第五題：服務商的領取頁面寫著「先連錢包、再按授權」。按下去，到底同意了什麼？</p>
+    </div>
+    <p class="ae-tip"><b>讀完這一幕你能做什麼：</b>錢包跳出授權或簽名請求時，你看得出它要的範圍：哪一種代幣、給哪個地址、最多多少；看不清楚就不按。</p>
+    <p class="ae-tip ae-mt"><b>所以對我有什麼差別：</b>第 1 站說「只知道地址的人，動不了這個帳戶」（{% include ai-learn/chref.html module=st1 slug="keys" anchor="decode" label="第 1 站第三幕" %}），這句仍然成立。可是<b>你自己授權過的地址</b>，不需要你的私鑰，就能在你同意的範圍內把代幣轉走。按一次「同意」，可能是同意了之後的很多筆。</p>
+    <div class="ae-prose ae-mt">
+      <p>{% include ai-learn/chref.html module=st1 slug="keys" anchor="signature" label="第 1 站第三幕" %}說過，按下確認就是用私鑰替「這一筆」簽名：收款地址和金額被改，簽名就驗不過。一般轉帳是這樣：你簽的就是眼前這一筆。</p>
+      <p><b>授權</b>（approve）不一樣。它也是你簽名送出的一筆交易，內容卻不是「轉給誰多少」，而是「讓某個地址<b>之後</b>可以從我的帳上代轉這種代幣，最多到這個數量」。第三幕的 ERC-20 規格就是這樣寫的：被授權的地址可以分好幾次轉，加起來到你同意的數量為止；你再授權一次，額度就改成新的數字。帳上也查得到它還剩多少額度可以轉。</p>
+    </div>
+    <div class="ae-dg" data-ae-chat style="margin:0">
+      <p class="ae-dg__title"><i class="bi bi-chat-dots" aria-hidden="true"></i>社長看了領取頁的提案</p>
+      <div class="ae-chat">
+        <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-badge" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">社長：</span>按授權又不是把私鑰交出去，對方<mark>沒有私鑰</mark>，怎麼可能轉得走？</div></div>
+        <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-circle" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">史旺姬：</span>它不需要私鑰。授權那一筆是我們自己簽的，代幣合約記下「這個地址可以代轉，最多幾枚」。之後它來轉，合約照<mark>我們先前的同意</mark>放行。</div></div>
+        <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-badge" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">社長：</span>那它能轉幾次？</div></div>
+        <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-circle" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">史旺姬：</span>幾次都行，加起來到<mark>同意的數量</mark>為止。而且我們不撤銷，它就一直有效。</div></div>
+      </div>
+      <div class="ae-steps-controls"><button type="button" class="ae-btn ae-btn--primary" data-chat-next>看下一句 →</button></div>
+      <div class="ae-verdict" data-chat-after><strong>揭曉：</strong>「只知道地址的人，動不了這個帳戶」仍然成立：動得了的，是你自己授權過的那個地址，而且只在你給的範圍內。所以按授權之前，要看的不是「它有沒有我的私鑰」，而是「我給了它多大的範圍」。</div>
+    </div>
+    <p class="ae-key"><small>只記一句</small>授權是讓另一個地址之後能代轉你的代幣，最多到你同意的數量；不撤銷就一直有效。</p>
+    <p class="ae-source">出處：<a href="https://eips.ethereum.org/EIPS/eip-20" target="_blank" rel="noopener">ERC-20: Token Standard</a>（頁首狀態 Final；approve：“Allows _spender to withdraw from your account multiple times, up to the _value amount. If this function is called again it overwrites the current allowance with _value.”；allowance：“Returns the amount which _spender is still allowed to withdraw from _owner.”）；ethereum.org〈<a href="https://ethereum.org/en/guides/how-to-revoke-token-access/" target="_blank" rel="noopener">How to revoke smart contract access to your crypto funds</a>〉（“There are no expiration dates on contract permissions.”；該指南列的查詢與撤銷工具僅作出處，不是推薦）（皆 2026-12-11 開啟原文核對）。簽名與私鑰見 Web3 知識庫〈<a href="{{ '/education/crypto/wiki/private-key-signature/' | relative_url }}">私鑰與簽名</a>〉。社長與史旺姬的對話為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="why-exists" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-question-circle" aria-hidden="true"></i>為什麼有它</span>
+      <h2>為什麼要有授權這種設計</h2>
+    </div>
+    <div class="ae-prose">
+      <p>聽起來很危險，那為什麼要有授權？因為很多事，要讓一份<a href="{{ '/education/crypto/wiki/smart-contract/' | relative_url }}">智能合約</a>自己來收你的代幣才辦得成。</p>
+      <p>假設社團之後寫一份合約：社員付 100 點社團點數，合約記下他換到一捲底片。合約要確定點數真的收到了，才能記下這筆兌換。以太坊官方文件寫，要把 ERC-20 代幣存進一份合約，用的就是這個組合：你先授權那份合約，再由合約自己把點數轉過去。授權加上代轉，合約收款和記帳就能在同一步完成。</p>
+      <p>NFT 也有類似的設計。ERC-721 規格寫，一枚 NFT 可以由持有的人轉，也可以由他授權過的地址轉；規格說這是替錢包、代售和拍賣這類服務準備的工具，讓它們能一次處理大量的 NFT。</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-yn" data-c="history"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>授權本身不是壞東西</h3><p>要讓合約收你的代幣、或請代售服務替你轉 NFT，就得先授權。這是規格裡正常的功能。</p></div></div>
+      <div class="ae-yn" data-c="key"><i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i><div><h3>問題在範圍和對象</h3><p>給了誰、給了多少、給了多久。對象的合約若有漏洞或後門，授權給它，風險就連到你的帳上。</p></div></div>
+    </div>
+    <p class="ae-key"><small>只記一句</small>授權是讓合約能收你代幣的正常設計；要小心的是給了誰、給了多大的範圍。</p>
+    <p class="ae-source">出處：ethereum.org〈<a href="https://ethereum.org/en/developers/docs/standards/tokens/erc-20/" target="_blank" rel="noopener">ERC-20 Token Standard</a>〉（“approve(..) &amp; transferFrom(..) pattern is used to deposit ERC-20 tokens to contracts instead.”）；<a href="https://eips.ethereum.org/EIPS/eip-721" target="_blank" rel="noopener">ERC-721: Non-Fungible Token Standard</a>（頁首狀態 Final；Transfer Mechanism 一節：轉移可由持有者、該枚的授權地址或持有者授權的代管者發起；“This provides a powerful set of tools for wallet, broker and auction applications to quickly use a large number of NFTs.”）；合約可能被留後門，見 ethereum.org〈<a href="https://ethereum.org/en/guides/how-to-revoke-token-access/" target="_blank" rel="noopener">How to revoke smart contract access to your crypto funds</a>〉（“Sometimes malicious developers build backdoors into smart contracts”；該指南列的查詢與撤銷工具僅作出處，不是推薦）（皆 2026-12-11 開啟原文核對）。合約寫錯也照跑，見知識庫〈<a href="{{ '/education/crypto/wiki/smart-contract-security/' | relative_url }}">智能合約寫好就自動執行，寫錯了會怎樣？</a>〉。點數換底片的合約為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="scope" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i>範圍</span>
+      <h2>範圍由小到大：這一筆、限額、不限額、整份合約</h2>
+    </div>
+    <div class="ae-prose">
+      <p>錢包跳出請求時，先認出它是哪一級。由小到大，常見的有四級：</p>
+    </div>
+    <ol class="ae-tl">
+      <li data-c="history"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">第一級</span><h3>只轉這一筆</h3><p><b>一般轉帳。</b>你簽的就是眼前這一筆：轉給誰、多少。送出之後，對方沒有任何代轉的權限。</p></div></li>
+      <li data-c="llm"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">第二級</span><h3>限額授權：最多 100 點</h3><p><b>能互換的代幣（ERC-20）。</b>對方之後可以分好幾次代轉，加起來最多 100 點。額度用完就停，你也可以改小或撤銷。</p></div></li>
+      <li data-c="skill"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">第三級</span><h3>不限額授權</h3><p><b>能互換的代幣（ERC-20）。</b>不設上限：這種代幣你有多少，對方就能轉多少。以太坊官方指南寫，很多網站會這樣要求，好讓你以後不必再授權、少付幾次手續費；可是你已經把幣從那個網站領回自己的錢包、不再用它了，它仍然能動用。</p></div></li>
+      <li data-c="key"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">第四級</span><h3>全部授權</h3><p><b>一枚一號的 NFT（ERC-721）。</b>把你在<b>某一份合約</b>裡的每一號，一次交給對方代管、代轉。以社展為例：你在紀念章合約裡有幾枚，它就能動幾枚。ERC-721 也可以只授權單獨一號，範圍小得多。</p></div></li>
+    </ol>
+    <div class="ae-prose ae-mt">
+      <p>第三級和第四級，都是範圍最大的那一種，只是管的東西不同：第三級是對<b>一種代幣</b>不設上限，第四級是對<b>一份合約</b>裡的每一號。哪一個對你更要緊，看你手上放的是什麼：放的多是能互換的代幣，第三級更要小心；放的是那份合約裡的 NFT，第四級更要小心。</p>
+    </div>
+    <figure class="ae-fig ae-mt">
+      <a class="portfolio-lightbox" data-gallery="ethereum-tokens-nft-approvals" data-type="image" href="{{ '/assets/img/diagrams/ethereum-tokens-nft/eth-approval-scope.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/diagrams/ethereum-tokens-nft/eth-approval-scope-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/diagrams/ethereum-tokens-nft/eth-approval-scope.svg' | relative_url }}" width="1040" height="528" loading="lazy" alt="按下同意的範圍，由小到大四級。第一級只轉這一筆：送出後對方沒有代轉權限。第二級限額授權，能互換的代幣：對方可分次代轉，最多 100 點。第三級不限額授權，能互換的代幣：這種代幣你有多少，對方就能轉多少，你不再用那個網站也一樣。第四級全部授權，一枚一號的 NFT：這份合約裡你的每一號，都交給對方代管代轉。底部寫著：範圍越大，越要確定對方是誰；授權沒有到期日，撤銷前一直有效；ERC-721 也可以只授權單獨一號。">
+        </picture>
+      </a>
+      <figcaption>圖：同樣是按「同意」，對方之後能動的範圍差很多；第三級對一種代幣、第四級對一份合約，都是範圍最大的授權。依 ERC-20、ERC-721 規格原文與以太坊官方〈撤銷授權〉指南整理（2026-12-11 查），數字為教材示意。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <div class="ae-prose ae-mt">
+      <p>還有兩件事，看圖時一起記：</p>
+    </div>
+    <ul class="ae-iconlist">
+      <li data-c="skill"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span><b>授權沒有到期日。</b>以太坊官方指南寫，授權給出去之後，好幾年後都還能用，直到你撤銷。</span></li>
+      <li data-c="skill"><i class="bi bi-plug" aria-hidden="true"></i><span><b>斷開錢包連線，不等於撤銷授權。</b>網頁上按「中斷連線」，只是那個網頁不再讀你的錢包；你給過的授權還在，對方照樣能用。</span></li>
+    </ul>
+    <div class="ae-prose ae-mt">
+      <p>把一般轉帳和授權並排，差別一眼就看得出來：</p>
+    </div>
+    <div class="ae-datatable-wrap">
+      <table class="ae-datatable ae-datatable--text">
+        <caption class="visually-hidden">一般轉帳與授權的對照：誰簽、能動多少、有沒有到期、能不能收回</caption>
+        <thead><tr><th scope="col">比什麼</th><th scope="col">一般轉帳（第一級）</th><th scope="col">授權（第二到四級）</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">誰簽</th><td>你簽，只簽眼前這一筆</td><td>你簽一次；之後每一次代轉，由對方自己送出，不用再問你</td></tr>
+          <tr><th scope="row">能動多少</th><td>這一筆寫明的數量</td><td>你給的範圍內：限額就到額度為止，不限額或全部授權就是全部</td></tr>
+          <tr><th scope="row">有沒有到期</th><td>送出就結束</td><td>沒有到期日，撤銷前一直有效</td></tr>
+          <tr><th scope="row">能不能收回</th><td>帳上記下就撤不回</td><td>可以撤銷，要付手續費；撤銷前被轉走的追不回</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="edu-table-hint">表格可以左右滑動。</p>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：這是第幾級？</div>
+      <details class="ae-reveal"><summary>「允許這個地址動用你的攝影社點數，數量：不限」</summary><div><b>第三級，不限額授權。</b>你有多少點數，它就能轉多少，而且沒有到期日。官方指南建議只授權你需要的數量；有些錢包讓你自己把數量改小。</div></details>
+      <details class="ae-reveal"><summary>「允許這個地址管理你在攝影社紀念章合約裡的所有收藏」</summary><div><b>第四級，全部授權。</b>那份合約裡你的每一號紀念章，它都能代轉。領一枚紀念章，用不到這麼大的範圍。</div></details>
+      <details class="ae-reveal"><summary>「轉 30 點給社團帳戶」，畫面上只有收款地址和數量</summary><div><b>第一級，只轉這一筆。</b>送出之後，社團帳戶沒有代轉你點數的權限。還是要看清楚收款地址和數量。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>先認出是哪一級：這一筆、限額、不限額、整份合約；範圍越大，越要確定對方是誰。</p>
+    <p class="ae-source">出處：ethereum.org〈<a href="https://ethereum.org/en/guides/how-to-revoke-token-access/" target="_blank" rel="noopener">How to revoke smart contract access to your crypto funds</a>〉（“such platforms ask the user for permission to spend an unlimited number of tokens in an attempt to save small amounts of gas in the future, but this comes with increased risk.”；“they can spend all those tokens even if you have withdrawn your funds from their platform into your wallet”；“The only protections are to refrain from using untested new projects, only approve what you need, or regularly revoke access.”；常見問答：中斷錢包連線不等於移除授權、授權沒有到期日、“even years after they're granted”、有些錢包可手動限制授權數量）；<a href="https://eips.ethereum.org/EIPS/eip-20" target="_blank" rel="noopener">ERC-20</a>（approve 可分次提領到額度為止）；<a href="https://eips.ethereum.org/EIPS/eip-721" target="_blank" rel="noopener">ERC-721</a>（setApprovalForAll：“Enable or disable approval for a third party ("operator") to manage all of `msg.sender`'s assets”；ApprovalForAll 事件：“The operator can manage all NFTs of the owner.”；approve 為單一一號授權）（皆 2026-12-11 開啟原文核對）。該指南另列有查詢與撤銷授權的工具，僅作出處，不是推薦，本站不列名稱。「轉帳 vs 授權」對照表依本幕各段所引原文整理（撤銷要付手續費、交易撤不回，見下面〈撤銷〉一段的出處）。100 點、30 點與請求文字為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="sign-trap" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-pen" aria-hidden="true"></i>簽名陷阱</span>
+      <h2>簽一則訊息，也可能就是一張授權</h2>
+    </div>
+    <div class="ae-prose">
+      <p>上一段的授權，都是要付手續費的交易，錢包至少會跳出交易確認。還有一種更不容易察覺的：網頁請你的錢包「簽一則訊息」，不必付手續費，畫面看起來像登入或簽到。</p>
+      <p>以太坊官方的防詐說明寫，很多代幣支援用<b>簽一則訊息</b>來給授權：不必送交易，拿到這則簽名的人，就能用它轉走你那種代幣；這種簽名還可以設成實際上不會過期。因為簽名不花錢、看起來只是一段文字，很容易沒多想就按下去。</p>
+      <p>簽名不會洩漏你的私鑰，冒用也一樣冒用不了（{% include ai-learn/chref.html module=st2 slug="signature" anchor="two-jobs" label="第 2 站第二幕" %}）。問題出在<b>這個簽名是你自己簽的</b>：官方的安全說明寫，網路保護不了你自己同意的壞交易，你簽了，以太坊就忠實照辦。</p>
+    </div>
+    <p class="ae-tip ae-tip--warn"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><span><b>看到這些字眼，就當成授權看：</b>「簽名領取」「簽名驗證」「簽名登入」這類請求，內容裡只要寫了某種代幣、一個數量，或誰可以動用，就把它當成授權，照上一段的四級判斷範圍。看不懂內容就不簽。</span></p>
+    <div class="ae-prose ae-mt">
+      <p>簽名也可能是授權，所以簽之前先看內容有沒有寫：哪種代幣、多少數量、誰能動用。</p>
+    </div>
+    <details class="ae-reveal ae-mt"><summary>往深一層：還有一種只對一筆有效的簽名</summary><div>
+      <p>對照一下：知識庫的〈<a href="{{ '/education/crypto/wiki/eip-3009/' | relative_url }}">EIP-3009</a>〉講的是另一種簽名，一張寫死收款人、金額和期限、只能兌現一次的電子字條。同樣是簽名，那一種只對一筆有效；這一段說的，是讓對方之後能動用你代幣的授權。簽之前，要分得出是哪一種。身分核准和付款授權的分別，見〈<a href="{{ '/education/crypto/wiki/identity-and-authorization/' | relative_url }}">身分與授權</a>〉。</p>
+    </div></details>
+    <p class="ae-key"><small>只記一句</small>有些簽名本身就是授權；把每一個簽名請求，都當成付款一樣看。</p>
+    <p class="ae-source">出處：ethereum.org〈<a href="https://ethereum.org/en/security/scams/" target="_blank" rel="noopener">How to spot crypto scams</a>〉Permit phishing 一段（“Many tokens support permits: signed messages that give an app permission to spend your tokens without a blockchain transaction.”；“Anyone holding your permit signature can use it to move those tokens, and it can be set to never really expire.”；“Treat any "sign to claim", "sign to verify" or "sign to log in" request that names a token, an amount or who may spend it as an approval. Treat every signature request as seriously as a payment.”）；ethereum.org〈<a href="https://ethereum.org/en/security/" target="_blank" rel="noopener">Why security matters</a>〉（“the network can't protect you from approving a bad transaction. If you sign it, Ethereum will faithfully carry it out.”）；這類簽名授權的規格是 <a href="https://eips.ethereum.org/EIPS/eip-2612" target="_blank" rel="noopener">ERC-2612: Permit Extension for EIP-20 Signed Approvals</a>（頁首狀態 Final；以簽名修改授權額度，期限可設成實際上不會到期）（皆 2026-12-11 開啟原文核對）。</p>
+  </div>
+</section>
+
+<section id="bait" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-gift" aria-hidden="true"></i>陌生空投</span>
+      <h2>錢包裡冒出一枚陌生 NFT：是禮物，還是誘餌</h2>
+    </div>
+    <div class="ae-prose">
+      <p>回到同好那張截圖。他就是{% include ai-learn/chref.html module=st2 slug="change" label="第 2 站第四幕" %}那位同好，這次他也有以太坊的錢包。以太坊官方的防詐說明，正好有一段在講這種情況：詐騙的人把免費的代幣或 NFT 一次送進成千上萬個錢包（免費送進你錢包的代幣，常叫<b>空投</b>），名字或說明裡寫著一個網址，說可以去那裡領獎或賣掉；那個網站會請你連錢包，再按一筆授權或簽一則訊息。</p>
+    </div>
+    <div class="ae-dg" data-ae-chat style="margin:0">
+      <p class="ae-dg__title"><i class="bi bi-chat-dots" aria-hidden="true"></i>國外同好傳來的訊息</p>
+      <div class="ae-chat">
+        <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-fill" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">同好：</span>我錢包裡多了一枚 NFT，名字寫「<mark>恭喜得獎，點這裡領取</mark>」，後面還有一個網址。我什麼都沒買，這是真的嗎？</div></div>
+        <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-circle" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">史旺姬：</span>先別點。誰都能把東西送進你的地址，送進來<mark>不需要你同意</mark>。沒預期收到的代幣，官方說明寫常常是誘餌。</div></div>
+        <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-fill" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">同好：</span>可是它在我錢包裡，又不會怎樣。我只是去那個網站看看。</div></div>
+        <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-circle" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">史旺姬：</span>官方的建議是不理它；危險在那個網站。它會請你連錢包，再跳出授權或<mark>簽名</mark>，常常偽裝成「登入」或「領取」。一次跳好幾個請求，或要動你沒打算用的代幣，就直接關掉。</div></div>
+        <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-fill" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">同好：</span>那我要不要找客服問一下？</div></div>
+        <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-circle" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">史旺姬：</span>以太坊<mark>沒有客服</mark>。自稱以太坊客服主動找你的，官方說明寫一律是詐騙。</div></div>
+      </div>
+      <div class="ae-steps-controls"><button type="button" class="ae-btn ae-btn--primary" data-chat-next>看下一句 →</button></div>
+      <div class="ae-verdict" data-chat-after><strong>揭曉：</strong>不點名字裡的網址、不連錢包、不簽名。官方說明寫，假的領取、鑄造（新發一枚給你）、空投網站，幾下就能把錢包清空。沒預期收到的東西，當作沒看到就好。</div>
+    </div>
+    <p class="ae-tip ae-mt"><b>回到社展：</b>這也是檢查表要寫清楚的原因。社團的領取頁要公告在社團固定的地方，社員只從那裡進去；群組裡、私訊裡、錢包裡冒出來的「加碼領取」連結，一律不點。假投資詐騙的固定劇本，見{% include ai-learn/chref.html module=st1 slug="judge" anchor="scams" label="第 1 站第五幕" %}。</p>
+    <p class="ae-key"><small>只記一句</small>錢包裡冒出沒預期的代幣，常是誘餌：不點它名字裡的網址、不連錢包、不簽名。</p>
+    <p class="ae-source">出處：ethereum.org〈<a href="https://ethereum.org/en/security/scams/" target="_blank" rel="noopener">How to spot crypto scams</a>〉（Airdrop bait：“Unknown tokens or NFTs in your wallet are often bait for a scam website.”、“Your signature doesn't reveal your private key, but it can give the scammer permission to move your tokens, or send your funds straight to them. Ignore tokens you didn't expect, and never visit links found in token names.”；Wallet drainers：“Fake mint, claim and airdrop sites can empty a wallet with a few clicks.”、“If a site asks for several approvals at once, or for permission to move tokens you weren't planning to use, close it.”；“Ethereum has no support team and no customer service.”）（2026-12-11 開啟原文核對）；詐騙警訊亦見 Web3 知識庫〈<a href="{{ '/education/crypto/wiki/age-limits-and-scams/' | relative_url }}">「保證獲利」的邀請怎麼判斷？</a>〉。同好的截圖與對話為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="revoke" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>撤銷</span>
+      <h2>授權可以撤銷，但追不回已經轉走的</h2>
+    </div>
+    <div class="ae-prose">
+      <p>給出去的授權可以收回，這叫<b>撤銷授權</b>。撤銷本身也是一筆交易：錢包會跳出確認，要付手續費才會生效（手續費怎麼算，見{% include ai-learn/chref.html module=mod slug="gas" anchor="formula" label="第二幕" %}）。以太坊官方有一份撤銷授權的指南，列了一些可以查「我授權過誰」的工具；本站只講怎麼判斷，不教操作，也不列工具名稱。</p>
+      <p>知道有這條路就好：那份指南寫，有一些網站能讓你查看連到自己地址的合約授權，並把它撤銷。也有些錢包讓你在授權時自己把數量改小；你的錢包能做什麼，指南建議直接問錢包的提供者。</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-yn" data-c="history"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>撤銷做得到的</h3><p>讓對方從此不能再用那份授權代轉。官方指南寫，撤銷不會讓你損失資產，你放在其他服務裡的資產和收益也照舊；下次要用那個服務時，再重新授權就好。</p></div></div>
+      <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>撤銷做不到的</h3><p>把撤銷之前已經被轉走的代幣拿回來。帳上記下的轉帳撤不回，官方說明也寫，沒有人能逆轉區塊鏈上的交易；自稱能幫你追回、先收一筆費用的，是另一種詐騙。</p></div></div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>所以官方指南建議：不用沒經過時間考驗的新項目、只授權你需要的數量、定期撤銷用不到的授權。史旺姬據此替檢查表的第五題寫了：</p>
+    </div>
+    <ol class="ae-numlist">
+      <li><span><b>領取頁只要求領取用得到的授權。</b>領一枚紀念章，是社員收到東西，用不到動社員代幣的權限；頁面若跳出授權，尤其是不限額或「整份合約」的全部授權，就不合格。</span></li>
+      <li><span><b>公告合約地址和領取頁網址。</b>放在社團固定的地方，社員只從那裡進去，對照第三幕說的合約地址。</span></li>
+      <li><span><b>提醒社員：簽名也要看。</b>寫了代幣、數量或誰能動用的簽名請求，就是授權；看不懂就不簽，領完用不到的授權可以撤銷。</span></li>
+    </ol>
+    <p class="ae-key"><small>只記一句</small>撤銷授權要付手續費；撤銷擋得住之後，追不回之前。</p>
+    <p class="ae-source">出處：ethereum.org〈<a href="https://ethereum.org/en/guides/how-to-revoke-token-access/" target="_blank" rel="noopener">How to revoke smart contract access to your crypto funds</a>〉（“You will have to pay the fee for the cancellation to be successful.”；“Revoking token access should never result in a loss of funds”；撤銷不影響你放在其他服務裡的資產和收益；“Several websites let you view and revoke smart contracts connected to your address.”；“Some wallets allow you to manually restrict the amount of tokens being approved to limit your risk. Check with your wallet provider for more information.”；“withdraw them into their wallets with no recovery option left for you”；三條保護同上一段）；ethereum.org〈<a href="https://ethereum.org/en/security/scams/" target="_blank" rel="noopener">How to spot crypto scams</a>〉（“No one can reverse a blockchain transaction.”、提防收費追回的詐騙）（皆 2026-12-11 開啟原文核對）。該指南列的查詢與撤銷工具僅作出處，不是推薦，本站不列名稱。檢查表三條為本教材整理，社展情境虛構。</p>
+  </div>
+</section>
+
+<section id="quiz5" class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="B">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗 5／6：第五幕</span></div>
+      <p class="ae-quiz__q">社員小林在群組看到一個「社展紀念章加碼領取」頁面，連了錢包之後跳出請求：「允許這個地址管理你在攝影社紀念章合約裡的所有收藏」。社長從沒公告過這個頁面。小林該怎麼判斷？</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>這是領取前的例行確認，只是證明他持有紀念章，跟轉出無關，按下去沒關係</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>這是把那份合約裡他的每一號，都交給對方代管代轉；頁面不是社團公告的，就不按</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>對方沒有他的私鑰，替他簽不了名，就動不了他任何一枚紀念章，按了也安全</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>先按再說，之後覺得不對，撤銷授權就能把被轉走的紀念章全部要回來</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> B。「管理你在某份合約裡的所有收藏」是全部授權，和不限額授權同屬範圍最大的一種：對方之後能代轉那份合約裡他的每一號紀念章，沒有到期日。來路不明的頁面，就不按。
+        <ul class="ae-quiz__why">
+          <li><b>A</b>：錯。這不是例行確認，是一張範圍很大的授權；而且這種授權本身也是一筆要付手續費的交易。</li>
+          <li><b>C</b>：錯。授權過的地址不需要他的私鑰，就能在授權範圍內代轉。</li>
+          <li><b>D</b>：錯。撤銷要付手續費，也只擋得住之後；撤銷前已經被轉走的，追不回來。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>B。那是全部授權：對方之後能代轉那份合約裡他的每一號，不需要私鑰（C 錯），也不是例行確認（A 錯）；撤銷前被轉走的追不回（D 錯）。</div></details>
+      <p class="ae-quiz__hint">自學計分：先選定再看解答；答錯的話，回到上面的 <a href="#not-one-transfer" style="color:var(--ae-tip)">「之後的很多筆」</a>、<a href="#scope" style="color:var(--ae-tip)">「範圍由小到大」</a> 或 <a href="#revoke" style="color:var(--ae-tip)">「撤銷」</a> 重看一次。</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,236 @@
+---
+og_image: /assets/img/web3-learn/ethereum-tokens-nft/c2-og.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: "AI 生成插畫：夜裡一座像加油機的藍色光柱，把發光的藍色液體注入半空中裝著齒輪的透明機體，大部分化成金色火花往天上飄散，一小縷流進戴白色笑臉大帽的老師手上的小玻璃罐；實習生史旺姬拿著一長條收據，抬頭對照飛散的火花。"
+layout: ai-learn-chapter
+title: 手續費：在以太坊上做事，按用掉的工作量付錢
+seo_title: 以太坊手續費怎麼算？Gas、基本費、小費一次看懂｜以太坊、代幣與 NFT 第二幕
+description: 以太坊的手續費怎麼算？用掉多少單位的工作量，乘上基本費加小費；基本費燒掉、小費給驗證者。用一枚社展紀念章算給你看：為什麼領紀念章比轉帳貴、失敗了為什麼照扣、沒用完的不收，以及它跟比特幣的算法差在哪。
+keywords: 以太坊手續費,gas 是什麼,gas fee,gwei,基本費,小費,EIP-1559,驗證者,交易失敗手續費,零基礎,史旺基
+permalink: /education/crypto/learn/ethereum-tokens-nft/gas/
+nav_active: education
+use_ai_learn: true
+use_glightbox: true
+ai_module: ethereum-tokens-nft
+ai_chapter: gas
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: Web3 學習分享
+    url: /education/crypto/
+  - name: 以太坊、代幣與 NFT：帳上能跑程式之後，多了什麼、要小心什麼
+    url: /education/crypto/learn/ethereum-tokens-nft/
+  - name: 手續費：在以太坊上做事，按用掉的工作量付錢
+    url: /education/crypto/learn/ethereum-tokens-nft/gas/
+lead: 檢查表第二題。史旺姬翻到以太坊官方網站的手續費說明，發現「免費」指的是紀念章不收錢；請網路上每台電腦照算一遍的那份工夫，另外要付。第 1 站說過各條鏈的手續費算法不一樣，第 2 站算過比特幣的；這一幕算以太坊的。
+question: 提案寫「領取免費」。社員來領一枚紀念章，真的不用付錢嗎？領失敗了，錢會不會白付？
+hero_illus:
+  code: C2
+  src: /assets/img/web3-learn/ethereum-tokens-nft/c2.webp
+  width: 1536
+  height: 1024
+  alt: "AI 生成插畫：夜裡一座像加油機的藍色光柱，把發光的藍色液體注入半空中裝著齒輪的透明機體，大部分化成金色火花往天上飄散，一小縷流進戴白色笑臉大帽的老師手上的小玻璃罐；實習生史旺姬拿著一長條收據，抬頭對照飛散的火花。"
+  desc: 手續費一部分燒掉、一部分給驗證者
+outro: 第二幕到這裡：在以太坊上做事，按用掉的工作量付錢。紀念章和點數就是寫在合約裡的帳。下一幕看別人的錢包，憑什麼認得出你有幾枚，又怎麼分辨同名的假貨。
+takeaways:
+  - 以太坊手續費＝用掉的 gas ×（基本費＋小費）；gwei 是十億分之一枚以太幣。
+  - 基本費燒掉，小費給驗證者；以太坊現在不挖礦，由押上以太幣的驗證者記帳。
+  - 做的事越多越貴；沒用完的不收，收進區塊後才失敗的照樣扣。
+  - 網路越擠，基本費越高；「領取免費」通常不含手續費。
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "ethereum-tokens-nft" | first %}
+{% assign st1 = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
+{% assign st2 = site.data.ai_learn.modules | where: "slug", "bitcoin-and-cryptography" | first %}
+
+<section id="why-pay" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-receipt" aria-hidden="true"></i>為什麼要付</span>
+      <h2>「領取免費」免的是紀念章，不是手續費</h2>
+    </div>
+    <div class="ae-prose">
+      <p>檢查表第二題：「領取免費」是真的不用付錢嗎？</p>
+    </div>
+    <p class="ae-tip"><b>讀完這一幕你能做什麼：</b>看懂錢包確認畫面上的手續費估算，自己算出一筆示意交易付了多少、燒掉多少、給了誰。</p>
+    <p class="ae-tip ae-mt"><b>所以對我有什麼差別：</b>「領取免費」通常只是東西不收錢，送交易的手續費另計；交易被收進區塊後才失敗，手續費照樣扣，按確認前要看清楚；同一件事，網路擠的時候比較貴。</p>
+    <div class="ae-prose ae-mt">
+      <p>{% include ai-learn/chref.html module=mod slug="contract" anchor="as-written" label="第一幕" %}看過：社員送出「我要領」，網路上的電腦要各自照同一份程式算一遍。這份工夫不是白做的。以太坊官方文件寫，每一筆交易都要用到運算資源，這些資源就得有人付錢；要求付費，也讓想故意塞爆網路的人得先付出代價。付的是<b>以太幣</b>，叫<a href="{{ '/education/crypto/wiki/transaction-id/' | relative_url }}">手續費</a>，也就是請網路處理一筆交易指示的費用。</p>
+      <p>所以提案裡的「領取免費」，通常是說紀念章本身不收錢。送那筆「我要領」的交易，誰付手續費，要另外問。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>每台電腦都要照算一遍，這份工夫用以太幣付，就是手續費；東西免費不等於手續費免費。</p>
+    <p class="ae-source">出處：以太坊官方文件〈<a href="https://ethereum.org/en/developers/docs/gas/" target="_blank" rel="noopener">Ethereum gas and fees: technical overview</a>〉（“Since each Ethereum transaction requires computational resources to execute, those resources have to be paid for to ensure Ethereum is not vulnerable to spam”“Gas fees have to be paid in Ethereum's native currency, ether (ETH).”）、〈<a href="https://ethereum.org/en/developers/docs/intro-to-ethereum/" target="_blank" rel="noopener">Intro to Ethereum</a>〉（“These bounties also prevent malicious participants from intentionally clogging the network”），2026-12-11 開啟原文核對。領取免費的提案為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="formula" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-calculator" aria-hidden="true"></i>算式</span>
+      <h2>手續費＝用掉多少單位 ×（基本費＋小費）</h2>
+    </div>
+    <div class="ae-prose">
+      <p>{% include ai-learn/chref.html module=st1 slug="ledger" anchor="confirm" label="第 1 站第一幕" %}說過，手續費怎麼算，各條鏈不一樣。以太坊的算法分三塊：</p>
+    </div>
+    <ul class="ae-iconlist">
+      <li data-c="slate"><i class="bi bi-speedometer2" aria-hidden="true"></i><span><b>用掉多少單位。</b>以太坊把處理一筆交易花掉的工作量，用一種叫 <b>gas</b> 的單位來計算。官方文件寫，單純轉一筆以太幣要 21,000 單位。</span></li>
+      <li data-c="slate"><i class="bi bi-receipt" aria-hidden="true"></i><span><b>每單位多少錢。</b>每單位的價格分兩塊：<b>基本費</b>是網路自動訂出的單價，每一筆交易至少要付到這個單價才算有效（它怎麼隨擁擠程度調高調低，後面「網路越擠」那段講）；<b>小費</b>是付款的人另外加的，讓記帳的一方願意優先收這筆。以太坊上記帳的一方叫<b>驗證者</b>：先押上一筆以太幣當擔保、負責把交易收進區塊的人，下一段細講。</span></li>
+      <li data-c="slate"><i class="bi bi-calculator" aria-hidden="true"></i><span><b>用什麼單位寫價錢。</b>每單位的價格常用 <b>gwei</b> 來寫。gwei 是以太幣的小單位，十億分之一枚以太幣。</span></li>
+    </ul>
+    <p class="ae-copybox"><span class="ae-copybox__label">算式（示意）：單純轉一筆以太幣</span>手續費 ＝ 用掉的單位 ×（基本費 ＋ 小費）
+　　　＝ 21,000 ×（4 ＋ 1）gwei ＝ 105,000 gwei
+　　　＝ 0.000105 枚以太幣</p>
+    <figure class="ae-fig">
+      <a class="portfolio-lightbox" data-gallery="ethereum-tokens-nft-gas" data-type="image" href="{{ '/assets/img/diagrams/ethereum-tokens-nft/eth-gas-split.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/diagrams/ethereum-tokens-nft/eth-gas-split-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/diagrams/ethereum-tokens-nft/eth-gas-split.svg' | relative_url }}" width="1040" height="520" loading="lazy" alt="單純轉以太幣，用掉 21,000 單位，每單位基本費 4 gwei 加小費 1 gwei，手續費是 105,000 gwei，也就是 0.000105 枚以太幣。其中基本費那一塊 84,000 gwei 燒掉，誰都拿不到；小費那一塊 21,000 gwei 給把這筆交易收進區塊的驗證者。">
+        </picture>
+      </a>
+      <figcaption>圖：105,000 gwei 的手續費，五分之四燒掉、五分之一給驗證者。依以太坊官方文件〈Ethereum gas and fees〉的算法，自製示意圖，數字為教材示意。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <div class="ae-prose ae-mt">
+      <p>圖上把這筆手續費拆成兩塊：基本費那一塊「燒掉」，小費那一塊給「驗證者」。這兩個詞是以太坊和比特幣最不一樣的地方，下一段講。</p>
+      <p>關於 0.000105 枚這類數字：這份教材刻意不把以太幣換算成新台幣，這些數字只用來看比例：哪一塊大、哪一塊小、哪一件事比較費工。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>以太坊手續費＝用掉的單位 ×（基本費＋小費）；單純轉以太幣用 21,000 單位。</p>
+    <p class="ae-source">出處：以太坊官方文件〈<a href="https://ethereum.org/en/developers/docs/gas/" target="_blank" rel="noopener">Ethereum gas and fees: technical overview</a>〉（“Gas refers to the unit that measures the amount of computational effort required to execute specific operations on the Ethereum network.”“units of gas used * (base fee + priority fee)”“An ETH transfer requires 21,000 units of gas”“Each gwei is equal to one-billionth of an ETH”“The base fee is set by the protocol—you have to pay at least this amount for your transaction to be considered valid.”），2026-12-11 開啟原文核對；驗證者押上以太幣當擔保、把交易收進區塊，出處見下一段所引〈Intro to Ethereum〉。基本費 4 gwei、小費 1 gwei 為教材示意數字，以 Node.js 自行計算；官方文件與知識庫〈<a href="{{ '/education/crypto/wiki/transaction-id/' | relative_url }}">交易與交易編號</a>〉另有算例，數字不同、算法相同。</p>
+  </div>
+</section>
+
+<section id="burn-tip" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-signpost-split" aria-hidden="true"></i>錢去哪</span>
+      <h2>基本費燒掉，小費給驗證者</h2>
+    </div>
+    <div class="ae-prose">
+      <p>上一段那 105,000 gwei，分成兩條路：</p>
+      <p><b>基本費那一塊（84,000 gwei）燒掉。</b>「燒掉」的意思是：這筆以太幣從流通中拿掉，誰都拿不到，連記帳的一方也拿不到。對付款的你來說，燒掉的和給出去的一樣都是付出去的錢，帳單上沒有差別；差別只在這一塊沒有任何人收到。</p>
+      <p><b>小費那一塊（21,000 gwei）給驗證者。</b>驗證者是誰？第 2 站講比特幣時，記帳的是「挖礦的人」：誰先算出題目，誰寫下一頁（{% include ai-learn/chref.html module=st2 slug="mining" label="第 2 站第三幕" %}）。比特幣到現在仍是這樣。以太坊原本也挖礦，但從 2022 年 9 月 15 日起不再挖礦，改由<b>驗證者</b>記帳：他們先押上一筆以太幣當擔保，被輪到時提議新的區塊，其他驗證者負責檢查。小費就給把這筆交易收進區塊的那一位。</p>
+      <p>這套「基本費燒掉、另加小費」的算法，是 2021 年 8 月 5 日一次名為倫敦（London）的升級加進以太坊的。在那之前，手續費不分這兩塊。</p>
+    </div>
+    <p class="ae-tip ae-mt"><b>押上的以太幣是做什麼用的？</b>是擔保驗證者會照規則做事的保證金：守規矩有獎勵，不守規矩會被罰。這種「先押一筆、守約才拿得回來」的做法，知識庫〈<a href="{{ '/education/crypto/wiki/staking-bond/' | relative_url }}">保證金與質押</a>〉有完整說明。</p>
+    <p class="ae-key"><small>只記一句</small>基本費燒掉、誰都拿不到；小費給把交易收進區塊的驗證者。以太坊現在不挖礦，比特幣仍是挖礦。</p>
+    <p class="ae-source">出處：以太坊官方文件〈<a href="https://ethereum.org/en/developers/docs/gas/" target="_blank" rel="noopener">Ethereum gas and fees</a>〉（“When the block is created this base fee is ‘burned’, removing it from circulation.”“The validator receives the tip”）、〈<a href="https://ethereum.org/en/developers/docs/intro-to-ethereum/" target="_blank" rel="noopener">Intro to Ethereum</a>〉（“must stake ETH - the native currency in Ethereum - as collateral and run validator software. These ‘validators’ can then be randomly selected to propose blocks that other validators check”“There is a system of rewards and penalties that strongly incentivize participants to be honest”）、〈<a href="https://ethereum.org/en/roadmap/merge/" target="_blank" rel="noopener">The Merge</a>〉（“The Merge was executed on September 15, 2022.”“It eliminated the need for energy-intensive mining and instead enabled the network to be secured using staked ETH.”）、〈<a href="https://ethereum.org/en/ethereum-forks/" target="_blank" rel="noopener">Timeline of all Ethereum forks</a>〉（London：“Aug 5, 2021, 12:33:42 PM UTC”“The London upgrade introduced EIP-1559, which reformed the transaction fee market”“Before the London upgrade, fees were calculated without separating base and priority fees”）；基本費燒掉的原始規格見<a href="https://eips.ethereum.org/EIPS/eip-1559" target="_blank" rel="noopener">以太坊改進提案 EIP-1559</a>（頁首狀態 Final；“The base fee per gas is burned.”）。以上 2026-12-11 開啟原文核對；兩個日期換成台灣時間仍是同一天。</p>
+  </div>
+</section>
+
+<section id="more-work" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-speedometer2" aria-hidden="true"></i>三種情況</span>
+      <h2>做的事越多越貴；沒用完的不收，失敗了照扣</h2>
+    </div>
+    <div class="ae-prose">
+      <p>每一筆交易都要先設一個<b>上限</b>：這筆最多准用掉多少單位。官方文件的說法是，上限就是你願意為這筆交易用掉的最多單位，由送出交易的一方設定。為什麼要有上限？官方文件寫，這是為了避免程式不小心（或被故意）寫成沒完沒了地跑。算錢時看的是<b>實際用掉</b>多少。下面三種情況，基本費都是 4 gwei、小費 1 gwei：</p>
+    </div>
+    <div class="ae-dg ae-tabs ae-tabs--wide" data-ae-tabs>
+      <div role="tablist" aria-label="三種情況的手續費">
+        <button type="button" role="tab" id="etn-c2-tab-1" aria-controls="etn-c2-panel-1" aria-selected="true"><i class="bi bi-arrow-left-right" aria-hidden="true"></i>① 單純轉帳</button>
+        <button type="button" role="tab" id="etn-c2-tab-2" aria-controls="etn-c2-panel-2" aria-selected="false"><i class="bi bi-patch-check" aria-hidden="true"></i>② 領一枚紀念章</button>
+        <button type="button" role="tab" id="etn-c2-tab-3" aria-controls="etn-c2-panel-3" aria-selected="false"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i>③ 領到一半不夠用</button>
+      </div>
+      <div role="tabpanel" id="etn-c2-panel-1" aria-labelledby="etn-c2-tab-1"><div><h3>用掉 21,000 單位：0.000105 枚</h3><p>只是把以太幣從一個帳戶轉到另一個，用掉 21,000 單位。手續費 21,000 × 5 ＝ 105,000 gwei，也就是 0.000105 枚；燒掉 84,000 gwei，給驗證者 21,000 gwei。</p></div></div>
+      <div role="tabpanel" id="etn-c2-panel-2" aria-labelledby="etn-c2-tab-2" hidden><div><h3>上限 90,000、實際用 60,000：0.0003 枚</h3><p>領紀念章要請合約檢查四條規則，還要在帳上寫下「第 N 號歸誰」，做的事比轉帳多，用掉的單位也多。官方文件說，在帳上寫一筆新資料，是最花工作量的動作之一。假設上限設 90,000、實際用掉 60,000：手續費 60,000 × 5 ＝ 300,000 gwei，也就是 0.0003 枚。<b>沒用到的 30,000 單位不收。</b></p></div></div>
+      <div role="tabpanel" id="etn-c2-panel-3" aria-labelledby="etn-c2-tab-3" hidden><div><h3>上限 40,000 全部用完：0.0002 枚照扣</h3><p>上限設得太低，只有 40,000。合約跑到一半單位就用光了：紀念章沒領到，這筆做到一半的改動全部退回，帳上什麼都沒變。可是<b>那 40,000 單位的工作量已經做了，照樣要付</b>：40,000 × 5 ＝ 200,000 gwei，也就是 0.0002 枚。</p></div></div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>還記得{% include ai-learn/chref.html module=mod slug="contract" anchor="as-written" label="第一幕" %}「有一條規則不符合，就整筆退回」嗎？那種情況也一樣：官方文件寫，交易不論成功還是失敗，手續費都要付。退回的是紀念章的紀錄，不是手續費。</p>
+    </div>
+    <p class="ae-tip ae-mt"><b>一個例外：</b>上限連單純轉帳要的 21,000 單位都不到，這筆會在收進區塊之前就被拒絕，不扣任何單位。所以「失敗照扣」說的是：已經收進區塊、開始做了才失敗的那種。</p>
+    <p class="ae-key"><small>只記一句</small>按實際用掉的單位收費：做的事越多越貴，沒用完的不收，收進區塊後才失敗的照樣扣。</p>
+    <p class="ae-source">出處：以太坊官方文件〈<a href="https://ethereum.org/en/developers/docs/gas/" target="_blank" rel="noopener">Ethereum gas and fees</a>〉（“The fee is paid regardless of whether a transaction succeeds or fails.”“The gas limit refers to the maximum amount of gas you are willing to consume on a transaction.”“each transaction is required to set a limit to how many computational steps of code execution it can use”“any gas not used in a transaction is returned to the user”“More complicated transactions involving smart contracts require more computational work”“if a transaction runs out of gas during execution…the EVM will revert any changes, but all the gas provided will still be consumed for the work performed”“if you specify too little gas, for example, a gas limit of 20,000 for a simple ETH transfer…It will be rejected before being included in a block, and no gas will be consumed”；圖 1 說明 “Writing a new slot costs 22,100 gas, far more than anything else here.”），2026-12-11 開啟原文核對。60,000、90,000、40,000 單位與領取情境為教材示意，以 Node.js 自行計算；真正領一枚要用多少，看那份合約怎麼寫。</p>
+  </div>
+</section>
+
+<section id="busy" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-people-fill" aria-hidden="true"></i>擠的時候</span>
+      <h2>網路越擠，基本費越高</h2>
+    </div>
+    <div class="ae-prose">
+      <p>基本費不是固定的。每個區塊有一個目標容量：上一個區塊裝得比目標滿，下一個區塊的基本費就自動調高；比目標空，就調低。想讓自己的交易早一點被收進去，可以多給一點小費：官方文件寫，小費給得高，比較有機會擠進下一個區塊。</p>
+      <p>這也是{% include ai-learn/chref.html module=st1 slug="coins" anchor="web3" label="第 1 站第二幕" %}提過的那句話的由來：以太坊官方網站自己也列了，手續費對很多人來說太貴。熱門的時候，大家搶同一個區塊的位子，價錢就上去了。</p>
+    </div>
+    <div class="ae-widget ae-mt" data-ae-sort>
+      <div class="ae-widget__label"><i class="bi bi-controller" aria-hidden="true"></i>分分看</div>
+      <h3>社員對「領取免費」的四種說法，哪些對？</h3>
+      <div class="ae-sort__items">
+        <div class="ae-sort__item" data-answer="no"><strong>「領取免費，就是完全不用付任何錢。」</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="yes" aria-pressed="false">對</button><button type="button" class="ae-btn" data-pick="no" aria-pressed="false">不對</button></div><p class="ae-sort__feedback" hidden><b></b> 免費的通常是紀念章本身。送「我要領」那筆交易的手續費另計，要問清楚由誰付。</p></div>
+        <div class="ae-sort__item" data-answer="no"><strong>「交易被收進區塊後失敗了，手續費會全部退回。」</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="yes" aria-pressed="false">對</button><button type="button" class="ae-btn" data-pick="no" aria-pressed="false">不對</button></div><p class="ae-sort__feedback" hidden><b></b> 回想上面的第三種情況：退回的是做到一半的改動，手續費照扣；只有收進區塊前就被拒的那種例外。</p></div>
+        <div class="ae-sort__item" data-answer="yes"><strong>「同一件事，網路擠的時候手續費比較高。」</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="yes" aria-pressed="false">對</button><button type="button" class="ae-btn" data-pick="no" aria-pressed="false">不對</button></div><p class="ae-sort__feedback" hidden><b></b> 用掉的單位一樣，可是區塊越滿，基本費越高；想早點被收進去，小費也得多給。</p></div>
+        <div class="ae-sort__item" data-answer="no"><strong>「手續費是照領到的東西值多少錢抽成。」</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="yes" aria-pressed="false">對</button><button type="button" class="ae-btn" data-pick="no" aria-pressed="false">不對</button></div><p class="ae-sort__feedback" hidden><b></b> 算式裡只有用掉的單位、基本費和小費，沒有「東西值多少」這一項。紀念章值不值錢，跟手續費無關。</p></div>
+      </div>
+    </div>
+    <p class="ae-key"><small>只記一句</small>上一個區塊越滿，下一個的基本費越高；小費多給，比較有機會早點被收進去。</p>
+    <p class="ae-source">出處：<a href="https://eips.ethereum.org/EIPS/eip-1559" target="_blank" rel="noopener">以太坊改進提案 EIP-1559</a>（頁首狀態 Final；“The algorithm results in the base fee per gas increasing when blocks are above the gas target, and decreasing when blocks are below the gas target.”）；以太坊官方文件〈<a href="https://ethereum.org/en/developers/docs/gas/" target="_blank" rel="noopener">Ethereum gas and fees</a>〉〈Why can gas fees get so high?〉（“If there's too much demand, users must offer higher tip amounts to try and outbid other users' transactions. A higher tip can make it more likely that your transaction will get into the next block.”），2026-12-11 開啟原文核對；手續費太貴見第 1 站第二幕所引的 ethereum.org〈What is Web3〉。四種說法為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="vs-bitcoin" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-arrow-left-right" aria-hidden="true"></i>跟比特幣比</span>
+      <h2>以太坊和比特幣的手續費，差在哪</h2>
+    </div>
+    <div class="ae-prose">
+      <p>{% include ai-learn/chref.html module=st2 slug="change" anchor="fee" label="第 2 站第四幕" %}最後提醒過：比特幣的算法不能直接套到以太坊上。現在兩邊都算過了，放在一起比：</p>
+    </div>
+    <div class="ae-datatable-wrap">
+      <table class="ae-datatable ae-datatable--text">
+        <thead><tr><th scope="col">比什麼</th><th scope="col">比特幣</th><th scope="col">以太坊</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">怎麼算</th><td>交出去的，減掉寫明去處的，差額就是手續費</td><td>用掉的單位 ×（基本費＋小費）</td></tr>
+          <tr><th scope="row">高低看什麼</th><td>交易的資料有多大、網路擠不擠</td><td>做的事用掉多少單位、網路擠不擠</td></tr>
+          <tr><th scope="row">付給誰</th><td>全部歸把交易收進區塊的挖礦的人</td><td>基本費燒掉；小費給把交易收進區塊的驗證者</td></tr>
+          <tr><th scope="row">兩邊一樣的地方</th><td colspan="2">都跟轉多少枚無關；錢包通常會先替你估一個數字，送出前看得到</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="edu-table-hint">表格可以左右滑動。</p>
+    <p class="ae-key"><small>只記一句</small>比特幣看資料大小、整筆歸挖礦的人；以太坊看用掉的工作量、基本費燒掉、小費給驗證者。</p>
+    <p class="ae-source">出處：比特幣一欄見第 2 站第四幕（依比特幣的原始論文、開發者指南與 Bitcoin.org 常見問答查核）；以太坊一欄見本幕前幾段所引以太坊官方文件〈<a href="https://ethereum.org/en/developers/docs/gas/" target="_blank" rel="noopener">Ethereum gas and fees</a>〉，其中錢包估價一句為 “most wallet providers will automatically set a recommended transaction fee (base fee + recommended priority fee)”，2026-12-11 開啟原文核對。「跟轉多少枚無關」是從兩邊的算式自行比對：算式裡都沒有轉帳金額這一項。</p>
+  </div>
+</section>
+
+<section id="layer2" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-stack" aria-hidden="true"></i>嫌貴的另一條路</span>
+      <h2>第二層：很多筆一起送，分攤手續費</h2>
+    </div>
+    <p class="ae-tip"><b>聽過「第二層」嗎？</b>嫌以太坊手續費貴，另一條路是疊在以太坊上面的<a href="{{ '/education/crypto/wiki/l1-l2-private-chains/' | relative_url }}">第二層</a>：在自己那邊處理很多筆交易，再把這一批合成一筆送回以太坊，以太坊那一段的手續費由這一批人分攤。它也有自己要信任的地方，而且以太坊官網提醒，許多第二層還很年輕、帶實驗性質。社團這次不必用到它，知道有這條路就好。</p>
+    <p class="ae-key"><small>只記一句</small>第二層把很多筆打包送回以太坊、分攤手續費，但它也有自己要信任的地方。</p>
+    <p class="ae-source">出處：<a href="{{ '/education/crypto/wiki/l1-l2-private-chains/' | relative_url }}">Web3 知識庫〈第一層、第二層與私有鏈〉</a>（依以太坊官方網站〈Layer 2〉查核）。社團要不要用第二層為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="quiz2" class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="A">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗 2／6：第二幕</span></div>
+      <p class="ae-quiz__q">社員阿凱領紀念章時，上限設 80,000 單位，實際用掉 48,000 單位；當時基本費 6 gwei，他給小費 1 gwei。他一共付了多少手續費？</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>336,000 gwei（0.000336 枚），其中 288,000 gwei 燒掉</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>560,000 gwei，因為照上限 80,000 單位收</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>288,000 gwei：小費由驗證者自己吸收，不算在阿凱付的錢裡</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>0，因為紀念章是免費領取的</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> A。48,000 ×（6＋1）＝ 336,000 gwei，也就是 0.000336 枚。其中基本費 48,000 × 6 ＝ 288,000 gwei 燒掉，小費 48,000 gwei 給驗證者。
+        <ul class="ae-quiz__why">
+          <li><b>B</b>：80,000 是上限，不是用量。照實際用掉的 48,000 單位收，沒用完的不收。</li>
+          <li><b>C</b>：小費也是付款的人付的，付出去之後給驗證者，所以要加進總額。</li>
+          <li><b>D</b>：免費的是紀念章，送交易的手續費另計。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>A。48,000 ×（6＋1）＝ 336,000 gwei（0.000336 枚），其中基本費 288,000 gwei 燒掉、小費 48,000 gwei 給驗證者。照實際用量收，不照上限。</div></details>
+      <p class="ae-quiz__hint">自學計分：先選定再看解答；答錯的話，回到上面的 <a href="#more-work" style="color:var(--ae-tip)">「三種情況」</a>、<a href="#burn-tip" style="color:var(--ae-tip)">「錢去哪」</a> 或 <a href="#why-pay" style="color:var(--ae-tip)">「為什麼要付」</a> 重看一次。</p>
+    </div>
+  </div>
+</section>

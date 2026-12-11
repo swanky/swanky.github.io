@@ -1,0 +1,248 @@
+---
+og_image: /assets/img/web3-learn/ethereum-tokens-nft/c3-og.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: "AI 生成插畫：兩座外觀一模一樣、由金色圓片疊成的高塔並排站著，左塔底座接著一條青色軌道、右塔接著一條洋紅色軌道，各自通往不同方向；實習生史旺姬單膝跪地拿放大鏡比對底座刻紋，戴白色笑臉大帽的老師站在她身後伸手指向雙塔。"
+layout: ai-learn-chapter
+title: 代幣標準：錢包怎麼認得一枚代幣
+seo_title: ERC-20、ERC-721 是什麼？錢包怎麼認代幣、同名代幣怎麼分｜以太坊、代幣與 NFT 第三幕
+description: 代幣其實是一份智能合約裡的帳；大家照同一份規格寫，錢包才查得到你有幾枚。看懂能互換的 ERC-20 和一枚一號的 ERC-721 差在哪、小數位數怎麼換算，以及同名的代幣為什麼要看哪條鏈上的哪個合約地址。
+keywords: ERC-20 是什麼,ERC-721 是什麼,代幣標準,EIP,ERC,合約地址,小數位數,decimals,假代幣,同名代幣,ERC-1155,零基礎,史旺基
+permalink: /education/crypto/learn/ethereum-tokens-nft/standards/
+nav_active: education
+use_ai_learn: true
+use_glightbox: true
+ai_module: ethereum-tokens-nft
+ai_chapter: standards
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: Web3 學習分享
+    url: /education/crypto/
+  - name: 以太坊、代幣與 NFT：帳上能跑程式之後，多了什麼、要小心什麼
+    url: /education/crypto/learn/ethereum-tokens-nft/
+  - name: 代幣標準：錢包怎麼認得一枚代幣
+    url: /education/crypto/learn/ethereum-tokens-nft/standards/
+lead: 檢查表第三題。第 1 站分過：點數能互換、紀念章一枚一號。史旺姬想知道的是更實際的事：社員的錢包又不是服務商做的，憑什麼查得到社團發的點數？群組裡要是冒出一個同名的「攝影社點數」，又怎麼分？
+question: 紀念章和社團點數放上帳之後，別人的錢包怎麼知道你有幾枚？有人發一個同名的「攝影社點數」怎麼辦？
+hero_illus:
+  code: C3
+  src: /assets/img/web3-learn/ethereum-tokens-nft/c3.webp
+  width: 1536
+  height: 1024
+  alt: "AI 生成插畫：兩座外觀一模一樣、由金色圓片疊成的高塔並排站著，左塔底座接著一條青色軌道、右塔接著一條洋紅色軌道，各自通往不同方向；實習生史旺姬單膝跪地拿放大鏡比對底座刻紋，戴白色笑臉大帽的老師站在她身後伸手指向雙塔。"
+  desc: 外表一樣的兩種代幣，要看底座接到哪一份合約、哪一條鏈
+outro: 第三幕到這裡：帳上記得清清楚楚「第 7 號歸誰」。可是章面上那張參展作品，到底放在哪？下一幕看紀念章的照片住在哪裡，以及拿到紀念章的人擁有到哪裡為止。
+takeaways:
+  - 代幣的帳記在它自己那份智能合約裡；大家照同一份規格寫，錢包才查得到。
+  - ERC-20 記每個地址有幾枚，ERC-721 記每一號歸誰。
+  - 畫面上的數量是合約裡的整數，依小數位數換算出來的。
+  - 名字誰都能取，認代幣要看哪條鏈、哪個合約地址。
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "ethereum-tokens-nft" | first %}
+{% assign st1 = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
+
+<section id="ledger-in-contract" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-file-earmark-code" aria-hidden="true"></i>帳記在哪</span>
+      <h2>代幣的帳，記在它自己那份合約裡</h2>
+    </div>
+    <div class="ae-prose">
+      <p>社長的第三題是：紀念章和社團點數放上帳以後，社員用的錢包又不是服務商做的，憑什麼查得到？</p>
+    </div>
+    <p class="ae-tip"><b>讀完這一幕你能做什麼：</b>錢包裡冒出一枚名字熟悉的代幣時，你會知道要比對「哪條鏈上的哪個合約地址」，而不是看名字和圖示。</p>
+    <p class="ae-tip ae-mt"><b>所以對我有什麼差別：</b>收款或領點數時，對方該公告的是鏈和合約地址；名字、代號誰都能取。錢包上顯示的數量，也是合約裡的整數換算出來的。</p>
+    <div class="ae-prose ae-mt">
+      <p>{% include ai-learn/chref.html module=st1 slug="coins" anchor="tokens" label="第 1 站第二幕" %}把帳上的<a href="{{ '/education/crypto/wiki/token/' | relative_url }}">代幣</a>分成兩種：社團點數每一點都一樣，能互換；紀念章一枚一號，不能互換。這一幕往下走一步：這些帳，到底記在哪裡？</p>
+      <p>以太幣是以太坊這個網路本身的幣，記在網路自己的帳上，送交易時拿它付手續費。代幣不是這樣。每一種代幣，都是有人另外寫一份智能合約放上帳，帳就記在那份合約裡：哪個地址有幾點、第幾號紀念章歸誰。{% include ai-learn/chref.html module=mod slug="contract" anchor="two-accounts" label="第一幕" %}說過，這種合約有自己的地址，是一個由程式管的合約帳戶。</p>
+      <p>所以「攝影社點數」說穿了，是「某一份合約裡記的帳」。這份合約在帳上的地址，叫<b>合約地址</b>。後面每一段都會用到它。</p>
+    </div>
+    <p class="ae-tip ae-mt"><b>小提示：</b>你錢包的地址和代幣的合約地址，長得很像，都是「0x」開頭的一長串。差別在背後由誰控制：錢包地址由私鑰控制，合約地址由程式控制（{% include ai-learn/chref.html module=mod slug="contract" anchor="two-accounts" label="第一幕：兩種帳戶" %}）。</p>
+    <p class="ae-key"><small>只記一句</small>以太幣是以太坊自己的幣；每一種代幣的帳，記在它自己那份智能合約裡。</p>
+    <p class="ae-source">出處：<a href="{{ '/education/crypto/wiki/token/' | relative_url }}">Web3 知識庫〈代幣〉</a>（以太幣是以太坊這條鏈原本就有的幣，代幣是照共同規格另外發在鏈上的單位；在以太坊上，代幣的帳由智能合約來記；依以太坊官方文件與 ERC-20 規格原文查核）、<a href="{{ '/education/crypto/wiki/public-chains/' | relative_url }}">〈以太坊、Base、Solana：這些「鏈」是什麼〉</a>；以太坊官方文件〈<a href="https://ethereum.org/en/developers/docs/accounts/" target="_blank" rel="noopener">Ethereum accounts</a>〉（帳戶地址 “written as 0x and 40 hexadecimal characters”；“Contract accounts also have a 42 character hexadecimal address”），2026-12-11 開啟原文核對。社團點數與紀念章為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="common-format" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-ui-checks-grid" aria-hidden="true"></i>約好問法</span>
+      <h2>共同規格：先約好錢包要怎麼問</h2>
+    </div>
+    <div class="ae-prose">
+      <p>合約是各家自己寫的。假如甲社的合約把查詢叫「查點數」，乙社叫「看存量」，錢包要怎麼每一家都會問？</p>
+      <p>答案是先約好問法。<b>ERC-20</b> 就是大家約好的那一套問法：能互換的代幣合約，至少要回答哪些問題、用什麼名字回答。</p>
+    </div>
+    <details class="ae-reveal ae-mt"><summary>往深一層：ERC-20 這個名字是怎麼來的？</summary><div>
+      <p>以太坊上，大家可以把改進的做法寫成公開提案，叫<b>以太坊改進提案（EIP）</b>；其中替錢包這類應用程式約定共同做法的一類，叫 <b>ERC</b>（見<a href="{{ '/education/crypto/wiki/eip-erc/' | relative_url }}">知識庫〈EIP 與 ERC 編號是什麼〉</a>）。第 20 號提案寫的就是「能互換的代幣合約，至少要回答哪些問題」，所以叫 ERC-20，也有人叫它 EIP-20，是同一份文件。</p>
+    </div></details>
+    <div class="ae-prose ae-mt">
+      <p>ERC-20 要求合約能回答「這個地址有幾枚」，也要能「把幾枚轉給某個地址」。錢包照同一種問法，各家發的代幣就都查得到。按「下一步」，看社員的錢包怎麼查到社團點數：</p>
+    </div>
+    <div class="ae-dg" data-ae-steps data-loop-to="1">
+      <p class="ae-dg__title"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i>按「下一步」，看錢包怎麼查到你有幾點</p>
+      <div class="ae-steps">
+        <div class="ae-step" data-status="第 1 步：找到那份合約。錢包要知道社團點數記在哪一份合約裡，也就是那份合約的合約地址。"><span class="ae-num">1</span><h3>找到那份合約</h3><div class="ae-mini"><i class="bi bi-file-earmark-code" aria-hidden="true"></i><span class="ae-chip">合約地址</span></div><p>點數的帳記在哪一份合約裡？錢包要先知道那份合約的合約地址。</p></div>
+        <div class="ae-step" data-status="第 2 步：照共同問法問。錢包照 ERC-20 約好的問法，問合約：這個地址有幾枚？"><span class="ae-num">2</span><h3>照共同問法問</h3><div class="ae-mini"><i class="bi bi-chat-dots" aria-hidden="true"></i><span class="ae-chip ae-chip--blue">這個地址有幾枚？</span></div><p>不管是哪一社寫的合約，只要照 ERC-20 寫，問法都一樣。</p></div>
+        <div class="ae-step" data-status="第 3 步：合約回一個整數。合約查自己的帳，回答 12345。"><span class="ae-num">3</span><h3>合約回一個整數</h3><div class="ae-mini"><i class="bi bi-receipt" aria-hidden="true"></i><span class="ae-chip">12,345</span></div><p>合約查自己的帳，回一個整數。注意：帳上記的是整數，沒有小數點。</p></div>
+        <div class="ae-step" data-status="第 4 步：換算後顯示。錢包依這種點數的小數位數 2，把 12345 除以 100，畫面顯示 123.45 點。"><span class="ae-num">4</span><h3>換算後顯示</h3><div class="ae-mini"><i class="bi bi-phone" aria-hidden="true"></i><span class="ae-chip ae-chip--next">123.45 點</span></div><p>錢包依這種點數的「小數位數」換算，畫面才顯示 123.45 點。怎麼換算，下下段講。</p></div>
+      </div>
+      <div class="ae-steps-controls">
+        <button type="button" class="ae-btn" data-step="prev">← 上一步</button>
+        <button type="button" class="ae-btn ae-btn--primary" data-step="next">下一步 →</button>
+        <span class="ae-steps-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <p class="ae-tip ae-mt"><b>規格定稿，不等於大家都照做。</b>ERC-20 在 2015 年 11 月建立，頁首狀態是定稿（Final）。可是定稿了，採不採用仍由寫程式的人決定；單憑一個編號，看不出某一份合約有沒有照著寫。</p>
+    <p class="ae-key"><small>只記一句</small>大家照同一份規格寫，錢包才能用同一種問法，查各家發的代幣。</p>
+    <p class="ae-source">出處：<a href="https://eips.ethereum.org/EIPS/eip-20" target="_blank" rel="noopener">ERC-20: Token Standard</a>（頁首狀態 Final、建立日 2015-11-19；balanceOf（“Returns the account balance of another account with address _owner.”）、transfer（“Transfers _value amount of tokens to address _to”）），2026-12-11 開啟原文核對；EIP 與 ERC 的關係、定稿後採不採用由寫程式的人決定，見 <a href="{{ '/education/crypto/wiki/eip-erc/' | relative_url }}">Web3 知識庫〈EIP 與 ERC 編號是什麼〉</a>（依 EIP-1 與 ERC-20 原文查核）。12,345 與 123.45 點為教材示意。</p>
+  </div>
+</section>
+
+<section id="two-standards" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-tags" aria-hidden="true"></i>兩份規格</span>
+      <h2>ERC-20 數幾枚，ERC-721 記哪一號</h2>
+    </div>
+    <div class="ae-prose">
+      <p>社團點數照 ERC-20 寫就好。紀念章一枚一號，要的是另一份規格：<b>ERC-721</b>。它要求合約能回答「這一號現在歸誰」。兩份並排看：</p>
+    </div>
+    <div class="ae-datatable-wrap">
+      <table class="ae-datatable ae-datatable--text">
+        <thead><tr><th scope="col">比一比</th><th scope="col">ERC-20（能互換）</th><th scope="col">ERC-721（一枚一號）</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">帳上記什麼</th><td>每個地址有幾枚</td><td>每一號歸哪個地址</td></tr>
+          <tr><th scope="row">怎麼認出一枚</th><td>不用認：每一枚都一樣，只數幾枚</td><td>合約地址加編號：在同一條鏈上，認得出唯一的一枚</td></tr>
+          <tr><th scope="row">社展的例子</th><td>社團點數：發給幫忙的人，每一點都一樣</td><td>紀念章：第 1 號到第 40 號，各歸各的人</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="edu-table-hint">表格可以左右滑動。</p>
+    <details class="ae-reveal ae-mt">
+      <summary>往深一層：也有一份合約同時管兩種的規格</summary>
+      <div>
+        <p>第 1155 號提案 ERC-1155 讓一份合約同時記好幾種代幣：有的能互換，有的一枚一號，也可以混在一起。它和 ERC-20、ERC-721 一樣是定稿的規格。社展這次用不到，想看技術細節，讀史旺基專欄〈<a href="{{ '/technical/nft-token-standards/' | relative_url }}">NFT 怎麼存在區塊鏈上？從 ERC-721 到 IPFS 的技術堆疊</a>〉。</p>
+      </div>
+    </details>
+    <p class="ae-key"><small>只記一句</small>ERC-20 記每個地址有幾枚；ERC-721 記每一號歸誰，靠合約地址加編號認出一枚。</p>
+    <p class="ae-source">出處：<a href="https://eips.ethereum.org/EIPS/eip-721" target="_blank" rel="noopener">ERC-721: Non-Fungible Token Standard</a>（頁首狀態 Final；“The pair (contract address, uint256 tokenId) will then be a globally unique and fully-qualified identifier for a specific asset on an Ethereum chain.”；ownerOf 回傳某一號的持有地址）；<a href="https://eips.ethereum.org/EIPS/eip-1155" target="_blank" rel="noopener">ERC-1155: Multi Token Standard</a>（頁首狀態 Final；“A single deployed contract may include any combination of fungible tokens, non-fungible tokens or other configurations”）。以上 2026-12-11 開啟原文核對。亦見 <a href="{{ '/education/crypto/wiki/nft/' | relative_url }}">Web3 知識庫〈NFT〉</a>。社展例子為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="decimals" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-calculator" aria-hidden="true"></i>小數點在哪</span>
+      <h2>小數位數：帳上記整數，畫面才有小數點</h2>
+    </div>
+    <div class="ae-prose">
+      <p>第二段的錢包，從合約拿到的是 12,345，畫面上卻顯示 123.45 點。中間差的，是一個叫<b>小數位數</b>（decimals）的數字。</p>
+      <p>ERC-20 的合約帳上只記整數，再用小數位數說明：畫面上要除以多少。規格原文舉的例子是小數位數 8，就把帳上的數字除以 1 億。社團點數如果設成小數位數 2，就是除以 100：</p>
+    </div>
+    <p class="ae-copybox"><span class="ae-copybox__label">換算（示意）</span>規格的例子：小數位數 8 → 123,456,789 ÷ 100,000,000 ＝ 1.23456789
+社團點數：小數位數 2 → 12,345 ÷ 100 ＝ 123.45 點</p>
+    <div class="ae-prose ae-mt">
+      <p>要小心的是，這一欄在規格裡標成「選用」：合約可以不提供，別的程式也不能假設一定查得到。同一個名字的幣，在不同鏈上的小數位數也可能不一樣。所以看數量之前，要先知道它除以多少。</p>
+    </div>
+    <details class="ae-reveal ae-mt"><summary>往深一層：同一種幣，換一條鏈，小數位數真的會變嗎？</summary><div>
+      <p>會。以 USDC 這種美元穩定幣為例，知識庫查到的文件寫，它在以太坊和規則相同的幾條鏈上是六位，在另一條叫 Stellar 的鏈上是七位。</p>
+    </div></details>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒</div>
+      <details class="ae-reveal"><summary>如果某個程式不知道社團點數的小數位數，直接把 12,345 顯示出來，會怎樣？</summary><div><b>差了 100 倍。</b>社員會以為自己有一萬多點，其實是 123.45 點。數字本身沒錯，錯在少除了一次。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>帳上記整數，除以小數位數換算後，才是畫面上的數量。</p>
+    <p class="ae-source">出處：<a href="https://eips.ethereum.org/EIPS/eip-20" target="_blank" rel="noopener">ERC-20: Token Standard</a>〈decimals〉（“Returns the number of decimals the token uses - e.g. 8, means to divide the token amount by 100000000 to get its user representation.”“OPTIONAL - This method can be used to improve usability, but interfaces and other contracts MUST NOT expect these values to be present.”），2026-12-11 開啟原文核對；USDC 的小數位數見 <a href="{{ '/education/crypto/wiki/stablecoin-usdc/' | relative_url }}">Web3 知識庫〈穩定幣與 USDC〉</a>（依 x402 官方文件查核）。換算為自行計算，社團點數的小數位數 2 為教材示意。</p>
+  </div>
+</section>
+
+<section id="same-name" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-patch-check" aria-hidden="true"></i>同名怎麼分</span>
+      <h2>同名的代幣：認合約地址，不認名字</h2>
+    </div>
+    <div class="ae-prose">
+      <p>回到第三題的後半：有人發一個同名的「攝影社點數」，怎麼辦？</p>
+      <p>先講結論：<b>認代幣要認合約地址；真的合約地址，最可靠的來源是發行它的人自己公告的那一串。</b>原因如下。</p>
+      <p>以太坊官網的防詐說明寫得很直接：誰都能發代幣、取任何名字，包括真代幣的名字。官網另一篇教人認假代幣的指南說得更細：假代幣可以用一樣的名字和代號，卻用不了同一個合約地址；真代幣的合約地址，最可靠的來源是發行它的組織自己。ERC-721 的規格原文也提醒，任何合約都能用跟你一樣的名字和代號。</p>
+      <p>所以在同一條鏈上，認代幣要認合約地址。社長要做的，是把合約地址公告在社團固定的地方；社員收到點數時，對照那一串。</p>
+    </div>
+    <figure class="ae-fig">
+      <a class="portfolio-lightbox" data-gallery="ethereum-tokens-nft-standards" data-type="image" href="{{ '/assets/img/diagrams/ethereum-tokens-nft/eth-same-name.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/diagrams/ethereum-tokens-nft/eth-same-name-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/diagrams/ethereum-tokens-nft/eth-same-name.svg' | relative_url }}" width="1040" height="510" loading="lazy" alt="兩枚名字都叫攝影社點數、數量都是 500 點的代幣，畫面一模一樣。翻到背後，左邊那枚記在合約地址 0x51C2…A7E2，和社長公告的一字不差，打勾；右邊那枚記在合約地址 0x9D07…3F18，和公告不同，打叉。底部提醒：名字、代號誰都能取；同一條鏈上，假代幣用不了同一個合約地址。">
+        </picture>
+      </a>
+      <figcaption>圖：畫面一樣的兩枚點數，要翻到背後看合約地址。依 ethereum.org〈How to spot crypto scams〉〈How to identify scam tokens〉整理，自製示意圖，地址為示意。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <div class="ae-widget ae-mt" data-ae-sort>
+      <div class="ae-widget__label"><i class="bi bi-controller" aria-hidden="true"></i>分分看</div>
+      <h3>社員收到一批「攝影社點數」，憑下面哪一項，認得出是社長發的？</h3>
+      <div class="ae-sort__items">
+        <div class="ae-sort__item" data-answer="no"><strong>名字和社長說的一模一樣，都叫「攝影社點數」</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="yes" aria-pressed="false">認得出</button><button type="button" class="ae-btn" data-pick="no" aria-pressed="false">光這樣認不出</button></div><p class="ae-sort__feedback" hidden><b></b> 名字誰都能取，包括和真代幣一樣的名字。</p></div>
+        <div class="ae-sort__item" data-answer="no"><strong>代號和圖示，也跟社長傳過的截圖一模一樣</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="yes" aria-pressed="false">認得出</button><button type="button" class="ae-btn" data-pick="no" aria-pressed="false">光這樣認不出</button></div><p class="ae-sort__feedback" hidden><b></b> 官網的指南寫，假代幣可以用一樣的代號；圖示也只是一張圖，一樣證明不了是誰發的。</p></div>
+        <div class="ae-sort__item" data-answer="yes"><strong>記在社長公告的那條鏈上，合約地址和公告的一字不差</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="yes" aria-pressed="false">認得出</button><button type="button" class="ae-btn" data-pick="no" aria-pressed="false">光這樣認不出</button></div><p class="ae-sort__feedback" hidden><b></b> 同一條鏈上，假代幣用不了同一個合約地址。四項裡，只有這一項靠得住。</p></div>
+        <div class="ae-sort__item" data-answer="no"><strong>名字一樣，可是記在另一條鏈上；社長只公告過一條鏈</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="yes" aria-pressed="false">認得出</button><button type="button" class="ae-btn" data-pick="no" aria-pressed="false">光這樣認不出</button></div><p class="ae-sort__feedback" hidden><b></b> 每條鏈是各自的一本帳。社長只在公告的那條鏈上發，另一條鏈上同名的那一份，不在他的公告裡。</p></div>
+      </div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>最後一項，接回第 1 站留下的一句話：{% include ai-learn/chref.html module=st1 slug="keys" anchor="decode" label="第 1 站第三幕" %}說，同一個名字的 USDT，可以在好幾本帳上各記各的。這一幕補上原因：每一本帳上的那種幣，各有各的識別地址。知識庫以 USDC 查過，它在每條鏈上的識別地址都不同；在以太坊這類鏈上，那個地址就是一份智能合約的地址。所以完整的認法是：<b>哪一條鏈上的哪一個合約地址</b>。收款時怎麼選網路，錢包頁〈<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#usdt-network">同一個 USDT，不同網路</a>〉有實務說明。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>名字、代號誰都能取；認代幣要認「哪一條鏈上的哪一個合約地址」。</p>
+    <p class="ae-source">出處：ethereum.org〈<a href="https://ethereum.org/en/security/scams/" target="_blank" rel="noopener">How to spot crypto scams</a>〉〈Scam tokens〉（“Anyone can create a token and call it whatever they like, including the name of a real token or a brand-new project that's being hyped.”“Check token contract addresses on the project's official site before you trade.”）；ethereum.org〈<a href="https://ethereum.org/en/guides/how-to-id-scam-tokens/" target="_blank" rel="noopener">How to identify scam tokens</a>〉（“Scam tokens impersonate legitimate tokens, they can use the same name, symbol, etc.”“Scam tokens cannot use the same contract address.”“The best source for the address of the legitimate token is the organization whose token it is.”；該頁另列的查詢工具與交易服務僅作出處，不是推薦）；<a href="https://eips.ethereum.org/EIPS/eip-721" target="_blank" rel="noopener">ERC-721</a>〈Metadata Choices〉（“any smart contract can use the same name and symbol as your contract”）。以上 2026-12-11 開啟原文核對。USDC 各鏈識別地址不同，見 <a href="{{ '/education/crypto/wiki/stablecoin-usdc/' | relative_url }}">Web3 知識庫〈穩定幣與 USDC〉</a>；地址是什麼，見<a href="{{ '/education/crypto/wiki/address/' | relative_url }}">〈地址〉</a>。同名點數的情境為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="what-it-says" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-signpost-split" aria-hidden="true"></i>規格沒寫的</span>
+      <h2>規格只管記帳，不管能換到什麼</h2>
+    </div>
+    <div class="ae-prose">
+      <p>認對了合約地址，確定是社長發的點數，還剩一個問題：一點能換什麼？</p>
+      <p>翻遍 ERC-20 的原文，規定的都是記帳動作：查總量、查餘額、轉帳、授權別人代轉。沒有一條寫這枚代幣能換到什麼。點數能不能換底片、一點換幾捲，靠的是社團另外的承諾。</p>
+    </div>
+    <p class="ae-tip"><b>接回第 1 站那張圖：</b>{% include ai-learn/chref.html module=st1 slug="coins" anchor="tokens" label="第 1 站第二幕" %}的四格圖底部寫著「帳本只記誰持有幾枚或哪一枚，能換到什麼要看發行的人」。規格原文就是這句話的證據。所以發點數時，「一點換什麼、到什麼時候有效」要寫在合約以外的公告裡，跟合約地址放在一起。</p>
+    <details class="ae-reveal ae-mt">
+      <summary>往深一層：股票、債券做成代幣時，規格會多管一件事</summary>
+      <div>
+        <p>一般的代幣誰都能收、誰都能轉。股票、債券這類資產記到區塊鏈上，要在轉帳前先檢查收款人合不合格，所以有另一類規格把這道檢查寫進規則，見知識庫〈<a href="{{ '/education/crypto/wiki/compliant-token-standards/' | relative_url }}">合規型代幣標準</a>〉。社團點數用不到。</p>
+      </div>
+    </details>
+    <p class="ae-key"><small>只記一句</small>規格只管記帳；一枚能換到什麼，要看發行的人另外答應了什麼。</p>
+    <p class="ae-source">出處：<a href="{{ '/education/crypto/wiki/token/' | relative_url }}">Web3 知識庫〈代幣〉</a>「往深一層」（依 ERC-20 規格原文查核：規格只管記帳動作，全文沒有任何兌換實物的規定）；ERC-20 規定的功能項目見 <a href="{{ '/education/crypto/wiki/eip-erc/' | relative_url }}">〈EIP 與 ERC 編號是什麼〉</a>；<a href="{{ '/education/crypto/wiki/compliant-token-standards/' | relative_url }}">〈合規型代幣標準〉</a>。點數換底片為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="quiz3" class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="D">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗 3／6：第三幕</span></div>
+      <p class="ae-quiz__q">社員在群組貼截圖：「我錢包多了 500 點攝影社點數，名字和圖示都跟社長說的一樣，是社長發的吧？」史旺姬第一步該怎麼確認？</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>名字和圖示都一樣，就是同一種</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>看數量：500 點比社長說要發的多，所以一定是假的</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>請他先轉一點給社長，看社長收不收得到</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>看這批點數記在哪條鏈上、合約地址是不是社長公告的那一個</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> D。名字、代號誰都能取；同一條鏈上，假代幣用不了同一個合約地址。先確認鏈，再對合約地址。
+        <ul class="ae-quiz__why">
+          <li><b>A</b>：名字和代號誰都能取，圖示也只是一張圖，都證明不了是誰發的。</li>
+          <li><b>B</b>：數量本身看不出是誰發的；真的也可能多，假的也可能剛好。</li>
+          <li><b>C</b>：不必動手轉。送交易要付手續費，而且錢包裡冒出的陌生代幣常是誘餌，{% include ai-learn/chref.html module=mod slug="approvals" anchor="bait" label="第五幕" %}會講。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>D。名字、代號、圖示都證明不了是誰發的；同一條鏈上，假代幣用不了同一個合約地址，所以要看鏈和合約地址。</div></details>
+      <p class="ae-quiz__hint">自學計分：先選定再看解答；答錯的話，回到上面的 <a href="#same-name" style="color:var(--ae-tip)">「同名怎麼分」</a> 重看一次。</p>
+    </div>
+  </div>
+</section>
