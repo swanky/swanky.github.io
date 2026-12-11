@@ -83,7 +83,7 @@ sources:
 
 - 七成不代表七成的人選了「會」。它是出錢的人互相拉扯出來的價格。
 - 七成也不是保證。說三成的事本來就該偶爾發生，準不準要攤開很多題一起檢驗，方法見[校準]({{ '/education/crypto/wiki/calibration/' | relative_url }})。
-- 「記在區塊鏈上」只涵蓋第三步和第五步。當時有哪些掛單、[畫面上顯示的是哪一種價格]({{ '/education/crypto/wiki/price-and-volume/' | relative_url }})、現實中誰贏，帳本都答不了。
+- 「記在區塊鏈上」只涵蓋第三步和第五步。當時有哪些掛單（還沒成交的出價）、[畫面上顯示的是哪一種價格]({{ '/education/crypto/wiki/price-and-volume/' | relative_url }})、現實中誰贏，帳本都答不了。
 
 ## 自己查證
 

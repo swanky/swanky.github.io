@@ -69,7 +69,7 @@ Stripe 與 Tempo（開發同名[區塊鏈]({{ '/education/crypto/wiki/blockchain
 - 兩個最低金額是 Stripe 對這項服務訂的條件，不是所有刷卡的通則。
 - 商家「支援機器付款」，還要看它實際開了哪種付法、這次收多少。
 - 買方付穩定幣，不代表商家收到穩定幣。款項可以換成商家平常的幣別入帳，退款也能從 Stripe 後台處理。追一筆錢，要把[買方怎麼付]({{ '/education/crypto/wiki/agent-payment-routes/' | relative_url }})和賣方怎麼收分開看。
-- MPP 和 x402 都回 402，放報價的位置不同。它們同在[付款與結算那一層]({{ '/education/crypto/wiki/agent-payment-layers/' | relative_url }})，Stripe 兩種都支援。
+- MPP 和 x402 都回 402（表示「需要付款」的代碼），放報價的位置不同。它們同在[付款與結算那一層]({{ '/education/crypto/wiki/agent-payment-layers/' | relative_url }})，Stripe 兩種都支援。
 
 ## 自己查證
 

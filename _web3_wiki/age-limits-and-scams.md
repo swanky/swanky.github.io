@@ -19,6 +19,9 @@ verified: 2026-12-11
 permalink: /education/crypto/wiki/age-limits-and-scams/
 nav_active: education
 related: [who-refunds, bitcoin-value-and-mining, wallet, private-key-signature]
+illus:
+  src: /assets/img/web3-wiki/age-limits-and-scams.webp
+  alt: "AI 生成插畫：實習生史旺姬的手機飄出掛在釣鉤下的禮物盒與金幣；戴白色笑臉大帽的老師伸手擋住，另一手舉著發光盾牌。"
 sources:
   - name: 全國法規資料庫：民法
     url: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001

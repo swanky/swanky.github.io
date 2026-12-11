@@ -96,7 +96,7 @@ sources:
 ## 容易誤會的地方
 
 - 「等贏家出來再說」問錯了方向。要賣實體商品和要收一美分的查詢費，該看的層不同，答案也不同。
-- 授權層的 AP2 不挑付款方式，刷卡和[穩定幣]({{ '/education/crypto/wiki/stablecoin/' | relative_url }})都能搭。第 4 層的 MPP 也是卡片與穩定幣都收，所以這張表不能簡化成「卡片派對上鏈派」，見[兩條付款路線]({{ '/education/crypto/wiki/agent-payment-routes/' | relative_url }})。
+- 授權層的 AP2（Google 提出的授權規則）不挑付款方式，刷卡和[穩定幣]({{ '/education/crypto/wiki/stablecoin/' | relative_url }})都能搭。第 4 層的 MPP（機器付款協定）也是卡片與穩定幣都收，所以這張表不能簡化成「卡片派對上鏈派」，見[兩條付款路線]({{ '/education/crypto/wiki/agent-payment-routes/' | relative_url }})。
 
 ## 自己查證
 

@@ -49,7 +49,7 @@ sources:
 ---
 ## 白話說
 
-網購一下單就有訂單編號，東西可能還沒出貨。轉幣時也有類似的編號。你請[區塊鏈]({{ '/education/crypto/wiki/blockchain/' | relative_url }})「把這筆幣轉過去」，這道指示就叫交易。以太坊（其中一條區塊鏈）會根據指示的內容算出一串字，這就是交易編號，指示還在排隊時就有了。
+網購一下單就有訂單編號，東西可能還沒出貨。轉幣時也有類似的編號。你請[區塊鏈]({{ '/education/crypto/wiki/blockchain/' | relative_url }})「把這筆幣轉過去」，這道指示就叫交易。[以太坊]({{ '/education/crypto/wiki/public-chains/' | relative_url }})（其中一條區塊鏈）會根據指示的內容算出一串字，這就是交易編號，指示還在排隊時就有了。
 
 ## 一個例子
 

@@ -82,7 +82,7 @@ sources:
 
 - 這場投票只決定市場怎麼記下這道題，球隊的戰績仍由聯盟認定。
 - 標題只是描述問題，真正決定怎麼結案的是規則那段文字，例如[平手條款]({{ '/education/crypto/wiki/tie-rules/' | relative_url }})。
-- 投票照質押的代幣數量計算，不是一人一票。這套程序自己也出過爭議，見[裁判也會出錯]({{ '/education/crypto/wiki/oracle-failures/' | relative_url }})。
+- 投票照質押（鎖在系統裡）的代幣數量計算，不是一人一票。這套程序自己也出過爭議，見[裁判也會出錯]({{ '/education/crypto/wiki/oracle-failures/' | relative_url }})。
 
 ## 自己查證
 

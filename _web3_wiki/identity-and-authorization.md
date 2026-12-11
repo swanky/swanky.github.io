@@ -67,7 +67,7 @@ sources:
 
 **逐筆確認**，也就是當場同意。每次付款前，你看過這筆金額，再用臉部辨識或指紋核准。以後要查，可以把當時的核准紀錄和這張單對起來。
 
-**事先授權**，也就是事先同意。你先訂好用途和[消費額度]({{ '/education/crypto/wiki/agent-wallet-limits/' | relative_url }})，助理在範圍內付款。這時動手的是[錢包]({{ '/education/crypto/wiki/wallet/' | relative_url }})，一支管理數位款項的程式。它在一張電子字條上填好收款人和金額，再留下別人能核對的記號，叫作[簽名]({{ '/education/crypto/wiki/private-key-signature/' | relative_url }})。這張字條就是[單筆轉帳授權]({{ '/education/crypto/wiki/eip-3009/' | relative_url }})。
+**事先授權**，也就是事先同意。你先訂好用途和[消費額度]({{ '/education/crypto/wiki/agent-wallet-limits/' | relative_url }})，助理在範圍內付款。這時動手的是[錢包]({{ '/education/crypto/wiki/wallet/' | relative_url }})，一支管理數位款項的程式。它在一張電子字條（數位的付款指示）上填好收款人和金額，再留下別人能核對的記號，叫作[簽名]({{ '/education/crypto/wiki/private-key-signature/' | relative_url }})。這張字條就是[單筆轉帳授權]({{ '/education/crypto/wiki/eip-3009/' | relative_url }})。
 
 收款方能從字條核對三件事：簽名出自哪個[地址]({{ '/education/crypto/wiki/address/' | relative_url }})（帳上用來辨認對象的代號）、付給誰、付多少。只看字條，認不出地址的主人是誰，也看不出你當時在不在螢幕前。
 

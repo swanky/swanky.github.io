@@ -63,7 +63,7 @@ sources:
 
 同一批加油棒沒寄來，隊友說「問銀行」，店家說「我轉回去給你」。先翻出當初的付款紀錄，看你是怎麼付的。付款方式決定了出錯之後，還有沒有第三方能介入。
 
-以 Visa 卡為例。Visa 經營刷卡網路，發卡給你的銀行叫作[發卡機構]({{ '/education/crypto/wiki/card-payment-roles/' | relative_url }})，可以受理爭議。符合卡片規則時，發卡機構會把這筆交易退回給替店家收款的一方，後者叫作收單機構。能不能拿回錢，要看條件和證據。
+以 Visa 卡為例。Visa 經營刷卡網路，發卡給你的銀行叫作[發卡機構]({{ '/education/crypto/wiki/card-payment-roles/' | relative_url }})，可以受理爭議（你對這筆款的申訴）。符合卡片規則時，發卡機構會把這筆交易退回給替店家收款的一方，後者叫作收單機構。能不能拿回錢，要看條件和證據。
 
 另一種付法是直接把[加密貨幣]({{ '/education/crypto/wiki/cryptocurrency/' | relative_url }})這種數位款項轉給店家。轉帳會記在許多電腦一起核對的帳本上，叫作[區塊鏈]({{ '/education/crypto/wiki/blockchain/' | relative_url }})。已經完成的那一筆，銀行和店家都不能從帳上撤掉。要退款，就得由收款人另外轉錢給你，帳上會看見一去一回兩筆。
 
@@ -83,8 +83,8 @@ sources:
 
 ## 容易誤會的地方
 
-- 提了爭議，錢未必回得來。要符合規則書列的條件，也要看發卡銀行的條款與你手上的證據。
-- 穩定幣發行商能凍結，卻不能幫你追回。Circle 的條款保留封鎖特定[地址]({{ '/education/crypto/wiki/address/' | relative_url }})的權利，凍結限制的是之後的移轉，原本那筆不會自動回到你手上。
+- 提了爭議，錢未必回得來。要符合規則書（卡組織訂的規則）列的條件，也要看發卡銀行的條款與你手上的證據。
+- 穩定幣發行商能凍結，卻不能幫你追回。Circle（USDC 的發行公司）的條款保留封鎖特定[地址]({{ '/education/crypto/wiki/address/' | relative_url }})的權利，凍結限制的是之後的移轉，原本那筆不會自動回到你手上。
 - 畫面沒回應，款項可能已經到了。這時再留下同意付款的[簽名]({{ '/education/crypto/wiki/private-key-signature/' | relative_url }})，店家可能收到兩筆。先設好[支出上限]({{ '/education/crypto/wiki/agent-wallet-limits/' | relative_url }})，再搭配「先對帳、不重付」，才擋得住。
 - 讓代理代你刷卡，爭議機制還在。開發 ChatGPT 的 OpenAI 在購物付款功能 ChatGPT Wallet 的公告中寫明，保留卡片對合格爭議的既有保障。
 

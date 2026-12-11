@@ -32,7 +32,7 @@ sources:
     note: 媒體報導。2026-12-10 讀取，記載 Augur 在 2015 年募得約 550 萬美元，並於報導當週上線
   - name: "Peterson 等人〈Augur: a decentralized oracle and prediction market platform〉"
     url: https://arxiv.org/abs/1501.01042
-    note: Augur 白皮書，2015-01-05 初版。2026-12-10 讀取摘要，核對由代幣持有人押代幣回報結果、可加碼提出異議
+    note: Augur 白皮書，2015-01-05 初版。2026-12-10 讀取摘要，核對由代幣持有人押代幣回報結果、可加碼提出異議（2026-12-11 複核：這套流程寫在 2018 年以後的版本摘要，2015 年初版摘要沒有）
   - name: Gnosis〈Conditional Tokens 開發者文件〉
     url: https://gnosis-conditional-tokens.readthedocs.io/en/latest/developer-guide.html
     note: 2026-12-10 讀取，核對五個動作的名稱、題目編號的算法與 ERC-1155 介面
@@ -66,7 +66,7 @@ sources:
 
 **愛荷華電子市場（Iowa Electronic Markets）。**校方的常見問題寫明，它是為研究與教學而辦的期貨市場，參與者現在約定怎麼買賣，往後再依結果算錢。這裡用的是真錢，每個帳戶只能放 5 到 500 美元。[美國商品期貨交易委員會]({{ '/education/crypto/wiki/who-is-who/' | relative_url }})（CFTC）的部門在 1992 年 2 月 5 日與 1993 年 6 月 18 日各發一封 no-action letter，意思是在函中條件下不追究，適用範圍是它的政治與經濟指標市場。校方同一頁也寫明，這個市場不受 CFTC 監管。
 
-**Augur。**白皮書初版在 2015 年 1 月。外面發生了什麼事，由持有該計畫[代幣]({{ '/education/crypto/wiki/token/' | relative_url }})的人回報。回報時要先[押上代幣作擔保]({{ '/education/crypto/wiki/staking-bond/' | relative_url }})，不服的人可以押更多代幣提出異議。依媒體報導，它在 2015 年募得約 550 萬美元，2018 年 7 月上線。
+**Augur。**白皮書初版在 2015 年 1 月。後來的版本寫，外面發生了什麼事，由持有該計畫[代幣]({{ '/education/crypto/wiki/token/' | relative_url }})的人回報。回報時要先[押上代幣作擔保]({{ '/education/crypto/wiki/staking-bond/' | relative_url }})，不服的人可以押更多代幣提出異議。依媒體報導，它在 2015 年募得約 550 萬美元，2018 年 7 月上線。
 
 **Gnosis 條件代幣（Conditional Tokens）。**這套照規則記帳和分錢的程式叫[智能合約]({{ '/education/crypto/wiki/smart-contract/' | relative_url }})，提供五個動作：`prepareCondition` 登記一道題與指定的回報者，`splitPosition` 拆出份額，`mergePositions` 合併回去，`reportPayouts` 由回報者寫入答案，`redeemPositions` 兌回。題目的編號由回報者、題目代號、結果數三樣算出來，所以換一個回報者就是另一道題。份額採用[編號 ERC-1155 的共用格式]({{ '/education/crypto/wiki/eip-erc/' | relative_url }})，同一份合約能管理多種憑證。
 
@@ -75,7 +75,7 @@ sources:
 ## 容易誤會的地方
 
 - 函件不等於核准。那兩封信只適用特定的研究市場，而這個市場每個帳戶最多只能放 500 美元。
-- 上鏈沒有解決「答案誰說了算」。做法換過好幾種：Augur 交給代幣持有人回報，條件代幣交給合約指定的回報者寫入，Polymarket 採用 UMA 團隊設計的[預言機]({{ '/education/crypto/wiki/oracle/' | relative_url }})，也就是[讓人提出答案、接受異議的程序]({{ '/education/crypto/wiki/uma-optimistic-oracle/' | relative_url }})。兩種記帳方式可對照[交易寫在哪裡]({{ '/education/crypto/wiki/why-on-chain/' | relative_url }})。
+- 上鏈沒有解決「答案誰說了算」。做法換過好幾種：Augur 交給代幣持有人回報，條件代幣（Gnosis 那套程式）交給合約指定的回報者寫入，Polymarket 採用 UMA 團隊設計的[預言機]({{ '/education/crypto/wiki/oracle/' | relative_url }})，也就是[讓人提出答案、接受異議的程序]({{ '/education/crypto/wiki/uma-optimistic-oracle/' | relative_url }})。兩種記帳方式可對照[交易寫在哪裡]({{ '/education/crypto/wiki/why-on-chain/' | relative_url }})。
 
 ## 自己查證
 

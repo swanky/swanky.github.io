@@ -57,5 +57,5 @@ sources:
 ## 要注意的地方
 
 - 如果你和別人都沒有能還原或動用舊帳戶的資料，即使查得到餘額，也可能再也動不了那筆錢。
-- 那組還原用的單字要自己收好。以太坊官方的建議是抄在紙上、放在安全的地方，不要存在電腦裡。
-- 有些服務替你保管可動用帳戶的鑰匙，例如把幣放在交易所。要判斷換手機時該找誰，先看[帳戶的鑰匙由誰保管]({{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#custody)。
+- 那組還原用的單字要自己收好。[以太坊]({{ '/education/crypto/wiki/public-chains/' | relative_url }})官方的建議是抄在紙上、放在安全的地方，不要存在電腦裡。
+- 有些服務替你保管可動用帳戶的鑰匙，例如把幣放在交易所（替人買賣加密貨幣的公司）。要判斷換手機時該找誰，先看[帳戶的鑰匙由誰保管]({{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#custody)。

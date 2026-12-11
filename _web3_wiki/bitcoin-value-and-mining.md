@@ -19,6 +19,9 @@ verified: 2026-12-11
 permalink: /education/crypto/wiki/bitcoin-value-and-mining/
 nav_active: education
 related: [cryptocurrency, blockchain, ledger-guarantees, who-refunds, age-limits-and-scams]
+illus:
+  src: /assets/img/web3-wiki/bitcoin-value-and-mining.webp
+  alt: "AI 生成插畫：一排發光電腦機櫃中一台亮起金光，吐出的方塊接上方塊光鏈；戴白色笑臉大帽的老師指著新方塊，實習生史旺姬托著一枚金幣。"
 sources:
   - name: "比特幣白皮書〈Bitcoin: A Peer-to-Peer Electronic Cash System〉"
     url: https://bitcoin.org/bitcoin.pdf

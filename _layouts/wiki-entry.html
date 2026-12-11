@@ -191,6 +191,7 @@ layout: default
   </article>
 </main>
 <script type="application/json" id="wk-terms">{ {% for t in terms %}{{ t.url | relative_url | jsonify }}:{"t":{{ t.title | jsonify }},"s":{{ t.summary | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %} }</script>
+{% assign wk_who = entries | where: "wiki_id", "who-is-who" | first %}{% if wk_who and site.data.web3_wiki_orgs %}<script type="application/json" id="wk-orgs">{"url":{{ wk_who.url | relative_url | jsonify }},"orgs":{ {% assign wk_first = true %}{% for g in site.data.web3_wiki_orgs.groups %}{% for o in g.orgs %}{% assign wk_names = o.aka | default: "" | split: "|" | push: o.name %}{% for n in wk_names %}{% unless wk_first %},{% endunless %}{% assign wk_first = false %}{{ n | jsonify }}:{"id":{{ o.id | jsonify }},"t":{{ o.name | jsonify }},"s":{{ o.say | jsonify }}}{% endfor %}{% endfor %}{% endfor %} }}</script>{% endif %}
 <script>
 (function(){
   var body=document.getElementById('wk-body');if(!body)return;
@@ -208,18 +209,22 @@ layout: default
   });
   /* 名詞小卡：點一下先看一句話，再決定要不要進條目 */
   var map={};try{map=JSON.parse(document.getElementById('wk-terms').textContent);}catch(e){}
+  /* 連到〈誰是誰〉的連結：連結文字對得上名字，就只顯示那一個名字的說明 */
+  var who=null;try{who=JSON.parse(document.getElementById('wk-orgs').textContent);}catch(e){}
   var here=location.pathname,tip=null,owner=null;
   function close(){if(tip){tip.remove();tip=null;}if(owner){owner.setAttribute('aria-expanded','false');owner=null;}}
   [].slice.call(body.querySelectorAll('a[href]')).forEach(function(a){
     var p=a.getAttribute('href').split('#')[0];
     if(!map[p]||p===here)return;
+    var card=map[p],org=(who&&p===who.url)?who.orgs[a.textContent.trim()]:null;
+    if(org){card={t:org.t,s:org.s};a.setAttribute('href',p+'#'+org.id);}
     a.classList.add('wk-term');a.setAttribute('aria-expanded','false');
     a.addEventListener('click',function(ev){
       if(owner===a){return;}
       ev.preventDefault();close();
       tip=document.createElement('span');tip.className='wk-tip';tip.setAttribute('role','note');
-      var b=document.createElement('b');b.textContent=map[p].t;
-      var t=document.createElement('span');t.textContent=map[p].s;
+      var b=document.createElement('b');b.textContent=card.t;
+      var t=document.createElement('span');t.textContent=card.s;
       var l=document.createElement('a');l.href=a.href;l.textContent='看完整解釋 →';
       var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','關閉');x.textContent='×';
       x.addEventListener('click',function(e){e.stopPropagation();close();a.focus();});

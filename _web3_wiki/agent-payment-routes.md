@@ -74,12 +74,12 @@ sources:
 - **為什麼需要第二條路**：幫網路商店收款的 [Stripe]({{ '/education/crypto/wiki/who-is-who/' | relative_url }}) 提供[機器付款協定]({{ '/education/crypto/wiki/mpp/' | relative_url }})。依它的文件，卡片單筆最低 0.50 美元，穩定幣最低 0.01 枚[美元穩定幣 USDC]({{ '/education/crypto/wiki/stablecoin-usdc/' | relative_url }})。這是 Stripe 這項服務的條件，不能當成所有刷卡的通則。在這個條件下，一美分的查詢費只能走穩定幣。
 - **卡片這條路怎麼限制代理**：開發 ChatGPT 的 OpenAI 與 Stripe 提出的 Agentic Commerce Protocol（讓助理向商家下單的共同規則），讓商家維持賣方身分，付款仍走商家原有的金流。Stripe 的 Shared Payment Token 是一張有範圍的授權，讓代理動用你的付款方式，每張都帶用量與期限的限制。
 - **錢包這條路誰經手**：賣方通常請代驗代結服務（Facilitator）核對簽名、把交易送到共同記帳的[區塊鏈]({{ '/education/crypto/wiki/blockchain/' | relative_url }})。官方文件寫它不持有資金。發行 USDC 的 Circle 在條款中寫明 USDC 交易不可撤回，要退款只能由收款方另外轉一筆回來。
-- **界線正在變模糊**：誰核准、錢從哪裡扣、出事找誰，其實是三個可以各自搭配的選項。2026 年 11 月 19 日，亞馬遜雲端服務的市集 AWS Marketplace 宣布支援用 x402 的代理付款，按次以美元計價，費用記進企業原有的 AWS 帳單，公告寫明不需要[加密貨幣]({{ '/education/crypto/wiki/cryptocurrency/' | relative_url }})錢包。用的是 x402 [協定]({{ '/education/crypto/wiki/protocol/' | relative_url }})，出錢的方式卻是月結帳單。
+- **界線正在變模糊**：誰核准、錢從哪裡扣、出事找誰，其實是三個可以各自搭配的選項。2026 年 11 月 19 日，亞馬遜雲端服務的市集 AWS Marketplace 宣布讓 AI 代理按次付費（賣家端要接 x402 的套件），以美元計價，費用記進企業原有的 AWS 帳單，公告寫明不需要[加密貨幣]({{ '/education/crypto/wiki/cryptocurrency/' | relative_url }})錢包。用的是 x402 [協定]({{ '/education/crypto/wiki/protocol/' | relative_url }})，出錢的方式卻是月結帳單。
 
 ## 容易誤會的地方
 
 - 兩筆錢要分開追。卡帳上的貨款先向店家核對，有爭議再找發卡機構；錢包轉出的查詢費，要拿轉帳紀錄找收款方，見[出錯誰能退]({{ '/education/crypto/wiki/who-refunds/' | relative_url }})。
-- 「付穩定幣就不能退」說得太快。這裡用來按次付款的 x402 協定本身沒有退款流程，賣方可以自己訂辦法。Stripe 的文件就寫，經它收的機器付款可以從後台退款。
+- 「付穩定幣就不能退」說得太快。這裡用來按次付款的 x402 協定本身沒有退款流程，賣方可以自己訂辦法。Stripe（幫網路商店收款的公司）的文件就寫，經它收的機器付款可以從後台退款。
 - 刷卡爭議也有條件。以 Visa 英國的消費者說明頁為例，它寫爭議款機制並非法定權利，第一步是先找商家。
 
 ## 自己查證

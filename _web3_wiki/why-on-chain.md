@@ -99,7 +99,7 @@ sources:
 
 ## 容易誤會的地方
 
-- 公開的是帳，不是身分。但不記名也不等於查不到：橋頭地方法院那件判決的證據清單裡，有銀行與交易所的開戶和交易紀錄、登入的網路位址，以及幣流分析報告，兩頭接得起來。
+- 公開的是帳，不是身分。但不記名也不等於查不到：橋頭地方法院那件判決的證據清單裡，有銀行與交易所的開戶和交易紀錄、登入的網路位址，以及幣流分析（追查錢在地址間怎麼流）報告，兩頭接得起來。
 - 帳沒被改，不代表答案是對的。答案由[另一套程序]({{ '/education/crypto/wiki/uma-optimistic-oracle/' | relative_url }})帶上鏈，[公開帳本保證的範圍]({{ '/education/crypto/wiki/ledger-guarantees/' | relative_url }})到此為止。
 - [交易量]({{ '/education/crypto/wiki/price-and-volume/' | relative_url }})和地址數都推不出有多少個獨立的判斷。
 
