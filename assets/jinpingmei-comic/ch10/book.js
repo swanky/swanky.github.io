@@ -419,6 +419,8 @@ window.comicChapters[10] = {
         },
         {
           "image": "ch10/40.jpg",
+          "extraSource": "p-010-0028",
+          "extraLabel": "讀回末詩",
           "text": "金蓮遇有不順，挨打挨罵的往往是秋菊。「雖然異數同飛鳥，貴賤高低不一般。」",
           "alt": "秋菊握著抹布，從灶邊抬眼，望向傳來責備聲的方向。",
           "width": 1086,

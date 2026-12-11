@@ -127,6 +127,11 @@
       page.append(frame);
       const transcriptLine=text('li','',line||'（無字格）'+(panel.alt||''));
       transcriptLine.append(' ',sourceLink({n:item.n,page:item.page,entry:{source:panel.source||item.entry.source}},j+1));
+      if(panel.extraSource) {
+        const extra=sourceLink({page:item.page,entry:{source:panel.extraSource}},j+1);
+        extra.textContent=panel.extraLabel+' ↗';
+        transcriptLine.append(' ',extra);
+      }
       list.append(transcriptLine);
     });
     script.append(list);page.append(script);

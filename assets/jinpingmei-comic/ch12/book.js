@@ -68,6 +68,8 @@ window.comicChapters[12] = {
       "panels": [
         {
           "image": "ch12/07.jpg",
+          "extraSource": "p-012-0009",
+          "extraLabel": "讀落款",
           "text": "「黃昏想，白日思，盼殺人多情不至。」一屋子的酒客聽著祝日念把〈落梅風〉念完，末了還有落款，「愛妾潘六兒拜」。",
           "alt": "祝日念展箋朗讀，西門慶盯著面前的杯子。",
           "width": 760,

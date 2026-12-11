@@ -6,6 +6,8 @@ window.comicChapters[7] = {
       "panels": [
         {
           "image": "ch7/01.jpg",
+          "extraSource": "p-007-0001",
+          "extraLabel": "讀開場詩",
           "text": "「我做媒人實可能，全憑兩腿走慇勤。」薛嫂提了花箱，滿城找一個人。",
           "alt": "薛嫂提著裝翠花的箱子，穿過市街。",
           "width": 766,
