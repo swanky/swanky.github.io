@@ -1,19 +1,22 @@
 (() => {
   'use strict';
   const rowFor = n => Number.isInteger(n) && document.querySelector('#chapters li[data-chapter="' + n + '"]');
-  const params = new URLSearchParams(location.search);
-  const oldHash = location.hash.match(/^#ch(\d+)-p(\d+)$/i);
-  const requested = Number(params.get('chapter')) || Number(oldHash?.[1]);
-  const row = rowFor(requested);
-  if (row) {
+  function openLegacyBookmark() {
+    const params = new URLSearchParams(location.search);
+    const oldHash = location.hash.match(/^#ch(\d+)-p(\d+)$/i);
+    const requested = Number(params.get('chapter')) || Number(oldHash?.[1]);
+    const row = rowFor(requested);
+    if (!row) return false;
     const target = new URL(row.querySelector('.open-chapter').href);
     const page = Number(oldHash?.[1]) === requested ? Number(oldHash[2]) : 1;
     params.delete('chapter');
     target.search = params;
     target.hash = 'ch' + requested + '-p' + (page >= 1 && page <= Number(row.dataset.pages) ? page : 1);
     location.replace(target);
-    return;
+    return true;
   }
+  if (openLegacyBookmark()) return;
+  window.addEventListener('hashchange', openLegacyBookmark);
   const resume = document.getElementById('continue-reading');
   function showBookmark() {
     resume.hidden = true;
