@@ -1,0 +1,228 @@
+---
+og_image: /assets/img/web3-learn/bitcoin-and-cryptography/c4-og.jpg
+og_image_width: 1200
+og_image_height: 630
+layout: ai-learn-chapter
+title: 找零：帳上的錢長什麼樣，手續費付給誰
+seo_title: 比特幣沒有餘額？看懂找零、手續費與減半｜比特幣與密碼學第四幕
+description: 比特幣的帳不記餘額，記的是一筆筆未花費的收款；付錢時整筆交出去、多的找零回自己，沒寫去處的差額就是手續費。手續費為什麼跟轉多少枚無關，新幣怎麼每 21 萬個區塊減半，發完以後挖礦的人靠什麼。
+keywords: 比特幣找零,UTXO,未花費的收款,比特幣手續費,手續費怎麼算,比特幣減半,區塊獎勵,2100 萬枚,零基礎,史旺基
+permalink: /education/crypto/learn/bitcoin-and-cryptography/change/
+nav_active: education
+use_ai_learn: true
+use_glightbox: true
+ai_module: bitcoin-and-cryptography
+ai_chapter: change
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: Web3 學習分享
+    url: /education/crypto/
+  - name: 比特幣與密碼學：一本沒有銀行的帳，靠什麼算數
+    url: /education/crypto/learn/bitcoin-and-cryptography/
+  - name: 找零：帳上的錢長什麼樣，手續費付給誰
+    url: /education/crypto/learn/bitcoin-and-cryptography/change/
+lead: 國外同好用比特幣向他那邊的店家買了一顆二手鏡頭，把交易編號傳來問：「為什麼帳上多了一筆轉回我自己？」史旺姬不碰轉帳，只負責看懂那一筆帳。她以為帳上會寫「同好餘額 0.05 枚，扣掉 0.04 枚」，打開一看，完全不是這樣。
+question: 手機錢包顯示一個餘額，比特幣的帳上真的記著那個數字嗎？手續費又是誰定的？
+hero_illus:
+  code: C4
+  src: /assets/img/web3-learn/bitcoin-and-cryptography/c4.webp
+  width: 1536
+  height: 1024
+  alt: "AI 生成插畫：工作台上一座透明漏斗，實習生史旺姬把兩枚發光金幣投進去，出口一道光把較大的金幣送進右邊的紅色郵筒、一道光把小金幣彈回她攤開的手心，一縷細光往上飄進戴白色笑臉大帽的老師高舉的小燈籠。"
+  desc: 兩筆收款整筆交出，一筆付給店家、一筆找零回自己、差額成為手續費
+outro: 第四幕到這裡：比特幣的帳、簽名、算題、找零都拆完了。最後一幕回頭檢查：這整套做法，擋不住什麼？量子電腦那則新聞，又打到哪一層？
+takeaways:
+  - 比特幣的帳記的是一筆筆未花費的收款，錢包把它們加起來顯示成餘額。
+  - 付錢時整筆交出去，多的找零回自己，沒寫去處的差額就是手續費。
+  - 手續費看交易資料多大和網路擠不擠，不看轉多少枚。
+  - 新幣每 21 萬個區塊減半，總量不超過 2,100 萬枚；發完之後，挖礦的人靠手續費。
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "bitcoin-and-cryptography" | first %}
+{% assign st1 = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
+
+<section id="no-balance" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-receipt" aria-hidden="true"></i>帳上記什麼</span>
+      <h2>帳上沒有「餘額」這一欄</h2>
+    </div>
+    <div class="ae-prose">
+      <p>社長的第四題是：比特幣帳上的「錢」，到底長什麼樣？同好傳來的那筆交易，剛好可以拿來看。</p>
+      <p>史旺姬原本以為，帳上有一欄寫著「同好：0.05 枚」，付款時改成 0.01 枚。比特幣不是這樣記的。它的帳上記的是<b>一筆一筆收到、還沒花掉的款</b>：同好以前收過一筆 0.03 枚、一筆 0.02 枚，帳上就是這兩筆，各自等著被花掉。英文叫 UTXO（Unspent Transaction Output，直譯是「還沒花掉的交易輸出」），本教材叫它<b>未花費的收款</b>。</p>
+      <p>那手機上的「餘額 0.05 枚」是哪來的？是<a href="{{ '/education/crypto/wiki/wallet/' | relative_url }}">錢包</a>替你把屬於你的那幾筆加起來顯示的。開發者指南就這樣寫：錢包說你有多少餘額，意思其實是有這麼多錢，分散在一筆或幾筆未花費的收款裡等著。</p>
+    </div>
+    <p class="ae-tip"><b>讀完你會用得到：</b>錢包紀錄裡多了一筆「轉回自己」，你會知道那多半是找零、不用慌；送出前，你也會知道該看一眼錢包建議的手續費。</p>
+    <div class="ae-card ae-mt" data-c="mcp"><div class="ae-card__icon"><i class="bi bi-wallet2" aria-hidden="true"></i></div><h3>像皮夾裡一張張面額不同的紙鈔</h3><p>皮夾裡有一張 500 元、一張 100 元，你會說「我有 600 元」，但皮夾裡沒有一張叫「600」的鈔票。付 300 元時，你不會把 500 元撕一角，而是整張交出去，等店員找零。比特幣的收款也一樣：<b>每一筆只能整筆花掉一次</b>，不能只花一部分。</p></div>
+    <p class="ae-tip ae-mt"><b>「只能花一次」聽起來很眼熟？</b>這就是{% include ai-learn/chref.html module=st1 slug="ledger" anchor="double-spend" label="第 1 站第一幕" %}講的「同一枚錢不能付兩次」。每筆收款被花掉之後，帳上就記著它已經用過；再拿它付一次，每台電腦都會拒收。</p>
+    <p class="ae-key"><small>只記一句</small>比特幣的帳記的是一筆筆未花費的收款；你看到的餘額，是錢包幫你加起來的。</p>
+    <p class="ae-source">出處：比特幣開發者指南〈<a href="https://developer.bitcoin.org/devguide/transactions.html" target="_blank" rel="noopener">Transactions</a>〉（“Each output then waits as an Unspent Transaction Output (UTXO) until a later input spends it. When your Bitcoin wallet tells you that you have a 10,000 satoshi balance, it really means that you have 10,000 satoshis waiting in one or more UTXOs.”）、〈<a href="https://developer.bitcoin.org/devguide/block_chain.html" target="_blank" rel="noopener">Block Chain</a>〉（“each output of a particular transaction can only be used as an input once in the block chain”），2026-12-11 開啟原文核對。0.03、0.02 枚為教材示意，同好的交易情境虛構。</p>
+  </div>
+</section>
+
+<section id="change" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-arrow-return-left" aria-hidden="true"></i>多的找回來</span>
+      <h2>整筆交出去，找零回自己，差額是手續費</h2>
+    </div>
+    <div class="ae-prose">
+      <p>同好要付店家 0.04 枚。他手上沒有剛好 0.04 枚的那一筆，只有 0.03 枚和 0.02 枚兩筆。錢包替他組出來的交易，照下面四步走：</p>
+    </div>
+    <div class="ae-dg" data-ae-steps data-loop-to="1">
+      <p class="ae-dg__title"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i>按「下一步」，看同好這筆交易怎麼組出來</p>
+      <div class="ae-steps">
+        <div class="ae-step" data-status="第 1 步：挑收款。要付 0.04 枚，錢包挑出 0.03 枚和 0.02 枚兩筆未花費的收款，加起來夠付。"><span class="ae-num">1</span><h3>挑收款</h3><div class="ae-mini"><i class="bi bi-wallet2" aria-hidden="true"></i><span class="ae-chip">0.03 ＋ 0.02</span></div><p>一筆 0.03 枚不夠付 0.04 枚，錢包再加一筆 0.02 枚，合計 0.05 枚。</p></div>
+        <div class="ae-step" data-status="第 2 步：整筆交出。兩筆收款都整筆放進這筆交易，一共交出 0.05 枚，簽名證明是同好同意的。"><span class="ae-num">2</span><h3>整筆交出</h3><div class="ae-mini"><i class="bi bi-box-seam" aria-hidden="true"></i><span class="ae-chip ae-chip--blue">交出 0.05 枚</span></div><p>兩筆都整筆交出去，不能只拿一部分。同好用第二幕講的簽名，證明這是他同意的。</p></div>
+        <div class="ae-step" data-status="第 3 步：寫兩個去處。0.04 枚給鏡頭店家，0.0097 枚找零回同好自己。"><span class="ae-num">3</span><h3>寫兩個去處</h3><div class="ae-mini"><i class="bi bi-signpost-split" aria-hidden="true"></i><span class="ae-chip">店家 0.04</span><span class="ae-chip ae-chip--next">找零 0.0097</span></div><p>一個去處是店家，收 0.04 枚；另一個去處是同好自己，收回 0.0097 枚。這就是那筆「轉回我自己」。</p></div>
+        <div class="ae-step" data-status="第 4 步：差額變手續費。交出 0.05 枚、寫明去處的合計 0.0497 枚，沒寫去處的 0.0003 枚就是手續費，歸挖礦的人，也就是把這筆交易收進區塊、記進帳本的那一方。"><span class="ae-num">4</span><h3>差額變手續費</h3><div class="ae-mini"><i class="bi bi-calculator" aria-hidden="true"></i><span class="ae-chip ae-chip--next">0.0003 枚</span></div><p>交出去的比寫明去處的多了 0.0003 枚。這個差額沒寫給誰，就成了手續費，歸<b>挖礦的人</b>：第三幕講的那些搶著寫下一頁的人，誰把這筆交易收進他寫的區塊、記進帳本，手續費就歸誰。</p></div>
+      </div>
+      <div class="ae-steps-controls">
+        <button type="button" class="ae-btn" data-step="prev">← 上一步</button>
+        <button type="button" class="ae-btn ae-btn--primary" data-step="next">下一步 →</button>
+        <span class="ae-steps-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <figure class="ae-fig">
+      <a class="portfolio-lightbox" data-gallery="bitcoin-and-cryptography-change" data-type="image" href="{{ '/assets/img/diagrams/bitcoin-and-cryptography/btc-change.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/diagrams/bitcoin-and-cryptography/btc-change-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/diagrams/bitcoin-and-cryptography/btc-change.svg' | relative_url }}" width="1040" height="452" loading="lazy" alt="兩筆未花費的收款 0.03 枚和 0.02 枚整筆交進一筆交易，合計 0.05 枚。交易寫明兩個去處：0.04 枚給鏡頭店家，0.0097 枚找零回同好自己。沒寫去處的 0.0003 枚就是手續費，歸把這筆交易收進區塊的挖礦的人。">
+        </picture>
+      </a>
+      <figcaption>圖：整筆交出 0.05 枚，付 0.04、找零 0.0097，沒寫去處的 0.0003 就是手續費。依比特幣的原始論文與開發者指南〈Transactions〉整理，自製示意圖，數字為教材示意。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <p class="ae-copybox"><span class="ae-copybox__label">算式（示意）</span>交出：0.03 ＋ 0.02 ＝ 0.05 枚
+手續費：0.05 － 0.04（給店家）－ 0.0097（找零）＝ 0.0003 枚</p>
+    <div class="ae-prose ae-mt">
+      <p>注意手續費沒有自己的一欄。比特幣的交易只寫「交出哪幾筆」和「去處各多少」，兩邊的差額就是手續費。所以組交易時寫錯找零，例如忘了寫找零那一行，多出來的錢不會退回，會整筆變成手續費。實際上這些數字由錢包替你算好；你要知道的是，紀錄裡那筆「轉回自己」不是錯誤，是找零。平常用錢包不必自己手算；但這也說明了為什麼送出前要看清楚金額和手續費：多寫進手續費的錢，不會退回來。</p>
+    </div>
+    <p class="ae-tip ae-mt"><b>找零為什麼常常轉到一個新地址？</b>開發者指南建議，找零最好送到一個新的地址，不要用回原本那個。原因和{% include ai-learn/chref.html module=mod slug="signature" anchor="public-ledger" label="第二幕" %}講的一樣：帳是公開的，同一個地址一直用，別人比較容易把你的收支連成一串。</p>
+    <p class="ae-key"><small>只記一句</small>收款要整筆交出去；多的找零回自己，沒寫去處的差額就是手續費。</p>
+    <p class="ae-source">出處：<a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">比特幣的原始論文</a>第 9 節（“at most two outputs: one for the payment, and one returning the change, if any, back to the sender”）、第 6 節（“If the output value of a transaction is less than its input value, the difference is a transaction fee”）；比特幣開發者指南〈<a href="https://developer.bitcoin.org/devguide/transactions.html" target="_blank" rel="noopener">Transactions</a>〉〈Transaction Fees And Change〉（“the full value of the included UTXOs must be spent or given to a miner as a transaction fee”“Change outputs are regular outputs which spend the surplus satoshis from the UTXOs back to the spender”“it is highly recommended that change outputs be sent to a new P2PKH or P2SH address”）。以上 2026-12-11 開啟原文核對；算式為自行計算，數字為教材示意。</p>
+  </div>
+</section>
+
+<section id="fee" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-truck" aria-hidden="true"></i>手續費怎麼算</span>
+      <h2>手續費看的是交易多大、網路多擠，不是轉多少枚</h2>
+    </div>
+    <div class="ae-prose">
+      <p>同好的第二個問題是：「0.0003 枚這個數字，是誰定的？」答案有三層：</p>
+    </div>
+    <ol class="ae-numlist">
+      <li><span><b>看這筆交易的資料有多大，不看轉多少枚。</b>Bitcoin.org 的常見問答寫，手續費和轉出去的數量無關，所以可能看起來低得離譜，也可能高得不合理。交出的收款筆數越多，交易的資料通常越大。</span></li>
+      <li><span><b>看當下有多擠。</b>每個區塊放得下的交易有限。擠的時候，願意付比較高手續費的交易，通常先被收進區塊；出價低的，可能要等比較久。</span></li>
+      <li><span><b>由付款的人出價，挖礦的人決定收不收。</b>沒有誰統一訂價。錢包通常會先建議一個數字，送出前可以看；每個挖礦的人自己決定最低收多少。</span></li>
+    </ol>
+    <div class="ae-widget ae-mt" data-ae-sort>
+      <div class="ae-widget__label"><i class="bi bi-controller" aria-hidden="true"></i>分分看</div>
+      <h3>社員對手續費的四種說法，哪些對？</h3>
+      <div class="ae-sort__items">
+        <div class="ae-sort__item" data-answer="no"><strong>「轉 1 枚的手續費，一定是轉 0.001 枚的 1,000 倍。」</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="yes" aria-pressed="false">對</button><button type="button" class="ae-btn" data-pick="no" aria-pressed="false">不對</button></div><p class="ae-sort__feedback" hidden><b></b> 手續費跟轉多少枚無關。常見問答甚至舉例：轉 100,000 枚和轉 1 枚，手續費可以一樣。</p></div>
+        <div class="ae-sort__item" data-answer="yes"><strong>「把很多筆小收款一起交出去付款，手續費可能比較高。」</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="yes" aria-pressed="false">對</button><button type="button" class="ae-btn" data-pick="no" aria-pressed="false">不對</button></div><p class="ae-sort__feedback" hidden><b></b> 交出的收款越多筆，交易的資料越大。常見問答寫，花掉好幾筆以前收到的款，可能比簡單的交易貴。</p></div>
+        <div class="ae-sort__item" data-answer="yes"><strong>「網路很擠時手續費出得太低，可能要等比較久才有第一個確認。」</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="yes" aria-pressed="false">對</button><button type="button" class="ae-btn" data-pick="no" aria-pressed="false">不對</button></div><p class="ae-sort__feedback" hidden><b></b> 區塊放得下的有限，出價高的通常先被收進去。常見問答寫，手續費低於網路當下優先處理的水準，第一個確認可能久很多。</p></div>
+        <div class="ae-sort__item" data-answer="no"><strong>「比特幣的手續費，由某個管理單位統一公告價格。」</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="yes" aria-pressed="false">對</button><button type="button" class="ae-btn" data-pick="no" aria-pressed="false">不對</button></div><p class="ae-sort__feedback" hidden><b></b> 沒有人統一訂價。付款的人出價（通常照錢包的建議），每個挖礦的人自己決定最低收多少。</p></div>
+      </div>
+    </div>
+    <p class="ae-tip ae-mt"><b>這是比特幣的算法，別條鏈不一定一樣。</b>知識庫〈<a href="{{ '/education/crypto/wiki/transaction-id/' | relative_url }}">交易與交易編號</a>〉裡的手續費算例是以太坊（另一條常見的區塊鏈）的，以太坊用另一套單位和算法計算，不能直接套到比特幣上。</p>
+    <p class="ae-key"><small>只記一句</small>比特幣手續費看交易資料大小和網路擠不擠，不看轉多少枚；錢包會先建議一個數字。</p>
+    <p class="ae-source">出處：<a href="https://bitcoin.org/en/faq" target="_blank" rel="noopener">Bitcoin.org 常見問答</a>〈How much will the transaction fee be?〉（“fees vary over time with demand for space in the blockchain”“most of those wallets will also give you chance to review the fee before sending the transaction”“the fee is relative to the number of bytes in the transaction, so using multisig or spending multiple previously-received amounts may cost more than simpler transactions”）、〈Why do I have to wait for confirmation?〉（“If the transaction pays a fee below what the network is currently prioritizing, the first confirmation may take considerably longer.”）、同頁 “Fees are unrelated to the amount transferred, so it's possible to send 100,000 bitcoins for the same fee it costs to send 1 bitcoin.”；比特幣開發者指南〈<a href="https://developer.bitcoin.org/devguide/transactions.html" target="_blank" rel="noopener">Transactions</a>〉（“Transactions pay fees based on the total byte size of the signed transaction…fees rising as demand increases”“it is ultimately up to each miner to choose the minimum transaction fee they will accept”）。以上 2026-12-11 開啟原文核對。</p>
+  </div>
+</section>
+
+<section id="halving" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-graph-down" aria-hidden="true"></i>新幣怎麼發</span>
+      <h2>新幣每 21 萬個區塊減半：算給你看</h2>
+    </div>
+    <div class="ae-prose">
+      <p>講找零和手續費的一幕，為什麼要講新幣減半？因為挖礦的人有兩種收入：上一段的手續費，和這一段的新幣。每個區塊的第一筆交易很特別：它憑空發出一筆新幣，給寫下這一頁的挖礦的人。這筆新幣叫<b>區塊獎勵</b>，比特幣就是這樣一點一點發出來的。</p>
+      <p>{% include ai-learn/chref.html module=st1 slug="coins" anchor="mining" label="第 1 站第二幕" %}的「往深一層」提過規則：一開始每個區塊 50 枚，每 21 萬個區塊減半一次，比特幣程式裡的說明文字寫大約每 4 年一次（這裡的程式指 Bitcoin Core，公開原始碼的比特幣軟體）。區塊照寫下的先後編號，第一個是 0 號，下表的「從編號幾的區塊起」就是這個號碼。知識庫〈<a href="{{ '/education/crypto/wiki/bitcoin-value-and-mining/' | relative_url }}">比特幣的價格從哪來？挖礦在挖什麼？</a>〉最後留了一題「自己查證」，請你把每一輪加起來。答案在這裡：</p>
+    </div>
+    <div class="ae-datatable-wrap">
+      <table class="ae-datatable">
+        <thead><tr><th scope="col">輪次</th><th scope="col">從編號幾的區塊起</th><th scope="col">每塊幾枚</th><th scope="col">這輪發出</th><th scope="col">累積</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第 1 輪</th><td>0</td><td>50</td><td>10,500,000</td><td>10,500,000 枚</td></tr>
+          <tr><th scope="row">第 2 輪</th><td>210,000</td><td>25</td><td>5,250,000</td><td>15,750,000 枚</td></tr>
+          <tr><th scope="row">第 3 輪</th><td>420,000</td><td>12.5</td><td>2,625,000</td><td>18,375,000 枚</td></tr>
+          <tr><th scope="row">第 4 輪</th><td>630,000</td><td>6.25</td><td>1,312,500</td><td>19,687,500 枚</td></tr>
+          <tr><th scope="row">第 5 輪</th><td>840,000</td><td>3.125</td><td>656,250</td><td>20,343,750 枚</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="edu-table-hint">每一輪發出的數量＝21 萬個區塊 × 每塊幾枚。表格可以左右滑動。</p>
+    <figure class="ae-fig">
+      <a class="portfolio-lightbox" data-gallery="bitcoin-and-cryptography-change" data-type="image" href="{{ '/assets/img/diagrams/bitcoin-and-cryptography/btc-halving.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/diagrams/bitcoin-and-cryptography/btc-halving-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/diagrams/bitcoin-and-cryptography/btc-halving.svg' | relative_url }}" width="1040" height="592" loading="lazy" alt="每 21 萬個區塊為一輪，每塊獎勵從 50 枚減半成 25、12.5、6.25、3.125 枚；五輪結束時的累積量分別是 10,500,000、15,750,000、18,375,000、19,687,500、20,343,750 枚。下方長條把累積量畫成 2,100 萬枚的一部分：第 1 輪佔一半，之後每一輪補上剩下的一半，越來越接近但不超過 2,100 萬枚。這是照規則算到每一輪結束的累積量，不是目前已經發出的數量。">
+        </picture>
+      </a>
+      <figcaption>圖：每一輪只補上「剩下的一半」，所以越加越接近 2,100 萬枚，卻碰不到。照比特幣軟體 Bitcoin Core 原始碼的規則自行計算，自製示意圖。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <div class="ae-prose ae-mt">
+      <p>看出規律了嗎？第 1 輪就發了 2,100 萬枚的一半，之後每一輪都只發「還沒發的那些」的一半。照這個規則，從編號 840,000 的區塊起，每塊是 3.125 枚。圖和表算的是「照規則，每一輪結束時累積多少」，不是今天實際已經發出多少；本教材也不寫減半發生在哪一天。</p>
+    </div>
+    <details class="ae-reveal ae-mt">
+      <summary>往深一層：一直減半，最後一點點怎麼算完？</summary>
+      <div>
+        <p><b>最小單位擋住了。</b>比特幣最小只能拆到一億分之一枚（{% include ai-learn/chref.html module=st1 slug="coins" anchor="bitcoin" label="第 1 站第二幕" %}講過）。Bitcoin Core 的程式用這個最小單位來算獎勵，每減半一次就把零頭捨去。算下去，第 34 輪（從編號 6,930,000 的區塊起）每塊的獎勵已經不到最小單位，變成 0；程式另外寫明，減半到第 64 次一律當作 0。</p>
+        <p><b>全部加起來不到 2,100 萬。</b>照這套規則一路加到底，約是 20,999,999.98 枚。程式裡的 2,100 萬枚是一道檢查用的上限，程式裡的說明文字也寫，實際的總量目前少於 2,100 萬枚。</p>
+      </div>
+    </details>
+    <p class="ae-key"><small>只記一句</small>新幣從每塊 50 枚起，每 21 萬個區塊減半；越加越接近、但不超過 2,100 萬枚。</p>
+    <p class="ae-source">出處：<a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">比特幣的原始論文</a>第 6 節（“the first transaction in a block is a special transaction that starts a new coin owned by the creator of the block”）；<a href="https://raw.githubusercontent.com/bitcoin/bitcoin/master/src/validation.cpp" target="_blank" rel="noopener">Bitcoin Core 原始碼 validation.cpp</a> GetBlockSubsidy（<code>nSubsidy = 50 * COIN</code>、<code>halvings = nHeight / nSubsidyHalvingInterval</code>、<code>if (halvings &gt;= 64) return 0;</code>、註解 “Subsidy is cut in half every 210,000 blocks which will occur approximately every 4 years.”）；<a href="https://raw.githubusercontent.com/bitcoin/bitcoin/master/src/kernel/chainparams.cpp" target="_blank" rel="noopener">kernel/chainparams.cpp</a>（主網 <code>nSubsidyHalvingInterval = 210000</code>）；<a href="https://raw.githubusercontent.com/bitcoin/bitcoin/master/src/consensus/amount.h" target="_blank" rel="noopener">consensus/amount.h</a>（MAX_MONEY 註解：總供給 “currently happens to be less than 21,000,000 BTC”，這個值是 “a sanity check”）；區塊編號從 0 起算見開發者指南〈<a href="https://developer.bitcoin.org/devguide/block_chain.html" target="_blank" rel="noopener">Block Chain</a>〉（“block 0, most commonly known as the genesis block”）。以上 2026-12-11 開啟原文核對。各輪數量、累積量、3.125 枚、第 34 輪與總和約 20,999,999.98 枚，都是照上述規則用 Node.js 自行計算（以最小單位逐輪捨去零頭）。</p>
+  </div>
+</section>
+
+<section id="after" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-hourglass-split" aria-hidden="true"></i>發完以後</span>
+      <h2>新幣發完以後，挖礦的人靠什麼？</h2>
+    </div>
+    <div class="ae-prose">
+      <p>挖礦的人現在有兩筆收入：區塊獎勵和手續費。區塊獎勵越來越少，總有一天會變成 0。比特幣的原始論文早就寫了答案：預定數量的幣都發出去以後，獎勵可以完全改由手續費支付。Bitcoin.org 的常見問答也寫，到那時候，挖礦的人大概會完全靠許多筆小額手續費支撐。</p>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：社長追問了兩題</div>
+      <details class="ae-reveal"><summary>新幣發完，比特幣就不能用了嗎？</summary><div><b>不會。</b>發完的只是「新幣」。交易照樣可以送出、照樣有人搶著記帳，只是挖礦的人的收入只剩手續費。</div></details>
+      <details class="ae-reveal"><summary>那時候的手續費會多高？比特幣會值多少？</summary><div><b>沒有人知道，本教材也不猜。</b>原始論文和常見問答只說收入「可以」或「大概會」改靠手續費，沒有說會是多少。看到有人言之鑿鑿地預測，先記得：這是猜測，不是規則。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>新幣發完以後，挖礦的人改靠手續費；那時候手續費多高、比特幣值多少，沒有人能保證。</p>
+    <p class="ae-source">出處：<a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">比特幣的原始論文</a>第 6 節（“Once a predetermined number of coins have entered circulation, the incentive can transition entirely to transaction fees”）；<a href="https://bitcoin.org/en/faq" target="_blank" rel="noopener">Bitcoin.org 常見問答</a>（“At this point, Bitcoin miners will probably be supported exclusively by numerous small transaction fees.”）。以上 2026-12-11 開啟原文核對；亦見 <a href="{{ '/education/crypto/wiki/bitcoin-value-and-mining/' | relative_url }}">Web3 知識庫〈比特幣的價格從哪來？挖礦在挖什麼？〉</a>「手續費怎麼來」。</p>
+  </div>
+</section>
+
+<section id="quiz4" class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="A">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗 4／5：第四幕</span></div>
+      <p class="ae-quiz__q">同好另一次付款，交出一筆 0.1 枚的收款，寫了兩個去處：付店家 0.03 枚、轉回自己 0.0695 枚。這筆交易的手續費是多少？</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>0.0005 枚</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>0.0695 枚</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>0 枚，因為轉回自己的不算</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>0.03 枚的 1%，因為手續費照金額抽成</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> A。0.1 － 0.03 － 0.0695 ＝ 0.0005。交出去的減掉寫明去處的，沒寫去處的差額就是手續費。
+        <ul class="ae-quiz__why">
+          <li><b>B</b>：0.0695 枚是找零，回到同好自己手上，不是手續費。</li>
+          <li><b>C</b>：找零也是一個寫明的去處，照樣要減掉；減完剩下的 0.0005 枚才是手續費，不是 0。</li>
+          <li><b>D</b>：比特幣手續費看交易資料大小和網路擠不擠，跟轉多少枚無關，不是照金額抽成。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>A。0.1 － 0.03 － 0.0695 ＝ 0.0005 枚。0.0695 是找零；手續費是沒寫去處的差額，跟轉多少枚無關。</div></details>
+      <p class="ae-quiz__hint">自學計分：先選定再看解答；答錯的話，回到上面的 <a href="#change" style="color:var(--ae-tip)">「整筆交出去，找零回自己」</a> 或 <a href="#fee" style="color:var(--ae-tip)">「手續費怎麼算」</a> 重看一次。</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,287 @@
+---
+og_image: /assets/img/web3-learn/bitcoin-and-cryptography/c1-og.jpg
+og_image_width: 1200
+og_image_height: 630
+layout: ai-learn-chapter
+title: 指紋：改一個字，整串都變
+seo_title: 雜湊是什麼？用 SHA-256 看懂比特幣的數位指紋｜比特幣與密碼學第一幕
+description: 數位指紋（雜湊）是什麼？用兩段只差一個句號的投稿說明實際算一次 SHA-256，看懂同樣內容同樣指紋、改一點就認不出來、推不回內容；學會用比對指紋看出檔案被換，也知道它擋不住的那一件事。
+keywords: 雜湊是什麼,hash,SHA-256,數位指紋,碰撞,檔案驗證,比特幣,密碼學,區塊鏈,零基礎,史旺基
+permalink: /education/crypto/learn/bitcoin-and-cryptography/fingerprint/
+nav_active: education
+use_ai_learn: true
+use_glightbox: true
+ai_module: bitcoin-and-cryptography
+ai_chapter: fingerprint
+chapter_css: true
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: Web3 學習分享
+    url: /education/crypto/
+  - name: 比特幣與密碼學：一本沒有銀行的帳，靠什麼算數
+    url: /education/crypto/learn/bitcoin-and-cryptography/
+  - name: 指紋：改一個字，整串都變
+    url: /education/crypto/learn/bitcoin-and-cryptography/fingerprint/
+lead: 社展收到四十幾份投稿原檔。去年有人說評審看到的檔案「好像被修過」，大家吵了一晚，沒人說得清。社長想學比特幣做一本改不動的帳，史旺姬決定先從最小的一塊開始：比特幣用來看出「有沒有被改過」的那個工具，數位指紋。
+question: 投稿的照片原檔，交出去之後被人偷偷換過，看得出來嗎？
+hero_illus:
+  code: C1
+  src: /assets/img/web3-learn/bitcoin-and-cryptography/c1.webp
+  width: 1536
+  height: 1024
+  alt: "AI 生成插畫：暗房裡一面發光看片牆，實習生史旺姬兩手各按住一張幾乎一樣的山湖照片，兩張照片外側各浮著一枚形狀完全不同的指紋光紋（左邊青色渦紋、右邊紫色弧紋）；戴白色笑臉大帽的老師站在她身旁，用手指點著左邊那枚指紋。"
+  desc: 兩張幾乎一樣的照片，浮出完全不同的指紋
+outro: 第一幕到這裡：指紋看得出「有沒有被改」，看不出「是誰寫的」。下一幕看比特幣怎麼證明一筆登記是本人同意的，以及為什麼它的帳根本沒加密。
+takeaways:
+  - 數位指紋（雜湊）：同樣內容永遠同樣指紋，改一點點就認不出來，從指紋推不回內容。
+  - 不管檔案多大，SHA-256 的指紋都一樣長：64 個英數字。
+  - 比對指紋，看得出檔案有沒有被換；指紋要從可信的地方拿。
+  - 檔案和指紋一起被換，指紋就擋不住；要證明「是誰登記的」，靠下一幕的簽名。
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "bitcoin-and-cryptography" | first %}
+{% assign st1 = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
+
+<section id="story" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-chat-dots" aria-hidden="true"></i>社展群組的兩則訊息</span>
+      <h2>一本「誰都改不動」的社展帳，要從哪裡開始？</h2>
+    </div>
+    <div class="ae-prose">
+      <p>攝影社要辦年度社展：收投稿原檔、展出、讓觀眾票選。社長在群組丟了一個想法，隔天又轉來一則新聞標題。按「看下一句」，跟著史旺姬讀一次：</p>
+    </div>
+    <div class="ae-dg" data-ae-chat style="margin:0">
+      <p class="ae-dg__title"><i class="bi bi-chat-dots" aria-hidden="true"></i>攝影社社展籌備群組</p>
+      <div class="ae-chat">
+        <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-circle" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">社長：</span>今年的投稿登記和票選，我們學比特幣，做一本<mark>誰都改不動</mark>的社展帳吧！</div></div>
+        <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-people-fill" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">社員：</span>好啊。去年評審看到的檔案好像被修過，吵了一晚也說不清。今年真的能證明嗎？</div></div>
+        <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-circle" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">社長：</span>（隔天轉貼一則標題）「<mark>量子電腦要破解比特幣了？</mark>」那我們還要學嗎？</div></div>
+        <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-circle" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">社長：</span>史旺姬，下週社務會議給你五分鐘，幫大家把這些弄清楚。</div></div>
+        <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-fill" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">史旺姬：</span>好。我先把問題列出來，一題一題拆。</div></div>
+      </div>
+      <div class="ae-steps-controls"><button type="button" class="ae-btn ae-btn--primary" data-chat-next>看下一句 →</button></div>
+      <div class="ae-verdict" data-chat-after><strong>史旺姬列出五個問題：</strong>「改不動」和「冒用不了」，其實是好幾件事疊在一起。這份教材五幕，各解一題。</div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>五個問題依序是：原檔被換過看不看得出來、登記是不是本人做的、誰來寫下一頁、帳上的錢長什麼樣、這套做法擋不住什麼。完整清單和各題對應哪一幕，在<a href="{{ mod.url | relative_url }}">教材總覽</a>。這一幕先解第一題：<b>投稿的原檔被換過，看得出來嗎？</b></p>
+    </div>
+    <p class="ae-tip ae-mt"><b>讀完你會用得到：</b>在電腦上下載管錢的軟體（例如錢包程式）時，你會知道什麼時候值得核對指紋、那串指紋該去哪裡拿。</p>
+    <p class="ae-key"><small>只記一句</small>先別急著問比特幣怎麼做帳。先問：一份檔案被換過，看得出來嗎？</p>
+    <p class="ae-source">史旺姬、社長與社員的故事和對話為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="recall" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>第 1 站講過的</span>
+      <h2>數位指紋：第 1 站點到為止，這一幕拆開來看</h2>
+    </div>
+    <div class="ae-prose">
+      <p>如果你讀過第 1 站，{% include ai-learn/chref.html module=st1 slug="ledger" anchor="deeper" label="第一幕的「往深一層」" %}提過一個工具：把一批紀錄的內容丟進一種固定的算法，會算出一串代碼，內容改一個字，代碼就完全不同。這串代碼像數位的指紋，正式名稱叫<b>雜湊</b>（hash）。比特幣的帳本一批接一批記，每一批都帶著上一批的指紋，改一筆舊帳，後面整串就對不上。</p>
+      <p>第 1 站只用了一句話帶過它。可是社長那句「改不動」，地基就是這個工具。這一幕把它拆開：它有哪幾個特性、改一個標點到底差多少、怎麼拿來檢查投稿原檔，以及它擋不住的那一件事。</p>
+    </div>
+    <p class="ae-tip ae-mt"><b>沒讀過第 1 站也沒關係：</b>這一幕從頭講起。只要知道<a href="{{ '/education/crypto/wiki/blockchain/' | relative_url }}">區塊鏈</a>是一本很多台電腦各自保管、互相核對的帳本，新的紀錄一批一批接在後面，就夠了。</p>
+    <p class="ae-key"><small>只記一句</small>雜湊就是數位指紋：同一份內容算出同一串代碼，比特幣的帳靠它一批接一批串起來。</p>
+    <p class="ae-source">出處：第 1 站第一幕「往深一層」與<a href="{{ '/education/crypto/wiki/blockchain/' | relative_url }}">Web3 知識庫〈區塊鏈〉</a>（依比特幣的原始論文第 3 節與以太坊官方文件〈Intro to Ethereum〉查核）。</p>
+  </div>
+</section>
+
+<section id="three-traits" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-hash" aria-hidden="true"></i>三個特性</span>
+      <h2>好的數位指紋，有三個特性</h2>
+    </div>
+    <div class="ae-prose">
+      <p>算指紋的方法有很多種，比特幣用的那一種叫 <b>SHA-256</b>，是美國國家標準暨技術研究院（NIST）訂的標準。比特幣的原始論文講到挖礦的題目時，舉的例子就是它。它和其他夠格的指紋算法一樣，有三個特性：</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:3">
+      <div class="ae-card" data-c="history"><div class="ae-card__icon"><i class="bi bi-files" aria-hidden="true"></i></div><h3>同樣內容，永遠同樣指紋</h3><p>同一份原檔，今天算、明年算、換一台電腦算，結果都一樣。所以收件時記下的指紋，之後可以拿來對照。</p></div>
+      <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-shuffle" aria-hidden="true"></i></div><h3>改一點點，指紋就認不出來</h3><p>多一個標點、改一個像素，算出來的指紋看起來就跟原本毫無關係。下一段實際算給你看。</p></div>
+      <div class="ae-card" data-c="navy"><div class="ae-card__icon"><i class="bi bi-eye-slash" aria-hidden="true"></i></div><h3>從指紋推不回內容</h3><p>拿到一串指紋，沒辦法把原來的檔案還原出來。指紋只能用來「對」，不能用來「看」。</p></div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>另外一個方便的地方：不管丟進去的是一個字，還是一整部影片，SHA-256 算出來的指紋都一樣長，固定 256 位元（位元是電腦存資料的最小單位，一個 0 或 1），寫出來就是 64 個英數字，每個字都是 0–9、a–f 這 16 種之一。規格上能放進去的內容長度有上限，可是那個上限大到一般檔案都碰不到。</p>
+    </div>
+    <p class="ae-tip ae-tip--warn ae-mt"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><span><b>「推不回」有個前提：</b>可能的內容要多到猜不完。社展票選如果只有五個選項，有人想「把每一票換成指紋公布，別人就看不出投給誰」，那就擋不住：把五個選項各算一次指紋，對一對就知道了。所以票選要保密，不能只靠指紋。</span></p>
+    <p class="ae-key"><small>只記一句</small>同樣內容同樣指紋、改一點就認不出來、推不回內容；不管多大的檔案，SHA-256 的指紋都是 64 個英數字。</p>
+    <p class="ae-source">出處：<a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf" target="_blank" rel="noopener">NIST FIPS 180-4〈Secure Hash Standard〉</a>（2015 年 8 月；SHA-256 輸出 256 位元、輸入長度上限 2<sup>64</sup> 位元；從指紋找回內容、找出兩份同指紋的內容都「computationally infeasible」），2026-12-11 下載全文核對；<a href="https://csrc.nist.gov/glossary/term/hash_function" target="_blank" rel="noopener">NIST 詞彙表〈hash function〉</a>（輸出長度固定、單向）與<a href="https://csrc.nist.gov/glossary/term/preimage_resistance" target="_blank" rel="noopener">〈preimage resistance〉</a>（「推不回」指的是對隨機挑出的指紋找不回內容，所以選項很少時不成立），2026-12-11 查；改一點點指紋就大變，見 <a href="https://www.nist.gov/news-events/news/2022/12/nist-retires-sha-1-cryptographic-algorithm" target="_blank" rel="noopener">NIST 新聞稿〈NIST Retires SHA-1 Cryptographic Algorithm〉</a>（2022-12-15），2026-12-11 查；比特幣用 SHA-256 見<a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">比特幣的原始論文</a>第 4 節（2026-12-11 核對）。票選情境為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="change-one" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-calculator" aria-hidden="true"></i>算給你看</span>
+      <h2>只差一個句號，兩串指紋看起來毫無關係</h2>
+    </div>
+    <div class="ae-prose">
+      <p>史旺姬拿第 7 號作品的投稿說明實際算了一次。三個分頁各是一次計算，切換看看：</p>
+    </div>
+    <div class="ae-dg ae-tabs" data-ae-tabs>
+      <div role="tablist" aria-label="三次指紋計算">
+        <button type="button" role="tab" id="btc-tab-1" aria-controls="btc-panel-1" aria-selected="true"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>① 原句</button>
+        <button type="button" role="tab" id="btc-tab-2" aria-controls="btc-panel-2" aria-selected="false">② 多一個句號</button>
+        <button type="button" role="tab" id="btc-tab-3" aria-controls="btc-panel-3" aria-selected="false">③ 一個字 vs 1,200 字</button>
+      </div>
+      <div role="tabpanel" id="btc-panel-1" aria-labelledby="btc-tab-1">
+        <div><h3>原句</h3><p>投稿說明登記成這一句：</p><p class="btc-input">社展第 7 號作品：夕陽下的渡輪</p></div>
+        <div class="btc-hashbox"><small>SHA-256 指紋（64 個英數字）</small><code class="btc-hash"><span>7e1f7a206a061dadb10a3f88f9c87957</span><span>39b4a4a3ea2ca3db9c5f14878d795c55</span></code></div>
+      </div>
+      <div role="tabpanel" id="btc-panel-2" aria-labelledby="btc-tab-2" hidden>
+        <div><h3>多一個句號</h3><p>同一句，只在最後加一個全形句號：</p><p class="btc-input">社展第 7 號作品：夕陽下的渡輪<mark>。</mark></p><p>跟①比比看：完全看不出是同一句話算出來的。換成位元一位一位比，256 位裡有 131 位不同，大約一半都變了，兩串看不出彼此有什麼關係。</p></div>
+        <div class="btc-hashbox"><small>SHA-256 指紋（64 個英數字）</small><code class="btc-hash"><span>e4c9dd83b8be7fbbdc1021a66edc50a8</span><span>28569140673f5a4fa0eb4bb83cdff858</span></code></div>
+      </div>
+      <div role="tabpanel" id="btc-panel-3" aria-labelledby="btc-tab-3" hidden>
+        <div><h3>一個字 vs 1,200 字</h3><p>一個「好」字，和把「攝影社社規：」重複 200 次湊成的 1,200 字。內容長短差了一千多倍，指紋一樣是 64 個英數字。</p></div>
+        <div>
+          <div class="btc-hashbox"><small>「好」的指紋</small><code class="btc-hash"><span>f867f34178594f891eb70a4260f62b1d</span><span>9289cfa60394f9fee1cbbe4a8b4bf436</span></code></div>
+          <div class="btc-hashbox"><small>1,200 字社規的指紋</small><code class="btc-hash"><span>1d572b829d0f3ed45e72ee4a548371d7</span><span>992764fda4dd95847d5416ba08956fee</span></code></div>
+        </div>
+      </div>
+    </div>
+    <figure class="ae-fig ae-mt">
+      <a class="portfolio-lightbox" data-gallery="bitcoin-and-cryptography-fingerprint" data-type="image" href="{{ '/assets/img/diagrams/bitcoin-and-cryptography/btc-avalanche.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/diagrams/bitcoin-and-cryptography/btc-avalanche-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/diagrams/bitcoin-and-cryptography/btc-avalanche.svg' | relative_url }}" width="1040" height="520" loading="lazy" alt="左邊兩張投稿卡片，說明文字只差一個句號，各自的 SHA-256 指紋看起來毫無關係，換成位元來比，256 位裡有 131 位不同。右邊一個「好」字和重複 200 次、共 1,200 字的社規，指紋都是 64 個英數字，一樣長。">
+        </picture>
+      </a>
+      <figcaption>圖：差一個句號，指紋就認不出是同一份；內容長短不同，指紋一樣長。四串指紋都是實際算出來的。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <div class="ae-prose ae-mt">
+      <p>這也表示一件事：從兩串指紋差了多少，看不出原檔改了多少。改一個像素和整張換掉，指紋一樣是「完全認不出來」。指紋只回答一個問題：<b>一不一樣</b>。</p>
+    </div>
+    <p class="ae-tip ae-mt"><b>想自己算算看：</b>上面四串指紋是用 SHA-256、以 UTF-8 編碼（電腦存中文字常用的方式）算出來的。同一句話、同樣的編碼，在任何電腦上都會算出同一串；多一個空格或換成半形句號，就會變成另一串。</p>
+    <p class="ae-key"><small>只記一句</small>差一個句號，指紋就認不出來；指紋只告訴你「一不一樣」，不告訴你「改了多少」。</p>
+    <p class="ae-source">出處：四串指紋為 2026-12-11 以 Node.js 內建 crypto 模組的 SHA-256（UTF-8 編碼）實際計算，兩串逐位元比較 131 位不同；SHA-256 輸出長度見 <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf" target="_blank" rel="noopener">NIST FIPS 180-4</a>。投稿說明與社規為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="check-file" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-search" aria-hidden="true"></i>用在社展</span>
+      <h2>收件時記下指紋，評審前再對一次</h2>
+    </div>
+    <div class="ae-prose">
+      <p>回到去年那場爭吵：評審看到的檔案，是不是投稿人交的那一份？有了指紋，這件事就可以對答案，不用再靠記憶吵。</p>
+    </div>
+    <div class="ae-dg" data-ae-steps data-loop-to="1">
+      <p class="ae-dg__title"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i>按「下一步」，看史旺姬怎麼替四十幾份原檔對答案</p>
+      <div class="ae-steps">
+        <div class="ae-step" data-status="第 1 步：收件時算指紋。每收到一份原檔，就算出它的指紋，記進投稿登記簿。"><span class="ae-num">1</span><h3>收件時算指紋</h3><div class="ae-mini"><i class="bi bi-file-earmark-image" aria-hidden="true"></i><span class="ae-chip ae-chip--next">記進登記簿</span></div><p>每收到一份原檔，就算出它的指紋，跟投稿人、作品編號一起記進登記簿。</p></div>
+        <div class="ae-step" data-status="第 2 步：原檔存起來。原檔放進社團的雲端資料夾，誰都可能碰到。"><span class="ae-num">2</span><h3>原檔存起來</h3><div class="ae-mini"><i class="bi bi-box-seam" aria-hidden="true"></i><span class="ae-chip">放進社團雲端</span></div><p>原檔放進社團的雲端資料夾。從這裡到評審，經過好幾個人的手。</p></div>
+        <div class="ae-step" data-status="第 3 步：評審前重算。評審打開檔案之前，把同一份原檔再算一次指紋。"><span class="ae-num">3</span><h3>評審前重算</h3><div class="ae-mini"><i class="bi bi-arrow-repeat" aria-hidden="true"></i><span class="ae-chip">同一份再算一次</span></div><p>評審打開檔案之前，把同一份原檔再算一次指紋。</p></div>
+        <div class="ae-step" data-status="第 4 步：比對。和登記簿上的一樣，就是沒換過；不一樣，就是至少有一點被動過。"><span class="ae-num">4</span><h3>比對</h3><div class="ae-mini"><i class="bi bi-shield-check" aria-hidden="true"></i><span class="ae-chip ae-chip--blue">一樣＝沒換過</span></div><p>和登記簿上的一樣，就是沒換過；不一樣，就是至少有一點被動過，可以馬上去追是哪個環節。</p></div>
+      </div>
+      <div class="ae-steps-controls">
+        <button type="button" class="ae-btn" data-step="prev">← 上一步</button>
+        <button type="button" class="ae-btn ae-btn--primary" data-step="next">下一步 →</button>
+        <span class="ae-steps-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>同一招也用在下載軟體。有些軟體會在官方網站公布每個安裝檔的指紋清單，提醒你下載後自己算一次、逐字對照，確認拿到的不是被動過手腳的版本。錢包這類管錢的程式，特別值得多做這一步。</p>
+    </div>
+    <p class="ae-tip ae-mt"><b>指紋要從可信的地方拿：</b>比對的意思是「跟原本記下的一樣」。如果原本記下的那串，跟檔案放在同一個地方、誰都能改，比對就沒那麼可靠了。下一段就是這個破口。</p>
+    <p class="ae-key"><small>只記一句</small>收件時記下指紋，之後再算一次對照：一樣就是沒換過。</p>
+    <p class="ae-source">出處：同樣內容算出同樣指紋、內容一改指紋就不同，見 <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf" target="_blank" rel="noopener">NIST FIPS 180-4</a> 第 1 節（雜湊可用來判斷資料是否完整）；軟體公布指紋清單供下載者核對，例如 Bitcoin Core 下載頁的驗證說明（建議下載後算出 SHA-256 指紋、逐字比對清單，以確認不是被竄改的版本），2026-12-11 查；僅作出處，不是推薦。收件流程為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="weak-spot" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-shield-exclamation" aria-hidden="true"></i>它擋不住的</span>
+      <h2>檔案和指紋一起被換，比對照樣「一樣」</h2>
+    </div>
+    <div class="ae-prose">
+      <p>史旺姬把收件流程講給社長聽，社長問了一句：「那如果有人連登記簿一起改呢？」她愣了一下。</p>
+    </div>
+    <div class="ae-widget ae-widget--flat">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：下面三種情況，比對指紋抓得到嗎？</div>
+      <details class="ae-reveal"><summary>有人偷偷修了第 7 號的原檔，登記簿沒動</summary><div><b>抓得到。</b>修過的檔案算出新的指紋，跟登記簿上那串對不上，評審前就會發現。</div></details>
+      <details class="ae-reveal"><summary>有人修了原檔，又把登記簿上第 7 號的指紋，改成修過之後算出的那串</summary><div><b>抓不到。</b>重算的指紋和登記簿上的一樣，比對照樣「通過」。指紋證明的是「跟登記的一樣」，不是「登記的是誰寫的」。</div></details>
+      <details class="ae-reveal"><summary>收件當天就把整份指紋清單貼到群組，每位社員各存一份</summary><div><b>難很多，但還有一個問題。</b>要騙過大家，得把四十幾個人手上的清單全部換掉。可是那份清單一開始是誰貼的？有人冒用社長的名義貼一份假清單，大家怎麼分辨？這就要靠下一幕的工具：簽名。</div></details>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>這和第 1 站講過的道理是同一個：帳本能保證「紀錄沒被偷改」，不保證「寫進去的事是真的」（見知識庫<a href="{{ '/education/crypto/wiki/ledger-guarantees/' | relative_url }}">〈公開帳本能證明什麼？〉</a>）。指紋也一樣，它只負責「一不一樣」，不負責「是誰說的」。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>指紋證明「跟登記的一樣」，不證明「登記的是誰寫的」；檔案和指紋一起被換，指紋就擋不住。</p>
+    <p class="ae-source">出處：同樣內容算出同樣指紋，見 <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf" target="_blank" rel="noopener">NIST FIPS 180-4</a>；FIPS 180-4 第 1 節也寫到，雜湊常和數位簽名一起使用。帳本保證什麼，見 <a href="{{ '/education/crypto/wiki/ledger-guarantees/' | relative_url }}">Web3 知識庫〈公開帳本能證明什麼？〉</a>。三種情況為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="collision" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-intersect" aria-hidden="true"></i>兩份撞同一枚</span>
+      <h2>碰撞：兩份不同的內容，會不會算出同一枚指紋？</h2>
+    </div>
+    <div class="ae-prose">
+      <p><b>這一段比較偏原理，趕時間可以先跳過。</b>它回答一個常被追問的問題：指紋會不會撞號？跳過不影響後面幾幕。</p>
+      <p>指紋固定 64 個英數字，種類再多也有個數；能丟進去的內容，種類卻遠遠多過指紋的種類。所以一定有兩份不同的內容，算出同一枚指紋。這叫<b>碰撞</b>。</p>
+      <p>那指紋還能信嗎？關鍵不在碰撞存不存在，而在<b>找不找得出來</b>。好的指紋算法，要讓人實際上找不出任何一組碰撞；找得出來，有心人就能準備兩份內容，拿 A 登記、事後換成 B，指紋卻一樣。</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-yn" data-c="history"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>對的說法</h3><p>碰撞一定存在，但好的指紋算法讓人實際上找不出來。</p></div></div>
+      <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>常見的誤會</h3><p>「好的指紋算法，不會有兩份內容撞同一枚。」數量上就不可能；要求的是找不出來。</p></div></div>
+    </div>
+    <p class="ae-tip ae-mt"><b>真的有算法被淘汰過：</b>比 SHA-256 早的 SHA-1，從 1995 年就是美國的標準。後來電腦越來越強，有人做得出碰撞攻擊。NIST 在 2022 年宣布，SHA-1 要在 2030 年底前全面停用，改用較新的 SHA-2、SHA-3 兩組算法；比特幣用的 SHA-256，就屬於 SHA-2 這一組。</p>
+    <p class="ae-key"><small>只記一句</small>碰撞一定存在；好的指紋算法，是讓人找不出來。</p>
+    <p class="ae-source">出處：<a href="https://csrc.nist.gov/glossary/term/collision" target="_blank" rel="noopener">NIST 詞彙表〈collision〉</a>、<a href="https://csrc.nist.gov/glossary/term/collision_resistance" target="_blank" rel="noopener">〈collision resistance〉</a>（碰撞＝兩份不同內容算出同一個指紋；好的雜湊要讓人在計算上找不出碰撞），2026-12-11 查；輸入長度上限 2<sup>64</sup> 位元、輸出 256 位元，見 <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf" target="_blank" rel="noopener">NIST FIPS 180-4</a>；SHA-1 自 1995 年起列入標準、碰撞攻擊、2030 年 12 月 31 日前停用，見 <a href="https://www.nist.gov/news-events/news/2022/12/nist-retires-sha-1-cryptographic-algorithm" target="_blank" rel="noopener">NIST 新聞稿〈NIST Retires SHA-1 Cryptographic Algorithm〉</a>（2022-12-15）；SHA-256 屬於 SHA-2 家族，見 <a href="https://csrc.nist.gov/projects/hash-functions" target="_blank" rel="noopener">NIST〈Hash Functions〉專案頁</a>，皆 2026-12-11 查。</p>
+  </div>
+</section>
+
+<section id="deeper" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-compass" aria-hidden="true"></i>往深一層</span>
+      <h2>一個區塊裡那麼多筆交易，指紋怎麼算？</h2>
+    </div>
+    <div class="ae-prose">
+      <p>這一段給想知道比特幣怎麼用指紋的人，跳過不影響後面幾幕。</p>
+    </div>
+    <details class="ae-reveal">
+      <summary>點開看：很多筆交易，合成一個「總指紋」</summary>
+      <div>
+        <p>比特幣的帳一批一批記，一批叫一個區塊，裡面有很多筆交易。它不是把每一筆的指紋都塞進區塊，而是兩兩配對：第 1 筆和第 2 筆的指紋合起來再算一次指紋，第 3 筆和第 4 筆也一樣；算出來的再兩兩合起來算，一層一層往上，最後剩下一個「總指紋」。</p>
+        <p>只有這個總指紋，會被算進這個區塊本身的指紋裡。所以改了裡面任何一筆交易，那一筆的指紋就變了，往上每一層跟著變，總指紋也變，區塊的指紋也就對不上了。</p>
+        <p>這個兩兩合併的結構有個名字叫默克爾樹（Merkle tree），記不住名字沒關係，記住「一路合成一個總指紋」就夠了。</p>
+      </div>
+    </details>
+    <p class="ae-key"><small>只記一句</small>一個區塊裡的交易兩兩合算指紋，最後合成一個總指紋；改任何一筆，總指紋就變。</p>
+    <p class="ae-source">出處：<a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">比特幣的原始論文</a>第 7 節（交易以默克爾樹算出指紋，只有樹根被算進區塊的指紋；同節附圖為兩兩合算），2026-12-11 下載全文核對。</p>
+  </div>
+</section>
+
+<section id="quiz1" class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="C">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗 1／5：第一幕</span></div>
+      <p class="ae-quiz__q">社展收件時，史旺姬替每份原檔算了指紋，存在她自己的筆電。評審前，她重算其中一份，發現和存的那串差了很多字。最合理的判斷是？</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>指紋算法偶爾會算錯，再算一次就好</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>如果只改了一兩個像素，指紋應該只差一點點；差很多，代表整張被換掉</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>這份檔案和收件時不是同一份，至少有一點被改過</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>可以從兩串指紋推回原本的照片，比對哪裡被修</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> C。同樣的內容永遠算出同樣的指紋；指紋不一樣，就代表內容不一樣。至於改了多少、改了哪裡，指紋不會告訴你。
+        <ul class="ae-quiz__why">
+          <li><b>A</b>：同一份內容，什麼時候算、在哪台電腦算，結果都一樣，不會「偶爾算錯」。</li>
+          <li><b>B</b>：改一點點，指紋就認不出來。從指紋差多少，看不出改了多少。</li>
+          <li><b>D</b>：指紋推不回內容，只能用來對照。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>C。指紋不一樣，代表內容不一樣；算法不會偶爾算錯，差多少也看不出改了多少，而且指紋推不回原檔。</div></details>
+      <p class="ae-quiz__hint">自學計分：先選定再看解答；答錯的話，回到上面的 <a href="#three-traits" style="color:var(--ae-tip)">「三個特性」</a>和 <a href="#change-one" style="color:var(--ae-tip)">「只差一個句號」</a> 重看一次。</p>
+    </div>
+  </div>
+</section>

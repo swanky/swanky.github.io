@@ -1,0 +1,185 @@
+---
+og_image: /assets/img/web3-learn/bitcoin-and-cryptography/h1-og.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: "AI 生成插畫：夜間展覽長廊兩側掛滿抽象色塊畫框，每幅畫下方浮著一枚發光指紋；實習生史旺姬伸手比對最近的一枚，戴白色笑臉大帽的老師站在她身旁，指向長廊盡頭一串發藍光的透明方塊鏈。"
+layout: home
+title: 比特幣與密碼學：一本沒有銀行的帳，靠什麼算數
+seo_title: 比特幣為什麼改不動、冒用不了？從數位指紋、簽名、挖礦到量子電腦（免費自學）
+description: 給讀過入門、想知道比特幣「為什麼改不動、為什麼冒用不了」的人的免費自學教材。五幕從一本社展帳出發：數位指紋怎麼抓出被改過的檔案、簽名和加密差在哪、挖礦在比什麼、為什麼要等幾個確認、找零和手續費怎麼算、新幣什麼時候發完，以及多數算力和量子電腦各威脅到哪一層。不談價格、不推薦平台、不給投資建議。
+keywords: 比特幣原理,雜湊是什麼,數位指紋,SHA-256,數位簽名,公開金鑰,挖礦是什麼,工作量證明,確認數,UTXO,比特幣手續費,減半,51% 攻擊,量子電腦,後量子密碼,零基礎,免費自學,史旺基
+permalink: /education/crypto/learn/bitcoin-and-cryptography/
+nav_active: education
+use_ai_learn: true
+course_name: 比特幣與密碼學：一本沒有銀行的帳，靠什麼算數（免費自學教材）
+course_free: true
+course_workload: PT1H15M
+course_module: bitcoin-and-cryptography
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: Web3 學習分享
+    url: /education/crypto/
+  - name: 比特幣與密碼學：一本沒有銀行的帳，靠什麼算數
+    url: /education/crypto/learn/bitcoin-and-cryptography/
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "bitcoin-and-cryptography" | first %}
+{% assign st1 = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
+{% capture progress_keys %}{% for ch in mod.chapters %}{% if ch.status == 'published' %}{{ mod.slug }}/{{ ch.slug }},{% endif %}{% endfor %}{% endcapture %}
+<main id="main" class="education-page ae-page" data-act="history">
+  <section class="edu-hero">
+    <div class="edu-container edu-hero__grid">
+      <div class="edu-hero__content">
+        <span class="edu-hero__status">免費自學教材・第 2 站・讀過第 1 站最順・五幕，每幕約 15 分鐘</span>
+        <span class="edu-eyebrow">Bitcoin &amp; Cryptography</span>
+        <h1>{{ mod.title | replace: '：', '：<br>' }}</h1>
+        <p class="edu-hero__lead">{{ mod.subtitle }}。</p>
+        <div class="ae-progress" data-ae-progress-bar="{{ progress_keys }}"><span class="ae-progress__track"><span class="ae-progress__fill"></span></span><span class="ae-progress__text">已讀完 0 幕</span></div>
+        <div class="edu-hero__actions">
+          <a class="edu-btn" href="{{ mod.url | append: 'fingerprint/' | relative_url }}">從第一幕開始</a>
+          <a class="edu-btn edu-btn--ghost" href="#chapters">看五幕在講什麼</a>
+        </div>
+      </div>
+      {% include ai-learn/illus.html src="/assets/img/web3-learn/bitcoin-and-cryptography/h1.webp" width="1536" height="1024" eager=true code="H1" alt="AI 生成插畫：夜間展覽長廊兩側掛滿抽象色塊畫框，每幅畫下方浮著一枚發光指紋；實習生史旺姬伸手比對最近的一枚，戴白色笑臉大帽的老師站在她身旁，指向長廊盡頭一串發藍光的透明方塊鏈。" %}
+    </div>
+  </section>
+
+  <section class="edu-section edu-section--compact">
+    <div class="edu-container">
+      <div class="edu-callout edu-callout--blue"><strong>這份教材適合誰？</strong>{{ mod.audience }}
+        <p style="margin:.6rem 0 0">這是 Web3 學習分享的第二份教材。還沒讀過第 1 站，建議先讀〈<a href="{{ st1.url | relative_url }}">{{ st1.title }}</a>〉：帳本、比特幣、私鑰和簽名這幾個詞，那裡都從頭講過，這裡只用一句話帶過。想直接查單一名詞，可以用 <a href="{{ '/education/crypto/wiki/' | relative_url }}">Web3 知識庫</a>。</p>
+        <p style="margin:.6rem 0 0">{{ mod.origin }}講者從事虛擬資產相關技術工作，本教材不構成投資或開戶建議，也不推薦任何特定平台。</p></div>
+    </div>
+  </section>
+
+  <section class="edu-section edu-section--tint">
+    <div class="edu-container">
+      <header class="edu-section-head"><span class="edu-eyebrow">One Example</span><h2>一本「誰都改不動」的社展帳，要靠哪幾樣東西？</h2><p>第 1 站之後，史旺姬（史旺基的原創虛擬角色，在這份教材裡是公司新來的實習生）參加的攝影社要辦年度社展：收投稿原檔、展出、觀眾票選。社長在群組丟了兩則訊息，還請她下週社務會議報告五分鐘。（故事為虛構）</p></header>
+      <div class="ae-dg" style="margin:0 0 1.5rem">
+        <p class="ae-dg__title"><i class="bi bi-chat-dots" aria-hidden="true"></i>攝影社群組裡，社長的兩則訊息</p>
+        <div class="ae-chat">
+          <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-badge" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">社長：</span>今年的投稿登記和票選，我們學比特幣，做一本<mark>誰都改不動</mark>的社展帳吧！</div></div>
+          <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-badge" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">社長（隔天轉貼一則標題）：</span>「<mark>量子電腦要破解比特幣</mark>了？」那我們還要學嗎？</div></div>
+        </div>
+      </div>
+      <p style="font-weight:800;color:var(--ae-navy);margin:0 0 .7rem">史旺姬把報告拆成五個問題，一幕解開一題：</p>
+      <ol class="ae-numlist">
+        <li><span><b>投稿的原檔被換過，看得出來嗎？</b>第一幕：指紋</span></li>
+        <li><span><b>一筆登記是不是本人做的，怎麼證明？要不要把帳加密？</b>第二幕：簽名</span></li>
+        <li><span><b>沒有社長拍板，誰來寫下一頁？寫了多久才算數？</b>第三幕：挖礦</span></li>
+        <li><span><b>比特幣帳上的「錢」到底長什麼樣？手續費付給誰？</b>第四幕：找零</span></li>
+        <li><span><b>這套做法擋不住什麼？量子電腦那則新聞該怎麼讀？</b>第五幕：限度</span></li>
+      </ol>
+      <p class="ae-tip ae-mt"><b>讀完你會用得到：</b>下載管錢的軟體、對方說「我轉了」、錢包紀錄裡多了一筆轉回自己，或讀到「量子電腦要破解比特幣」這類標題時，你會知道該核對什麼、該等什麼、該先問哪幾個問題。</p>
+      <p class="ae-key"><small>只記一句</small>改不動、冒用不了、誰來記，三件事各靠一樣工具。</p>
+    </div>
+  </section>
+
+  <section class="edu-section">
+    <div class="edu-container">
+      <header class="edu-section-head"><span class="edu-eyebrow">How to Read</span><h2>這份教材怎麼看</h2><p>五幕照順序讀最順：前一幕的工具，下一幕馬上用到。指紋是簽名要簽的東西，挖礦在算的也是指紋，最後一幕再回頭檢查前四樣各擋得住什麼。</p></header>
+      <div class="ae-grid" style="--cols:3">
+        <div class="ae-card" data-c="tip"><div class="ae-card__icon"><i class="bi bi-patch-check" aria-hidden="true"></i></div><h3>不碰轉帳，也不談價格</h3><p>從頭到尾不教開戶、不推薦平台、不給投資建議。故事裡的史旺姬一枚都沒買，只負責把帳看懂。</p></div>
+        <div class="ae-card" data-c="tip"><div class="ae-card__icon"><i class="bi bi-calculator" aria-hidden="true"></i></div><h3>數字都很小，都算給你看</h3><p>不需要數學背景。指紋是真的算出來的，挖礦的題目當場試給你看，找零和手續費只用加減法。</p></div>
+        <div class="ae-card" data-c="tip"><div class="ae-card__icon"><i class="bi bi-ui-checks" aria-hidden="true"></i></div><h3>每一幕都有題目</h3><p>讀到一半會請你「先想 10 秒」或分分看，每一幕結尾有一題小測驗。答錯會告訴你回去看哪一段。</p></div>
+      </div>
+      <div class="ae-mt">
+        <p style="font-weight:800;color:var(--ae-navy);margin:0 0 .7rem">學完之後，你能做到這五件事：</p>
+        <ol class="ae-goals">
+          <li><b>1</b>說出數位指紋的三個特性，並用它看出檔案有沒有被換</li>
+          <li><b>2</b>分清加密和簽名，說出比特幣的帳為什麼是公開的</li>
+          <li><b>3</b>說出確認數是什麼意思，以及要等幾個由誰決定</li>
+          <li><b>4</b>算出一筆比特幣交易的找零和手續費</li>
+          <li><b>5</b>說出多數算力和量子電腦，各威脅到哪一層</li>
+        </ol>
+      </div>
+      <p class="ae-origin ae-mt">閱讀進度、勾選紀錄只存在你這台裝置的瀏覽器裡。</p>
+    </div>
+  </section>
+
+  <section id="chapters" class="edu-section edu-section--tint">
+    <div class="edu-container">
+      <header class="edu-section-head"><span class="edu-eyebrow">Five Acts</span><h2>五幕：從一枚指紋，到這套做法的限度</h2><p>前四幕各拆開一樣工具：數位指紋、簽名、挖礦、找零與手續費。第五幕回頭檢查它們擋得住什麼、擋不住什麼，也把社長轉來的那則量子新聞讀一遍。</p></header>
+      <ol class="ae-chapters">
+        {% for ch in mod.chapters %}
+        <li>
+          {% if ch.status == 'published' %}
+          <a class="ae-chapter-card" href="{{ mod.url | append: ch.slug | append: '/' | relative_url }}" data-c="{{ ch.color }}" data-ae-progress-key="{{ mod.slug }}/{{ ch.slug }}">
+            <span class="ae-chapter-card__act">{{ ch.act }}</span><h3>{{ ch.title }}</h3><p>{{ ch.summary }}</p><span class="ae-chapter-card__status">開始閱讀 →</span>
+          </a>
+          {% else %}
+          <div class="ae-chapter-card is-soon" data-c="{{ ch.color }}">
+            <span class="ae-chapter-card__act">{{ ch.act }}</span><h3>{{ ch.title }}</h3><p>{{ ch.summary }}</p><span class="ae-chapter-card__status">即將推出</span>
+          </div>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <section id="self-check" class="edu-section">
+    <div class="edu-container">
+      <header class="edu-section-head"><span class="edu-eyebrow">Self Check</span><h2>自我檢核：我真的懂了嗎？</h2><p>不看教材，你能回答這 5 題嗎？答得出來就打勾；不確定就打開參考答案對照，意思對就算過。說不出來，就回到旁邊標的那一幕重讀。</p></header>
+      <div data-ae-check="{{ mod.slug }}" data-ae-check-low="先回到各幕最後的「帶走這幾句」，和每段的「只記一句」重看起。">
+      <ol class="ae-check">
+        <li><label><input type="checkbox"><span>同一份檔案算兩次指紋，會不會不一樣？只改一個標點呢？為什麼「檔案和指紋一起被換」時，比對擋不住？</span></label>
+          <p class="ae-check__back">回去看 → {% include ai-learn/chref.html module=mod slug="fingerprint" anchor="weak-spot" label="第一幕：指紋" %}</p>
+          <details class="ae-reveal"><summary>參考答案</summary><div>同樣的內容，算幾次指紋都一樣；只改一個標點，指紋就整串都變。比對只證明「跟登記的那串一樣」，如果有人連登記簿上的指紋也一起換掉，比對照樣過關；要證明登記是誰寫的，得靠簽名。</div></details></li>
+        <li><label><input type="checkbox"><span>「加密貨幣」的帳有加密嗎？加密和簽名各做什麼？</span></label>
+          <p class="ae-check__back">回去看 → {% include ai-learn/chref.html module=mod slug="signature" anchor="two-jobs" label="第二幕：簽名" %}</p>
+          <details class="ae-reveal"><summary>參考答案</summary><div>比特幣的帳整本公開，沒有加密，誰都查得到每一筆。加密是把內容藏起來，只有對的人看得懂；簽名是把內容攤開，讓大家都能核對是誰同意、內容有沒有被改。比特幣交易用的是簽名。</div></details></li>
+        <li><label><input type="checkbox"><span>對方說「0 個確認，你可以出貨了」，你會怎麼回？要等幾個確認，由誰決定？</span></label>
+          <p class="ae-check__back">回去看 → {% include ai-learn/chref.html module=mod slug="mining" anchor="confirmations" label="第三幕：挖礦" %}</p>
+          <details class="ae-reveal"><summary>參考答案</summary><div>0 個確認代表這筆還在排隊，還沒寫進帳本，先別出貨。等它被收進區塊、後面再接上幾個區塊再交貨；要等幾個沒有規定，由收款的人依東西貴不貴自己決定。</div></details></li>
+        <li><label><input type="checkbox"><span>一筆交易交出 0.05 枚、付店家 0.04 枚、找零回自己 0.0097 枚，手續費是多少？手續費跟轉多少枚有關嗎？</span></label>
+          <p class="ae-check__back">回去看 → {% include ai-learn/chref.html module=mod slug="change" anchor="change" label="第四幕：找零" %}</p>
+          <details class="ae-reveal"><summary>參考答案</summary><div>0.05－0.04－0.0097＝0.0003 枚，沒寫去處的差額就是手續費，歸把這筆記進帳本的人。手續費高低看這筆交易的資料有多大、當時網路擠不擠，跟轉多少枚無關。</div></details></li>
+        <li><label><input type="checkbox"><span>掌握過半算力的人，做不到哪一件事？量子電腦最被擔心的是哪一層？</span></label>
+          <p class="ae-check__back">回去看 → {% include ai-learn/chref.html module=mod slug="limits" anchor="majority" label="第五幕：限度" %}</p>
+          <details class="ae-reveal"><summary>參考答案</summary><div>他能擋下交易、撤銷自己最近付出去的錢，但動不了別人的幣（沒有私鑰簽不出來），也不能憑空多發。量子電腦最被擔心的是從公開金鑰推回私鑰，也就是簽名那一關；指紋受的影響小得多，挖礦依教材的推論也是。</div></details></li>
+      </ol>
+      <div class="ae-check__score" aria-live="polite">0／5 題</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="glossary" class="edu-section edu-section--tint">
+    <div class="edu-container">
+      <header class="edu-section-head"><span class="edu-eyebrow">Cheat Sheet</span><h2>名詞小抄：一句話＋一個比喻</h2><p>標了星號的是必記的；其他聽過、知道回哪裡查就好。可以搜尋，也可以只看某一幕。第 1 站教過的詞（區塊鏈、私鑰與簽名、挖礦）在<a href="{{ st1.url | append: '#glossary' | relative_url }}">第 1 站的名詞小抄</a>；有條目的名詞，完整解釋在 <a href="{{ '/education/crypto/wiki/' | relative_url }}">Web3 知識庫</a>。</p></header>
+      <div data-ae-gloss>
+        <div class="ae-gloss__tools">
+          <input type="search" class="ae-gloss__search" placeholder="搜尋名詞或比喻，例如：檔案的指紋、找回的零錢" aria-label="搜尋名詞">
+          <button type="button" class="ae-gloss__filter" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" class="ae-gloss__filter" data-filter="star" aria-pressed="false" data-c="tip"><i class="bi bi-star-fill" aria-hidden="true"></i> 必記</button>
+          {% for ch in mod.chapters %}<button type="button" class="ae-gloss__filter" data-filter="{{ ch.slug }}" aria-pressed="false" data-c="{{ ch.color }}">{{ ch.title | split: '：' | first }}</button>{% endfor %}
+          <span class="ae-gloss__count" aria-live="polite"></span>
+        </div>
+        <div class="ae-gloss__list">
+          {% assign terms = site.data.ai_learn.glossary | where: "module", mod.slug %}
+          {% for g in terms %}{% assign gch = mod.chapters | where: "slug", g.chapter | first %}
+          <article class="ae-term" data-chapter="{{ g.chapter }}"{% if g.star %} data-star{% endif %} data-c="{{ gch.color }}">
+            <h3>{% if g.star %}<span class="star"><i class="bi bi-star-fill" aria-hidden="true"></i><span class="visually-hidden">必記</span></span> {% endif %}{{ g.term }}</h3>
+            <p>{{ g.text }}</p>
+            <p class="ae-term__metaphor">{{ g.metaphor }}</p>
+            {% if gch.status == 'published' %}<p class="ae-term__link"><a href="{{ mod.url | append: gch.slug | append: '/' | relative_url }}">在{{ gch.act }}讀更多 →</a></p>{% endif %}
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="edu-section">
+    <div class="edu-container">
+      <header class="edu-section-head"><span class="edu-eyebrow">What's Next</span><h2>五幕讀完，接著可以看</h2></header>
+      <div class="ae-grid" style="--cols:3">
+        <a class="ae-card ae-card--link" data-c="history" href="{{ st1.url | relative_url }}"><div class="ae-card__icon"><i class="bi bi-signpost-2" aria-hidden="true"></i></div><h3>第 1 站：{{ st1.title | split: '：' | last }}</h3><p>還沒讀，或想複習帳本、比特幣、錢包與私鑰：從一句看不懂的收款訊息出發的五幕入門。</p><p class="ae-term__link">回第 1 站 →</p></a>
+        <a class="ae-card ae-card--link" data-c="skill" href="{{ '/technical/bitcoin-quantum-signatures/' | relative_url }}"><div class="ae-card__icon"><i class="bi bi-newspaper" aria-hidden="true"></i></div><h3>拆一則真的量子新聞</h3><p>史旺基專欄：一則「量子電腦破解比特幣」的新聞，誰說了什麼、證據到哪裡、錢包更新後舊款項怎麼辦。用到比較多術語。</p><p class="ae-term__link">讀專欄 →</p></a>
+        <a class="ae-card ae-card--link" data-c="mcp" href="{{ '/education/crypto/wiki/' | relative_url }}"><div class="ae-card__icon"><i class="bi bi-journal-text" aria-hidden="true"></i></div><h3>Web3 知識庫</h3><p>想單獨查某個名詞：區塊鏈、私鑰與簽名、比特幣的價格與挖礦、公開帳本能證明什麼，每一條都附出處，可以自己查證。</p><p class="ae-term__link">查知識庫 →</p></a>
+      </div>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,272 @@
+---
+og_image: /assets/img/web3-learn/bitcoin-and-cryptography/c3-og.jpg
+og_image_width: 1200
+og_image_height: 630
+layout: ai-learn-chapter
+title: 挖礦：誰寫下一頁，什麼時候算數
+seo_title: 比特幣挖礦在算什麼？確認數要等幾個？親手算一次就懂｜比特幣與密碼學第三幕
+description: 把挖礦的題目實際算一次：為什麼只能一個一個試、每多一個零平均要多試 16 倍；題目怎麼每 2,016 個區塊自己調難易；兩台電腦同時寫出下一頁時聽誰的；以及「0 個確認」「6 個確認」各是什麼意思、要等幾個由誰決定。
+keywords: 比特幣挖礦,工作量證明,挖礦原理,難度調整,確認數,6 個確認,0 確認,暫時分岔,礦池,區塊鏈,零基礎,史旺基
+permalink: /education/crypto/learn/bitcoin-and-cryptography/mining/
+nav_active: education
+use_ai_learn: true
+use_glightbox: true
+ai_module: bitcoin-and-cryptography
+ai_chapter: mining
+chapter_css: true
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: Web3 學習分享
+    url: /education/crypto/
+  - name: 比特幣與密碼學：一本沒有銀行的帳，靠什麼算數
+    url: /education/crypto/learn/bitcoin-and-cryptography/
+  - name: 挖礦：誰寫下一頁，什麼時候算數
+    url: /education/crypto/learn/bitcoin-and-cryptography/mining/
+lead: 社展帳有社長，誰寫下一頁從來不是問題。比特幣沒有社長。第 1 站說過，挖礦是電腦比賽算題、搶記帳權；這一幕把那道題攤開來算一次，再看兩台電腦同時寫出下一頁時怎麼辦，以及一筆交易要等多久才算數。
+question: 沒有社長拍板，誰來寫下一頁？一筆登記要等多久才算數？
+hero_illus:
+  code: C3
+  src: /assets/img/web3-learn/bitcoin-and-cryptography/c3.webp
+  width: 1536
+  height: 1024
+  alt: "AI 生成插畫：夜空下一座透明方塊一層層疊起的發光塔，頂端一塊正被光索吊上去、中段一塊亮著金光，遠方一小截方塊分支漸漸消失；實習生史旺姬在平台欄杆旁伸手往上數，戴白色笑臉大帽的老師扶著欄杆望向遠方。"
+  desc: 確認數＝交易所在的區塊加上後面疊上去的塊數；旁邊作廢的分岔
+outro: 第三幕到這裡：誰寫下一頁靠算題，什麼時候算數看確認數。下一幕打開一筆交易，看帳上的「錢」長什麼樣、找零怎麼找、手續費給了誰。
+takeaways:
+  - 挖礦的題目只能一個一個試；每多一個零，平均要多試約 16 倍，檢查卻只要算一次。
+  - 比特幣每 2,016 個區塊調一次難度，讓平均大約 10 分鐘出一個區塊。
+  - 兩個區塊同時出現時，大家跟累積工作量最多的那條，另一條作廢。
+  - 收進區塊算 1 個確認，後面每接一個區塊再加 1；要等幾個才算數，由收款的人決定。
+---
+{% assign mod = site.data.ai_learn.modules | where: "slug", "bitcoin-and-cryptography" | first %}
+{% assign st1 = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
+
+<section id="recall" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-clock-history" aria-hidden="true"></i>先接回來</span>
+      <h2>第 1 站說過：挖礦是比賽算題，搶下一頁的記帳權</h2>
+    </div>
+    <div class="ae-prose">
+      <p>前兩幕解決了兩件事：檔案有沒有被換，看數位指紋；一筆登記是誰同意的，看簽名。可是社長在群組問的第三題還沒解：一本沒有主辦的帳，<b>下一頁由誰來寫</b>？</p>
+      <p>{% include ai-learn/chref.html module=st1 slug="coins" anchor="mining" label="第 1 站第二幕" %}講過答案的輪廓：很多台電腦同時算一道題，先算出來的那台，取得把下一批交易記進帳本的權利，還能領到新幣和手續費。這就是<a href="{{ '/education/crypto/wiki/bitcoin-value-and-mining/' | relative_url }}">挖礦</a>。那時候只說「題目只能一直換數字去試」，沒有真的算給你看。</p>
+      <p>這一幕做三件事：</p>
+    </div>
+    <ol class="ae-numlist">
+      <li><span><b>把題目算一次。</b>用第一幕的數位指紋，親手試一道縮小版的挖礦題。</span></li>
+      <li><span><b>看題目怎麼自己調難易。</b>沒有人當裁判，題目的難度怎麼決定。</span></li>
+      <li><span><b>看什麼時候算數。</b>兩台電腦同時寫出下一頁怎麼辦，以及「幾個確認」到底在數什麼。</span></li>
+    </ol>
+    <p class="ae-tip ae-mt"><b>讀完你會用得到：</b>別人傳訊說「我轉了，你可以出貨了」，你會知道該看哪個數字，也知道為什麼有些地方寫「要等幾個確認才入帳」。</p>
+    <p class="ae-key"><small>只記一句</small>挖礦是在決定「下一頁誰來寫」；這一幕把這件事算給你看。</p>
+    <p class="ae-source">出處：<a href="{{ '/education/crypto/wiki/bitcoin-value-and-mining/' | relative_url }}">Web3 知識庫〈比特幣的價格從哪來？挖礦在挖什麼？〉</a>（依比特幣的原始論文第 4、6 節與 Bitcoin.org 常見問答查核）。社展帳與社長的問題為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="try-it" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-calculator" aria-hidden="true"></i>親手算一次</span>
+      <h2>一道縮小版的挖礦題：只能一個一個換</h2>
+    </div>
+    <div class="ae-prose">
+      <p>史旺姬照比特幣的想法，替社展帳出了一道小題目。規則只有一條：</p>
+    </div>
+    <p class="ae-copybox"><span class="ae-copybox__label">題目（示意）</span>在「社展帳第 3 頁｜試第 」後面接一個數字，從 0 開始換。
+把整行字丟進 SHA-256 算出數位指紋。
+指紋開頭出現規定數量的 0，就算找到答案。
+
+完整一行長這樣（接上數字 12）：
+社展帳第 3 頁｜試第 12</p>
+    <div class="ae-prose ae-mt">
+      <p>第一幕講過，內容改一點點，指紋整串都變，而且事先猜不到會變成什麼。所以這道題沒有捷徑：只能從 0 開始，一個數字一個數字換著算。下面每一步的指紋都是真的算出來的，你也可以自己算一次對照。</p>
+    </div>
+    <div class="ae-dg" data-ae-steps data-loop-to="1">
+      <p class="ae-dg__title"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i>按「下一步」，看史旺姬一個數字一個數字試</p>
+      <div class="ae-steps">
+        <div class="ae-step" data-status="第 1 步：接上數字 0，這是第 1 次嘗試。指紋開頭是 2，不是 0，不行。"><span class="ae-num">1</span><h3>接上 0（第 1 次）</h3><div class="ae-mini"><span class="ae-chip">開頭是 2，不行</span></div><code class="btc-hash"><b>2</b>d4b79dfdf17d10bb785c77235713ee3dc8d07dcbbab986cd2c1ee3a4ed633b8</code><p>開頭不是 0。換下一個數字。</p></div>
+        <div class="ae-step" data-status="第 2 步：接上 1 和 2，第 2、3 次嘗試，開頭分別是 2 和 7，都不行。"><span class="ae-num">2</span><h3>接上 1、2（第 2、3 次）</h3><div class="ae-mini"><span class="ae-chip">還是不行</span></div><code class="btc-hash"><b>2</b>d6cdc1074ec1a4255cd7144142e79726af7e655178e98e5a605a9ce73c99fbb</code><code class="btc-hash"><b>7</b>fd1fcf386389de6eeb4c7b2d5d56b78fb16df37117bb586e8ebb410a77fd857</code><p>只差一個數字，指紋就完全不同，看不出「離答案近了沒」。</p></div>
+        <div class="ae-step" data-status="第 3 步：接上 12，第 13 次嘗試，指紋開頭出現 1 個 0，找到要求 1 個 0 的答案。"><span class="ae-num">3</span><h3>接上 12（第 13 次）</h3><div class="ae-mini"><span class="ae-chip ae-chip--next">開頭 1 個 0 ✓</span></div><code class="btc-hash"><b>0</b>eeafd1e1fe60533ca0909b4a9ecc54396d86baa94645640ec86b5c4fa5d8e7b</code><p>如果規定只要 1 個 0，試到第 13 次就找到了。</p></div>
+        <div class="ae-step" data-status="第 4 步：把規定提高到開頭 2 個 0，從 0 重新數，第一個找到的是接上 281，也就是第 282 次嘗試。"><span class="ae-num">4</span><h3>要 2 個 0：接上 281（第 282 次）</h3><div class="ae-mini"><span class="ae-chip ae-chip--next">開頭 2 個 0 ✓</span></div><code class="btc-hash"><b>00</b>3efd81caa4646a733d4888c39d25d190b5576ae42458410f536852162fd16d</code><p>規定多一個 0，這次一路試到第 282 次。</p></div>
+        <div class="ae-step" data-status="第 5 步：規定開頭 3 個 0，第一個找到的是接上 1552，也就是第 1,553 次嘗試。"><span class="ae-num">5</span><h3>要 3 個 0：接上 1552（第 1,553 次）</h3><div class="ae-mini"><span class="ae-chip ae-chip--next">開頭 3 個 0 ✓</span></div><code class="btc-hash"><b>000</b>bc17f60d010bc1e9c1eb82885a9572a64bad298e7b56965311b7d9e6cca88</code><p>再多一個 0，要試到第 1,553 次。</p></div>
+      </div>
+      <div class="ae-steps-controls">
+        <button type="button" class="ae-btn" data-step="prev">← 上一步</button>
+        <button type="button" class="ae-btn ae-btn--primary" data-step="next">下一步 →</button>
+        <span class="ae-steps-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>為什麼每多一個 0 會難這麼多？指紋的每一個字，都是 0 到 9、a 到 f 這 16 種之一，而且事先猜不到。開頭剛好是 0 的機會是 16 分之一；開頭連兩個 0，是 16×16 分之一。所以平均要試的次數是：</p>
+    </div>
+    <p class="ae-copybox"><span class="ae-copybox__label">平均要試幾次（示意）</span>開頭 1 個 0：平均 16 次
+開頭 2 個 0：平均 16 × 16 ＝ 256 次
+開頭 3 個 0：平均 16 × 16 × 16 ＝ 4,096 次</p>
+    <div class="ae-prose ae-mt">
+      <p>史旺姬這一次分別試了 13 次、282 次、1,553 次，和 16、256、4,096 都不一樣。單次的運氣會差很多，<b>平均起來</b>才是每多一個 0、多試 16 倍。</p>
+    </div>
+    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+      <div class="ae-yn" data-c="key"><i class="bi bi-hourglass-split" aria-hidden="true"></i><div><h3>找答案：很費工</h3><p>史旺姬試了 1,553 次，才找到開頭 3 個 0 的那一個數字。沒有捷徑，只能一直換。</p></div></div>
+      <div class="ae-yn" data-c="ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>檢查答案：算一次就好</h3><p>社員拿到「1552」，把那行字算一次，看到開頭 3 個 0，就知道她沒說謊。</p></div></div>
+    </div>
+    <p class="ae-key"><small>只記一句</small>挖礦題只能一個一個試；每多一個 0，平均多試 16 倍，檢查卻只要算一次。</p>
+    <p class="ae-source">出處：「找很費工、檢查只算一次」與「換一個數字讓指紋開頭有規定數量的零」見 <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">比特幣的原始論文</a>第 4 節，與 <a href="{{ '/education/crypto/wiki/bitcoin-value-and-mining/' | relative_url }}">Web3 知識庫〈比特幣的價格從哪來？挖礦在挖什麼？〉</a>「往深一層」。六個指紋與「第一個找到的數字」是 2026-12-11 用 Node.js 內建的 SHA-256（UTF-8 編碼）自己算的；平均次數 16、256、4,096 是 16 的次方。題目是教材示意，比真正的比特幣簡化很多（下一段說明）。</p>
+  </div>
+</section>
+
+<section id="real-vs-toy" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-cpu" aria-hidden="true"></i>真的比特幣</span>
+      <h2>縮小版和真的比特幣，差在哪三件事</h2>
+    </div>
+    <div class="ae-prose">
+      <p><b>這一段給想知道真的比特幣怎麼出題的人，</b>用到「區塊頭」「門檻」這些比較細的詞；趕時間可以先跳過，不影響後面讀確認數。</p>
+      <p>上面那道題抓到了精神：只能硬試、檢查很快。真的比特幣在三個地方不一樣，知道了才不會把示意當成真的：</p>
+    </div>
+    <ul class="ae-iconlist">
+      <li data-c="slate"><i class="bi bi-layers" aria-hidden="true"></i><span><b>算的是區塊最前面那一小段。</b>真的題目不是拿一行中文去算，而是拿每個區塊最前面一段固定格式的摘要（叫區塊頭）。裡面有上一個區塊的指紋、這一批交易合成的總指紋，還有一個專門拿來換的數字。</span></li>
+      <li data-c="slate"><i class="bi bi-speedometer2" aria-hidden="true"></i><span><b>比的是「小於門檻」，不是「幾個 0」。</b>把算出來的指紋當成一個很大的數字，它要小於網路規定的一個門檻值才算數。門檻越低，平均要試的次數越多；調整時是按比例調，不是一次多一個 0。</span></li>
+      <li data-c="slate"><i class="bi bi-hdd-stack" aria-hidden="true"></i><span><b>一起試的是大量專用機器。</b>Bitcoin.org 的常見問答寫，早期用一般電腦就挖得到；參加的人越來越多、題目越來越難，現在划得來的做法只剩專用的硬體。</span></li>
+    </ul>
+    <p class="ae-key"><small>只記一句</small>道理一樣：只能硬試、一算就能檢查；真的題目更大、門檻能細調、參賽的是專用機器。</p>
+    <p class="ae-source">出處：比特幣開發者指南〈<a href="https://developer.bitcoin.org/devguide/block_chain.html" target="_blank" rel="noopener">Block Chain</a>〉（區塊頭存著總指紋與前一個區塊頭的指紋；“only the 80-byte block header is hashed for proof-of-work”；區塊頭有 “a dedicated nonce field”；指紋要 “below the target threshold”，門檻越低平均要試越多次；難度依比例調整）；<a href="https://bitcoin.org/en/faq" target="_blank" rel="noopener">Bitcoin.org 常見問答</a>〈What do I need to start mining?〉（“the only cost-effective method of mining today is using specialized hardware”）。以上 2026-12-11 開啟原文核對。Bitcoin.org 是介紹比特幣的網站，自己聲明不是官方網站，見 <a href="https://bitcoin.org/en/about-us" target="_blank" rel="noopener">Bitcoin.org〈About us〉</a>（2026-12-11 查）。</p>
+  </div>
+</section>
+
+<section id="retarget" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>題目自己調難易</span>
+      <h2>沒有裁判，題目怎麼知道該多難？</h2>
+    </div>
+    <div class="ae-prose">
+      <p>社展帳如果用這一招，社長可以看大家的進度，隨時說「下一頁改成要 3 個 0」。比特幣沒有社長，所以把調整的方法直接寫進規則，每台電腦照同一套算法自己算：</p>
+    </div>
+    <ul class="ae-iconlist">
+      <li data-c="prompt"><i class="bi bi-calendar-week" aria-hidden="true"></i><span><b>每 2,016 個區塊看一次。</b>看這 2,016 個區塊實際花了多久，目標是剛好兩週。</span></li>
+      <li data-c="key"><i class="bi bi-speedometer2" aria-hidden="true"></i><span><b>比兩週快，題目按比例調難。</b>參加的機器變多、算得太快，下一輪就難一點。</span></li>
+      <li data-c="ok"><i class="bi bi-hourglass" aria-hidden="true"></i><span><b>比兩週慢，題目按比例調簡單。</b>機器變少、算得太慢，下一輪就簡單一點。</span></li>
+    </ul>
+    <p class="ae-copybox"><span class="ae-copybox__label">算算看：平均多久一個區塊</span>兩週 ＝ 14 天 × 24 小時 × 60 分鐘 ＝ 20,160 分鐘
+20,160 分鐘 ÷ 2,016 個區塊 ＝ 平均 10 分鐘一個區塊</p>
+    <p class="ae-tip ae-mt"><b>平均 10 分鐘，不是每次 10 分鐘。</b>就像上面史旺姬那道題，有時第 13 次就中、有時要試上千次。Bitcoin.org 的常見問答也寫，找到下一個區塊靠機率，可能快很多、也可能慢很多，沒有保證的最短或最長時間。</p>
+    <p class="ae-key"><small>只記一句</small>每 2,016 個區塊自動調一次難度，讓平均大約 10 分鐘出一個區塊。</p>
+    <p class="ae-source">出處：比特幣開發者指南〈<a href="https://developer.bitcoin.org/devguide/block_chain.html" target="_blank" rel="noopener">Block Chain</a>〉（“Every 2,016 blocks…The ideal value is 1,209,600 seconds (two weeks)”；比兩週快就按比例提高難度、比兩週慢就按比例降低）；<a href="https://raw.githubusercontent.com/bitcoin/bitcoin/master/src/kernel/chainparams.cpp" target="_blank" rel="noopener">Bitcoin Core 原始碼 chainparams.cpp</a>（主網 <code>nPowTargetTimespan = 14 * 24 * 60 * 60</code>、<code>nPowTargetSpacing = 10 * 60</code>）；<a href="https://bitcoin.org/en/faq" target="_blank" rel="noopener">Bitcoin.org 常見問答</a>〈Why do I have to wait for confirmation?〉（“approximately every 10 minutes on average, but block discovery is probabilistic”）。以上 2026-12-11 開啟原文核對；10 分鐘的算式為自行計算。</p>
+  </div>
+</section>
+
+<section id="split" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-signpost-split" aria-hidden="true"></i>同時寫出下一頁</span>
+      <h2>兩台電腦同時寫出下一頁，聽誰的？</h2>
+    </div>
+    <div class="ae-prose">
+      <p>全世界很多台機器在搶同一頁，偶爾會有兩台幾乎同時算出答案。消息傳到每台電腦的先後不同：有些先收到甲寫的那頁，有些先收到乙寫的那頁。每台電腦通常先採用自己先看到的那頁，於是帳本暫時分成兩條，這叫<b>暫時分岔</b>。</p>
+      <p>等下一個區塊被算出來，它只會接在其中一條後面，那一條就比較長、累積的<b>工作量</b>比較多。工作量用白話說，就是為了寫出這條鏈上的每一頁，大家平均總共得試多少次。大家改跟這一條，另一條上那一頁就<b>作廢</b>了。</p>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：社員問了兩個問題</div>
+      <details class="ae-reveal"><summary>作廢那一頁裡的交易，會不見嗎？</summary><div><b>通常不會。</b>開發者指南寫，作廢區塊裡的交易可能被放回等待區（就是還在排隊、0 個確認的狀態）；如果新的那條已經收了同一筆，它就算在新的那條裡。所以交易本身通常還在，只是「收進了哪一頁」要重算，確認數也會跟著變。</div></details>
+      <details class="ae-reveal"><summary>「跟最長的那條」，是在比誰的塊數多嗎？</summary><div><b>比的是累積的工作量。</b>比特幣的原始論文說，大家以最長的鏈為準，因為它背後投入的工作量最多；開發者指南的說法是，跟「最難重算」的那條。所以規則看的是工作量，不是單純數塊數。兩條的題目一樣難時，塊數多的那條工作量也多，兩種說法沒差別；題目難度不同時才會分開。假設一條有 3 頁、每頁平均要試 100 次，另一條只有 2 頁、但每頁平均要試 200 次：前者累積約 300 次，後者約 400 次，規則選的是後者。（數字為教材示意）</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>兩頁同時出現時，帳本暫時分岔；後面接得上的那條留下，另一條的那一頁作廢。</p>
+    <p class="ae-source">出處：比特幣開發者指南〈<a href="https://developer.bitcoin.org/devguide/block_chain.html" target="_blank" rel="noopener">Block Chain</a>〉（同時出塊時 “nodes usually use the first block they see”；“normal peers always follow the most difficult chain to recreate and throw away stale blocks belonging to shorter forks”）；〈<a href="https://developer.bitcoin.org/devguide/p2p_network.html" target="_blank" rel="noopener">P2P Network</a>〉（“Transactions which are mined into blocks that later become stale blocks may be added back into the memory pool.”）；<a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">比特幣的原始論文</a>第 4 節（“the longest chain, which has the greatest proof-of-work effort invested in it”）。以上 2026-12-11 開啟原文核對。甲、乙為教材示意。</p>
+  </div>
+</section>
+
+<section id="confirmations" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-stack" aria-hidden="true"></i>什麼時候算數</span>
+      <h2>確認數：這一筆上面疊了幾頁</h2>
+    </div>
+    <div class="ae-prose">
+      <p>{% include ai-learn/chref.html module=st1 slug="ledger" anchor="confirm" label="第 1 站第一幕" %}說過，一筆交易被記進帳本之後，後面接得越多，就越難改。這一節把「多」數出來。比特幣用<b>確認數</b>來數：</p>
+    </div>
+    <ul class="ae-iconlist">
+      <li data-c="slate"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span><b>還在排隊：0 個確認。</b>交易已經送出、傳給很多台電腦，但還沒被收進任何區塊。拿到交易編號，也還是在這一格。</span></li>
+      <li data-c="prompt"><i class="bi bi-box-seam" aria-hidden="true"></i><span><b>被收進一個區塊：1 個確認。</b>這筆交易寫進了最新的那一頁。</span></li>
+      <li data-c="ok"><i class="bi bi-plus-circle" aria-hidden="true"></i><span><b>後面每再接一個區塊：再加 1。</b>交易所在那頁的後面又接了一頁，就是 2 個確認，以此類推。</span></li>
+    </ul>
+    <figure class="ae-fig">
+      <a class="portfolio-lightbox" data-gallery="bitcoin-and-cryptography-mining" data-type="image" href="{{ '/assets/img/diagrams/bitcoin-and-cryptography/btc-confirm-stack.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/diagrams/bitcoin-and-cryptography/btc-confirm-stack-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/diagrams/bitcoin-and-cryptography/btc-confirm-stack.svg' | relative_url }}" width="1040" height="452" loading="lazy" alt="一筆交易還在排隊、沒進任何區塊時是 0 個確認；被收進一個區塊算 1 個確認，後面每再接上一個區塊就多 1 個，一路到 6 個確認，越往後疊，要改這一筆就越難。旁邊畫一個暫時分岔：同時寫出的另一個區塊後面沒人接就作廢，裡面的交易通常回到排隊；只有 1 個確認時，交易所在的區塊也可能這樣被換掉。要等幾個才算數，由收款的人自己決定，6 個是常見說法，不是規則。">
+        </picture>
+      </a>
+      <figcaption>圖：收進區塊算 1 個確認，後面每接一個再加 1；只有 1 個時，那一頁還可能在暫時分岔裡作廢。依比特幣開發者指南〈Payment Processing〉〈Block Chain〉〈P2P Network〉整理，自製示意圖。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <div class="ae-prose ae-mt">
+      <p>每個確認數代表的風險不一樣。開發者指南把幾個常見的數字講得很具體：</p>
+    </div>
+    <div class="ae-datatable-wrap">
+      <table class="ae-datatable ae-datatable--text">
+        <thead><tr><th scope="col">確認數</th><th scope="col">這時候的狀態</th><th scope="col">收款的人怎麼看</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0 個</th><td>已送出，還沒被收進任何區塊</td><td>指南說，一般不該在沒評估風險的情況下直接相信；有人可能設法讓另一個版本的交易先被收進去，也就是第 1 站說的「同一筆錢想花兩次」。</td></tr>
+          <tr><th scope="row">1 個</th><td>被收進最新的區塊</td><td>被花兩次的風險大降；但最新的那一頁偶爾會意外被換掉，風險還在。手續費付得夠的交易，平均約 10 分鐘拿到第 1 個確認。</td></tr>
+          <tr><th scope="row">2 個</th><td>後面又接了一個區塊</td><td>要改掉這一筆，得連換兩個區塊。</td></tr>
+          <tr><th scope="row">6 個</th><td>後面又接了五個區塊，網路大約花了一小時保護它</td><td>指南說這個數字有點隨意訂的，但金額大、或容易被騙的情況，建議至少等 6 個。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>第 1 站說「確認之後不能撤銷」，意思是沒有按鈕、也沒有客服能替你撤；這裡補上細節：剛拿到的頭一兩個確認，還有小機會因為暫時分岔被換掉，所以才要多等幾個。</p>
+    </div>
+    <p class="ae-tip ae-mt"><b>要等幾個，由收款的人自己決定。</b>Bitcoin.org 的常見問答寫，每個人可以自己決定等到幾個確認才算夠；「6 個確認」是常被拿來當安全標準的說法，不是比特幣的規定。平台或店家寫「幾個確認後入帳」，就是它替自己訂的門檻，不同地方可以不一樣。</p>
+    <p class="ae-tip ae-tip--warn ae-mt"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><span><b>對方說「我轉了」：</b>先看確認數。拿到交易編號、畫面顯示「已送出」，都還是 0 個確認，還沒寫進帳本。東西越貴，等越多再交貨越穩；要等幾個，你可以自己決定。</span></p>
+    <p class="ae-key"><small>只記一句</small>收進區塊算 1 個確認，後面每接一個再加 1；越多越難改，要等幾個由收款的人決定。</p>
+    <p class="ae-source">出處：比特幣開發者指南〈<a href="https://developer.bitcoin.org/devguide/payment_processing.html" target="_blank" rel="noopener">Payment Processing</a>〉“For each block, the transaction gains one confirmation”，以及 0、1、2、6 個確認各自的說明（“0 confirmations: The transaction has been broadcast but is still not included in any block.”“1 confirmation: The transaction is included in the latest block”“2 confirmations: The most recent block was chained to the block which includes the transaction.”“Although this number is somewhat arbitrary, software handling high-value transactions, or otherwise at risk for fraud, should wait for at least six confirmations”）；〈<a href="https://developer.bitcoin.org/glossary.html" target="_blank" rel="noopener">Glossary</a>〉Confirmation score（“A confirmed transaction has a confirmation score of one or higher.”）；<a href="https://bitcoin.org/en/faq" target="_blank" rel="noopener">Bitcoin.org 常見問答</a>〈Why do I have to wait for confirmation?〉（“Every user is free to determine at what point they consider a transaction sufficiently confirmed, but 6 confirmations is often considered to be as safe as…”）。以上 2026-12-11 開啟原文核對。「已送出」「交易編號」見 <a href="{{ '/education/crypto/wiki/transaction-id/' | relative_url }}">Web3 知識庫〈交易與交易編號〉</a>。</p>
+  </div>
+</section>
+
+<section id="pools" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-people" aria-hidden="true"></i>合起來挖</span>
+      <h2>一台機器挖不如一群合挖：礦池</h2>
+    </div>
+    <div class="ae-prose">
+      <p>題目這麼難，一台機器單獨挖，可能很久都挖不到一次。所以挖礦有兩種做法：</p>
+    </div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-cpu" aria-hidden="true"></i></div><h3>自己挖</h3><p>挖到了，獎勵和手續費全歸自己；但兩次收入之間可能隔很久，起伏很大。</p></div>
+      <div class="ae-card" data-c="mcp"><div class="ae-card__icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></div><h3>合起來挖（礦池）</h3><p>很多人把機器的力氣合在一起，比較常挖到；收入再照每個人出了多少運算量分。每次分得少，但比較穩定。</p></div>
+    </div>
+    <p class="ae-tip ae-mt"><b>合得太大會怎樣？</b>一個礦池如果合到佔了全網大部分的運算能力，就碰到挖礦這套做法的限度：掌握過半運算能力的人能做到哪些事、做不到哪些事，{% include ai-learn/chref.html module=mod slug="limits" anchor="majority" label="第五幕" %}會拆開來看。</p>
+    <p class="ae-key"><small>只記一句</small>礦池是很多人把機器合起來挖，照出力多少分獎勵；合得太大，就是第五幕要談的問題。</p>
+    <p class="ae-source">出處：比特幣開發者指南〈<a href="https://developer.bitcoin.org/devguide/mining.html" target="_blank" rel="noopener">Mining</a>〉（Solo mining：收入全歸自己、兩次收入間隔較長；Pooled mining：“pools resources with other miners to find blocks more often, with the proceeds being shared among the pool miners in rough correlation to the amount of hashing power they each contributed”，2026-12-11 開啟原文核對）。</p>
+  </div>
+</section>
+
+<section id="quiz3" class="ae-quizband">
+  <div class="edu-container">
+    <div class="ae-quiz" data-ae-quiz="D">
+      <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗 3／5：第三幕</span></div>
+      <p class="ae-quiz__q">國外同好在他那邊賣一顆二手鏡頭，買家傳訊說：「我剛轉了，畫面顯示 0 個確認，你可以先寄了。」同好問史旺姬怎麼回，哪一句最準？</p>
+      <ul class="ae-quiz__opts">
+        <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>0 個確認就是已經寫進帳本了，可以寄</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>永遠要等 6 個確認，這是比特幣的規定</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>請挖礦的人把難度調低，這筆就會比較快確認</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>等它被收進區塊、後面再接幾個再寄；要等幾個，可以看東西貴不貴自己決定</span></button></li>
+      </ul>
+      <div class="ae-quiz__result" tabindex="-1" hidden>
+        <strong data-ae-verdict></strong> D。0 個確認代表交易還在排隊，沒寫進帳本。被收進區塊算 1 個確認，後面每接一個再加 1，越多越難改；要等幾個才算數，由收款的人自己決定。
+        <ul class="ae-quiz__why">
+          <li><b>A</b>：0 個確認代表還沒被收進任何區塊，也就是還沒寫進帳本。</li>
+          <li><b>B</b>：6 個是常見說法，開發者指南自己也說這個數字有點隨意；比特幣沒有規定一定要等幾個。</li>
+          <li><b>C</b>：難度是每 2,016 個區塊照規則自動調一次，不會為了某一筆調整。</li>
+        </ul>
+        <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+      </div>
+      <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>D。0 個確認還沒寫進帳本；收進區塊後算 1 個，後面每接一個再加 1。6 個是常見說法不是規定，難度也不會為某一筆調整；要等幾個，由收款的人依金額和風險自己決定。</div></details>
+      <p class="ae-quiz__hint">自學計分：先選定再看解答；答錯的話，回到上面的 <a href="#confirmations" style="color:var(--ae-tip)">「確認數：這一筆上面疊了幾頁」</a> 或 <a href="#retarget" style="color:var(--ae-tip)">「題目自己調難易」</a> 重看一次。</p>
+    </div>
+  </div>
+</section>
