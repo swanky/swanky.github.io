@@ -2,285 +2,254 @@
   'use strict';
   const byId = id => document.getElementById(id);
   const reader = byId('reader');
-  const imageRoot = reader.dataset.imageBase.replace(/\/?$/, '/');
-  const sourceRoot = reader.dataset.sourceBase.replace(/\/?$/, '/');
+  const params = new URLSearchParams(location.search);
+  const requestedChapter = Number(reader.dataset.chapter);
+  const root = reader.dataset.base;
+  const available = reader.dataset.chapters.split(',').map(Number);
+  const chapterIndex = available.indexOf(requestedChapter);
   const data = window.comicChapters;
-  const chapterNumbers = [1, 2, 3].filter(n => Array.isArray(data[n]?.pages) && data[n].pages.length);
-  if (chapterNumbers.length !== 3)
+  if (!data?.[requestedChapter]?.pages?.length || chapterIndex < 0) {
     byId('error').hidden = false;
-  else
-    init();
-  function init() {
-    const pages = [], sections = [];
-    const numberText = ['', '一', '二', '三'];
-    const chapterName = n => '第' + numberText[n] + '回';
-    const chapterTitle = n => chapterName(n) + '　' + String(data[n].title || '').replace(/^第[一二三123]回[\s　．・、，：:]*/, '');
-    for (const n of chapterNumbers) {
-      const chapter = data[n];
-      byId('chapter').add(new Option(chapterTitle(n), String(n)));
-      chapter.pages.forEach((entry, p) => pages.push({ n, page: p + 1, entry }));
-    }
-    const key = 'swanky.jinpingmei.comic-reader.early-chapters.v1';
-    let memory = {};
-    try {
-      memory = JSON.parse(localStorage.getItem(key) || '{}') || {};
-    }
-    catch { }
-
-    function lookup(n, p) { return pages.findIndex(item => item.n === Number(n) && item.page === Number(p)); }
-
-    function fragment() {
-      const match = location.hash.match(/^#ch([123])-p(\d+)$/i);
-      return match ? lookup(match[1], match[2]) : -1;
-    }
-    const direct = fragment(), saved = lookup(memory.n, memory.page);
-    let at = direct >= 0 ? direct : Math.max(0, saved);
-    let paged = typeof memory.paged === 'boolean' ? memory.paged : !matchMedia('(max-width: 700px)').matches;
-    let large = memory.large === true;
-    let previousChapter = null, scrollJob = 0, quiet = false;
-    const text = (tag, cls, content) => {
-      const node = document.createElement(tag);
-      if (cls)
-        node.className = cls;
-      if (content)
-        node.textContent = content;
-      return node;
-    };
-
-    function record() {
-      const { n, page } = pages[at];
-      try {
-        localStorage.setItem(key, JSON.stringify({ n, page, paged, large }));
-      }
-      catch { }
-      if (/^#ch[123]-p\d+$/i.test(location.hash)) {
-        const hash = '#ch' + n + '-p' + page;
-        if (hash !== location.hash)
-          try {
-            history.replaceState(null, '', hash);
-          }
-          catch { }
-      }
-    }
-
-    function sourceLink(item) {
-      const a = text('a', '', '讀對應原文 ↗');
-      a.href = sourceRoot + String(item.n).padStart(3, '0') + '/#' + item.entry.source;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      return a;
-    }
-
-    function caption(value) {
-      const out = text('figcaption', 'script');
-      for (const line of value.split(/\n+/).map(s => s.trim()).filter(Boolean)) {
-        const voice = line.match(/^([^：:「『]{1,8})[：:]\s*[「『](.+)[」』]$/);
-        if (voice) {
-          const row = text('p', 'speech');
-          row.append(text('span', 'speaker', voice[1]), text('span', 'bubble', voice[2]));
-          out.append(row);
-        }
-        else if (/^篤[。！!]?$/u.test(line))
-          out.append(text('span', 'sound', line));
-        else
-          out.append(text('p', 'narration', line));
-      }
-      return out;
-    }
-
-    function renderSection(item, index) {
-      const page = text('section', 'sheet'), folio = text('div', 'folio');
-      const key = 'ch' + item.n + '-p' + item.page;
-      page.id = key;
-      page.dataset.count = item.entry.panels.length;
-      page.setAttribute('aria-label', chapterName(item.n) + '第' + item.page + '頁');
-      const folioText = chapterName(item.n) + '　' + item.page + '／' + data[item.n].pages.length + ' 頁';
-      const menu = text('button', 'to-menu', folioText + '　章目 ↑');
-      menu.type = 'button';
-      menu.setAttribute('aria-label', folioText + '，回章目切換頁面');
-      menu.addEventListener('click', () => { at = index; syncControls(); record(); jumpToContents(); });
-      folio.append(menu, sourceLink(item));
-      page.append(folio);
-      const script = text('details', 'page-transcript'), list = text('ol');
-      script.append(text('summary', '', '展開本頁文字稿'));
-      item.entry.panels.forEach((panel, j) => {
-        const frame = text('figure', 'frame'), a = text('a', 'image'), img = document.createElement('img');
-        const fullImage = imageRoot + panel.image;
-        const smallImage = fullImage.replace(/\.webp$/i, '-small.webp');
-        a.href = fullImage;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.setAttribute('aria-label', '放大本頁第' + (j + 1) + '格：' + panel.alt);
-        img.alt = panel.alt || '';
-        img.decoding = 'async';
-        if (index !== at)
-          img.loading = 'lazy';
-        if (panel.width > 0 && panel.height > 0) {
-          img.width = panel.width;
-          img.height = panel.height;
-          frame.style.setProperty('--panel-width', panel.width + 'px');
-          frame.style.setProperty('--ratio', panel.width + '/' + panel.height);
-        }
-        img.srcset = smallImage + ' 1x, ' + fullImage + ' 2x';
-        img.src = smallImage;
-        a.append(img);
-        frame.append(a);
-        const line = String(panel.text || '').trim();
-        if (line)
-          frame.append(caption(line));
-        page.append(frame);
-        list.append(text('li', '', line || '（無字格）' + (panel.alt || '')));
-      });
-      script.append(list);
-      page.append(script);
-      return page;
-    }
-    pages.forEach((item, i) => {
-      if (item.page === 1) {
-        const heading = text('h2', 'chapterbreak', chapterTitle(item.n));
-        heading.dataset.chapter = String(item.n);
-        byId('comic').append(heading);
-      }
-      const section = renderSection(item, i);
-      sections.push(section);
-      byId('comic').append(section);
-    });
-
-    function syncControls() {
-      const { n, page } = pages[at];
-      if (previousChapter !== n) {
-        byId('chapter').value = String(n);
-        byId('page').replaceChildren();
-        data[n].pages.forEach((_, i) => byId('page').add(new Option('第 ' + (i + 1) + ' 頁', String(i + 1))));
-        previousChapter = n;
-      }
-      byId('page').value = String(page);
-      const next = pages[at + 1], prev = pages[at - 1];
-      document.querySelectorAll('.position').forEach(node => { node.textContent = chapterName(n) + ' · ' + page + '／' + data[n].pages.length; });
-      document.querySelectorAll('[data-prev]').forEach(node => {
-        node.disabled = !prev;
-        node.textContent = prev && prev.n !== n ? '回上一回' : '上一頁';
-      });
-      document.querySelectorAll('[data-next]').forEach(node => {
-        node.disabled = !next;
-        node.textContent = next && next.n !== n ? '讀下一回' : '下一頁';
-      });
-      byId('end').hidden = paged && !!next;
-    }
-
-    function display() {
-      byId('comic').classList.toggle('paged', paged);
-      byId('comic').classList.toggle('large', large);
-      byId('large').setAttribute('aria-pressed', String(large));
-      byId('scroll-mode').setAttribute('aria-pressed', String(!paged));
-      byId('page-mode').setAttribute('aria-pressed', String(paged));
-      sections.forEach((s, i) => { s.hidden = paged && i !== at; });
-      document.querySelectorAll('.chapterbreak').forEach(h => { h.hidden = paged && Number(h.dataset.chapter) !== pages[at].n; });
-      document.querySelectorAll('[data-pager]').forEach(node => { node.hidden = !paged; });
-      syncControls();
-    }
-
-    function scrollToCurrent() {
-      quiet = true;
-      if (scrollJob) {
-        cancelAnimationFrame(scrollJob);
-        scrollJob = 0;
-      }
-      // Inline scroll behavior keeps the saved bookmark fixed while a long chapter is being positioned.
-      const anchor = paged ? byId('controls') : sections[at];
-      anchor.scrollIntoView({ block: 'start', behavior: 'instant' });
-      requestAnimationFrame(() => { quiet = false; });
-    }
-
-    function go(target, align) {
-      if (target < 0 || target >= pages.length)
-        return;
-      byId('backread').hidden = true;
-      at = target;
-      display();
-      record();
-      if (align)
-        scrollToCurrent();
-      byId('status').textContent = sections[at].getAttribute('aria-label');
-    }
-    byId('chapter').onchange = () => go(lookup(byId('chapter').value, 1), true);
-    byId('page').onchange = () => go(lookup(pages[at].n, byId('page').value), true);
-    byId('scroll-mode').onclick = () => { if (paged) {
-      paged = false;
-      go(at, true);
-    } };
-    byId('page-mode').onclick = () => { if (!paged) {
-      paged = true;
-      go(at, true);
-    } };
-    byId('large').onclick = () => { large = !large; display(); record(); };
-    document.querySelectorAll('[data-prev],[data-next]').forEach(button => {
-      button.onclick = () => {
-        go(at + (button.hasAttribute('data-prev') ? -1 : 1), true);
-        if (button.closest('#bottom'))
-          byId('page').focus({ preventScroll: true });
-      };
-    });
-
-    function jumpToContents() {
-      quiet = true;
-      if (scrollJob) {
-        cancelAnimationFrame(scrollJob);
-        scrollJob = 0;
-      }
-      byId('chapter').focus({ preventScroll: true });
-      byId('backread').hidden = false;
-      byId('tools').scrollIntoView({ block: 'start', behavior: 'instant' });
-      requestAnimationFrame(() => { quiet = false; });
-    }
-    byId('returntop').onclick = jumpToContents;
-    byId('backread').onclick = () => {
-      byId('backread').hidden = true;
-      if (paged)
-        sections[at].scrollIntoView({ block: 'start', behavior: 'instant' });
-      else
-        scrollToCurrent();
-      sections[at].querySelector('.to-menu').focus({ preventScroll: true });
-    };
-    window.addEventListener('scroll', () => {
-      if (paged || quiet || scrollJob)
-        return;
-      scrollJob = requestAnimationFrame(() => {
-        scrollJob = 0;
-        if (paged || quiet)
-          return;
-        const mark = Math.min(innerHeight * .35, 240);
-        let lo = 0, hi = sections.length - 1;
-        while (lo < hi) {
-          const mid = Math.ceil((lo + hi) / 2);
-          if (sections[mid].getBoundingClientRect().top <= mark)
-            lo = mid;
-          else
-            hi = mid - 1;
-        }
-        if (lo !== at) {
-          at = lo;
-          syncControls();
-          record();
-        }
-      });
-    }, { passive: true });
-    window.addEventListener('hashchange', () => { const i = fragment(); if (i >= 0)
-      go(i, true); });
-    document.addEventListener('keydown', e => {
-      if (!paged || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest('select,input,textarea,summary'))
-        return;
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-        e.preventDefault();
-        go(at + (e.key === 'ArrowLeft' ? -1 : 1), true);
-      }
-    });
-    byId('tools').hidden = false;
-    byId('returntop').hidden = false;
-    display();
-    if (saved > 0 && direct < 0)
-      byId('resume').textContent = '接續上次閱讀';
-    if (at > 0)
-      requestAnimationFrame(scrollToCurrent);
+    return;
   }
+  const pages=[], sections=[];
+  function chapterName(n) {
+    const digits='零一二三四五六七八九', units=['','十','百','千'];
+    const places=String(n).split('');
+    if(places.length>units.length)return '第'+n+'回';
+    let label='',zero=false;
+    places.forEach((place,i)=>{
+      const digit=Number(place),power=places.length-i-1;
+      if(!digit){zero=true;return;}
+      if(zero)label+=digits[0];
+      if(i!==0||digit!==1||power!==1)label+=digits[digit];
+      label+=units[power];zero=false;
+    });
+    return '第'+label+'回';
+  }
+  const chapterTitle=n=>chapterName(n)+'　'+String(data[n].title||'').replace(/^第[零〇一二三四五六七八九十百千萬兩\d]+回[\s　．・、，：:]*/,'');
+  const chapterUrl = n => root + String(n).padStart(3, '0') + '/';
+  const sourcePath = reader.dataset.source;
+  const previous=available[chapterIndex-1], following=available[chapterIndex+1];
+  for (const n of available) byId('chapter').add(new Option(chapterName(n), String(n)));
+  data[requestedChapter].pages.forEach((entry, i) => pages.push({n: requestedChapter, page: i+1, entry}));
+  const key = 'swanky.comic.chapter.v2.' + requestedChapter;
+  let memory = {};
+  try {
+    memory = JSON.parse(localStorage.getItem(key) || 'null');
+    if (!memory) {
+      const old = JSON.parse(localStorage.getItem('swanky.jinpingmei.comic-reader.early-chapters.v1') || 'null');
+      memory = old?.n === requestedChapter ? old : {};
+    }
+  } catch { memory = {}; }
+  function lookup(n,p) {return pages.findIndex(item=>item.n===Number(n)&&item.page===Number(p));}
+  function fragment() {
+    if(location.hash==='#last-page')return pages.length-1;
+    const match=location.hash.match(/^#ch(\d+)-p(\d+)$/i);
+    return match ? lookup(match[1],match[2]) : -1;
+  }
+  const direct=fragment(), saved=lookup(memory.n,memory.page);
+  let at=direct>=0 ? direct : Math.max(0,saved);
+  const targetPanel=direct>=0?Number(params.get('panel')):(memory.panel>1?memory.panel:0);
+  let returningToPanel=Number.isInteger(targetPanel)&&targetPanel>0&&targetPanel<=pages[at].entry.panels.length;
+  let currentPanel=returningToPanel?targetPanel:1;
+  let paged=typeof memory.paged==='boolean'?memory.paged:false;
+  let large=memory.large===true;
+  let previousChapter=null, scrollJob=0, quiet=false;
+  const text=(tag,cls,content)=>{
+    const node=document.createElement(tag);
+    if(cls) node.className=cls;
+    if(content) node.textContent=content;
+    return node;
+  };
+  function record() {
+    const {n,page}=pages[at];
+    const entry=pages[at].entry;
+    const source=entry.panels[currentPanel-1].source||entry.source;
+    byId('header-source').href=sourceLink({n,page,entry:{source}},currentPanel).href;
+    try {localStorage.setItem(key,JSON.stringify({n,page,panel:currentPanel,paged,large}));localStorage.setItem('swanky.comic.last-chapter',JSON.stringify({n,page,panel:currentPanel}));} catch {}
+    if(location.hash==='#last-page'||/^#ch\d+-p\d+$/i.test(location.hash)){
+      const hash='#ch'+n+'-p'+page;
+      try {
+        const url=new URL(location.href);
+        url.hash=hash;
+        if(currentPanel>1)url.searchParams.set('panel',currentPanel);else url.searchParams.delete('panel');
+        if(url.href!==location.href)history.replaceState(null,'',url.href);
+      } catch {}
+    }
+  }
+  function sourceLink(item,panelNumber=1) {
+    const a=text('a','','讀對應原文 ↗');
+    const query=new URLSearchParams({comicPage:String(item.page||1),panel:String(panelNumber)});
+    a.href=sourcePath+'?'+query+'#'+item.entry.source;
+    return a;
+  }
+  function caption(value) {
+    const out=text('figcaption','script');
+    for(const line of value.split(/\n+/).map(s=>s.trim()).filter(Boolean)) {
+      const voice=line.match(/^([^：:「『]{1,8})[：:]\s*[「『](.+)[」』]$/);
+      if(voice) {
+        const row=text('p','speech');
+        row.append(text('span','speaker',voice[1]),text('span','bubble',voice[2]));out.append(row);
+      } else if (/^篤[。！!]?$/u.test(line)) out.append(text('span','sound',line));
+      else out.append(text('p','narration',line));
+    }
+    return out;
+  }
+  function renderSection(item,index) {
+    const page=text('section','sheet'), folio=text('div','folio');
+    const key='ch'+item.n+'-p'+item.page;
+    page.id=key;page.dataset.count=item.entry.panels.length;
+    if(item.entry.layout==='lead-two'&&item.entry.panels.length===3)page.dataset.layout='lead-two';
+    page.setAttribute('aria-label',chapterName(item.n)+'第'+item.page+'頁');
+    const folioText=chapterName(item.n)+'　'+item.page+'／'+data[item.n].pages.length+' 頁';
+    const menu=text('button','to-menu',folioText+'　章目 ↑');
+    menu.type='button';
+    menu.setAttribute('aria-label',folioText+'，回章目切換頁面');
+    menu.addEventListener('click',()=>{if(at!==index)currentPanel=1;at=index;syncControls();record();jumpToContents();});
+    folio.append(menu,sourceLink({...item,entry:{source:item.entry.panels[0].source||item.entry.source}}));page.append(folio);
+    const script=text('details','page-transcript'),list=text('ol');
+    script.append(text('summary','','展開本頁文字稿'));
+    item.entry.panels.forEach((panel,j)=>{
+      const frame=text('figure','frame'),a=text('a','image'),img=document.createElement('img');
+      if(panel.width<400){frame.dataset.scale='inset';frame.style.setProperty('--native-width',panel.width+'px');}
+      else if(panel.role==='detail')frame.dataset.scale='detail';
+      else if(panel.width>=1200&&panel.width>panel.height)frame.dataset.scale='wide';
+      if(panel.dialogueSide)frame.dataset.speakerSide=panel.dialogueSide;
+      a.href=reader.dataset.imageBase+panel.image;a.target='_blank';a.rel='noopener';
+      a.setAttribute('aria-label','放大本頁第'+(j+1)+'格：'+panel.alt);
+      img.src=a.href;img.alt=panel.alt||'';img.decoding='async';
+      if(index!==at) img.loading='lazy';
+      if(panel.width&&panel.height){img.width=panel.width;img.height=panel.height;img.style.setProperty('--ratio',panel.width+'/'+panel.height);}
+      a.append(img);frame.append(a);
+      const line=String(panel.text||'').trim();
+      if(line) frame.append(caption(line));
+      page.append(frame);
+      const transcriptLine=text('li','',line||'（無字格）'+(panel.alt||''));
+      transcriptLine.append(' ',sourceLink({n:item.n,page:item.page,entry:{source:panel.source||item.entry.source}},j+1));
+      list.append(transcriptLine);
+    });
+    script.append(list);page.append(script);
+    return page;
+  }
+  pages.forEach((item,i)=>{
+    if(item.page===1) {
+      const heading=text('h2','chapterbreak',chapterTitle(item.n));
+      heading.dataset.chapter=String(item.n);
+      byId('comic').append(heading);
+    }
+    const section=renderSection(item,i);sections.push(section);byId('comic').append(section);
+  });
+  function syncControls() {
+    const {n,page}=pages[at];
+    if(previousChapter!==n) {
+      byId('chapter').value=String(n);
+      byId('page').replaceChildren();
+      data[n].pages.forEach((_,i)=>byId('page').add(new Option('第 '+(i+1)+' 頁',String(i+1))));
+      previousChapter=n;
+    }
+    byId('page').value=String(page);
+    const next=pages[at+1],prev=pages[at-1];
+    document.querySelectorAll('.position').forEach(node=>{node.textContent=chapterName(n)+' · '+page+'／'+data[n].pages.length;});
+    document.querySelectorAll('[data-prev]').forEach(node=>{
+      node.disabled=!prev&&!previous;node.textContent=!prev&&previous?'回上一回':'上一頁';
+    });
+    document.querySelectorAll('[data-next]').forEach(node=>{
+      node.disabled=!next&&!following;node.textContent=!next&&following?'讀下一回':'下一頁';
+    });
+    byId('end').hidden=paged&&!!next;
+    document.querySelector('.chapter-end').hidden=paged&&!!next;
+  }
+  function display() {
+    byId('comic').classList.toggle('paged',paged);byId('comic').classList.toggle('large',large);
+    byId('large').setAttribute('aria-pressed',String(large));
+    byId('scroll-mode').setAttribute('aria-pressed',String(!paged));
+    byId('page-mode').setAttribute('aria-pressed',String(paged));
+    sections.forEach((s,i)=>{s.hidden=paged&&i!==at;});
+    document.querySelectorAll('.chapterbreak').forEach(h=>{h.hidden=paged&&Number(h.dataset.chapter)!==pages[at].n;});
+    document.querySelectorAll('[data-pager]').forEach(node=>{node.hidden=!paged;});
+    syncControls();
+  }
+  function scrollToCurrent() {
+    quiet=true;
+    if(scrollJob){cancelAnimationFrame(scrollJob);scrollJob=0;}
+    // Inline scroll behavior keeps the saved bookmark fixed while a long chapter is being positioned.
+    const anchor=sections[at];
+    anchor.scrollIntoView({block:'start',behavior:'instant'});
+    requestAnimationFrame(()=>{quiet=false;});
+  }
+  function go(target,align) {
+    if(target<0){if(previous)location.href=chapterUrl(previous)+'#last-page';return;}
+    if(target>=pages.length){if(following)location.href=chapterUrl(following);return;}
+    returningToPanel=false;
+    currentPanel=1;
+    byId('backread').hidden=true;
+    at=target;display();record();
+    if(align) scrollToCurrent();
+    byId('status').textContent=sections[at].getAttribute('aria-label');
+  }
+  byId('chapter').onchange=()=>{location.href=chapterUrl(Number(byId('chapter').value))+'#ch'+byId('chapter').value+'-p1';};
+  byId('page').onchange=()=>go(lookup(pages[at].n,byId('page').value),true);
+  byId('scroll-mode').onclick=()=>{if(paged){paged=false;go(at,true);}};
+  byId('page-mode').onclick=()=>{if(!paged){paged=true;go(at,true);}};
+  byId('large').onclick=()=>{large=!large;display();record();};
+  document.querySelectorAll('[data-prev],[data-next]').forEach(button=>{
+    button.onclick=()=>{
+      go(at+(button.hasAttribute('data-prev')?-1:1),true);
+      if(button.closest('#bottom')) byId('page').focus({preventScroll:true});
+    };
+  });
+  function jumpToContents(){
+    quiet=true;
+    byId('options').open=true;
+    if(scrollJob){cancelAnimationFrame(scrollJob);scrollJob=0;}
+    byId('chapter').focus({preventScroll:true});
+    byId('backread').hidden=false;
+    byId('tools').scrollIntoView({block:'start',behavior:'instant'});
+    requestAnimationFrame(()=>{quiet=false;});
+  }
+  byId('returntop').onclick=jumpToContents;
+  byId('backread').onclick=()=>{
+    byId('backread').hidden=true;
+    if(paged)sections[at].scrollIntoView({block:'start',behavior:'instant'});else scrollToCurrent();
+    sections[at].querySelector('.to-menu').focus({preventScroll:true});
+  };
+  const resumeTracking=()=>{returningToPanel=false;};
+  window.addEventListener('wheel',resumeTracking,{passive:true});
+  window.addEventListener('touchmove',resumeTracking,{passive:true});
+  window.addEventListener('pointerdown',e=>{if(e.clientX>=document.documentElement.clientWidth)resumeTracking();});
+  window.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageUp','PageDown','Home','End',' '].includes(e.key))resumeTracking();});
+  window.addEventListener('scroll',()=>{
+    if(quiet||returningToPanel||scrollJob)return;
+    scrollJob=requestAnimationFrame(()=>{
+      scrollJob=0;
+      if(quiet||returningToPanel)return;
+      const mark=Math.min(innerHeight*.35,240);
+      let lo=paged?at:0,hi=paged?at:sections.length-1;
+      while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(sections[mid].getBoundingClientRect().top<=mark)lo=mid;else hi=mid-1;}
+      const frames=sections[lo].querySelectorAll('.frame');
+      let panel=1;
+      for(let j=1;j<frames.length;j++){
+        const top=frames[j].getBoundingClientRect().top;
+        if(top<=mark&&top>frames[j-1].getBoundingClientRect().top+1)panel=j+1;
+      }
+      if(lo!==at||panel!==currentPanel){at=lo;currentPanel=panel;syncControls();record();}
+    });
+  },{passive:true});
+  window.addEventListener('hashchange',()=>{const n=Number(location.hash.match(/^#ch(\d+)-p\d+$/i)?.[1]);if(n&&n!==requestedChapter){location.href=chapterUrl(n)+location.hash;return}const i=fragment();if(i>=0)go(i,true);});
+  document.addEventListener('keydown',e=>{
+    if(!paged||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('select,input,textarea,summary'))return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(at+(e.key==='ArrowLeft'?-1:1),true);}
+  });
+  byId('tools').hidden=false;display();record();
+  if(saved>0&&direct<0) byId('resume').textContent='接續上次閱讀';
+  if(returningToPanel){
+    const frame=sections[at].querySelectorAll('.frame')[targetPanel-1];
+    Promise.all([document.fonts.ready,frame.querySelector('img').decode().catch(()=>{})]).then(()=>{if(returningToPanel)frame.scrollIntoView({block:'center',behavior:'instant'});});
+  }
+  else if(at>0) requestAnimationFrame(scrollToCurrent);
+  window.observeComicReading?.({
+    chapter:requestedChapter, edition:'story', sections, sourcePath,
+    returnPage:direct>=0?pages[direct].page:0, returnPanel:direct>=0?targetPanel:0
+  });
 })();

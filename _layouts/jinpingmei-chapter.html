@@ -70,6 +70,9 @@
     </nav>
   </header>
 
+  {%- if page.edition == 'wanli' -%}
+    {%- assign comic = site.data.jinpingmei_comic.chapters | where: 'number', page.chapter | first -%}
+  {%- endif -%}
   {% assign chapters = site.jinpingmei | where: 'edition', page.edition | sort: 'chapter' %}
   {% assign idx = -1 %}
   {% for c in chapters %}{% if c.chapter == page.chapter %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
@@ -88,6 +91,10 @@
       <span class="jpm-volume">{{ page.edition_label }}{% if page.edition == 'wanli' %}{% if page.chapter == 0 %}・卷首{% else %}・卷之{{ page.volume }}{% endif %}{% endif %}</span>
       <h1>{{ page.label }}{% if page.couplet != '' %}<small>{{ page.couplet }}</small>{% endif %}</h1>
       <p class="jpm-edition-switch"><a href="{{ other_url | relative_url }}">對照{{ other_label }}・{{ page.label }} ⇄</a></p>
+      {% if comic %}
+        {% capture comic_path %}/jinpingmei/comic/{{ page.chapter | prepend: '00' | slice: -3, 3 }}/{% endcapture %}
+        <p class="jpm-edition-switch"><a id="comic-entry" data-chapter="{{ page.chapter }}" href="{{ comic_path | relative_url }}">讀{{ page.label }}漫畫</a> <a id="return-origin" hidden></a></p>
+      {% endif %}
     </header>
 
     {% include jinpingmei/chapter-guide.html %}
@@ -147,5 +154,10 @@
   {%- if jpm_anchors and jpm_anchors.size > 0 -%}
   <script src="{{ '/assets/js/chapter-anchors.js' | relative_url }}?v=20260815-1" defer></script>
   {%- endif -%}
+  {% if comic %}
+    {% capture comic_script %}/assets/jinpingmei-comic/ch{{ page.chapter }}/book.js{% endcapture %}
+    <script defer src="{{ comic_script | relative_url }}?v=redraw-a1"></script>
+    <script defer src="{{ '/assets/js/jinpingmei-comic-source.js' | relative_url }}"></script>
+  {% endif %}
 </body>
 </html>

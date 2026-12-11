@@ -3,42 +3,41 @@ layout: null
 title: 漫畫人物對照｜金瓶梅詞話
 description: 從《金瓶梅詞話》前三回的漫畫認識武松、武大、西門慶、潘金蓮、王婆與餘氏。可以隱藏名字試著認人，也能直接翻到每個人物出場的那一頁。
 permalink: /jinpingmei/comic/cast/
-comic_images: https://swanky.github.io/comic-assets/
 cast:
   - name: 武松
-    image: ch1/images/08
-    alt: 濃眉方臉的旅人在街邊酒肆端起酒碗。
-    detail: 眉骨方，肩膀寬。喝酒時袖子挽起，露出粗壯的手臂。他是武大的弟弟，站在哥哥身旁，高出一大截。
+    image: ch1/08
+    alt: 濃眉男子束髮，穿深色長袍在街邊酒肆舉起酒碗。
+    detail: 濃眉、寬肩，頭髮束在頭頂。在景陽岡下，他端起酒碗，偏要獨自上山。
     label: 看武松上岡前喝酒
     place: ch1-p6
   - name: 武大
-    image: ch1/images/21
-    alt: 戴軟布帽的矮個子男子挑著兩籃炊餅上街。
-    detail: 圓臉上戴著一頂軟布帽，兩籃炊餅用一根扁擔挑起。他是武松的哥哥，也是潘金蓮的丈夫。
+    image: ch1/21
+    alt: 戴深色布帽的男子挑著兩籃炊餅走過街市。
+    detail: 戴布帽、穿褐色短衣，肩上的扁擔挑著兩籃炊餅。他是武松的哥哥。
     label: 看武大挑餅出門
     place: ch1-p14
   - name: 西門慶
-    image: ch3/images/04
-    alt: 戴黑頭巾的青年手持灑金摺扇，揚起另一隻手。
-    detail: 眉眼細長，黑頭巾上橫插金簪。他帶著灑金摺扇到茶坊，請王婆設法讓他再見潘金蓮。
+    image: ch3/04
+    alt: 穿深青袍的男子手執摺扇，揚起另一隻手。
+    detail: 黑帽下眉眼細長，嘴上蓄鬚。他帶著摺扇到茶坊，請王婆設法讓他再見潘金蓮。
     label: 看西門慶與王婆談條件
     place: ch3-p3
   - name: 潘金蓮
-    image: ch3/images/18
-    alt: 畫面右側的女子梳著高髻，戴花簪與紅耳墜，手裡拿著針。
-    detail: 往右看，金色花簪插進盤起的高髻，紅耳墜垂在頰邊。到了茶坊裡，金蓮換上白衫和藍比甲，替王婆縫衣。
+    image: ch3/18
+    alt: 畫面右側的年輕女子髮髻插著金簪，一手拿針，望向王婆。
+    detail: 高髻上插著小巧的金簪，深色衣襟鑲著紅邊。王婆請她來茶坊裁衣，她做著針線，眼睛仍望著說話的人。
     label: 看金蓮接下裁衣的活
     place: ch3-p12
   - name: 王婆
-    image: ch3/images/03
-    alt: 頭戴花布包巾、兩頰豐厚的年長婦人舉起五指。
-    detail: 花頭巾包住髮髻，兩頰豐厚，說話時常瞇起眼。這位茶坊主人舉起手，正在給西門慶數接近金蓮的條件。
+    image: ch3/03
+    alt: 穿褐色衣裳的年長婦人，在茶桌前豎起五指。
+    detail: 頭髮挽起，額上皺紋分明。她舉手給西門慶數條件，另一隻手還擱在茶桌上。
     label: 看王婆伸出五指
     place: ch3-p2
   - name: 餘氏
-    image: ch1/images/27
-    alt: 畫面左側梳灰白低髻的年長女子，穿著長袍，伸手指向前方。
-    detail: 左側穿深赭色長袍的是張宅女主人。灰白髮髻貼近後頸，長眉下是一張窄臉，伸手指人時身子依然筆直。
+    image: ch1/27
+    alt: 靠近畫面中央的婦人抬手向張大戶說話，金蓮垂手站在她身後。
+    detail: 張宅女主人。她穿淺色寬袖與花紋背心，轉身質問張大戶時，金蓮就在一旁。
     label: 看張宅裡的餘氏
     place: ch1-p18
 ---
@@ -108,13 +107,15 @@ cast:
     </div>
     <section class="portraits" id="portraits" aria-label="漫畫裡的六位人物">
       {% for character in page.cast %}
-      {% assign image = page.comic_images | append: character.image %}
+      {% assign image = site.data.jinpingmei_comic.image_base | append: character.image | append: '.jpg' %}
+      {% assign num = character.image | split: '/' | first | remove: 'ch' | prepend: '00' | slice: -3, 3 %}
+      {% capture chapter_url %}/jinpingmei/comic/{{ num }}/{% endcapture %}
       <figure>
-        <img src="{{ image }}-small.webp" srcset="{{ image }}-small.webp 1x, {{ image }}.webp 2x" alt="{{ character.alt | escape }}" decoding="async" width="512" height="512"{% if forloop.index > 2 %} loading="lazy"{% endif %}>
+        <img src="{{ image | escape }}" alt="{{ character.alt | escape }}" decoding="async" width="512" height="512"{% if forloop.index > 2 %} loading="lazy"{% endif %}>
         <figcaption>
           <h2>{{ character.name }}</h2>
           <p>{{ character.detail }}</p>
-          <a href="{{ '/jinpingmei/comic/' | relative_url }}#{{ character.place }}">{{ character.label }} →</a>
+          <a href="{{ chapter_url | relative_url }}#{{ character.place }}">{{ character.label }} →</a>
         </figcaption>
       </figure>
       {% endfor %}

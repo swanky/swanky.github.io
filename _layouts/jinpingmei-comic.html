@@ -1,0 +1,49 @@
+{%- assign chapters = site.data.jinpingmei_comic.chapters -%}
+{%- assign chapter = chapters | where: "number", page.comic_number | first -%}
+{%- assign current = page.comic_number | minus: 1 -%}
+{%- assign next_index = current | plus: 1 -%}
+{%- assign previous_index = current | minus: 1 -%}
+{%- assign serial = page.comic_number | prepend: '00' | slice: -3, 3 -%}
+{%- capture source %}/jinpingmei/text/{{ serial }}/{% endcapture -%}
+{%- capture book_script %}/assets/jinpingmei-comic/ch{{ page.comic_number }}/book.js{% endcapture -%}
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  {% include jinpingmei/comic-head.html cover=chapter.cover %}
+  <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-comic.css' | relative_url }}?v=redraw-a1">
+</head>
+<body class="comic-reader">
+<a class="skip" href="#comic">跳到漫畫正文</a>
+<main id="reader" data-chapter="{{ page.comic_number }}" data-chapters="{{ chapters | map: 'number' | join: ',' }}" data-base="{{ '/jinpingmei/comic/' | relative_url }}" data-source="{{ source | relative_url }}" data-image-base="{{ site.data.jinpingmei_comic.image_base | escape }}">
+  <header class="mast"><div><p class="book">金瓶梅詞話漫畫</p><h1>{{ chapter.label }}</h1></div></header>
+  <nav class="reader-links" aria-label="本回導覽"><a id="header-source" href="{{ source | relative_url }}">本回原文</a><a href="{{ '/jinpingmei/comic/' | relative_url }}">漫畫目錄</a></nav>
+  <noscript><p>請開啟瀏覽器的 JavaScript 閱讀漫畫，或<a href="{{ source | relative_url }}">閱讀本回原文</a>。</p></noscript>
+  <p id="error" role="status" hidden>這一回的畫格暫時無法載入。請重新整理，或<a href="{{ source | relative_url }}">先讀本回原文</a>。</p>
+  <details id="options" class="settings"><summary>章目與閱讀設定</summary>
+    <div id="tools" hidden>
+      <nav class="booknav" aria-label="選擇閱讀位置">
+        <label>章回 <select id="chapter"></select></label><label>頁次 <select id="page"></select></label>
+        <button type="button" id="backread" hidden>回到剛才那一頁</button><span id="resume" class="resume" role="status"></span>
+      </nav>
+      <div class="controls">
+        <div class="group" role="group" aria-label="閱讀方式"><button class="mode" type="button" id="scroll-mode" aria-pressed="true">直滑條漫</button><button class="mode" type="button" id="page-mode" aria-pressed="false">逐頁翻讀</button><button type="button" id="large" aria-pressed="false">放大文字</button></div>
+        <div class="pager" data-pager><button type="button" data-prev>上一頁</button><span class="position"></span><button type="button" data-next>下一頁</button></div>
+      </div>
+    </div>
+  </details>
+  <div id="comic" aria-label="漫畫正文" tabindex="-1"></div>
+  <div class="pager bottom" id="bottom" data-pager hidden><button type="button" data-prev>上一頁</button><span class="position"></span><button type="button" data-next>下一頁</button></div>
+  <p class="readingend" id="end" hidden>{{ chapter.label }}完</p>
+  <nav class="chapter-end" aria-label="章回結尾">
+    {% if current > 0 %}{% capture previous_url %}/jinpingmei/comic/{{ chapters[previous_index].number | prepend: '00' | slice: -3, 3 }}/{% endcapture %}<a rel="prev" href="{{ previous_url | relative_url }}">回{{ chapters[previous_index].label }}漫畫</a>{% endif %}
+    <a href="{{ source | relative_url }}">讀本回原文</a>
+    {% if next_index < chapters.size %}{% capture next_url %}/jinpingmei/comic/{{ chapters[next_index].number | prepend: '00' | slice: -3, 3 }}/{% endcapture %}<a rel="next" href="{{ next_url | relative_url }}">讀{{ chapters[next_index].label }}漫畫</a>{% else %}<a href="{{ '/jinpingmei/comic/' | relative_url }}">回漫畫目錄</a>{% endif %}
+  </nav>
+  <span class="sr" id="status" role="status"></span>
+  <footer><div class="footerlinks"><a href="{{ '/jinpingmei/comic/' | relative_url }}">漫畫目錄</a><a href="{{ '/jinpingmei/comic/cast/' | relative_url }}">漫畫人物</a><button type="button" id="returntop">閱讀設定</button></div></footer>
+</main>
+<script defer src="{{ book_script | relative_url }}?v=redraw-a1"></script>
+<script defer src="{{ '/assets/js/jinpingmei-comic-metrics.js' | relative_url }}?v=redraw-a1"></script>
+<script defer src="{{ '/assets/js/jinpingmei-comic.js' | relative_url }}?v=redraw-a1"></script>
+</body>
+</html>
