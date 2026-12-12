@@ -137,10 +137,19 @@ test('乳餅跨兩段、撥浪鼓先於哭聲、十六歲是西門慶說的',()=
   assert.match(frame(35,34).sources.note,/西門慶/);
 });
 
+test('第九回誤打李外傳，旁白和眾人對白分行',()=>{
+  const frame=load([9]).comicChapters[9].pages[28].panels[2];
+  assert.equal(frame.id,'jpm-009-0040');
+  assert.deepEqual(frame.text.split('\n'),[
+    '武松又踢了兩腳，李外傳斷了氣。',
+    '眾人：「都頭，此人不是西門慶，錯打了他。」',
+  ]);
+});
+
 test('人物對照每人使用一幅獨立方形特寫',()=>{
   const page=read('jinpingmei/comic/cast/index.html');
   const keys=Array.from(page.matchAll(/^    portrait: ([a-z-]+)$/gm),m=>m[1]);
-  assert.ok(keys.length>=6);
+  assert.equal(keys.length,10);
   assert.equal(new Set(keys).size,keys.length);
   const files=new Set();
   for(const key of keys){
@@ -182,7 +191,7 @@ test('百回兩本逐段插圖，獨立段號與字串安全',()=>{
         count++;
       }
     }
-    assert.deepEqual([count,plates],edition==='wanli'?[3731,22]:[2652,16]);
+    assert.deepEqual([count,plates],edition==='wanli'?[3731,28]:[2652,24]);
   }
   assert.equal(verse('wanli','p-013-0021').file,verse('chongzhen','p-013-0016').file);
   assert.equal(verse('chongzhen','p-013-0021'),null);

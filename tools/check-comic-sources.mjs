@@ -17,7 +17,10 @@ export function audit(write=false) {
     assert.equal(book.pages.length,pages);
     const frames=book.pages.flatMap(page=>page.panels);
     assert.equal(frames.length,panels);
-    for(const {id,sources,text} of frames) {
+    for(const {id,sources,text,alt} of frames) {
+      // Check decoded strings. The caption renderer splits narration and speech on real newlines.
+      for(const [field,value] of Object.entries({text,alt}))
+        assert.doesNotMatch(value||'',/\\[nr]/u,id+' '+field+' 含多餘的換行跳脫字元');
       const linked=[];
       assert.match(id,/^jpm-\d{3}-\d{4}$/);
       assert.ok(!ids.has(id),id);

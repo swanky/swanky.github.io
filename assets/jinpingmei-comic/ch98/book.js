@@ -1115,7 +1115,7 @@ window.comicChapters[98] = {
         {
           "image": "ch98/54.jpg",
           "text": "「只在二三日間，容當面布。」",
-          "alt": "一方綾帕壓著信角。",
+          "alt": "金繩已解開，一方綾帕壓著信角。",
           "id": "jpm-098-0054",
           "sources": {
             "wanli": [

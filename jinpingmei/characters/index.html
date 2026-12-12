@@ -1,7 +1,7 @@
 ---
 layout: null
 title: 角色研究館｜金瓶梅主要角色 AI 選角與人物側寫
-description: 以《金瓶梅詞話》原典為本的十九位主要角色研究：AI 虛擬劇組整理的人物側寫、逐字原文依據與聲音方向，全員擬真攝影風定裝三視圖。西門慶、潘金蓮、李瓶兒、王婆、武松、普靜——書裡的關鍵人物一次看懂。
+description: 逐段查讀《金瓶梅詞話》三十一位人物的身世、關係和關鍵選擇，其中十九人附定裝三視圖。
 permalink: /jinpingmei/characters/
 ---
 <!doctype html>
@@ -27,7 +27,7 @@ permalink: /jinpingmei/characters/
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
   {% include jinpingmei/lightbox-css.html %}
   <link href="{{ '/assets/css/_reading-tokens.css' | relative_url }}?v=20260901-1" rel="stylesheet">
-  <link href="{{ '/assets/css/jinpingmei.css' | relative_url }}?v=20261009-1" rel="stylesheet">
+  <link href="{{ '/assets/css/jinpingmei.css' | relative_url }}?v=20261213-cast" rel="stylesheet">
   {% include jinpingmei/gtag.html %}
 </head>
 <body class="jpm">
@@ -46,9 +46,9 @@ permalink: /jinpingmei/characters/
     <section class="jpm-section" style="padding-bottom: 0">
       <div class="jpu-hero">
         <div class="jpu-hero-main">
-          <p class="act-no reveal"><b>角色研究館</b><span>十九人</span></p>
+          <p class="act-no reveal"><b>角色研究館</b><span>三十一人</span></p>
           <h1 class="act-title reveal">眾生名冊<small>CHARACTER RESEARCH</small></h1>
-          <p class="act-lead reveal">虛擬劇組替《金瓶梅詞話》做了一次完整的「選角前置作業」：從全書文本整理出人物證據，為<b>十九位主要角色</b>建立側寫、關係網、逐字原文依據，再用 AI 生成三視圖設定與聲音方向，全員都已換上擬真攝影風的定裝三視圖。每一頁都附上工作底稿——你可以看到證據，也可以看到指令；多數角色的原文依據還能直接點回那一回的原文。</p>
+          <p class="act-lead reveal">玳安怎麼成了西門小員外？秋菊親眼看見的事，月娘起初為什麼不信？從三十一位人物的故事，讀一讀西門家裡誰能作主。十九人附定裝三視圖。你可以<a href="{{ '/jinpingmei/comic/cast/' | relative_url }}">看漫畫猜人名</a>，也可以<a href="#voices">從十二段原文認人</a>。</p>
           <p class="jpm-edition-switch"><a href="{{ '/jinpingmei/reading/' | relative_url }}#name">一格兩讀 · 同叫金蓮，誰得改名？ ↗</a></p>
         </div>
         <blockquote class="jpu-vquote reveal" lang="zh-Hant">
@@ -59,7 +59,7 @@ permalink: /jinpingmei/characters/
       </div>
       <figure class="jpm-banner jpm-workdoc reveal" style="margin-top: clamp(24px, 4vw, 40px)">
         <a href="{{ '/assets/img/jinpingmei/studio/casting-contact-sheet-v2.jpg' | relative_url }}" class="jpm-zoom" data-gallery="jpm-cast" title="五位女性角色的擬真選角定裝照橫幅"><img src="{{ '/assets/img/jinpingmei/studio/casting-contact-sheet-v2.jpg' | relative_url }}" alt="五位女性角色的擬真選角定裝照橫幅" width="2200" height="1100" loading="lazy"></a>
-        <figcaption>五位核心女性角色的選角定裝照照片</figcaption>
+        <figcaption>五位核心女性角色的定裝照</figcaption>
       </figure>
     </section>
 
@@ -75,8 +75,11 @@ permalink: /jinpingmei/characters/
       {% assign cast = site.jinpingmei_characters | sort: 'order' %}
       <div class="jpm-cast-grid">
         {% for c in cast %}
+        {% if c.order == 20 %}</div><h2 class="jpm-h2" id="voices">從原文認人</h2><div class="jpm-cast-grid">{% endif %}
         <a class="jpm-cast-card reveal" href="{{ c.url | relative_url }}">
+          {% if c.turnaround %}
           <img src="{{ c.turnaround | relative_url }}" alt="{{ c.name }}三視圖角色設定" width="{{ c.turnaround_w | default: 1536 }}" height="{{ c.turnaround_h | default: 1024 }}" loading="lazy">
+          {% else %}<span class="jpm-voice">「{{ c.excerpt_line }}」</span>{% endif %}
           <div class="body">
             <h3>{{ c.name }}</h3>
             {% if c.aliases and c.aliases != "" %}<span class="alias">{{ c.aliases }}</span>{% endif %}

@@ -13,7 +13,7 @@ permalink: /jinpingmei/reading/desire/
 <title>{{ page.title }}｜金瓶梅宇宙</title>
 <meta name="description" content="{{ page.description }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/jpm-desire.css' | relative_url }}?v=1">
+<link rel="stylesheet" href="{{ '/assets/css/jpm-desire.css' | relative_url }}?v=2">
 {% include jinpingmei/gtag.html %}
 </head>
 <body>
@@ -25,7 +25,7 @@ permalink: /jinpingmei/reading/desire/
 <p class="lead">「咱往葡萄架那裏投壺耍子兒去來！」先提議的是金蓮。後來說「今後再不可這般所為」的，也是她。從邀約到拒絕，中間誰還能叫停？</p>
 <div class="pair">
 <figure><img src="{{ images }}verse/vine-1.webp" width="1200" height="800" alt="葡萄架下，金蓮與西門慶相視而笑。"><figcaption>一　邀約　<a href="{{ '/jinpingmei/text/027/' | relative_url }}#p-027-0026">詞話本第 26 段</a></figcaption></figure>
-<figure><img src="{{ images }}verse/vine-2.webp" width="1200" height="800" alt="金蓮皺起眉，抬眼直視前方。"><figcaption>二　拒絕　<a href="{{ '/jinpingmei/text/027/' | relative_url }}#p-027-0036">詞話本第 36 段</a></figcaption></figure>
+<figure><img src="{{ images }}verse/vine-2.webp" width="1200" height="800" alt="金蓮皺起眉，抬眼望去。"><figcaption>二　拒絕　<a href="{{ '/jinpingmei/text/027/' | relative_url }}#p-027-0036">詞話本第 36 段</a></figcaption></figure>
 </div>
 <p class="sub">第二十七回補畫。兩幅神情是漫畫詮釋，原話可回到段落核對。<a href="#ch-27">看這一回怎麼讀 ↓</a></p>
 </header>
@@ -35,6 +35,7 @@ permalink: /jinpingmei/reading/desire/
 <div class="numbers">
 {% for item in book.counts %}<a href="#list" data-type="{{ item.type }}"><b>{{ item.value }}</b>{{ item.label }}</a>{% endfor %}
 </div>
+<p class="edition-link"><a href="{{ '/jinpingmei/reading/desire/editions/' | relative_url }}">分開數，為什麼是詞話本 105 場、崇禎本 106 場？</a><br>另一張表只計主線明確寫到發生性接觸的場面。第 53 回的差額，可以從兩人怎麼過夜讀起。</p>
 <details class="rules">
 <summary>一場怎麼算？哪些情節沒有加進去？</summary>
 <p>統計單位取決於故事裡發生的事。相同人物在同一時空連續互動，哪怕換了房間、分作幾段、插入韻文，仍算一場。散去再來、另日赴約或另起一段獨立互動，分開計。多人同席而行動相連，仍算一場。第二十七回春梅另從亭上走小路躲避，西門慶離開金蓮追她，這段追逐另計。緊接上回的場面標作「跨回接續」，只算開場那一次。</p>
@@ -42,11 +43,17 @@ permalink: /jinpingmei/reading/desire/
 <p>另列 {{ book.stats['述'] | default: 0 }} 則追述與詩曲、{{ book.stats['引'] | default: 0 }} 則旁證、{{ book.stats['續'] | default: 0 }} 則跨回接續，都不加進總數。旁證包括婚事、傳話、情物和後果。概括多夜的文字不逐夜推算。</p>
 <p>兩版寫同一事，合計一次。以詞話本的回次與情節為主，另一版的段落另列，缺一版表示尚未定位。段號沿用本站轉錄。連到同段的漫畫可能只畫前因或後果，不能據此認定畫出了整場。逐場文字是編者解讀，可逐項查證。查核日 2026 年 12 月 13 日。</p>
 </details>
+<details class="rules">
+<summary>漫畫畫到哪裡？</summary>
+<p>每場選一幅圖來看。「場中一刻」有 {{ book.artCounts['場中一刻'] }} 場，能認出場內的一個動作或反應。「只畫前後」有 {{ book.artCounts['只畫前後'] }} 場，鏡頭留在起因或後果。「意象」有 {{ book.artCounts['意象'] }} 場，藉物件、剪影或空景來讀。圖中的眼神、衣著與傷痕屬於改編，不能用來判斷當事人是否同意。</p>
+<p>有些段落同時寫了幾件事。補畫另附圖說，點「看同段畫格」還能讀到漫畫原來選了哪一刻。</p>
+</details>
 </section>
 <section id="list">
 <div class="find" hidden>
 <label>找人物、地點或回次<input id="query" type="search" placeholder="如金蓮、葡萄架、27"></label>
 <label>場次<select id="kind"><option value="">全部類別</option>{% for item in book.counts %}<option value="{{ item.type }}">{{ item.label }}</option>{% endfor %}<option value="述">追述與詩曲</option><option value="引">旁證</option><option value="續">跨回接續</option><option value="0">本回未另計場次</option></select></label>
+<label>畫面<select id="view"><option value="">不限</option>{% for art in book.artCounts %}<option>{{ art[0] }}</option>{% endfor %}<option>另有補畫</option></select></label>
 <button id="reset" type="button">重設</button>
 </div>
 <p id="result" aria-live="polite">回目旁是本回新計場數，展開可看逐場解讀與出處。</p>
@@ -57,20 +64,22 @@ permalink: /jinpingmei/reading/desire/
 <div class="body">
 <p class="note">{{ ch.note | escape }}</p>
 {% for e in ch.scenes %}
-<article data-type="{{ e.type }}"><h3><em>{{ e.label }}</em>{{ e.title | escape }}</h3>
+<article data-type="{{ e.type }}" data-art="{{ e.art }}"><h3><em>{{ e.label }}</em>{{ e.title | escape }}</h3>
 <p>{{ e.detail | escape }}</p>
+{% if e.plate %}<figure class="added"><a href="{{ images }}verse/{{ e.plate }}.webp"><img src="{{ images }}verse/{{ e.plate }}.webp" alt="{{ e.caption | escape }}" loading="lazy" width="1200" height="800"></a><figcaption>補畫 · {{ e.caption | escape }}</figcaption></figure>{% endif %}
 <div class="source">
 {% for ed in (1..2) %}
 {% if ed == 1 %}{% assign label = '詞話本' %}{% assign prefix = '/jinpingmei/text/' %}{% assign ids = e.w %}{% else %}{% assign label = '崇禎本' %}{% assign prefix = '/jinpingmei/text/chongzhen/' %}{% assign ids = e.c %}{% endif %}
 <span>{{ label }}{% if ids.size == 0 %}・未定位{% endif %}
 {% for id in ids %}{% assign no = id | slice: 2,3 %}{% assign para = id | slice: -4,4 | plus: 0 %}<a href="{{ prefix | relative_url }}{{ no }}/#{{ id }}" aria-label="{{ label }}第{{ no | plus: 0 }}回第{{ para }}段">{% if no != nn %}第{{ no | plus: 0 }}回{% endif %}第{{ para }}段</a> {% endfor %}</span>
 {% endfor %}
-{% if e.title == '敬濟接唱闖入金蓮房' %}<a href="{{ '/jinpingmei/comic/054/' | relative_url }}?frame=jpm-054-0037">崇禎本補畫 ↗</a>{% elsif e.frame != '' %}<a href="{{ '/jinpingmei/comic/' | relative_url }}{{ nn }}/?frame={{ e.frame }}">同段漫畫 ↗</a>{% endif %}
+{% if e.art %}<span class="art-label">{{ e.art }}</span>{% endif %}
+{% if e.plate == 'silk-54' %}<a href="{{ '/jinpingmei/comic/054/' | relative_url }}?frame=jpm-054-0037">看第 37 格後的補畫 ↗</a>{% elsif e.frame != '' %}<a href="{{ '/jinpingmei/comic/' | relative_url }}{{ nn }}/?frame={{ e.frame }}">{% if e.plate %}看同段畫格{% else %}看漫畫{% endif %} ↗</a>{% endif %}
 </div></article>
 {% endfor %}
-<footer><a href="{{ '/jinpingmei/comic/' | relative_url }}{{ nn }}/">第 {{ ch.n }} 回漫畫</a><a href="#ch-{{ ch.n }}">本回連結</a><a href="#list">回到篩選 ↑</a></footer>
+<footer><a href="{{ '/jinpingmei/comic/' | relative_url }}{{ nn }}/">第 {{ ch.n }} 回漫畫</a><a href="{{ '/jinpingmei/reading/desire/editions/' | relative_url }}?chapter={{ ch.n }}&amp;kind=all#lookup">分版統計</a><a href="#ch-{{ ch.n }}">本回連結</a><a href="#list">回到篩選 ↑</a></footer>
 </div></details>
 {% endfor %}
 </section></main>
-<script src="{{ '/assets/js/jpm-desire.js' | relative_url }}?v=1" defer></script>
+<script src="{{ '/assets/js/jpm-desire.js' | relative_url }}?v=2" defer></script>
 </body></html>

@@ -1,5 +1,5 @@
-import {verse} from './jinpingmei-verse.js';
-import {motif,painting} from './jinpingmei-ink.js';
+import {verse} from './jinpingmei-verse.js?v=2';
+import {motif,painting} from './jinpingmei-ink.js?v=2';
 const body=document.getElementById('chapter-body'), button=document.getElementById('illustrate');
 const byId=id=>document.getElementById(id);
 const entries=Array.from(body.querySelectorAll('p[id^="p-"]'));
@@ -59,9 +59,7 @@ function showImage(img){
 }
 function addArt(p){
   const id=p.id, text=p.textContent.trim(), choices=panels.get(id)||[];
-  const scene=motif(text), special=ed==='chongzhen'&&id==='p-054-0018'
-    ? {file:'verse/silk-54.webp',title:'白絹',alt:'窗邊，金蓮回頭示意敬濟噤聲。'}
-    : verse(ed,id);
+  const scene=motif(text), special=verse(ed,id);
   const figure=make('figure'),img=make('img'),caption=make('figcaption');
   figure.className='jpm-plate';figure.dataset.for=id;
   const src=make('a','第 '+Number(id.slice(-4))+' 段');
@@ -76,7 +74,9 @@ function addArt(p){
   expand.append(img);
   img.loading='lazy';img.decoding='async';
   const total=choices.length+1;
-  let at=special?choices.length:Math.max(0,choices.findIndex(({frame})=>frame.id===param.searchParams.get('frame')||frame.id==='jpm-004-0010'));
+  const requested=choices.findIndex(({frame})=>frame.id===param.searchParams.get('frame'));
+  const preferred=choices.findIndex(({frame})=>frame.id==='jpm-004-0010');
+  let at=requested>=0 ? requested : special ? choices.length : Math.max(0,preferred);
   let failed=false;
   function draw(){
     img.onerror=null;
@@ -96,11 +96,12 @@ function addArt(p){
       if(special&&!failed){
         img.onerror=()=>{failed=true;draw()};
         img.src=button.dataset.images+special.file;
-        img.alt='意象圖，'+special.alt;
-        note.textContent='意象圖 · '+special.title;
+        const label=special.supplement?'補畫':'意象圖';
+        img.alt=label+'，'+special.alt;
+        note.textContent=label+' · '+special.title;
       }else{
         img.src=art;img.alt='段落意象圖，'+scene;
-      note.textContent='意象圖 · '+scene;
+        note.textContent='意象圖 · '+scene;
       }
     }
     expand.setAttribute('aria-label','放大插圖，'+img.alt);

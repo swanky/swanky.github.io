@@ -291,7 +291,7 @@ window.comicChapters[4] = {
         {
           "image": "ch4/50.jpg",
           "text": "",
-          "alt": "金蓮的指尖鬆開靛色圍裙，王婆低頭看著那隻手。",
+          "alt": "白袖底下，金蓮的指尖鬆開靛色圍裙。",
           "role": "detail",
           "width": 621,
           "height": 621,

@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 /**
- * 金瓶梅十九位角色 → 結構化索引產生器（供日後搜尋與跨書對照用）。
+ * 金瓶梅角色 → 結構化索引產生器（供日後搜尋與跨書對照用）。
  *
  * 正本是 _jinpingmei_characters/*.html（front matter + 手寫 HTML body）；本工具只讀不改，
- * 從每一檔逐字抽取既有欄位，輸出到 _data/jinpingmei_characters.json（本檔勿手動編輯，
- * 重跑本工具即可重新生成）。刻意不重構渲染管線、不改 19 個 HTML、不改
+ * 從每一檔逐字抽取既有欄位，輸出到 _data/jinpingmei_characters.yml（本檔勿手動編輯，
+ * 重跑本工具即可重新生成）。刻意不重構渲染管線、不改角色 HTML、不改
  * _layouts/jinpingmei-character.html——見 T6a 裁決範圍。
  *
  * 排除範圍：details「AI 選角檔案」（圖像／語音模型生成指令）——那是提示詞不是角色事實。
  *
  * 不作為：抽不到的欄位一律留空並在摘要回報缺漏數，絕不用模型知識杜撰角色事實
- *（尤其 life_stages：19 檔裡只有 3 檔有「書裡的年紀」時間線，其餘 16 人必須是空陣列）。
+ *（尤其 life_stages：未列「書裡的年紀」時間線時，保留空陣列）。
  *
  * 用法：node tools/build_jinpingmei_character_index.mjs
  */
@@ -26,7 +26,7 @@ const OUT_PATH = path.join(ROOT, '_data', 'jinpingmei_characters.yml');
 
 // tagline 的分級／簡介分隔號：U+00B7 MIDDLE DOT（「主角 · 一句話簡介」），
 // 不是外觀相似的 U+30FB KATAKANA MIDDLE DOT（・）——兩者長得像但不同碼位，
-// 誤用後者會讓下面的 split 抓不到 tier，19 檔實測皆為 U+00B7（見開發時的掃描紀錄）。
+// 誤用後者會讓下面的 split 抓不到 tier，原始角色檔實測皆為 U+00B7（見開發時的掃描紀錄）。
 const TIER_DOT = '·';
 const KNOWN_TIERS = ['主角', '要角'];
 
@@ -282,12 +282,12 @@ function toYaml(characters) {
     '# _data/jinpingmei_characters.yml',
     '#',
     '# 本檔由 tools/build_jinpingmei_character_index.mjs 從 _jinpingmei_characters/*.html',
-    '# 自動產生的索引，供日後搜尋與跨書對照用。正本仍是 _jinpingmei_characters/ 底下那 19 個',
+    '# 自動產生的索引，供日後搜尋與跨書對照用。正本仍是 _jinpingmei_characters/ 底下的',
     '# collection 檔案（front matter + 手寫 HTML body）——請勿手動編輯本檔，內容有異動時改正本',
     '# 再重跑：node tools/build_jinpingmei_character_index.mjs',
     '#',
     '# 刻意排除「AI 選角檔案」（圖像／語音模型生成指令）——那是提示詞不是角色事實。',
-    '# life_stages 只有 3 人（ximenqing／lijiaoer／mengyulou）有資料，其餘 16 人是空陣列，',
+    '# life_stages 只有 3 人（ximenqing／lijiaoer／mengyulou）有資料，其餘人物是空陣列，',
     '# 這是原始資料本身的缺口，不是抽取遺漏，不得用模型知識杜撰補上。',
   ].join('\n');
   let body = 'characters:';

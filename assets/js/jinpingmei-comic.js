@@ -348,7 +348,7 @@
         still.src=link.href;still.loading='lazy';still.width=1200;still.height=800;
         still.alt=early?'葡萄架下，金蓮與西門慶相視而笑。':'金蓮蹙眉抬眼，直視面前的人。';
         link.append(still);
-        const caption=text('figcaption','',early?'補畫 · 投壺時，兩人還笑得出來。':'補畫 · 再看她說「不是耍處」時的眼神。');
+        const caption=text('figcaption','',early?'補畫 · 投壺時，兩人還笑得出來。':'補畫 · 「不是耍處。」兩版都寫金蓮先開口，西門慶才替她披衣。這裡把兩個時刻畫在一起。');
         cut.append(link,caption);page.append(cut);
       }
       const transcriptLine=text('li','',line||'（無字格）'+(panel.alt||''));

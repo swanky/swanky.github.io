@@ -13,18 +13,18 @@
   <meta property="og:title" content="{{ page.title }}">
   <meta property="og:description" content="{{ page.description }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:image" content="{{ page.turnaround | absolute_url }}">
+  {% if page.turnaround %}<meta property="og:image" content="{{ page.turnaround | absolute_url }}">{% endif %}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ page.title }}">
   <meta name="twitter:description" content="{{ page.description }}">
-  <meta name="twitter:image" content="{{ page.turnaround | absolute_url }}">
+  {% if page.turnaround %}<meta name="twitter:image" content="{{ page.turnaround | absolute_url }}">{% endif %}
   <link href="{{ '/assets/img/Swanky_logo_icon32.png' | relative_url }}" rel="icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
   {% include jinpingmei/lightbox-css.html %}
   <link href="{{ '/assets/css/_reading-tokens.css' | relative_url }}?v=20260901-1" rel="stylesheet">
-  <link href="{{ '/assets/css/jinpingmei.css' | relative_url }}?v=20261009-1" rel="stylesheet">
+  <link href="{{ '/assets/css/jinpingmei.css' | relative_url }}?v=20261213-cast" rel="stylesheet">
   <style>
     /* 跨書對照小區塊（T6b）。jinpingmei.css 由其他工作同時在改，樣式先留在本 layout 內。 */
     .jpm-crossbook { margin: .4rem 0 0; padding: 1rem 1.1rem; border: 1px solid var(--jpm-line); background: var(--jpm-panel); }
@@ -53,22 +53,31 @@
     <section class="jpm-section">
       <div class="jpm-char-head">
         <div>
-          {% assign zhnum = "一,二,三,四,五,六,七,八,九,十,十一,十二,十三,十四,十五,十六,十七,十八,十九" | split: "," %}
+          {% assign zhnum = "一,二,三,四,五,六,七,八,九,十,十一,十二,十三,十四,十五,十六,十七,十八,十九,二十,二十一,二十二,二十三,二十四,二十五,二十六,二十七,二十八,二十九,三十,三十一" | split: "," %}
           {% assign zhidx = page.order | minus: 1 %}
           <p class="act-no reveal"><b>角色檔案</b><span>名冊其{{ zhnum[zhidx] }}</span></p>
           <h1 class="reveal">{{ page.name }}</h1>
           {% if page.aliases and page.aliases != "" %}<p class="alias reveal">{{ page.aliases }}</p>{% endif %}
           <p class="tagline reveal">{{ page.tagline }}</p>
+          {% assign profile = page.url | split: '/' | last %}
+          {% assign cast = site.pages | where: 'url', '/jinpingmei/comic/cast/' | first %}
+          {% assign portrait = cast.cast | where: 'profile', profile | first %}
+          {% if portrait %}
+            <p class="jpm-edition-switch"><a href="{{ '/jinpingmei/comic/cast/' | relative_url }}#{{ portrait.portrait }}">看{{ portrait.name }}的漫畫特寫 ↗</a></p>
+          {% endif %}
           {% for r in site.data.jinpingmei_readings %}
             {% if r.people contains page.name %}
               <p class="jpm-edition-switch"><a href="{{ '/jinpingmei/reading/' | relative_url }}#{{ r.id }}">一格兩讀 · {% if r.id == 'farewell' %}百回結局（有劇透）{% else %}{{ r.title }}{% endif %} ↗</a></p>
             {% endif %}
           {% endfor %}
         </div>
-        <figure>
+        {% if page.turnaround %}<figure>
           <a href="{{ page.turnaround | relative_url }}" class="jpm-zoom" data-gallery="jpm-character" title="{{ page.name }}三視圖角色設定"><img src="{{ page.turnaround | relative_url }}" alt="{{ page.name }}三視圖角色設定" width="{{ page.turnaround_w | default: 1536 }}" height="{{ page.turnaround_h | default: 1024 }}" fetchpriority="high"></a>
           <figcaption>{{ page.turnaround_caption | default: '三視圖角色設定・以原典描寫為依據' }}</figcaption>
         </figure>
+        {% else %}
+        <a class="jpm-voice" href="{{ page.source_line | relative_url }}">「{{ page.excerpt_line }}」<small>讀這段原文 ↗</small></a>
+        {% endif %}
       </div>
     </section>
 
@@ -90,7 +99,7 @@
     {% for it in site.data.jinpingmei_illustrations.items %}{% if it.status == "approved" and it.characters and it.characters contains page.name %}{% assign oldplates = oldplates | push: it %}{% endif %}{% endfor %}
     {% if oldplates.size > 0 %}
     <section class="jpm-section" style="padding-top:0" aria-label="古本形象">
-      <div class="jpm-prose"><h2>古本形象</h2><p>四百年前刊本裡的這個角色——十七世紀木刻插圖、公共領域，與上方的 AI 重製並置對照。人物身分依圖上題名，並非後人推測。來源與授權見<a href="{{ '/jinpingmei/credits/' | relative_url }}">圖像來源</a>。</p></div>
+      <div class="jpm-prose"><h2>古本形象</h2><p>四百年前刊本裡的這個角色——十七世紀木刻插圖、公共領域。人物身分依圖上題名，並非後人推測。來源與授權見<a href="{{ '/jinpingmei/credits/' | relative_url }}">圖像來源</a>。</p></div>
       <div class="jpm-versions">
         {% for it in oldplates %}{% include jinpingmei/woodcut-figure.html id=it.id zoom=true gallery="jpm-character" %}{% endfor %}
       </div>

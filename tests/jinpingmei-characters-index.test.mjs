@@ -15,8 +15,8 @@ import { SRC_DIR, extractOne } from '../tools/build_jinpingmei_character_index.m
 const files = readdirSync(SRC_DIR).filter((f) => f.endsWith('.html')).sort();
 const characters = files.map((f) => extractOne(path.join(SRC_DIR, f)));
 
-test('19 位角色皆可從 collection 檔案抽取', () => {
-  assert.equal(characters.length, 19, `預期 19 檔，實際抽到 ${characters.length} 筆`);
+test('31 位角色皆可從 collection 檔案抽取', () => {
+  assert.equal(characters.length, 31, `預期 31 檔，實際抽到 ${characters.length} 筆`);
 });
 
 test('slug 唯一（等於檔名，不重複）', () => {
@@ -24,9 +24,9 @@ test('slug 唯一（等於檔名，不重複）', () => {
   assert.equal(new Set(slugs).size, slugs.length, '有重複的 slug');
 });
 
-test('order 1-19 連續無缺', () => {
+test('order 1-31 連續無缺', () => {
   const orders = characters.map((c) => c.order).sort((a, b) => a - b);
-  assert.deepEqual(orders, Array.from({ length: 19 }, (_, i) => i + 1));
+  assert.deepEqual(orders, Array.from({ length: 31 }, (_, i) => i + 1));
 });
 
 test('每筆 name 與 tier 非空，tier 只能是主角或要角', () => {
@@ -82,4 +82,24 @@ test('_data/jinpingmei_characters.yml 存在，內容含「請勿手動編輯」
   const slugsInFile = [...yml.matchAll(/- slug: "([^"]+)"/g)].map((m) => m[1]).sort();
   const slugsExtracted = characters.map((c) => c.slug).sort();
   assert.deepEqual(slugsInFile, slugsExtracted, '_data/jinpingmei_characters.yml 跟原始檔已不同步，需重跑 node tools/build_jinpingmei_character_index.mjs');
+});
+
+test('人物引文逐條核對詞話本段落或回目', () => {
+  for (const c of characters) {
+    if (c.order >= 20) assert.ok(c.quotes.length >= 3, c.name);
+    for (const q of c.quotes) {
+      assert.ok(q.chapters.length, c.name + q.text);
+      if (c.order >= 20) assert.equal(q.chapters.length, 1, c.name);
+      for (const {permalink} of q.chapters) {
+        const [, n, id] = permalink.match(/^\/jinpingmei\/text\/(\d{3})\/(?:#(p-\1-\d{4}))?$/);
+        const source = readFileSync(path.join('_jinpingmei', n + '.html'), 'utf8');
+        const target = id ? source.split('<p id="' + id + '">')[1]?.split('</p>')[0]
+                          : source.match(/^couplet: (.*)$/m)?.[1];
+        assert.ok(target?.includes(q.text), c.name + ' ' + permalink + ' ' + q.text);
+        if (c.order >= 20) assert.ok(id, c.name);
+        if (c.slug === 'huazixu' && q.text === '亡年二十四歲') assert.equal(n, '014');
+        if (c.slug === 'wangliuer' && q.text === '排行六姐') assert.equal(n, '033');
+      }
+    }
+  }
 });

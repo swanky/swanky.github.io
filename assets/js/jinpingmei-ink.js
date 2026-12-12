@@ -24,7 +24,18 @@ const scenes=[
 ].map(([name,words])=>[name,new RegExp(words)]);
 export function motif(text){
   const query=text.trim();
-  return scenes.find(([,pattern])=>pattern.test(query))?.[0]||'遠岫';
+  // Avoid suggesting mutual affection in passages about coercion.
+  if(/不由分說|強[姦奸暴逼迫拉]|強要|不肯放手|呼救|喊救|叫救人|掙[扎挫]|哀告|求饒|討饒|捆綁|綁縛|按倒|威逼|逼迫|打死|不敢哭|攔不住|不肯依|再不可這般/.test(query))return '庭院';
+  const matched=scenes.find(([,pattern])=>pattern.test(query));
+  if(matched)return matched[0];
+  if(/墳|塚|墓|塟|葬|黃泉|九泉|身亡|死去|亡者|祭奠/.test(query))return '殘燈';
+  if(/曉風|殘更|燈前|孤燈|明燈|銀燈|星斗|晚霞|斜陽|夕陽|日暮|更闌|清宵|殘月/.test(query))return '月色';
+  if(/書柬|箋|尺素|魚書|回書|家信|書函|封書|書帖|寄信|筆硯|書案|詩稿/.test(query))return '雁書';
+  if(/落紅|紅杏|花心|芳草|落英|落花|飛花|春花|百花|百卉|花香|花枝|花[間前下]|殘花|梨花|柳絮|楊柳|垂楊|綠柳|柳枝|桃紅|柳綠|東風|春光|春來/.test(query))return '花枝';
+  if(/歸途|征途|長路|長安|歸路|客路|長亭|旅人|天涯|歸程|山路|山[巔峯峰腰]|景陽[岡崗]|行旅|古道|征塵|關山/.test(query))return '關山';
+  if(/鼓樂|笙簫|鼓吹|鼓板|簫聲|箜篌|響板|歌喉|清歌|歌兒|舞袖|歌一曲|一曲|絃索/.test(query))return '絃歌';
+  if(/古[語詩]|常言|俗[語話]|有道是|古來|自古|從古|古今|古人|詩人|詩中|詞中|詞兒|為記|為憑|為誌|休說|且聽|但見|怎見得|試看|看他|不題[。！]?$/.test(query))return '開卷';
+  return '遠岫';
 }
 const colors={
   開卷:['#281b1b','#af724b','#ffdda2'],梵鐘:['#122638','#826880','#ffc874'],
