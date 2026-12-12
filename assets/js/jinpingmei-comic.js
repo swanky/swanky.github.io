@@ -58,6 +58,26 @@
   let paged=typeof memory.paged==='boolean'?memory.paged:false;
   let large=memory.large===true;
   let previousChapter=null, scrollJob=0, quiet=false;
+  const widthPicker=byId('reading-width');
+  const widthKey='swanky.comic.width';
+  try {
+    const savedWidth=localStorage.getItem(widthKey);
+    if(['compact','wide'].includes(savedWidth))widthPicker.value=savedWidth;
+  } catch { /* Storage may be disabled. */ }
+  byId('comic').dataset.width=widthPicker.value;
+  widthPicker.onchange=()=>{
+    // Keep the same point in the visible panel under the reading line.
+    const mark=Math.min(innerHeight*.35,240);
+    const frame=sections[at].querySelectorAll('.frame')[currentPanel-1];
+    const before=frame.getBoundingClientRect();
+    byId('comic').dataset.width=widthPicker.value;
+    if(before.top<mark&&before.bottom>0){
+      const after=frame.getBoundingClientRect();
+      const offset=(mark-before.top)*after.height/before.height;
+      window.scrollBy({top:after.top+offset-mark,behavior:'instant'});
+    }
+    try {localStorage.setItem(widthKey,widthPicker.value);} catch { /* Session only. */ }
+  };
   const text=(tag,cls,content)=>{
     const node=document.createElement(tag);
     if(cls) node.className=cls;
@@ -168,6 +188,7 @@
     document.querySelector('.chapter-end').hidden=paged&&!!next;
   }
   function display() {
+    widthPicker.parentElement.hidden=paged;
     byId('comic').classList.toggle('paged',paged);byId('comic').classList.toggle('large',large);
     byId('large').setAttribute('aria-pressed',String(large));
     byId('scroll-mode').setAttribute('aria-pressed',String(!paged));

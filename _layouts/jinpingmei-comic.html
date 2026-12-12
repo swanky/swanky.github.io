@@ -10,13 +10,23 @@
 <html lang="zh-TW">
 <head>
   {% include jinpingmei/comic-head.html cover=chapter.cover %}
-  <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-comic.css' | relative_url }}?v=redraw-a1">
+  <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-comic.css' | relative_url }}?v=width-1">
 </head>
 <body class="comic-reader">
 <a class="skip" href="#comic">跳到漫畫正文</a>
 <main id="reader" data-chapter="{{ page.comic_number }}" data-chapters="{{ chapters | map: 'number' | join: ',' }}" data-base="{{ '/jinpingmei/comic/' | relative_url }}" data-source="{{ source | relative_url }}" data-image-base="{{ site.data.jinpingmei_comic.image_base | escape }}">
   <header class="mast"><div><p class="book">金瓶梅詞話漫畫</p><h1>{{ chapter.label }}</h1></div></header>
-  <nav class="reader-links" aria-label="本回導覽"><a id="header-source" href="{{ source | relative_url }}">本回原文</a><a href="{{ '/jinpingmei/comic/' | relative_url }}">漫畫目錄</a></nav>
+  <nav class="reader-links" aria-label="本回導覽">
+    <label class="width-picker">畫面寬度
+      <select id="reading-width">
+        <option value="compact">窄版</option>
+        <option value="standard" selected>標準</option>
+        <option value="wide">寬版</option>
+      </select>
+    </label>
+    <a id="header-source" href="{{ source | relative_url }}">本回原文</a>
+    <a href="{{ '/jinpingmei/comic/' | relative_url }}">漫畫目錄</a>
+  </nav>
   <noscript><p>請開啟瀏覽器的 JavaScript 閱讀漫畫，或<a href="{{ source | relative_url }}">閱讀本回原文</a>。</p></noscript>
   <p id="error" role="status" hidden>這一回的畫格暫時無法載入。請重新整理，或<a href="{{ source | relative_url }}">先讀本回原文</a>。</p>
   <details id="options" class="settings"><summary>章目與閱讀設定</summary>
@@ -44,6 +54,6 @@
 </main>
 <script defer src="{{ book_script | relative_url }}?v=redraw-a2"></script>
 <script defer src="{{ '/assets/js/jinpingmei-comic-metrics.js' | relative_url }}?v=redraw-a1"></script>
-<script defer src="{{ '/assets/js/jinpingmei-comic.js' | relative_url }}?v=redraw-a2"></script>
+<script defer src="{{ '/assets/js/jinpingmei-comic.js' | relative_url }}?v=width-1"></script>
 </body>
 </html>

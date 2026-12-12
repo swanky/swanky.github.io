@@ -111,14 +111,28 @@ h1,h2,h3,header h1,.chapterbreak,.folio{font-family:var(--comic-serif);font-styl
 .comic-reader .mast a{font-size:.86rem}
 .comic-reader .settings{padding:8px 0;margin:0;border:0}
 .comic-reader .settings>summary{font:510 .92rem/1.5 var(--comic-sans);color:var(--red);padding:5px 0}
-.comic-reader #comic:not(.paged){--reading-size:clamp(18px,2.2vw,21px);max-width:640px;margin:auto}
+.width-picker{display:none}
+@media(min-width:621px){
+  .width-picker{display:flex;align-items:center;gap:8px;margin-right:auto}
+  #reading-width{min-height:36px;padding:3px 8px;background:var(--cream)}
+}
+.comic-reader #comic:not(.paged){
+  --reading-size:clamp(18px,2.2vw,21px);
+  --panel:820px;--spread:1000px;--detail:620px;
+  max-width:var(--spread);margin:auto;
+}
+@media(min-width:621px){
+  .comic-reader #comic:not(.paged)[data-width="compact"]{--panel:510px;--spread:640px;--detail:450px}
+  .comic-reader #comic:not(.paged)[data-width="wide"]{--panel:1080px;--spread:1080px;--detail:800px}
+}
 .comic-reader #comic:not(.paged).large{--reading-size:1.48rem}
-.comic-reader #comic:not(.paged) .sheet{display:flex;flex-direction:column;gap:clamp(24px,5vw,46px);align-items:stretch;border:0;padding:0}
+.comic-reader #comic:not(.paged) .sheet{display:flex;flex-direction:column;max-width:none;gap:clamp(24px,5vw,46px);align-items:stretch;border:0;padding:0}
+.comic-reader #comic:not(.paged) :is(.chapterbreak,.folio,.page-transcript){width:min(100%,var(--panel));max-width:none;margin-inline:auto}
 .comic-reader #comic:not(.paged) .image{border:0;background:transparent}
 .comic-reader #comic:not(.paged) .frame .image img{display:block;height:auto;width:100%;max-height:none;object-fit:contain;background:transparent}
-.comic-reader #comic:not(.paged) .frame{width:min(100%,510px);align-self:center}
+.comic-reader #comic:not(.paged) .frame{width:min(100%,var(--panel));align-self:center}
 .comic-reader #comic:not(.paged) .frame[data-scale="wide"]{width:100%}
-.comic-reader #comic:not(.paged) .frame[data-scale="detail"]{width:min(83%,450px)}
+.comic-reader #comic:not(.paged) .frame[data-scale="detail"]{width:min(83%,var(--detail))}
 .comic-reader #comic:not(.paged) .frame[data-scale="inset"]{width:min(77%,var(--native-width))}
 .comic-reader #comic:not(.paged) .sheet+.sheet{margin-top:clamp(38px,8vw,84px)}
 .comic-reader #comic:not(.paged) .folio{order:3;align-items:center;justify-content:space-between;font-size:.78rem;min-height:28px}
