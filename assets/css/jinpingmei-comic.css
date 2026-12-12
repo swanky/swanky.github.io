@@ -148,15 +148,6 @@ h1,h2,h3,header h1,.chapterbreak,.folio{font-family:var(--comic-serif);font-styl
 .comic-reader .bubble:before{display:none}
 .comic-reader [data-speaker-side="right"] .script .speech{justify-self:end}
 .comic-reader [data-speaker-side="right"] .speaker{text-align:end}
-
-
-
-
-
-
-
-
-
 @media(max-width:620px){
   .comic-reader main{padding:0 12px 34px}.comic-reader .mast{padding:7px 0}.comic-reader .mast .book{font-size:.7rem}
   .comic-reader #comic:not(.paged) .frame .image{margin-inline:-12px}
@@ -167,3 +158,59 @@ h1,h2,h3,header h1,.chapterbreak,.folio{font-family:var(--comic-serif);font-styl
 
 
 .skip{position:absolute;z-index:4;left:8px;top:-120px;background:var(--cream);padding:6px}.skip:focus{top:4px}.reader-links{min-height:40px}
+
+/* Reading controls stay in reach without covering a panel. */
+.reader-links{gap:clamp(6px,1.3vw,16px);min-height:48px;flex-wrap:wrap}
+.reader-links button{padding:3px 10px;min-height:38px}
+.reader-links button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+#chapter-progress{appearance:none;position:absolute;bottom:0;left:0;width:100%;height:3px;border:0;background:transparent;color:var(--red)}
+#chapter-progress::-webkit-progress-bar{background:transparent}
+#chapter-progress::-webkit-progress-value{background:var(--red)}
+#chapter-progress::-moz-progress-bar{background:var(--red)}
+#comic,.sheet,.frame,#tools{scroll-margin-top:54px}
+.panel-tools,#pause-note{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px 12px;font:500 .9rem/1.5 var(--sans)}
+#pause-note{margin:1rem auto;color:var(--muted)}
+.frame .panel-tools{width:100%;justify-content:flex-end;gap:6px}
+.frame .panel-tools button{min-height:38px;border:0;padding:4px 9px;color:var(--muted)}
+.frame .panel-tools button:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--red);background:var(--cream)}
+.frame .panel-tools span:empty{display:none}
+@media(max-width:620px){
+  .reader-links{justify-content:space-between}
+  .reader-links button{padding:3px 8px}
+  .reader-links a{min-height:42px}
+  .frame .panel-tools button{min-height:44px}
+}
+@media(max-width:370px){.reader-links a span{display:none}}
+
+html:has(dialog[open]){overflow:hidden}
+dialog{width:min(94vw,32rem);max-width:none;max-height:90dvh;padding:0 16px 16px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop{background:rgb(0 0 0 / .78)}
+dialog header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;background:var(--paper)}
+dialog h2{font-size:1.12rem}
+dialog p{font-size:.94rem;line-height:1.6}
+dialog button{flex-shrink:0}
+#viewer{width:min(96vw,1600px);max-height:96dvh;padding:0 10px 10px}
+#viewer[open]{display:flex;flex-direction:column;height:96dvh}
+#viewer .panel-tools{padding-top:10px}
+#viewer h2{font-size:1rem}
+.preview{flex:1;overflow:auto;min-height:0;background:#080808}
+.preview img{display:block;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.preview.zoomed img{width:200%;height:200%;cursor:zoom-out}
+.share-preview,#saved-panels li,#saved-panels a{display:flex;align-items:center;gap:12px}
+.share-preview{margin:8px 0 18px;align-items:flex-start}
+.share-preview img{width:30%;max-height:150px;object-fit:contain}
+#share-label{display:flex;flex-wrap:wrap;column-gap:.65em;color:var(--red)}
+#share-label span{white-space:nowrap}
+#quote{white-space:pre-line;overflow-wrap:anywhere}
+#share-status,#collection-status{text-align:center;color:var(--muted);margin-top:12px}
+#manual-copy{font:inherit;width:100%;min-height:8em}
+#saved-panels{list-style:none;padding:0;margin:12px 0}
+#saved-panels li{padding:10px 0;border-top:1px solid var(--rule);justify-content:space-between}
+#saved-panels img{width:60px;height:60px;object-fit:cover}
+
+:root.dark{color-scheme:dark;--paper:#080808;--cream:#242321;--ink:#f1ebe0;--muted:#c0b9ae;--rule:#746e65;--red:#ffa68e}
+.dark :focus-visible{outline-color:#87daf1}
+.dark :is(select,.bubble,.narration,.paged .sheet){background:var(--cream);color:var(--ink)}
+.dark .comic-reader .speaker{color:var(--red)}
+.dark .paged .image{border-color:var(--rule)}
+.dark #comic.paged .sheet .frame .image img{background:var(--paper)}

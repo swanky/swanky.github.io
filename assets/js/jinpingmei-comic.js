@@ -56,27 +56,43 @@
   if(returningToPanel)document.documentElement.style.scrollBehavior='auto';
   let currentPanel=returningToPanel?targetPanel:1;
   let paged=typeof memory.paged==='boolean'?memory.paged:false;
-  let large=memory.large===true;
+  function preference(name,fallback) {
+    try {return localStorage.getItem('swanky.comic.'+name)??fallback;} catch {return fallback;}
+  }
+  function remember(name,value) {
+    try {localStorage.setItem('swanky.comic.'+name,value);return true;} catch {return false;}
+  }
+  let large=preference('large',String(memory.large===true))==='true';
+  const dark=byId('dark'),breaks=byId('breaks');
+  dark.setAttribute('aria-pressed',String(document.documentElement.classList.contains('dark')));
+  dark.onclick=()=>{
+    const enabled=document.documentElement.classList.toggle('dark');
+    dark.setAttribute('aria-pressed',String(enabled));
+    remember('dark',enabled);
+  };
+  breaks.checked=preference('breaks','true')==='true';
+  breaks.onchange=()=>{remember('breaks',breaks.checked);syncControls();};
+  byId('stop-breaks').onclick=()=>{breaks.checked=false;breaks.onchange();};
   let previousChapter=null, scrollJob=0, quiet=false;
   const widthPicker=byId('reading-width');
-  const widthKey='swanky.comic.width';
-  try {
-    const savedWidth=localStorage.getItem(widthKey);
-    if(['compact','wide'].includes(savedWidth))widthPicker.value=savedWidth;
-  } catch { /* Storage may be disabled. */ }
+  const savedWidth=preference('width');
+  if(['compact','wide'].includes(savedWidth))widthPicker.value=savedWidth;
   byId('comic').dataset.width=widthPicker.value;
-  widthPicker.onchange=()=>{
+  function keepPosition(change){
     // Keep the same point in the visible panel under the reading line.
     const mark=Math.min(innerHeight*.35,240);
     const frame=sections[at].querySelectorAll('.frame')[currentPanel-1];
     const before=frame.getBoundingClientRect();
-    byId('comic').dataset.width=widthPicker.value;
+    change();
     if(before.top<mark&&before.bottom>0){
       const after=frame.getBoundingClientRect();
       const offset=(mark-before.top)*after.height/before.height;
       window.scrollBy({top:after.top+offset-mark,behavior:'instant'});
     }
-    try {localStorage.setItem(widthKey,widthPicker.value);} catch { /* Session only. */ }
+  }
+  widthPicker.onchange=()=>{
+    keepPosition(()=>{byId('comic').dataset.width=widthPicker.value;});
+    remember('width',widthPicker.value);
   };
   const text=(tag,cls,content)=>{
     const node=document.createElement(tag);
@@ -118,6 +134,123 @@
     }
     return out;
   }
+  const viewer=byId('viewer'),sharing=byId('sharing'),collection=byId('collection');
+  document.querySelectorAll('dialog [data-close]').forEach(button=>{
+    button.onclick=()=>button.closest('dialog').close();
+  });
+  const panelLabel=({n,page,panel})=>chapterName(n)+' · 第 '+page+' 頁 · 第 '+panel+' 格';
+  function panelUrl({n,page,panel}) {
+    return chapterUrl(n)+'?panel='+panel+'#ch'+n+'-p'+page;
+  }
+  function showShare(mark,line,src) {
+    const label=panelLabel(mark);
+    const title='《金瓶梅詞話漫畫》'+label;
+    const url=new URL(panelUrl(mark),document.querySelector('link[rel="canonical"]').href).href;
+    byId('share-image').src=src;
+    byId('share-label').replaceChildren(...label.split(' · ').map(part=>text('span','',part)));
+    byId('quote').textContent=line;
+    const status=byId('share-status'),manual=byId('manual-copy');
+    status.textContent='打開連結就能看到這一格。';
+    manual.hidden=true;
+    async function copy(value,message){
+      try {
+        await navigator.clipboard.writeText(value);
+        status.textContent=message;
+        manual.hidden=true;
+      } catch {
+        status.textContent='請選取下方內容，手動複製。';
+        manual.hidden=false;manual.value=value;manual.focus();manual.select();
+      }
+    }
+    byId('copy-link').onclick=()=>copy(url,'已複製這一格的連結。');
+    byId('copy-quote').hidden=!line;
+    byId('copy-quote').onclick=()=>copy([line,title,url].join('\n'),'已複製文字、出處和連結。');
+    byId('native-share').hidden=typeof navigator.share!=='function';
+    byId('native-share').onclick=async()=>{
+      try {await navigator.share({title,text:title,url});}
+      catch(error){if(error.name!=='AbortError')status.textContent='無法開啟分享選單，請改用複製連結。';}
+    };
+    sharing.showModal();
+  }
+  function showImage(img,mark,line){
+    const preview=byId('preview-image'),zoom=byId('zoom');
+    preview.src=img.src;preview.alt=img.alt;
+    byId('panel-label').textContent=panelLabel(mark);
+    byId('original').href=img.src;
+    byId('share-panel').onclick=()=>showShare(mark,line,img.src);
+    const box=preview.parentElement;
+    function setZoom(enabled){
+      box.classList.toggle('zoomed',enabled);
+      zoom.textContent=enabled?'看整張':'放大兩倍';
+      box.scrollLeft=(box.scrollWidth-box.clientWidth)/2;
+      box.scrollTop=(box.scrollHeight-box.clientHeight)/2;
+    }
+    zoom.onclick=preview.onclick=()=>setZoom(!box.classList.contains('zoomed'));
+    viewer.showModal();setZoom(false);
+  }
+
+  // Keep only panel coordinates and the relative thumbnail path on this device.
+  const stars=new Map();
+  function savedPanels(){
+    try {
+      return JSON.parse(preference('favorites','[]')).filter(m=>available.includes(m?.n)
+        &&Number.isSafeInteger(m.page)&&m.page>0&&Number.isSafeInteger(m.panel)&&m.panel>0
+        &&/^ch\d+\/[\w.-]+$/.test(m.image));
+    } catch {return [];}
+  }
+  function refreshStars(){
+    const saved=new Set(savedPanels().map(panelUrl));
+    stars.forEach((button,url)=>{
+      const on=saved.has(url);
+      button.setAttribute('aria-pressed',String(on));
+      button.textContent=on?'★ 已收藏':'☆ 收藏';
+    });
+  }
+  function toggleStar(mark,feedback){
+    const list=savedPanels(),url=panelUrl(mark);
+    const index=list.findIndex(m=>panelUrl(m)===url);
+    if(index<0)list.unshift(mark);else list.splice(index,1);
+    if(!remember('favorites',JSON.stringify(list))){
+      feedback.textContent='瀏覽器無法儲存收藏，請先複製連結。';return;
+    }
+    feedback.textContent='';
+    refreshStars();
+    if(collection.open)showCollection();
+  }
+  function showCollection(){
+    const list=byId('saved-panels'),saved=savedPanels();
+    list.replaceChildren();
+    byId('collection-status').textContent=saved.length?'':'按畫格下方的「☆ 收藏」，就能在這裡找到它。';
+    saved.forEach(mark=>{
+      const li=document.createElement('li'),link=text('a','',panelLabel(mark));
+      link.href=panelUrl(mark);
+      if(mark.n===requestedChapter)link.onclick=e=>{
+        if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+        const index=lookup(mark.n,mark.page);
+        const frame=sections[index]?.querySelectorAll('.frame')[mark.panel-1];
+        if(!frame)return;
+        e.preventDefault();collection.close();
+        at=index;currentPanel=mark.panel;returningToPanel=true;display();record();
+        frame.scrollIntoView({block:'center',behavior:'instant'});
+        frame.querySelector('a').focus({preventScroll:true});
+      };
+      const thumb=document.createElement('img');
+      thumb.alt='';thumb.loading='lazy';thumb.src=reader.dataset.imageBase+mark.image;
+      link.prepend(thumb);
+      const remove=text('button','','移除');
+      remove.setAttribute('aria-label','移除'+panelLabel(mark));
+      remove.onclick=()=>toggleStar(mark,byId('collection-status'));
+      li.append(link,remove);list.append(li);
+    });
+    if(!collection.open)collection.showModal();
+  }
+  byId('favorites').onclick=showCollection;
+  window.addEventListener('storage',e=>{
+    if(!e.key||e.key==='swanky.comic.favorites'){
+      refreshStars();if(collection.open)showCollection();
+    }
+  });
+  window.addEventListener('pageshow',refreshStars);
   function renderSection(item,index) {
     const page=text('section','sheet'), folio=text('div','folio');
     const key='ch'+item.n+'-p'+item.page;
@@ -145,7 +278,21 @@
       if(panel.width&&panel.height){img.width=panel.width;img.height=panel.height;img.style.setProperty('--ratio',panel.width+'/'+panel.height);}
       a.append(img);frame.append(a);
       const line=String(panel.text||'').trim();
-      if(line) frame.append(caption(line));
+      const mark={n:item.n,page:item.page,panel:j+1,image:panel.image};
+      const tools=text('div','panel-tools',''),share=text('button','','分享這格');
+      const star=text('button','','☆ 收藏'),feedback=text('span','','');
+      feedback.setAttribute('role','status');
+      stars.set(panelUrl(mark),star);
+      star.onclick=()=>toggleStar(mark,feedback);
+      share.onclick=()=>showShare(mark,line,img.src);
+      share.setAttribute('aria-haspopup','dialog');
+      a.onclick=e=>{
+        if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!viewer.showModal)return;
+        e.preventDefault();showImage(img,mark,line);
+      };
+      tools.append(feedback,star,share);
+      const description=caption(line);
+      description.append(tools);frame.append(description);
       page.append(frame);
       const transcriptLine=text('li','',line||'（無字格）'+(panel.alt||''));
       transcriptLine.append(' ',sourceLink({n:item.n,page:item.page,entry:{source:panel.source||item.entry.source}},j+1));
@@ -167,6 +314,7 @@
     }
     const section=renderSection(item,i);sections.push(section);byId('comic').append(section);
   });
+  refreshStars();
   function syncControls() {
     const {n,page}=pages[at];
     if(previousChapter!==n) {
@@ -185,6 +333,10 @@
       node.disabled=!next&&!following;node.textContent=!next&&following?'讀下一回':'下一頁';
     });
     byId('end').hidden=paged&&!!next;
+    byId('pause-note').hidden=byId('end').hidden||!breaks.checked;
+    byId('chapter-progress').max=pages.length;
+    byId('chapter-progress').value=page;
+    byId('chapter-progress').setAttribute('aria-valuetext','第 '+page+' 頁，共 '+pages.length+' 頁');
     document.querySelector('.chapter-end').hidden=paged&&!!next;
   }
   function display() {
@@ -220,7 +372,9 @@
   byId('page').onchange=()=>go(lookup(pages[at].n,byId('page').value),true);
   byId('scroll-mode').onclick=()=>{if(paged){paged=false;go(at,true);}};
   byId('page-mode').onclick=()=>{if(!paged){paged=true;go(at,true);}};
-  byId('large').onclick=()=>{large=!large;display();record();};
+  byId('large').onclick=()=>{
+    large=!large;remember('large',large);keepPosition(display);record();
+  };
   document.querySelectorAll('[data-prev],[data-next]').forEach(button=>{
     button.onclick=()=>{
       go(at+(button.hasAttribute('data-prev')?-1:1),true);
@@ -266,7 +420,7 @@
   },{passive:true});
   window.addEventListener('hashchange',()=>{const n=Number(location.hash.match(/^#ch(\d+)-p\d+$/i)?.[1]);if(n&&n!==requestedChapter){location.href=chapterUrl(n)+location.hash;return}const i=fragment();if(i>=0)go(i,true);});
   document.addEventListener('keydown',e=>{
-    if(!paged||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('select,input,textarea,summary'))return;
+    if(!paged||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('dialog,select,input,textarea,summary'))return;
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(at+(e.key==='ArrowLeft'?-1:1),true);}
   });
   byId('tools').hidden=false;display();record();
