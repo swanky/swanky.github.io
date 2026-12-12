@@ -10,6 +10,12 @@ const postFiles = readdirSync(join(REPO_ROOT, '_posts'));
 
 const articles = [
   {
+    file: '_posts/2026-12-12-ai-prompt-intj.md',
+    slug: 'ai-prompt-intj',
+    context: 'agentic',
+    hubs: ['technical/agentic-engineering/index.html'],
+  },
+  {
     file: '_posts/2026-08-28-ai-video-production-rehearsal-seedance-workflow.md',
     slug: 'ai-video-production-rehearsal-seedance-workflow',
     context: 'agentic',
