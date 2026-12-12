@@ -32,10 +32,6 @@ extra_css: |
   .post-content .av-takes figcaption {margin:0;display:flex;align-items:center;justify-content:space-between;padding:6px 12px;color:#ffda75;text-align:left;font-weight:bold}
   .post-content .av-takes a {color:#fff;font-size:14px;text-decoration:underline}
   .post-content .av-takes video {display:block;width:100%;height:auto}
-  .post-content .av-votes :is(td,th):not(:first-child) {text-align:center}
-  .post-content .av-votes :is(th,td):first-child {width:36%}
-  .post-content .av-votes td strong {display:inline-block;min-width:1.7em;background:#e1f2eb;color:#124d42;border-radius:6px}
-  .post-content .av-votes td strong.av-low {background:#ffe4d4;color:#8d3110}
   @media(max-width:700px){.post-content .av-takes {grid-template-columns:1fr}}
   .post-content .av-film {display:block;width:100%;height:auto;background:#142c2e;border-radius:10px;margin:1rem auto}
   .post-content .av-tall {max-width:340px}
@@ -62,13 +58,17 @@ OpenAI 讓 GPT-6.3 Astra 做了一支發表影片。鯨魚躍出海面，賽車�
 
 我原本想知道，OpenAI 這次有沒有追上 Anthropic 的 Claude Fable 5.2。查了兩份評測，一份說 Fable 贏，一份說 Astra 贏。我決定挑一件自己真的要用的東西，先試試 Astra。
 
-第一版看完，我嫌史旺姬醜。於是又做了三版。
+第一版看完，我在草稿裡寫「史旺姬嘛，我還是覺得蠻醜的」。負責做影片的 Codex 讀到這裡，居然叫我別刪。
+
+> 我建議保留這句，然後給 Astra 一次雪恥的機會。
+
+好啊。於是我又讓它做了三版。
 
 ## 四個史旺姬，你會選誰？ {#takes}
 
 這堂課講的是 AI 怎麼學文字接龍。模型猜「今天天氣真好」，翻開原文，答案卻是「熱」。史旺姬要讓第一次接觸 AI 的人看懂，為什麼黑板上「熱」的長條會變長。
 
-我從[第一集](#film)抽出第 21 秒到第 31.5 秒，四版共用同一段旁白。評分時打亂順序，先不看製作方式。
+我從[第一集](#film)抽出第 21 秒到第 31.5 秒，四版共用同一段旁白。
 
 **先別按播放。** 光看四張圖，你最想讓誰來講課？選好再按播放，看完這 10.5 秒，你會不會改變心意？
 
@@ -107,69 +107,72 @@ OpenAI 讓 GPT-6.3 Astra 做了一支發表影片。鯨魚躍出海面，賽車�
 })();
 </script>
 
-## 揭曉四種做法，哪一版最像史旺姬？ {#verdict}
+## 最像史旺姬的是 C，我卻選了 B {#verdict}
 
-我看完四版，留下這句話。
+看完四版，我留下這句話。
 
 > 硬要選的話我會選B，但就真的只是堪用，不知道OpenAI的宣傳片到底怎麼辦到的
 
 **B 就是我一開始嫌醜的那一版。**
 
-<figure class="av-box">
-  <table class="av-data av-votes">
-    <thead><tr><th scope="col">我的評分</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">角色辨識</th><td>3</td><td>3</td><td><strong>5</strong></td><td>3</td></tr>
-      <tr><th scope="row">造型美感</th><td>2</td><td>2</td><td><strong>4</strong></td><td>2</td></tr>
-      <tr><th scope="row">表情動作</th><td>2</td><td>2</td><td><strong class="av-low">1</strong></td><td>3</td></tr>
-      <tr><th scope="row">鏡頭構圖</th><td>3</td><td>3</td><td>3</td><td>3</td></tr>
-      <tr><th scope="row">教學清楚度</th><td>3</td><td>3</td><td>3</td><td>3</td></tr>
-    </tbody>
-  </table>
-  <figcaption>我一個人的盲測，每項 1 到 5 分，5 分最高。評分時隱藏了版本名稱和做法，原片我已經看過。這裡沿用我當時看到的順序。教學清楚度是我的觀感，還沒測過學生看完懂多少。</figcaption>
-</figure>
+為什麼還選它？我用的是刪去法。看完 A 的向量人物和 D 的立體公仔，我腦子裡只剩一句話，人不像人，鬼不像鬼。尤其是 D，我當時寫下「看起來非常獵奇」。
 
-**C 最像史旺姬，動作分數卻最低。** ImageGen 畫了 18 個姿勢，程式跟著台詞換圖。看單張，我給造型美感 4 分，四版最高。一動起來，我在評分欄寫的是「人物看起來不會動，像是靜態的圖片組出來的」。
+C 倒是很像漫畫裡的史旺姬，可惜不像動畫。ImageGen 畫了 18 個姿勢，程式再依台詞切換。停在一格看，她最像史旺姬。一按播放，我就明白問題在哪裡。我在審片時寫下「人物看起來不會動，像是靜態的圖片組出來的」。
 
-**D 的動作拿到四版最高的 3 分。** 這次用 Blender 做立體公仔、教具和攝影機。我給它的評語卻是「看起來非常獵奇」。有趣的是，D 的造型跟 A、B 一樣都是 2 分。只看分數，根本看不出我對這個公仔的反應。
+最後只剩下 B，那個拿著指示棒的二維角色。跟我以前用 Claude Code 畫向量人物的經驗比，這次已經好很多了。可是「比以前好」離「我願意讓她主持一整個系列」，還有一大段距離。
 
-剩下兩個都是程式畫的。A 重畫了向量角色，表情和手勢分開控制。B 是原本拿指示棒講課的二維動畫。攤開分數，**A、B 五項完全相同**。單看這五項，我說不出 B 贏了 A 哪一項。
-
-如果把五欄分數直接相加，C 有 16 分，D 有 14 分，A、B 都是 13 分。照總分選，應該是 C。偏偏我要選的是一個能站在黑板前講課的人。她一動起來就像在換圖，臉畫得再像也補不回來。
-
-我現在看 Astra 和 Fable 的排行榜，也會先問自己一件事。**哪一項要是只拿 1 分，其他項目再高，我也不會用？**
+如果你也打算用 AI 做動畫，我會建議先挑一句需要表演的台詞。**別急著做完一整集，先看十秒。** 她說「熱」的時候，觀眾的眼睛會跟著她的手移向黑板，還是忙著看她的手怎麼了？
 
 <div class="article-tldr">
   <span class="article-tldr-label">30 秒結論</span>
   <ul>
-    <li><strong>我選了並列最低分的 B。</strong>四版都沒讓我驚豔。連我最後挑的這版，角色辨識也只有 3 分，表情動作只有 2 分。</li>
-    <li><strong>換張考卷，連誰比較省錢都會變。</strong>跑 Artificial Analysis 的題目，Astra 平均每題成本只有 Fable 的 23%。跑 Vals AI 的題目，Astra 反而貴了約一成。</li>
-    <li><strong>重做旁白那一輪約占原片估價的 44%。</strong>影片端寫程式、做原版到換完旁白，按用量試算約 7.23 美元，其中 3.19 美元用在最後一輪。這筆估價不含後來的三版。</li>
+    <li><strong>試動畫，先看動作。</strong>單張最像史旺姬的版本，播放後反而被我淘汰。</li>
+    <li><strong>選模型，先看要做的工作。</strong>換一套考題，Astra 和 Fable 連誰比較省錢都會對調。網站開發測試裡，三家之中 Gemini 4 Neon 交件最快。</li>
+    <li><strong>改稿時，AI 重讀舊資料也要錢。</strong>原片的 Codex 用量按牌價約 7.23 美元。換旁白那一輪占了 44%，大半花在讀取快取。</li>
   </ul>
 </div>
 
 <nav class="article-toc article-toc--outline" aria-label="本文大綱">
   <span class="article-toc-label">接下來想看哪一段？</span>
   <ol class="article-toc-parts">
-    <li class="article-toc-part"><span class="article-toc-part-title">三家旗艦怎麼選</span><ol class="article-toc-items">
-      <li><a href="#scores">兩張榜，兩個冠軍</a></li>
-      <li><a href="#build">同一套工具做網站</a></li>
+    <li class="article-toc-part"><span class="article-toc-part-title">選模型</span><ol class="article-toc-items">
+      <li><a href="#warmth">它怎麼這麼會接話？</a></li>
+      <li><a href="#scores">Astra、Fable、Gemini 怎麼選</a></li>
       <li><a href="#trend">多等 40 分鐘值得嗎？</a></li>
-      <li><a href="#sam">Sam 的最後一搏？</a></li>
+      <li><a href="#sam">Sam 的三倍額度賭注</a></li>
     </ol></li>
-    <li class="article-toc-part"><span class="article-toc-part-title">從展示到實作</span><ol class="article-toc-items">
-      <li><a href="#games">兩款遊戲</a></li>
-      <li><a href="#movement">相撲與機械手臂</a></li>
+    <li class="article-toc-part"><span class="article-toc-part-title">看成品</span><ol class="article-toc-items">
+      <li><a href="#games">兩款遊戲和一場相撲</a></li>
       <li><a href="#launch">我的 52.5 秒完整試片</a></li>
       <li><a href="#receipt">兩個 Codex 對話怎麼交接</a></li>
-    </ol></li>
-    <li class="article-toc-part"><span class="article-toc-part-title">值不值得再做</span><ol class="article-toc-items">
-      <li><a href="#tokens">7.23 美元怎麼算</a></li>
-      <li><a href="#cost">跟 Seedance 比成本</a></li>
+      <li><a href="#tokens">改一次要花多少錢？</a></li>
       <li><a href="#quality">還得再叫 AI 認真一點嗎？</a></li>
     </ol></li>
   </ol>
 </nav>
+
+## 畫得怎麼樣先放一旁，它倒是很會接話 {#warmth}
+
+有一件事，我對 GPT-6.3 Astra 的印象確實比上一代好。它回話比較幽默，也比較有人味。
+
+我嫌它畫得醜，它竟然叫我把那句留下來，好讓它有機會雪恥。要是它只回「收到，我會改善」，我大概看完就忘了。
+
+我回頭翻 Artificial Analysis 的首發評測，才注意到它連模型怎麼跟人說話都測。這一項叫 AA-PersonalityBench。[[5]](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence)
+
+<figure class="av-box">
+  <table class="av-data">
+    <thead><tr><th scope="col">對話風格</th><th scope="col">GPT-6.2 Astra</th><th scope="col">GPT-6.3 Astra</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">溫暖度</th><td>第 63</td><td><strong>第 81</strong></td></tr>
+      <tr><th scope="row">想像力</th><td>第 59</td><td><strong>第 83</strong></td></tr>
+    </tbody>
+  </table>
+  <figcaption>表中是首發報告的百分位。溫暖度排在第 81 百分位，意思是它的分數高過約八成受測模型。</figcaption>
+</figure>
+
+評測把模型名稱遮住，讓其他 AI 比較兩份英文回答。溫暖度合併了友善、幽默、真誠和情緒理解四項特質。想像力看的是創意和開放式思考。[[26]](https://artificialanalysis.ai/methodology/aa-personalitybench)
+
+這跟我用中文聊天的感受方向一致。至於幽默單項進步了多少，光看這張表還不知道。我倒是很清楚它對我的影響。**它說得越像一個準備扳回一城的人，我就越期待按下播放的那一刻。**
 
 ## 同樣三家旗艦，換一份考卷就換了冠軍 {#scores}
 
@@ -183,9 +186,9 @@ Artificial Analysis 在 X 上公布的成績，Claude Fable 5.2 以 65 比 64 �
   <figcaption>兩邊都按各自的總分排序，金額是各自每題的美元成本。第一組採 Artificial Analysis 標示 12 月 11 日的首發報告，第二組採台灣時間 12 月 12 日查到的 Vals 總榜。兩榜的分數單位和題目都不同。</figcaption>
 </figure>
 
-我把費用也放進來，才發現排名顛倒了兩次。第一套題，Astra 一題 6.13 美元，Fable 要 26.54 美元。第二套題換成 Astra 多付 1.77 美元。
+第一套題，Astra 一題 6.13 美元，只有 Fable 的 23%。第二套題換成 Astra 多付 1.77 美元。我會先看兩份考卷各自考什麼，再決定哪個數字能拿來估預算。
 
-**第一個差別在題目。** Vals 把金融、程式、法律、稅務四類工作，按各產業占美國國內生產毛額（GDP）的比重加權。換成我接案，客戶可不會照這個比例發工作給我。[[9]](https://www.vals.ai/benchmarks/vals_index)
+Vals 把金融、程式、法律、稅務四類工作，按各產業占美國國內生產毛額（GDP）的比重加權。換成我接案，客戶可不會照這個比例發工作給我。[[9]](https://www.vals.ai/benchmarks/vals_index)
 
 | Vals 分項 | Astra | Fable | Neon |
 |:---|---:|---:|---:|
@@ -196,13 +199,7 @@ Artificial Analysis 在 X 上公布的成績，Claude Fable 5.2 以 65 比 64 �
 
 每一列換一個第一名。尤其是 Neon，總榜第三，到了稅務題卻比另外兩家高出二十多個百分點。反過來看，Astra 和 Fable 的總分只差 1.39 個百分點，Vals 標出的誤差各有約一個百分點。我會拿這張表選要試的工具，光憑名次還不敢把客戶的案子交出去。[[10]](https://www.vals.ai/comparison)
 
-**第二個差別在等多久。** Vals 總榜裡，Neon 每題平均 31 分 17 秒，Fable 43 分 42 秒，Astra 56 分 38 秒。挑 Astra 拿到比 Neon 高 1.98 個百分點的總分，平均得多等 25 分 21 秒，多花 12.34 美元。要是讓它們晚上自己跑，我在意隔天有幾件能交。要是客戶正坐在旁邊等我改一張圖，這 25 分鐘就很長了。[[9]](https://www.vals.ai/benchmarks/vals_index)
-
-**第三個差別在工具。** Artificial Analysis 把負責寫程式的模型和操作檔案、執行指令的工具配在一起測。這張程式代理榜（Coding Agent Index），Gemini 4 Neon 搭 Antigravity CLI 得 59 分，Fable 5.2 搭 Claude Code 是 58 分，Astra 搭 Codex 是 55 分。換工具也可能影響結果，很難把差距全算在模型頭上。[[5]](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence)
-
-## 三家都用同一套工具做網站，誰先交件？ {#build}
-
-如果都用同一套工具呢？我找到一份三家都用 OpenHands 操作電腦的測試。Vals AI 的 Vibe Code Bench 給模型一份不到一頁的網站需求，做完再跑 20 到 60 項自動測試。[[16]](https://www.vals.ai/benchmarks/vibe-code-v1-1-1)
+假如你有個網站要做，接下來這張表更有用。Vals AI 給每個模型同一套 OpenHands 工具，照一頁以內的需求建網站，再用自動測試驗收功能。[[16]](https://www.vals.ai/benchmarks/vibe-code-v1-1-1)
 
 <figure class="av-box">
   <table class="av-data av-trio">
@@ -216,40 +213,35 @@ Artificial Analysis 在 X 上公布的成績，Claude Fable 5.2 以 65 比 64 �
   <figcaption>Vibe Code Bench v1.1.1，選列三款模型。分數是網站功能測試的平均通過率。</figcaption>
 </figure>
 
-工具相同，推理強度卻不同。Astra 用 Max，Fable 用 High，Neon 用 xHigh，各家的檔位也沒有統一尺度。**我做動畫時的 Astra 只開到 Medium。** [[17]](https://www.vals.ai/blogs/gpt-6-3-astra-evaluation) [[25]](https://www.vals.ai/models/google_gemini-4-neon)
+**Astra 用 Max 比 Fable 用 High 多了 1.70 個百分點。同一個 Astra，從 High 調到 Max 卻差了 11.1 個百分點。** Neon 用的是 xHigh。各家的推理強度沒有統一尺度，這張表能比較的是三種設定下的結果。[[17]](https://www.vals.ai/blogs/gpt-6-3-astra-evaluation) [[25]](https://www.vals.ai/models/google_gemini-4-neon)
 
-這一回，Astra 比 Fable 多了 1.70 個百分點，差距比 Vals 列出的兩個誤差值（±2.62 和 ±3.25 個百分點）都小。我會先看另一組數字。Astra 每題少花 6.12 美元，卻得多等二十幾分鐘。要是我得坐在旁邊，等它交出畫面才知道下一步怎麼改，Neon 的速度就很誘人。[[10]](https://www.vals.ai/comparison)
+兩家相差的 1.70 個百分點，小於 Vals 列出的兩個誤差值（±2.62 和 ±3.25 個百分點）。Astra 每題比 Fable 少花 6.12 美元，卻得多等二十幾分鐘。[[10]](https://www.vals.ai/comparison)
+
+這給我一個選法。還在跟客戶來回確認畫面時，我會先試 Neon。需求已經定了，漏掉一個功能就得重做，我會拿最容易出錯的那條需求，讓 Astra 和 Fable 各做一次，再決定用誰。
+
+<details class="av-more" markdown="1">
+<summary>為什麼別張程式榜又是 Gemini 領先？</summary>
+
+Artificial Analysis 把負責寫程式的模型和操作檔案、執行指令的工具配在一起測。這張程式代理榜（Coding Agent Index），Gemini 4 Neon 搭 Antigravity CLI 得 59 分，Fable 5.2 搭 Claude Code 是 58 分，Astra 搭 Codex 是 55 分。換工具也可能影響結果，很難把差距全算在模型頭上。[[5]](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence)
 
 我也去看了 Arena 的網頁開發榜。Astra（Max）出現在榜首位置，旁邊卻多了一個小標記 **AutoEval**，代表自動評估。我不會把它寫成「真人票選第一名」。[[18]](https://arena.ai/leaderboard/code/webdev)
 
+</details>
+
 ## 給 AI 更多時間，能換到什麼？ {#trend}
+
+我做四版影片時，Codex 一直用 Medium（中等）推理強度。開到最高的 Max，史旺姬會比較好看嗎？我沒做這組對照。
+
+Vals AI 把 Astra 從 High 調到 Max，綜合評測平均每題從 16.8 分鐘拉長到 56.6 分鐘，多花 14.39 美元。做網站的成績進步了一大截，但在測過的 21 項評測裡，有 12 項的差距不超過兩個百分點。[[17]](https://www.vals.ai/blogs/gpt-6-3-astra-evaluation)
+
+我會把多出來的 40 分鐘留給「錯一次就得整批重做」的工作。畫風還沒定的時候，我寧願早點看到那十秒，趁還來得及，換個做法。
+
+<details class="av-more" markdown="1">
+<summary>從輸出單價到限時推理，為什麼多想不一定比較划算？</summary>
 
 從 GPT-6.2 到 6.3，Astra 在 Artificial Analysis 綜合指數多了 2 分，每題只多用約四千個輸出單位（token）。Fable 5.2 領先 6.3 一分，每題平均卻多輸出約 23 萬個 token。兩家一般文字輸出每百萬個 token 都是 40 美元。把這 23 萬個按牌價換算，約 9.20 美元，還不到每題價差 20.41 美元的一半。其餘差額要拆開看輸入、快取等費用，單看輸出量算不出來。[[5]](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence)
 
 Google 走了另一條路。從 Gemini 4 Carbon（high）到 Neon（xhigh），每百萬個輸出 token 從 20 美元降到 15 美元，輸出速度也從每秒約 57 個提高到 110 個。Artificial Analysis 按 Carbon 原價計算，兩代的平均每題費用從 7.76 降到 6.44 美元。[[11]](https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain/)
-
-我回去翻了兩個 Codex 對話的紀錄。網站端和影片端用的都是 `gpt-6.3-astra`，都設在 Medium（中等）。如果再往上調三檔呢？Vals AI 剛好測了五種推理強度。[[17]](https://www.vals.ai/blogs/gpt-6-3-astra-evaluation)
-
-<figure class="av-box">
-  <table class="av-data av-trio">
-    <thead><tr><th scope="col">推理強度</th><th scope="col">總分</th><th scope="col">分鐘／題</th><th scope="col">美元／題</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Low</th><td>56.3%</td><td>6.0</td><td>1.68</td></tr>
-      <tr><th scope="row"><strong>Medium</strong></th><td><strong>66.1%</strong></td><td>—</td><td>—</td></tr>
-      <tr><th scope="row">High</th><td>68.0%</td><td>16.8</td><td>5.31</td></tr>
-      <tr><th scope="row">Extra High</th><td>69.2%</td><td>—</td><td>—</td></tr>
-      <tr><th scope="row">Max</th><td>71.7%</td><td>56.6</td><td>19.70</td></tr>
-    </tbody>
-  </table>
-  <figcaption>Vals Index 的平均成績。破折號表示原文這段沒列數字。粗體是我用的推理檔位，66.1% 是 Vals 的測試分數。</figcaption>
-</figure>
-
-從 High 加到 Max，平均一題多等近 40 分鐘，多花 14.39 美元。值不值得？在 Vals 測的 21 項評測裡，有 12 項 High 已經跟 Max 相差不超過兩個百分點。但剛才那張做網站的考卷，Max 比 High 高了 **11.1 個百分點**。[[17]](https://www.vals.ai/blogs/gpt-6-3-astra-evaluation)
-
-影片端追加三版時，對話紀錄裡的推理強度仍是 Medium。改的是畫法，C 還多用了圖像模型。這四版可以讓我選喜歡的做法，至於把 Astra 調到 Max 會不會畫得更好，這次沒測。
-
-<details class="av-more" markdown="1">
-<summary>如果讓 Astra 一路做到明天早上呢？看限時推理的得失</summary>
 
 還有一種玩法，乾脆告訴它「明天早上交」。一般模式可以指定推理強度。換成 persistent，則是給模型一個截止時間，讓它在期限內反覆嘗試。[[2]](https://openai.com/index/introducing-gpt-6-3-astra/) Artificial Analysis 沿用各項測試原本的時限，通常短於 24 小時。這批數字看不出把時間用到上限會怎樣。[[5]](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence)
 
@@ -261,11 +253,11 @@ Google 走了另一條路。從 Gemini 4 Carbon（high）到 Neon（xhigh），�
 
 </details>
 
-## 這是 Sam Altman 的最後一搏嗎？ {#sam}
+## Sam Altman 說「We are so back」，這回能留住誰？ {#sam}
 
-12 月 1 日，路透社引述《The Information》的消息，OpenAI 今年預計消耗約 **450 億美元現金**。這個全年預估值看不出公司還剩多少現金。[[12]](https://www.channelnewsasia.com/business/openai-expects-cash-burn-surge-45-billion-in-2026-information-reports-6597241)
+看到 OpenAI 今年預計消耗 450 億美元現金的報導，又讀到《財星》追問共同創辦人 Greg Brockman 上市前會不會換執行長，我也想過，這會是 Sam 的最後一搏嗎？[[12]](https://www.channelnewsasia.com/business/openai-expects-cash-burn-surge-45-billion-in-2026-information-reports-6597241)
 
-12 月 8 日，《財星》把接班問題直接丟給 OpenAI 共同創辦人 Greg Brockman，問公司上市前會不會換執行長。他沒正面回答。截至 12 月 12 日，OpenAI 官網仍列 Sam Altman 為執行長。[[13]](https://fortune.com/2026/12/08/openai-greg-brockman-leader-in-waiting-ipo-2027-most-likely-simple-business/) [[14]](https://openai.com/our-structure/)
+不過，現金消耗是路透社引述《The Information》的全年預估，Brockman 沒正面回答接班問題。截至 12 月 12 日，OpenAI 官網仍列 Sam Altman 為執行長。我沒找到董事會決定換人的證據。[[13]](https://fortune.com/2026/12/08/openai-greg-brockman-leader-in-waiting-ipo-2027-most-likely-simple-business/) [[14]](https://openai.com/our-structure/)
 
 到了台灣時間 12 月 12 日凌晨，Sam 自己發文，先請大家原諒上一個模型，接著說「We are so back.」還特別提到，這次的發表影片是 Astra 自己做的。[[15]](https://x.com/sama/status/2131470192236515461)
 
@@ -274,19 +266,9 @@ Google 走了另一條路。從 Gemini 4 Carbon（high）到 Neon（xhigh），�
   <figcaption>Sam Altman 的 X 公開嵌入貼文截圖，台灣時間 12 月 12 日凌晨。<a href="https://x.com/sama/status/2131470192236515461">看原文與影片</a></figcaption>
 </figure>
 
-OpenAI 發表 GPT-6.3 Astra 的那支影片，開頭是一顆地球。大約第 17 秒，畫面打出一行字，說眼前看到的東西全由 GPT-6.3 Astra 製作。接著有貨櫃船、躍出海面的鯨魚，最後還有雨中的賽車。[[1]](https://x.com/OpenAI/status/2131466959531442389)
+我更在意發表文裡另一個決定。OpenAI 宣布 ChatGPT Plus、Pro 和 Business 用戶能用的 Astra 額度提高到上一代的三倍。[[2]](https://openai.com/index/introducing-gpt-6-3-astra/) 我會把它看成一場賭注。讓人多試幾次，能不能讓原本只問「影片怎麼做」的人，下個月還願意付錢，回來做第二集？
 
-OpenAI 說，模型能照分鏡安排動作、修改局部場景。介紹長時間推理模式（persistent mode）時，官方還舉了一個例子，讓模型自己寫出把場景畫成影格的程式，再反覆調整光線。[[2]](https://openai.com/index/introducing-gpt-6-3-astra/) 我把貼文丟給 ChatGPT，問怎麼做。它建議先用 Remotion 做 30 秒，之後再加入 Blender。[[3]](https://chatgpt.com/share/6b1c7e61-0028-83ec-8390-6cc79402157c)
-
-這是 ChatGPT 給我的建議，OpenAI 在這段影片裡沒交代實際用了哪些軟體。
-
-我看完這幾則消息，確實冒出「最後一搏」這個念頭。但我找不到董事會決定換人的證據，也沒有資料能把 Astra 的推出時間和接班傳聞連起來。
-
-倒是發表文裡有個比跑分更有意思的決定。OpenAI 宣布 ChatGPT Plus、Pro 和 Business 用戶能用的 Astra 額度提高到上一代的三倍。[[2]](https://openai.com/index/introducing-gpt-6-3-astra/) 我會把它看成一場賭注。讓人多試幾次，能不能讓原本只問「影片怎麼做」的人，下個月還願意付錢，回來做第二集？
-
-我會想再試，還有一個原因。別人拿同一個模型做的東西，有些看起來比我的小教室難得多。
-
-## 一座城市、一群浮島，同一個人給 Astra 的兩道題 {#games}
+## 別人拿 Astra 做遊戲，我最想學的卻是相撲解說 {#games}
 
 看 Chubby（@kimmonismus）貼的第一段遊戲錄影，我建議直接拉到一分半。車子開過一整排棕櫚樹，接著鏡頭跟著人走到沙灘。原來路邊的風景真的走得進去。[[19]](https://x.com/kimmonismus/status/2131522912675156443)
 
@@ -300,9 +282,7 @@ OpenAI 說，模型能照分鏡安排動作、修改局部場景。介紹長時�
 
 作者說，第一款是他要求的《俠盜獵車手》風格遊戲，給一次提示，再追加一次要求。35 個立體模型都是用 Python 控制 Blender 從頭建的，再用 Three.js 把場景放進瀏覽器。第二款換成九〇年代《Spyro》風格的平台遊戲。車道變成浮島，路標換成寶石，連在空中往哪裡跳都看得出來。他說這次只下了一次提示。[[19]](https://x.com/kimmonismus/status/2131522912675156443) [[20]](https://x.com/kimmonismus/status/2131531545668182490)
 
-這兩段錄影各兩分鐘。我能看到角色跑動、跳躍、穿過傳送門，卻看不到背後改過幾輪程式，也沒拿到專案逐一清點模型。**人只說了一次，不代表電腦只做了一次。** 如果要和我那支動畫比成本，還得知道中間用了哪些工具、跑了多久、失敗過幾次。
-
-## 看懂一場相撲，跟伸手把水倒進杯子裡 {#movement}
+錄影裡看得到角色跑動、跳躍、穿過傳送門。至於用了幾次提示、建了多少模型，是作者自己的說法。我沒拿到他的專案核對。人只說了一次，電腦中間可能已經改過好幾輪。
 
 再看日本的 AGI ラボ。這次先有影片，交給 Astra 的工作是講解一場相撲比賽。我會建議把這段 59 秒的示範停在**第 35 秒**。[[21]](https://x.com/ctgptlb/status/2131508442670227759)
 
@@ -315,7 +295,8 @@ OpenAI 說，模型能照分鏡安排動作、修改局部場景。介紹長時�
 
 作者說，取得影片和剪輯也都交給 Astra。OpenAI 自己則示範過，讓模型看一段 AI 生成的網球比賽，配合擊球聲，從單一機位重建球的立體路徑。[[2]](https://openai.com/index/introducing-gpt-6-3-astra/) 相撲片右側標的是「模式圖」，我沒看到拿場上實測座標比對的資料。拿它幫觀眾看懂換步，跟拿它判斷誰先出界，對精度的要求差很多。
 
-換成我教攝影，我會拿一段側拍來試。模特兒沒動，攝影師只往旁邊跨了半步，背景那根電線桿就從頭頂移開了。把攝影師、模特兒和電線桿畫成俯視圖，再讓學生猜，攝影師下一步該往哪裡移？
+<details class="av-more" markdown="1">
+<summary>從看懂動作到控制機械手臂，96 分代表什麼？</summary>
 
 那如果 Astra 得自己動手呢？Artificial Analysis 讓模型控制一支實體機械手臂，試著倒飲料、收積木。初版共八項桌上任務，事先不給解題示範。完成拿 100 分，做到一半也可能拿到部分分數。[[23]](https://artificialanalysis.ai/articles/aa-robotics/)
 
@@ -326,21 +307,19 @@ OpenAI 說，模型能照分鏡安排動作、修改局部場景。介紹長時�
 
 沿著紫色箭頭看，14 週之內，GPT-6 Astra、6.2、6.3 的平均分數從 **69 到 79，再到 96**。從圖上估讀，6.3 每題約 22 分鐘，Fable 5.2 約 41 分鐘、75 分。96 分不等於倒一百杯水、成功九十六杯。[[22]](https://x.com/ArtificialAnlys/status/2131542968603668871) [[23]](https://artificialanalysis.ai/articles/aa-robotics/)
 
-水有沒有倒進杯子，拿起杯子就知道。看完史旺姬的動畫，要怎麼知道觀眾聽懂了？
+</details>
 
 ## 52.5 秒的完整試片，最後請看窗外 {#launch}
 
-我真正想做的是[給一般人看的 AI 教材]({{ '/education/ai/learn/ai-basics/' | relative_url }})。如果史旺姬問一句「今天天氣真……」，觀眾能不能在她公布答案以前，先在心裡接一個字？
+我把 OpenAI 的[發表影片](https://x.com/OpenAI/status/2131466959531442389)丟給 ChatGPT，問怎麼做出這樣的效果。它建議先用 Remotion 試做 30 秒，之後再加 Blender。這是我當時拿到的建議，官方沒在片中公開完整製程。[[1]](https://x.com/OpenAI/status/2131466959531442389) [[3]](https://chatgpt.com/share/6b1c7e61-0028-83ec-8390-6cc79402157c)
 
-這個問題只需要一塊黑板。
-
-這是《給一般人的 AI 動畫教室》第一集〈AI 到底怎麼學會說話？〉，主持人是我的品牌角色史旺姬。第一版旁白我不太滿意，後來換成《金瓶梅》專案裡用過的台灣華語聲線，連嘴形一起重算。下面是換過聲音的完整版本，盲測裡的 B 就從這裡截出來。
+我的題目來自[給一般人看的 AI 教材]({{ '/education/ai/learn/ai-basics/' | relative_url }})。我想讓觀眾先在心裡接一個字，再看到模型的答案。這是《給一般人的 AI 動畫教室》第一集〈AI 到底怎麼學會說話？〉，開頭讓你選的 B 就從這裡截出來。
 
 <figure id="film">
   <video class="av-film" controls playsinline preload="none" width="1280" height="720" aria-label="AI 到底怎麼學會說話？橫式試片" poster="{{ '/assets/img/technical/astra-codex-video/wide.jpg' | relative_url }}" src="{{ '/assets/img/technical/astra-codex-video/wide.mp4' | relative_url }}">
     <track kind="captions" label="繁體中文" srclang="zh-TW" src="{{ '/assets/img/technical/astra-codex-video/lesson.vtt' | relative_url }}">
   </video>
-  <figcaption>橫式試片，52.5 秒。片頭沿用舊名「史旺姬的 AI 動畫教室」，改名的插曲在<a href="#receipt">兩個對話的交接紀錄</a>。注意第 23 秒黑板上的「熱」，再看第 30 秒那根長條怎麼變。最後五秒，留意黑板上的窗戶。<a href="{{ '/assets/img/technical/astra-codex-video/wide.mp4' | relative_url }}">另開影片</a></figcaption>
+  <figcaption>橫式試片，52.5 秒。片頭沿用舊名「史旺姬的 AI 動畫教室」，注意第 23 秒黑板上的「熱」，再看第 30 秒那根長條怎麼變。最後五秒，留意黑板上的窗戶。<a href="{{ '/assets/img/technical/astra-codex-video/wide.mp4' | relative_url }}">另開影片</a></figcaption>
 </figure>
 
 <details class="av-more">
@@ -351,17 +330,11 @@ OpenAI 說，模型能照分鏡安排動作、修改局部場景。介紹長時�
   <a href="{{ '/assets/img/technical/astra-codex-video/tall.mp4' | relative_url }}">另開直式影片</a>
 </details>
 
-我的評語很簡單。**影片已經堪用。史旺姬嘛，我還是覺得蠻醜的。**
-
-不過，跟我之前用 Claude Code 生向量角色的經驗比起來，這次已經好很多了。這是我看完兩次作品的感想。當時沒拿同一份腳本、參考圖和修改次數做對照，不能拿來排模型名次。
-
 看完影片，我想問一個沒學過 AI 的人，「模型把『好』猜成最可能的答案，你敢不敢就這樣出門，不帶傘？」
 
 如果他能說出「我還沒看窗外」，這 52.5 秒就教到我想教的事了。
 
-### 黑板上那根長條，教對了嗎？ {#frames}
-
-「好」、「熱」、「冷」都接得上。片裡刻意讓「好」拿到 65%，原文偏偏寫「熱」，只拿到 20%。揭曉後，「熱」那根長條才變長。
+教這個觀念，程式動畫有個優點。你想讓觀眾多猜兩秒，就能把答案晚兩秒揭曉。改一根長條的長度，也不用賭模型下一次能不能畫回同一張臉。
 
 <figure class="av-visual">
   <div class="av-team">
@@ -372,145 +345,77 @@ OpenAI 說，模型能照分鏡安排動作、修改局部場景。介紹長時�
 </figure>
 
 <details class="av-more" markdown="1">
-<summary>20% 是怎麼來的？訓練和回答差在哪裡？</summary>
+<summary>黑板上的 20% 怎麼來的？</summary>
 
-這裡有兩個地方容易教錯。第一，**20% 是教學示意值**，畫面只列三個選項。實際訓練時，模型預測的單位是一小塊文字（token），可能比一個字更短，也可能包含好幾個字。模型按照預測和原文之間的差距調整內部參數。片裡把一大堆計算縮成一根長條。旁白說「微調內部的數值」，指的是這一步調整參數的動作。這裡講的是模型怎麼學文字接龍，沒有另外拿一批專門的資料做微調訓練（fine-tuning）。
+「好」、「熱」、「冷」都接得上。65%、20%、15% 是教學示意值。揭曉原文是「熱」之後，程式把「熱」那根長條畫長，示意模型依照預測和原文的差距調整內部參數。實際訓練一次要處理的文字片段和數值遠比畫面上多。
 
-第二，到了回答階段，片中把選出的文字接回句尾，再預測下一塊。這個動作改變了下一輪看得到的文字，跟訓練時調整參數是兩件事。最後黑板上的窗簾拉開，外面正在下雨。「今天天氣真好」接得很順，對窗外的天氣卻沒有證明力。[教材裡可以自己玩一次文字接龍]({{ '/education/ai/learn/ai-basics/llm/' | relative_url }})。
-
-</details>
-
-### 換掉旁白，為什麼連嘴形都重算？ {#next}
-
-我想先聽第一句。「今天天氣真……換你接！」把畫面關掉，只聽聲音，從「真」到「換你接」之間，有沒有留一點時間讓人猜？每段都排 5.25 秒，程式很好寫，老師講話可不見得這麼整齊。
-
-原版 B 用程式在瀏覽器畫布上重畫角色。嘴形的祕密很簡單，聲音越大，嘴巴大致張得越開。所以她會跟著講話，卻分不出同樣音量的「一」和「烏」該怎麼擺嘴形。只查聲音和畫面有沒有一樣長，永遠查不出這個問題。
-
-<details class="av-more" markdown="1">
-<summary>舊旁白為什麼有時停太久，有時又趕著講？</summary>
-
-第一版用 Windows 內建的 Hanhan 試讀。把十個試音檔攤開看，最後兩句剛好是最短和最長的。程式把每段開頭的 0.12 秒留白，剩下 5.13 秒放語音。
-
-<figure class="av-box">
-  <table class="av-data">
-    <thead><tr><th scope="col">台詞開頭</th><th scope="col">試音檔長度</th><th scope="col">段尾剩餘</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">「那麼，今天天氣真好……」</th><td>3.61 秒</td><td>1.52 秒</td></tr>
-      <tr><th scope="row">「等等！要知道外面……」</th><td>4.93 秒</td><td>0.20 秒</td></tr>
-    </tbody>
-  </table>
-  <figcaption>試音檔長度用取樣數除以每秒 22,050 次取樣算出。段尾剩餘是音檔播完到這一段結束的時間，沒扣掉音檔本身的靜音。</figcaption>
-</figure>
+回答時把選出的文字接回句尾，改變的是下一輪能讀到的內容。這跟訓練時調整參數是兩件事。[教材裡可以自己玩一次文字接龍]({{ '/education/ai/learn/ai-basics/llm/' | relative_url }})。
 
 </details>
 
-新版用 Microsoft Edge 的台灣華語聲線 `zh-TW-HsiaoChenNeural`，語速調低 6%，音高調低 2 Hz。最後一句也從「等等！要知道外面有沒有下雨，還得看窗外」改成「外面有沒有下雨？看看窗外就知道了」。
+## 兩個 Codex 對話，怎麼知道對方真的改了？ {#receipt}
 
-新版每段開頭改留 0.10 秒。第二句從第 5.25 秒開始，旁白就排在第 5.35 秒。
-
-「好、熱、冷，都可以。那 AI 怎麼學呢？」這句拿到的音檔長 5.62 秒，乍看超過每段安排的 5.25 秒。實際量波形，末尾有一段靜音。剪掉多餘的靜音後，音檔在第 10.29 秒播完，離這段結束還有 0.21 秒。整句不用加速，原本的轉場也不用搬。
-
-聲音的起伏變了，史旺姬每一格嘴巴要張多大就得跟著重算。換過旁白，十段字幕也重新核對。這一輪修改，片長一秒都沒變。
-
-<figure class="av-box">
-  <div class="av-team">
-    <div><strong>橫版　1280 × 720</strong>史旺姬站左邊，黑板在右邊。講到機率時，鏡頭推近黑板。</div>
-    <div><strong>直版　720 × 1280</strong>黑板移到上方，史旺姬站下方。手勢跟著移動，字幕也重新斷行。</div>
-  </div>
-  <figcaption>兩版各有 10 段，每段 5.25 秒。10 × 5.25 × 24 ＝ 1,260 格。第 10.5、36.75、47.25 秒換鏡頭，合計 4 鏡。</figcaption>
-</figure>
-
-第一版直式漏了書架，橫式推近黑板時，畫面邊緣還留著半截手臂。這些地方可以改繪製位置和顯示條件，再看同一格。對我來說，**改一個地方，別的地方能照舊**，是這套做法最值得留下來的部分。
-
-<details class="av-more" markdown="1">
-<summary>怎麼驗出 52.5 秒、1,260 格？</summary>
-
-原版用 Canvas 2D 畫圖，透過 Playwright 控制瀏覽器，再交給 FFmpeg 合成影片。聲音每秒取樣 48,000 次，畫面每秒 24 格，每格分到 2,000 個數值。程式把它們取絕對值再平均，用來決定嘴巴要張多大。
-
-想核對片長和格數，可以下載上面的橫式影片，用 FFmpeg 附的 `ffprobe` 讀檔。我拿兩個版本實際查過，橫式的輸出如下。
-
-~~~sh
-ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,duration,nb_frames -of default=nw=1 wide.mp4
-~~~
-
-~~~text
-width=1280
-height=720
-r_frame_rate=24/1
-duration=52.500000
-nb_frames=1260
-~~~
-
-</details>
-
-## 兩個 Codex 對話，訊息送到了嗎？ {#receipt}
-
-「我要怎麼知道那個 session 有收到訊息？畫面上其實看不出來。」
-
-我把檔案分成兩個版本庫（repo），也就是兩個各自記錄修改歷史的專案。另外開兩個 Codex 工作階段（session），各自在自己的專案裡做事。**檔案放哪裡，和誰知道我剛才改了主意，是兩個問題。**
+我把工作分給兩個 Codex 對話（session），各自開在不同的專案（repo）。一邊管「這堂課要教什麼」，另一邊管「怎麼讓史旺姬演出來」。
 
 <figure class="av-box">
   <div class="av-team">
     <div><strong>網站端　swanky.github.io</strong>選教材、找圖、整理品牌規範。保留原文，收到試片後把成品放回文章。</div>
     <div><strong>影片端　swanky-ai-video</strong>讀入指定素材，拆旁白、畫角色、輸出兩種尺寸，記錄每次檢查的結果。</div>
   </div>
-  <figcaption>去程帶教材與角色參考圖，回程交影片、字幕和檢查紀錄。影片端把 11 份來源複製到影片專案裡，逐份留下檔案指紋，日後可以比對教材有沒有換過。</figcaption>
+  <figcaption>網站端交出教材與角色參考圖，影片端交回成品、字幕和檢查紀錄。</figcaption>
 </figure>
 
-我先在網站這邊討論做法，拿整理好的提示詞到影片專案開工。兩邊各有一份 `AGENTS.md`，寫著這個專案怎麼做事。能反覆使用的操作步驟則寫成 Skill，可以把它想成工作手冊。
+我不想一直切視窗貼提示詞，於是請網站端直接告訴影片端，系列叫《給一般人的 AI 動畫教室》。對方一字不差地回覆了系列名稱。打開影片，左上角還是「史旺姬的 AI 動畫教室」。
+
+反過來，影片端想把四版結果送回來，連試三次都沒成功。最後靠一份兩邊都能讀的交接紀錄，才把四支影片跟我的評語一一對上。
+
+下次我會請對方回傳改完的第一格。改片名這件事，一張截圖比一整段「已經理解」有用。
 
 <details class="av-more" markdown="1">
-<summary>兩個專案的 Skill 為什麼放在不同目錄？</summary>
+<summary>跨專案協作時，我怎麼分手冊、傳訊和確認收件？</summary>
 
-這裡還有個小插曲。網站這邊的 Codex 一開始照本站習慣，建議把手冊正本放在 `.agents/skills/`。等它真的去讀影片專案的規則，才發現方向剛好相反。
-
-- **網站專案**維護 `.agents/skills/`，再用同步程式產生 Claude Code 要讀的副本。
-- **影片專案**把動畫手冊放在 `.claude/skills/programmatic-video/SKILL.md`。Codex 讀到的 `.agents/skills/programmatic-video/SKILL.md` 只負責帶它去讀正本。
-
-兩邊都能用同一套工具，手冊放哪裡卻得看各自的專案。這次影片由 Codex 製作，沒有再開 Claude Code 跑一次。想看網站這一端怎麼同步，我在[共用規則與技能這篇]({{ '/technical/shared-agent-context-agents-md-skills/' | relative_url }})寫過。
-
-</details>
-
-我不想來回切視窗貼提示詞，所以請網站端直接告訴影片端，系列叫《給一般人的 AI 動畫教室》，由史旺姬主持。先前那支拿《金瓶梅》檢索數據做的 30 秒無聲圖解，只是網站動畫試片。
+我的兩個專案都用 `AGENTS.md` 寫工作規則，再把可重複使用的操作步驟寫成 Skill。網站把正本放在 `.agents/skills/`，同步副本給 Claude Code。影片專案反過來，正本放在 `.claude/skills/`，Codex 的入口只負責指路。[網站這邊的同步做法]({{ '/technical/shared-agent-context-agents-md-skills/' | relative_url }})也寫過一篇。
 
 第一次直接送，系統回了 `already has an active writer`。另一個程序正在用那個對話。後來改用我這台電腦上 Codex CLI 0.177.1 的 `queue` 指令，把訊息排進指定對話。
 
-<details class="av-more" markdown="1">
-<summary>看 Codex 跨對話排隊指令</summary>
-
-請把尖括號那段連同括號換成自己的目標對話 ID。下面是縮短過的例子。
+下面是縮短過的例子，請把尖括號連同裡面的字換成目標對話 ID。
 
 ~~~sh
 codex queue --thread "<目標對話 ID>" --message "請回覆系列名稱、哪支只是試片，以及目前可看的檔案。"
 ~~~
 
+我原本期待的體驗比較像 Claude Code 的 Agent Teams，每位成員有自己的收件匣。[[24]](https://code.claude.com/docs/en/agent-teams) 我這次開的是兩個獨立對話。排隊指令只能證明訊息排進去了，要確認收件，可以讓對方回覆只有讀過這則訊息才知道的內容。
+
 </details>
 
+## 原片估了 7.23 美元，怎麼換個聲音就占了四成？ {#tokens}
+
+原版用程式在電腦上畫，沒另付影片生成費。第一版旁白不太自然，我請它換成《金瓶梅》專案用過的台灣華語聲線。換了聲音，角色嘴巴每一格要張多大也得跟著重算。最後片長一秒都沒變。
+
+我把影片端從開工到換好聲音的 Codex 用量分成三個階段，按 Astra 的 API 牌價試算，合計約 **7.23 美元**。其中換旁白、重算和驗片就占了 **3.19 美元，約 44%**。
+
+為什麼改一次這麼貴？對話長了，Codex 還得反覆讀前面的對話、程式和檢查結果。這 3.19 美元裡，光是讀取已經存過的內容（快取）就占了 **2.52 美元**。拿這筆錢去估配音行情，會差得很遠。
+
+這是原片的程式助手用量估價，我沒另外收到這張帳單。網站端選題、後來追加的三版、人力和設備都沒算。
+
+有趣的是，同一批用量套上 Fable 的牌價，估計是 **5.10 美元**。兩家的一般輸入和輸出同價，差別全在快取讀取單價。這次有 98.43% 的輸入命中快取，Fable 讀取快取只收 Astra 的一半。實際換模型做一次，用量也會變。
+
+<details class="av-more" markdown="1">
+<summary>用 121 筆紀錄重算一次，為什麼完全沒快取會變成 88.34 美元？</summary>
+
 <figure class="av-box">
-  <ol class="av-log">
-    <li><b>07:20:34</b><span>收到訊息編號。只知道排進去了。</span></li>
-    <li><b>07:28:30</b><span>對方已在檢查轉場，這則訊息仍在排隊。</span></li>
-    <li><b>07:29:44</b><span>查不到那筆排隊紀錄了。還缺對方的回答。</span></li>
-    <li><b>07:29:50</b><span>讀到對方回覆，列出系列名、《金瓶梅》的用途和兩版試片位置。</span></li>
-  </ol>
-  <figcaption>2026 年 12 月 12 日，台北時間。從排入到看到回覆隔了 9 分 16 秒。這是查詢紀錄，無法精確推算對方何時讀到，更不能拿來算製片速度。</figcaption>
+  <table class="av-data av-rates">
+    <thead><tr><th scope="col">模型</th><th scope="col">每百萬單價</th><th scope="col">試算美元</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">GPT-6.3 Astra</th><td>8／0.40／40</td><td>7.23</td></tr>
+      <tr><th scope="row">Claude Fable 5.2</th><td>8／0.20／40</td><td>5.10</td></tr>
+      <tr><th scope="row">GPT-5.4 mini</th><td>0.75／0.075／4.50</td><td>1.11</td></tr>
+    </tbody>
+  </table>
+  <figcaption>單價依序是一般輸入、讀取快取、輸出，單位為美元。只有第一列用這個模型實作過。另兩列固定用量和快取命中率，只換單價。三列都沒另計快取寫入費，這批紀錄的寫入欄位為零，換服務未必如此。</figcaption>
 </figure>
 
-看到「手腕會動了」，我只能確定另一邊在做事。對方回了「《金瓶梅》僅作網站試片參考」，我才知道這次交代的事有傳過去。
-
-有回覆之後，還得看檔案。影片端同意統一系列名，**試片左上角仍寫著「史旺姬的 AI 動畫教室」**。第一版在訊息送達前就做好了，後來重做旁白也保留了原來的片頭。有了這封回覆，我能確認的是對方收到了要求。要驗收改名，還得打開影片看第一格。
-
-後來換影片端找我，想討論怎麼重做史旺姬。早上 8 點 25 分，它先後送了兩次，兩次都撞到同一個 `active writer` 錯誤。這回沒有排隊成功的編號。直到我追問，網站端才主動翻另一邊的紀錄，讀到提案。等四版都評完，影片端回報又有三次沒送成。最後靠的是影片專案留的一份交接紀錄，網站端照著它找到評分表和四支影片，逐一比對檔案指紋。
-
-我原本期待的體驗比較像 Claude Code 的 Agent Teams，每位成員有自己的收件匣。[[24]](https://code.claude.com/docs/en/agent-teams) 這次是各自開啟的兩個 Codex 對話。從排隊到看到回覆，這次隔了 9 分 16 秒。最後旁白確實換了，片頭卻沒改。現在我驗收時，會把每一項要求對回成品。
-
-## 原片的六輪 Codex 用量，按 API 牌價估算約 7.23 美元 {#tokens}
-
-這兩個對話一起工作，花了多少錢？我能算得最清楚的是影片端，以下只算 **B 所在的 52.5 秒原片**。後來追加 A、C、D 的開發、生圖和算圖都在這筆估價之外。
-
-我把影片端的用量紀錄切在新版旁白做完的那一刻。從早上 7 點 13 分開始盤點專案，到 7 點 48 分交出新版，六輪對話共記了 121 筆用量，合計 **10,882,903 個 token**。裡面也包含建立動畫製作手冊的工作。網站端選題、後來翻舊帳和寫這篇文章都沒算進去。
-
-一支不到一分鐘的片，怎麼會用到一千多萬個 token？因為 Codex 每走一步，都可能再讀一次前面的對話、程式和工具回報。相同的內容讀了好幾次，用量會累加。好在有些內容能直接從快取讀回來，價格便宜得多。
+token 是模型處理文字的計量單位。Artificial Analysis 讓各家模型自己解題，寫多少字、花多少步都不同。這裡只換單價，沒讓另兩個模型做片。換模型連切字方式、快取規則和修改次數都可能變。[[7]](https://platform.claude.com/docs/en/about-claude/pricing) [[8]](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
 
 <figure class="av-box">
   <table class="av-data">
@@ -525,23 +430,7 @@ codex queue --thread "<目標對話 ID>" --message "請回覆系列名稱、哪�
   <figcaption>依 2026 年 12 月 12 日 GPT-6.3 Astra 標準 API 牌價換算。合計先加總再四捨五入，和各列相加差一美分。這筆估價不含人力、電費和設備，也不再加上訂閱月費。</figcaption>
 </figure>
 
-其中最值得回頭看的是換旁白。**重做聲音這一輪，約占影片端 Codex 估計費用的 44%。** 這 3.19 美元算的是 Codex 查工具、改程式、重算和驗片時用的 token。光看這個數字，不能說配音服務收了我 3.19 美元。
-
-### 同一批用量，換三張價目表
-
 輸入共 10,842,865 個 token，其中 10,672,512 個命中快取，占 98.43%。扣掉這部分，一般輸入剩 170,353 個。輸出共 40,038 個，已含推理用量。
-
-<figure class="av-box">
-  <table class="av-data av-rates">
-    <thead><tr><th scope="col">模型</th><th scope="col">每百萬單價</th><th scope="col">試算美元</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">GPT-6.3 Astra</th><td>8／0.40／40</td><td>7.23</td></tr>
-      <tr><th scope="row">Claude Fable 5.2</th><td>8／0.20／40</td><td>5.10</td></tr>
-      <tr><th scope="row">GPT-5.4 mini</th><td>0.75／0.075／4.50</td><td>1.11</td></tr>
-    </tbody>
-  </table>
-  <figcaption>單價依序是一般輸入、讀取快取、輸出，單位為美元。只有第一列用這個模型實作過。另兩列固定用量和快取命中率，只換單價。三列都沒另計快取寫入費，這批紀錄的寫入欄位為零，換服務未必如此。</figcaption>
-</figure>
 
 套用 Astra 的單價，算式是（170,353 × 8 ＋ 10,672,512 × 0.40 ＋ 40,038 × 40）÷ 1,000,000，得到 7.2333488 美元。若相同的輸入全按一般價計，結果會是 **88.34 美元**。這是假設完全沒命中快取的對照，並非實際省下來的金額。[[6]](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
 
@@ -553,11 +442,7 @@ codex queue --thread "<目標對話 ID>" --message "請回覆系列名稱、哪�
   <figcaption>只改輸入計價方式，輸出維持 40,038 個 token。兩根長條都從零開始。</figcaption>
 </figure>
 
-前面 Artificial Analysis 算出 Fable 每題比較貴，為什麼我這張表剛好相反？它讓模型各自解題，每個模型會寫多少字、花多少步都不同。我把用量固定下來，兩者的一般輸入和輸出同價，差別全在那一千多萬個快取 token。換模型連切字方式、快取規則和修改次數都可能變。**不能據此說 Fable 做完這支片只要 5.10 美元，或 mini 花 1.11 美元就能交出同樣的成品。** [[7]](https://platform.claude.com/docs/en/about-claude/pricing) [[8]](https://developers.openai.com/api/docs/models/gpt-5.4-mini)
-
-<details class="av-more">
-  <summary>怎麼避免重複計費？</summary>
-  <p>如果想自己算，以下依序列出一般輸入、快取讀取、輸出三種 token 數。每項乘以對應的每百萬單價，加起來再除以一百萬。</p>
+<p>如果想自己算，以下依序列出一般輸入、快取讀取、輸出三種 token 數。每項乘以對應的每百萬單價，加起來再除以一百萬。</p>
   <ul>
     <li>盤點到初版：135,430、3,689,984、27,161。</li>
     <li>回覆與查聲線：6,168、691,072、1,843。</li>
@@ -565,27 +450,17 @@ codex queue --thread "<目標對話 ID>" --message "請回覆系列名稱、哪�
   </ul>
   <p>我用 Codex 紀錄裡相鄰兩筆累計用量的差值，再和每筆回報的用量核對。快取讀取已包含在輸入裡，推理也已包含在輸出裡。這批紀錄的快取寫入欄位為零，試算沒有另加寫入費。換服務時如果需要付費寫入快取，實際帳單也會變。</p>
   <p>Astra 的長輸入費率看單次請求。這批用量中，最大一筆輸入是 135,675 個 token，低於 272,000 的門檻。不能把整段對話的累計用量拿去套長輸入價。試算統一用標準文字費率，沒有逐筆還原 API 帳單。</p>
+
 </details>
 
-## 跟 Seedance 比，重做一鏡要多少錢？ {#cost}
+### Seedance 的帳單上，少了哪些錢？ {#cost}
 
-以前做《BUNNY AWAKENS》，影片和配樂實付 4.65 美元。這回讓 Astra 寫原版動畫程式，光是影片端的 Codex 用量，按牌價就值 7.23 美元。看起來用 Seedance 還便宜些？先看這五秒鐘的變身戲。
-
-<figure class="av-visual av-photo">
-  <a href="{{ '/assets/img/ai-video-production-rehearsal/bunny-first-last-frames.jpg' | relative_url }}"><img src="{{ '/assets/img/ai-video-production-rehearsal/bunny-first-last-frames.jpg' | relative_url }}" alt="《BUNNY AWAKENS》變身前後的首幀與尾幀"></a>
-  <figcaption>五秒的變身鏡頭。開頭那張用第三版，結尾用第四版。把兩張圖交給影片模型之前，我就已經改了好幾輪。</figcaption>
-</figure>
-
-我還得先跟文字模型討論分鏡、改提示詞，再請圖像模型畫角色、場景和首尾幀。翻回《BUNNY AWAKENS》的資料夾，分鏡有兩版，連走路的全身圖都有淘汰稿。另一支《REROLL》光是兩種畫風的前置素材，就有 36 張角色參考圖、2 張風格圖和 14 張分鏡圖。**這是 52 張素材，畫了幾次才留下這些圖，得另查。**
-
-當時有些圖用 Codex 內建生圖，吃的是訂閱額度，OpenRouter 這個代付平台上看不到那筆支出。舊紀錄也沒有把每輪分鏡討論和生圖用量分攤到每支片。這些費用我只能標「未拆分」。史旺姬這邊也有現成的教材和角色參考圖，兩邊還各有配音、剪接、驗片的工時和電腦成本。
-
-下次記帳，我會把分鏡、圖像、影片、聲音、後製分開，連淘汰稿一起記。訂閱工具可以按使用比例分攤月費，或另做一份按量計費的假設，兩份不能相加。**4.65 和 7.23 美元各自只算了其中幾步，還排不出哪支片做起來比較便宜。**
+[《BUNNY AWAKENS》]({{ '/technical/ai-video-production-rehearsal-seedance-workflow/#bunny' | relative_url }})的 4.65 美元只含 Seedance、Grok 六段影片和三版配樂。光是一個五秒的變身鏡頭，開頭那張圖就畫到第三版，結尾畫到第四版。跟文字模型討論劇本、分鏡和提示詞，再用圖像模型試角色、場景和首尾幀，這些成本當時沒逐片分攤。拿 4.65 美元跟這次的 7.23 美元比，兩邊都漏了一截。
 
 <details class="av-more" markdown="1">
-<summary>同一個滑鏟試了四個模型，最便宜的那次只蹲了下去</summary>
+<summary>同一個滑鏟，最便宜的模型只蹲了下去</summary>
 
-我請影片那邊翻舊帳，自己也回頭查了八月做 AI 影片彩排時的逐筆紀錄。同一個工作有時會存兩份，先按工作編號去重，只加總有實付金額的項目。沒有金額的紀錄不當成免費。以下都用美元，價格是當時實付。
+以下是我八月做同一個五秒鏡頭時，四次生成實付的美元金額。
 
 我當時給四個模型同一張起始畫面，要角色衝刺、滑鏟穿過雷射，再站起來，鏡頭同時往後退。[四次結果的畫面放在這裡]({{ '/technical/ai-video-production-rehearsal-seedance-workflow/' | relative_url }})。
 
@@ -604,53 +479,29 @@ codex queue --thread "<目標對話 ID>" --message "請回覆系列名稱、哪�
 
 Hailuo 最便宜，解析度也最高，角色卻只蹲下就穿過雷射。Grok 讓人摔倒，Seedance 2.0 的角色畫風跑掉。這一輪我選最貴的 Seedance 2.5，因為它做出了我要的動作。**如果把選型也算進來，為了挑出這一鏡，四次合計花了 3.28753 美元。**
 
-</details>
-
-那 4.65 美元怎麼來的？[《BUNNY AWAKENS》預告]({{ '/technical/ai-video-production-rehearsal-seedance-workflow/#bunny' | relative_url }})混用了兩個模型。Seedance 2.5 三筆共 14 秒，花 3.26457 美元。Grok 三筆共 8 秒，花 1.15 美元。六段都用上了，剪接時加了慢動作、定格和片尾，最後交出 30 秒。配樂另外試了三版，共 0.24 美元，**影片和配樂合計約 4.65 美元**。
-
-<details class="av-more" markdown="1">
-<summary>《REROLL》重抽兩次，怎麼算出三種每秒成本？</summary>
-
-再看[《REROLL》雙風格短片]({{ '/technical/ai-video-production-rehearsal-seedance-workflow/#reroll' | relative_url }})的卡通版。原訂五段，分別是 15、15、30、15、15 秒。最後一段試到第三次才採用，前兩次各花 3.47643 美元。連同淘汰的兩段，七筆 Seedance 2.5 生成費合計 **27.80181 美元**。
-
-<figure class="av-box">
-  <ol class="av-log">
-    <li><b>0.232 美元</b><span>每生成一秒。除以七筆指定的 120 秒，連沒用上的也算。</span></li>
-    <li><b>0.309 美元</b><span>每採用一秒。除以選進正片的五段共 90 秒，兩次重抽的錢仍算在內。</span></li>
-    <li><b>0.298 美元</b><span>每秒成片分攤的生成費。除以交件檔全長 93.3 秒。</span></li>
-  </ol>
-  <figcaption>單位為美元。三次都用同一筆 27.80181 美元，僅計卡通版七次生成，不含兩版共用的前置測試。90 秒按採用的分鏡長度計，沒有逐格扣掉剪接處的重疊。</figcaption>
-</figure>
-
-這裡最容易看走眼。假如每付一次錢都能用，五筆加起來只要 20.84895 美元。最後那 15 秒多試兩次，整支片的生成費就比一次過關多了約三分之一。[之前整理的重抽紀錄]({{ '/technical/ai-video-cost-control/' | relative_url }})也保留了淘汰原因。
-
-擬真版也送了七筆 Seedance 2.5，兩版各有六筆 15 秒、一筆 30 秒，逐筆金額相同。再加上兩版共用的 4 秒 Seedance 2.5 技術測試，總計 27.80181 × 2 ＋ 0.415481，約 **56.02 美元**。
+重抽也會改變單價。[《REROLL》卡通版]({{ '/technical/ai-video-production-rehearsal-seedance-workflow/#reroll' | relative_url }})最後 15 秒試到第三次才採用。兩個淘汰版本各花 3.47643 美元，整支片的影片生成費從一次就成功的 20.85 美元，增加到 27.80 美元。
 
 </details>
 
-這次史旺姬的 52.5 秒試片，橫直版都在本機畫，**另外付給影片生成服務的費用是 0 美元**。同一段課換兩種排版，我也不會把它算成做了 105 秒的新教材。
-
-拿黑板動畫去乘動作戲的秒價，算不出我省了多少。下次要改黑板上的百分比，我會留著程式重畫。要讓人衝刺、滑過雷射再站起來，我才會編一筆可以重抽的預算。
+下次估價，我會把企劃分鏡、生圖、影片、聲音和後製分開，**淘汰稿和人工修改的時間也算進去**。真正影響我選工具的是，客戶說「這裡換一下」的時候，有多少東西得跟著重做。
 
 ## 我已經付錢了，為什麼還得叫 AI 認真一點？ {#quality}
 
 做第一版時，我就說了要維持史旺姬的長相，要有自然的表情、動作和走位。看到成品，我還是忍不住想問，難道還得再補一句「請拿出你的實力」？
 
-這次我真的給了它第二次機會。程式重畫、圖像模型、立體公仔，全試過了。我還是選回原版。光憑這個結果，我沒辦法說 Astra 第一輪故意留了一手。能確定的是，我對「高品質」的期待，跟它交出來的東西差得很遠。
-
-Vals AI 有個例子很有意思。它讓 Astra 重寫文字搜尋工具 ripgrep。評測方藏起來的 1,992 項測試，新程式全過了。偏偏是 Astra 自己另外隨機出題，在 176 個特定情境裡抓到 25 個跟原版不同的結果，還把差異報了出來。[[17]](https://www.vals.ai/blogs/gpt-6-3-astra-evaluation)
-
-我的四版試片也都通過了技術檢查。四支影片每支 252 格，旁白一模一樣，字幕也對得上。可是那張表裡沒有一題問，「你願不願意再看這個人講下一堂課？」
+更讓我傻眼的是，它讀過我的批評，還主動提議要雪恥。我真的以為它這回要讓我刮目相看。等到四支影片排在一起，我只想問，**都知道我嫌哪裡不好了，怎麼還有辦法做成這樣？**
 
 現在再看 OpenAI 那頭躍出海面的鯨魚，我仍然很好奇。他們給了什麼參考資料？試過多少個鏡頭才挑中這一個？有多少畫面在我看到以前就淘汰了？光看發表片，我找不到答案。
 
-回到一開始的問題，Astra 追上 Fable 了嗎？如果要做網站，我會把兩家都放進試用名單。這次動畫由 Astra 主導製作，沒有讓 Fable 跑同一份腳本。光看四支片，我排不出兩家的動畫能力。
+回到一開始的問題，Astra 追上 Fable 了嗎？要做網站，我會把兩家都放進試用名單。這次沒讓 Fable 做同一支動畫，誰比較會畫角色，我還不知道。
 
-如果只是要把教材做成一段能改數字、能換旁白、能排成直式的動畫，這次的 Astra 做到了。至於我原本期待的那種驚豔，**我做了四版，一版都沒等到。**
+我知道的是，下一集如果要改黑板、換旁白、排直式畫面，我還會找 Astra。至於主持人，等到它能演好那十秒，我才會把整集交給它。
+
+這次最讓我刮目相看的，居然是它叫我別刪掉那句嫌它醜的話。
 
 ## 參考資料
 
-查核日為 2026 年 12 月 12 日。四版成績依本人匯出的盲測紀錄，逐一比對了影片檔案指紋。X 貼文以公開嵌入資料及示範影片核對。遊戲的製作次數依作者說明，未取得專案原檔。Artificial Analysis 的三家橫向比較採 Astra 首發報告，Vals AI 採查核當天的總榜。
+查核日為 2026 年 12 月 12 日。X 貼文以公開嵌入資料及示範影片核對。遊戲的製作次數依作者說明，未取得專案原檔。Artificial Analysis 的三家橫向比較採 Astra 首發報告，Vals AI 採查核當天的總榜。
 
 - **[1]** [OpenAI：GPT-6.3 Astra 發表影片（X）](https://x.com/OpenAI/status/2131466959531442389)
 - **[2]** [OpenAI：Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)
@@ -678,3 +529,4 @@ Vals AI 有個例子很有意思。它讓 Astra 重寫文字搜尋工具 ripgrep
 - **[23]** [Artificial Analysis：機械手臂的八項任務與評分方式](https://artificialanalysis.ai/articles/aa-robotics/)
 - **[24]** [Claude Code：Agent Teams 的信箱與工作分配](https://code.claude.com/docs/en/agent-teams)
 - **[25]** [Vals AI：Gemini 4 Neon 的推理設定與分項成績](https://www.vals.ai/models/google_gemini-4-neon)
+- **[26]** [Artificial Analysis：AA-PersonalityBench 的盲評方式、溫暖度與想像力指標](https://artificialanalysis.ai/methodology/aa-personalitybench)
