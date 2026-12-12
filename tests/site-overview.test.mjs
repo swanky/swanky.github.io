@@ -41,6 +41,14 @@ test('總覽樣式表有掛進 head', () => {
   assert.match(head, /assets\/css\/site-overview\.css/);
 });
 
+test('主選單的漫畫只列在金瓶梅宇宙子選單內', () => {
+  const primary = header.split('<div id="site-overview"')[0];
+  const universe = primary.match(/<span>金瓶梅宇宙<\/span>[^]*?<\/a>\s*<ul>([^]*?)<\/ul>/)?.[1];
+  const comic = "'/jinpingmei/comic/' | relative_url";
+  assert.ok(universe?.includes(comic));
+  assert.equal(primary.split(comic).length - 1, 1);
+});
+
 test('總覽與主選單都能直接回首頁、查找漫畫和攝影歷年記錄', () => {
   const [primary, overview] = header.split('<div id="site-overview"');
   for (const part of [primary, overview]) {

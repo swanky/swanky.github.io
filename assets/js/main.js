@@ -84,13 +84,22 @@
   // 滿版選單切換到獨立閱讀器時不要把遮罩帶進下一頁的跨頁動畫。
   const overlayNavigation = document.createElement('style')
   overlayNavigation.textContent = '@view-transition { navigation: none; }'
+  const skipTransition = () => {
+    if (!overlayNavigation.isConnected) document.head.append(overlayNavigation)
+  }
   const syncOverlayNavigation = () => {
     if (document.body.classList.contains('site-overview-open') || select('#navbar.navbar-mobile')) {
-      if (!overlayNavigation.isConnected) document.head.append(overlayNavigation)
+      skipTransition()
     } else {
       overlayNavigation.remove()
     }
   }
+  // 桌機直接從子選單開啟獨立漫畫目錄時，該頁也沒有跨頁動畫。
+  on('click', '#primary-navigation a[data-skip-transition]', (event) => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    skipTransition()
+  }, true)
+  window.addEventListener('pageshow', syncOverlayNavigation)
   if (overviewPanel && overviewTriggers.length) {
     const supportsPopover = 'showPopover' in HTMLElement.prototype
     // 搜尋會更換結果及分區連結，Tab 邊界要依當下可見的項目決定。
