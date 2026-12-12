@@ -72,6 +72,7 @@ OUT_OVERRIDE = {"nft/assets/images/NFT_pics_800.jpg": "assets/img/technical/unif
 
 # (相對路徑, 是否產 lightbox 版, kind)  kind: "full" 或 "thumb"
 SOURCES = [
+    ("assets/img/technical/ai-prompt-intj/xanderwow.png", False, "full"),
     ("assets/img/redball.jpg", False, "full"),
     ("education/crypto/img/nft_nps_1.jpeg", False, "full"),
     ("assets/img/class_1_1_nps.jpeg", False, "full"),
