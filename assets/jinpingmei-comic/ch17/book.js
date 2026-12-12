@@ -53,7 +53,7 @@ window.comicChapters[17] = {
       "panels": [
         {
           "image": "ch17/04.jpg",
-          "text": "瓶兒叫迎春打開盒子，好一副金燦燦的頭面。二十四日行禮，到了下月初四，西門慶便來迎娶。",
+          "text": "瓶兒叫迎春打開盒子，好一副金燦燦的頭面。兩人約好二十四日行禮，下月初四迎娶。",
           "alt": "木盒中整齊排著一副金頭面，映亮瓶兒的臉。",
           "width": 762,
           "height": 508,
@@ -61,7 +61,11 @@ window.comicChapters[17] = {
           "sources": {
             "wanli": ["p-017-0005"],
             "chongzhen": ["p-017-0005"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "出月初四日準娶",
+              "chongzhen": "出月初四日準娶"
+            }
           }
         },
         {
@@ -401,7 +405,8 @@ window.comicChapters[17] = {
           "sources": {
             "wanli": ["p-017-0021"],
             "chongzhen": ["p-017-0021"],
-            "review": "checked"
+            "review": "checked",
+            "note": "回看兩人約的日子。二十四日送去了頭面，等到六月初，瓶兒只等到「再待幾日」。"
           }
         }
       ]
@@ -577,7 +582,7 @@ window.comicChapters[17] = {
       "panels": [
         {
           "image": "ch17/36.jpg",
-          "text": "六月十八，蔣竹山入贅。三日後，瓶兒湊三百兩替他開了兩間門面的藥鋪。他從前走路看病，如今騎驢從街上過。",
+          "text": "第二天，瓶兒便請馮媽媽去傳話。六月十八，蔣竹山入贅。三日後，瓶兒湊三百兩替他開了兩間門面的藥鋪。他從前走路看病，如今騎驢從街上過。",
           "alt": "新藥鋪門外，竹山騎驢緩行，瓶兒留在門內。",
           "width": 1536,
           "height": 1024,
@@ -585,7 +590,11 @@ window.comicChapters[17] = {
           "sources": {
             "wanli": ["p-017-0027"],
             "chongzhen": ["p-017-0025"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "使馮媽媽通信過去",
+              "chongzhen": "使馮媽媽遞信過去"
+            }
           }
         }
       ]

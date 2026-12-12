@@ -448,7 +448,7 @@ window.comicChapters[42] = {
       "panels": [
         {
           "image": "ch42/29.jpg",
-          "text": "李銘、吳惠先到西門家，聽說這邊擺酒，趕來伺候。西門慶又請了對門的韓道國。應伯爵、謝希大坐上席，韓道國坐側席。",
+          "text": "伯爵回到樓上，西門慶又和謝希大打了三貼雙陸。李銘、吳惠先到西門家，聽說這邊擺酒，趕來伺候。西門慶又請了對門的韓道國。應伯爵、謝希大坐上席，韓道國坐側席。",
           "alt": "兩名樂工上樓見禮，桌上的雙陸還沒收起來。",
           "width": 760,
           "height": 504,
@@ -456,7 +456,8 @@ window.comicChapters[42] = {
           "sources": {
             "wanli": ["p-042-0017"],
             "chongzhen": ["p-042-0011"],
-            "review": "checked"
+            "review": "checked",
+            "note": "雙陸是一種用骰子行棋的遊戲，畫中棋具只示意。"
           }
         }
       ]
@@ -568,7 +569,7 @@ window.comicChapters[42] = {
             "wanli": ["p-042-0022"],
             "chongzhen": ["p-042-0014"],
             "review": "checked",
-            "note": "衣食細節見詞話本。"
+            "note": "攢盒裡的果品名目見詞話本。"
           }
         }
       ]
@@ -604,7 +605,7 @@ window.comicChapters[42] = {
             "wanli": ["p-042-0022", "p-042-0023"],
             "chongzhen": ["p-042-0014"],
             "review": "checked",
-            "note": "崇禎本只交代唱曲，沒有錄下這套燈詞。",
+            "note": "以下幾格跟著燈詞看曲中景，直到回到街上的看客。崇禎本只交代唱曲。",
             "relation": "abridged"
           }
         }
@@ -707,7 +708,12 @@ window.comicChapters[42] = {
           "sources": {
             "wanli": ["p-042-0029"],
             "chongzhen": ["p-042-0014", "p-042-0015"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "最高處一雙仙鶴",
+              "chongzhen": "最高處一隻仙鶴"
+            },
+            "note": "看花樁最高處。畫面依詞話本，一雙。崇禎本站本只寫一隻。"
           }
         }
       ]

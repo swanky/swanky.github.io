@@ -206,16 +206,24 @@ window.comicChapters[13] = {
     {
       "panels": [
         {
-          "image": "ch13/13.jpg",
-          "text": "有一天，是花家先打發綉春過街來。\n西門慶：「姐姐，你請我做甚麼？你爹在家裏不在？」\n綉春：「俺爹不在家。娘請西門爹問句話兒。」",
-          "alt": "綉春從花宅穿過街，來到西門家門前。",
-          "width": 763,
-          "height": 503,
+          "image": "ch13/insert-13.jpg",
+          "text": "有一天，西門慶正站在自家門口。隔壁的瓶兒打發綉春來請他。\n西門慶：「姐姐，你請我做甚麼？你爹在家裏不在？」\n綉春：「俺爹不在家。娘請西門爹問句話兒。」",
+          "alt": "綉春來到門前，背影映在門洞裡。",
+          "width": 1152,
+          "height": 768,
           "id": "jpm-013-0013",
           "sources": {
-            "wanli": ["p-013-0010"],
-            "chongzhen": ["p-013-0008"],
-            "review": "checked"
+            "wanli": [
+              "p-013-0010"
+            ],
+            "chongzhen": [
+              "p-013-0008"
+            ],
+            "review": "checked",
+            "quotes": {
+              "wanli": "綉春來請",
+              "chongzhen": "繡春來請"
+            }
           }
         }
       ]
@@ -394,17 +402,47 @@ window.comicChapters[13] = {
           }
         },
         {
-          "image": "ch13/24.jpg",
-          "text": "迎春扒著牆，裝作喚貓，把話遞過來。西門慶搬了張桌凳，踩著爬上牆；花家那面，梯子早已安好。",
-          "alt": "園牆兩側一邊是桌凳，一邊是木梯。",
-          "width": 760,
-          "height": 506,
+          "image": "ch13/insert-37.jpg",
+          "width": 1152,
+          "height": 768,
+          "text": "牆頭傳來喚貓聲。迎春扒著牆，借叫貓的幌子，向亭子裡的西門慶遞了話。",
+          "alt": "月光下，迎春從牆頭探出臉來。",
+          "id": "jpm-013-0037",
+          "sources": {
+            "wanli": [
+              "p-013-0019"
+            ],
+            "chongzhen": [
+              "p-013-0014"
+            ],
+            "review": "checked",
+            "quotes": {
+              "wanli": "看見西門慶坐在亭子上，遞了話",
+              "chongzhen": "看見西門慶坐在亭子上，遞了話"
+            }
+          }
+        },
+        {
+          "image": "ch13/insert-24.jpg",
+          "text": "西門慶搬張桌凳，踩著爬上牆。往花家那面一看，梯子已經安好了。",
+          "alt": "一道牆隔開兩座院子，左邊放桌凳，右邊架木梯。",
+          "width": 1152,
+          "height": 768,
           "id": "jpm-013-0024",
           "sources": {
-            "wanli": ["p-013-0019"],
-            "chongzhen": ["p-013-0014"],
-            "review": "checked"
-          }
+            "wanli": [
+              "p-013-0019"
+            ],
+            "chongzhen": [
+              "p-013-0014"
+            ],
+            "review": "checked",
+            "quotes": {
+              "wanli": "這邊已安下梯子",
+              "chongzhen": "這邊已安下梯子"
+            }
+          },
+          "legacyPanel": 2
         }
       ]
     },
@@ -429,7 +467,7 @@ window.comicChapters[13] = {
       "panels": [
         {
           "image": "ch13/26.jpg",
-          "text": "兩扇內窗闔了，外窗隔著一層紙。瓶兒以為房門一關便守住了祕密，迎春卻用簪尖在窗紙上戳了個小孔。",
+          "text": "兩扇內窗闔了，外窗隔著一層紙。迎春用簪尖在窗紙上戳了個小孔。",
           "alt": "兩層木窗都已關上，紙上的細孔透出一星燈光。",
           "width": 763,
           "height": 506,

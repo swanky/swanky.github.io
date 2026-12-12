@@ -257,7 +257,7 @@ window.comicChapters[54] = {
             "wanli": ["p-054-0009"],
             "chongzhen": ["p-054-0005", "p-054-0010"],
             "review": "checked",
-            "note": "崇禎本寫銀兒因病沒來。",
+            "note": "詞話本兩人都來。崇禎本先說銀兒稱病，有人提議改邀董嬌兒，又被勸住。到第十段，等的只剩韓金釧兒。",
             "relation": "context"
           }
         }

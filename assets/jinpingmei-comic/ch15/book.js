@@ -124,7 +124,8 @@ window.comicChapters[15] = {
           "sources": {
             "wanli": ["p-015-0006"],
             "chongzhen": ["p-015-0005"],
-            "review": "checked"
+            "review": "checked",
+            "note": "留心金蓮罩在白襖外的大紅比甲，稍後樓下有人憑它認人。畫面把外衣畫暗了，也提前點亮了燈。"
           }
         }
       ]
@@ -240,7 +241,7 @@ window.comicChapters[15] = {
             "wanli": ["p-015-0008"],
             "chongzhen": ["p-015-0007"],
             "review": "checked",
-            "note": "勸眾人散去見詞話本。街頭議論武大的死因，是圍觀者的說法。"
+            "note": "看燈人只說「像」，接話的人卻叫大家別再指說。光憑衣服，能斷定他認對了嗎？"
           }
         },
         {
@@ -270,7 +271,12 @@ window.comicChapters[15] = {
           "sources": {
             "wanli": ["p-015-0009"],
             "chongzhen": ["p-015-0008"],
-            "review": "checked"
+            "review": "checked",
+            "note": "回頭看樓上樓下的燈。前幾格借了夜景，原文要等月娘、嬌兒上轎，樓上才點起燈。",
+            "quotes": {
+              "wanli": "燈兒也沒點",
+              "chongzhen": "燈兒也沒點"
+            }
           }
         }
       ]

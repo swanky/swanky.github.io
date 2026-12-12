@@ -442,7 +442,7 @@ window.comicChapters[20] = {
       "panels": [
         {
           "image": "ch20/28.jpg",
-          "text": "此後西門慶連著幾夜留在瓶兒房裡。金蓮到月娘跟前說瓶兒，到了瓶兒跟前又說月娘。瓶兒還一口一聲叫她姐姐。",
+          "text": "西門慶在瓶兒房裡一連歇了幾夜。金蓮背地裡挑唆月娘跟瓶兒吵。轉過身見了瓶兒，她又說月娘容不得人。瓶兒還一口一聲叫她姐姐。",
           "alt": "瓶兒親近地轉向金蓮，門外另有一重院落。",
           "width": 759,
           "height": 507,
@@ -450,7 +450,11 @@ window.comicChapters[20] = {
           "sources": {
             "wanli": ["p-020-0024"],
             "chongzhen": ["p-020-0020"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "背地唆調吳月娘與李瓶兒合氣",
+              "chongzhen": "背地唆調吳月娘與李瓶兒合氣"
+            }
           }
         }
       ]

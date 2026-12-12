@@ -159,16 +159,25 @@ window.comicChapters[28] = {
           }
         },
         {
-          "image": "ch28/11.jpg",
+          "image": "ch28/insert-11.jpg",
           "text": "兩隻擺在一處，都是四季花緞面、白綾平底、綠提跟、藍口金。湊近看才見鎖線不同，一隻紗綠，一隻翠藍。",
-          "alt": "兩隻紅鞋並排，上緣的鎖線一翠藍、一紗綠。",
-          "width": 1536,
-          "height": 1024,
+          "alt": "兩隻紅鞋都有藍口金，鎖線一綠一藍。",
+          "width": 1152,
+          "height": 768,
           "id": "jpm-028-0011",
           "sources": {
-            "wanli": ["p-028-0012"],
-            "chongzhen": ["p-028-0011"],
-            "review": "checked"
+            "wanli": [
+              "p-028-0012"
+            ],
+            "chongzhen": [
+              "p-028-0011"
+            ],
+            "review": "checked",
+            "quotes": {
+              "wanli": "不仔細認不出來",
+              "chongzhen": "不仔細認不出來"
+            },
+            "note": "兩隻都是藍口金，差在鎖線，得把鞋口和縫線分開看。原文沒指明哪一色屬於誰，圖中配色只示意差別。"
           }
         }
       ]
@@ -419,16 +428,21 @@ window.comicChapters[28] = {
     {
       "panels": [
         {
-          "image": "ch28/27.jpg",
+          "image": "ch28/insert-27.jpg",
           "text": "「可是怪的勾當，怎的跑出孃的三隻鞋來了！」秋菊盯了半天。她只知道自己照吩咐找鞋，並不知道誰曾把一隻鞋藏進了書篋。",
-          "alt": "三隻紅鞋放在桌上，秋菊睜大了眼。",
-          "width": 760,
-          "height": 504,
+          "alt": "三隻紅鞋幾乎一樣大，其中兩隻鎖線同色。",
+          "width": 1152,
+          "height": 768,
           "id": "jpm-028-0027",
           "sources": {
             "wanli": ["p-028-0015"],
             "chongzhen": ["p-028-0018"],
-            "review": "checked"
+            "review": "checked",
+            "note": "前面試穿時只說「略緊些」。多出來的這隻，秋菊能靠大小一眼認出嗎？",
+            "quotes": {
+              "wanli": "三隻鞋",
+              "chongzhen": "三隻鞋"
+            }
           }
         }
       ]
@@ -569,7 +583,7 @@ window.comicChapters[28] = {
       "panels": [
         {
           "image": "ch28/36.jpg",
-          "text": "金蓮又把秋菊叫回來，要把鞋剪了。西門慶連忙勸她住手。",
+          "text": "金蓮又把秋菊叫回來，嚷著要把鞋剁成幾截。西門慶連忙勸她住手。",
           "alt": "燈下只剩那隻紅鞋與散開的紙，無人來取。",
           "width": 760,
           "height": 505,
@@ -577,7 +591,11 @@ window.comicChapters[28] = {
           "sources": {
             "wanli": ["p-028-0017"],
             "chongzhen": ["p-028-0020"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "剁做幾截子",
+              "chongzhen": "剁作幾截子"
+            }
           }
         }
       ]

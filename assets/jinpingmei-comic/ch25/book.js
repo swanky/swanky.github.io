@@ -338,7 +338,7 @@ window.comicChapters[25] = {
       "panels": [
         {
           "image": "ch25/22.jpg",
-          "text": "一日酒後，來旺當著一群家人，把壓著的怒氣全倒了出來。他罵西門慶趁他不在，又連金蓮也捎上，放話要報復。",
+          "text": "一日酒後，來旺當著一群家人，把壓著的怒氣全倒了出來。他罵西門慶趁他不在家，拿藍緞哄他妻子，又怪金蓮替兩人牽線，放話要報復。",
           "alt": "來旺在酒桌上發起牢騷，兩個家人放著酒杯聽他說。",
           "width": 766,
           "height": 510,
@@ -346,7 +346,11 @@ window.comicChapters[25] = {
           "sources": {
             "wanli": ["p-025-0017"],
             "chongzhen": ["p-025-0014"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "一疋藍緞子",
+              "chongzhen": "一匹藍緞子"
+            }
           }
         }
       ]

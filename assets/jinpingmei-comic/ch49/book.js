@@ -344,7 +344,12 @@ window.comicChapters[49] = {
           "sources": {
             "wanli": ["p-049-0010"],
             "chongzhen": ["p-049-0009"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "兩對金絲花",
+              "chongzhen": "兩封金絲花"
+            },
+            "note": "同一張禮單，金絲花在兩版用的量詞不同。"
           }
         }
       ]
@@ -869,7 +874,7 @@ window.comicChapters[49] = {
             "wanli": ["p-049-0043", "p-049-0046"],
             "chongzhen": ["p-049-0026", "p-049-0028"],
             "review": "checked",
-            "note": "託付胡知府的事見詞話本，崇禎本只寫送別。"
+            "note": "兩版都先交代後來苗青獲釋。詞話本第四十六段另寫胡知府受了囑託，崇禎本第二十八段已回到送別。"
           }
         },
         {
@@ -916,7 +921,12 @@ window.comicChapters[49] = {
           "sources": {
             "wanli": ["p-049-0047"],
             "chongzhen": ["p-049-0029"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "七十有五",
+              "chongzhen": "七十有四"
+            },
+            "note": "道堅自報歲數，兩版差了一歲。"
           }
         },
         {

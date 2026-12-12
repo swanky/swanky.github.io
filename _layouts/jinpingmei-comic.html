@@ -16,7 +16,7 @@
       document.documentElement.classList.toggle('dark', choice === 'true' || (choice == null && matchMedia('(prefers-color-scheme: dark)').matches));
     } catch {}
   </script>
-  <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-comic.css' | relative_url }}?v=parallel-3">
+  <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-comic.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body class="comic-reader">
 <a class="skip" href="#comic">跳到漫畫正文</a>
@@ -66,7 +66,17 @@
   <div class="spread">
     <div id="comic" aria-label="漫畫正文" tabindex="-1"></div>
     <aside id="parallel" hidden aria-label="原文對照">
-      <header><strong id="passage-label"></strong><select id="edition" aria-label="選擇對照版本"><option value="wanli">詞話本</option><option value="chongzhen">崇禎本</option></select><button id="close-source" type="button">收起</button></header>
+      <header>
+        <strong id="passage-label"></strong>
+        <button type="button" id="copy-sources" title="複製這格的頁碼、段號與原文連結">複製兩版出處</button>
+        <button id="close-source" type="button">收起</button>
+      </header>
+      <div id="edition" role="group" aria-label="原文顯示方式">
+        <button type="button" data-mode="both" aria-pressed="true" aria-controls="passages">兩版並讀</button>
+        <button type="button" data-mode="wanli" aria-pressed="false" aria-controls="passages">詞話本</button>
+        <button type="button" data-mode="chongzhen" aria-pressed="false" aria-controls="passages">崇禎本</button>
+      </div>
+      <span id="copy-result" role="status"></span>
       <div id="passages" tabindex="0"></div>
     </aside>
   </div>
@@ -115,7 +125,7 @@
   <p id="scroll-help">直滑時可自動捲動。點一下或滑動畫面就會暫停。</p>
   <label class="auto-next"><input type="checkbox" id="auto-next"> 讀到回末，十秒後接著讀下一回</label>
   <p>想換回次或改用逐頁翻讀？<button id="open-options" type="button">回章目與閱讀設定</button></p>
-  <details><summary>對照方式與鍵盤快速鍵</summary><p>漫畫旁白與對白經過改寫。按 O 可切換原文對照，再選詞話本或崇禎本。段號依本站各版本分段，點回次與段號可讀前後文。按 H 切換工具列、F 切換全螢幕、A 開始或暫停捲動。按 Esc 離開。逐頁翻讀時用左右鍵換頁。</p></details>
+  <details><summary>對照方式與鍵盤快速鍵</summary><p>漫畫旁白與對白經過改寫。按 O 開關原文對照。兩版可以並讀，也可以單看詞話本或崇禎本。並讀遇到長段，按「展開全段」看上下文。「複製兩版出處」會複製畫格位置、段號和連結，方便做筆記。段號依本站各版本分段，點回次與段號可讀前後文。按 H 切換工具列、F 切換全螢幕、A 開始或暫停捲動。按 Esc 離開。逐頁翻讀時用左右鍵換頁。</p></details>
 </dialog>
 <dialog id="viewer" aria-labelledby="panel-label">
   <header><h2 id="panel-label"></h2><button type="button" data-close autofocus>關閉</button></header>
@@ -156,9 +166,9 @@
   <ul id="saved-panels"></ul>
   <p id="collection-status" role="status"></p>
 </dialog>
-<script defer src="{{ book_script | relative_url }}?v=parallel-3"></script>
+<script defer src="{{ book_script | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script defer src="{{ '/assets/js/jinpingmei-comic-metrics.js' | relative_url }}?v=redraw-a1"></script>
-<script defer src="{{ '/assets/js/jinpingmei-comic-tools.js' | relative_url }}?v=parallel-2"></script>
-<script defer src="{{ '/assets/js/jinpingmei-comic.js' | relative_url }}?v=parallel-3"></script>
+<script defer src="{{ '/assets/js/jinpingmei-comic-tools.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script defer src="{{ '/assets/js/jinpingmei-comic.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

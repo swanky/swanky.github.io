@@ -213,7 +213,7 @@ window.comicChapters[47] = {
       "panels": [
         {
           "image": "ch47/14.jpg",
-          "text": "分贓時，船夫又改了主意。這些貨他們拿去賣，怕惹麻煩。兩人分了箱裡的金銀和苗員外的衣裳，把緞貨留給苗青。",
+          "text": "三人開箱點數，原說好平分。兩個船夫卻有顧慮。這些貨他們拿去賣，怕惹麻煩。兩人分了箱裡的金銀和苗員外的衣裳，把緞貨留給苗青。",
           "alt": "艙裡皮箱敞開，銀錠和那件團花衣裳擱在一處。",
           "width": 760,
           "height": 504,
@@ -221,7 +221,11 @@ window.comicChapters[47] = {
           "sources": {
             "wanli": ["p-047-0010"],
             "chongzhen": ["p-047-0011"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "點數均分",
+              "chongzhen": "點數均分"
+            }
           }
         }
       ]

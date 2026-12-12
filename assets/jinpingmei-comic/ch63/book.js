@@ -1267,7 +1267,12 @@ window.comicChapters[63] = {
           "sources": {
             "wanli": ["p-063-0019"],
             "chongzhen": ["p-063-0023"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "大妗子",
+              "chongzhen": "六妗子"
+            },
+            "note": "同一盤茶，兩版說要茶的人不同。"
           }
         }
       ]
@@ -1423,7 +1428,7 @@ window.comicChapters[63] = {
               "chongzhen": "忽想起李瓶兒病時模樣"
             },
             "review": "checked",
-            "note": "詞話本作「覷物」，崇禎本作「睹物」。"
+            "note": "留心他從袖中取汗巾的動作。隔著簾子的人看得見他擦淚，能看得見他想起誰嗎？"
           }
         }
       ]
@@ -1453,7 +1458,12 @@ window.comicChapters[63] = {
           "sources": {
             "wanli": ["p-063-0020"],
             "chongzhen": ["p-063-0024"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "覷物思人",
+              "chongzhen": "睹物思人"
+            },
+            "note": "詞話本作「覷物」，崇禎本作「睹物」。這是玉樓說的，金蓮肯信嗎？"
           }
         }
       ]

@@ -447,7 +447,7 @@ window.comicChapters[36] = {
             "wanli": ["p-036-0021"],
             "chongzhen": ["p-036-0010", "p-036-0011"],
             "review": "checked",
-            "note": "崇禎本沒有女兒接唱這一筆。",
+            "note": "唱的是書僮，歌裡說話的卻是女兒。崇禎本寫書童唱過前一段便收住了。",
             "relation": "context"
           }
         }

@@ -596,8 +596,12 @@ window.comicChapters[38] = {
             "wanli": ["p-038-0036", "p-038-0037"],
             "chongzhen": ["p-038-0030"],
             "review": "checked",
-            "note": "崇禎本可對讀「羞對菱花」，沒錄這段曲文。",
-            "relation": "abridged"
+            "note": "先看鏡前詩，詞話本寫「試新妝」，崇禎本寫「拭粉妝」。這格另引的「羞把菱花來照」是詩後的曲子，崇禎本沒有錄這一段。",
+            "relation": "abridged",
+            "quotes": {
+              "wanli": "羞對菱花試新妝",
+              "chongzhen": "羞對菱花拭粉妝"
+            }
           }
         }
       ]

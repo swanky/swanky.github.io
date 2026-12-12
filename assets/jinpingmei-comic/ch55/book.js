@@ -989,7 +989,8 @@ window.comicChapters[55] = {
           "sources": {
             "wanli": ["p-055-0016", "p-055-0012"],
             "chongzhen": ["p-055-0023", "p-055-0016"],
-            "review": "checked"
+            "review": "checked",
+            "note": "怎麼才知道西門慶走了？詞話本讓苗家派人去問，這才算出已走三天。崇禎本直接說苗員外如何守信。"
           }
         },
         {

@@ -597,7 +597,8 @@ window.comicChapters[51] = {
           "sources": {
             "wanli": ["p-051-0019"],
             "chongzhen": ["p-051-0015"],
-            "review": "checked"
+            "review": "checked",
+            "note": "兩版都寫鬱大姐唱完先放下琵琶，玉樓才替她挾菜。畫面把曲終和挾菜合在一起，琵琶還在她懷裡。"
           }
         }
       ]
@@ -606,7 +607,7 @@ window.comicChapters[51] = {
       "panels": [
         {
           "image": "ch51/39.jpg",
-          "text": "桂姐也想唱。月娘勸她，心裡正煩，就算了吧。\n「不妨事，等我唱。見爹孃替我說人情去了，我這囬不焦了。」\n玉樓笑她，剛來時連茶也喝不下去，這會兒又說又笑。",
+          "text": "桂姐也想唱，叫玉簫把鬱大姐的琵琶遞來。月娘勸她，心裡正煩，就算了吧。\n「不妨事，等我唱。見爹孃替我說人情去了，我這囬不焦了。」\n玉樓笑她，剛來時連茶也喝不下去，這會兒又說又笑。",
           "alt": "桂姐抱著琵琶微笑，玉樓在旁看著她。",
           "width": 760,
           "height": 504,
@@ -614,7 +615,11 @@ window.comicChapters[51] = {
           "sources": {
             "wanli": ["p-051-0019"],
             "chongzhen": ["p-051-0015"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "鬱大姐琵琶來",
+              "chongzhen": "鬱大姐琵琶來"
+            }
           }
         }
       ]
@@ -990,7 +995,7 @@ window.comicChapters[51] = {
             "wanli": ["p-051-0034", "p-051-0033"],
             "chongzhen": ["p-051-0029", "p-051-0030"],
             "review": "checked",
-            "note": "崇禎本才問觀音就被打斷。",
+            "note": "崇禎本剛問到觀音，寫到「正待又唱」，平安就來了。沿這一版讀，可以從這裡直接接到送禮。",
             "relation": "abridged"
           }
         }

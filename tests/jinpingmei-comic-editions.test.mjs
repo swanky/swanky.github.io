@@ -27,6 +27,8 @@ test('同頁的搬家與贈緞分開對照，崇禎本跨回',()=>{
   assert.equal(gift.id,'jpm-001-0038');
   assert.equal(gift.sources.wanli[0],'p-001-0062');
   assert.equal(gift.sources.chongzhen[0],'p-002-0005');
+  assert.match(gift.sources.lead.wanli,/一疋彩色緞子/);
+  assert.match(gift.sources.lead.chongzhen,/一匹彩色段子/);
   assert.equal(gift.sources.quotes.chongzhen,'武松倒覺過意不去');
 });
 function reverse(edition,chapter,hash,origin) {
@@ -102,4 +104,31 @@ test('插圖存在，畫格編號與回次相符，舊位置不可重複',()=>{
       }
     }
   }
+});
+
+test('並讀預設列出兩版，出處須由讀者主動複製',()=>{
+  const html=read('_layouts/jinpingmei-comic.html');
+  const code=read('assets/js/jinpingmei-comic-tools.js');
+  assert.match(html,/data-mode="both" aria-pressed="true"/);
+  assert.doesNotMatch(html,/<select id="edition"/);
+  assert.match(html,/id="copy-sources"/);
+  assert.doesNotMatch(code,/查看這格的兩版出處/);
+  assert.match(code,/navigator.clipboard.writeText/);
+});
+test('第十三、二十二、三十三回插格保留歷史收藏位置',()=>{
+  const panels=buildPanels(load([13,22,33]).comicChapters);
+  for(const [n,page,panel,no] of [[13,18,2,24],[22,3,1,4],[33,10,1,17],[33,10,2,18]]){
+    const data={format:'swanky.comic.backup.v1',bookmarks:[],finished:[],favorites:[{n,page,panel}]};
+    const saved=readBackup(data,panels).favorites[0];
+    assert.equal(Number(saved.id.slice(-4)),no);
+    assert.equal(saved.panel,panel+1);
+  }
+});
+test('乳餅跨兩段、撥浪鼓先於哭聲、十六歲是西門慶說的',()=>{
+  const books=load([35,59,62]).comicChapters;
+  const frame=(n,k)=>books[n].pages.flatMap(p=>p.panels).find(f=>Number(f.id.slice(-4))===k);
+  assert.equal(frame(62,11).sources.chongzhen.join(','),'p-062-0007,p-062-0008');
+  assert.doesNotMatch(frame(59,88).text,/哭/);
+  assert.match(frame(59,89).text,/哭/);
+  assert.match(frame(35,34).sources.note,/西門慶/);
 });

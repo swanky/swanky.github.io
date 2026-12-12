@@ -118,7 +118,7 @@
     const {n,page}=pages[at];
     const entry=pages[at].entry;
     const frame=entry.panels[currentPanel-1];
-    const edition=byId('edition').value;
+    const edition=byId('edition').dataset.mode==='chongzhen'?'chongzhen':'wanli';
     byId('header-source').href=sourceUrl(edition,frame.sources[edition][0],page,currentPanel,frame.id);
     const foot=sections[at].querySelector('.folio a');
     foot.href=byId('header-source').href;
@@ -371,7 +371,7 @@
       const item=pages[at],panel=item.entry.panels[currentPanel-1];
       const frame=sections[at].querySelectorAll('.frame')[currentPanel-1];
       return {frame,paged,page:item.page,number:currentPanel,
-        id:panel.id,sources:panel.sources,extraLabel:panel.extraLabel};
+        id:panel.id,sources:panel.sources,extraLabel:panel.extraLabel,caption:panel.text};
     }
   });
   function syncControls() {
@@ -480,7 +480,7 @@
   },{passive:true});
   window.addEventListener('hashchange',()=>{const n=Number(location.hash.match(/^#ch(\d+)-p\d+$/i)?.[1]);if(n&&n!==requestedChapter){location.href=chapterUrl(n)+location.hash;return}const i=fragment();if(i>=0)go(i,true);});
   document.addEventListener('keydown',e=>{
-    if(!paged||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('dialog,select,input,textarea,summary'))return;
+    if(!paged||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('dialog,select,input,textarea,summary,#parallel'))return;
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(at+(e.key==='ArrowLeft'?-1:1),true);}
   });
   byId('tools').hidden=false;display();record();

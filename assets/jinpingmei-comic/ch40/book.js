@@ -458,7 +458,7 @@ window.comicChapters[40] = {
             "wanli": ["p-040-0016"],
             "chongzhen": ["p-040-0011"],
             "review": "checked",
-            "note": "請帖原句見詞話本，崇禎本只口述日期。",
+            "note": "月娘先前沒說哪天去，詞話本讓讀者在帖子上看見「十二日」。崇禎本把日期放在口信裡。",
             "relation": "context"
           }
         }

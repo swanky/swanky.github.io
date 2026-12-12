@@ -171,7 +171,12 @@ window.comicChapters[64] = {
           "sources": {
             "wanli": ["p-064-0005"],
             "chongzhen": ["p-064-0004"],
-            "review": "checked"
+            "review": "checked",
+            "note": "詞話本說一清早已挨了罵。崇禎本從「明日」說起，還在猜掃花園的人會怎樣。",
+            "quotes": {
+              "wanli": "那個管打掃花園",
+              "chongzhen": "明日那個管打掃花園"
+            }
           }
         },
         {
@@ -206,7 +211,7 @@ window.comicChapters[64] = {
         },
         {
           "image": "ch64/14.jpg",
-          "text": "天還早，趁著眾人沒起身，玉簫和書僮悄悄去了花園書房。",
+          "text": "回到這天一早，趁著眾人沒起身，玉簫和書僮悄悄去了花園書房。",
           "alt": "清早的花園小徑空無一人，盡頭是關著門的書房。",
           "width": 760,
           "height": 504,

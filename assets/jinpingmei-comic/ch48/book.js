@@ -677,7 +677,12 @@ window.comicChapters[48] = {
           "sources": {
             "wanli": ["p-048-0016"],
             "chongzhen": ["p-048-0023"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "邸報",
+              "chongzhen": "底本"
+            },
+            "note": "夏提刑說叫人抄了什麼？崇禎本這一句作「底本」，緊接著西門慶拿起來看的又作「邸報」。"
           }
         }
       ]
@@ -700,7 +705,7 @@ window.comicChapters[48] = {
         },
         {
           "image": "ch48/46.jpg",
-          "text": "再往下就是西門慶。靠攀關係升官，連一個字都不識。又說他帶樂婦上酒樓，包養韓家的媳婦，還有這一句。\n「受苗青夜賂之金，曲為掩飾，而贓跡顯著。」",
+          "text": "再往下就是西門慶。奏本說他攀關係升官，「一丁不識」。又說他帶樂婦上酒樓，包養韓家的媳婦，還有這一句。\n「受苗青夜賂之金，曲為掩飾，而贓跡顯著。」",
           "alt": "光線從高窗斜射下來，西門慶戴著長翅烏紗帽，身穿繡金官服。",
           "width": 760,
           "height": 504,
@@ -708,7 +713,8 @@ window.comicChapters[48] = {
           "sources": {
             "wanli": ["p-048-0022"],
             "chongzhen": ["p-048-0024"],
-            "review": "checked"
+            "review": "checked",
+            "note": "剛才誰在燈下看邸報？把那個動作和奏本裡的指控放在一起讀。"
           }
         }
       ]

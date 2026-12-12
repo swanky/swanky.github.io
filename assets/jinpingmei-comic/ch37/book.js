@@ -439,7 +439,12 @@ window.comicChapters[37] = {
           "sources": {
             "wanli": ["p-037-0016"],
             "chongzhen": ["p-037-0014"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "遞菜兒",
+              "chongzhen": "遞酒兒"
+            },
+            "note": "兩人越坐越近。六兒挪了凳子，接著遞的是菜還是酒？"
           }
         },
         {

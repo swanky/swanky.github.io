@@ -168,8 +168,12 @@ window.comicChapters[62] = {
           "id": "jpm-062-0011",
           "sources": {
             "wanli": ["p-062-0008"],
-            "chongzhen": ["p-062-0008"],
-            "review": "checked"
+            "chongzhen": ["p-062-0007", "p-062-0008"],
+            "review": "checked",
+            "quotes": {
+              "wanli": "乳餅就蒸兩塊兒來",
+              "chongzhen": "乳餅就蒸兩塊兒來"
+            }
           }
         }
       ]
@@ -178,7 +182,7 @@ window.comicChapters[62] = {
       "panels": [
         {
           "image": "ch62/12.jpg",
-          "text": "迎春拿筷，如意兒端碗，餵了半天，只喝了兩三口粥，咬了點乳餅。王姑子還勸。\n「也得我喫的下去是的。」",
+          "text": "迎春拿筷，如意兒端碗，餵了半天，只喝了兩三口粥，咬了點乳餅。王姑子勸她再吃點，瓶兒搖頭說，\n「也得我喫的下去是的。」",
           "alt": "瓶兒輕輕搖頭，如意兒把碗收回。",
           "width": 760,
           "height": 504,
@@ -186,7 +190,11 @@ window.comicChapters[62] = {
           "sources": {
             "wanli": ["p-062-0008"],
             "chongzhen": ["p-062-0008"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "也得我喫的下去是的",
+              "chongzhen": "也得我喫得下去是"
+            }
           }
         }
       ]
@@ -195,7 +203,7 @@ window.comicChapters[62] = {
       "panels": [
         {
           "image": "ch62/13.jpg",
-          "text": "如意兒說，娘原已好了七八分。八月哥兒受驚，她整夜睡不得。孩子沒了，除了哭，這口氣也不肯跟人說。",
+          "text": "如意兒回想起來，娘原已好了七八分。八月哥兒受驚，她整夜睡不得。孩子沒了，除了哭，這口氣也不肯跟人說。",
           "alt": "如意兒忍不住把憋在心裡的話告訴王姑子。",
           "width": 760,
           "height": 504,
@@ -1121,7 +1129,7 @@ window.comicChapters[62] = {
       "panels": [
         {
           "image": "ch62/72.jpg",
-          "text": "李嬌兒來問，穿什麼鞋？金蓮記得瓶兒最愛那雙大紅鸚鵡摘桃鞋，才穿過一兩回。月娘不肯，怕她到了陰間要跳火坑。",
+          "text": "李嬌兒來問，穿什麼鞋？金蓮記得瓶兒最愛那雙大紅鸚鵡摘桃鞋，還沒穿過幾回。月娘不肯，怕她到了陰間要跳火坑。",
           "alt": "金蓮轉頭提議，月娘立刻搖頭。",
           "width": 760,
           "height": 504,
@@ -1129,7 +1137,12 @@ window.comicChapters[62] = {
           "sources": {
             "wanli": ["p-062-0027"],
             "chongzhen": ["p-062-0034"],
-            "review": "checked"
+            "review": "checked",
+            "note": "兩本都說鞋沒穿過幾回。鸚鵡摘桃的花樣見詞話本。",
+            "quotes": {
+              "wanli": "只穿了沒多兩遭兒",
+              "chongzhen": "只穿了沒多兩遭兒"
+            }
           }
         },
         {
@@ -1441,7 +1454,12 @@ window.comicChapters[62] = {
           "sources": {
             "wanli": ["p-062-0032"],
             "chongzhen": ["p-062-0040"],
-            "review": "checked"
+            "review": "checked",
+            "note": "夢裡都是六根簪子折了一根。詞話本說「前夜」，崇禎本說「昨夜」。",
+            "quotes": {
+              "wanli": "我前夜",
+              "chongzhen": "我昨夜"
+            }
           }
         }
       ]

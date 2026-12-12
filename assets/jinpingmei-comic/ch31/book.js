@@ -20,7 +20,7 @@ window.comicChapters[31] = {
         },
         {
           "image": "ch31/02.jpg",
-          "text": "另一班匠人在釘腰帶。七八條帶子一字排開，條條都有四指寬，嵌著雲母、犀角、玳瑁。",
+          "text": "另一班匠人在釘腰帶。一共七八條帶子，條條都有四指寬，嵌著雲母、犀角、玳瑁。",
           "alt": "日光照在寬腰帶的鑲片上，雲母的薄光和深色角料並排。",
           "width": 760,
           "height": 504,
@@ -28,7 +28,8 @@ window.comicChapters[31] = {
           "sources": {
             "wanli": ["p-031-0002"],
             "chongzhen": ["p-031-0004"],
-            "review": "checked"
+            "review": "checked",
+            "note": "圖中只取三條。詞話本細數鑲料，崇禎本這裡只說帶子的數目。"
           }
         }
       ]
@@ -633,7 +634,12 @@ window.comicChapters[31] = {
           "sources": {
             "wanli": ["p-031-0028"],
             "chongzhen": ["p-031-0023"],
-            "review": "checked"
+            "review": "checked",
+            "note": "詞話本從哄堂大笑寫到薛公公賞銀，再寫樂工上席。崇禎本把中間那一段省下了。",
+            "quotes": {
+              "wanli": "席上眾官都笑了",
+              "chongzhen": "笑院本扮完下去"
+            }
           }
         }
       ]

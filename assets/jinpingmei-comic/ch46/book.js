@@ -99,12 +99,16 @@ window.comicChapters[46] = {
             "chongzhen": ["p-046-0005"],
             "review": "checked",
             "relation": "abridged",
-            "note": "這段曲詞見詞話本。"
+            "note": "同一句「雪月風花共裁剪」，詞話本接著唱下去，崇禎本只在點曲時提到。",
+            "quotes": {
+              "wanli": "雪月風花共裁剪",
+              "chongzhen": "雪月風花共裁剪"
+            }
           }
         },
         {
           "image": "ch46/07.jpg",
-          "text": "「則你那身去遠莫教心去遠！」",
+          "text": "又唱過幾支，曲裡的人臨別叮囑。\n「則你那身去遠莫教心去遠！」",
           "alt": "曲子唱到尾聲，燈光落在琵琶的四根弦上。",
           "width": 760,
           "height": 504,

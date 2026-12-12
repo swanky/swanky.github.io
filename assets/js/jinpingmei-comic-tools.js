@@ -45,13 +45,59 @@ window.initComicTools = function ({
   byId('open-options').onclick=()=>{prefs.close();jumpToContents();};
 
   const picker=byId('edition'), texts=new Map();
-  picker.value=preference('edition','wanli')==='chongzhen'?'chongzhen':'wanli';
-  let active,revision=0;
-  picker.onchange=()=>{
-    remember('edition',picker.value);
+  const modes=['both','wanli','chongzhen'], copyResult=byId('copy-result');
+  let active,revision=0,copyTimer;
+  function chooseMode(mode){
+    picker.dataset.mode=modes.includes(mode)?mode:'both';
+    for(const button of picker.querySelectorAll('button')){
+      button.setAttribute('aria-pressed',String(button.dataset.mode===picker.dataset.mode));
+    }
+  }
+  chooseMode(preference('parallel-mode','both'));
+  picker.onclick=event=>{
+    const mode=event.target.closest('button')?.dataset.mode;
+    if(!mode||picker.dataset.mode===mode)return;
+    keepPosition(()=>chooseMode(mode));
+    remember('parallel-mode',mode);
     active?.classList.remove('paired');
     active=null;
     record();
+  };
+  byId('copy-sources').onclick=async()=>{
+    const panel=current(),id=revision;
+    const {review,relation}=panel.sources;
+    const lines=['《金瓶梅詞話漫畫》第 '+requestedChapter+' 回第 '+panel.page+' 頁第 '+panel.number+' 格'+(panel.id?'（'+panel.id+'）':'')];
+    for(const key of ['wanli','chongzhen']){
+      const name=key==='wanli'?'詞話本':'崇禎本';
+      const tag=review==='candidate'?'（待核）':key==='chongzhen'&&relation?'（參讀）':'';
+      for(const anchor of panel.sources[key]){
+        const url=sourceUrl(key,anchor,panel.page,panel.number,panel.id);
+        const label=name+tag+'第 '+Number(anchor.slice(2,5))+' 回第 '+Number(anchor.slice(-4))+' 段';
+        lines.push(label+' '+new URL(url,location.href).href);
+      }
+    }
+    lines.push('段號依本站兩版整理本各自計算。漫畫對白經過改寫，引用時請核對原文。');
+    const value=lines.join('\n');
+    clearTimeout(copyTimer);
+    passages.querySelector('.manual-copy')?.remove();
+    try{
+      await navigator.clipboard.writeText(value);
+      if(id!==revision)return;
+      copyResult.textContent='已複製格號、兩版段號與連結';
+      copyTimer=setTimeout(()=>copyResult.textContent='',2600);
+    }catch{
+      if(id!==revision)return;
+      copyResult.textContent='無法自動複製，請選取下方出處自行複製。';
+      const field=element('p',value);
+      field.className='manual-copy';
+      passages.prepend(field);
+      passages.scrollTop=0;
+      const range=document.createRange();
+      range.selectNodeContents(field);
+      const selection=window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
   };
   async function loadText(path){
     const response=await fetch(path);
@@ -70,24 +116,15 @@ window.initComicTools = function ({
     node.textContent=value;
     return node;
   }
-  async function sync(){
-    if(source.hidden)return;
-    const panel=current(),edition=picker.value;
-    if(active===panel.frame)return;
-    active?.classList.remove('paired');
-    active=panel.frame;
-    active.classList.add('paired');
-    const id=++revision,refs=panel.sources[edition];
+  async function fillColumn(column,edition,panel,id){
+    const refs=panel.sources[edition];
     const title=edition==='wanli'?'詞話本':'崇禎本';
-    byId('passage-label').textContent='第 '+panel.page+' 頁 · 第 '+panel.number+' 格';
     const href=anchor=>sourceUrl(edition,anchor,panel.page,panel.number,panel.id);
-    if(!refs.length){
-      const link=element('a','翻閱崇禎本第 '+requestedChapter+' 回');
-      link.href=href();
-      passages.replaceChildren(element('p','這一格的崇禎本出處待查。可以切換到詞話本讀原文。'),link);
-      return;
-    }
-    passages.textContent='正在讀取原文…';
+    const relation=edition==='chongzhen'&&panel.sources.relation;
+    const label=title+(relation==='context'?' · 相關段落':relation==='abridged'?' · 略寫':'');
+    column.setAttribute('aria-label',label);
+    column.replaceChildren(element('h3',label),element('small',refs.length?'讀取原文中…':'出處待查'));
+    if(!refs.length)return;
     try{
       const results=await Promise.all(refs.map(async anchor=>{
         const path=href(anchor).split('?')[0];
@@ -101,67 +138,107 @@ window.initComicTools = function ({
         return {anchor,text,words};
       }));
       if(id!==revision)return;
-      passages.replaceChildren();
-      const {review,relation,note,quotes}=panel.sources;
-      if(review==='candidate'){
-        passages.append(element('small','待核 · 依文字比對列出，請參看前後文。'));
-      }
-      const reading = Array.from(document.querySelectorAll('[data-reading-frame]')).find(a=>a.dataset.readingFrame===panel.id);
-      if(reading){
-        const link=element('a',reading.textContent);
-        link.href=reading.href;
-        passages.append(link);
-      }
-      if(note){
-        const label=edition==='chongzhen'&&relation==='context'?'相關段落':edition==='chongzhen'&&relation==='abridged'?'略寫':'編者按';
-        passages.append(element('div',label+'｜'+note));
-      }
-      const citation=element('details','');
-      citation.append(element('summary','查看這格的兩版出處'));
-      const lines=['《金瓶梅詞話漫畫》第 '+requestedChapter+' 回第 '+panel.page+' 頁第 '+panel.number+' 格'+(panel.id?'（'+panel.id+'）':'')];
-      for(const key of ['wanli','chongzhen']){
-        const name=key==='wanli'?'詞話本':'崇禎本';
-        const tag=review==='candidate'?'（待核）':key==='chongzhen'&&relation?'（參讀）':'';
-        for(const anchor of panel.sources[key]){
-          const url=sourceUrl(key,anchor,panel.page,panel.number,panel.id);
-          const label=name+tag+'第 '+Number(anchor.slice(2,5))+' 回第 '+Number(anchor.slice(-4))+' 段';
-          lines.push(label+' '+new URL(url,location.href).href);
-        }
-      }
-      lines.push('段號依本站兩版整理本各自計算。漫畫對白經過改寫，引用時請核對原文。');
-      const field=element('textarea','');
-      field.readOnly=true;
-      field.setAttribute('aria-label','漫畫與兩版出處');
-      field.value=lines.join('\n');
-      field.rows=5;
-      field.onfocus=()=>field.select();
-      citation.append(field);
-      passages.append(citation);
+      column.lastChild.remove();
       const terms=new Map();
       for(const [i,{anchor,text,words}] of results.entries()){
-        const link=element('a',title+' · 第 '+Number(anchor.slice(2,5))+' 回第 '+Number(anchor.slice(-4))+' 段 ↗');
+        const link=element('a','第 '+Number(anchor.slice(2,5))+' 回第 '+Number(anchor.slice(-4))+' 段 ↗');
         link.href=href(anchor);
-        const excerpt=element('p',text);
-        const quote=quotes?.[edition];
-        if(quote&&text.includes(quote)){
-          const start=text.indexOf(quote);
-          excerpt.replaceChildren(text.slice(0,start),element('mark',quote),text.slice(start+quote.length));
-        }
+        link.setAttribute('aria-label',title+' '+link.textContent);
         if(i===1&&panel.extraLabel&&edition==='wanli')link.title=panel.extraLabel;
-        passages.append(link,excerpt);
+        const excerpt=element('p','');
+        const quote=panel.sources.quotes?.[edition];
+        const start=quote?text.indexOf(quote):-1;
+        // Only curated quotations get a highlight. A unique, verbatim line of
+        // dialogue can also position an excerpt without adding a highlight.
+        const mobile=matchMedia('(max-width: 959px)').matches;
+        const lead=panel.sources.lead?.[edition];
+        const intro=lead?text.indexOf(lead):-1;
+        const compact=picker.dataset.mode==='both'&&text.length>(mobile?88:165);
+        let focus=start;
+        if(compact&&focus<0){
+          for(const [,line] of (panel.caption||'').matchAll(/「([^「」]{6,})」/gu)){
+            const pos=text.indexOf(line);
+            if(pos!==-1&&pos===text.lastIndexOf(line)){focus=pos;break;}
+          }
+        }
+        const boundary=i=>i>0&&i<text.length&&text.charCodeAt(i)>=0xdc00&&text.charCodeAt(i)<=0xdfff?i-1:i;
+        const before=mobile?18:52;
+        let left=compact&&focus>before+6?boundary(focus-before):0;
+        if(left){
+          const stop=text.lastIndexOf('。',left-1);
+          if(stop>=0&&left-stop<24)left=stop+1;
+        }
+        const separate=compact&&intro>=0&&intro+lead.length<left;
+        const right=compact?boundary(Math.min(text.length,Math.max(left+(mobile?58:140),start+(quote?.length||0)+(mobile?12:40)))):text.length;
+        const endOfSentence=separate?text.indexOf('。',start+quote.length):-1;
+        const limit=endOfSentence>=0?Math.min(right,endOfSentence+1):right;
+        function render(full){
+          const a=full?0:left,b=full?text.length:limit;
+          const prefix=!full&&separate?(intro?'…':'')+lead+'…':a?'…':'';
+          const suffix=b<text.length?'…':'';
+          if(!full&&separate&&mobile){
+            excerpt.replaceChildren(prefix,element('mark',quote),start+quote.length<text.length?'…':'');
+          }else if(start<0)excerpt.textContent=prefix+text.slice(a,b)+suffix;
+          else excerpt.replaceChildren(prefix+text.slice(a,start),element('mark',quote),text.slice(start+quote.length,b)+suffix);
+        }
+        render(!compact);
+        column.append(link,excerpt);
+        if(left||limit<text.length){
+          const expand=element('button','展開全段');
+          expand.setAttribute('aria-expanded','false');
+          expand.onclick=()=>{
+            const full=expand.getAttribute('aria-expanded')==='false';
+            render(full);
+            expand.setAttribute('aria-expanded',String(full));
+            expand.textContent=full?'只看節錄':'展開全段';
+            if(!full)link.scrollIntoView({block:'nearest'});
+          };
+          column.append(expand);
+        }
         for(const [term,meaning] of words)if(text.includes(term))terms.set(term,meaning);
       }
-      const glossary=document.createElement('dl');
-      for(const [term,meaning] of terms)glossary.append(element('dt',term),element('dd',meaning));
-      if(glossary.childElementCount)passages.append(glossary);
-      passages.scrollTop=0;
+      if(terms.size){
+        const glossary=element('details',''),list=element('dl','');
+        for(const [term,meaning] of terms)list.append(element('dt',term),element('dd',meaning));
+        glossary.append(element('summary','字詞解釋（'+terms.size+'）'),list);
+        column.append(glossary);
+      }
     }catch{
       if(id!==revision)return;
-      active?.classList.remove('paired');
-      active=null;
-      const retry=element('button','重新讀取');
-      retry.onclick=sync;
-      passages.replaceChildren('暫時無法讀取。',retry);
+      column.lastChild.remove();
+      const retry=element('button','重新讀取'+title);
+      retry.onclick=()=>fillColumn(column,edition,panel,id);
+      column.append(element('small','暫時無法讀取。'),retry);
+    }
+  }
+  function sync(){
+    if(source.hidden)return;
+    const panel=current();
+    if(active===panel.frame)return;
+    active?.classList.remove('paired');
+    active=panel.frame;
+    active.classList.add('paired');
+    const id=++revision,mode=picker.dataset.mode;
+    byId('passage-label').textContent='第 '+panel.page+' 頁 · 第 '+panel.number+' 格';
+    copyResult.textContent='';
+    const grid=element('div','');
+    grid.className='parallel-texts';
+    passages.replaceChildren(grid);
+    passages.scrollTop=0;
+    for(const edition of mode==='both'?['wanli','chongzhen']:[mode]){
+      const column=element('section','');
+      column.dataset.edition=edition;
+      grid.append(column);
+      fillColumn(column,edition,panel,id);
+    }
+    const {note,review}=panel.sources;
+    if(review==='candidate')passages.prepend(element('small','待核 · 依文字比對列出，請參看前後文。'));
+    if(note)passages.append(element('small','編者按｜'+note));
+    const reading=Array.from(document.querySelectorAll('[data-reading-frame]')).find(a=>a.dataset.readingFrame===panel.id);
+    if(reading){
+      const link=element('a',reading.textContent);
+      link.href=reading.href;
+      passages.append(link);
     }
   }
   function setParallel(on,fromCaption=false){
@@ -179,9 +256,9 @@ window.initComicTools = function ({
       if(fromCaption&&small){
         // Align the selected caption even while a long paragraph is loading.
         const caption=frame.querySelector('figcaption').getBoundingClientRect();
-        const offset=Math.min(caption.top-62,caption.bottom-(innerHeight*.58-8));
+        const offset=Math.min(caption.top-62,caption.bottom-(source.getBoundingClientRect().top-8));
         window.scrollBy({top:offset,behavior:'instant'});
-      }else if(rect.top>innerHeight*(small ? .58 : 1)-70||rect.bottom<100){
+      }else if(rect.top>(small?source.getBoundingClientRect().top:innerHeight)-70||rect.bottom<100){
         frame.scrollIntoView({block:'start',behavior:'instant'});
       }
     }else{

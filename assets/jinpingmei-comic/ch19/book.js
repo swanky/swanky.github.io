@@ -121,7 +121,7 @@ window.comicChapters[19] = {
       "panels": [
         {
           "image": "ch19/08.jpg",
-          "text": "另一頭，西門慶從夏家的酒席回來，路過南瓦子，看見魯華和張勝正在耍錢。兩人都受過他的接濟。",
+          "text": "再說夏家的酒席。西門慶從夏家的酒席回來，路過南瓦子，看見魯華和張勝正在耍錢。兩人都受過他的接濟。",
           "alt": "街頭賭攤旁的兩個男子抬頭，西門慶的馬停在他們身前。",
           "width": 759,
           "height": 504,
@@ -225,9 +225,31 @@ window.comicChapters[19] = {
           "height": 503,
           "id": "jpm-019-0014",
           "sources": {
+            "wanli": [
+              "p-019-0014"
+            ],
+            "chongzhen": [
+              "p-019-0016"
+            ],
+            "review": "checked"
+          }
+        },
+        {
+          "image": "ch19/insert-41.jpg",
+          "width": 1152,
+          "height": 768,
+          "text": "竹山追問，既然借過，文書呢？保人呢？張勝說自己就是保人，從袖裡取出文書，只給他照了一照。",
+          "alt": "一張文書從袖口展開，沒有寫出契文。",
+          "id": "jpm-019-0041",
+          "sources": {
             "wanli": ["p-019-0014"],
             "chongzhen": ["p-019-0016"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "向袖中取出文書",
+              "chongzhen": "向袖中取出文書"
+            },
+            "note": "張勝從袖裡取出文書，只給竹山照了照。留意接下來到了公堂，又是誰拿出這張紙？"
           }
         }
       ]
@@ -291,7 +313,12 @@ window.comicChapters[19] = {
           "sources": {
             "wanli": ["p-019-0015", "p-019-0016"],
             "chongzhen": ["p-019-0017", "p-019-0018"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "立借契人蔣文蕙",
+              "chongzhen": "立借票人蔣文蕙"
+            },
+            "note": "到公堂上，讀者才看清文書。兩個版本開頭分別寫「借契」和「借票」，保人都是張勝。"
           }
         }
       ]
@@ -534,7 +561,12 @@ window.comicChapters[19] = {
           "sources": {
             "wanli": ["p-019-0025"],
             "chongzhen": ["p-019-0026"],
-            "review": "checked"
+            "review": "checked",
+            "note": "第一夜，金蓮問「你就空了他房？」兩版都讓西門慶親口說要等兩日。回頭看瓶兒還能知道多少。",
+            "quotes": {
+              "wanli": "你就空了他房",
+              "chongzhen": "你就空了他房"
+            }
           }
         }
       ]

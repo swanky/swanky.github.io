@@ -27,7 +27,7 @@ export function audit(write=false) {
         assert.ok(['context','abridged'].includes(sources.relation),id);
         assert.ok(sources.note?.trim(),id+' 缺少版本說明');
       }
-      for(const key of Object.keys(sources.quotes||{}))
+      for(const key of Object.keys({...sources.quotes,...sources.lead}))
         assert.ok(['wanli','chongzhen'].includes(key),id);
       assert.ok(sources.chongzhen.length||sources.review==='candidate',id);
       if(!sources.chongzhen.length) unmatched++;
@@ -58,6 +58,9 @@ export function audit(write=false) {
           edges++;
           return t;
         });
+        const lead=sources.lead?.[edition];
+        if(lead!==undefined)assert.ok(typeof lead==='string'&&lead.trim()&&quote&&passages.some(t=>
+          t.includes(lead)&&t.indexOf(lead)+lead.length<=t.indexOf(quote)),id+' '+edition+' 前引需與標句同段且在前');
         if(quote)assert.ok(passages.some(t=>t.includes(quote)),id+' '+quote);
       }
     }

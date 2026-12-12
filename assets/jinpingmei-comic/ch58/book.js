@@ -176,7 +176,12 @@ window.comicChapters[58] = {
           "sources": {
             "wanli": ["p-058-0010"],
             "chongzhen": ["p-058-0008"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "明眸皓齒",
+              "chongzhen": "端莊質樸"
+            },
+            "note": "兩本都介紹了溫必古。詞話本寫三綹鬍鬚，崇禎本寫落腮鬍。"
           }
         },
         {
@@ -815,7 +820,7 @@ window.comicChapters[58] = {
       "panels": [
         {
           "image": "ch58/52.jpg",
-          "text": "賁四、來安從經鋪回來，見她們坐在臺階上，站在儀門外不敢進。金蓮一發話，賁四低著頭就往後走，去給月娘和瓶兒報帳。",
+          "text": "賁四、來安從經鋪回來，見她們坐在臺階上，站在儀門外不敢進。來安上前請她們讓一讓。金蓮一發話，賁四低著頭就往後走，去給月娘和瓶兒報帳。",
           "alt": "賁四低頭跨進儀門，來安在旁讓路。",
           "width": 760,
           "height": 504,
@@ -823,7 +828,8 @@ window.comicChapters[58] = {
           "sources": {
             "wanli": ["p-058-0030"],
             "chongzhen": ["p-058-0027"],
-            "review": "checked"
+            "review": "checked",
+            "note": "詞話本寫賁四和來安一起從經鋪回來。崇禎本先寫賁四，等有人上前傳話才點出來安。"
           }
         }
       ]
@@ -841,7 +847,7 @@ window.comicChapters[58] = {
             "wanli": ["p-058-0030"],
             "chongzhen": ["p-058-0027"],
             "review": "checked",
-            "note": "餘一兩五錢是根據收支算出來的。"
+            "note": "兩種經書分開算。五百部各五分，合二十五兩。一千部各三分，合三十兩。"
           }
         },
         {
@@ -854,7 +860,8 @@ window.comicChapters[58] = {
           "sources": {
             "wanli": ["p-058-0030"],
             "chongzhen": ["p-058-0027"],
-            "review": "checked"
+            "review": "checked",
+            "note": "原文說「別的你收著」。十五兩的銀香毬扣掉十三兩五錢，才算出剩下一兩五錢。"
           }
         }
       ]

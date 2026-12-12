@@ -620,8 +620,12 @@ window.comicChapters[60] = {
             "wanli": ["p-060-0024"],
             "chongzhen": ["p-060-0016", "p-060-0017", "p-060-0018", "p-060-0020", "p-060-0021"],
             "review": "checked",
-            "note": "留意誰先提議報花名，兩本的次序不同。",
-            "relation": "context"
+            "note": "詞話本擲出四紅，沈姨夫喝一杯，交給溫秀才。崇禎本擲出二，喝兩杯，交給韓姨夫。兩版連下一位行令的人都不同。",
+            "relation": "context",
+            "quotes": {
+              "wanli": "過盆與溫秀才",
+              "chongzhen": "過盆與韓姨夫"
+            }
           }
         }
       ]

@@ -241,7 +241,11 @@ window.comicChapters[33] = {
           "sources": {
             "wanli": ["p-033-0009"],
             "chongzhen": ["p-033-0007"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "姐夫忘記鑰匙去了",
+              "chongzhen": "姐夫忘記鑰匙去了"
+            }
           }
         }
       ]
@@ -249,17 +253,43 @@ window.comicChapters[33] = {
     {
       "panels": [
         {
+          "image": "ch33/insert-41.jpg",
+          "width": 1152,
+          "height": 768,
+          "text": "經濟回到鋪子，一摸袖裡。鑰匙呢？",
+          "alt": "空袖口，裡頭沒了鑰匙。",
+          "id": "jpm-033-0041",
+          "sources": {
+            "wanli": [
+              "p-033-0010"
+            ],
+            "chongzhen": [
+              "p-033-0008"
+            ],
+            "review": "checked",
+            "quotes": {
+              "wanli": "袖內摸摸，不見鑰匙",
+              "chongzhen": "袖內摸摸，不見鑰匙"
+            }
+          }
+        },
+        {
           "image": "ch33/17.jpg",
-          "text": "回到鋪子一摸袖子，經濟又跑了回來。春梅說也許鎖在樓上了。有人等著贖衣裳，他急得要找鎖匠。瓶兒忍不住笑了，經濟就認定是她撿的。",
+          "text": "經濟跑回瓶兒房裡找。春梅說也許鎖在樓上了。有人等著贖衣裳，他急得要找鎖匠。瓶兒忍不住笑了，經濟就認定是她撿的。",
           "alt": "陳經濟攏著手站在桌旁，春梅站在他身後，李瓶兒別過臉去笑。",
           "width": 760,
           "height": 504,
           "id": "jpm-033-0017",
           "sources": {
-            "wanli": ["p-033-0010"],
-            "chongzhen": ["p-033-0008"],
+            "wanli": [
+              "p-033-0010"
+            ],
+            "chongzhen": [
+              "p-033-0008"
+            ],
             "review": "checked"
-          }
+          },
+          "legacyPanel": 1
         },
         {
           "image": "ch33/18.jpg",
@@ -269,10 +299,15 @@ window.comicChapters[33] = {
           "height": 504,
           "id": "jpm-033-0018",
           "sources": {
-            "wanli": ["p-033-0010"],
-            "chongzhen": ["p-033-0008"],
+            "wanli": [
+              "p-033-0010"
+            ],
+            "chongzhen": [
+              "p-033-0008"
+            ],
             "review": "checked"
-          }
+          },
+          "legacyPanel": 2
         }
       ]
     },

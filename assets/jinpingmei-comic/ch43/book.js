@@ -156,7 +156,7 @@ window.comicChapters[43] = {
       "panels": [
         {
           "image": "ch43/10.jpg",
-          "text": "如意兒撿起掉在地上的手巾，抖了又抖。\n「娘沒曾收哥兒耍的那錠金子？只三錠，少了一錠了。」",
+          "text": "如意兒撿起掉在地上的手巾，抖了一下。\n「娘沒曾收哥兒耍的那錠金子？只三錠，少了一錠了。」",
           "alt": "一方白花巾攤開，桌上只剩三隻金鐲。",
           "width": 760,
           "height": 504,
@@ -460,7 +460,7 @@ window.comicChapters[43] = {
       "panels": [
         {
           "image": "ch43/29.jpg",
-          "text": "「繁花滿目開，錦被空閒在。」",
+          "text": "官哥兒讓迎春抱走，桂姐也騰出手來。四人合唱〈金索掛梧桐〉。\n「繁花滿目開，錦被空閒在。」",
           "alt": "四位歌者同聲唱起曲子。",
           "extraLabel": "讀四人合唱的原文",
           "width": 760,
@@ -470,7 +470,11 @@ window.comicChapters[43] = {
             "wanli": ["p-043-0019", "p-043-0018"],
             "chongzhen": ["p-043-0018"],
             "review": "checked",
-            "note": "詞話本作「繁花滿目開」，崇禎本作「繁華滿月開」。"
+            "note": "詞話本先寫三人唱，孩子抱走才寫四人合唱。崇禎本也寫到孩子抱走，沒有再寫四人齊唱。",
+            "quotes": {
+              "wanli": "繁花滿目開",
+              "chongzhen": "繁華滿月開"
+            }
           }
         },
         {
@@ -742,7 +746,12 @@ window.comicChapters[43] = {
           "sources": {
             "wanli": ["p-043-0032"],
             "chongzhen": ["p-043-0024"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "花月滿春城",
+              "chongzhen": "花月滿香城"
+            },
+            "note": "席上唱的〈畫眉序〉，本站兩版一作「春城」，一作「香城」。"
           }
         }
       ]

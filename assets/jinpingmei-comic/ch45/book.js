@@ -454,7 +454,12 @@ window.comicChapters[45] = {
           "sources": {
             "wanli": ["p-045-0013"],
             "chongzhen": ["p-045-0011"],
-            "review": "checked"
+            "review": "checked",
+            "note": "謝希大究竟說了什麼？詞話本只給「如此如此，這般這般」，崇禎本作「如此這般」。桂姐家裡有人在等，是伯爵的猜想。",
+            "quotes": {
+              "wanli": "如此如此，這般這般",
+              "chongzhen": "如此這般"
+            }
           }
         },
         {

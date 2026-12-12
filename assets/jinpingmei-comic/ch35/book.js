@@ -111,7 +111,12 @@ window.comicChapters[35] = {
           "sources": {
             "wanli": ["p-035-0009"],
             "chongzhen": ["p-035-0007"],
-            "review": "checked"
+            "review": "checked",
+            "quotes": {
+              "wanli": "與了來人二錢銀子",
+              "chongzhen": "與了來人一錢銀子"
+            },
+            "note": "禮單上螃蟹、鮮魚的數目都一樣。再看送禮的人拿了多少賞錢。"
           }
         }
       ]
@@ -508,13 +513,13 @@ window.comicChapters[35] = {
       "panels": [
         {
           "image": "ch35/33.jpg",
-          "text": "唱到謝希大這一杯，曲調沒變，池裡已長了新荷。\n「我為你，盼歸期，靠損了玉欄杆。」",
+          "text": "唱到謝希大這一杯，曲調沒變，歌裡的池塘已長了新荷。\n「我為你，盼歸期，靠損了玉欄杆。」",
           "alt": "雨後的荷葉翻起一角，水珠濺落在白石欄邊。",
           "width": 760,
           "height": 504,
           "id": "jpm-035-0033",
           "sources": {
-            "wanli": ["p-035-0023"],
+            "wanli": ["p-035-0023", "p-035-0022"],
             "chongzhen": ["p-035-0020"],
             "review": "checked",
             "note": "崇禎本說唱曲，沒錄這段曲詞。",
@@ -532,8 +537,12 @@ window.comicChapters[35] = {
             "wanli": ["p-035-0024"],
             "chongzhen": ["p-035-0020"],
             "review": "checked",
-            "note": "崇禎本裡他自報十六，回看第三十一回第八段卻是十八。",
-            "relation": "context"
+            "note": "謝希大問，西門慶答。兩版的十六歲都出自西門慶之口。再翻崇禎本第三十一回第八段，敘述者說的卻是十八歲。",
+            "relation": "context",
+            "quotes": {
+              "wanli": "他今年纔交十六歲",
+              "chongzhen": "他今年才交十六歲"
+            }
           }
         }
       ]
@@ -542,13 +551,13 @@ window.comicChapters[35] = {
       "panels": [
         {
           "image": "ch35/35.jpg",
-          "text": "第三支敬西門慶。籬邊菊花開了，井旁梧桐葉落了。\n「春情慾寄梅花信，鴻雁來時人未來。」",
+          "text": "第三支敬西門慶。歌裡的籬邊菊花開了，井旁梧桐葉落了。\n「春情慾寄梅花信，鴻雁來時人未來。」",
           "alt": "井邊高大的梧桐下，籬邊一叢黃菊，遠空飛過雁群。",
           "width": 760,
           "height": 504,
           "id": "jpm-035-0035",
           "sources": {
-            "wanli": ["p-035-0025"],
+            "wanli": ["p-035-0025", "p-035-0024"],
             "chongzhen": ["p-035-0020"],
             "review": "checked",
             "note": "這段曲詞見詞話本。",
@@ -574,13 +583,13 @@ window.comicChapters[35] = {
       "panels": [
         {
           "image": "ch35/37.jpg",
-          "text": "第四支，嶺頭梅開了南枝。歌裡的人停下針線，一回又一回，掐指頭數歸期。\n「從別後，朝思暮想。我為你，數歸期，掐破了指尖兒。」",
+          "text": "第四支敬韓道國，嶺頭梅開了南枝。歌裡的人停下針線，一回又一回，掐指頭數歸期。\n「從別後，朝思暮想。我為你，數歸期，掐破了指尖兒。」",
           "alt": "針線擱在窗邊，遠處山嶺上一枝梅花初開。",
           "width": 760,
           "height": 504,
           "id": "jpm-035-0037",
           "sources": {
-            "wanli": ["p-035-0027"],
+            "wanli": ["p-035-0027", "p-035-0026"],
             "chongzhen": ["p-035-0020"],
             "review": "checked",
             "relation": "abridged",
