@@ -1,0 +1,58 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import {buildPanels, cast, highlights, inStory, place, readBackup, search, seen} from '../assets/js/jinpingmei-comic-shelf.js';
+
+const read = file => readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const {chapters} = JSON.parse(read('_data/jinpingmei_comic.json'));
+const window = {};
+for (const {number} of chapters) {
+  runInNewContext(read('assets/jinpingmei-comic/ch'+number+'/book.js'),{window});
+}
+const panels = buildPanels(window.comicChapters);
+const all = [...panels.values()];
+
+test('漫畫目錄的搜尋範圍涵蓋已收錄的畫格，每格都有原文段落',()=>{
+  assert.equal(panels.size,chapters.reduce((sum,item)=>sum+item.panels,0));
+  for (const panel of all) {
+    assert.ok(panel.image && panel.source,place(panel));
+    assert.equal(panels.get(place(panel)),panel);
+  }
+  const sample = all.filter(m=>m.n<=60);
+  assert.equal(search(sample,' 王婆 ','text').length,104);
+  assert.equal(search(sample,'晨光','alt').length,sample.filter(m=>m.alt.includes('晨光')).length);
+  assert.equal(search(all,'   ','all').length,0);
+});
+
+test('精選與人物定位有效，提到名字不會自動算成出場',()=>{
+  assert.ok(inStory(panels.get('43-21-1'),cast.find(person=>person.slug==='lipinger')));
+  for (const key of highlights) assert.ok(panels.has(key),key);
+  for (const person of cast) {
+    assert.ok(read('_jinpingmei_characters/'+person.slug+'.html').includes('/jinpingmei/characters/'+person.slug+'/'));
+    for (const key of person.stops) assert.ok(panels.has(key),person.name+key);
+    assert.equal(inStory({text:'我去找'+person.name+'。'},person),false);
+    assert.equal(inStory({text:person.name+'：「好。」'},person),true);
+  }
+});
+
+test('防劇透按格判斷，各回獨立，不會因跳讀而顯示中間沒讀過的回目',()=>{
+  const record = {bookmarks:new Map([[2,{n:2,page:17,panel:1}]]),finished:new Set([3])};
+  const visible = all.filter(m=>seen(m,record));
+  assert.ok(visible.every(m=>m.n===3 || (m.n===2 && m.page<=17)));
+  assert.equal(seen(panels.get('2-17-1'),record),true);
+  assert.equal(seen(panels.get('2-17-2'),record),false);
+  assert.equal(seen(panels.get('1-1-1'),record),false);
+  assert.equal(seen(panels.get('3-1-1'),record),true);
+});
+
+test('書房還原從本站索引取得圖片，只接受已收錄的畫格和章回',()=>{
+  const mark = {n:2,page:17,panel:2};
+  const data = {format:'swanky.comic.backup.v1',bookmarks:[mark],favorites:[{...mark,image:'https://invalid.example/image'}],finished:[1],latest:mark};
+  const restored = readBackup(data,panels);
+  assert.deepEqual(restored.latest,mark);
+  assert.equal(restored.favorites[0].image,panels.get('2-17-2').image);
+  for (const invalid of [{finished:[-1]},{favorites:[{n:'2',page:17,panel:2}]},{bookmarks:[{...mark,page:999}]},{format:'other'}]) {
+    assert.throws(()=>readBackup({...data,...invalid},panels));
+  }
+});

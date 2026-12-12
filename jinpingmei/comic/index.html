@@ -1,7 +1,7 @@
 ---
 layout: null
 title: 金瓶梅詞話漫畫
-description: 《金瓶梅詞話》彩色漫畫。從景陽岡下的一碗酒，讀到西門慶立緞鋪開張。逐回直滑閱讀，點畫格旁的連結就能對照原文，再回到剛才那一格。
+description: 《金瓶梅詞話》彩色漫畫。從景陽岡下的一碗酒，讀到合衛官祭富室娘。逐回直滑閱讀，點畫格旁的連結就能對照原文，再回到剛才那一格。
 permalink: /jinpingmei/comic/
 ---
 {% assign library = site.data.jinpingmei_comic %}
@@ -12,16 +12,93 @@ permalink: /jinpingmei/comic/
 <head>
   {% include jinpingmei/comic-head.html cover=first.cover %}
   <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-comic-library.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-comic-shelf.css' | relative_url }}?v=1">
 </head>
 <body>
 <a class="skip" href="#chapters">跳至章回</a>
 <nav class="rail" aria-label="作品導覽"><div class="rail-inner"><a href="{{ '/jinpingmei/' | relative_url }}">金瓶梅宇宙</a><a href="{{ '/jinpingmei/comic/cast/' | relative_url }}">漫畫人物</a><a href="{{ '/jinpingmei/text/' | relative_url }}">原文書房</a></div></nav>
-<main class="library">
+<main class="library" data-images="{{ library.image_base | escape }}"
+      data-index="{{ '/assets/jinpingmei-comic/library-index.js' | relative_url }}?v={{ site.time | date: '%s' }}"
+      data-portraits="{{ '/jinpingmei/characters/' | relative_url }}"
+      data-photos="{{ '/jinpingmei/photobook/' | relative_url }}">
   <header class="book">
     <p class="edition">詞話本（萬曆本）</p><h1>金瓶梅詞話漫畫</h1>
     <p class="serial">目前收錄至{{ latest.label }}。部分對白改寫成白話。展開每頁的文字，就能逐格對照小說原文。</p>
-    <a id="continue-reading" class="action" hidden>接著讀</a>
+    <div class="shelf-line">
+      <a id="continue-reading" class="action" hidden>接著讀</a>
+      <span id="reading-stats" class="serial"></span>
+    </div>
   </header>
+  <section id="comic-shelf" hidden aria-label="我的漫畫書房">
+    <div class="shelf-line">
+      <nav id="shelf-nav" aria-label="選擇書房內容">
+        <button aria-controls="chapters" aria-pressed="true">章回</button>
+        <button aria-controls="find-panels" aria-pressed="false">搜尋</button>
+        <button aria-controls="discover" aria-pressed="false">逛畫格</button>
+        <button aria-controls="people" aria-pressed="false">人物</button>
+        <button aria-controls="my-book" aria-pressed="false">書房</button>
+      </nav>
+      <label id="spoiler-choice"><input type="checkbox" id="hide-spoilers"> 防劇透</label>
+    </div>
+    <p id="safe-hint" class="serial" hidden>隱藏未讀完的回目和封面。搜尋、人物和推薦只顯示已讀完的章回，或這一回上次讀到的位置以前。跳頁也會更新位置。</p>
+    <div id="chapter-filters" class="shelf-line">
+      <label>顯示
+        <select id="reading-filter">
+          <option value="all">全部章回</option>
+          <option value="current">閱讀中</option>
+          <option value="unread">未讀</option>
+          <option value="finished">讀完了</option>
+        </select>
+      </label>
+      <label>跳到 <select id="jump-chapter"><option value="">選擇章回</option></select></label>
+    </div>
+    <div id="find-panels" hidden>
+      <form role="search" id="panel-search">
+        <label class="shelf-query">搜尋漫畫
+          <input type="search" id="keywords" maxlength="80" placeholder="試試「王婆」或「景陽岡」">
+        </label>
+        <label>範圍
+          <select id="search-field">
+            <option value="all">全部</option>
+            <option value="text">台詞與旁白</option>
+            <option value="alt">畫面描述</option>
+          </select>
+        </label>
+        <button class="action">搜尋</button>
+      </form>
+    </div>
+    <div id="discover" hidden>
+      <div class="shelf-buttons">
+        <button data-pick="today">每日一格</button>
+        <button data-pick="random">隨機翻一格</button>
+        <button data-pick="scenes">精選名場面</button>
+      </div>
+    </div>
+    <div id="people" hidden>
+      <label>沿著人物讀 <select id="character"></select></label>
+      <div id="profile"></div>
+    </div>
+    <div id="my-book" hidden>
+      <div class="shelf-buttons">
+        <button data-pick="recent">最近閱讀</button>
+        <button data-pick="stars">我的收藏</button>
+        <button data-pick="revisit">重溫一格收藏</button>
+      </div>
+      <details>
+        <summary>備份與還原</summary>
+        <p class="serial">閱讀紀錄和收藏只存在這個瀏覽器。換裝置前可先下載備份。還原會合併收藏和已讀章回，已有的閱讀位置會保留。</p>
+        <div class="shelf-buttons">
+          <button id="save-backup">下載備份</button>
+          <button id="restore-backup">還原備份</button>
+          <input id="backup-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p role="status" id="backup-note"></p>
+      </details>
+    </div>
+    <p id="shelf-note" role="status"></p>
+    <ol id="panel-list"></ol>
+    <button id="more-panels" hidden>再看更多</button>
+  </section>
   <ol id="chapters" class="chapter-list" aria-label="漫畫章回目錄">
   {% for ch in library.chapters %}
     {% assign id = ch.number | prepend: '00' | slice: -3, 3 %}
@@ -29,7 +106,7 @@ permalink: /jinpingmei/comic/
     {% capture source_url %}/jinpingmei/text/{{ id }}/{% endcapture %}
     <li data-chapter="{{ ch.number }}" data-pages="{{ ch.pages }}">
       <img src="{{ library.image_base | append: ch.thumbnail | escape }}" alt="" width="100" height="100" decoding="async"{% unless forloop.first %} loading="lazy"{% endunless %}>
-      <div><p class="ordinal">{{ ch.label }}</p><h2>{{ ch.title | escape }}</h2>
+      <div><p class="ordinal">{{ ch.label }}</p><p class="chapter-state"></p><h2>{{ ch.title | escape }}</h2>
         <div class="links"><a class="open-chapter" href="{{ chapter_url | relative_url }}" aria-label="讀{{ ch.label }}漫畫">讀漫畫</a><a href="{{ source_url | relative_url }}" aria-label="讀{{ ch.label }}原文">讀原文</a></div>
       </div>
     </li>
@@ -37,6 +114,6 @@ permalink: /jinpingmei/comic/
   </ol>
   <footer><p>取材自《金瓶梅詞話》萬曆本。原典含成人內容，建議成年讀者閱讀。</p></footer>
 </main>
-<script defer src="{{ '/assets/js/jinpingmei-comic-library.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/jinpingmei-comic-library.js' | relative_url }}?v=2"></script>
 </body>
 </html>

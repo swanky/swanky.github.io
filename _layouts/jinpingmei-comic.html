@@ -12,10 +12,11 @@
   {% include jinpingmei/comic-head.html cover=chapter.cover %}
   <script>
     try {
-      if (localStorage.getItem('swanky.comic.dark') === 'true') document.documentElement.classList.add('dark');
+      const choice = localStorage.getItem('swanky.comic.dark');
+      document.documentElement.classList.toggle('dark', choice === 'true' || (choice == null && matchMedia('(prefers-color-scheme: dark)').matches));
     } catch {}
   </script>
-  <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-comic.css' | relative_url }}?v=reader-2">
+  <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-comic.css' | relative_url }}?v=reader-3">
 </head>
 <body class="comic-reader">
 <a class="skip" href="#comic">跳到漫畫正文</a>
@@ -32,6 +33,7 @@
     <button type="button" id="dark" aria-pressed="false">黑底</button>
     <button type="button" id="large" aria-pressed="false">大字</button>
     <button type="button" id="favorites" aria-haspopup="dialog">收藏夾</button>
+    <button type="button" id="more" aria-haspopup="dialog">工具</button>
     <a id="header-source" href="{{ source | relative_url }}"><span>本回</span>原文</a>
     <a href="{{ '/jinpingmei/comic/' | relative_url }}"><span>漫畫</span>目錄</a>
     <progress id="chapter-progress" aria-label="本回閱讀進度" value="0" max="1"></progress>
@@ -50,10 +52,26 @@
       </div>
     </div>
   </details>
-  <div id="comic" aria-label="漫畫正文" tabindex="-1"></div>
+  <div class="spread">
+    <div id="comic" aria-label="漫畫正文" tabindex="-1"></div>
+    <aside id="parallel" hidden aria-label="原文對照">
+      <header><strong id="passage-label"></strong><button id="close-source" type="button">收起</button></header>
+      <div id="passages" tabindex="0"></div>
+    </aside>
+  </div>
   <div class="pager bottom" id="bottom" data-pager hidden><button type="button" data-prev>上一頁</button><span class="position"></span><button type="button" data-next>下一頁</button></div>
   <p class="readingend" id="end" hidden>{{ chapter.label }}完</p>
+  {% assign key = page.comic_number | prepend: 'c' %}
+  {% assign guide = site.data.jinpingmei_guide.wanli[key] | default: site.data.jinpingmei_guide.common[key] %}
+  {% if guide.highlights %}
+  <details id="recap">
+    <summary>回顧{{ chapter.label }}的故事</summary>
+    <ul>{% for point in guide.highlights %}<li>{{ point | escape }}</li>{% endfor %}</ul>
+    <a href="{{ source | relative_url }}">回原文看完整導讀</a>
+  </details>
+  {% endif %}
   <p id="pause-note" hidden>讀完一回了。放下螢幕，看看遠方再繼續吧。<button type="button" id="stop-breaks">不再提醒</button></p>
+  <p id="countdown" hidden><span></span> <button type="button">留在本回</button></p>
   <nav class="chapter-end" aria-label="章回結尾">
     {% if current > 0 %}{% capture previous_url %}/jinpingmei/comic/{{ chapters[previous_index].number | prepend: '00' | slice: -3, 3 }}/{% endcapture %}<a rel="prev" href="{{ previous_url | relative_url }}">回{{ chapters[previous_index].label }}漫畫</a>{% endif %}
     <a href="{{ source | relative_url }}">讀本回原文</a>
@@ -62,6 +80,25 @@
   <span class="sr" id="status" role="status"></span>
   <footer><div class="footerlinks"><a href="{{ '/jinpingmei/comic/' | relative_url }}">漫畫目錄</a><a href="{{ '/jinpingmei/comic/cast/' | relative_url }}">漫畫人物</a><button type="button" id="returntop">閱讀設定</button></div></footer>
 </main>
+<button id="restore-bar" type="button" hidden>顯示工具列</button>
+<button id="pause-scroll" type="button" hidden>暫停捲動</button>
+<dialog id="preferences" aria-labelledby="preferences-title">
+  <header><h2 id="preferences-title">閱讀工具</h2><button type="button" data-close autofocus>關閉</button></header>
+  <div class="preference-grid">
+    <button type="button" id="parallel-toggle">對照原文</button>
+    <button type="button" id="focus-mode">隱藏工具列</button>
+    <button type="button" id="fullscreen" hidden>全螢幕</button>
+    <button type="button" id="system-theme">跟隨系統明暗</button>
+  </div>
+  <div class="scroll-controls">
+    <label>捲動速度 <select id="speed"><option value="20">慢</option><option value="42" selected>中</option><option value="76">快</option></select></label>
+    <button id="auto-scroll" type="button">自動捲動</button>
+  </div>
+  <p id="scroll-help">直滑時可自動捲動。點一下或滑動畫面就會暫停。</p>
+  <label class="auto-next"><input type="checkbox" id="auto-next"> 讀到回末，十秒後接著讀下一回</label>
+  <p>想換回次或改用逐頁翻讀？<button id="open-options" type="button">回章目與閱讀設定</button></p>
+  <details><summary>鍵盤快速鍵</summary><p>按 O 對照原文、H 切換工具列、F 切換全螢幕、A 開始或暫停捲動。按 Esc 離開。逐頁翻讀時用左右鍵換頁。</p></details>
+</dialog>
 <dialog id="viewer" aria-labelledby="panel-label">
   <header><h2 id="panel-label"></h2><button type="button" data-close autofocus>關閉</button></header>
   <div class="preview" tabindex="0"><img id="preview-image" alt=""></div>
@@ -81,6 +118,19 @@
   </div>
   <p id="share-status" role="status"></p>
   <textarea id="manual-copy" readonly hidden aria-label="手動複製分享內容"></textarea>
+  <details id="card-maker">
+    <summary>製作分享圖</summary>
+    <div class="panel-tools">
+      <label>版型 <select id="card-size"><option value="1080">正方形貼文</option><option value="1920">直式限時動態</option></select></label>
+      <label><input type="checkbox" id="card-words" checked> 附上漫畫文字</label>
+    </div>
+    <canvas id="card" hidden aria-label="分享圖預覽"></canvas>
+    <p id="card-status" role="status"></p>
+    <div class="panel-tools">
+      <a id="save-card" hidden>下載分享圖</a>
+      <button type="button" id="send-card" hidden>分享圖片</button>
+    </div>
+  </details>
 </dialog>
 <dialog id="collection" aria-labelledby="collection-title">
   <header><h2 id="collection-title">我的收藏</h2><button type="button" data-close autofocus>關閉</button></header>
@@ -90,6 +140,7 @@
 </dialog>
 <script defer src="{{ book_script | relative_url }}?v=redraw-a2"></script>
 <script defer src="{{ '/assets/js/jinpingmei-comic-metrics.js' | relative_url }}?v=redraw-a1"></script>
-<script defer src="{{ '/assets/js/jinpingmei-comic.js' | relative_url }}?v=reader-2"></script>
+<script defer src="{{ '/assets/js/jinpingmei-comic-tools.js' | relative_url }}?v=reader-3"></script>
+<script defer src="{{ '/assets/js/jinpingmei-comic.js' | relative_url }}?v=reader-3"></script>
 </body>
 </html>

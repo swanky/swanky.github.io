@@ -105,7 +105,8 @@
     const entry=pages[at].entry;
     const source=entry.panels[currentPanel-1].source||entry.source;
     byId('header-source').href=sourceLink({n,page,entry:{source}},currentPanel).href;
-    try {localStorage.setItem(key,JSON.stringify({n,page,panel:currentPanel,paged,large}));localStorage.setItem('swanky.comic.last-chapter',JSON.stringify({n,page,panel:currentPanel}));} catch {}
+    readingTools?.sync();
+    try {localStorage.setItem(key,JSON.stringify({n,page,panel:currentPanel,paged,large,updatedAt:Date.now()}));localStorage.setItem('swanky.comic.last-chapter',JSON.stringify({n,page,panel:currentPanel}));} catch {}
     if(location.hash==='#last-page'||/^#ch\d+-p\d+$/i.test(location.hash)){
       const hash='#ch'+n+'-p'+page;
       try {
@@ -170,6 +171,7 @@
       try {await navigator.share({title,text:title,url});}
       catch(error){if(error.name!=='AbortError')status.textContent='無法開啟分享選單，請改用複製連結。';}
     };
+    readingTools?.prepareCard({mark,label,line,url,src});
     sharing.showModal();
   }
   function showImage(img,mark,line){
@@ -290,7 +292,14 @@
         if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!viewer.showModal)return;
         e.preventDefault();showImage(img,mark,line);
       };
-      tools.append(feedback,star,share);
+      const compare=text('button','compare','對照原文');
+      compare.setAttribute('aria-controls','parallel');
+      compare.onclick=()=>{
+        at=index;currentPanel=j+1;returningToPanel=true;
+        syncControls();record();
+        readingTools.openParallel();
+      };
+      tools.append(feedback,compare,star,share);
       const description=caption(line);
       description.append(tools);frame.append(description);
       page.append(frame);
@@ -315,6 +324,16 @@
     const section=renderSection(item,i);sections.push(section);byId('comic').append(section);
   });
   refreshStars();
+  const readingTools=window.initComicTools({
+    byId,preference,remember,keepPosition,jumpToContents,sourcePath,requestedChapter,
+    resume:()=>{returningToPanel=false;},
+    current:()=>{
+      const item=pages[at],panel=item.entry.panels[currentPanel-1];
+      const frame=sections[at].querySelectorAll('.frame')[currentPanel-1];
+      return {frame,paged,page:item.page,number:currentPanel,
+        source:panel.source||item.entry.source,extra:panel.extraSource,extraLabel:panel.extraLabel};
+    }
+  });
   function syncControls() {
     const {n,page}=pages[at];
     if(previousChapter!==n) {
@@ -333,6 +352,7 @@
       node.disabled=!next&&!following;node.textContent=!next&&following?'讀下一回':'下一頁';
     });
     byId('end').hidden=paged&&!!next;
+    if(byId('recap'))byId('recap').hidden=byId('end').hidden;
     byId('pause-note').hidden=byId('end').hidden||!breaks.checked;
     byId('chapter-progress').max=pages.length;
     byId('chapter-progress').value=page;
