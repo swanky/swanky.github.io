@@ -52,6 +52,8 @@
   let at=direct>=0 ? direct : Math.max(0,saved);
   const targetPanel=direct>=0?Number(params.get('panel')):(memory.panel>1?memory.panel:0);
   let returningToPanel=Number.isInteger(targetPanel)&&targetPanel>0&&targetPanel<=pages[at].entry.panels.length;
+  // An animated native fragment jump can continue past the requested panel.
+  if(returningToPanel)document.documentElement.style.scrollBehavior='auto';
   let currentPanel=returningToPanel?targetPanel:1;
   let paged=typeof memory.paged==='boolean'?memory.paged:false;
   let large=memory.large===true;
@@ -250,7 +252,15 @@
   if(saved>0&&direct<0) byId('resume').textContent='接續上次閱讀';
   if(returningToPanel){
     const frame=sections[at].querySelectorAll('.frame')[targetPanel-1];
-    Promise.all([document.fonts.ready,frame.querySelector('img').decode().catch(()=>{})]).then(()=>{if(returningToPanel)frame.scrollIntoView({block:'center',behavior:'instant'});});
+    // Let the browser finish navigating to the page fragment before centering its panel.
+    const loaded=document.readyState==='complete' ? Promise.resolve() :
+      new Promise(resolve=>window.addEventListener('load',resolve,{once:true}));
+    Promise.all([loaded,document.fonts.ready,frame.querySelector('img').decode().catch(()=>{})]).then(()=>{
+      requestAnimationFrame(()=>{
+        document.documentElement.style.removeProperty('scroll-behavior');
+        if(returningToPanel)frame.scrollIntoView({block:'center',behavior:'instant'});
+      });
+    });
   }
   else if(at>0) requestAnimationFrame(scrollToCurrent);
   window.observeComicReading?.({
