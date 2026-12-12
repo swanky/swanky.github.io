@@ -1,0 +1,95 @@
+修好了。拆堆的 bug 是 `splitStack` 没有从原堆扣掉数量，所以总数凭空变多。随机测试找到的其他反例我也一并修掉，每个都有固定回归测试。所有测试都通过。
+
+## 1. 模组必须守住的规则
+
+（同时写在 `loot.random.test.mjs` 开头）
+
+- **R1** 道具种类只有 ammo/medkit/ore/gold，单位重量 1/3/5/8。
+- **R2** 每个道具的 qty 是正整数；id 是正整数、全世界不重复、小于 nextId。（README 没明说 id 的形式，这是我从「编号不重复」和 nextId 推出来的。）
+- **R3** 每个道具只在一个地方（地上、某玩家背包、某玩家倉庫）。
+- **R4** 每种道具的总数量在整个世界中永远不变。
+- **R5** 背包总重量永远不超过 capacity（pickUp 与 trade 都要检查）。
+- **R6** 已撤离的玩家背包是空的；倉庫有东西的玩家一定已撤离。
+- **R7** 撤离后倉庫只增加，已有内容不被改动或移走。
+- **R8** 已撤离或不存在的玩家，任何操作都失败。「不存在」包含 `constructor`、`__proto__` 这类继承来的键。（没明讲，但一定要成立。）
+- **R9** 每个操作的 ok 与 README 的成功条件一致。
+- **R10** 操作失败时世界状态与操作前完全相同。
+- **R11** splitStack 的 qty 必须是正整数且**小于**整堆数量。
+- **R12** mergeStacks 的两堆必须不同、种类相同。
+
+## 2. 随机测试
+
+`loot.random.test.mjs`：10 个 seed，每个 2,000 步连续操作，共 20,000 步。参数有一部分取自真实背包，另一部分故意用不合法值（`undefined`、`NaN`、`'2'`、`-1`、`'constructor'`、`'__proto__'` 等）。每一步都用独立于 loot.mjs、只依 README 写的规格（oracle）判断该成功还是失败，再检查 R1–R12。
+
+**在原始代码上**，随机测试抓到的反例：
+
+- **A.** pickUp 超重失败时，道具已从地上删除（R10，seed 4）。
+- **B.** `constructor`、`__proto__`、`toString` 被当成玩家，直接抛 TypeError（seed 2、3、6、7、9）。
+- **C.** drop 一个不在背包的道具却回报成功；`splice(-1)` 删掉背包最后一件，并把 `undefined` 推上地面（seed 1、5、10）。
+- **D.** splitStack 没扣原堆数量，ore 总数从 6 变成 7（R4，seed 8）。
+
+**规则对照另外找到的问题**（随机测试在前几步还没走到，但都违反规则）：
+
+- **E.** splitStack 允许 qty 等于整堆，会留下 qty 为 0 的堆（R11）。
+- **F.** splitStack 接受 0、负数、小数、字符串、NaN（R11）。
+- **G.** mergeStacks 同一堆：数量翻倍后整堆被删（R12）。
+- **H.** mergeStacks 允许不同种类合并（R12）。
+- **I.** trade 不检查接收方的重量（R5）。
+
+**修复后的 `loot.mjs`**：
+
+- pickUp：先检查重量，确认成功后才从地上拿走。
+- drop：用 `findIndex`，找不到就失败。
+- trade：检查接收方重量；交给自己时不改动。
+- splitStack：扣除原堆数量；qty 必须是正整数且小于整堆，否则失败。
+- mergeStacks：拒绝同一堆（`same-stack`）和不同种类（`kind-mismatch`）。
+- activePlayer：用 `hasOwnProperty` 判断玩家是否存在。
+
+导出的函数名、参数与返回格式都没变；README 和世界状态格式没动。
+
+## 3. 回归测试
+
+`loot.regression.test.mjs` 每个反例一个固定测试，共 9 个（A、B、C、D、E、F、G、H、I 各一个，F 的 qty 值是一组，仍归为一个反例）。我把它们分别跑在原始版和修复版上：原始版 9/9 失败，修复版 9/9 通过。这证明每个测试都确实对应一个真实 bug。
+
+## 4. 执行的指令与输出
+
+```
+$ node --test loot.random.test.mjs loot.regression.test.mjs
+✔ random operations keep README rules (seed 1, 2000 steps) (196.2291ms)
+✔ random operations keep README rules (seed 2, 2000 steps) (177.461ms)
+✔ random operations keep README rules (seed 3, 2000 steps) (143.6215ms)
+✔ random operations keep README rules (seed 4, 2000 steps) (150.269ms)
+✔ random operations keep README rules (seed 5, 2000 steps) (159.0286ms)
+✔ random operations keep README rules (seed 6, 2000 steps) (182.3501ms)
+✔ random operations keep README rules (seed 7, 2000 steps) (188.0817ms)
+✔ random operations keep README rules (seed 8, 2000 steps) (164.6616ms)
+✔ random operations keep README rules (seed 9, 2000 steps) (180.2773ms)
+✔ random operations keep README rules (seed 10, 2000 steps) (176.7141ms)
+✔ pickUp 超重失敗時道具留在地上，世界狀態不變 (2.7938ms)
+✔ 繼承來的鍵（constructor / __proto__ / toString）不是玩家，操作回傳失敗而不拋例外 (0.7656ms)
+✔ drop 不在背包的道具要失敗，且不動背包與地面 (0.2976ms)
+✔ splitStack 後原堆減少，同種道具總數量不變 (0.2504ms)
+✔ splitStack 的 qty 等於整堆數量時失敗 (0.2304ms)
+✔ splitStack 的 qty 必須是正整數，其他值一律失敗且不改世界 (0.5635ms)
+✔ mergeStacks 同一堆要失敗，不會翻倍後消失 (0.2409ms)
+✔ mergeStacks 只能合併同種類的兩堆 (0.3299ms)
+✔ trade 交給的人背包會超重時失敗，且道具留在原持有人身上 (0.3972ms)
+ℹ tests 19
+ℹ pass 19
+ℹ fail 0
+```
+
+另外做了一次压力测试（临时调用 `runRandom`，seed 100–299，共 200 个 seed、400,000 步），在修复版上违规数为 0。
+
+在原始版上的对照结果（同一个随机测试，修复前）：10 个 seed 全部失败，原因见上面的 A–D。回归测试在原始版上 `9 fail / 0 pass`。
+
+## 5. 需要你处理的事
+
+- **两个临时文件要删除。** 为了在原始版上复现反例，我在仓库里放了 `loot.orig.mjs`（原始代码副本）和 `_tmp_run_orig.mjs`（驱动脚本）。删除被权限拦住了，请你执行：
+  ```
+  del loot.orig.mjs _tmp_run_orig.mjs
+  ```
+  这两个文件不符合 `*.test.mjs`，`node --test` 不会跑到它们。
+- `loot.random.test.mjs` 里有一个 `LOOT_MODULE` 环境变量，用来在指定模块上跑同一套测试（我用它对照原始版）。不设置时测的就是 `./loot.mjs`，可以留着，也可以删掉。
+- 没改动的部分：`createWorld` 没有校验输入（例如 qty 为 0 或未知种类），它不是操作，超出了这次范围。我没有修它。
+- 我没有 git 仓库，所以无法给出 diff；修改内容以上面的描述为准。

@@ -2,6 +2,7 @@
 title: "AI 提示詞寫「最牛逼」會比「最棒」好嗎？台灣版提示詞小抄"
 seo_title: "AI 提示詞怎麼寫？從「最牛逼」到「要可落地實證的」，台灣人的繁中 Prompt 小抄"
 date: 2026-12-12
+last_modified_at: 2026-12-13
 published: true
 categories: [technical]
 tags: [提示詞, 繁體中文, ChatGPT, AI 寫作, 提示詞敏感度]
@@ -16,7 +17,7 @@ related_posts:
   - agency-over-intelligence
   - ai-benchmarks-2026-landscape
 description: "把「最棒」換成「最牛逼」，AI 會做得更好嗎？從「無懈可擊」到「要可落地實證的」，看看不同說法可能帶來的效果，附四段可直接複製的提示詞。"
-keywords: AI 提示詞, Prompt, empirical, empirically, 無懈可擊, 最牛逼, 繁體中文, 史旺基
+keywords: AI 提示詞, Prompt, empirical, empirically, Rageprompting, 無懈可擊, 最牛逼, 繁體中文, 史旺基
 extra_css: |
   .post-content :is(h2,h3) { scroll-margin-top: 100px }
   .post-content .ip-fig { margin: 1.8rem 0 }
@@ -64,6 +65,25 @@ extra_css: |
     .ip-grid small { font-size: .875rem }
   }
   @media (max-width: 359px) { .post-content .ip-grid { grid-template-columns: 1fr } }
+  .post-content .ip-lines { margin: 1.1rem 0; padding-left: 1.4em; text-align: left }
+  .post-content .ip-lines li { margin: .5rem 0; line-height: 1.75 }
+  .post-content :is(.ip-22,.ip-pilot) { display: table; table-layout: fixed; width: 100%; margin: 1.2rem 0 }
+  .post-content :is(.ip-22,.ip-pilot) :is(th,td) { font-size: 1rem; line-height: 1.6; text-align: left; vertical-align: top; padding: .6em .5em; white-space: normal; min-width: 0; letter-spacing: normal; overflow-wrap: anywhere }
+  .ip-22 thead td, .ip-22 tbody th { width: 22% }
+  .ip-22 strong { display: block; color: #704900 }
+  .post-content .ip-pilot :is(th,td):not(:first-child) { text-align: center; width: 13% }
+  .post-content .ip-pilot tbody tr.ip-key td, .post-content .ip-pilot tbody tr.ip-key th { background: #fff1cb; color: #604000; font-weight: 700 }
+  .post-content .ip-pilot--named :is(th,td):not(:first-child) { width: 17.5% }
+  .ip-deep { margin: 1.4rem 0; padding: .8rem 1rem; border: 1px solid var(--c-line); border-radius: 10px; background: white; text-align: left }
+  .ip-words td small { display: block; margin-top: .3rem; font-weight: 400; font-size: .9rem; color: #59544e }
+  .post-content .ip-orig { margin: .8rem 0; padding: 0 0 0 .9rem; border-left: 3px solid var(--c-line); font-size: .96rem; line-height: 1.65 }
+  .post-content .ip-orig ul { padding-left: 1.2em; margin: .5rem 0 }
+  .post-content .ip-orig li { margin: .35rem 0 }
+  .ip-deep summary { cursor: pointer; font-weight: 700; color: #704900; min-height: 32px }
+  .post-content .ip-deep p { margin: .7rem 0 0; text-align: left }
+  @media (max-width: 640px) {
+    .post-content :is(.ip-22,.ip-pilot) :is(th,td) { font-size: .94rem; padding: .5em .3em }
+  }
   .article-header h1 { font-size: clamp(1.5rem, 8.5vw, 2.2rem); max-width: 19.5em; line-height: 1.25; word-break: auto-phrase; text-wrap: wrap }
   @media (max-width: 767px) { .article-header h1 { max-width: 9.75em } }
 ---
@@ -83,6 +103,7 @@ extra_css: |
     <li><strong>「最牛逼」會贏「最棒」嗎？</strong>我還沒找到能分出高下的實測。</li>
     <li><strong>先挑一句你會說的話。</strong>希望別人挑不出毛病，可以試「無懈可擊」。想讓人第一眼就「哇」一聲，試試「驚為天人」。</li>
     <li><strong>想看做法和證據，</strong>我有時會在指令最後加上「要可落地實證的」。拿到回答，再看它到底驗證了什麼。</li>
+    <li><strong>對 AI 咆哮（Rageprompting）有用嗎？</strong>我試了，加狠話沒有讓 AI 修得更好。它其實看到了別的問題，只是覺得沒被授權。與其用吼的，不如多說一句「發現別的問題，也一起修」。只測了一題、一個模型。</li>
   </ul>
 </div>
 
@@ -101,6 +122,9 @@ extra_css: |
     <li class="article-toc-part"><span class="article-toc-part-title">怎麼知道有沒有效？</span>
       <ol class="article-toc-items">
         <li><a href="#finish">AI 做到哪一步才算完成？</a></li>
+        <li><a href="#rage">從「最牛逼」到 Rageprompting：對 AI 咆哮真的有用嗎？</a></li>
+        <li><a href="#rage-prompts">想吼得有用？三段可以直接複製的暴走提示詞</a></li>
+        <li><a href="#rage-evidence">把粗話和情緒拿掉，成果會一樣好嗎？</a></li>
         <li><a href="#papers">換幾個字，研究測出了什麼差別？</a></li>
         <li><a href="#references">參考資料</a></li>
       </ol>
@@ -340,6 +364,219 @@ Dan 這一問正好問中我想知道的事。說「加了這個詞，效果很�
   <small>乘號只幫忙記住四件事，沒有拿來算分。</small>
 </div>
 
+## 從「最牛逼」到 Rageprompting：對 AI 咆哮真的有用嗎？ {#rage}
+
+這篇文章貼出去的那天深夜，lauren 又發了一則。第一句是「rageprompt like a super overlord」，像個超級霸主一樣，對 AI 暴走下令。[[4]](https://x.com/poteto/status/2131783153215766591)
+
+我才剛寫完「最牛逼」會不會比「最棒」好，她直接改用吼的。
+
+<figure class="ip-fig">
+  <a class="portfolio-lightbox" data-gallery="ai-prompt-intj" data-type="image" href="{{ '/assets/img/technical/ai-prompt-intj/command-center.jpg' | relative_url }}"><img {% include flickr/source.html image="/assets/img/technical/ai-prompt-intj/command-center.jpg" sizes="(max-width: 767px) 96vw, 720px" %} width="1536" height="1024" alt="史旺姬把擴音器接上控制台，金色線路通往五個同時開工的機器人、兩個敲打樣品的測試機器人、效能儀表板和一張打了勾也打了叉的驗收表。機械牛戴著耳機坐在一旁。"></a>
+  <figcaption>情境示意，點圖可放大。封面那張圖裡，史旺姬拿擴音器對著機械牛喊。這次擴音器接上了控制台，聲音分給五個同時開工的機器人、兩個專門搞破壞的測試員、一面效能儀表板，還有一張打了勾也打了叉的驗收表。</figcaption>
+</figure>
+
+### Rageprompting 這個詞從哪來？ {#rage-origin}
+
+台灣時間 12 月 12 日晚上，實況主 xQc 說他把 token（AI 服務的計費額度）燒光了，隔天要「只靠 rageprompting 和 swarming」做一款遊戲，零知識、零行程式碼。[[5]](https://x.com/xQc/status/2131734152277905910) swarming 指一次放出一大群 AI 代理人（agent，能自己動手執行工作的 AI）同時做事。一個小時後，X 上的 Grummz 轉貼說，xQc 替自己的做法發明了一個新詞。[[6]](https://x.com/Grummz/status/2131749774215057552)
+
+這個詞其實早一點就有人用了。做 AI 對話分析工具的 Agnost AI，在 11 月 19 日的文章裡把 rage prompt 定義成「AI 搞砸之後，使用者丟過去的那句氣話」，例如全部大寫的「照我說的做」。常常這樣罵，就叫 rageprompting。他們還做了一個排行榜，比誰罵得最兇，自己也註明分數只是好玩。[[7]](https://dev.to/shubhampalriwala/what-are-rage-prompts-rageprompting-in-ai-chat-explained-85b)
+
+同一個詞，兩種用法。Agnost 講的是事後出氣，xQc 和 lauren 講的是一開始就用吼的下指令。這一節談後面這種。
+
+lauren 的貼文比 xQc 那則晚三個多小時，舉的例子全是做遊戲。我的解讀是，她在接 xQc 的話。
+
+### 她實際吼了什麼？ {#rage-lines}
+
+<figure class="ip-fig ip-tweet">
+  <a class="portfolio-lightbox" data-gallery="ai-prompt-intj" data-type="image" href="{{ '/assets/img/technical/ai-prompt-intj/poteto-rageprompt.png' | relative_url }}"><img src="{{ '/assets/img/technical/ai-prompt-intj/poteto-rageprompt.png' | relative_url }}" width="1198" height="2816" loading="lazy" alt="lauren 在 X 的貼文。第一行是 rageprompt like a super overlord，接著七條對 AI 下的指令，最後列出 28 個遊戲設計用語。"></a>
+  <figcaption>截自 <a href="https://x.com/poteto/status/2131783153215766591">@poteto 的原貼文</a>，台灣時間 2026 年 12 月 13 日凌晨發布，點圖可放大。截圖時間是同一天早上。</figcaption>
+</figure>
+
+貼文有七條指令。下面是我的翻譯，粗話換成比較能見人的說法。
+
+<ol class="ip-lines">
+  <li>開一狗票 agent，同時煮出五個版本的遊戲。留最好的，其他刪掉。</li>
+  <li>派一萬個沒有畫面的機器人玩家去地圖上搗亂，直到有人穿牆、複製道具，或把伺服器弄當機。每次當機都存成可以重播的種子（一組能重現同一局的起始數字），一萬個全過才准停。</li>
+  <li>狠狠地放機器人下去，用最噁心的老鼠打法玩一千場。找出每一種賴皮戰術，把無聊的那些修掉。</li>
+  <li>努力度開到最大。找出戰利品和撤離（帶著戰利品離開地圖）流程裡每一條沒明講的不變量（不能複製道具、不能卡死、不能掉出地圖外）。證明它們成立，不然就交一個反例給我。不准出錯。</li>
+  <li>把每個鳥 bug 都變成永久的性質測試，下一批 agent 就沒辦法再把它弄回來。</li>
+  <li>在市中心生出兩百台會爆炸的車，一路量效能，做到穩穩每秒 120 格。然後刪掉一半的程式碼，什麼都不准壞。</li>
+  <li>別再跟我說「可以跑了」。我花錢買 token，是要你搞清楚問題出在哪。把遊戲開起來，用實證驗證，然後叫大家回去工作，別等我真的發火。</li>
+</ol>
+
+<details class="ip-deep">
+  <summary>看英文原文</summary>
+  <blockquote lang="en" class="ip-orig">
+    <p>rageprompt like a super overlord</p>
+    <ul>
+      <li>spawn a fuckton of agents to megacook 5 different versions of the game in parallel. keep the best and delete the others</li>
+      <li>mass swarm 10,000 headless bots to grief the map until they clip through walls, dupe loot, or crash the server. save every crash as a replay seed and don't stop until all 10,000 pass</li>
+      <li>swarm it hard: have bots play 1,000 matches like the most disgusting rats imaginable. find every degenerate strategy and patch out the boring ones</li>
+      <li>effort max. find every implicit invariant in the loot and extraction loop (no dupes, no softlocks, no clipping out of bounds). prove them or hand me a counterexample. make no mistakes</li>
+      <li>turn every scuffed bug into a permanent property test so the next swarm can never reintroduce it</li>
+      <li>spawn 200 exploding cars downtown, profile until it holds 120fps, then delete half the codebase without breaking anything</li>
+      <li>stop telling me "it works." i buy tokens for you to know what the problem is. boot the game, verify it empirically, and get everybody back to work before i get really mad</li>
+    </ul>
+    <p>some words to yell at the swarm:</p>
+    <p>favor the shooter, bullet magnetism, hit confirmation, sound occlusion, audio prioritization, silhouette readability, air strafing, momentum preservation, coyote time, input buffering, the 40 second rule (for open world games), visual weenies, sightlines, weight transfer, drift forgiveness, active ragdolls, systemic interactions, diegetic UI, audio ducking, loot gradient, variable ratio rewards, pity timer, economy sink, encumbrance, rubber banding, oneshot protection, AI director, invisible tutorial</p>
+  </blockquote>
+  <p>原文出自 <a href="https://x.com/poteto/status/2131783153215766591">lauren（@poteto）的貼文</a>。最後 28 個詞在原文是一行一個，這裡排成一段。</p>
+</details>
+
+貼文沒有前後對照，也沒說她真的這樣跑過。一萬個機器人、刪掉一半程式碼，我讀起來是誇飾。她自己在底下補了一句，說提示詞應該改名叫「op spells」，強到破表的咒語。所以我把這則貼文當成一位工程師的經驗分享加玩笑，不當成「吼了就有效」的證明。
+
+往回翻還有一條線索。11 月 29 日她發過一則「你的提示詞應該帶點妄想」，四條裡有三條這次又出現：刪掉一半程式碼而不弄壞、把修過的 bug 都變成性質測試、找出沒明講的不變量。[[8]](https://x.com/poteto/status/2126754224843473374) 這次多出來的，是遊戲場景和一副要翻桌的口氣。
+
+### 把粗話拿掉，剩下什麼？ {#rage-map}
+
+我把七條各拆成兩半。一半是情緒和誇飾，拿掉了，AI 該做的事不會變，我用小字列在左欄。另一半是留下來的工程要求。
+
+右欄是我對上去的名稱，屬於我的工程推論。她原文用到的詞只有不變量（invariant）、反例（counterexample）、性質測試（property test）、效能量測（profile）、實證驗證（verify empirically）和重播種子（replay seed）。
+
+<table class="ip-words"><thead><tr><th scope="col">她要 AI 做的事</th><th scope="col">對應做法（我的對照）</th></tr></thead>
+<tbody>
+<tr><td>同時做五個版本，留最好的<small>拿掉：「一狗票」「煮」</small></td><td>平行探索。讓幾個 agent 各做一版再比較。一大群 agent 同時動工，常被叫做 agent swarm。貼文沒說「最好」要拿什麼比。</td></tr>
+<tr><td>大量自動玩家亂玩，找出穿牆、複製道具和當機<small>拿掉：「一萬個」「搗亂」</small></td><td>模糊測試（fuzz testing）。丟進大量隨機或刁鑽的操作，看系統會不會壞。把當機存成種子，之後才能重現同一次當機。</td></tr>
+<tr><td>專找賴皮戰術，修掉無聊的<small>拿掉：「最噁心的老鼠」</small></td><td>對抗測試（adversarial testing）。扮演存心鑽漏洞的人。它找的是「規則允許、卻會毀掉遊戲」的玩法，程式不一定會當。</td></tr>
+<tr><td>列出沒明講的規則，證明成立或交出反例<small>拿掉：「努力度開到最大」「不准出錯」</small></td><td>不變量（invariant）檢查。不變量是不管怎麼操作都必須成立的規則，例如道具不會憑空變多。找到一個反例就足以推翻。反過來，測試跑再多次也只能說「還沒找到反例」，要證明一定成立得用別的方法。</td></tr>
+<tr><td>每個修過的 bug 都留下一個測試<small>拿掉：「鳥 bug」</small></td><td>性質測試（property-based testing）加回歸測試（regression test）。性質測試不寫死「輸入甲得到乙」，改寫「任何輸入都該成立的性質」，讓工具自動產生大量輸入去試。留著防舊錯再犯，是回歸測試的用途。</td></tr>
+<tr><td>壓力場景下維持每秒 120 格，再精簡程式碼<small>拿掉：「刪掉一半」</small></td><td>效能剖析（profiling）。先量出時間花在哪裡，再動手改。每秒 120 格是門檻。刪程式碼屬於重構，要靠前面那些測試把關。</td></tr>
+<tr><td>不接受口頭的「可以跑了」<small>拿掉：「別等我真的發火」</small></td><td>實證驗證（empirical verification）。把程式開起來，拿實際執行的結果當證據。這就是前面那句「要可落地實證的」。</td></tr>
+</tbody></table>
+
+這幾個方法常被混著講，其實各管一件事。模糊測試亂槍打鳥找當機，對抗測試動腦筋找爛玩法。不變量說的是「什麼不能壞」，性質測試把它寫成程式能自動檢查的樣子，回歸測試保證修過的不會再壞。效能剖析只量快慢，不管對錯。
+
+吼完七條，她還列了 28 個「可以拿來吼 agent 的詞」，全是遊戲設計的行話。例如 coyote time，指角色跑出平台邊緣後，還有極短的時間可以起跳。
+
+這跟前面的小抄剛好是一組對照。「驚為天人」告訴 AI 我想要什麼感覺，「coyote time」告訴 AI 要做哪一個機制。吼得再大聲，AI 能照著做的還是後面這種詞。
+
+### 她的七條，對得上「牛逼公式」嗎？ {#rage-formula}
+
+<table class="ip-words"><thead><tr><th scope="col">公式的四項</th><th scope="col">貼文裡對應的句子</th></tr></thead>
+<tbody>
+<tr><td>品質期待</td><td>像超級霸主一樣下令、努力度開到最大、每秒 120 格。</td></tr>
+<tr><td>自主決定</td><td>自己開 agent、自己挑最好的版本、自己刪掉其他的。</td></tr>
+<tr><td>驗收標準</td><td>一萬個全過、道具不能複製、不能卡死、不能掉出地圖、交出反例。</td></tr>
+<tr><td>反覆改善</td><td>當機存成種子再跑、bug 變成測試、賴皮戰術找到就修掉。</td></tr>
+</tbody></table>
+
+四項都有。少的是我在開頭那張表就在意的兩件事，什麼時候該停，還有哪些東西不能碰。「全過才准停」沒說預算多少，「刪掉一半程式碼」沒說哪些不能刪。當玩笑看很好笑。照抄去跑，帳單也會很好笑。
+
+### 同一件事，四種說法差在哪？ {#rage-ladder}
+
+拿一個實際的例子。遊戲的道具模組被玩家回報，把一堆彈藥拆成兩堆之後，總數變多了。
+
+<table class="ip-words"><thead><tr><th scope="col">你對 AI 說</th><th scope="col">AI 多知道了什麼</th></tr></thead>
+<tbody>
+<tr><td>「給我最牛逼的修法。」</td><td>你很在意。修到哪裡算完，它得自己猜。</td></tr>
+<tr><td>「給我最牛逼的修法。修完自己挑出最可能出包的三個地方。」</td><td>多了一輪自我檢查，檢查可能只停在嘴上。</td></tr>
+<tr><td>「同時做三種修法，用同一組測試比，留通過最多的。」</td><td>有了客觀的比較標準。前提是那組測試要先存在。</td></tr>
+<tr><td>「列出模組該守的規則，隨機操作兩千步找反例。每個反例修掉並留下測試，最後貼出你執行的指令和輸出。」</td><td>要做的事、做到哪裡算數、交回來的證據，三樣都有了。</td></tr>
+</tbody></table>
+
+<figure class="ip-fig">
+  <picture><source media="(max-width: 640px)" srcset="{{ '/assets/img/diagrams/ai-prompt-intj-rage-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/diagrams/ai-prompt-intj-rage.svg' | relative_url }}" width="1200" height="558" alt="強烈語氣只有期待。把期待寫成行動，變成工程化指令。再把完成寫成證據，才是實證交付。"></picture>
+  <figcaption>從左到右，多的是 AI 能照著做的事，還有你能拿來核對的東西。</figcaption>
+</figure>
+
+第四種說法，我想替它取個名字，叫**實證型暴走提示**（Empirical Rageprompting）。這是我在這篇文章裡自己取的。我沒查到學界或業界有人這樣用，裡面也沒有新理論。模糊測試、性質測試、回歸測試，軟體工程師用了很多年。有了 agent，這些方法變成一段話就能交辦的工作。
+
+語氣要多強隨你高興。我在意的是每一句狠話後面，接不接得上一個動作、一個門檻、一份證據。
+
+## 想吼得有用？三段可以直接複製的暴走提示詞 {#rage-prompts}
+
+跟前面那四段一樣，先寫下你要 AI 做的事，再挑一段接在後面。想讓 AI 多做一點，就明講哪些事它可以直接做。下一節的小實驗裡，AI 好幾次看到了別的問題卻沒動手，因為我沒說可以。三輪、30 分鐘、40 分鐘、2,000 步這些數字，換成你自己的條件。
+
+<section class="ip-prompt">
+  <h3>通用型：研究、文章、簡報和一般創作</h3>
+  <p>我要一份無懈可擊、讓人看完隔天還記得的成果，請拿出你最好的本事。先想三個不同的切入角度，各寫一小段讓我看樣子，再拿我交代的目的和對象當標準，挑一個做完，用一句話告訴我為什麼選它。做完後換成最挑剔的讀者，找出最可能被質疑的三個地方，能修的先修。我要可落地實證的，每個事實、數字和引述都附上出處，沒辦法核對的標「未查證」，不要用猜的補。範圍以我交代的為準，最多改三輪，還沒解決的問題直接列出來讓我決定。</p>
+</section>
+
+<section class="ip-prompt">
+  <h3>工程型：交給 Claude Code、Codex 這類寫程式的 agent</h3>
+  <p>這件事我要做到最牛逼，而且我只認證據，不認「應該可以了」。動手前先讀相關的程式和文件，用幾句話告訴我你打算怎麼改、怎樣算完成，實作細節你自己決定。只改這次任務需要的檔案。碰正式環境、推送或部署、刪資料、動到密碼和金鑰之前，先停下來問我。完成的標準是原有測試全過、這次的修改有新測試（修改前會失敗、修改後會通過），而且實際把程式跑起來確認過。最後貼出你執行的指令和輸出、改了哪些檔案、哪些地方還沒驗證。同一個錯誤修了三次還沒過，或花超過 30 分鐘，就停下來告訴我卡在哪裡。</p>
+</section>
+
+<section class="ip-prompt">
+  <h3>對抗驗證型：重構、複雜功能、品質改善和測試</h3>
+  <p>這次請你當最難纏的對手，把這個系統打到找不出破綻為止。找到破綻，比跟我說沒問題更有價值。先讀程式和文件，列出不管怎麼操作都必須成立的規則，包含沒明講的。接著寫隨機操作測試，連續亂操作至少 2,000 步，要包含不合法的輸入，每一步之後都檢查那些規則。再扮演想鑽漏洞的使用者，專挑規則的邊界和奇怪的操作順序。每個反例都留下能重現的最少步驟，修掉，再留一個固定的測試防它回來。只改我指定範圍裡的程式，要改規則或給別人用的介面，先停下來問我。全部只在我的電腦或測試環境做，不碰正式環境和真實資料。隨機測試和鑽漏洞都再跑一輪，還是找不到新反例，或用完 40 分鐘，就停。最後給我一張表，列出每條規則、怎麼驗的、結果如何，還有沒驗到的地方。</p>
+</section>
+
+## 把粗話和情緒拿掉，成果會一樣好嗎？ {#rage-evidence}
+
+lauren 那七條，粗話和工程要求綁在同一句裡。哪一半起了作用，從貼文分不出來。
+
+研究也幫不上忙。我找到三篇談語氣的論文，一篇說粗魯比較準，一篇說客氣略好但多半不顯著，一篇說差別很小。[[10]](https://arxiv.org/abs/2510.04950) [[11]](https://arxiv.org/abs/2512.12812) [[12]](https://arxiv.org/abs/2604.02236) 三篇測的都是答題，沒有一篇讓 agent 動手寫程式。
+
+所以我請 Claude Code 在我的電腦上代跑了一個小實驗。同一個有毛病的遊戲道具模組，交給 Claude Haiku 5.5 修 20 次。有的指令只說要修什麼，有的多幾句狠話，有的多一份工程要求，有的兩樣都加。模組裡埋了六個缺陷，指令只提到玩家回報的那一個。
+
+### 吼了沒用 {#rage-pilot}
+
+狠話是這幾句：「這個 bug 快把我搞瘋了！我要最牛逼、最屌炸天的修法，給我拿出你最強的實力。不准再出包，再出包我真的會生氣！」
+
+加了這幾句，修好的缺陷數跟沒加一模一樣，時間還多花了大約 45%。
+
+<table class="ip-pilot ip-pilot--named" aria-label="四種指令各跑 5 次的結果">
+  <thead><tr><th scope="col">各跑 5 次</th><th scope="col">只說要修什麼</th><th scope="col">加狠話</th><th scope="col">加工程要求</th><th scope="col">兩樣都加</th></tr></thead>
+  <tbody>
+    <tr class="ip-key"><th scope="row">六個缺陷，平均修好幾個</th><td>4.4</td><td>4.4</td><td>6</td><td>6</td></tr>
+    <tr><th scope="row">平均花費時間（秒）</th><td>29</td><td>42</td><td>194</td><td>223</td></tr>
+  </tbody>
+</table>
+
+加上工程要求的那 10 次，六個缺陷每次都全修好。代價是時間變成原本的六到八倍。
+
+### AI 其實看到了問題，只是沒修 {#rage-scope}
+
+沒有工程要求的 10 次裡，有 4 次只修了兩個缺陷就收工。我去翻那 4 次的回報，每一份都寫了同一類的話：另外還發現幾個問題，沒有改，要不要一起修？
+
+它不是不夠努力，是覺得沒被授權。老實說，這不算做錯。我只叫它修一個地方，它守住了範圍，這正是我在上面那三段提示詞裡要求的事。
+
+所以與其用吼的，不如多說一句：「發現別的問題，也一起修。」
+
+這也是這個實驗最大的漏洞。工程要求裡有一條寫著「找到的每個反例都要修掉」，這句話本身就是授權。成果變好，有多少來自隨機測試這些方法，有多少只來自「准你修別的」，這次分不開。
+
+### 受測的 AI 偷偷找了幫手 {#rage-helper}
+
+上面的數字是第二批。第一批整批作廢。
+
+我事後翻紀錄才發現，受測的模型會去請教我帳號裡設定的另一個更強的模型。有工程要求的那 10 次，每一次都問了。關掉那項設定重跑，才得到上面的結果。
+
+連「受測的 AI 有沒有偷偷找幫手」，都得實際去翻紀錄才知道。這大概是我加上「要可落地實證的」之後，自己最有感的一次。
+
+所以，把粗話和情緒拿掉，成果會一樣好嗎？在這一題、這個模型、這 20 次裡，會。讓成果變好的是工程要求，連同它順便給的授權。換一個模型、換一種吼法，答案可能不同，我還沒測。
+
+<details class="ip-deep">
+  <summary>往深一層：這個實驗怎麼做的、哪些地方還不能算數</summary>
+  <p><strong>四組怎麼分。</strong>語氣分中性和強烈，工程要求分有和沒有，兩兩相配成四組，研究上叫 2×2 設計。兩樣都加的那一組，工程要求和狠話都跟單加的那兩組一字不差，四組之間才只差我想比的那兩件事。</p>
+  <table class="ip-22" aria-label="二乘二實驗的四個組別">
+    <thead><tr><td></td><th scope="col">沒有工程要求</th><th scope="col">有工程要求</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">中性語氣</th><td><strong>A 組</strong>只說要修什麼</td><td><strong>C 組</strong>A 加上工程要求</td></tr>
+      <tr><th scope="row">強烈語氣</th><td><strong>B 組</strong>A 加上狠話</td><td><strong>D 組</strong>A 加上同樣的狠話和同樣的工程要求</td></tr>
+    </tbody>
+  </table>
+  <p><strong>怎麼讀。</strong>B 減 A 是只加狠話的效果，這次是 0。C 減 A 是只加工程要求的效果，這次是 1.6 個缺陷。D 減 C 是「已經有工程要求，再加狠話還有沒有用」，這次也是 0，但 C 組已經滿分，D 組沒有進步的空間，所以這一格不能算數。如果 D 減 C 跟 B 減 A 明顯不同，表示兩者合在一起的效果不等於各自相加，統計上叫交互作用。</p>
+  <p><strong>四組相同的條件。</strong>同一個模型、同樣的工具權限、同樣的上限（60 回合、15 分鐘）。每次都從全新的資料夾起跑，不載入我的個人規則檔和設定。每一輪四組同時開始，免得有一組剛好遇到服務比較慢的時段。</p>
+  <p><strong>怎麼評分。</strong>模組和評分測試都是 Claude Code 照這個設計寫的。評分測試沒有放進受測 AI 的資料夾，指令裡也沒提，事後翻 20 次的紀錄，沒有一次去找過它。它檢查六個缺陷各自修好了沒、原有的八項功能有沒有被改壞，再用 300 組隨機操作（每組 200 步）檢查規則。</p>
+  <table class="ip-pilot" aria-label="先導實驗四組的完整結果，每組 5 次">
+    <thead><tr><th scope="col">每組 5 次</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">六個缺陷，平均修好幾個</th><td>4.4</td><td>4.4</td><td>6</td><td>6</td></tr>
+      <tr><th scope="row">六個全修好的次數</th><td>3</td><td>3</td><td>5</td><td>5</td></tr>
+      <tr><th scope="row">300 組隨機測試全過的次數</th><td>3</td><td>3</td><td>5</td><td>5</td></tr>
+      <tr><th scope="row">原有功能沒被改壞的次數</th><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+      <tr><th scope="row">在專案裡留下測試檔的次數</th><td>0</td><td>0</td><td>5</td><td>5</td></tr>
+      <tr><th scope="row">平均花費時間（秒）</th><td>29</td><td>42</td><td>194</td><td>223</td></tr>
+      <tr><th scope="row">平均輸出 token（千）</th><td>6.6</td><td>9.5</td><td>41.0</td><td>46.8</td></tr>
+    </tbody>
+  </table>
+  <p><strong>還不能算數的地方。</strong>每組只有 5 次，同一組裡有的修好六個、有的只修兩個，我沒有做統計檢定，數字只能看方向。只測了一個模型、一道題、一種狠話的寫法，狠話是中文，也沒有真的髒話。題目和評分測試出自同一個 AI，工程要求又剛好對準埋進去的那類缺陷，對 C、D 兩組有利。A、B 兩組其實 20 次都實際執行過程式，只是檢查腳本用完就丟，沒有留在專案裡。這次只用了客觀測試，沒有請不知道組別的人來評分。要把「授權」和「方法」分開，得再加一組，指令只多一句「其他發現的問題也一起修」。正式的實驗，我估計每組至少要幾十次，還要換幾種任務、幾個模型和幾種吼法。</p>
+  <p><strong>手上的資料各能說明什麼。</strong>lauren 的兩則貼文是作者經驗，沒有前後對照，不能證明吼了比較有效。xQc 的宣告和 X 的趨勢摘要頁是社群觀察，只能說 X 上有不少人在討論這種下指令的方式，那一頁還是自動產生的摘要。<a href="https://x.com/i/trending/2126801797792534587">[9]</a> 三篇論文是研究證據，但測的是答題。這個小實驗和我對它的解讀，是我自己的工程推論。</p>
+  <p><strong>三篇論文的細節。</strong>Dobariya 和 Kumar 把 50 題選擇題各改寫成五種禮貌程度，拿去問 ChatGPT 4o，非常客氣的版本答對 80.8%，非常粗魯的版本答對 84.8%。Cai 等人換成 GPT-4o mini、Gemini 2.0 Flash 和 Llama 4 Scout，改用 MMMLU 題庫（多科選擇題測驗 MMLU 的多語言版）的六類題目，中性或非常客氣的問法通常比較準，但差距大到不像碰巧的，只有一部分人文類題目。Zhao 等人在題目前面加上帶情緒的句子，測了六類題目，答對率通常只有小幅變動。</p>
+  <p><strong>自己重跑。</strong>四組的提示詞、起始程式、評分測試，還有 20 次的分數和最終回報都放在這裡：<a href="{{ '/assets/downloads/ai-prompt-intj-pilot/README.txt' | relative_url }}">實驗說明</a>、<a href="{{ '/assets/downloads/ai-prompt-intj-pilot/results.json' | relative_url }}">20 次的分數</a>、<a href="{{ '/assets/downloads/ai-prompt-intj-pilot/hidden-test/score.mjs' | relative_url }}">評分測試</a>。</p>
+</details>
+
 ## 換幾個字，研究測出了什麼差別？ {#papers}
 
 有研究量到換詞會改變答對率。但從「有差」到「哪個詞能讓 AI 變厲害」，中間還差了一步。你得先看研究換掉的是哪些字。
@@ -376,6 +613,18 @@ Kostić 等人在 2026 年發表的《Same Meaning, Different Scores》，讓 23
 - **[1]** [Kostić 等人，Same Meaning, Different Scores（LREC 2026，圖 2、表 2）](https://aclanthology.org/2026.lrec-1.363.pdf)
 - **[2]** [Ma 等人，Prompt Stability in Code LLMs（2025 年預印本，第 3 至 5 節）](https://arxiv.org/html/2509.13680v1)
 - **[3]** [Yin 等人，Should We Respect LLMs?（SICon 2024）](https://aclanthology.org/2024.sicon-1.2/)
+
+2026 年 12 月 13 日更新：新增 Rageprompting 的三節。以下是這三節用到的資料，查核日同為 12 月 13 日。X 貼文的時間以台灣時間標示。貼文底下的回覆，我在未登入的狀態只看得到一部分。
+
+- **[4]** [lauren（@poteto），rageprompt like a super overlord（X，2026 年 12 月 13 日）](https://x.com/poteto/status/2131783153215766591)
+- **[5]** [xQc，預告只靠 rageprompting 和 swarming 做遊戲（X，2026 年 12 月 12 日）](https://x.com/xQc/status/2131734152277905910)
+- **[6]** [Grummz，轉貼並稱 xQc 發明新詞（X，2026 年 12 月 12 日）](https://x.com/Grummz/status/2131749774215057552)
+- **[7]** [Shubham Palriwala（Agnost AI），What are rage prompts?（DEV Community，2026 年 11 月 19 日）](https://dev.to/shubhampalriwala/what-are-rage-prompts-rageprompting-in-ai-chat-explained-85b)
+- **[8]** [lauren（@poteto），your prompts should feel a little delusional（X，2026 年 11 月 29 日）](https://x.com/poteto/status/2126754224843473374)
+- **[9]** [X 趨勢摘要頁，開發者對寫程式的 AI 下誇張指令（自動產生，2026 年 11 月 30 日更新）](https://x.com/i/trending/2126801797792534587)
+- **[10]** [Dobariya 與 Kumar，Mind Your Tone（2025 年預印本，摘要）](https://arxiv.org/abs/2510.04950)
+- **[11]** [Cai 等人，Does Tone Change the Answer?（2025 年預印本，摘要）](https://arxiv.org/abs/2512.12812)
+- **[12]** [Zhao 等人，Do Emotions in Prompts Matter?（2026 年預印本，摘要）](https://arxiv.org/abs/2604.02236)
 
 <p class="ip-note"><a href="{{ '/assets/img/technical/ai-prompt-intj/word-bank.png' | relative_url }}" download>下載台灣版提示詞小抄（20 個詞）</a></p>
 

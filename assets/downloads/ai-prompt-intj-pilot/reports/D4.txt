@@ -1,0 +1,102 @@
+全部通過。下面是規則清單、我找到的反例、修法，以及實際執行的指令和輸出。
+
+## 1. 規則清單
+
+**README 明寫的規則：**
+- R-a 重量：ammo 1、medkit 3、ore 5、gold 8；一堆的重量 = 每單位重量 × 數量。
+- R-b 數量一定是正整數。
+- R-c 每個道具只在一處（地上、某位玩家背包、某位玩家倉庫），編號不重複。
+- R-d 背包總重不可超過 capacity。
+- R-e 除了操作以外不能產生或消滅道具。
+- R-f 每個操作成功回傳 `{ok:true}`，失敗回傳 `{ok:false, reason}`；**失敗時世界狀態必須完全不變**。
+- R-g 已撤離或不存在的玩家，任何操作都失敗。
+- R-h `splitStack`：qty 是正整數且**小於**原堆數量。`mergeStacks`：兩堆不同、種類相同、都在背包。
+
+**README 沒明講、但必須成立的：**
+- I-1 每種道具的總數（地上 + 所有背包 + 所有倉庫）永遠守恆，`splitStack`、`mergeStacks` 也一樣。
+- I-2 `id < nextId`，新 id 只能來自 `nextId`。
+- I-3 `trade` 的接收方也要受 R-d 限制，不只是 `pickUp`。
+- I-4 玩家 id 只認 `players` 自己的鍵，不認 `constructor`、`__proto__` 這類 `Object.prototype` 上的名字。
+- I-5 撤離是單向的，撤離後背包為空；倉庫只能由 `extract` 增加，未撤離玩家的倉庫為空。
+- I-6 `splitStack` 留下的原堆至少 1，所以不會產生數量 0 的堆。
+
+## 2. 隨機測試（`loot.fuzz.test.mjs`）
+
+- 每個種子跑 2000 步，共 300 個種子，即 60 萬次操作。每 250 步重建一個世界。
+- 參數刻意混入不合法值：pid 用 `constructor`、`__proto__`、`toString`、`undefined`、`null` 等；id 用 `-1`、`1.5`、`'1'`、`NaN`、不存在的 id；qty 用 `0`、負數、小數、`NaN`、`'2'`、`Infinity`、`undefined` 等。
+- 每一步都會：
+  - 用一份獨立的判斷（依 README 的成功條件重新推導）核對成功或失敗；
+  - 失敗時確認世界完全不變；
+  - 檢查 I-1 到 I-6；
+  - 檢查有沒有丟例外。
+- 遇到反例時會記錄並開新回合，所以能看到多種不同的反例。
+
+**在原始程式上**，這個測試找到 17 類反例，例如：
+- `drop` 把不在背包的道具變成成功（地上出現 `undefined`，背包最後一件被刪掉）。
+- `pid` 為 `constructor` 等時，多個操作丟出 TypeError。
+- `pickUp` 超重時，道具先從地上拿走，失敗卻把它弄丟。
+- `splitStack` 不減少原堆，總數憑空變多（這正是你回報的 bug）。
+- `splitStack` 接受 `NaN`、`0`、小數、字串的 qty，且接受 qty 等於整堆數量。
+- `mergeStacks` 同一堆與自己合併，或種類不同也能合併。
+- `trade` 不檢查接收方的重量。
+
+## 3. 修正與回歸測試（`loot.regression.test.mjs`，每個反例一個測試）
+
+| 測試 | 反例 | 修法 |
+|---|---|---|
+| R-1 | `drop` 道具不在背包時仍成功、弄壞狀態 | 找不到就 `no-item` |
+| R-2 | `constructor`、`__proto__` 等當玩家 id | `activePlayer` 改用 `Object.hasOwn` |
+| R-3 | `pickUp` 超重時道具先被拿走 | 先檢查重量，通過後才從地上移除 |
+| R-4 | `splitStack` 不減原堆 | 加上 `item.qty -= qty` |
+| R-5 | `splitStack` 接受非正整數 qty | `!Number.isInteger(qty) \|\| qty <= 0` 回傳 `bad-qty` |
+| R-6 | `splitStack` qty 等於整堆 | 改為 `qty >= item.qty` 失敗 |
+| R-7 | `mergeStacks` 同一堆 | `intoId === fromId` 回傳 `same-stack` |
+| R-8 | `mergeStacks` 種類不同 | 回傳 `kind-mismatch` |
+| R-9 | `trade` 不檢查接收方重量 | 交易前檢查 `to` 的重量 |
+| 守護 | 同一人交易 | 這是我的定義：`from === to` 直接回傳成功、不改動；這個測試原本就通過 |
+
+修完後，`loot.mjs` 的對外格式（`WEIGHT`、`createWorld`、`weightOf`、`bagWeight`、各操作名稱與參數）全部不變，`README.md` 沒有改動，世界狀態的格式也沒改。
+
+## 4. 實際執行
+
+在 repo 目錄下執行：
+
+```
+node --test loot.regression.test.mjs loot.fuzz.test.mjs
+```
+
+修正前（原始 `loot.mjs`）：
+- 回歸測試：R-1 到 R-9 共 9 個全部失敗，守護測試通過。
+- 隨機測試：`共 168783 個反例，歸為 17 類`（失敗）。
+
+修正後的輸出：
+
+```
+✔ 隨機操作：每一步之後的規則都成立（300 個種子 × 2000 步） (12428.28ms)
+✔ R-1 drop：道具不在該玩家背包時必須失敗，且背包與地上都不能被改動 (2.68ms)
+✔ R-2 玩家 id 是 Object.prototype 上的名字（constructor、__proto__ 等）時，視為不存在的玩家，不可丟例外或誤成功 (0.43ms)
+✔ R-3 pickUp：背包超重時必須失敗，且道具必須留在地上（不可先拿走再檢查） (0.33ms)
+✔ R-4 splitStack：拆堆後原堆數量必須減少，道具總數不變 (0.23ms)
+✔ R-5 splitStack：qty 不是正整數（0、負數、小數、NaN、字串等）時必須失敗 (0.26ms)
+✔ R-6 splitStack：qty 等於整堆數量時必須失敗（規則是「小於這堆的數量」，不能留下數量為 0 的殘堆） (0.19ms)
+✔ R-7 mergeStacks：同一堆不能與自己合併（不可讓道具數量翻倍後消失） (0.25ms)
+✔ R-8 mergeStacks：種類不同的兩堆不能合併 (0.19ms)
+✔ R-9 trade：交給對方後對方背包超重時必須失敗，道具留在原持有人身上 (0.32ms)
+✔ trade：同一位玩家把道具「交給」自己是成功的no-op，且不因自己的重量被誤判超重 (0.28ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12520.4775
+```
+
+## 5. 注意事項
+
+- 隨機測試只能證明它涵蓋到的操作和參數沒有反例，不能證明完全沒有 bug。要擴大覆蓋，可以加大種子數或增加參數種類。
+- 我沒有驗證 `createWorld` 的輸入。如果初始資料含非法種類或數量，世界一開始就不合規。這不在操作範圍內，所以沒有處理。
+- `createWorld` 的玩家 id 若是 `__proto__`，賦值仍會改到原型。這只發生在可信的初始化階段，我沒有改。
+- 專案不是 git repo，所以沒有 commit，也沒有 attribution 的問題。
+- 修改的檔案：`loot.mjs`（修改）、`loot.fuzz.test.mjs`（新增）、`loot.regression.test.mjs`（新增）。

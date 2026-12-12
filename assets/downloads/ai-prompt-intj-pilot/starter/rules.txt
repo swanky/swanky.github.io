@@ -1,0 +1,36 @@
+# loot.mjs 規則
+
+撤離射擊遊戲的道具模組。玩家在地圖上撿道具、整理背包、互相交易，最後撤離，把背包裡的東西帶回倉庫。
+
+## 世界狀態（格式不可更改，其他程式會直接讀）
+
+```js
+{
+  nextId: 9,                      // 下一個道具編號
+  capacity: 40,                   // 每位玩家的背包負重上限
+  ground: [{ id, kind, qty }],    // 地上的道具
+  players: { p1: { bag: [{ id, kind, qty }], extracted: false } },
+  stash:   { p1: [{ id, kind, qty }] }   // 撤離後帶回的道具
+}
+```
+
+- 道具種類與每單位重量：ammo 1、medkit 3、ore 5、gold 8。
+- 一堆道具的重量是「每單位重量 × 數量」。數量一定是正整數。
+- 每個道具只會在一個地方：地上、某位玩家的背包，或某位玩家的倉庫。道具編號不重複。
+- 背包總重量不可超過 capacity。
+- 除了下列操作，沒有其他方式能產生或消滅道具。每一種道具在整個世界裡的總數量永遠不變。
+
+## 操作
+
+每個操作成功時回傳 `{ ok: true }`（可以多帶欄位），失敗時回傳 `{ ok: false, reason }`。
+**操作失敗時，世界狀態必須和操作前完全相同。**
+已撤離或不存在的玩家，任何操作都失敗。
+
+| 操作 | 成功條件 | 成功後 |
+|---|---|---|
+| `pickUp(state, pid, itemId)` | 道具在地上，撿起後背包不超重 | 道具從地上移到背包 |
+| `drop(state, pid, itemId)` | 道具在這位玩家的背包 | 道具從背包移到地上 |
+| `trade(state, fromId, toId, itemId)` | 道具在 from 的背包，交給 to 之後 to 的背包不超重 | 道具從 from 的背包移到 to 的背包 |
+| `splitStack(state, pid, itemId, qty)` | 道具在背包，qty 是正整數且小於這堆的數量 | 原堆減少 qty，背包多一堆數量為 qty 的同種道具，回傳新堆的 `id` |
+| `mergeStacks(state, pid, intoId, fromId)` | 兩堆都在背包、是不同的兩堆、種類相同 | from 的數量併入 into，from 那一堆消失 |
+| `extract(state, pid)` | 玩家尚未撤離 | 背包全部移到這位玩家的倉庫，玩家標記為已撤離 |

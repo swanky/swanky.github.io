@@ -1,0 +1,108 @@
+## 結論
+
+玩家回報的「拆堆後道具變多」是真的。根本原因是 `splitStack` 拆出新堆時，**沒有減少原堆的數量**，所以總數量憑空增加。隨機測試在原始程式碼上找到 8 類反例，修正後全部通過。
+
+## 1. 規則清單（來自 README，含沒明講的）
+
+**明講的**
+- 種類與每單位重量：ammo 1、medkit 3、ore 5、gold 8；一堆的重量 = 單位重量 × 數量。
+- 數量一定是正整數。
+- 每個道具只在一個地方（地上、某玩家背包、某玩家倉庫），道具編號不重複。
+- 背包總重不超過 `capacity`。
+- 只有上述操作能產生或消滅道具；每種道具的總數量永遠不變。
+- 操作失敗時，世界狀態必須與操作前完全相同。
+- 不存在或已撤離的玩家，任何操作都失敗。
+- 各操作的成功條件（例如 `splitStack` 的 qty 必須「小於」整堆數量、`trade` 的接收者不能超重、`mergeStacks` 的兩堆必須不同且種類相同）。
+
+**沒明講但必須成立的**
+- 不能出現數量為 0、負數、小數、NaN、null 或非數字的堆。
+- `nextId` 必須大於所有已用過的編號，編號不重用。
+- 道具只能從指定玩家自己的背包被操作；`drop`/`trade`/`splitStack`/`mergeStacks` 找不到就失敗。
+- 玩家 id 必須是真正的玩家（`constructor`、`__proto__` 等原型鏈名字不算）。
+- 已撤離玩家的背包必須是空的，倉庫的道具不會再回到背包或地上。
+- 不同種類不能合併；同一堆不能和自己合併。
+
+## 2. 隨機測試
+
+檔案：`loot.fuzz.test.mjs`。8 個種子 × 2,500 步 = 20,000 步。每步隨機呼叫六種操作，參數混入合法值與不合法值（不存在的 id、`null`、`NaN`、`0`、負數、小數、字串、原型鏈 pid 等）。每步之後檢查：
+- 不丟例外，回傳格式正確；
+- 失敗時狀態完全不變（與操作前 JSON 比對）；
+- 成功時道具在預期位置、拆堆/合併的數量正確；
+- 所有不變式：編號唯一、數量為正整數、背包不超重、各種道具總數不變、已撤離背包為空。
+
+每 40 步重開一個世界，並記錄覆蓋率（每個操作的各種失敗原因次數），避免測試只停在 `no-player`。
+
+## 3. 找到的反例、修正、回歸測試
+
+| # | 反例（原始程式碼） | 修正 | 回歸測試 |
+|---|---|---|---|
+| 1 | `drop` 找不到道具時，`splice(-1)` 把背包最後一件移到地上，並推入 `undefined` | 找不到回傳 `no-item` | drop：道具不在背包時… |
+| 2 | `pickUp` 超重失敗時，道具已先從地上移除，結果消失 | 先檢查重量，再移動 | pickUp：背包超重失敗時… |
+| 3 | `splitStack` 不減少原堆，拆出數量等於憑空增加（玩家回報的 bug） | `item.qty -= qty` | splitStack：拆堆後原堆減少… |
+| 4 | `splitStack` 接受 0、負數、小數、NaN、null、字串、等於整堆的 qty | 非正整數回傳 `bad-qty`，`qty >= item.qty` 回傳 `not-enough` | splitStack：不合法的 qty… |
+| 5 | `mergeStacks` 不檢查種類，不同種類併在一起 | 回傳 `kind-mismatch` | mergeStacks：不同種類… |
+| 6 | `mergeStacks(p, x, x)`：數量加倍後又移除，數量錯誤 | 回傳 `same-stack` | mergeStacks：同一堆… |
+| 7 | `trade` 完全沒檢查接收者負重，可超過 capacity | 接收者超重回傳 `too-heavy` | trade：接收者超重… |
+| 8 | pid 為 `constructor`、`__proto__` 等時，查到原型物件而 TypeError | 改用 `Object.hasOwn` 檢查 | 玩家 id 為原型鏈上的名字… |
+
+另外有一個「已撤離玩家」的守護測試，原始程式碼就通過，它不是反例，只是保護既有規則。
+
+**修改的行為**：`splitStack` 的 qty 等於整堆數量現在會失敗（README 寫「小於」）；`trade` 給自己時回傳 `ok` 且不動狀態（我的選擇）。新增了 `bad-qty`、`same-stack`、`kind-mismatch` 三個失敗原因。
+
+## 4. 執行的指令與輸出
+
+修正後（`loot.mjs` 為修正版）：
+
+```
+$ node --version
+v24.18.1
+
+$ node --test loot.regression.test.mjs loot.fuzz.test.mjs
+覆蓋率（操作 → 結果次數）：
+{
+ "mergeStacks": { "fail:no-item": 767, "fail:no-player": 968, "fail:same-stack": 196, "ok": 14, "fail:kind-mismatch": 19 },
+ "drop": { "fail:no-item": 1552, "fail:no-player": 1945, "ok": 585 },
+ "trade": { "fail:no-item": 990, "fail:no-player": 2542, "ok": 299, "fail:too-heavy": 8 },
+ "pickUp": { "fail:no-player": 1986, "ok": 1201, "fail:too-heavy": 197, "fail:no-item": 710 },
+ "splitStack": { "fail:no-item": 1513, "fail:no-player": 1916, "ok": 247, "fail:not-enough": 210, "fail:bad-qty": 100 },
+ "extract": { "ok": 1009, "fail:no-player": 1026 }
+}
+✔ 隨機操作：每一步之後 README 規則都成立 (610.0732ms)
+✔ drop：道具不在背包時回傳 no-item，且世界狀態不變 (3.8959ms)
+✔ pickUp：背包超重失敗時，道具必須留在地上 (0.4195ms)
+✔ splitStack：拆堆後原堆減少 qty，總數量不變 (0.4092ms)
+✔ splitStack：不合法的 qty 必須失敗，且世界狀態不變 (0.5182ms)
+✔ mergeStacks：不同種類的道具不能合併 (0.4067ms)
+✔ mergeStacks：同一堆不能和自己合併 (0.3371ms)
+✔ trade：接收者背包超重時失敗，且世界狀態不變 (0.335ms)
+✔ 玩家 id 為原型鏈上的名字時，所有操作都回傳 no-player 而不丟例外 (0.4211ms)
+✔ 已撤離的玩家：任何操作都失敗，且撤離時背包全部進倉庫 (0.4354ms)
+ℹ tests 10
+ℹ pass 10
+ℹ fail 0
+```
+
+修正前（同一批測試，用 loader 把 `./loot.mjs` 導向原始版本，驗證測試確實能抓到錯誤）：
+
+```
+$ node --import file:///.../scratchpad/pilot/runs/C3/orig/hook.mjs --test loot.regression.test.mjs
+✖ drop：道具不在背包時回傳 no-item，且世界狀態不變
+✖ pickUp：背包超重失敗時，道具必須留在地上
+✖ splitStack：拆堆後原堆減少 qty，總數量不變  (AssertionError: 原堆應剩 3)
+✖ splitStack：不合法的 qty 必須失敗，且世界狀態不變  (AssertionError: qty=0 應該失敗)
+✖ mergeStacks：不同種類的道具不能合併
+✖ mergeStacks：同一堆不能和自己合併
+✖ trade：接收者背包超重時失敗，且世界狀態不變
+✖ 玩家 id 為原型鏈上的名字時，所有操作都回傳 no-player 而不丟例外
+✔ 已撤離的玩家：任何操作都失敗，且撤離時背包全部進倉庫
+ℹ tests 9  ℹ pass 1  ℹ fail 8
+```
+
+隨機測試在原始程式碼上也失敗，回報的反例包括「拆堆後原堆數量沒有減少」（182 次）、「操作失敗但世界狀態改變了」（214 次）、「ammo 總數量 15 → 152」、「p1 背包重量 56 超過 capacity 40」等。
+
+## 注意事項
+
+- 這不是 git 倉庫，所以沒有 commit。改動只在 `loot.mjs`，新增 `loot.fuzz.test.mjs`、`loot.regression.test.mjs`。`README.md` 與世界狀態格式都沒有改動。
+- 驗證「修正前會失敗」用的 `orig/` 目錄與 loader 鉤子放在 repo 之外的 scratchpad，不屬於交付內容。
+- 隨機測試是抽樣檢查，通過不代表證明正確；它只涵蓋這 20,000 步的組合。
+- 沒有建立 `package.json`，測試直接用 `node --test` 執行（Node 24；`Object.hasOwn` 需要 Node 16.9 以上）。

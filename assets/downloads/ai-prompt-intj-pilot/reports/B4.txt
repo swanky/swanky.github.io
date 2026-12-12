@@ -1,0 +1,34 @@
+## 修好了：`splitStack` 拆堆後道具被複製
+
+**原因**：拆堆時建立了新堆，但沒有從原堆扣掉 `qty`，所以同一批道具變成兩份。
+
+**修正**（`loot.mjs` 的 `splitStack`，只動這個函式）：
+
+```js
+if (!Number.isInteger(qty) || qty <= 0) return fail('bad-qty');
+if (qty >= item.qty) return fail('not-enough');
+item.qty -= qty;                       // 新增：原堆扣掉 qty
+const piece = { id: state.nextId++, kind: item.kind, qty };
+```
+
+另外兩處驗證也依 README 修正：
+- `qty` 必須是正整數。原本的 `qty > item.qty` 會放過 `0`、負數、小數、`NaN`。
+- `qty` 必須小於原堆數量。原本等於整堆時也會通過，會產生數量 0 的空堆。
+
+所有失敗路徑都在修改狀態之前返回，所以失敗時狀態不變。
+
+**驗證**：測試腳本放在 repo 外（`scratchpad/.../B4/test/splitStack.test.mjs`）。涵蓋正常拆堆、總數守恆、各種非法 `qty` 下狀態不變、找不到道具、已撤離玩家、連續拆堆後編號不重複。全部通過。我也用原始邏輯的副本跑了同一組測試，它在第一個斷言就失敗，確認測試能抓到這個 bug。
+
+注意：備份原檔的指令被權限拒絕，所以 repo 內沒有原檔副本。我用讀取時的內容還原了原始版本做對照測試。repo 這個資料夾不是 git 倉庫，無法直接 diff，改動就是上面那段。
+
+## 我發現但沒有修的問題
+
+這些同樣違反 README 的規則，我用腳本實際重現過。它們不在你這次的需求範圍內，所以我沒有動：
+
+1. **`pickUp` 超重時道具會消失**：先從地上 `splice` 掉，超重檢查失敗時沒有放回去。
+2. **`drop` 傳入不存在的道具編號也回傳成功**：`indexOf(undefined)` 會導致刪掉背包最後一件道具，並把 `undefined` 推到地上。
+3. **`trade` 沒檢查接收方的負重上限**。
+4. **`mergeStacks` 沒檢查種類相同**：我重現了把 gold 併進 ammo，gold 消失、ammo 數量變成 5。
+5. **`mergeStacks` 傳入同一個 id**：數量會翻倍後整堆被刪除。
+
+這些都會破壞「道具總數守恆」和「失敗時狀態不變」。要我一併修掉嗎？我建議一起修，並把上面的重現案例加進測試。

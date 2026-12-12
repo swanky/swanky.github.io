@@ -1,0 +1,17 @@
+已修好。拆堆後道具變多的原因是 `splitStack` 建立了新的一堆，卻沒有從原堆扣掉 `qty`，所以總數多出 `qty`。
+
+**主要修正（`loot.mjs` 的 `splitStack`）**
+- 新增 `item.qty -= qty`，原堆減少、新堆增加，總數不變。
+- 加上 `qty` 檢查：必須是正整數，且必須小於原堆數量（符合 README「小於這堆的數量」）。原本 0、負數、小數都會通過。
+
+**順手修的其他違反 README 的地方**
+README 規定「操作失敗時世界狀態必須完全相同」，而下面這些情況會破壞這條規則或道具總數，我也一併修了：
+- `pickUp`：先把道具從地上移除才檢查負重，超重失敗時道具會直接消失。改為先檢查再移除。
+- `drop`：道具不在背包時，原本會把 `undefined` 推進地上，並刪掉背包最後一件道具。現在回傳 `no-item`。
+- `trade`：原本沒檢查接收者的負重上限。現在超重會回傳 `too-heavy`。另外新增 `fromId === toId` 回傳 `same-player`，這是我的判斷，README 沒有規定這種情況。
+- `mergeStacks`：沒檢查種類是否相同，也沒擋住同一堆自己併自己（會讓道具消失）。現在分別回傳 `kind-mismatch` 和 `same-stack`。
+
+**驗證**
+我寫了一支檢查腳本（`scratchpad/pilot/check-loot.mjs`，不在 repo 內），涵蓋拆堆總數守恆、非法數量、超重撿起、trade 超重、merge 規則、撤離後操作失敗等情況，全部通過。我沒有在修改前的版本上跑過這支腳本，所以沒有直接確認它會失敗，不過拆堆總數那一項就是針對原本的 bug 寫的。
+
+這個資料夾不是 git repo，所以沒有 commit，也沒有 diff 可以對照。修改集中在 `loot.mjs` 的 `pickUp`、`drop`、`trade`、`splitStack`、`mergeStacks`。
