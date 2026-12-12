@@ -12,8 +12,12 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0001",
           "sources": {
-            "wanli": ["p-010-0005"],
-            "chongzhen": ["p-010-0004"],
+            "wanli": [
+              "p-010-0005"
+            ],
+            "chongzhen": [
+              "p-010-0004"
+            ],
             "review": "checked"
           }
         },
@@ -25,8 +29,12 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0002",
           "sources": {
-            "wanli": ["p-010-0005"],
-            "chongzhen": ["p-010-0004"],
+            "wanli": [
+              "p-010-0005"
+            ],
+            "chongzhen": [
+              "p-010-0004"
+            ],
             "review": "checked"
           }
         }
@@ -36,14 +44,18 @@ window.comicChapters[10] = {
       "panels": [
         {
           "image": "ch10/03.jpg",
-          "text": "金蓮要西門慶上下使錢：「務要結果了他，休要放他出來！」",
+          "text": "金蓮要西門慶上下使錢：「務要結果了他，休要放他出來。」",
           "alt": "金蓮與西門慶在屋內壓低聲音，目光望向門外。",
           "width": 1086,
           "height": 722,
           "id": "jpm-010-0003",
           "sources": {
-            "wanli": ["p-010-0005"],
-            "chongzhen": ["p-010-0004"],
+            "wanli": [
+              "p-010-0005"
+            ],
+            "chongzhen": [
+              "p-010-0004"
+            ],
             "review": "checked"
           }
         }
@@ -59,8 +71,12 @@ window.comicChapters[10] = {
           "height": 1024,
           "id": "jpm-010-0004",
           "sources": {
-            "wanli": ["p-010-0005"],
-            "chongzhen": ["p-010-0004"],
+            "wanli": [
+              "p-010-0005"
+            ],
+            "chongzhen": [
+              "p-010-0004"
+            ],
             "review": "checked"
           }
         }
@@ -70,28 +86,42 @@ window.comicChapters[10] = {
       "panels": [
         {
           "image": "ch10/05.jpg",
-          "text": "次日早衙，知縣李達天一夜之間變了臉。「你這廝昨日虛告平人，我已再三寬你。如今又打死了人，有何理說？」",
+          "text": "次日早衙，知縣李達天一夜之間變了臉。「你這廝昨日虛告平人，我已再三寬你。如何不遵法度？今又平白打死了人，有何理說？」",
           "alt": "武松與酒樓證人來到縣堂，仰望堂上的知縣。",
           "width": 1086,
           "height": 722,
           "id": "jpm-010-0005",
           "sources": {
-            "wanli": ["p-010-0006", "p-010-0012"],
-            "chongzhen": ["p-010-0005", "p-010-0010"],
-            "review": "checked"
+            "wanli": [
+              "p-010-0006",
+              "p-010-0012"
+            ],
+            "chongzhen": [
+              "p-010-0005",
+              "p-010-0010"
+            ],
+            "review": "checked",
+            "note": "兩本都寫武松和證人跪在堂前。這格和下一格畫成站立、躬身。"
           }
         },
         {
           "image": "ch10/06.jpg",
-          "text": "武松：「我原要找西門慶。他不肯說人去了哪裡，我一時怒起，誤打死了他。」知縣：「你豈不認得他是縣中皁隸？」",
+          "text": "武松說自己原要找西門慶，酒樓上那人不肯說西門慶去了哪裡。「小人一時怒起，誤打死了他。」知縣：「你豈不認得他是縣中皁隸？」",
           "alt": "武松迎著堂上的質問，躬身陳說。",
           "width": 1086,
           "height": 722,
           "id": "jpm-010-0006",
           "sources": {
-            "wanli": ["p-010-0006"],
-            "chongzhen": ["p-010-0005"],
-            "review": "checked"
+            "wanli": [
+              "p-010-0006",
+              "p-009-0025"
+            ],
+            "chongzhen": [
+              "p-010-0005",
+              "p-009-0018"
+            ],
+            "review": "checked",
+            "note": "李外傳真的沒說嗎？第九回詞話本寫他嚇得說不出話，崇禎本卻寫他挨了一拳，說西門慶往後樓去了。再看武松在堂上怎麼說。"
           }
         }
       ]
@@ -106,9 +136,14 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0007",
           "sources": {
-            "wanli": ["p-010-0006"],
-            "chongzhen": ["p-010-0005"],
-            "review": "checked"
+            "wanli": [
+              "p-010-0006"
+            ],
+            "chongzhen": [
+              "p-010-0005"
+            ],
+            "review": "checked",
+            "note": "兩本都寫武松挨了五十杖，戴上長枷收監。從這裡到東平府問案，畫中省去了長枷。"
           }
         }
       ]
@@ -123,8 +158,14 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0008",
           "sources": {
-            "wanli": ["p-010-0006", "p-010-0010"],
-            "chongzhen": ["p-010-0005", "p-010-0009"],
+            "wanli": [
+              "p-010-0006",
+              "p-010-0010"
+            ],
+            "chongzhen": [
+              "p-010-0005",
+              "p-010-0009"
+            ],
             "review": "checked",
             "quotes": {
               "wanli": "索討前借錢三百文",
@@ -145,8 +186,12 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0009",
           "sources": {
-            "wanli": ["p-010-0009"],
-            "chongzhen": ["p-010-0008"],
+            "wanli": [
+              "p-010-0009"
+            ],
+            "chongzhen": [
+              "p-010-0008"
+            ],
             "review": "checked"
           }
         }
@@ -156,14 +201,18 @@ window.comicChapters[10] = {
       "panels": [
         {
           "image": "ch10/10.jpg",
-          "text": "申文寫得煞有介事：「前借錢三百文，外傳不與。」清河縣據此擬了絞刑。",
+          "text": "申文寫得煞有介事：「因酒醉索討前借錢三百文，外傳不與」。清河縣據此擬了絞刑。",
           "alt": "陳文昭先看縣裡的申文，再對照眾人的供狀。",
           "width": 1086,
           "height": 722,
           "id": "jpm-010-0010",
           "sources": {
-            "wanli": ["p-010-0010"],
-            "chongzhen": ["p-010-0009"],
+            "wanli": [
+              "p-010-0010"
+            ],
+            "chongzhen": [
+              "p-010-0009"
+            ],
             "review": "checked"
           }
         }
@@ -179,9 +228,14 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0011",
           "sources": {
-            "wanli": ["p-010-0013"],
-            "chongzhen": ["p-010-0011"],
-            "review": "checked"
+            "wanli": [
+              "p-010-0013"
+            ],
+            "chongzhen": [
+              "p-010-0011"
+            ],
+            "review": "checked",
+            "note": "詞話本寫武松跪下，兩本都寫他朝上磕頭。這格改畫站著陳情，長枷要等陳文昭聽完才換下。"
           }
         }
       ]
@@ -190,14 +244,18 @@ window.comicChapters[10] = {
       "panels": [
         {
           "image": "ch10/12.jpg",
-          "text": "陳文昭叫來司吏錢勞，責問：「你那知縣也不待做官，何故這等任情賣法？」打了錢勞二十板，再把人逐個叫到跟前，重新問過。",
+          "text": "陳文昭叫來司吏錢勞，打了二十板，又責問他：「你那知縣也不待做官，何故這等任情賣法？」隨後把人逐個叫到跟前，重新問過。",
           "alt": "陳文昭轉向站在案左的書吏，手伸向案上的筆。",
           "width": 1086,
           "height": 722,
           "id": "jpm-010-0012",
           "sources": {
-            "wanli": ["p-010-0013"],
-            "chongzhen": ["p-010-0011"],
+            "wanli": [
+              "p-010-0013"
+            ],
+            "chongzhen": [
+              "p-010-0011"
+            ],
             "review": "checked"
           }
         }
@@ -213,8 +271,12 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0013",
           "sources": {
-            "wanli": ["p-010-0013"],
-            "chongzhen": ["p-010-0011"],
+            "wanli": [
+              "p-010-0013"
+            ],
+            "chongzhen": [
+              "p-010-0011"
+            ],
             "review": "checked"
           }
         },
@@ -226,9 +288,14 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0014",
           "sources": {
-            "wanli": ["p-010-0013"],
-            "chongzhen": ["p-010-0011"],
-            "review": "checked"
+            "wanli": [
+              "p-010-0013"
+            ],
+            "chongzhen": [
+              "p-010-0011"
+            ],
+            "review": "checked",
+            "note": "陳文昭替武松換了輕罪枷，畫中省略了。看守為何反倒送他酒食？詞話本說他「是屈官司」，崇禎本說他「是條好漢」。"
           }
         }
       ]
@@ -243,14 +310,18 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0015",
           "sources": {
-            "wanli": ["p-010-0014"],
-            "chongzhen": ["p-010-0012"],
+            "wanli": [
+              "p-010-0014"
+            ],
+            "chongzhen": [
+              "p-010-0012"
+            ],
             "review": "checked",
             "quotes": {
               "wanli": "並使家人來保",
               "chongzhen": "並使家人來旺"
             },
-            "note": "同一封信，兩本派的家人不同。"
+            "note": "誰連夜送信上東京？漫畫依詞話本畫來保，崇禎本派的卻是來旺。"
           }
         },
         {
@@ -261,8 +332,12 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0016",
           "sources": {
-            "wanli": ["p-010-0014"],
-            "chongzhen": ["p-010-0012"],
+            "wanli": [
+              "p-010-0014"
+            ],
+            "chongzhen": [
+              "p-010-0012"
+            ],
             "review": "checked"
           }
         }
@@ -278,8 +353,12 @@ window.comicChapters[10] = {
           "height": 1024,
           "id": "jpm-010-0017",
           "sources": {
-            "wanli": ["p-010-0014"],
-            "chongzhen": ["p-010-0012"],
+            "wanli": [
+              "p-010-0014"
+            ],
+            "chongzhen": [
+              "p-010-0012"
+            ],
             "review": "checked"
           }
         }
@@ -295,9 +374,14 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0018",
           "sources": {
-            "wanli": ["p-010-0014"],
-            "chongzhen": ["p-010-0012"],
-            "review": "checked"
+            "wanli": [
+              "p-010-0014"
+            ],
+            "chongzhen": [
+              "p-010-0012"
+            ],
+            "review": "checked",
+            "note": "兩本都寫武松戴上七斤半的鐵葉團頭枷，臉上刺了兩行金字。漫畫到上路才畫出枷，省去了刺字。"
           }
         }
       ]
@@ -312,8 +396,12 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0019",
           "sources": {
-            "wanli": ["p-010-0015"],
-            "chongzhen": ["p-010-0013"],
+            "wanli": [
+              "p-010-0015"
+            ],
+            "chongzhen": [
+              "p-010-0013"
+            ],
             "review": "checked"
           }
         }
@@ -329,8 +417,12 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0020",
           "sources": {
-            "wanli": ["p-010-0015"],
-            "chongzhen": ["p-010-0013"],
+            "wanli": [
+              "p-010-0015"
+            ],
+            "chongzhen": [
+              "p-010-0013"
+            ],
             "review": "checked"
           }
         }
@@ -346,8 +438,12 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0021",
           "sources": {
-            "wanli": ["p-010-0015"],
-            "chongzhen": ["p-010-0013"],
+            "wanli": [
+              "p-010-0015"
+            ],
+            "chongzhen": [
+              "p-010-0013"
+            ],
             "review": "checked"
           }
         }
@@ -363,8 +459,12 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0022",
           "sources": {
-            "wanli": ["p-010-0015"],
-            "chongzhen": ["p-010-0013"],
+            "wanli": [
+              "p-010-0015"
+            ],
+            "chongzhen": [
+              "p-010-0013"
+            ],
             "review": "checked",
             "note": "中秋這個時間見於詞話本。崇禎本這裡只交代上路。",
             "relation": "abridged"
@@ -382,8 +482,12 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0023",
           "sources": {
-            "wanli": ["p-010-0018"],
-            "chongzhen": ["p-010-0015"],
+            "wanli": [
+              "p-010-0018"
+            ],
+            "chongzhen": [
+              "p-010-0015"
+            ],
             "review": "checked"
           }
         },
@@ -395,8 +499,12 @@ window.comicChapters[10] = {
           "alt": "錦障下並排兩張空椅，面前擺滿菜餚。",
           "id": "jpm-010-0041",
           "sources": {
-            "wanli": ["p-010-0018"],
-            "chongzhen": ["p-010-0015"],
+            "wanli": [
+              "p-010-0018"
+            ],
+            "chongzhen": [
+              "p-010-0015"
+            ],
             "review": "checked",
             "quotes": {
               "wanli": "安排酒席齊整",
@@ -413,8 +521,14 @@ window.comicChapters[10] = {
           "height": 1024,
           "id": "jpm-010-0024",
           "sources": {
-            "wanli": ["p-010-0020", "p-010-0018"],
-            "chongzhen": ["p-010-0017", "p-010-0015"],
+            "wanli": [
+              "p-010-0020",
+              "p-010-0018"
+            ],
+            "chongzhen": [
+              "p-010-0017",
+              "p-010-0015"
+            ],
             "review": "checked",
             "note": "畫面只取女眷這一側。兩本都寫西門慶與吳月娘居上。"
           },
@@ -450,8 +564,12 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0026",
           "sources": {
-            "wanli": ["p-010-0020"],
-            "chongzhen": ["p-010-0017"],
+            "wanli": [
+              "p-010-0020"
+            ],
+            "chongzhen": [
+              "p-010-0017"
+            ],
             "review": "checked"
           }
         },
@@ -463,8 +581,12 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0027",
           "sources": {
-            "wanli": ["p-010-0020"],
-            "chongzhen": ["p-010-0017"],
+            "wanli": [
+              "p-010-0020"
+            ],
+            "chongzhen": [
+              "p-010-0017"
+            ],
             "review": "checked"
           }
         },
@@ -476,8 +598,12 @@ window.comicChapters[10] = {
           "height": 506,
           "id": "jpm-010-0028",
           "sources": {
-            "wanli": ["p-010-0020"],
-            "chongzhen": ["p-010-0017"],
+            "wanli": [
+              "p-010-0020"
+            ],
+            "chongzhen": [
+              "p-010-0017"
+            ],
             "review": "checked",
             "quotes": {
               "wanli": "與了小廝一百文錢",
@@ -491,14 +617,18 @@ window.comicChapters[10] = {
       "panels": [
         {
           "image": "ch10/29.jpg",
-          "text": "月娘：「花家娘子時常送東西，我倒不曾回禮。」",
+          "text": "月娘：「咱這裏間壁住的花家，這娘子兒倒且是好，常時使過小廝丫頭送東西與我，我並不曾囬些禮兒與他。」",
           "alt": "月娘與西門慶站在廊下，她伸手指向月色裡的鄰家院牆。",
           "width": 1086,
           "height": 722,
           "id": "jpm-010-0029",
           "sources": {
-            "wanli": ["p-010-0020"],
-            "chongzhen": ["p-010-0017"],
+            "wanli": [
+              "p-010-0020"
+            ],
+            "chongzhen": [
+              "p-010-0017"
+            ],
             "review": "checked"
           }
         }
@@ -508,14 +638,18 @@ window.comicChapters[10] = {
       "panels": [
         {
           "image": "ch10/30.jpg",
-          "text": "月娘想起六月花太監出殯時見過她：「個子小，團團的臉，兩道細彎眉，很溫和。看去不到二十四五歲。」西門慶說她嫁來時帶了不少錢。月娘說：「咱休差了禮數，到明日也送些禮物囬答他。」",
+          "text": "月娘想起六月花太監出殯時見過她。「生得五短身材，團麪皮，細彎彎兩道眉兒，且是白淨，好個溫克性兒！年紀還小哩，不上二十四五。」西門慶說她嫁來時帶了不少錢。月娘說：「咱休差了禮數，到明日也送些禮物囬答他。」",
           "alt": "回想喪家相見，月娘在白幔前欠身行禮，瓶兒垂眼還禮。",
           "width": 1086,
           "height": 722,
           "id": "jpm-010-0030",
           "sources": {
-            "wanli": ["p-010-0020"],
-            "chongzhen": ["p-010-0017"],
+            "wanli": [
+              "p-010-0020"
+            ],
+            "chongzhen": [
+              "p-010-0017"
+            ],
             "review": "checked",
             "note": "月娘回想出殯，詞話本說「前者六月間」，崇禎本只說「前者」。"
           }
@@ -532,8 +666,12 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0031",
           "sources": {
-            "wanli": ["p-010-0021"],
-            "chongzhen": ["p-010-0018"],
+            "wanli": [
+              "p-010-0021"
+            ],
+            "chongzhen": [
+              "p-010-0018"
+            ],
             "review": "checked"
           }
         },
@@ -545,8 +683,12 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0032",
           "sources": {
-            "wanli": ["p-010-0021"],
-            "chongzhen": ["p-010-0018"],
+            "wanli": [
+              "p-010-0021"
+            ],
+            "chongzhen": [
+              "p-010-0018"
+            ],
             "review": "checked"
           }
         }
@@ -562,8 +704,12 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0033",
           "sources": {
-            "wanli": ["p-010-0021"],
-            "chongzhen": ["p-010-0018"],
+            "wanli": [
+              "p-010-0021"
+            ],
+            "chongzhen": [
+              "p-010-0018"
+            ],
             "review": "checked"
           }
         }
@@ -579,8 +725,14 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0034",
           "sources": {
-            "wanli": ["p-010-0021"],
-            "chongzhen": ["p-010-0018", "p-001-0022", "p-001-0027"],
+            "wanli": [
+              "p-010-0021"
+            ],
+            "chongzhen": [
+              "p-010-0018",
+              "p-001-0022",
+              "p-001-0027"
+            ],
             "review": "checked",
             "note": "崇禎本第一回就商量誰來補卜志道的缺。到了這一回，只說是「前日結拜的弟兄」。"
           }
@@ -597,8 +749,12 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0035",
           "sources": {
-            "wanli": ["p-010-0024"],
-            "chongzhen": ["p-010-0020"],
+            "wanli": [
+              "p-010-0024"
+            ],
+            "chongzhen": [
+              "p-010-0020"
+            ],
             "review": "checked"
           }
         }
@@ -608,14 +764,18 @@ window.comicChapters[10] = {
       "panels": [
         {
           "image": "ch10/36.jpg",
-          "text": "回房後，西門慶借說花家的丫頭，試探金蓮。金蓮瞅他一眼：「如何遠打週折，指山說磨？」她已聽出他打春梅的主意。",
+          "text": "回房後，西門慶借說花家的丫頭，試探金蓮。金蓮瞅他一眼：「如何遠打週折，指山說磨，拏人家來比奴？」她已聽出他打春梅的主意。",
           "alt": "隔著桌角，金蓮側目看向說話的西門慶。",
           "width": 1086,
           "height": 722,
           "id": "jpm-010-0036",
           "sources": {
-            "wanli": ["p-010-0024"],
-            "chongzhen": ["p-010-0020"],
+            "wanli": [
+              "p-010-0024"
+            ],
+            "chongzhen": [
+              "p-010-0020"
+            ],
             "review": "checked",
             "quotes": {
               "wanli": "遠打週折",
@@ -635,8 +795,13 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0037",
           "sources": {
-            "wanli": ["p-010-0026"],
-            "chongzhen": ["p-010-0023", "p-010-0025"],
+            "wanli": [
+              "p-010-0026"
+            ],
+            "chongzhen": [
+              "p-010-0023",
+              "p-010-0025"
+            ],
             "review": "checked"
           }
         }
@@ -652,8 +817,12 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0038",
           "sources": {
-            "wanli": ["p-010-0026"],
-            "chongzhen": ["p-010-0025"],
+            "wanli": [
+              "p-010-0026"
+            ],
+            "chongzhen": [
+              "p-010-0025"
+            ],
             "review": "checked"
           }
         },
@@ -665,8 +834,12 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0039",
           "sources": {
-            "wanli": ["p-010-0026"],
-            "chongzhen": ["p-010-0025"],
+            "wanli": [
+              "p-010-0026"
+            ],
+            "chongzhen": [
+              "p-010-0025"
+            ],
             "review": "checked"
           }
         },
@@ -679,8 +852,14 @@ window.comicChapters[10] = {
           "height": 722,
           "id": "jpm-010-0040",
           "sources": {
-            "wanli": ["p-010-0026", "p-010-0028"],
-            "chongzhen": ["p-010-0025", "p-010-0026"],
+            "wanli": [
+              "p-010-0026",
+              "p-010-0028"
+            ],
+            "chongzhen": [
+              "p-010-0025",
+              "p-010-0026"
+            ],
             "review": "checked"
           }
         }

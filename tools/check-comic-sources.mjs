@@ -17,7 +17,8 @@ export function audit(write=false) {
     assert.equal(book.pages.length,pages);
     const frames=book.pages.flatMap(page=>page.panels);
     assert.equal(frames.length,panels);
-    for(const {id,sources} of frames) {
+    for(const {id,sources,text} of frames) {
+      const linked=[];
       assert.match(id,/^jpm-\d{3}-\d{4}$/);
       assert.ok(!ids.has(id),id);
       ids.add(id);
@@ -58,11 +59,15 @@ export function audit(write=false) {
           edges++;
           return t;
         });
+        linked.push(...passages);
         const lead=sources.lead?.[edition];
         if(lead!==undefined)assert.ok(typeof lead==='string'&&lead.trim()&&quote&&passages.some(t=>
           t.includes(lead)&&t.indexOf(lead)+lead.length<=t.indexOf(quote)),id+' '+edition+' 前引需與標句同段且在前');
         if(quote)assert.ok(passages.some(t=>t.includes(quote)),id+' '+quote);
       }
+      // A short line can span punctuation but must occur in a single linked paragraph.
+      for(const [,line] of text.matchAll(/「([^「」]+)」/gu))
+        assert.ok(linked.some(t=>t.includes(line)),id+' 引文未見於本格兩版段落「'+line+'」');
     }
   }
   for(const [path,data] of [['_data/jinpingmei_comic_routes.json',routes],['tests/jinpingmei-comic-texts.json',fingerprints]]) {

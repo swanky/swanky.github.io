@@ -12,8 +12,12 @@ window.comicChapters[22] = {
           "height": 941,
           "id": "jpm-022-0001",
           "sources": {
-            "wanli": ["p-022-0005"],
-            "chongzhen": ["p-022-0003"],
+            "wanli": [
+              "p-022-0005"
+            ],
+            "chongzhen": [
+              "p-022-0003"
+            ],
             "review": "checked"
           }
         }
@@ -29,8 +33,14 @@ window.comicChapters[22] = {
           "height": 724,
           "id": "jpm-022-0002",
           "sources": {
-            "wanli": ["p-022-0006", "p-022-0008"],
-            "chongzhen": ["p-022-0003", "p-022-0007"],
+            "wanli": [
+              "p-022-0006",
+              "p-022-0008"
+            ],
+            "chongzhen": [
+              "p-022-0003",
+              "p-022-0007"
+            ],
             "review": "checked"
           }
         },
@@ -42,8 +52,12 @@ window.comicChapters[22] = {
           "height": 887,
           "id": "jpm-022-0003",
           "sources": {
-            "wanli": ["p-022-0006"],
-            "chongzhen": ["p-022-0003"],
+            "wanli": [
+              "p-022-0006"
+            ],
+            "chongzhen": [
+              "p-022-0003"
+            ],
             "review": "checked"
           }
         }
@@ -156,8 +170,12 @@ window.comicChapters[22] = {
           "height": 504,
           "id": "jpm-022-0006",
           "sources": {
-            "wanli": ["p-022-0008"],
-            "chongzhen": ["p-022-0007"],
+            "wanli": [
+              "p-022-0008"
+            ],
+            "chongzhen": [
+              "p-022-0007"
+            ],
             "review": "checked"
           }
         }
@@ -173,8 +191,12 @@ window.comicChapters[22] = {
           "height": 506,
           "id": "jpm-022-0007",
           "sources": {
-            "wanli": ["p-022-0008"],
-            "chongzhen": ["p-022-0007"],
+            "wanli": [
+              "p-022-0008"
+            ],
+            "chongzhen": [
+              "p-022-0007"
+            ],
             "review": "checked",
             "note": "詞話本裡西門慶先問是誰，崇禎本裡他開口就猜是蕙蓮。"
           }
@@ -187,8 +209,12 @@ window.comicChapters[22] = {
           "height": 506,
           "id": "jpm-022-0008",
           "sources": {
-            "wanli": ["p-022-0008"],
-            "chongzhen": ["p-022-0007"],
+            "wanli": [
+              "p-022-0008"
+            ],
+            "chongzhen": [
+              "p-022-0007"
+            ],
             "review": "checked"
           }
         }
@@ -204,8 +230,12 @@ window.comicChapters[22] = {
           "height": 1024,
           "id": "jpm-022-0009",
           "sources": {
-            "wanli": ["p-022-0009"],
-            "chongzhen": ["p-022-0008"],
+            "wanli": [
+              "p-022-0009"
+            ],
+            "chongzhen": [
+              "p-022-0008"
+            ],
             "review": "checked",
             "note": "詞話本說賀壽，崇禎本只說吃酒。"
           }
@@ -222,8 +252,12 @@ window.comicChapters[22] = {
           "height": 504,
           "id": "jpm-022-0010",
           "sources": {
-            "wanli": ["p-022-0009"],
-            "chongzhen": ["p-022-0008"],
+            "wanli": [
+              "p-022-0009"
+            ],
+            "chongzhen": [
+              "p-022-0008"
+            ],
             "review": "checked"
           }
         }
@@ -239,8 +273,12 @@ window.comicChapters[22] = {
           "height": 505,
           "id": "jpm-022-0011",
           "sources": {
-            "wanli": ["p-022-0009"],
-            "chongzhen": ["p-022-0008"],
+            "wanli": [
+              "p-022-0009"
+            ],
+            "chongzhen": [
+              "p-022-0008"
+            ],
             "review": "checked"
           }
         },
@@ -252,8 +290,12 @@ window.comicChapters[22] = {
           "height": 506,
           "id": "jpm-022-0012",
           "sources": {
-            "wanli": ["p-022-0009"],
-            "chongzhen": ["p-022-0008"],
+            "wanli": [
+              "p-022-0009"
+            ],
+            "chongzhen": [
+              "p-022-0008"
+            ],
             "review": "checked"
           }
         }
@@ -269,8 +311,12 @@ window.comicChapters[22] = {
           "height": 504,
           "id": "jpm-022-0013",
           "sources": {
-            "wanli": ["p-022-0010"],
-            "chongzhen": ["p-022-0010"],
+            "wanli": [
+              "p-022-0010"
+            ],
+            "chongzhen": [
+              "p-022-0010"
+            ],
             "review": "checked"
           }
         },
@@ -282,9 +328,14 @@ window.comicChapters[22] = {
           "height": 504,
           "id": "jpm-022-0014",
           "sources": {
-            "wanli": ["p-022-0010"],
-            "chongzhen": ["p-022-0010"],
-            "review": "checked"
+            "wanli": [
+              "p-022-0010"
+            ],
+            "chongzhen": [
+              "p-022-0010"
+            ],
+            "review": "checked",
+            "note": "院裡的花木是畫面補景。要辨時節，得看前後幾日書裡提到的節令。"
           }
         }
       ]
@@ -299,8 +350,12 @@ window.comicChapters[22] = {
           "height": 506,
           "id": "jpm-022-0015",
           "sources": {
-            "wanli": ["p-022-0010"],
-            "chongzhen": ["p-022-0010"],
+            "wanli": [
+              "p-022-0010"
+            ],
+            "chongzhen": [
+              "p-022-0010"
+            ],
             "review": "checked"
           }
         }
@@ -309,17 +364,21 @@ window.comicChapters[22] = {
     {
       "panels": [
         {
-          "image": "ch22/16.jpg",
+          "image": "ch22/insert-revision-16.jpg",
           "text": "金蓮一路找到藏春塢。蕙蓮紅著臉從山洞出來，說自己來找畫童，說完便走。\n蕙蓮：「我來叫畫童兒來。」",
-          "alt": "紅襖紫裙的蕙蓮快步從假山旁走過，和金蓮擦身。",
-          "width": 760,
-          "height": 506,
+          "alt": "蕙蓮從假山旁匆匆走出，雙手還在整衣帶，金蓮回過頭來。",
+          "width": 1536,
+          "height": 1024,
           "id": "jpm-022-0016",
           "sources": {
-            "wanli": ["p-022-0010"],
-            "chongzhen": ["p-022-0010"],
+            "wanli": [
+              "p-022-0010"
+            ],
+            "chongzhen": [
+              "p-022-0010"
+            ],
             "review": "checked",
-            "note": "畫裡的紅襖紫裙沿用前一天的衣色。這一段只寫蕙蓮繫裙、臉紅，沒說當天穿什麼顏色。"
+            "note": "原文寫她繫裙、臉紅，沒有交代這一天的衣色。畫裡的褐紅色是為了辨認人物。"
           }
         }
       ]
@@ -334,8 +393,12 @@ window.comicChapters[22] = {
           "height": 504,
           "id": "jpm-022-0017",
           "sources": {
-            "wanli": ["p-022-0010"],
-            "chongzhen": ["p-022-0010"],
+            "wanli": [
+              "p-022-0010"
+            ],
+            "chongzhen": [
+              "p-022-0010"
+            ],
             "review": "checked"
           }
         },
@@ -347,8 +410,12 @@ window.comicChapters[22] = {
           "height": 504,
           "id": "jpm-022-0018",
           "sources": {
-            "wanli": ["p-022-0010"],
-            "chongzhen": ["p-022-0011"],
+            "wanli": [
+              "p-022-0010"
+            ],
+            "chongzhen": [
+              "p-022-0011"
+            ],
             "review": "checked"
           }
         }
@@ -364,8 +431,12 @@ window.comicChapters[22] = {
           "height": 506,
           "id": "jpm-022-0019",
           "sources": {
-            "wanli": ["p-022-0011"],
-            "chongzhen": ["p-022-0011"],
+            "wanli": [
+              "p-022-0011"
+            ],
+            "chongzhen": [
+              "p-022-0011"
+            ],
             "review": "checked"
           }
         }
@@ -381,8 +452,12 @@ window.comicChapters[22] = {
           "height": 506,
           "id": "jpm-022-0020",
           "sources": {
-            "wanli": ["p-022-0011"],
-            "chongzhen": ["p-022-0011"],
+            "wanli": [
+              "p-022-0011"
+            ],
+            "chongzhen": [
+              "p-022-0011"
+            ],
             "review": "checked"
           }
         }
@@ -398,8 +473,12 @@ window.comicChapters[22] = {
           "height": 504,
           "id": "jpm-022-0021",
           "sources": {
-            "wanli": ["p-022-0014"],
-            "chongzhen": ["p-022-0012"],
+            "wanli": [
+              "p-022-0014"
+            ],
+            "chongzhen": [
+              "p-022-0012"
+            ],
             "review": "checked"
           }
         }
@@ -415,8 +494,12 @@ window.comicChapters[22] = {
           "height": 1024,
           "id": "jpm-022-0022",
           "sources": {
-            "wanli": ["p-022-0014"],
-            "chongzhen": ["p-022-0012"],
+            "wanli": [
+              "p-022-0014"
+            ],
+            "chongzhen": [
+              "p-022-0012"
+            ],
             "review": "checked",
             "note": "詞話本作陳經濟、應寶，崇禎本作陳敬濟、應保。"
           }
@@ -433,8 +516,12 @@ window.comicChapters[22] = {
           "height": 506,
           "id": "jpm-022-0023",
           "sources": {
-            "wanli": ["p-022-0014"],
-            "chongzhen": ["p-022-0012"],
+            "wanli": [
+              "p-022-0014"
+            ],
+            "chongzhen": [
+              "p-022-0012"
+            ],
             "review": "checked"
           }
         },
@@ -446,8 +533,12 @@ window.comicChapters[22] = {
           "height": 505,
           "id": "jpm-022-0024",
           "sources": {
-            "wanli": ["p-022-0014"],
-            "chongzhen": ["p-022-0012"],
+            "wanli": [
+              "p-022-0014"
+            ],
+            "chongzhen": [
+              "p-022-0012"
+            ],
             "review": "checked"
           }
         }
@@ -463,8 +554,12 @@ window.comicChapters[22] = {
           "height": 504,
           "id": "jpm-022-0025",
           "sources": {
-            "wanli": ["p-022-0014"],
-            "chongzhen": ["p-022-0012"],
+            "wanli": [
+              "p-022-0014"
+            ],
+            "chongzhen": [
+              "p-022-0012"
+            ],
             "review": "checked"
           }
         }
@@ -480,8 +575,12 @@ window.comicChapters[22] = {
           "height": 504,
           "id": "jpm-022-0026",
           "sources": {
-            "wanli": ["p-022-0014"],
-            "chongzhen": ["p-022-0012"],
+            "wanli": [
+              "p-022-0014"
+            ],
+            "chongzhen": [
+              "p-022-0012"
+            ],
             "review": "checked",
             "note": "這桌吃些什麼，詞話本才一一列出來。"
           }
@@ -494,8 +593,12 @@ window.comicChapters[22] = {
           "height": 506,
           "id": "jpm-022-0027",
           "sources": {
-            "wanli": ["p-022-0014"],
-            "chongzhen": ["p-022-0012"],
+            "wanli": [
+              "p-022-0014"
+            ],
+            "chongzhen": [
+              "p-022-0012"
+            ],
             "review": "checked"
           }
         }
@@ -511,8 +614,12 @@ window.comicChapters[22] = {
           "height": 506,
           "id": "jpm-022-0028",
           "sources": {
-            "wanli": ["p-022-0014"],
-            "chongzhen": ["p-022-0012"],
+            "wanli": [
+              "p-022-0014"
+            ],
+            "chongzhen": [
+              "p-022-0012"
+            ],
             "review": "checked"
           }
         }
@@ -528,8 +635,12 @@ window.comicChapters[22] = {
           "height": 506,
           "id": "jpm-022-0029",
           "sources": {
-            "wanli": ["p-022-0015"],
-            "chongzhen": ["p-022-0013"],
+            "wanli": [
+              "p-022-0015"
+            ],
+            "chongzhen": [
+              "p-022-0013"
+            ],
             "review": "checked"
           }
         }
@@ -545,8 +656,14 @@ window.comicChapters[22] = {
           "height": 506,
           "id": "jpm-022-0030",
           "sources": {
-            "wanli": ["p-022-0015", "p-022-0016"],
-            "chongzhen": ["p-022-0013", "p-022-0015"],
+            "wanli": [
+              "p-022-0015",
+              "p-022-0016"
+            ],
+            "chongzhen": [
+              "p-022-0013",
+              "p-022-0015"
+            ],
             "review": "checked",
             "note": "敘述者說「略按重了些」，春梅自己怎麼說？往下讀她的「盡力」兩字。"
           }
@@ -563,8 +680,12 @@ window.comicChapters[22] = {
           "height": 504,
           "id": "jpm-022-0031",
           "sources": {
-            "wanli": ["p-022-0015"],
-            "chongzhen": ["p-022-0013"],
+            "wanli": [
+              "p-022-0015"
+            ],
+            "chongzhen": [
+              "p-022-0013"
+            ],
             "review": "checked"
           }
         },
@@ -576,8 +697,14 @@ window.comicChapters[22] = {
           "height": 504,
           "id": "jpm-022-0032",
           "sources": {
-            "wanli": ["p-022-0015", "p-022-0016"],
-            "chongzhen": ["p-022-0013", "p-022-0015"],
+            "wanli": [
+              "p-022-0015",
+              "p-022-0016"
+            ],
+            "chongzhen": [
+              "p-022-0013",
+              "p-022-0015"
+            ],
             "review": "checked"
           }
         }
@@ -593,8 +720,12 @@ window.comicChapters[22] = {
           "height": 504,
           "id": "jpm-022-0033",
           "sources": {
-            "wanli": ["p-022-0016"],
-            "chongzhen": ["p-022-0015"],
+            "wanli": [
+              "p-022-0016"
+            ],
+            "chongzhen": [
+              "p-022-0015"
+            ],
             "review": "checked"
           }
         }
@@ -610,8 +741,12 @@ window.comicChapters[22] = {
           "height": 504,
           "id": "jpm-022-0034",
           "sources": {
-            "wanli": ["p-022-0016"],
-            "chongzhen": ["p-022-0015"],
+            "wanli": [
+              "p-022-0016"
+            ],
+            "chongzhen": [
+              "p-022-0015"
+            ],
             "review": "checked"
           }
         }
@@ -627,8 +762,12 @@ window.comicChapters[22] = {
           "height": 506,
           "id": "jpm-022-0035",
           "sources": {
-            "wanli": ["p-022-0016"],
-            "chongzhen": ["p-022-0015"],
+            "wanli": [
+              "p-022-0016"
+            ],
+            "chongzhen": [
+              "p-022-0015"
+            ],
             "review": "checked"
           }
         }
@@ -644,8 +783,12 @@ window.comicChapters[22] = {
           "height": 506,
           "id": "jpm-022-0036",
           "sources": {
-            "wanli": ["p-022-0017"],
-            "chongzhen": ["p-022-0015"],
+            "wanli": [
+              "p-022-0017"
+            ],
+            "chongzhen": [
+              "p-022-0015"
+            ],
             "review": "checked"
           }
         }

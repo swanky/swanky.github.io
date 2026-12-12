@@ -5,39 +5,45 @@ description: 從《金瓶梅詞話》前三回的漫畫認識武松、武大、�
 permalink: /jinpingmei/comic/cast/
 cast:
   - name: 武松
-    image: ch1/08
-    alt: 濃眉男子束髮，穿深色長袍在街邊酒肆舉起酒碗。
+    portrait: wusong
+    chapter: 1
+    alt: 束髮青年端著酒碗，濃眉下的雙眼望向窗外。
     detail: 濃眉、寬肩，頭髮束在頭頂。在景陽岡下，他端起酒碗，偏要獨自上山。
     label: 看武松上岡前喝酒
     place: ch1-p6
   - name: 武大
-    image: ch1/21
-    alt: 戴深色布帽的男子挑著兩籃炊餅走過街市。
+    portrait: wuda
+    chapter: 1
+    alt: 戴褐色布帽的男子扶著肩上的扁擔，側頭望向街口。
     detail: 戴布帽、穿褐色短衣，肩上的扁擔挑著兩籃炊餅。他是武松的哥哥。
     label: 看武大挑餅出門
     place: ch1-p14
   - name: 西門慶
-    image: ch3/04
-    alt: 穿深青袍的男子手執摺扇，揚起另一隻手。
-    detail: 黑帽下眉眼細長，嘴上蓄鬚。他帶著摺扇到茶坊，請王婆設法讓他再見潘金蓮。
+    portrait: ximen
+    chapter: 3
+    alt: 戴黑帽的男子嘴上蓄鬚，手持摺扇，嘴角微揚。
+    detail: 黑帽下眉眼細長，嘴上蓄鬚。他到茶坊，請王婆設法讓他再見潘金蓮。
     label: 看西門慶與王婆談條件
     place: ch3-p3
   - name: 潘金蓮
-    image: ch3/18
-    alt: 畫面右側的年輕女子髮髻插著金簪，一手拿針，望向王婆。
+    portrait: jinlian
+    chapter: 3
+    alt: 高髻上插著金簪，女子拈著穿了紅線的針，眼神移向左方。
     detail: 高髻上插著小巧的金簪，深色衣襟鑲著紅邊。王婆請她來茶坊裁衣，她做著針線，眼睛仍望著說話的人。
     label: 看金蓮接下裁衣的活
     place: ch3-p12
   - name: 王婆
-    image: ch3/03
-    alt: 穿褐色衣裳的年長婦人，在茶桌前豎起五指。
-    detail: 頭髮挽起，額上皺紋分明。她舉手給西門慶數條件，另一隻手還擱在茶桌上。
+    portrait: wangpo
+    chapter: 3
+    alt: 灰髮挽起的年長婦人微微一笑，眼角浮起細紋。
+    detail: 灰髮挽起，還沒開口，眼角已有了笑意。到了茶桌前，她伸出五根手指，給西門慶一條條數條件。
     label: 看王婆伸出五指
     place: ch3-p2
   - name: 餘氏
-    image: ch1/27
-    alt: 靠近畫面中央的婦人抬手向張大戶說話，金蓮垂手站在她身後。
-    detail: 張宅女主人。她穿淺色寬袖與花紋背心，轉身質問張大戶時，金蓮就在一旁。
+    portrait: yushi
+    chapter: 1
+    alt: 盛裝婦人穿著繡花背心，側過臉，蹙眉開口。
+    detail: 張宅的女主人。她穿著花紋背心，眉頭一皺，開口質問張大戶。回到漫畫裡，看看金蓮站在哪裡。
     label: 看張宅裡的餘氏
     place: ch1-p18
 ---
@@ -82,7 +88,8 @@ cast:
     button[aria-pressed=true] { background:var(--ink); color:var(--paper); }
     .portraits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.5rem,4vw,3rem); margin-top:clamp(1.5rem,3vw,2.5rem); }
     figure { margin:0; min-width:0; }
-    img { width:100%; aspect-ratio:1; object-fit:cover; display:block; }
+    .portrait { aspect-ratio:1; overflow:hidden; background:#38291f; box-shadow:0 2px 8px #38291f29; }
+    .portrait img { width:100%; height:100%; object-fit:cover; display:block; }
     figcaption { padding-top:.7rem; }
     figcaption p { margin:.4rem 0 .5rem; }
     .guess img { filter:grayscale(1); }
@@ -103,16 +110,18 @@ cast:
   <main id="main">
     <div class="intro">
       <h1>漫畫人物對照</h1>
-      <p>武松看肩膀，武大看扁擔。試著遮住人名，只看臉形、頭飾和姿勢，你認得幾位？</p>
+      <p>一碗酒，一根扁擔，一枚穿了紅線的針。藏起名字，只看神情和手邊的東西，你認得幾位？</p>
       <button id="toggle" type="button" aria-pressed="false" aria-controls="portraits" hidden>隱藏名字與顏色</button>
     </div>
     <section class="portraits" id="portraits" aria-label="漫畫裡的六位人物">
       {% for character in page.cast %}
-      {% assign image = site.data.jinpingmei_comic.image_base | append: character.image | append: '.jpg' %}
-      {% assign num = character.image | split: '/' | first | remove: 'ch' | prepend: '00' | slice: -3, 3 %}
+      {% capture image %}{{ site.data.jinpingmei_comic.image_base }}cast/{{ character.portrait }}.webp{% endcapture %}
+      {% assign num = character.chapter | prepend: '00' | slice: -3, 3 %}
       {% capture chapter_url %}/jinpingmei/comic/{{ num }}/{% endcapture %}
       <figure>
-        <img src="{{ image | escape }}" alt="{{ character.alt | escape }}" decoding="async" width="512" height="512"{% if forloop.index > 2 %} loading="lazy"{% endif %}>
+        <div class="portrait">
+          <img src="{{ image | escape }}" width="1024" height="1024" alt="{{ character.alt | escape }}" decoding="async"{% if forloop.index > 2 %} loading="lazy"{% endif %}>
+        </div>
         <figcaption>
           <h2>{{ character.name }}</h2>
           <p>{{ character.detail }}</p>

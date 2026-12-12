@@ -12,8 +12,12 @@ window.comicChapters[8] = {
           "height": 624,
           "id": "jpm-008-0001",
           "sources": {
-            "wanli": ["p-008-0005"],
-            "chongzhen": ["p-008-0004"],
+            "wanli": [
+              "p-008-0005"
+            ],
+            "chongzhen": [
+              "p-008-0004"
+            ],
             "review": "checked"
           }
         }
@@ -29,8 +33,12 @@ window.comicChapters[8] = {
           "height": 625,
           "id": "jpm-008-0002",
           "sources": {
-            "wanli": ["p-008-0005"],
-            "chongzhen": ["p-008-0004"],
+            "wanli": [
+              "p-008-0005"
+            ],
+            "chongzhen": [
+              "p-008-0004"
+            ],
             "review": "checked"
           }
         }
@@ -46,8 +54,12 @@ window.comicChapters[8] = {
           "height": 626,
           "id": "jpm-008-0003",
           "sources": {
-            "wanli": ["p-008-0005"],
-            "chongzhen": ["p-008-0004"],
+            "wanli": [
+              "p-008-0005"
+            ],
+            "chongzhen": [
+              "p-008-0004"
+            ],
             "review": "checked",
             "relation": "abridged",
             "note": "詞話本寫王婆去了兩遍，還讓小廝答話。崇禎本只說門上的人多不理她。"
@@ -65,8 +77,12 @@ window.comicChapters[8] = {
           "height": 625,
           "id": "jpm-008-0004",
           "sources": {
-            "wanli": ["p-008-0005"],
-            "chongzhen": ["p-008-0004"],
+            "wanli": [
+              "p-008-0005"
+            ],
+            "chongzhen": [
+              "p-008-0004"
+            ],
             "review": "checked"
           }
         },
@@ -78,8 +94,12 @@ window.comicChapters[8] = {
           "height": 624,
           "id": "jpm-008-0005",
           "sources": {
-            "wanli": ["p-008-0005"],
-            "chongzhen": ["p-008-0004"],
+            "wanli": [
+              "p-008-0005"
+            ],
+            "chongzhen": [
+              "p-008-0004"
+            ],
             "review": "checked"
           }
         }
@@ -95,8 +115,12 @@ window.comicChapters[8] = {
           "height": 510,
           "id": "jpm-008-0006",
           "sources": {
-            "wanli": ["p-008-0006"],
-            "chongzhen": ["p-008-0004"],
+            "wanli": [
+              "p-008-0006"
+            ],
+            "chongzhen": [
+              "p-008-0004"
+            ],
             "review": "checked"
           }
         },
@@ -108,8 +132,12 @@ window.comicChapters[8] = {
           "height": 624,
           "id": "jpm-008-0007",
           "sources": {
-            "wanli": ["p-008-0006"],
-            "chongzhen": ["p-008-0004"],
+            "wanli": [
+              "p-008-0006"
+            ],
+            "chongzhen": [
+              "p-008-0004"
+            ],
             "review": "checked"
           }
         }
@@ -119,14 +147,18 @@ window.comicChapters[8] = {
       "panels": [
         {
           "image": "ch8/08.jpg",
-          "text": "人沒來。金蓮歪著打了一個時辰的盹，醒來先問：「角兒蒸熟沒？拿來我看。」",
+          "text": "人沒來。金蓮歪著打了一個時辰的盹，醒來先問：「角兒蒸熟了？拏來我看。」",
           "alt": "金蓮在木榻上側身撐起，目光已轉向屋外。",
           "width": 1536,
           "height": 510,
           "id": "jpm-008-0008",
           "sources": {
-            "wanli": ["p-008-0009"],
-            "chongzhen": ["p-008-0006"],
+            "wanli": [
+              "p-008-0009"
+            ],
+            "chongzhen": [
+              "p-008-0006"
+            ],
             "review": "checked"
           }
         }
@@ -142,8 +174,12 @@ window.comicChapters[8] = {
           "height": 1254,
           "id": "jpm-008-0009",
           "sources": {
-            "wanli": ["p-008-0009"],
-            "chongzhen": ["p-008-0006"],
+            "wanli": [
+              "p-008-0009"
+            ],
+            "chongzhen": [
+              "p-008-0006"
+            ],
             "review": "checked"
           }
         },
@@ -155,8 +191,12 @@ window.comicChapters[8] = {
           "height": 626,
           "id": "jpm-008-0010",
           "sources": {
-            "wanli": ["p-008-0009"],
-            "chongzhen": ["p-008-0006"],
+            "wanli": [
+              "p-008-0009"
+            ],
+            "chongzhen": [
+              "p-008-0006"
+            ],
             "review": "checked"
           }
         }
@@ -172,8 +212,12 @@ window.comicChapters[8] = {
           "height": 1254,
           "id": "jpm-008-0011",
           "sources": {
-            "wanli": ["p-008-0010"],
-            "chongzhen": ["p-008-0007"],
+            "wanli": [
+              "p-008-0010"
+            ],
+            "chongzhen": [
+              "p-008-0007"
+            ],
             "review": "checked"
           }
         }
@@ -183,29 +227,37 @@ window.comicChapters[8] = {
       "panels": [
         {
           "image": "ch8/12.jpg",
-          "text": "金蓮：「你爹又有了個心甜的姊妹？」\n玳安：「六姨，俺爹哪有！家裡事忙，脫不開身。」",
+          "text": "金蓮：「想必另續上了一個心甜的姊妹，把我做個網巾圈兒打靠後了。」\n玳安：「俺爹再沒續上姊妹，只是這幾日家中事忙，不得脫身來看得六姨。」",
           "alt": "玳安下了馬，低頭站在階邊，金蓮抱臂等他回答。",
           "role": "main",
           "width": 626,
           "height": 624,
           "id": "jpm-008-0012",
           "sources": {
-            "wanli": ["p-008-0010"],
-            "chongzhen": ["p-008-0007"],
+            "wanli": [
+              "p-008-0010"
+            ],
+            "chongzhen": [
+              "p-008-0007"
+            ],
             "review": "checked"
           }
         },
         {
           "image": "ch8/13.jpg",
-          "text": "金蓮：「家裡再忙，丟我半個月，連個信兒也沒有？」\n玳安：「我說了，你可別告訴大官人是我說的。他娶了孟玉樓。」",
+          "text": "金蓮：「就是家中有事，那裏丟我恁個半月，音信不送一個兒！」\n玳安：「我對六姨說，六姨休對爹說是我說的。」\n等她答應，玳安才把西門慶娶孟玉樓的事從頭講了一遍。",
           "alt": "玳安靠近門檻，壓低聲音。",
           "role": "detail",
           "width": 624,
           "height": 624,
           "id": "jpm-008-0013",
           "sources": {
-            "wanli": ["p-008-0010"],
-            "chongzhen": ["p-008-0007"],
+            "wanli": [
+              "p-008-0010"
+            ],
+            "chongzhen": [
+              "p-008-0007"
+            ],
             "review": "checked"
           }
         },
@@ -218,8 +270,12 @@ window.comicChapters[8] = {
           "height": 619,
           "id": "jpm-008-0014",
           "sources": {
-            "wanli": ["p-008-0010"],
-            "chongzhen": ["p-008-0007"],
+            "wanli": [
+              "p-008-0010"
+            ],
+            "chongzhen": [
+              "p-008-0007"
+            ],
             "review": "checked"
           }
         }
@@ -230,14 +286,18 @@ window.comicChapters[8] = {
       "panels": [
         {
           "image": "ch8/14.jpg",
-          "text": "金蓮倚著門長歎，淚落了下來。\n金蓮：「從前的恩情，怎麼一轉眼把我拋下了？」",
+          "text": "金蓮倚著門長歎，淚落了下來。\n金蓮：「玳安，你不知道，我與他從前已往那樣恩情，今日如何一旦拋閃了！」",
           "alt": "一滴眼淚順著金蓮側臉滑落。",
           "width": 624,
           "height": 626,
           "id": "jpm-008-0015",
           "sources": {
-            "wanli": ["p-008-0010"],
-            "chongzhen": ["p-008-0007"],
+            "wanli": [
+              "p-008-0010"
+            ],
+            "chongzhen": [
+              "p-008-0007"
+            ],
             "review": "checked"
           }
         }
@@ -247,7 +307,7 @@ window.comicChapters[8] = {
       "panels": [
         {
           "image": "ch8/15.jpg",
-          "text": "玳安：「眼看就是他的生日了。你寫幾個字，我替你捎去。」\n金蓮：「你替我請得人來，我給你做雙好鞋。」",
+          "text": "玳安提醒她，西門慶快過生日了。「你寫幾個字兒，等我替你捎去，與俺爹瞧看了，必然就來。」\n金蓮：「是必累你請的他來，到明日我做雙好鞋與你穿。」",
           "alt": "玳安攤開手指向桌子，金蓮順著他的目光回頭。",
           "width": 626,
           "height": 626,
@@ -270,8 +330,12 @@ window.comicChapters[8] = {
           "alt": "一雙手把盛著角兒的碟子遞到客人面前。",
           "id": "jpm-008-0052",
           "sources": {
-            "wanli": ["p-008-0012"],
-            "chongzhen": ["p-008-0009"],
+            "wanli": [
+              "p-008-0012"
+            ],
+            "chongzhen": [
+              "p-008-0009"
+            ],
             "review": "checked",
             "quotes": {
               "wanli": "蒸下的角兒",
@@ -293,8 +357,12 @@ window.comicChapters[8] = {
           "height": 1254,
           "id": "jpm-008-0017",
           "sources": {
-            "wanli": ["p-008-0012"],
-            "chongzhen": ["p-008-0009"],
+            "wanli": [
+              "p-008-0012"
+            ],
+            "chongzhen": [
+              "p-008-0009"
+            ],
             "review": "checked"
           }
         },
@@ -307,22 +375,30 @@ window.comicChapters[8] = {
           "height": 1254,
           "id": "jpm-008-0018",
           "sources": {
-            "wanli": ["p-008-0013"],
-            "chongzhen": ["p-008-0010"],
+            "wanli": [
+              "p-008-0013"
+            ],
+            "chongzhen": [
+              "p-008-0010"
+            ],
             "review": "checked"
           }
         },
         {
           "image": "ch8/18.jpg",
-          "text": "金蓮把花箋疊成方勝，連幾十文錢交給玳安。玳安臨上馬，金蓮又叫他帶句話：「他再不來，我就坐轎親自去！」",
+          "text": "金蓮把花箋疊成方勝，連幾十文錢交給玳安。玳安臨上馬，金蓮又叫他帶句話：「他若不來，你就說六姨到明日坐轎子親自來哩。」",
           "alt": "金蓮遞出摺起的花箋，玳安站在馬旁低頭接信。",
           "role": "detail",
           "width": 626,
           "height": 624,
           "id": "jpm-008-0019",
           "sources": {
-            "wanli": ["p-008-0014"],
-            "chongzhen": ["p-008-0011"],
+            "wanli": [
+              "p-008-0014"
+            ],
+            "chongzhen": [
+              "p-008-0011"
+            ],
             "review": "checked"
           }
         }
@@ -339,8 +415,12 @@ window.comicChapters[8] = {
           "height": 1254,
           "id": "jpm-008-0020",
           "sources": {
-            "wanli": ["p-008-0015"],
-            "chongzhen": ["p-008-0012"],
+            "wanli": [
+              "p-008-0015"
+            ],
+            "chongzhen": [
+              "p-008-0012"
+            ],
             "review": "checked"
           }
         }
@@ -350,14 +430,18 @@ window.comicChapters[8] = {
       "panels": [
         {
           "image": "ch8/20.jpg",
-          "text": "王婆：「這早晚，茶前酒後的，他哪肯來？我明早就去。」\n酒喝得臉紅，王婆收了簪子回家。",
+          "text": "王婆：「這早晚來，茶前酒後，他定也不來。待老身明日侵早，往大官人宅上請他去罷。」\n酒喝得臉紅，王婆收了簪子回家。",
           "alt": "王婆低下頭把簪子收好，金蓮坐著看她。",
           "width": 624,
           "height": 624,
           "id": "jpm-008-0021",
           "sources": {
-            "wanli": ["p-008-0015"],
-            "chongzhen": ["p-008-0012"],
+            "wanli": [
+              "p-008-0015"
+            ],
+            "chongzhen": [
+              "p-008-0012"
+            ],
             "review": "checked"
           }
         }
@@ -373,8 +457,17 @@ window.comicChapters[8] = {
           "height": 1024,
           "id": "jpm-008-0022",
           "sources": {
-            "wanli": ["p-008-0015", "p-008-0016", "p-008-0018", "p-008-0020", "p-008-0022"],
-            "chongzhen": ["p-008-0012", "p-008-0013"],
+            "wanli": [
+              "p-008-0015",
+              "p-008-0016",
+              "p-008-0018",
+              "p-008-0020",
+              "p-008-0022"
+            ],
+            "chongzhen": [
+              "p-008-0012",
+              "p-008-0013"
+            ],
             "review": "checked",
             "quotes": {
               "wanli": "誰想你另有了裙釵",
@@ -396,8 +489,12 @@ window.comicChapters[8] = {
           "height": 1254,
           "id": "jpm-008-0023",
           "sources": {
-            "wanli": ["p-008-0018"],
-            "chongzhen": ["p-008-0013"],
+            "wanli": [
+              "p-008-0018"
+            ],
+            "chongzhen": [
+              "p-008-0013"
+            ],
             "review": "checked"
           }
         }
@@ -413,8 +510,12 @@ window.comicChapters[8] = {
           "height": 626,
           "id": "jpm-008-0024",
           "sources": {
-            "wanli": ["p-008-0023"],
-            "chongzhen": ["p-008-0014"],
+            "wanli": [
+              "p-008-0023"
+            ],
+            "chongzhen": [
+              "p-008-0014"
+            ],
             "review": "checked"
           }
         }
@@ -431,37 +532,52 @@ window.comicChapters[8] = {
           "height": 626,
           "id": "jpm-008-0025",
           "sources": {
-            "wanli": ["p-008-0024"],
-            "chongzhen": ["p-008-0015"],
+            "wanli": [
+              "p-008-0024"
+            ],
+            "chongzhen": [
+              "p-008-0015"
+            ],
             "review": "checked"
           }
         },
         {
           "image": "ch8/25.jpg",
-          "text": "東街口，馬背上的人醉得前合後仰。王婆一把扯住嚼環。\n王婆：「大官人，少吃些酒怎的？」",
+          "text": "東街口，馬背上的人醉得前合後仰。王婆高聲喊道：「大官人，少喫些兒怎的。」上前一把扯住馬嚼環。",
           "alt": "王婆仰著頭抓住馬嚼環，西門慶低頭認人。",
           "role": "detail",
           "width": 887,
           "height": 881,
           "id": "jpm-008-0026",
           "sources": {
-            "wanli": ["p-008-0024"],
-            "chongzhen": ["p-008-0015"],
+            "wanli": [
+              "p-008-0024"
+            ],
+            "chongzhen": [
+              "p-008-0015"
+            ],
             "review": "checked"
           }
         },
         {
           "image": "ch8/26.jpg",
-          "text": "她湊到他耳邊說了幾句。\n西門慶：「小廝回來說過了。我知道她惱我，我這就去。」",
+          "text": "她湊到他耳邊說了幾句。\n西門慶：「小廝來家對我說來，我知道六姐惱我哩，我如今就去。」",
           "alt": "西門慶俯身聽王婆說話。",
           "role": "detail",
           "width": 887,
           "height": 889,
           "id": "jpm-008-0027",
           "sources": {
-            "wanli": ["p-008-0024"],
-            "chongzhen": ["p-008-0015"],
-            "review": "checked"
+            "wanli": [
+              "p-008-0024",
+              "p-008-0025"
+            ],
+            "chongzhen": [
+              "p-008-0015",
+              "p-008-0016"
+            ],
+            "review": "checked",
+            "note": "金蓮稍後摘下的帽子，兩本都叫「新纓子瓦楞帽兒」。前後兩格帽形有別，畫的是同一頂。"
           }
         }
       ],
@@ -471,7 +587,7 @@ window.comicChapters[8] = {
       "panels": [
         {
           "image": "ch8/insert-28.jpg",
-          "text": "金蓮：「貴人難見！家中新娘子陪伴，哪裡還想得起我？」\n西門慶：「只為小女出嫁。哪裡來個新娘子？」",
+          "text": "金蓮：「大官人，貴人稀見面，怎的把奴來丟了，一向不來傍個影兒？家中新娘子陪伴，如膠似漆，那裏想起奴家來！」\n西門慶：「你休聽人胡說，那討甚麼新娘子來？只因小女出嫁，忙了幾日，不曾得閒工夫來看你。」",
           "alt": "西門慶手裡一把紅扇，金蓮叉腰望著他。",
           "width": 762,
           "height": 506,
@@ -499,8 +615,12 @@ window.comicChapters[8] = {
           "height": 624,
           "id": "jpm-008-0029",
           "sources": {
-            "wanli": ["p-008-0025"],
-            "chongzhen": ["p-008-0016"],
+            "wanli": [
+              "p-008-0025"
+            ],
+            "chongzhen": [
+              "p-008-0016"
+            ],
             "review": "checked",
             "note": "王婆把帽子擱在桌上。後面畫西門慶又戴了帽，原文沒交代他何時戴回去。"
           }
@@ -514,22 +634,30 @@ window.comicChapters[8] = {
           "height": 1254,
           "id": "jpm-008-0030",
           "sources": {
-            "wanli": ["p-008-0025"],
-            "chongzhen": ["p-008-0016"],
+            "wanli": [
+              "p-008-0025"
+            ],
+            "chongzhen": [
+              "p-008-0016"
+            ],
             "review": "checked"
           }
         },
         {
           "image": "ch8/30.jpg",
-          "text": "金蓮：「那我給你的又在哪裡？」\n西門慶：「前日醉了跌下馬，帽子落了，頭髮也散了。再找，哪裡還有簪子？」",
+          "text": "金蓮：「奴與你的簪兒那裏去了！卻帶著那個的這根簪子？」\n西門慶：「你那根簪子，前日因喫酒醉了，跌下馬來，把帽子落了，頭髮散開，尋時就不見了。」",
           "alt": "西門慶伸手去要，金蓮先把簪子藏進衣袖。",
           "role": "detail",
           "width": 1254,
           "height": 1254,
           "id": "jpm-008-0031",
           "sources": {
-            "wanli": ["p-008-0025"],
-            "chongzhen": ["p-008-0016"],
+            "wanli": [
+              "p-008-0025"
+            ],
+            "chongzhen": [
+              "p-008-0016"
+            ],
             "review": "checked"
           }
         }
@@ -546,8 +674,12 @@ window.comicChapters[8] = {
           "height": 622,
           "id": "jpm-008-0032",
           "sources": {
-            "wanli": ["p-008-0025"],
-            "chongzhen": ["p-008-0016"],
+            "wanli": [
+              "p-008-0025"
+            ],
+            "chongzhen": [
+              "p-008-0016"
+            ],
             "review": "checked",
             "quotes": {
               "wanli": "牙咬的碎眼兒",
@@ -558,15 +690,22 @@ window.comicChapters[8] = {
         },
         {
           "image": "ch8/31.jpg",
-          "text": "金蓮疑心這扇子也是別的女子送的，兩下折了。\n西門慶：「卜志道送的！我才拿了三天！」",
+          "text": "金蓮疑心這扇子也是別的女子送的，兩下折了。\n西門慶：「這扇子是我一個朋友卜志道送我的。今日纔拏了三日，被你扯爛了。」",
           "alt": "斷了的紅色扇骨留在金蓮手裡，西門慶來不及攔。",
           "width": 887,
           "height": 884,
           "id": "jpm-008-0033",
           "sources": {
-            "wanli": ["p-008-0025"],
-            "chongzhen": ["p-008-0016"],
-            "review": "checked"
+            "wanli": [
+              "p-008-0025",
+              "p-008-0026"
+            ],
+            "chongzhen": [
+              "p-008-0016",
+              "p-008-0017"
+            ],
+            "review": "checked",
+            "note": "扇子折了，接著看金蓮送的護膝。兩本都寫松、竹、梅，詞話本還有「密約深盟隨君膝下」八字。畫中只見花紋。"
           }
         }
       ]
@@ -581,8 +720,12 @@ window.comicChapters[8] = {
           "height": 886,
           "id": "jpm-008-0034",
           "sources": {
-            "wanli": ["p-008-0026"],
-            "chongzhen": ["p-008-0017"],
+            "wanli": [
+              "p-008-0026"
+            ],
+            "chongzhen": [
+              "p-008-0017"
+            ],
             "review": "checked",
             "note": "詞話本細寫護膝繡著松、竹、梅。圖案在畫裡只看得出花紋。"
           }
@@ -595,8 +738,12 @@ window.comicChapters[8] = {
           "height": 1254,
           "id": "jpm-008-0035",
           "sources": {
-            "wanli": ["p-008-0026"],
-            "chongzhen": ["p-008-0017"],
+            "wanli": [
+              "p-008-0026"
+            ],
+            "chongzhen": [
+              "p-008-0017"
+            ],
             "review": "checked"
           }
         }
@@ -612,8 +759,14 @@ window.comicChapters[8] = {
           "height": 624,
           "id": "jpm-008-0036",
           "sources": {
-            "wanli": ["p-008-0026", "p-008-0028"],
-            "chongzhen": ["p-008-0017", "p-008-0019"],
+            "wanli": [
+              "p-008-0026",
+              "p-008-0028"
+            ],
+            "chongzhen": [
+              "p-008-0017",
+              "p-008-0019"
+            ],
             "review": "checked"
           }
         }
@@ -629,8 +782,12 @@ window.comicChapters[8] = {
           "height": 626,
           "id": "jpm-008-0037",
           "sources": {
-            "wanli": ["p-008-0029"],
-            "chongzhen": ["p-008-0020"],
+            "wanli": [
+              "p-008-0029"
+            ],
+            "chongzhen": [
+              "p-008-0020"
+            ],
             "review": "checked"
           }
         },
@@ -642,8 +799,12 @@ window.comicChapters[8] = {
           "height": 626,
           "id": "jpm-008-0038",
           "sources": {
-            "wanli": ["p-008-0029"],
-            "chongzhen": ["p-008-0020"],
+            "wanli": [
+              "p-008-0029"
+            ],
+            "chongzhen": [
+              "p-008-0020"
+            ],
             "review": "checked"
           }
         }
@@ -659,8 +820,12 @@ window.comicChapters[8] = {
           "height": 624,
           "id": "jpm-008-0039",
           "sources": {
-            "wanli": ["p-008-0030"],
-            "chongzhen": ["p-008-0021"],
+            "wanli": [
+              "p-008-0030"
+            ],
+            "chongzhen": [
+              "p-008-0021"
+            ],
             "review": "checked",
             "quotes": {
               "wanli": "不過中秋回家",
@@ -676,8 +841,12 @@ window.comicChapters[8] = {
           "height": 628,
           "id": "jpm-008-0040",
           "sources": {
-            "wanli": ["p-008-0030"],
-            "chongzhen": ["p-008-0021"],
+            "wanli": [
+              "p-008-0030"
+            ],
+            "chongzhen": [
+              "p-008-0021"
+            ],
             "review": "checked"
           }
         }
@@ -687,14 +856,18 @@ window.comicChapters[8] = {
       "panels": [
         {
           "image": "ch8/38.jpg",
-          "text": "王婆：「武大百日快到了。請僧人來燒了靈位，趁武二未回，抬頂轎子把娘子接過去。」",
+          "text": "王婆：「如今已是大郎百日來到，大娘子請上幾位僧眾來把這靈牌子燒了，趁武二未到家來，大官人一頂轎子娶了家去。」",
           "alt": "王婆跨過茶桌指向家書，對西門慶豎起一指，金蓮在她身後側耳聽。",
           "width": 1536,
           "height": 1024,
           "id": "jpm-008-0041",
           "sources": {
-            "wanli": ["p-008-0030"],
-            "chongzhen": ["p-008-0021"],
+            "wanli": [
+              "p-008-0030"
+            ],
+            "chongzhen": [
+              "p-008-0021"
+            ],
             "review": "checked"
           }
         },
@@ -706,8 +879,12 @@ window.comicChapters[8] = {
           "height": 624,
           "id": "jpm-008-0042",
           "sources": {
-            "wanli": ["p-008-0030"],
-            "chongzhen": ["p-008-0021"],
+            "wanli": [
+              "p-008-0030"
+            ],
+            "chongzhen": [
+              "p-008-0021"
+            ],
             "review": "checked"
           }
         }
@@ -723,8 +900,12 @@ window.comicChapters[8] = {
           "height": 885,
           "id": "jpm-008-0043",
           "sources": {
-            "wanli": ["p-008-0031"],
-            "chongzhen": ["p-008-0022"],
+            "wanli": [
+              "p-008-0031"
+            ],
+            "chongzhen": [
+              "p-008-0022"
+            ],
             "review": "checked"
           }
         }
@@ -740,8 +921,14 @@ window.comicChapters[8] = {
           "height": 885,
           "id": "jpm-008-0044",
           "sources": {
-            "wanli": ["p-008-0032", "p-008-0034"],
-            "chongzhen": ["p-008-0023", "p-008-0025"],
+            "wanli": [
+              "p-008-0032",
+              "p-008-0034"
+            ],
+            "chongzhen": [
+              "p-008-0023",
+              "p-008-0025"
+            ],
             "review": "checked"
           }
         },
@@ -753,8 +940,12 @@ window.comicChapters[8] = {
           "height": 1024,
           "id": "jpm-008-0045",
           "sources": {
-            "wanli": ["p-008-0033"],
-            "chongzhen": ["p-008-0024"],
+            "wanli": [
+              "p-008-0033"
+            ],
+            "chongzhen": [
+              "p-008-0024"
+            ],
             "review": "checked",
             "note": "念錯名字這一筆，兩本的笑話不同。一處已經念錯，另一處只差一點。",
             "quotes": {
@@ -769,14 +960,20 @@ window.comicChapters[8] = {
       "panels": [
         {
           "image": "ch8/43.jpg",
-          "text": "金蓮拜罷回房。西門慶吩咐王婆：「有事你替她應，別讓他們來煩六姐。」",
+          "text": "金蓮拜罷回房。西門慶吩咐王婆：「有事你自答應便了，休教他來聒噪六姐。」",
           "alt": "王婆側靠門邊，一側是香案，另一側的西門慶坐在酒桌邊招呼她。",
           "width": 1247,
           "height": 629,
           "id": "jpm-008-0046",
           "sources": {
-            "wanli": ["p-008-0034", "p-008-0038"],
-            "chongzhen": ["p-008-0025", "p-008-0026"],
+            "wanli": [
+              "p-008-0034",
+              "p-008-0038"
+            ],
+            "chongzhen": [
+              "p-008-0025",
+              "p-008-0026"
+            ],
             "review": "checked"
           }
         },
@@ -814,8 +1011,12 @@ window.comicChapters[8] = {
           "height": 625,
           "id": "jpm-008-0047",
           "sources": {
-            "wanli": ["p-008-0038"],
-            "chongzhen": ["p-008-0026"],
+            "wanli": [
+              "p-008-0038"
+            ],
+            "chongzhen": [
+              "p-008-0026"
+            ],
             "review": "checked"
           }
         }
@@ -831,8 +1032,12 @@ window.comicChapters[8] = {
           "height": 625,
           "id": "jpm-008-0048",
           "sources": {
-            "wanli": ["p-008-0038"],
-            "chongzhen": ["p-008-0026"],
+            "wanli": [
+              "p-008-0038"
+            ],
+            "chongzhen": [
+              "p-008-0026"
+            ],
             "review": "checked"
           }
         }
@@ -849,22 +1054,30 @@ window.comicChapters[8] = {
           "height": 625,
           "id": "jpm-008-0049",
           "sources": {
-            "wanli": ["p-008-0038"],
-            "chongzhen": ["p-008-0026"],
+            "wanli": [
+              "p-008-0038"
+            ],
+            "chongzhen": [
+              "p-008-0026"
+            ],
             "review": "checked"
           }
         },
         {
           "image": "ch8/47.jpg",
-          "text": "王婆：「紙馬都燒過了，怎麼還不停？」\n和尚：「還有紙爐蓋子上沒燒過。」\n西門慶一聽，趕緊催王婆給錢。",
+          "text": "王婆：「師父，紙馬也燒過了，還只顧𢵞打怎的？」\n和尚：「還有紙爐蓋子上沒燒過。」\n西門慶一聽，趕緊催王婆給錢。",
           "alt": "王婆食指抵在嘴邊，把一袋錢遞給兩個互相使眼色的僧人。",
           "role": "detail",
           "width": 1536,
           "height": 509,
           "id": "jpm-008-0050",
           "sources": {
-            "wanli": ["p-008-0038"],
-            "chongzhen": ["p-008-0026"],
+            "wanli": [
+              "p-008-0038"
+            ],
+            "chongzhen": [
+              "p-008-0026"
+            ],
             "review": "checked",
             "note": "白天，僧人在窗下聽見西門慶說「蓋子」。晚上和尚又提到「蓋子」，西門慶怎麼忽然急著給錢了？",
             "quotes": {
@@ -875,15 +1088,19 @@ window.comicChapters[8] = {
         },
         {
           "image": "ch8/48.jpg",
-          "text": "長老請齋主出來謝禮。\n金蓮隔簾道：「免了罷。」\n眾僧一齊接腔：「不如饒了罷！」說笑間出了門。院裡，武大的靈牌已經燒盡了。",
+          "text": "長老請齋主出來謝禮。\n金蓮隔簾道：「免了罷。」\n眾僧一齊接腔：「不如饒了罷。」說笑間出了門。院裡，武大的靈牌已經燒盡了。",
           "alt": "僧人走出武家大門，院裡的灰燼還未冷。",
           "role": "detail",
           "width": 1536,
           "height": 511,
           "id": "jpm-008-0051",
           "sources": {
-            "wanli": ["p-008-0038"],
-            "chongzhen": ["p-008-0026"],
+            "wanli": [
+              "p-008-0038"
+            ],
+            "chongzhen": [
+              "p-008-0026"
+            ],
             "review": "checked"
           }
         }

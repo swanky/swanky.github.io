@@ -1,7 +1,7 @@
 ---
 layout: null
 title: 金瓶梅詞話漫畫
-description: 《金瓶梅詞話》彩色漫畫。從景陽岡下的一碗酒，讀到合衛官祭富室娘。逐回直滑閱讀，點「對照原文」可切換詞話本與崇禎本，讀完再回到同一格。
+description: 《金瓶梅詞話》彩色漫畫。從景陽岡下的一碗酒，讀到普靜師薦拔羣冤。逐回直滑閱讀，點「對照原文」可並讀詞話本與崇禎本，讀完再回到同一格。
 permalink: /jinpingmei/comic/
 ---
 {% assign library = site.data.jinpingmei_comic %}
@@ -34,15 +34,15 @@ permalink: /jinpingmei/comic/
     <a href="{{ '/' | relative_url }}" aria-label="回主站，史旺基工作室首頁">回主站</a>
   </div>
 </nav>
-<main class="library" data-local-images="{{ '/assets/jinpingmei-comic/' | relative_url }}" data-images="{{ library.image_base | escape }}"
+<main class="library" data-images="{{ library.image_base | escape }}"
       data-index="{{ '/assets/jinpingmei-comic/library-index.js' | relative_url }}?v={{ site.time | date: '%s' }}"
       data-portraits="{{ '/jinpingmei/characters/' | relative_url }}"
       data-photos="{{ '/jinpingmei/photobook/' | relative_url }}">
   <header class="frontispiece">
     <div class="story-art" aria-hidden="true">
-      <img class="scene" src="{{ '/assets/jinpingmei-comic/ch1/insert-reply.jpg' | relative_url }}" width="1536" height="1024" alt="" fetchpriority="high">
-      <img class="scene" src="{{ '/assets/jinpingmei-comic/ch1/insert-neighbors.jpg' | relative_url }}" width="1536" height="1024" alt="" hidden loading="lazy">
-      <img class="scene" src="{{ '/assets/jinpingmei-comic/ch1/insert-silk.jpg' | relative_url }}" width="1536" height="1024" alt="" hidden loading="lazy">
+      <img class="scene" src="{{ library.image_base | append: 'ch1/insert-reply.webp' | escape }}" width="1536" height="1024" alt="" fetchpriority="high">
+      <img class="scene" src="{{ library.image_base | append: 'ch1/insert-neighbors.webp' | escape }}" width="1536" height="1024" alt="" hidden loading="lazy">
+      <img class="scene" src="{{ library.image_base | append: 'ch1/insert-silk.webp' | escape }}" width="1536" height="1024" alt="" hidden loading="lazy">
     </div>
     <svg class="plum" viewBox="0 0 330 250" fill="none" aria-hidden="true">
       <path fill="currentColor" d="M-20 191Q46 140 86 69L120 38 178 9 224 -9 124 42 90 78 56 139 40 151Q20 176 -20 209ZM49 137L82 118 113 109 157 63 121 106 162 95 201 93 239 75 207 96 150 103 116 115 66 131 38 153ZM93 70L91 35 64 -5 94 33 100 62Z"/>
@@ -51,7 +51,7 @@ permalink: /jinpingmei/comic/
       {% for bud in buds %}{% assign b = bud | split: ' ' %}<use href="#blossom" x="{{ b[0] }}" y="{{ b[1] }}" width="{{ b[2] }}" height="{{ b[2] }}"/>{% endfor %}
     </svg>
     <div class="cover-copy">
-      <p class="imprint">萬曆本改編<span></span>彩色連載 · {{ library.chapters.size }} 回</p>
+      <p class="imprint">萬曆本改編<span></span>彩色全書 · {{ library.chapters.size }} 回</p>
       <h1>金瓶梅<span>詞話</span><b>漫畫</b></h1>
       <p class="intro">一盞茶，一疋緞，武松為何坐立難安？<br>跟著畫格讀故事，並讀詞話本與崇禎本。</p>
       <div class="start-line">
@@ -154,10 +154,8 @@ permalink: /jinpingmei/comic/
     <li data-chapter="{{ ch.number }}" data-pages="{{ ch.pages }}">
       {% capture second_url %}/jinpingmei/text/chongzhen/{{ id }}/{% endcapture %}
       {% assign lines = ch.title | split: ' ' %}
-      {% capture large_cover %}/assets/jinpingmei-comic/covers/{{ id }}.webp{% endcapture %}
       <a class="open-chapter" href="{{ chapter_url | relative_url }}" aria-label="讀{{ ch.label }}漫畫">
         <picture>
-          <source type="image/webp" srcset="{{ large_cover | relative_url }}">
           <img src="{{ library.image_base | append: ch.thumbnail | escape }}" alt="" width="750" height="500" decoding="async"{% if forloop.index > 3 %} loading="lazy"{% endif %}>
         </picture>
         <div class="chapter-copy">

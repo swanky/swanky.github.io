@@ -59,7 +59,7 @@
   function legacyId(page,panel){
     return pages[page-1]?.entry.panels.find(f=>f.legacyPanel===Number(panel))?.id;
   }
-  const imageUrl=path=>(path.includes('/insert-')?reader.dataset.localImages:reader.dataset.imageBase)+path;
+  const imageUrl=path=>reader.dataset.imageBase+path.replace(/\.jpg$/,'.webp');
   const explicit=positions.get(params.get('frame')||legacyId(fragment()+1,params.get('panel')));
   const direct=explicit?.index??fragment();
   const saved=positions.get(memory.id||legacyId(memory.page,memory.panel));

@@ -12,8 +12,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0001",
           "sources": {
-            "wanli": ["p-027-0005"],
-            "chongzhen": ["p-027-0004"],
+            "wanli": [
+              "p-027-0005"
+            ],
+            "chongzhen": [
+              "p-027-0004"
+            ],
             "review": "checked"
           }
         },
@@ -25,8 +29,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0002",
           "sources": {
-            "wanli": ["p-027-0005"],
-            "chongzhen": ["p-027-0004"],
+            "wanli": [
+              "p-027-0005"
+            ],
+            "chongzhen": [
+              "p-027-0004"
+            ],
             "review": "checked",
             "note": "詞話本稱巡撫，還寫王四峯的五十兩。崇禎本稱巡按，略去這筆銀子。"
           }
@@ -43,8 +51,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0003",
           "sources": {
-            "wanli": ["p-027-0006"],
-            "chongzhen": ["p-027-0004"],
+            "wanli": [
+              "p-027-0006"
+            ],
+            "chongzhen": [
+              "p-027-0004"
+            ],
             "review": "checked"
           }
         },
@@ -56,8 +68,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0004",
           "sources": {
-            "wanli": ["p-027-0006"],
-            "chongzhen": ["p-027-0004"],
+            "wanli": [
+              "p-027-0006"
+            ],
+            "chongzhen": [
+              "p-027-0004"
+            ],
             "review": "checked"
           }
         }
@@ -73,8 +89,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0005",
           "sources": {
-            "wanli": ["p-027-0006"],
-            "chongzhen": ["p-027-0004"],
+            "wanli": [
+              "p-027-0006"
+            ],
+            "chongzhen": [
+              "p-027-0004"
+            ],
             "review": "checked"
           }
         }
@@ -90,8 +110,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0006",
           "sources": {
-            "wanli": ["p-027-0006"],
-            "chongzhen": ["p-027-0004"],
+            "wanli": [
+              "p-027-0006"
+            ],
+            "chongzhen": [
+              "p-027-0004"
+            ],
             "review": "checked"
           }
         }
@@ -107,8 +131,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0007",
           "sources": {
-            "wanli": ["p-027-0009"],
-            "chongzhen": ["p-027-0006"],
+            "wanli": [
+              "p-027-0009"
+            ],
+            "chongzhen": [
+              "p-027-0006"
+            ],
             "review": "checked"
           }
         },
@@ -120,8 +148,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0008",
           "sources": {
-            "wanli": ["p-027-0009"],
-            "chongzhen": ["p-027-0006"],
+            "wanli": [
+              "p-027-0009"
+            ],
+            "chongzhen": [
+              "p-027-0006"
+            ],
             "review": "checked",
             "note": "詞話本寫將就，崇禎本另寫瓶兒取四件來解圍。"
           }
@@ -138,8 +170,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0009",
           "sources": {
-            "wanli": ["p-027-0010"],
-            "chongzhen": ["p-027-0007"],
+            "wanli": [
+              "p-027-0010"
+            ],
+            "chongzhen": [
+              "p-027-0007"
+            ],
             "review": "checked"
           }
         }
@@ -155,8 +191,15 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0010",
           "sources": {
-            "wanli": ["p-027-0015"],
-            "chongzhen": ["p-027-0007", "p-027-0008", "p-027-0009", "p-027-0010"],
+            "wanli": [
+              "p-027-0015"
+            ],
+            "chongzhen": [
+              "p-027-0007",
+              "p-027-0008",
+              "p-027-0009",
+              "p-027-0010"
+            ],
             "review": "checked",
             "note": "誰最怕這樣的天氣？詞話本逐一寫種田、趕路做買賣和戍邊的人，崇禎本在這裡只寫酷暑。",
             "relation": "context"
@@ -170,8 +213,16 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0011",
           "sources": {
-            "wanli": ["p-027-0015", "p-027-0017"],
-            "chongzhen": ["p-027-0007", "p-027-0008", "p-027-0009", "p-027-0010"],
+            "wanli": [
+              "p-027-0015",
+              "p-027-0017"
+            ],
+            "chongzhen": [
+              "p-027-0007",
+              "p-027-0008",
+              "p-027-0009",
+              "p-027-0010"
+            ],
             "review": "checked",
             "note": "農夫和樓上王孫這兩句見詞話本。",
             "relation": "abridged"
@@ -189,8 +240,12 @@ window.comicChapters[27] = {
           "height": 1024,
           "id": "jpm-027-0012",
           "sources": {
-            "wanli": ["p-027-0018"],
-            "chongzhen": ["p-027-0010"],
+            "wanli": [
+              "p-027-0018"
+            ],
+            "chongzhen": [
+              "p-027-0010"
+            ],
             "review": "checked"
           }
         }
@@ -206,8 +261,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0013",
           "sources": {
-            "wanli": ["p-027-0018"],
-            "chongzhen": ["p-027-0010"],
+            "wanli": [
+              "p-027-0018"
+            ],
+            "chongzhen": [
+              "p-027-0010"
+            ],
             "review": "checked"
           }
         },
@@ -219,8 +278,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0014",
           "sources": {
-            "wanli": ["p-027-0018"],
-            "chongzhen": ["p-027-0010"],
+            "wanli": [
+              "p-027-0018"
+            ],
+            "chongzhen": [
+              "p-027-0010"
+            ],
             "review": "checked"
           }
         }
@@ -236,8 +299,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0015",
           "sources": {
-            "wanli": ["p-027-0018"],
-            "chongzhen": ["p-027-0010"],
+            "wanli": [
+              "p-027-0018"
+            ],
+            "chongzhen": [
+              "p-027-0010"
+            ],
             "review": "checked"
           }
         }
@@ -253,8 +320,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0016",
           "sources": {
-            "wanli": ["p-027-0018"],
-            "chongzhen": ["p-027-0010"],
+            "wanli": [
+              "p-027-0018"
+            ],
+            "chongzhen": [
+              "p-027-0010"
+            ],
             "review": "checked"
           }
         },
@@ -266,8 +337,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0017",
           "sources": {
-            "wanli": ["p-027-0019"],
-            "chongzhen": ["p-027-0011"],
+            "wanli": [
+              "p-027-0019"
+            ],
+            "chongzhen": [
+              "p-027-0011"
+            ],
             "review": "checked"
           }
         }
@@ -283,8 +358,12 @@ window.comicChapters[27] = {
           "height": 1024,
           "id": "jpm-027-0018",
           "sources": {
-            "wanli": ["p-027-0019"],
-            "chongzhen": ["p-027-0011"],
+            "wanli": [
+              "p-027-0019"
+            ],
+            "chongzhen": [
+              "p-027-0011"
+            ],
             "review": "checked"
           }
         },
@@ -296,8 +375,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0019",
           "sources": {
-            "wanli": ["p-027-0019"],
-            "chongzhen": ["p-027-0011"],
+            "wanli": [
+              "p-027-0019"
+            ],
+            "chongzhen": [
+              "p-027-0011"
+            ],
             "review": "checked"
           }
         }
@@ -313,8 +396,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0020",
           "sources": {
-            "wanli": ["p-027-0020"],
-            "chongzhen": ["p-027-0012"],
+            "wanli": [
+              "p-027-0020"
+            ],
+            "chongzhen": [
+              "p-027-0012"
+            ],
             "review": "checked"
           }
         }
@@ -330,8 +417,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0021",
           "sources": {
-            "wanli": ["p-027-0020"],
-            "chongzhen": ["p-027-0012"],
+            "wanli": [
+              "p-027-0020"
+            ],
+            "chongzhen": [
+              "p-027-0012"
+            ],
             "review": "checked"
           }
         }
@@ -347,8 +438,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0022",
           "sources": {
-            "wanli": ["p-027-0020"],
-            "chongzhen": ["p-027-0012"],
+            "wanli": [
+              "p-027-0020"
+            ],
+            "chongzhen": [
+              "p-027-0012"
+            ],
             "review": "checked"
           }
         }
@@ -364,8 +459,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0023",
           "sources": {
-            "wanli": ["p-027-0020"],
-            "chongzhen": ["p-027-0013"],
+            "wanli": [
+              "p-027-0020"
+            ],
+            "chongzhen": [
+              "p-027-0013"
+            ],
             "review": "checked"
           }
         },
@@ -377,8 +476,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0024",
           "sources": {
-            "wanli": ["p-027-0020"],
-            "chongzhen": ["p-027-0013"],
+            "wanli": [
+              "p-027-0020"
+            ],
+            "chongzhen": [
+              "p-027-0013"
+            ],
             "review": "checked"
           }
         }
@@ -394,8 +497,13 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0025",
           "sources": {
-            "wanli": ["p-027-0021"],
-            "chongzhen": ["p-027-0014", "p-027-0016"],
+            "wanli": [
+              "p-027-0021"
+            ],
+            "chongzhen": [
+              "p-027-0014",
+              "p-027-0016"
+            ],
             "review": "checked"
           }
         }
@@ -411,8 +519,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0026",
           "sources": {
-            "wanli": ["p-027-0021"],
-            "chongzhen": ["p-027-0016"],
+            "wanli": [
+              "p-027-0021"
+            ],
+            "chongzhen": [
+              "p-027-0016"
+            ],
             "review": "checked"
           }
         },
@@ -424,8 +536,14 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0027",
           "sources": {
-            "wanli": ["p-027-0021", "p-027-0022"],
-            "chongzhen": ["p-027-0016", "p-027-0017"],
+            "wanli": [
+              "p-027-0021",
+              "p-027-0022"
+            ],
+            "chongzhen": [
+              "p-027-0016",
+              "p-027-0017"
+            ],
             "review": "checked"
           }
         }
@@ -441,8 +559,13 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0028",
           "sources": {
-            "wanli": ["p-027-0025"],
-            "chongzhen": ["p-027-0021", "p-027-0022"],
+            "wanli": [
+              "p-027-0025"
+            ],
+            "chongzhen": [
+              "p-027-0021",
+              "p-027-0022"
+            ],
             "review": "checked"
           }
         }
@@ -458,8 +581,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0029",
           "sources": {
-            "wanli": ["p-027-0025"],
-            "chongzhen": ["p-027-0022"],
+            "wanli": [
+              "p-027-0025"
+            ],
+            "chongzhen": [
+              "p-027-0022"
+            ],
             "review": "checked"
           }
         }
@@ -475,8 +602,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0030",
           "sources": {
-            "wanli": ["p-027-0031"],
-            "chongzhen": ["p-027-0027"],
+            "wanli": [
+              "p-027-0031"
+            ],
+            "chongzhen": [
+              "p-027-0027"
+            ],
             "review": "checked"
           }
         },
@@ -488,8 +619,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0031",
           "sources": {
-            "wanli": ["p-027-0032"],
-            "chongzhen": ["p-027-0028"],
+            "wanli": [
+              "p-027-0032"
+            ],
+            "chongzhen": [
+              "p-027-0028"
+            ],
             "review": "checked"
           }
         }
@@ -505,8 +640,12 @@ window.comicChapters[27] = {
           "height": 1024,
           "id": "jpm-027-0032",
           "sources": {
-            "wanli": ["p-027-0033"],
-            "chongzhen": ["p-027-0029"],
+            "wanli": [
+              "p-027-0033"
+            ],
+            "chongzhen": [
+              "p-027-0029"
+            ],
             "review": "checked"
           }
         }
@@ -522,10 +661,14 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0033",
           "sources": {
-            "wanli": ["p-027-0033"],
-            "chongzhen": ["p-027-0029"],
+            "wanli": [
+              "p-027-0033"
+            ],
+            "chongzhen": [
+              "p-027-0029"
+            ],
             "review": "checked",
-            "note": "詞話本逐格開出菜名，崇禎本只說八槅。"
+            "note": "詞話本逐格開出菜名，崇禎本只說八槅。圖中菜色只作示意。"
           }
         }
       ]
@@ -540,8 +683,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0034",
           "sources": {
-            "wanli": ["p-027-0033"],
-            "chongzhen": ["p-027-0029"],
+            "wanli": [
+              "p-027-0033"
+            ],
+            "chongzhen": [
+              "p-027-0029"
+            ],
             "review": "checked"
           }
         }
@@ -557,8 +704,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0035",
           "sources": {
-            "wanli": ["p-027-0034"],
-            "chongzhen": ["p-027-0030"],
+            "wanli": [
+              "p-027-0034"
+            ],
+            "chongzhen": [
+              "p-027-0030"
+            ],
             "review": "checked"
           }
         }
@@ -574,8 +725,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0036",
           "sources": {
-            "wanli": ["p-027-0035"],
-            "chongzhen": ["p-027-0030"],
+            "wanli": [
+              "p-027-0035"
+            ],
+            "chongzhen": [
+              "p-027-0030"
+            ],
             "review": "checked"
           }
         }
@@ -591,8 +746,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0037",
           "sources": {
-            "wanli": ["p-027-0036"],
-            "chongzhen": ["p-027-0031"],
+            "wanli": [
+              "p-027-0036"
+            ],
+            "chongzhen": [
+              "p-027-0031"
+            ],
             "review": "checked"
           }
         }
@@ -608,8 +767,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0038",
           "sources": {
-            "wanli": ["p-027-0036"],
-            "chongzhen": ["p-027-0031"],
+            "wanli": [
+              "p-027-0036"
+            ],
+            "chongzhen": [
+              "p-027-0031"
+            ],
             "review": "checked"
           }
         }
@@ -625,8 +788,13 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0039",
           "sources": {
-            "wanli": ["p-027-0037"],
-            "chongzhen": ["p-027-0031", "p-027-0032"],
+            "wanli": [
+              "p-027-0037"
+            ],
+            "chongzhen": [
+              "p-027-0031",
+              "p-027-0032"
+            ],
             "review": "checked"
           }
         }
@@ -642,8 +810,12 @@ window.comicChapters[27] = {
           "height": 504,
           "id": "jpm-027-0040",
           "sources": {
-            "wanli": ["p-027-0037"],
-            "chongzhen": ["p-027-0032"],
+            "wanli": [
+              "p-027-0037"
+            ],
+            "chongzhen": [
+              "p-027-0032"
+            ],
             "review": "checked",
             "note": "園門究竟是開是關？詞話本寫關，崇禎本兩次寫開。"
           }

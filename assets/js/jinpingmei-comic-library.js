@@ -149,7 +149,7 @@ import {buildPanels, findPanel, cast, highlights, inStory, place, readBackup, se
       const row = make('li'), body = make('div'), image = make('img');
       const heading = label(item.n)+' · 第 '+item.page+' 頁 · 第 '+item.panel+' 格';
       const open = link('',panelLink(item));
-      image.src = (item.image.includes('/insert-')?resources.localImages:resources.images)+item.image;
+      image.src = resources.images+item.image.replace(/\.jpg$/,'.webp');
       image.alt = item.alt;
       image.loading = 'lazy';
       const phrase = view === 'find-panels' ? keywords.value.trim() : '';

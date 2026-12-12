@@ -12,8 +12,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0001",
           "sources": {
-            "wanli": ["p-042-0005"],
-            "chongzhen": ["p-042-0004"],
+            "wanli": [
+              "p-042-0005"
+            ],
+            "chongzhen": [
+              "p-042-0004"
+            ],
             "review": "checked"
           }
         },
@@ -25,8 +29,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0002",
           "sources": {
-            "wanli": ["p-042-0005"],
-            "chongzhen": ["p-042-0004"],
+            "wanli": [
+              "p-042-0005"
+            ],
+            "chongzhen": [
+              "p-042-0004"
+            ],
             "review": "checked"
           }
         }
@@ -42,8 +50,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0003",
           "sources": {
-            "wanli": ["p-042-0005"],
-            "chongzhen": ["p-042-0004"],
+            "wanli": [
+              "p-042-0005"
+            ],
+            "chongzhen": [
+              "p-042-0004"
+            ],
             "review": "checked",
             "note": "菜色詳見詞話本。"
           }
@@ -56,8 +68,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0004",
           "sources": {
-            "wanli": ["p-042-0005"],
-            "chongzhen": ["p-042-0004"],
+            "wanli": [
+              "p-042-0005"
+            ],
+            "chongzhen": [
+              "p-042-0004"
+            ],
             "review": "checked"
           }
         }
@@ -73,8 +89,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0005",
           "sources": {
-            "wanli": ["p-042-0006"],
-            "chongzhen": ["p-042-0004"],
+            "wanli": [
+              "p-042-0006"
+            ],
+            "chongzhen": [
+              "p-042-0004"
+            ],
             "review": "checked"
           }
         }
@@ -90,8 +110,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0006",
           "sources": {
-            "wanli": ["p-042-0007"],
-            "chongzhen": ["p-042-0005"],
+            "wanli": [
+              "p-042-0007"
+            ],
+            "chongzhen": [
+              "p-042-0005"
+            ],
             "review": "checked",
             "note": "這些細節見詞話本。"
           }
@@ -108,8 +132,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0007",
           "sources": {
-            "wanli": ["p-042-0007"],
-            "chongzhen": ["p-042-0005"],
+            "wanli": [
+              "p-042-0007"
+            ],
+            "chongzhen": [
+              "p-042-0005"
+            ],
             "review": "checked"
           }
         },
@@ -121,8 +149,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0008",
           "sources": {
-            "wanli": ["p-042-0007"],
-            "chongzhen": ["p-042-0005"],
+            "wanli": [
+              "p-042-0007"
+            ],
+            "chongzhen": [
+              "p-042-0005"
+            ],
             "review": "checked"
           }
         }
@@ -138,8 +170,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0009",
           "sources": {
-            "wanli": ["p-042-0008"],
-            "chongzhen": ["p-042-0006"],
+            "wanli": [
+              "p-042-0008"
+            ],
+            "chongzhen": [
+              "p-042-0006"
+            ],
             "review": "checked"
           }
         },
@@ -151,8 +187,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0010",
           "sources": {
-            "wanli": ["p-042-0008"],
-            "chongzhen": ["p-042-0006"],
+            "wanli": [
+              "p-042-0008"
+            ],
+            "chongzhen": [
+              "p-042-0006"
+            ],
             "review": "checked"
           }
         }
@@ -168,8 +208,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0011",
           "sources": {
-            "wanli": ["p-042-0008"],
-            "chongzhen": ["p-042-0006"],
+            "wanli": [
+              "p-042-0008"
+            ],
+            "chongzhen": [
+              "p-042-0006"
+            ],
             "review": "checked",
             "note": "衣色詳見詞話本。"
           }
@@ -186,8 +230,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0012",
           "sources": {
-            "wanli": ["p-042-0009"],
-            "chongzhen": ["p-042-0007"],
+            "wanli": [
+              "p-042-0009"
+            ],
+            "chongzhen": [
+              "p-042-0007"
+            ],
             "review": "checked",
             "note": "兩本都說四架，往下卻只分說一架和兩架。"
           }
@@ -204,8 +252,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0013",
           "sources": {
-            "wanli": ["p-042-0010"],
-            "chongzhen": ["p-042-0007"],
+            "wanli": [
+              "p-042-0010"
+            ],
+            "chongzhen": [
+              "p-042-0007"
+            ],
             "review": "checked"
           }
         },
@@ -217,8 +269,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0014",
           "sources": {
-            "wanli": ["p-042-0010"],
-            "chongzhen": ["p-042-0007"],
+            "wanli": [
+              "p-042-0010"
+            ],
+            "chongzhen": [
+              "p-042-0007"
+            ],
             "review": "checked"
           }
         }
@@ -234,8 +290,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0015",
           "sources": {
-            "wanli": ["p-042-0010"],
-            "chongzhen": ["p-042-0007"],
+            "wanli": [
+              "p-042-0010"
+            ],
+            "chongzhen": [
+              "p-042-0007"
+            ],
             "review": "checked"
           }
         },
@@ -247,8 +307,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0016",
           "sources": {
-            "wanli": ["p-042-0010"],
-            "chongzhen": ["p-042-0007"],
+            "wanli": [
+              "p-042-0010"
+            ],
+            "chongzhen": [
+              "p-042-0007"
+            ],
             "review": "checked"
           }
         }
@@ -264,9 +328,14 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0017",
           "sources": {
-            "wanli": ["p-042-0011"],
-            "chongzhen": ["p-042-0007"],
-            "review": "checked"
+            "wanli": [
+              "p-042-0011"
+            ],
+            "chongzhen": [
+              "p-042-0007"
+            ],
+            "review": "checked",
+            "note": "雙陸是兩人對玩的棋戲。圖中棋盤和棋子只作示意。"
           }
         },
         {
@@ -277,8 +346,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0018",
           "sources": {
-            "wanli": ["p-042-0012"],
-            "chongzhen": ["p-042-0008"],
+            "wanli": [
+              "p-042-0012"
+            ],
+            "chongzhen": [
+              "p-042-0008"
+            ],
             "review": "checked",
             "note": "詞話本寫駿馬，崇禎本寫寶馬。"
           }
@@ -295,8 +368,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0019",
           "sources": {
-            "wanli": ["p-042-0013"],
-            "chongzhen": ["p-042-0008"],
+            "wanli": [
+              "p-042-0013"
+            ],
+            "chongzhen": [
+              "p-042-0008"
+            ],
             "review": "checked"
           }
         }
@@ -312,8 +389,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0020",
           "sources": {
-            "wanli": ["p-042-0014"],
-            "chongzhen": ["p-042-0009"],
+            "wanli": [
+              "p-042-0014"
+            ],
+            "chongzhen": [
+              "p-042-0009"
+            ],
             "review": "checked"
           }
         }
@@ -329,8 +410,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0021",
           "sources": {
-            "wanli": ["p-042-0014"],
-            "chongzhen": ["p-042-0009"],
+            "wanli": [
+              "p-042-0014"
+            ],
+            "chongzhen": [
+              "p-042-0009"
+            ],
             "review": "checked"
           }
         },
@@ -342,8 +427,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0022",
           "sources": {
-            "wanli": ["p-042-0015"],
-            "chongzhen": ["p-042-0009"],
+            "wanli": [
+              "p-042-0015"
+            ],
+            "chongzhen": [
+              "p-042-0009"
+            ],
             "review": "checked"
           }
         }
@@ -359,8 +448,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0023",
           "sources": {
-            "wanli": ["p-042-0015"],
-            "chongzhen": ["p-042-0009"],
+            "wanli": [
+              "p-042-0015"
+            ],
+            "chongzhen": [
+              "p-042-0009"
+            ],
             "review": "checked"
           }
         },
@@ -372,8 +465,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0024",
           "sources": {
-            "wanli": ["p-042-0015"],
-            "chongzhen": ["p-042-0009"],
+            "wanli": [
+              "p-042-0015"
+            ],
+            "chongzhen": [
+              "p-042-0009"
+            ],
             "review": "checked"
           }
         }
@@ -389,8 +486,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0025",
           "sources": {
-            "wanli": ["p-042-0016"],
-            "chongzhen": ["p-042-0010"],
+            "wanli": [
+              "p-042-0016"
+            ],
+            "chongzhen": [
+              "p-042-0010"
+            ],
             "review": "checked",
             "note": "詞話本先稱韓金釧兒，這裡又寫韓玉釧兒。崇禎本兩處都作玉釧。"
           }
@@ -403,8 +504,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0026",
           "sources": {
-            "wanli": ["p-042-0016"],
-            "chongzhen": ["p-042-0010"],
+            "wanli": [
+              "p-042-0016"
+            ],
+            "chongzhen": [
+              "p-042-0010"
+            ],
             "review": "checked"
           }
         }
@@ -420,8 +525,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0027",
           "sources": {
-            "wanli": ["p-042-0016"],
-            "chongzhen": ["p-042-0010"],
+            "wanli": [
+              "p-042-0016"
+            ],
+            "chongzhen": [
+              "p-042-0010"
+            ],
             "review": "checked"
           }
         }
@@ -437,8 +546,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0028",
           "sources": {
-            "wanli": ["p-042-0017"],
-            "chongzhen": ["p-042-0011"],
+            "wanli": [
+              "p-042-0017"
+            ],
+            "chongzhen": [
+              "p-042-0011"
+            ],
             "review": "checked"
           }
         }
@@ -454,8 +567,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0029",
           "sources": {
-            "wanli": ["p-042-0017"],
-            "chongzhen": ["p-042-0011"],
+            "wanli": [
+              "p-042-0017"
+            ],
+            "chongzhen": [
+              "p-042-0011"
+            ],
             "review": "checked",
             "note": "雙陸是一種用骰子行棋的遊戲，畫中棋具只示意。"
           }
@@ -472,8 +589,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0030",
           "sources": {
-            "wanli": ["p-042-0018"],
-            "chongzhen": ["p-042-0012"],
+            "wanli": [
+              "p-042-0018"
+            ],
+            "chongzhen": [
+              "p-042-0012"
+            ],
             "review": "checked"
           }
         }
@@ -489,8 +610,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0031",
           "sources": {
-            "wanli": ["p-042-0019"],
-            "chongzhen": ["p-042-0013"],
+            "wanli": [
+              "p-042-0019"
+            ],
+            "chongzhen": [
+              "p-042-0013"
+            ],
             "review": "checked"
           }
         },
@@ -502,8 +627,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0032",
           "sources": {
-            "wanli": ["p-042-0019"],
-            "chongzhen": ["p-042-0013"],
+            "wanli": [
+              "p-042-0019"
+            ],
+            "chongzhen": [
+              "p-042-0013"
+            ],
             "review": "checked"
           }
         }
@@ -519,8 +648,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0033",
           "sources": {
-            "wanli": ["p-042-0019"],
-            "chongzhen": ["p-042-0013"],
+            "wanli": [
+              "p-042-0019"
+            ],
+            "chongzhen": [
+              "p-042-0013"
+            ],
             "review": "checked"
           }
         }
@@ -536,8 +669,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0034",
           "sources": {
-            "wanli": ["p-042-0020"],
-            "chongzhen": ["p-042-0013"],
+            "wanli": [
+              "p-042-0020"
+            ],
+            "chongzhen": [
+              "p-042-0013"
+            ],
             "review": "checked"
           }
         },
@@ -549,8 +686,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0035",
           "sources": {
-            "wanli": ["p-042-0021"],
-            "chongzhen": ["p-042-0013"],
+            "wanli": [
+              "p-042-0021"
+            ],
+            "chongzhen": [
+              "p-042-0013"
+            ],
             "review": "checked"
           }
         }
@@ -566,8 +707,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0036",
           "sources": {
-            "wanli": ["p-042-0022"],
-            "chongzhen": ["p-042-0014"],
+            "wanli": [
+              "p-042-0022"
+            ],
+            "chongzhen": [
+              "p-042-0014"
+            ],
             "review": "checked",
             "note": "攢盒裡的果品名目見詞話本。"
           }
@@ -584,8 +729,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0037",
           "sources": {
-            "wanli": ["p-042-0022"],
-            "chongzhen": ["p-042-0014"],
+            "wanli": [
+              "p-042-0022"
+            ],
+            "chongzhen": [
+              "p-042-0014"
+            ],
             "review": "checked",
             "note": "人散後才出門，見詞話本。"
           }
@@ -602,8 +751,13 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0038",
           "sources": {
-            "wanli": ["p-042-0022", "p-042-0023"],
-            "chongzhen": ["p-042-0014"],
+            "wanli": [
+              "p-042-0022",
+              "p-042-0023"
+            ],
+            "chongzhen": [
+              "p-042-0014"
+            ],
             "review": "checked",
             "note": "以下幾格跟著燈詞看曲中景，直到回到街上的看客。崇禎本只交代唱曲。",
             "relation": "abridged"
@@ -621,8 +775,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0039",
           "sources": {
-            "wanli": ["p-042-0024"],
-            "chongzhen": ["p-042-0014"],
+            "wanli": [
+              "p-042-0024"
+            ],
+            "chongzhen": [
+              "p-042-0014"
+            ],
             "review": "checked",
             "note": "燈詞見詞話本。",
             "relation": "abridged"
@@ -636,8 +794,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0040",
           "sources": {
-            "wanli": ["p-042-0025"],
-            "chongzhen": ["p-042-0014"],
+            "wanli": [
+              "p-042-0025"
+            ],
+            "chongzhen": [
+              "p-042-0014"
+            ],
             "review": "checked",
             "note": "燈詞見詞話本。",
             "relation": "abridged"
@@ -655,8 +817,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0041",
           "sources": {
-            "wanli": ["p-042-0026"],
-            "chongzhen": ["p-042-0014"],
+            "wanli": [
+              "p-042-0026"
+            ],
+            "chongzhen": [
+              "p-042-0014"
+            ],
             "review": "checked",
             "note": "燈詞見詞話本。",
             "relation": "abridged"
@@ -670,8 +836,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0042",
           "sources": {
-            "wanli": ["p-042-0027"],
-            "chongzhen": ["p-042-0014"],
+            "wanli": [
+              "p-042-0027"
+            ],
+            "chongzhen": [
+              "p-042-0014"
+            ],
             "review": "checked",
             "relation": "abridged",
             "note": "燈詞見詞話本。"
@@ -689,8 +859,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0043",
           "sources": {
-            "wanli": ["p-042-0028"],
-            "chongzhen": ["p-042-0014"],
+            "wanli": [
+              "p-042-0028"
+            ],
+            "chongzhen": [
+              "p-042-0014"
+            ],
             "review": "checked"
           }
         }
@@ -706,8 +880,13 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0044",
           "sources": {
-            "wanli": ["p-042-0029"],
-            "chongzhen": ["p-042-0014", "p-042-0015"],
+            "wanli": [
+              "p-042-0029"
+            ],
+            "chongzhen": [
+              "p-042-0014",
+              "p-042-0015"
+            ],
             "review": "checked",
             "quotes": {
               "wanli": "最高處一雙仙鶴",
@@ -728,8 +907,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0045",
           "sources": {
-            "wanli": ["p-042-0029"],
-            "chongzhen": ["p-042-0015"],
+            "wanli": [
+              "p-042-0029"
+            ],
+            "chongzhen": [
+              "p-042-0015"
+            ],
             "review": "checked"
           }
         },
@@ -741,8 +924,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0046",
           "sources": {
-            "wanli": ["p-042-0029"],
-            "chongzhen": ["p-042-0015"],
+            "wanli": [
+              "p-042-0029"
+            ],
+            "chongzhen": [
+              "p-042-0015"
+            ],
             "review": "checked"
           }
         }
@@ -758,8 +945,13 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0047",
           "sources": {
-            "wanli": ["p-042-0030"],
-            "chongzhen": ["p-042-0015", "p-042-0016"],
+            "wanli": [
+              "p-042-0030"
+            ],
+            "chongzhen": [
+              "p-042-0015",
+              "p-042-0016"
+            ],
             "review": "checked",
             "note": "這首詩見詞話本。",
             "relation": "context"
@@ -777,8 +969,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0048",
           "sources": {
-            "wanli": ["p-042-0032"],
-            "chongzhen": ["p-042-0016"],
+            "wanli": [
+              "p-042-0032"
+            ],
+            "chongzhen": [
+              "p-042-0016"
+            ],
             "review": "checked"
           }
         }
@@ -794,8 +990,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0049",
           "sources": {
-            "wanli": ["p-042-0032"],
-            "chongzhen": ["p-042-0016"],
+            "wanli": [
+              "p-042-0032"
+            ],
+            "chongzhen": [
+              "p-042-0016"
+            ],
             "review": "checked"
           }
         }
@@ -812,8 +1012,14 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0050",
           "sources": {
-            "wanli": ["p-042-0033", "p-042-0032"],
-            "chongzhen": ["p-042-0017", "p-042-0016"],
+            "wanli": [
+              "p-042-0033",
+              "p-042-0032"
+            ],
+            "chongzhen": [
+              "p-042-0017",
+              "p-042-0016"
+            ],
             "review": "checked"
           }
         }
@@ -829,8 +1035,12 @@ window.comicChapters[42] = {
           "height": 504,
           "id": "jpm-042-0051",
           "sources": {
-            "wanli": ["p-042-0033"],
-            "chongzhen": ["p-042-0017"],
+            "wanli": [
+              "p-042-0033"
+            ],
+            "chongzhen": [
+              "p-042-0017"
+            ],
             "review": "checked"
           }
         },
@@ -842,8 +1052,12 @@ window.comicChapters[42] = {
           "height": 566,
           "id": "jpm-042-0052",
           "sources": {
-            "wanli": ["p-042-0035"],
-            "chongzhen": ["p-042-0018"],
+            "wanli": [
+              "p-042-0035"
+            ],
+            "chongzhen": [
+              "p-042-0018"
+            ],
             "review": "checked",
             "note": "崇禎本另有結句「不愁明月盡，自有夜珠來」。",
             "relation": "context"

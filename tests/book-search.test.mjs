@@ -90,7 +90,7 @@ test('輕索引的 file／章回數／段落數與各版索引檔一致', () => 
     assert.deepEqual(meta.toc.map((row) => row[0]), data.chapters.map((ch) => ch.c));
   }
   assert.equal(index.editions.reduce((n, e) => n + e.chapters, 0), 690, '全站章回數應為 690');
-  assert.equal(index.editions.reduce((n, e) => n + e.paragraphs, 0), 19333, '全站段落數應為 19333');
+  assert.equal(index.editions.reduce((n, e) => n + e.paragraphs, 0), 19332, '全站段落數應為 19332');
 });
 
 test('章回號三位零填、依號碼遞增；段序遞增且為正整數', () => {
@@ -394,4 +394,15 @@ test('llms.txt 收了搜尋頁，描述沿用頁面 front matter 原文', () => 
   const llms = readFileSync('llms.txt', 'utf8');
   assert.ok(llms.includes('https://swanky.github.io/books/search/'), 'llms.txt 沒有搜尋頁');
   assert.ok(llms.includes(desc[1]), 'llms.txt 的描述沒有沿用頁面 description（不得自行改寫）');
+});
+
+test('金瓶梅的分類標籤、排版碼與整理者校記均排除於小說段落之外',()=>{
+  for(const key of ['jinpingmei-wanli','jinpingmei-chongzhen']){
+    for(const ch of onDisk.get(key).chapters)
+      assert.doesNotMatch(JSON.stringify(ch.ps),/Category:金瓶梅|\d+px\|page=|大安本此處|維基文庫舊版/);
+  }
+  const html=readFileSync('_jinpingmei/chongzhen-100.html','utf8');
+  assert.match(html,/id="p-100-0048"/);
+  assert.match(html,/改名做西門安，承受家業/);
+  assert.match(html,/<details>.*維基文庫舊版.*<\/details>/);
 });

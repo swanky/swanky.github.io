@@ -115,17 +115,17 @@ window.comicChapters[15] = {
           }
         },
         {
-          "image": "ch15/08.jpg",
+          "image": "ch15/insert-revision-8.jpg",
           "text": "上樓靠窗，月娘一身紅襖綠裙。嬌兒、玉樓、金蓮都穿白襖藍裙，一個罩沉香色，一個罩綠，一個罩紅。",
-          "alt": "四位女眷在湘簾下依窗向街上看。",
-          "width": 763,
-          "height": 507,
+          "alt": "四人並肩倚窗，金蓮穿著大紅比甲，側頭托腮。",
+          "width": 1536,
+          "height": 1024,
           "id": "jpm-015-0008",
           "sources": {
             "wanli": ["p-015-0006"],
             "chongzhen": ["p-015-0005"],
             "review": "checked",
-            "note": "留心金蓮罩在白襖外的大紅比甲，稍後樓下有人憑它認人。畫面把外衣畫暗了，也提前點亮了燈。"
+            "note": "同樣穿白襖藍裙，三人外罩的比甲各是什麼顏色？記住金蓮這件大紅的，等一會兒樓下有人要憑它認人。"
           }
         }
       ]
@@ -133,9 +133,9 @@ window.comicChapters[15] = {
     {
       "panels": [
         {
-          "image": "ch15/09.jpg",
+          "image": "ch15/insert-revision-9.jpg",
           "text": "一眼往街心看，是整座鰲山；再細看，山石間雙龍戲水，雲上還立著一隻鶴。",
-          "alt": "鰲山燈架上雙龍盤繞，白鶴在上。",
+          "alt": "日光下，鰲山彩燈上雙龍盤繞，白鶴立在雲端。",
           "width": 1536,
           "height": 1024,
           "id": "jpm-015-0009",
@@ -150,11 +150,11 @@ window.comicChapters[15] = {
     {
       "panels": [
         {
-          "image": "ch15/10.jpg",
+          "image": "ch15/insert-revision-10.jpg",
           "text": "荷花、綉毬、雪花，一層又一層。看燈的人剛走過一架，就在下一架前停住。",
-          "alt": "人群從荷花燈架轉入綉毬燈影下。",
-          "width": 762,
-          "height": 506,
+          "alt": "行人穿過燈市，攤前掛滿荷花、綉毬和雪花形的紙燈。",
+          "width": 1536,
+          "height": 1024,
           "id": "jpm-015-0010",
           "sources": {
             "wanli": ["p-015-0007"],
@@ -167,11 +167,11 @@ window.comicChapters[15] = {
     {
       "panels": [
         {
-          "image": "ch15/11.jpg",
-          "text": "月娘跟嬌兒回席，金蓮和玉樓仍倚著窗。金蓮咬開瓜子，瓜子皮往樓下落。",
-          "alt": "金蓮伸手取瓜子，一片瓜子皮從欄杆前飄落。",
-          "width": 760,
-          "height": 506,
+          "image": "ch15/insert-revision-11.jpg",
+          "text": "月娘跟嬌兒回席，金蓮和玉樓仍倚著窗，兩個唱曲的也在窗邊。金蓮咬開瓜子，瓜子皮往樓下落。",
+          "alt": "金蓮把瓜子送到唇邊，玉樓在後頭看著她笑。",
+          "width": 1536,
+          "height": 1024,
           "id": "jpm-015-0011",
           "sources": {
             "wanli": ["p-015-0008"],
@@ -184,11 +184,11 @@ window.comicChapters[15] = {
     {
       "panels": [
         {
-          "image": "ch15/12.jpg",
+          "image": "ch15/insert-revision-12.jpg",
           "text": "一盞大魚燈掛在架上，後面還綴著一串小魚、蝦、蟹。金蓮朝席上喚嬌兒。\n潘金蓮：「二姐姐你來看！」",
-          "alt": "金蓮在玉樓身邊發現魚燈，朝席上的嬌兒招呼。",
-          "width": 762,
-          "height": 504,
+          "alt": "金蓮伸手指著街對面的大魚燈，回身招呼嬌兒。",
+          "width": 1536,
+          "height": 1024,
           "id": "jpm-015-0012",
           "sources": {
             "wanli": ["p-015-0008"],
@@ -197,11 +197,11 @@ window.comicChapters[15] = {
           }
         },
         {
-          "image": "ch15/13.jpg",
+          "image": "ch15/insert-revision-13.jpg",
           "text": "一陣風掃來，把紙紮的婆子燈颳破好大一個洞。樓上笑倒了，樓下的人卻齊齊抬起了頭。",
-          "alt": "破損的紙人燈在風裡偏轉，行人望向樓上。",
-          "width": 759,
-          "height": 503,
+          "alt": "紙人燈破了個大洞，樓下的人仰起頭來。",
+          "width": 1536,
+          "height": 1024,
           "id": "jpm-015-0013",
           "sources": {
             "wanli": ["p-015-0008"],
@@ -214,11 +214,11 @@ window.comicChapters[15] = {
     {
       "panels": [
         {
-          "image": "ch15/14.jpg",
+          "image": "ch15/insert-revision-14.jpg",
           "text": "樓下的人擠得挨肩擦背，爭著猜樓上兩個婦人的身分。有人認定是公侯家的女眷，也有人猜是請來彈唱的。",
-          "alt": "看客背對燈架，擠在樓下仰頭。",
-          "width": 763,
-          "height": 507,
+          "alt": "樓下擠滿看客，眾人仰頭望向樓欄。",
+          "width": 1536,
+          "height": 1024,
           "id": "jpm-015-0014",
           "sources": {
             "wanli": ["p-015-0008"],
@@ -231,9 +231,9 @@ window.comicChapters[15] = {
     {
       "panels": [
         {
-          "image": "ch15/15.jpg",
+          "image": "ch15/insert-revision-15.jpg",
           "text": "有個人指著那身大紅比甲，說像是賣炊餅武大郎的娘子。人群裡忽然擠出另一個聲音。\n看燈人：「你們沒要緊，指說他怎的？咱們散開罷。」",
-          "alt": "一人低聲辨認金蓮，旁人示意散開。",
+          "alt": "灰鬚男子抬手朝樓上比畫，身旁的人豎起手指。",
           "width": 1536,
           "height": 1024,
           "id": "jpm-015-0015",
@@ -249,11 +249,11 @@ window.comicChapters[15] = {
           }
         },
         {
-          "image": "ch15/16.jpg",
+          "image": "ch15/insert-revision-16.jpg",
           "text": "月娘把金蓮、玉樓喚回席上。樓下還熱鬧，桌邊已經說起告辭的話。",
-          "alt": "月娘在宴席邊招呼靠窗的兩人。",
-          "width": 759,
-          "height": 503,
+          "alt": "月娘坐在桌邊，向穿紅、綠比甲的兩人招手。",
+          "width": 1536,
+          "height": 1024,
           "id": "jpm-015-0016",
           "sources": {
             "wanli": ["p-015-0009"],
@@ -266,9 +266,9 @@ window.comicChapters[15] = {
     {
       "panels": [
         {
-          "image": "ch15/17.jpg",
+          "image": "ch15/insert-revision-17.jpg",
           "text": "瓶兒挽留，燈還沒點。月娘卻惦記家中。\n吳月娘：「今日他爹不在家，家裏無人，光丟著些丫頭們，我不放心。」",
-          "alt": "瓶兒隔桌挽客，月娘已側身要起。",
+          "alt": "瓶兒探身挽留，月娘已起身。兩人之間掛著一盞未點的燈。",
           "width": 1536,
           "height": 1024,
           "id": "jpm-015-0017",
@@ -276,7 +276,7 @@ window.comicChapters[15] = {
             "wanli": ["p-015-0009"],
             "chongzhen": ["p-015-0008"],
             "review": "checked",
-            "note": "回頭看樓上樓下的燈。前幾格借了夜景，原文要等月娘、嬌兒上轎，樓上才點起燈。",
+            "note": "街上早已擺滿彩燈，瓶兒怎麼還說「燈兒也沒點」？再往下讀，看看月娘和嬌兒上轎後，樓上才做了什麼。",
             "quotes": {
               "wanli": "燈兒也沒點",
               "chongzhen": "燈兒也沒點"

@@ -132,3 +132,22 @@ test('乳餅跨兩段、撥浪鼓先於哭聲、十六歲是西門慶說的',()=
   assert.match(frame(59,89).text,/哭/);
   assert.match(frame(35,34).sources.note,/西門慶/);
 });
+
+test('人物對照每人使用一幅獨立方形特寫',()=>{
+  const page=read('jinpingmei/comic/cast/index.html');
+  const keys=Array.from(page.matchAll(/^    portrait: ([a-z-]+)$/gm),m=>m[1]);
+  assert.ok(keys.length>=6);
+  assert.equal(new Set(keys).size,keys.length);
+  const files=new Set();
+  for(const key of keys){
+    const bytes=readFileSync(new URL('../assets/jinpingmei-comic/cast/'+key+'.webp',import.meta.url));
+    const header=bytes.toString('ascii',8,16);
+    assert.match(header,/^WEBPVP8[ X]$/);
+    const extended=header.endsWith('X');
+    const w=extended?bytes.readUIntLE(24,3)+1:bytes.readUInt16LE(26)&0x3fff;
+    const h=extended?bytes.readUIntLE(27,3)+1:bytes.readUInt16LE(28)&0x3fff;
+    assert.ok(w===h&&w>=960,key);
+    files.add(bytes.toString('base64'));
+  }
+  assert.equal(files.size,keys.length);
+});
