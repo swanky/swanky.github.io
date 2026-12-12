@@ -27,7 +27,7 @@ test('漫畫目錄、人物頁和每回的導覽都能直接回主站，讀完�
 test('漫畫目錄的搜尋範圍涵蓋已收錄的畫格，每格都有原文段落',()=>{
   assert.equal(panels.size,chapters.reduce((sum,item)=>sum+item.panels,0));
   for (const panel of all) {
-    assert.ok(panel.image && panel.source,place(panel));
+    assert.ok(panel.image && panel.source && panel.chongzhen,place(panel));
     assert.equal(panels.get(place(panel)),panel);
   }
   const sample = all.filter(m=>m.n<=60);
@@ -67,5 +67,18 @@ test('書房還原從本站索引取得圖片，只接受已收錄的畫格和�
   assert.equal(restored.favorites[0].image,panels.get('2-17-2').image);
   for (const invalid of [{finished:[-1]},{favorites:[{n:'2',page:17,panel:2}]},{bookmarks:[{...mark,page:999}]},{format:'other'}]) {
     assert.throws(()=>readBackup({...data,...invalid},panels));
+  }
+});
+
+test('每回都有對應的大圖封面，搜尋連結依各版本分別取段號',()=>{
+  for (const {number} of chapters) {
+    const id = String(number).padStart(3,'0');
+    const file = readFileSync(new URL('../assets/jinpingmei-comic/covers/'+id+'.webp',import.meta.url));
+    assert.equal(file.toString('ascii',8,12),'WEBP',id);
+    window.comicChapters[number].pages.forEach((sheet,page)=>sheet.panels.forEach((frame,index)=>{
+      const item=panels.get(place({n:number,page:page+1,panel:index+1}));
+      assert.equal(item.source,frame.sources.wanli[0]);
+      assert.equal(item.chongzhen,frame.sources.chongzhen[0]);
+    }));
   }
 });

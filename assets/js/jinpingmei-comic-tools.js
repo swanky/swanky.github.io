@@ -168,6 +168,7 @@ window.initComicTools = function ({
           const stop=text.lastIndexOf('。',left-1);
           if(stop>=0&&left-stop<24)left=stop+1;
         }
+        if(intro>=0&&intro<left&&intro+lead.length>=left)left=intro;
         const separate=compact&&intro>=0&&intro+lead.length<left;
         const right=compact?boundary(Math.min(text.length,Math.max(left+(mobile?58:140),start+(quote?.length||0)+(mobile?12:40)))):text.length;
         const endOfSentence=separate?text.indexOf('。',start+quote.length):-1;

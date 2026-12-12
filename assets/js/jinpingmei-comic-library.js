@@ -1,4 +1,4 @@
-import {buildPanels, findPanel, cast, highlights, inStory, place, readBackup, search, seen} from './jinpingmei-comic-shelf.js?v=3';
+import {buildPanels, findPanel, cast, highlights, inStory, place, readBackup, search, seen} from './jinpingmei-comic-shelf.js?v=4';
 
 (() => {
   'use strict';
@@ -68,10 +68,34 @@ import {buildPanels, findPanel, cast, highlights, inStory, place, readBackup, se
   const character = el('character'), keywords = el('keywords'), field = el('search-field');
   let library, view='chapters', pick='', results=[], shown=0, generation=0, panelsTask;
   safe.checked = read('hide-spoilers') === true;
+  const scenes=[...document.querySelectorAll('.scene')];
+  const captions=[...document.querySelectorAll('.scene-controls a')];
+  let sceneIndex=0;
+  function turn(step){
+    sceneIndex=(sceneIndex+step+scenes.length)%scenes.length;
+    scenes.forEach((img,i)=>{img.hidden=captions[i].hidden=i!==sceneIndex;});
+  }
+  el('prev-scene').onclick=()=>turn(-1);
+  el('next-scene').onclick=()=>turn(1);
+  document.querySelector('.scene-controls').hidden=false;
+  function layout(compact){
+    el('chapters').classList.toggle('compact',compact);
+    el('gallery-view').setAttribute('aria-pressed',String(!compact));
+    el('compact-view').setAttribute('aria-pressed',String(compact));
+  }
+  for(const name of ['gallery','compact']){
+    el(name+'-view').onclick=()=>{
+      layout(name==='compact');
+      try{write('layout',name);}catch{}
+    };
+  }
+  layout(read('layout')==='compact');
   function menu() {
     const {latest,bookmarks,finished} = library, resume = el('continue-reading');
     el('reading-stats').textContent = '讀完 '+finished.size+'／'+rows.length+' 回（'+
       Math.round(finished.size/rows.length*100)+'%）';
+    document.documentElement.classList.toggle('private-shelf',safe.checked);
+    el('start-reading').hidden=Boolean(latest);
     resume.hidden = !latest;
     if (latest) {
       resume.href = panelLink(latest);
@@ -85,7 +109,10 @@ import {buildPanels, findPanel, cast, highlights, inStory, place, readBackup, se
       const current = status === 'current';
       row.querySelector('.chapter-state').textContent = current ? '讀到第 '+bookmark.page+' 頁' :
         status === 'finished' ? '已讀完' : '未讀';
-      row.classList.toggle('concealed',safe.checked && !finished.has(n));
+      const concealed=safe.checked&&!finished.has(n);
+      row.classList.toggle('concealed',concealed);
+      row.dataset.status=status;
+      row.querySelector('.open-chapter').setAttribute('aria-label','讀'+label(n)+(concealed?'': ' '+row.querySelector('h2').textContent)+'漫畫');
       row.hidden = filter.value !== 'all' && filter.value !== status;
       if (!row.hidden) jump.add(new Option(label(n),String(n)));
     }
@@ -133,17 +160,24 @@ import {buildPanels, findPanel, cast, highlights, inStory, place, readBackup, se
         line.append(start,make('mark',phrase),rest.join(phrase));
       } else line.textContent = excerpt.length<=3 && item.alt ? excerpt+'　'+item.alt : excerpt;
       body.append(make('strong',heading),line);
-      open.append(image,body);
+      if(view==='find-panels')open.append(body,image);
+      else open.append(image,body);
       const controls = make('div'), feedback = make('span');
       controls.className = 'panel-links';
       feedback.setAttribute('role','status');
-      const source = new URL(rowFor(item.n).querySelector('.links a:last-child').href);
-      source.search = new URLSearchParams({comicPage:item.page,panel:item.panel});
-      if(item.id)source.searchParams.set('frame',item.id);
-      source.hash = item.source;
+      controls.append(link('讀這格',open.href));
+      for(const [edition,anchor,folder] of [['詞話本',item.source,''],['崇禎本',item.chongzhen,'chongzhen/']]){
+        if(!anchor)continue;
+        const chapter=anchor.split('-')[1];
+        const source=new URL('../'+folder+chapter+'/',rowFor(item.n).querySelector('.links a').href);
+        source.search=new URLSearchParams({comicPage:item.page,panel:item.panel});
+        if(item.id)source.searchParams.set('frame',item.id);
+        source.hash=anchor;
+        controls.append(link(edition,source));
+      }
       const button = make('button','分享這格');
       button.onclick = () => share(item,feedback);
-      controls.append(link('讀這格',open.href),link('查原文',source),button,feedback);
+      controls.append(button,feedback);
       row.append(open,controls);
       list.append(row);
     }
@@ -229,8 +263,15 @@ import {buildPanels, findPanel, cast, highlights, inStory, place, readBackup, se
   }
   nav.forEach(button=>button.onclick=()=>{
     selectView(button.getAttribute('aria-controls'));
-    if (view === 'find-panels') keywords.focus();
+    if (view === 'find-panels') {
+      el('comic-shelf').scrollIntoView({block:'start'});
+      keywords.focus({preventScroll:true});
+    }
   });
+  document.querySelector('.skip').onclick=()=>{
+    selectView('chapters');
+    el('chapters').focus({preventScroll:true});
+  };
   el('panel-search').onsubmit = event => {event.preventDefault();render();};
   keywords.oninput = field.onchange = character.onchange = render;
   el('more-panels').onclick = addResults;
@@ -281,8 +322,12 @@ import {buildPanels, findPanel, cast, highlights, inStory, place, readBackup, se
     refresh();
   };
   function refresh() {
+    const keepResults=view==='find-panels'&&!safe.checked;
+    safe.checked = read('hide-spoilers') === true;
+    layout(read('layout')==='compact');
     library = readShelf();
-    menu();render();
+    menu();
+    if(!keepResults||safe.checked)render();
   }
   library = readShelf();
   el('comic-shelf').hidden = false;

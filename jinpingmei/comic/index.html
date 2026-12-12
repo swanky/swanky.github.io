@@ -12,13 +12,23 @@ permalink: /jinpingmei/comic/
 <head>
   {% include jinpingmei/comic-head.html cover=first.cover %}
   <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-comic-library.css' | relative_url }}?v=2">
-  <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-comic-shelf.css' | relative_url }}?v=1">
+  <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-comic-shelf.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
-<body>
+<body class="comic-gallery">
+<script>
+  try { if(localStorage.getItem('swanky.comic.hide-spoilers')==='true')document.documentElement.classList.add('private-shelf'); } catch {}
+</script>
+<svg class="ornaments" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="blossom" viewBox="-22 -22 44 44">
+    {% for i in (0..4) %}<path transform="rotate({{ i | times: 72 }})" d="M0 -3C-12 -8 -9 -23 0 -19C9 -23 12 -8 0 -3Z" fill="currentColor"/>{% endfor %}
+    <circle r="2" fill="currentColor"/>
+  </symbol>
+  <symbol id="turn" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" fill="none" stroke-width="1.6"/></symbol>
+</svg>
 <a class="skip" href="#chapters">跳至章回</a>
 <nav class="rail" aria-label="作品導覽">
   <div class="rail-inner">
-    <a href="{{ '/jinpingmei/' | relative_url }}">金瓶梅宇宙</a>
+    <a href="{{ '/jinpingmei/' | relative_url }}"><svg aria-hidden="true"><use href="#blossom"/></svg>金瓶梅宇宙</a>
     <a href="{{ '/jinpingmei/comic/cast/' | relative_url }}">漫畫人物</a>
     <a href="{{ '/jinpingmei/text/' | relative_url }}">原文書房</a>
     <a href="{{ '/' | relative_url }}" aria-label="回主站，史旺基工作室首頁">回主站</a>
@@ -28,15 +38,39 @@ permalink: /jinpingmei/comic/
       data-index="{{ '/assets/jinpingmei-comic/library-index.js' | relative_url }}?v={{ site.time | date: '%s' }}"
       data-portraits="{{ '/jinpingmei/characters/' | relative_url }}"
       data-photos="{{ '/jinpingmei/photobook/' | relative_url }}">
-  <header class="book">
-    <p class="edition">詞話本（萬曆本）</p><h1>金瓶梅詞話漫畫</h1>
-    <p class="serial">目前收錄至{{ latest.label }}。部分對白改寫成白話。展開每頁的文字，就能逐格對照小說原文。</p>
-    <p><a href="{{ '/jinpingmei/reading/' | relative_url }}">一格兩讀 · 同一格漫畫，兩個版本怎麼寫？ ↗</a></p>
-    <div class="shelf-line">
-      <a id="continue-reading" class="action" hidden>接著讀</a>
-      <span id="reading-stats" class="serial"></span>
+  <header class="frontispiece">
+    <div class="story-art" aria-hidden="true">
+      <img class="scene" src="{{ '/assets/jinpingmei-comic/ch1/insert-reply.jpg' | relative_url }}" width="1536" height="1024" alt="" fetchpriority="high">
+      <img class="scene" src="{{ '/assets/jinpingmei-comic/ch1/insert-neighbors.jpg' | relative_url }}" width="1536" height="1024" alt="" hidden loading="lazy">
+      <img class="scene" src="{{ '/assets/jinpingmei-comic/ch1/insert-silk.jpg' | relative_url }}" width="1536" height="1024" alt="" hidden loading="lazy">
+    </div>
+    <svg class="plum" viewBox="0 0 330 250" fill="none" aria-hidden="true">
+      <path fill="currentColor" d="M-20 191Q46 140 86 69L120 38 178 9 224 -9 124 42 90 78 56 139 40 151Q20 176 -20 209ZM49 137L82 118 113 109 157 63 121 106 162 95 201 93 239 75 207 96 150 103 116 115 66 131 38 153ZM93 70L91 35 64 -5 94 33 100 62Z"/>
+      <path stroke="currentColor" stroke-width="2" d="M131 98q62 -43 62 -76M179 94l33 -23 15 -22M198 95l48 -4 37 4M40 150L33 83 17 56M96 60l32 -45"/>
+      {% assign buds = '22 78 28,80 31 23,92 49 16,122 87 35,154 70 25,181 27 20,190 81 29,212 55 19,238 82 18,147 16 19,45 122 22' | split: ',' %}
+      {% for bud in buds %}{% assign b = bud | split: ' ' %}<use href="#blossom" x="{{ b[0] }}" y="{{ b[1] }}" width="{{ b[2] }}" height="{{ b[2] }}"/>{% endfor %}
+    </svg>
+    <div class="cover-copy">
+      <p class="imprint">萬曆本改編<span></span>彩色連載 · {{ library.chapters.size }} 回</p>
+      <h1>金瓶梅<span>詞話</span><b>漫畫</b></h1>
+      <p class="intro">一盞茶，一疋緞，武松為何坐立難安？<br>跟著畫格讀故事，並讀詞話本與崇禎本。</p>
+      <div class="start-line">
+        <a id="start-reading" href="{{ '/jinpingmei/comic/001/' | relative_url }}">從第一回讀起<svg aria-hidden="true"><use href="#turn"/></svg></a>
+        <a id="continue-reading" hidden>接著讀</a>
+        <a class="read-together" href="{{ '/jinpingmei/reading/' | relative_url }}">一格兩讀</a>
+      </div>
+    </div>
+    <div class="scene-controls" hidden>
+      <button id="prev-scene" type="button" aria-label="上一幅"><svg aria-hidden="true"><use href="#turn"/></svg></button>
+      <span aria-live="polite" aria-atomic="true">
+        <a href="{{ '/jinpingmei/comic/001/' | relative_url }}?frame=jpm-001-0050#ch1-p25">第一回 · 捧茶回話</a>
+        <a href="{{ '/jinpingmei/comic/001/' | relative_url }}?frame=jpm-001-0051#ch1-p25" hidden>第一回 · 鄰舍回禮</a>
+        <a href="{{ '/jinpingmei/comic/001/' | relative_url }}?frame=jpm-001-0038#ch1-p25" hidden>第一回 · 數日贈緞</a>
+      </span>
+      <button id="next-scene" type="button" aria-label="下一幅"><svg aria-hidden="true"><use href="#turn"/></svg></button>
     </div>
   </header>
+  <div class="gallery-inset">
   <section id="comic-shelf" hidden aria-label="我的漫畫書房">
     <div class="shelf-line">
       <nav id="shelf-nav" aria-label="選擇書房內容">
@@ -50,6 +84,11 @@ permalink: /jinpingmei/comic/
     </div>
     <p id="safe-hint" class="serial" hidden>隱藏未讀完的回目和封面。搜尋、人物和推薦只顯示已讀完的章回，或這一回上次讀到的位置以前。跳頁也會更新位置。</p>
     <div id="chapter-filters" class="shelf-line">
+      <div class="view-buttons" role="group" aria-label="目錄版面">
+        <button id="gallery-view" type="button" aria-pressed="true" aria-controls="chapters"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg>大圖</button>
+        <button id="compact-view" type="button" aria-pressed="false" aria-controls="chapters"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 3h18M1 10h18M1 17h18" fill="none" stroke="currentColor" stroke-width="2"/></svg>列表</button>
+      </div>
+      <span id="reading-stats"></span>
       <label>顯示
         <select id="reading-filter">
           <option value="all">全部章回</option>
@@ -107,21 +146,35 @@ permalink: /jinpingmei/comic/
     <ol id="panel-list"></ol>
     <button id="more-panels" hidden>再看更多</button>
   </section>
-  <ol id="chapters" class="chapter-list" aria-label="漫畫章回目錄">
+  <ol id="chapters" tabindex="-1" class="chapter-list" aria-label="漫畫章回目錄">
   {% for ch in library.chapters %}
     {% assign id = ch.number | prepend: '00' | slice: -3, 3 %}
     {% capture chapter_url %}/jinpingmei/comic/{{ id }}/{% endcapture %}
     {% capture source_url %}/jinpingmei/text/{{ id }}/{% endcapture %}
     <li data-chapter="{{ ch.number }}" data-pages="{{ ch.pages }}">
-      <img src="{{ library.image_base | append: ch.thumbnail | escape }}" alt="" width="100" height="100" decoding="async"{% unless forloop.first %} loading="lazy"{% endunless %}>
-      <div><p class="ordinal">{{ ch.label }}</p><p class="chapter-state"></p><h2>{{ ch.title | escape }}</h2>
-        <div class="links"><a class="open-chapter" href="{{ chapter_url | relative_url }}" aria-label="讀{{ ch.label }}漫畫">讀漫畫</a><a href="{{ source_url | relative_url }}" aria-label="讀{{ ch.label }}原文">讀原文</a></div>
+      {% capture second_url %}/jinpingmei/text/chongzhen/{{ id }}/{% endcapture %}
+      {% assign lines = ch.title | split: ' ' %}
+      {% capture large_cover %}/assets/jinpingmei-comic/covers/{{ id }}.webp{% endcapture %}
+      <a class="open-chapter" href="{{ chapter_url | relative_url }}" aria-label="讀{{ ch.label }}漫畫">
+        <picture>
+          <source type="image/webp" srcset="{{ large_cover | relative_url }}">
+          <img src="{{ library.image_base | append: ch.thumbnail | escape }}" alt="" width="750" height="500" decoding="async"{% if forloop.index > 3 %} loading="lazy"{% endif %}>
+        </picture>
+        <div class="chapter-copy">
+          <div class="chapter-meta"><span class="ordinal">{{ ch.label }}</span><span class="chapter-state"></span></div>
+          <h2>{% for line in lines %}<span>{{ line | escape }}</span>{% endfor %}</h2>
+        </div>
+      </a>
+      <div class="links"><span>{{ ch.pages }} 頁 · {{ ch.panels }} 格</span>
+        <a href="{{ source_url | relative_url }}" aria-label="讀{{ ch.label }}詞話本">詞話本 ↗</a>
+        <a href="{{ second_url | relative_url }}" aria-label="讀{{ ch.label }}崇禎本">崇禎本 ↗</a>
       </div>
     </li>
   {% endfor %}
   </ol>
-  <footer><p>取材自《金瓶梅詞話》萬曆本。原典含成人內容，建議成年讀者閱讀。</p></footer>
+  <footer><p>取材自《金瓶梅詞話》萬曆本。部分對白改寫成白話，點「對照原文」可讀兩版原句。原典含成人內容，建議成年讀者閱讀。</p></footer>
+  </div>
 </main>
-<script type="module" src="{{ '/assets/js/jinpingmei-comic-library.js' | relative_url }}?v=4"></script>
+<script type="module" src="{{ '/assets/js/jinpingmei-comic-library.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

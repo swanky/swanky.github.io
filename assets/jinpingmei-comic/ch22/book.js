@@ -318,7 +318,8 @@ window.comicChapters[22] = {
           "sources": {
             "wanli": ["p-022-0010"],
             "chongzhen": ["p-022-0010"],
-            "review": "checked"
+            "review": "checked",
+            "note": "畫裡的紅襖紫裙沿用前一天的衣色。這一段只寫蕙蓮繫裙、臉紅，沒說當天穿什麼顏色。"
           }
         }
       ]

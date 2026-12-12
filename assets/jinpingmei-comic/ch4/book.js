@@ -83,7 +83,12 @@ window.comicChapters[4] = {
           "sources": {
             "wanli": ["p-004-0006"],
             "chongzhen": ["p-004-0005"],
-            "review": "checked"
+            "review": "checked",
+            "note": "金蓮接了衣裳嗎？詞話本寫她連忙伸手，崇禎本寫西門慶自己去搭。",
+            "quotes": {
+              "wanli": "連忙用手接了過去",
+              "chongzhen": "綠紗褶子"
+            }
           }
         }
       ]
@@ -100,7 +105,8 @@ window.comicChapters[4] = {
           "sources": {
             "wanli": ["p-004-0006"],
             "chongzhen": ["p-004-0005"],
-            "review": "checked"
+            "review": "checked",
+            "note": "詞話本掉的是一雙筷子，崇禎本只落了「一隻箸」。"
           }
         }
       ]
@@ -132,7 +138,12 @@ window.comicChapters[4] = {
           "sources": {
             "wanli": ["p-004-0006"],
             "chongzhen": ["p-004-0005"],
-            "review": "checked"
+            "review": "checked",
+            "note": "這格依詞話本。崇禎本裡，金蓮說「我要叫了起來哩！」，下文還寫西門慶「不由分說」。讀這一幕，兩版的金蓮各說了什麼？",
+            "quotes": {
+              "wanli": "你有心，奴亦有意",
+              "chongzhen": "我要叫了起來哩！"
+            }
           }
         },
         {
@@ -196,7 +207,7 @@ window.comicChapters[4] = {
       "panels": [
         {
           "image": "ch4/10.jpg",
-          "text": "王婆推門，拍手便喊。\n王婆：「你兩個做的好事！」",
+          "text": "王婆推門，拍著手說。\n王婆：「你兩個做的好事！」",
           "alt": "王婆推門進來，兩個人一齊抬頭。",
           "role": "main",
           "width": 621,
@@ -205,7 +216,8 @@ window.comicChapters[4] = {
           "sources": {
             "wanli": ["p-004-0008"],
             "chongzhen": ["p-004-0007"],
-            "review": "checked"
+            "review": "checked",
+            "note": "拍手的動作很大，聲音呢？崇禎本特地寫「低低說道」。"
           }
         },
         {
@@ -233,7 +245,8 @@ window.comicChapters[4] = {
           "sources": {
             "wanli": ["p-004-0008"],
             "chongzhen": ["p-004-0007"],
-            "review": "checked"
+            "review": "checked",
+            "note": "這格依詞話本畫金蓮下跪求饒。崇禎本寫她低頭，沒有下跪這個動作。"
           }
         }
       ],
@@ -266,7 +279,12 @@ window.comicChapters[4] = {
           "sources": {
             "wanli": ["p-004-0008"],
             "chongzhen": ["p-004-0007"],
-            "review": "checked"
+            "review": "checked",
+            "note": "詞話本裡，王婆還沒說條件，金蓮就答應了。崇禎本裡，王婆一再催逼，她才低聲答話。",
+            "quotes": {
+              "wanli": "便是十件，奴也依乾娘",
+              "chongzhen": "來便是了"
+            }
           }
         },
         {
@@ -362,7 +380,12 @@ window.comicChapters[4] = {
           "sources": {
             "wanli": ["p-004-0008"],
             "chongzhen": ["p-004-0007"],
-            "review": "checked"
+            "review": "checked",
+            "note": "誰把信物交給西門慶？詞話本是金蓮自己遞的。崇禎本裡金蓮不肯，王婆伸手從她袖裡掏出汗巾。",
+            "quotes": {
+              "wanli": "遞與西門慶收了",
+              "chongzhen": "婦人便不肯拿甚的出來"
+            }
           }
         }
       ]
@@ -563,7 +586,7 @@ window.comicChapters[4] = {
       "panels": [
         {
           "image": "ch4/32.jpg",
-          "text": "金蓮：「你家中有幾位娘子？幾個孩子？」\n西門慶：「除了正妻，還有三四個身邊人。只一個女兒，就要出嫁。」",
+          "text": "金蓮：「你家中有幾位娘子？幾個兒子？」\n西門慶：「除了正妻，還有三四個身邊人。沒兒子，只一個女兒，早晚要出嫁。」",
           "alt": "西門慶望著金蓮回答她。",
           "width": 621,
           "height": 621,
@@ -657,7 +680,7 @@ window.comicChapters[4] = {
       "panels": [
         {
           "image": "ch4/38.jpg",
-          "text": "鄆哥：「老叔，若能見著西門大官人，賺三五十文奉養我爹，也是好事。」",
+          "text": "鄆哥向老叔打聽，哪裡能見著西門大官人。",
           "alt": "鄆哥提著梨籃，在陶器攤前向白鬍子的老攤商問路。",
           "width": 881,
           "height": 881,
@@ -665,7 +688,8 @@ window.comicChapters[4] = {
           "sources": {
             "wanli": ["p-004-0027"],
             "chongzhen": ["p-004-0024"],
-            "review": "checked"
+            "review": "checked",
+            "note": "詞話本裡，鄆哥問路時就說想掙錢養父。崇禎本把這句話留到茶坊裡才說。"
           }
         }
       ]
@@ -708,7 +732,7 @@ window.comicChapters[4] = {
       "panels": [
         {
           "image": "ch4/41.jpg",
-          "text": "他把梨籃放下，先向乾娘問了好。\n鄆哥：「我來尋大官人，賺幾十文養活老爹。」",
+          "text": "他把梨籃放下，先向乾娘問了好。\n鄆哥：「我來尋大官人，賺三五十錢養活老爹。」",
           "alt": "鄆哥把一籃雪梨放在茶坊地上，向王婆招呼。",
           "role": "main",
           "width": 621,
@@ -772,7 +796,7 @@ window.comicChapters[4] = {
       "panels": [
         {
           "image": "ch4/44.jpg",
-          "text": "鄆哥：「你別獨個兒吃好處！真要我說出來，只怕賣炊餅的哥哥要發作！」\n這一句，正戳著王婆的痛處。",
+          "text": "鄆哥：「乾娘，別獨自吃，也分我一口汁水！真要我說出來，只怕賣炊餅的哥哥要發作！」\n這一句，正戳著王婆的痛處。",
           "alt": "鄆哥指向街上，王婆面色一沉。",
           "width": 621,
           "height": 621,
@@ -836,7 +860,7 @@ window.comicChapters[4] = {
       "panels": [
         {
           "image": "ch4/48.jpg",
-          "text": "鄆哥：「我叫你別慌！我偏要說給他聽，教你這場買賣做不成！」\n他提籃走了。要找的是誰，且聽下回。",
+          "text": "鄆哥：「老咬蟲，你等著！我偏要說給他聽，教你這場買賣做不成！」\n他提籃走了。要找的是誰，且聽下回。",
           "alt": "鄆哥緊攥梨籃快步走開，抿著嘴回望。王婆還站在遠處的茶坊前。",
           "width": 1536,
           "height": 1024,

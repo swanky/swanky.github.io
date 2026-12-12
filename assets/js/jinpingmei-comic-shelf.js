@@ -31,7 +31,7 @@ export function buildPanels(chapters) {
     const n = Number(chapter);
     book.pages.forEach((sheet,i) => sheet.panels.forEach((frame,j) => {
       const item = { id:frame.id, legacyPanel:frame.legacyPanel, n, page:i+1, panel:j+1, image:frame.image, text:frame.text || '',
-        alt:frame.alt || '', source:frame.sources?.wanli[0] || frame.source || sheet.source };
+        alt:frame.alt || '', chongzhen:frame.sources?.chongzhen?.[0], source:frame.sources?.wanli?.[0] || frame.source || sheet.source };
       panels.set(place(item), item);
       if(frame.legacyPanel)panels.legacy.set(place({...item,panel:frame.legacyPanel}),item);
     }));
