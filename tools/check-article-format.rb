@@ -5,6 +5,8 @@ require "date"
 require "uri"
 
 root = ARGV.fetch(0, "_site")
+# Pass a slug after the preview directory to check one post, including unpublished drafts.
+target = ARGV[1]
 errors = []
 articles = 0
 long_articles = 0
@@ -13,8 +15,8 @@ posts = Dir.glob("_posts/*").sort
 slugs = posts.map { |path| File.basename(path, ".*")[11..] }
 posts.each do |path|
   fields = YAML.safe_load(File.read(path, encoding: "bom|utf-8").split(/^---\s*$/, 3).fetch(1), permitted_classes: [Date, Time])
-  next unless fields["layout"] == "article" && fields["published"] != false
   slug = File.basename(path, ".*")[11..]
+  next unless fields["layout"] == "article" && (target ? slug == target : fields["published"] != false)
   route = fields["permalink"] || "/#{Array(fields["categories"]).join("/")}/#{slug}/"
   file = File.join(root, route, "index.html")
   unless File.file?(file)
@@ -65,5 +67,6 @@ posts.each do |path|
   end
 end
 
+errors << "No built article checked for #{target}" if target && articles.zero?
 puts "#{articles} articles, #{long_articles} original long articles, #{errors.size} format errors"
 abort errors.join("\n") unless errors.empty?
