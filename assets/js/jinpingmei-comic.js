@@ -48,9 +48,23 @@
     const match=location.hash.match(/^#ch(\d+)-p(\d+)$/i);
     return match ? lookup(match[1],match[2]) : -1;
   }
-  const direct=fragment(), saved=lookup(memory.n,memory.page);
-  let at=direct>=0 ? direct : Math.max(0,saved);
-  const targetPanel=direct>=0?Number(params.get('panel')):(memory.panel>1?memory.panel:0);
+  const positions=new Map();
+  pages.forEach((item,index)=>item.entry.panels.forEach((frame,j)=>{
+    // Newly exported chapters may still contain only a page-level Wanli reference.
+    frame.sources??={wanli:[frame.source||item.entry.source,frame.extraSource].filter(Boolean),
+      chongzhen:[],review:'candidate'};
+    if(frame.id)positions.set(frame.id,{index,page:item.page,panel:j+1});
+  }));
+  // Before stable frame IDs, a link or favorite could contain only a page and panel.
+  function legacyId(page,panel){
+    return pages[page-1]?.entry.panels.find(f=>f.legacyPanel===Number(panel))?.id;
+  }
+  const imageUrl=path=>(path.includes('/insert-')?reader.dataset.localImages:reader.dataset.imageBase)+path;
+  const explicit=positions.get(params.get('frame')||legacyId(fragment()+1,params.get('panel')));
+  const direct=explicit?.index??fragment();
+  const saved=positions.get(memory.id||legacyId(memory.page,memory.panel));
+  let at=direct>=0 ? direct : Math.max(0,saved?.index??lookup(memory.n,memory.page));
+  const targetPanel=explicit?.panel??(direct>=0?Number(params.get('panel')):(saved?.panel??memory.panel));
   let returningToPanel=Number.isInteger(targetPanel)&&targetPanel>0&&targetPanel<=pages[at].entry.panels.length;
   // An animated native fragment jump can continue past the requested panel.
   if(returningToPanel)document.documentElement.style.scrollBehavior='auto';
@@ -103,24 +117,38 @@
   function record() {
     const {n,page}=pages[at];
     const entry=pages[at].entry;
-    const source=entry.panels[currentPanel-1].source||entry.source;
-    byId('header-source').href=sourceLink({n,page,entry:{source}},currentPanel).href;
+    const frame=entry.panels[currentPanel-1];
+    const edition=byId('edition').value;
+    byId('header-source').href=sourceUrl(edition,frame.sources[edition][0],page,currentPanel,frame.id);
+    const foot=sections[at].querySelector('.folio a');
+    foot.href=byId('header-source').href;
+    foot.textContent='第 '+currentPanel+' 格 · '+(edition==='wanli'?'詞話本':'崇禎本')+' ↗';
     readingTools?.sync();
-    try {localStorage.setItem(key,JSON.stringify({n,page,panel:currentPanel,paged,large,updatedAt:Date.now()}));localStorage.setItem('swanky.comic.last-chapter',JSON.stringify({n,page,panel:currentPanel}));} catch {}
+    try {localStorage.setItem(key,JSON.stringify({id:frame.id,n,page,panel:currentPanel,paged,large,updatedAt:Date.now()}));localStorage.setItem('swanky.comic.last-chapter',JSON.stringify({id:frame.id,n,page,panel:currentPanel}));} catch {}
     if(location.hash==='#last-page'||/^#ch\d+-p\d+$/i.test(location.hash)){
       const hash='#ch'+n+'-p'+page;
       try {
         const url=new URL(location.href);
         url.hash=hash;
+        if(frame.id)url.searchParams.set('frame',frame.id);
         if(currentPanel>1)url.searchParams.set('panel',currentPanel);else url.searchParams.delete('panel');
         if(url.href!==location.href)history.replaceState(null,'',url.href);
       } catch {}
     }
   }
-  function sourceLink(item,panelNumber=1) {
-    const a=text('a','','讀對應原文 ↗');
-    const query=new URLSearchParams({comicPage:String(item.page||1),panel:String(panelNumber)});
-    a.href=sourcePath+'?'+query+'#'+item.entry.source;
+  function sourceUrl(edition,anchor,page,panel,id) {
+    const serial=anchor?.slice(2,5)??String(requestedChapter).padStart(3,'0');
+    const base=reader.dataset.textBase+(edition==='chongzhen'?'chongzhen/':'')+serial+'/';
+    if(!anchor)return base;
+    const query=new URLSearchParams({comicPage:page,panel});
+    if(id)query.set('frame',id);
+    return base+'?'+query+'#'+anchor;
+  }
+  function sourceLink(item,j=0,edition='wanli',index=0) {
+    const frame=item.entry.panels[j], anchor=frame.sources[edition][index];
+    const title=edition==='wanli'?'詞話本':'崇禎本';
+    const a=text('a','',title+' · 第 '+Number(anchor.slice(2,5))+' 回第 '+Number(anchor.slice(-4))+' 段 ↗');
+    a.href=sourceUrl(edition,anchor,item.page,j+1,frame.id);
     return a;
   }
   function caption(value) {
@@ -140,8 +168,8 @@
     button.onclick=()=>button.closest('dialog').close();
   });
   const panelLabel=({n,page,panel})=>chapterName(n)+' · 第 '+page+' 頁 · 第 '+panel+' 格';
-  function panelUrl({n,page,panel}) {
-    return chapterUrl(n)+'?panel='+panel+'#ch'+n+'-p'+page;
+  function panelUrl({n,page,panel,id}) {
+    return chapterUrl(n)+'?panel='+panel+(id?'&frame='+id:'')+'#ch'+n+'-p'+page;
   }
   function showShare(mark,line,src) {
     const label=panelLabel(mark);
@@ -197,7 +225,14 @@
     try {
       return JSON.parse(preference('favorites','[]')).filter(m=>available.includes(m?.n)
         &&Number.isSafeInteger(m.page)&&m.page>0&&Number.isSafeInteger(m.panel)&&m.panel>0
-        &&/^ch\d+\/[\w.-]+$/.test(m.image));
+        &&/^ch\d+\/[\w.-]+$/.test(m.image)).map(m=>{
+          if(m.n!==requestedChapter)return m;
+          const id=m.id||legacyId(m.page,m.panel);
+          const pos=positions.get(id);
+          if(pos)return {...m,id,page:pos.page,panel:pos.panel,image:pages[pos.index].entry.panels[pos.panel-1].image};
+          const old=pages[m.page-1]?.entry.panels[m.panel-1];
+          return old?.image===m.image?{...m,id:old.id}:m;
+        });
     } catch {return [];}
   }
   function refreshStars(){
@@ -237,7 +272,7 @@
         frame.querySelector('a').focus({preventScroll:true});
       };
       const thumb=document.createElement('img');
-      thumb.alt='';thumb.loading='lazy';thumb.src=reader.dataset.imageBase+mark.image;
+      thumb.alt='';thumb.loading='lazy';thumb.src=imageUrl(mark.image);
       link.prepend(thumb);
       const remove=text('button','','移除');
       remove.setAttribute('aria-label','移除'+panelLabel(mark));
@@ -264,7 +299,9 @@
     menu.type='button';
     menu.setAttribute('aria-label',folioText+'，回章目切換頁面');
     menu.addEventListener('click',()=>{if(at!==index)currentPanel=1;at=index;syncControls();record();jumpToContents();});
-    folio.append(menu,sourceLink({...item,entry:{source:item.entry.panels[0].source||item.entry.source}}));page.append(folio);
+    const firstLink=sourceLink(item);
+    firstLink.textContent='第 1 格 · 詞話本 ↗';
+    folio.append(menu,firstLink);page.append(folio);
     const script=text('details','page-transcript'),list=text('ol');
     script.append(text('summary','','展開本頁文字稿'));
     item.entry.panels.forEach((panel,j)=>{
@@ -273,14 +310,14 @@
       else if(panel.role==='detail')frame.dataset.scale='detail';
       else if(panel.width>=1200&&panel.width>panel.height)frame.dataset.scale='wide';
       if(panel.dialogueSide)frame.dataset.speakerSide=panel.dialogueSide;
-      a.href=reader.dataset.imageBase+panel.image;a.target='_blank';a.rel='noopener';
+      a.href=imageUrl(panel.image);a.target='_blank';a.rel='noopener';
       a.setAttribute('aria-label','放大本頁第'+(j+1)+'格：'+panel.alt);
       img.src=a.href;img.alt=panel.alt||'';img.decoding='async';
       if(index!==at) img.loading='lazy';
       if(panel.width&&panel.height){img.width=panel.width;img.height=panel.height;img.style.setProperty('--ratio',panel.width+'/'+panel.height);}
       a.append(img);frame.append(a);
       const line=String(panel.text||'').trim();
-      const mark={n:item.n,page:item.page,panel:j+1,image:panel.image};
+      const mark={id:panel.id,n:item.n,page:item.page,panel:j+1,image:panel.image};
       const tools=text('div','panel-tools',''),share=text('button','','分享這格');
       const star=text('button','','☆ 收藏'),feedback=text('span','','');
       feedback.setAttribute('role','status');
@@ -304,11 +341,14 @@
       description.append(tools);frame.append(description);
       page.append(frame);
       const transcriptLine=text('li','',line||'（無字格）'+(panel.alt||''));
-      transcriptLine.append(' ',sourceLink({n:item.n,page:item.page,entry:{source:panel.source||item.entry.source}},j+1));
-      if(panel.extraSource) {
-        const extra=sourceLink({page:item.page,entry:{source:panel.extraSource}},j+1);
-        extra.textContent=panel.extraLabel+' ↗';
-        transcriptLine.append(' ',extra);
+      for(const edition of ['wanli','chongzhen']) {
+        panel.sources[edition].forEach((_,k)=>{
+          const link=sourceLink(item,j,edition,k);
+          if(edition==='wanli'&&k===1&&panel.extraLabel)link.textContent=panel.extraLabel+' ↗';
+          if(panel.sources.review==='candidate')link.prepend('待核 · ');
+          if(edition==='chongzhen'&&panel.sources.relation)link.prepend('參讀 · ');
+          transcriptLine.append(' ',link);
+        });
       }
       list.append(transcriptLine);
     });
@@ -325,13 +365,13 @@
   });
   refreshStars();
   const readingTools=window.initComicTools({
-    byId,preference,remember,keepPosition,jumpToContents,sourcePath,requestedChapter,
+    byId,preference,remember,keepPosition,jumpToContents,sourceUrl,record,requestedChapter,
     resume:()=>{returningToPanel=false;},
     current:()=>{
       const item=pages[at],panel=item.entry.panels[currentPanel-1];
       const frame=sections[at].querySelectorAll('.frame')[currentPanel-1];
       return {frame,paged,page:item.page,number:currentPanel,
-        source:panel.source||item.entry.source,extra:panel.extraSource,extraLabel:panel.extraLabel};
+        id:panel.id,sources:panel.sources,extraLabel:panel.extraLabel};
     }
   });
   function syncControls() {
@@ -444,7 +484,7 @@
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(at+(e.key==='ArrowLeft'?-1:1),true);}
   });
   byId('tools').hidden=false;display();record();
-  if(saved>0&&direct<0) byId('resume').textContent='接續上次閱讀';
+  if(at>0&&direct<0) byId('resume').textContent='接續上次閱讀';
   if(returningToPanel){
     const frame=sections[at].querySelectorAll('.frame')[targetPanel-1];
     // Let the browser finish navigating to the page fragment before centering its panel.

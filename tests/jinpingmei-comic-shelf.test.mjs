@@ -31,7 +31,9 @@ test('漫畫目錄的搜尋範圍涵蓋已收錄的畫格，每格都有原文�
     assert.equal(panels.get(place(panel)),panel);
   }
   const sample = all.filter(m=>m.n<=60);
-  assert.equal(search(sample,' 王婆 ','text').length,104);
+  const wang=sample.filter(m=>m.text.includes('王婆'));
+  assert.ok(wang.length>=100);
+  assert.deepEqual(search(sample,' 王婆 ','text').map(place),wang.map(place));
   assert.equal(search(sample,'晨光','alt').length,sample.filter(m=>m.alt.includes('晨光')).length);
   assert.equal(search(all,'   ','all').length,0);
 });

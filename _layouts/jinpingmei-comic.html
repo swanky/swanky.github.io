@@ -16,11 +16,11 @@
       document.documentElement.classList.toggle('dark', choice === 'true' || (choice == null && matchMedia('(prefers-color-scheme: dark)').matches));
     } catch {}
   </script>
-  <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-comic.css' | relative_url }}?v=reader-4">
+  <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-comic.css' | relative_url }}?v=parallel-3">
 </head>
 <body class="comic-reader">
 <a class="skip" href="#comic">跳到漫畫正文</a>
-<main id="reader" data-chapter="{{ page.comic_number }}" data-chapters="{{ chapters | map: 'number' | join: ',' }}" data-base="{{ '/jinpingmei/comic/' | relative_url }}" data-source="{{ source | relative_url }}" data-image-base="{{ site.data.jinpingmei_comic.image_base | escape }}">
+<main id="reader" data-chapter="{{ page.comic_number }}" data-chapters="{{ chapters | map: 'number' | join: ',' }}" data-base="{{ '/jinpingmei/comic/' | relative_url }}" data-source="{{ source | relative_url }}" data-text-base="{{ '/jinpingmei/text/' | relative_url }}" data-local-images="{{ '/assets/jinpingmei-comic/' | relative_url }}" data-image-base="{{ site.data.jinpingmei_comic.image_base | escape }}">
   <header class="mast"><div><p class="book">金瓶梅詞話漫畫</p><h1>{{ chapter.label }}</h1></div></header>
   <nav class="reader-links" aria-label="本回導覽">
     <label class="width-picker">畫面寬度
@@ -53,10 +53,20 @@
       </div>
     </div>
   </details>
+  {% for r in site.data.jinpingmei_readings %}
+    {% assign linked_frames = '' | split: ',' %}
+    {% for step in r.steps %}
+      {% if linked_frames contains step.frame %}{% continue %}{% endif %}
+      {% if step.frame and step.wanli.chapter == page.comic_number %}
+        {% assign linked_frames = linked_frames | push: step.frame %}
+        <a hidden data-reading-frame="{{ step.frame }}" href="{{ '/jinpingmei/reading/' | relative_url }}#{{ r.id }}">一格兩讀 · {{ r.title }} ↗</a>
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
   <div class="spread">
     <div id="comic" aria-label="漫畫正文" tabindex="-1"></div>
     <aside id="parallel" hidden aria-label="原文對照">
-      <header><strong id="passage-label"></strong><button id="close-source" type="button">收起</button></header>
+      <header><strong id="passage-label"></strong><select id="edition" aria-label="選擇對照版本"><option value="wanli">詞話本</option><option value="chongzhen">崇禎本</option></select><button id="close-source" type="button">收起</button></header>
       <div id="passages" tabindex="0"></div>
     </aside>
   </div>
@@ -105,7 +115,7 @@
   <p id="scroll-help">直滑時可自動捲動。點一下或滑動畫面就會暫停。</p>
   <label class="auto-next"><input type="checkbox" id="auto-next"> 讀到回末，十秒後接著讀下一回</label>
   <p>想換回次或改用逐頁翻讀？<button id="open-options" type="button">回章目與閱讀設定</button></p>
-  <details><summary>鍵盤快速鍵</summary><p>按 O 對照原文、H 切換工具列、F 切換全螢幕、A 開始或暫停捲動。按 Esc 離開。逐頁翻讀時用左右鍵換頁。</p></details>
+  <details><summary>對照方式與鍵盤快速鍵</summary><p>漫畫旁白與對白經過改寫。按 O 可切換原文對照，再選詞話本或崇禎本。段號依本站各版本分段，點回次與段號可讀前後文。按 H 切換工具列、F 切換全螢幕、A 開始或暫停捲動。按 Esc 離開。逐頁翻讀時用左右鍵換頁。</p></details>
 </dialog>
 <dialog id="viewer" aria-labelledby="panel-label">
   <header><h2 id="panel-label"></h2><button type="button" data-close autofocus>關閉</button></header>
@@ -146,9 +156,9 @@
   <ul id="saved-panels"></ul>
   <p id="collection-status" role="status"></p>
 </dialog>
-<script defer src="{{ book_script | relative_url }}?v=redraw-a2"></script>
+<script defer src="{{ book_script | relative_url }}?v=parallel-3"></script>
 <script defer src="{{ '/assets/js/jinpingmei-comic-metrics.js' | relative_url }}?v=redraw-a1"></script>
-<script defer src="{{ '/assets/js/jinpingmei-comic-tools.js' | relative_url }}?v=reader-3"></script>
-<script defer src="{{ '/assets/js/jinpingmei-comic.js' | relative_url }}?v=reader-3"></script>
+<script defer src="{{ '/assets/js/jinpingmei-comic-tools.js' | relative_url }}?v=parallel-2"></script>
+<script defer src="{{ '/assets/js/jinpingmei-comic.js' | relative_url }}?v=parallel-3"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import {buildPanels, cast, highlights, inStory, place, readBackup, search, seen} from './jinpingmei-comic-shelf.js?v=1';
+import {buildPanels, findPanel, cast, highlights, inStory, place, readBackup, search, seen} from './jinpingmei-comic-shelf.js?v=3';
 
 (() => {
   'use strict';
@@ -42,6 +42,7 @@ import {buildPanels, cast, highlights, inStory, place, readBackup, search, seen}
     const row = rowFor(mark.n);
     const target = new URL(row.querySelector('.open-chapter').href);
     target.searchParams.set('panel', mark.panel || 1);
+    if (mark.id) target.searchParams.set('frame',mark.id);
     target.hash = 'ch' + mark.n + '-p' + mark.page;
     return target;
   }
@@ -121,7 +122,7 @@ import {buildPanels, cast, highlights, inStory, place, readBackup, search, seen}
       const row = make('li'), body = make('div'), image = make('img');
       const heading = label(item.n)+' · 第 '+item.page+' 頁 · 第 '+item.panel+' 格';
       const open = link('',panelLink(item));
-      image.src = resources.images+item.image;
+      image.src = (item.image.includes('/insert-')?resources.localImages:resources.images)+item.image;
       image.alt = item.alt;
       image.loading = 'lazy';
       const phrase = view === 'find-panels' ? keywords.value.trim() : '';
@@ -138,6 +139,7 @@ import {buildPanels, cast, highlights, inStory, place, readBackup, search, seen}
       feedback.setAttribute('role','status');
       const source = new URL(rowFor(item.n).querySelector('.links a:last-child').href);
       source.search = new URLSearchParams({comicPage:item.page,panel:item.panel});
+      if(item.id)source.searchParams.set('frame',item.id);
       source.hash = item.source;
       const button = make('button','分享這格');
       button.onclick = () => share(item,feedback);
@@ -179,7 +181,8 @@ import {buildPanels, cast, highlights, inStory, place, readBackup, search, seen}
     const {latest,bookmarks,favorites} = library;
     const marks = pick === 'recent' ? [...bookmarks.values()].sort((a,b) =>
       Number(b.n === latest?.n)-Number(a.n === latest?.n) || (b.updatedAt || 0)-(a.updatedAt || 0)) : favorites;
-    const selected = marks.map(mark => index.get(place(mark))).filter(Boolean);
+    const byId = new Map(Array.from(index.values(),item=>[item.id,item]));
+    const selected = marks.map(mark => findPanel(mark,index,byId)).filter(Boolean);
     return pick === 'revisit' ? random(selected) : selected;
   }
   async function render() {

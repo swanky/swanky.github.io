@@ -1,0 +1,105 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import {audit} from '../tools/check-comic-sources.mjs';
+import {buildPanels,readBackup} from '../assets/js/jinpingmei-comic-shelf.js';
+
+const read = file => readFileSync(new URL('../'+file,import.meta.url),'utf8');
+const routes = JSON.parse(read('_data/jinpingmei_comic_routes.json'));
+const load = numbers => {
+  const window={};
+  for(const n of numbers)runInNewContext(read('assets/jinpingmei-comic/ch'+n+'/book.js'),{window});
+  return window;
+};
+test('逐格核對雙本段號、引文、分段指紋與反查索引',()=>{
+  const report=audit();
+  assert.ok(report.edges>=report.frames);
+  assert.equal(report.checked,report.frames);
+  assert.equal(report.unmatched,0);
+});
+test('同頁的搬家與贈緞分開對照，崇禎本跨回',()=>{
+  const [move,tea,reply,neighbors,gift]=load([1]).comicChapters[1].pages[24].panels;
+  assert.equal(move.sources.wanli[0],'p-001-0059');
+  assert.equal(tea.id,'jpm-001-0049');
+  assert.equal(reply.sources.quotes.wanli,'自家骨肉');
+  assert.equal(neighbors.sources.wanli[0],'p-001-0062');
+  assert.equal(gift.id,'jpm-001-0038');
+  assert.equal(gift.sources.wanli[0],'p-001-0062');
+  assert.equal(gift.sources.chongzhen[0],'p-002-0005');
+  assert.equal(gift.sources.quotes.chongzhen,'武松倒覺過意不去');
+});
+function reverse(edition,chapter,hash,origin) {
+  const window=load(routes[edition+'-'+chapter]);
+  const element=()=>({children:[],append(...nodes){this.children.push(...nodes);}});
+  const nodes={
+    'comic-entry':{dataset:{edition,chapter},href:'https://example.org/base/jinpingmei/comic/'+chapter+'/'},
+    'return-origin':{hidden:true},[hash]:{after(...links){this.links=links;}}
+  };
+  const document={getElementById:id=>nodes[id],createElement:element};
+  const location={search:'?frame='+origin+'&comicPage=999&panel=999',hash:'#'+hash};
+  runInNewContext(read('assets/js/jinpingmei-comic-source.js'),{document,window,location,URL,URLSearchParams});
+  return {back:nodes['return-origin'],links:nodes[hash].links};
+}
+test('崇禎本第二回回到漫畫第一回，舊頁碼失效也能回到指定格，保留同段其他格',()=>{
+  const {back,links}=reverse('chongzhen','002','p-002-0005','jpm-001-0038');
+  assert.equal(back.hidden,false);
+  assert.equal(back.href,'https://example.org/base/jinpingmei/comic/001/?panel=5&frame=jpm-001-0038#ch1-p25');
+  assert.equal(links[0].href,back.href);
+  assert.match(links[1].children[1].href,/frame=jpm-001-0051/);
+  assert.match(links[1].children[3].href,/frame=jpm-001-0039/);
+  assert.equal(reverse('wanli','002','p-002-0005','jpm-001-0038').back.hidden,true);
+});
+test('有固定編號的備份按編號還原，拒絕錯回或不存在的畫格',()=>{
+  const panels=buildPanels(load([1,2]).comicChapters);
+  const mark={id:'jpm-001-0038',n:1,page:3,panel:1};
+  const data={format:'swanky.comic.backup.v1',bookmarks:[],favorites:[mark],finished:[]};
+  const restored=readBackup(data,panels).favorites[0];
+  assert.deepEqual(restored,{...mark,page:25,panel:5,image:'ch1/insert-silk.jpg'});
+  assert.deepEqual(readBackup({...data,favorites:[{n:1,page:25,panel:2}]},panels).favorites[0],restored);
+  for(const invalid of [{n:2},{id:'missing'}])
+    assert.throws(()=>readBackup({...data,favorites:[{...mark,...invalid}]},panels));
+});
+
+test('第五十三回跨回參讀可從崇禎本抱回孩子和第五十五回交銀反查',()=>{
+  for (const [chapter,anchor,id] of [
+    ['052','p-052-0041','jpm-053-0001'],
+    ['055','p-055-0004','jpm-053-0034']
+  ]) {
+    const {back}=reverse('chongzhen',chapter,anchor,id);
+    assert.equal(back.hidden,false);
+    assert.ok(back.href.includes('/053/?')&&back.href.includes('frame='+id));
+  }
+});
+
+test('補格不讓舊收藏跳到插圖，舊畫格與新增格可各自還原',()=>{
+  const panels=buildPanels(load([1]).comicChapters);
+  for(const [page,no,newPanel] of [[18,'0028',3],[25,'0038',5],[31,'0047',3]]){
+    const data={format:'swanky.comic.backup.v1',bookmarks:[],finished:[],favorites:[{n:1,page,panel:2}]};
+    const saved=readBackup(data,panels).favorites[0];
+    assert.equal(saved.id,'jpm-001-'+no);
+    assert.equal(saved.panel,newPanel);
+    const inserted=panels.get('1-'+page+'-2');
+    data.favorites[0].id=inserted.id;
+    assert.equal(readBackup(data,panels).favorites[0].image,inserted.image);
+  }
+});
+test('插圖存在，畫格編號與回次相符，舊位置不可重複',()=>{
+  for (const [n,book] of Object.entries(load(Object.values(JSON.parse(read('_data/jinpingmei_comic.json')).chapters).map(c=>c.number)).comicChapters)){
+    for(const page of book.pages){
+      const saved=new Set();
+      for(const frame of page.panels){
+        assert.equal(Number(frame.id.split('-')[1]),Number(n));
+        if(frame.legacyPanel){
+          assert.ok(!saved.has(frame.legacyPanel));
+          saved.add(frame.legacyPanel);
+        }
+        if(frame.image.includes('/insert-')){
+          const jpg=readFileSync(new URL('../assets/jinpingmei-comic/'+frame.image,import.meta.url));
+          assert.equal(jpg.readUInt16BE(),0xffd8);
+          assert.equal(jpg.readUInt16BE(jpg.length-2),0xffd9);
+        }
+      }
+    }
+  }
+});

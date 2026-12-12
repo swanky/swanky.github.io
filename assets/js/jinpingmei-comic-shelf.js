@@ -26,12 +26,14 @@ export const place = ({n,page,panel=1}) => [n,page,panel].join('-');
 
 export function buildPanels(chapters) {
   const panels = new Map();
+  panels.legacy = new Map();
   for (const [chapter,book] of Object.entries(chapters)) {
     const n = Number(chapter);
     book.pages.forEach((sheet,i) => sheet.panels.forEach((frame,j) => {
-      const item = { n, page:i+1, panel:j+1, image:frame.image, text:frame.text || '',
-        alt:frame.alt || '', source:frame.source || sheet.source };
+      const item = { id:frame.id, legacyPanel:frame.legacyPanel, n, page:i+1, panel:j+1, image:frame.image, text:frame.text || '',
+        alt:frame.alt || '', source:frame.sources?.wanli[0] || frame.source || sheet.source };
       panels.set(place(item), item);
+      if(frame.legacyPanel)panels.legacy.set(place({...item,panel:frame.legacyPanel}),item);
     }));
   }
   return panels;
@@ -61,13 +63,19 @@ export function search(items, phrase, field) {
 
 // Rebuild the image path from the local index. Imported files never supply URLs,
 // storage keys, or captions. Reject the whole file before changing any records.
+export function findPanel(mark, panels, byId) {
+  if(mark.id) return byId.get(mark.id);
+  const key=place(mark);
+  return panels.legacy?.get(key) || panels.get(key);
+}
 export function readBackup(data, panels) {
+  const byId = new Map(Array.from(panels.values(),item=>[item.id,item]));
   const lookup = mark => {
     if (!Number.isInteger(mark?.n) || !Number.isInteger(mark.page) ||
         !Number.isInteger(mark.panel ?? 1)) throw Error('Invalid coordinates');
-    const item = panels.get(place(mark));
-    if (!item) throw Error('Unknown panel');
-    return { n:item.n, page:item.page, panel:item.panel };
+    const item = findPanel(mark,panels,byId);
+    if (!item || item.n !== mark.n) throw Error('Unknown panel');
+    return { n:item.n, page:item.page, panel:item.panel, ...(mark.id || item.legacyPanel ? {id:item.id} : {}) };
   };
   if (data?.format !== 'swanky.comic.backup.v1' || !Array.isArray(data.bookmarks) ||
       !Array.isArray(data.favorites) || !Array.isArray(data.finished)) throw Error('Invalid backup');

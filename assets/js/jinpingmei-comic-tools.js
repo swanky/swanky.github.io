@@ -1,7 +1,7 @@
 'use strict';
 // The reader owns the bookmark. All secondary views follow that same panel.
 window.initComicTools = function ({
-  byId, preference, remember, keepPosition, jumpToContents, sourcePath, requestedChapter, resume, current
+  byId, preference, remember, keepPosition, jumpToContents, sourceUrl, record, requestedChapter, resume, current
 }) {
   const prefs=byId('preferences'), source=byId('parallel'), passages=byId('passages');
   const media=matchMedia('(prefers-color-scheme: dark)');
@@ -44,10 +44,17 @@ window.initComicTools = function ({
   });
   byId('open-options').onclick=()=>{prefs.close();jumpToContents();};
 
-  // Read the edition already published on this site. Copy only text, never source markup.
-  let sourceRequest,active,revision=0;
-  async function loadText(){
-    const response=await fetch(sourcePath);
+  const picker=byId('edition'), texts=new Map();
+  picker.value=preference('edition','wanli')==='chongzhen'?'chongzhen':'wanli';
+  let active,revision=0;
+  picker.onchange=()=>{
+    remember('edition',picker.value);
+    active?.classList.remove('paired');
+    active=null;
+    record();
+  };
+  async function loadText(path){
+    const response=await fetch(path);
     if(!response.ok)throw Error('chapter');
     const doc=new DOMParser().parseFromString(await response.text(),'text/html');
     const paragraphs=new Map(Array.from(doc.querySelectorAll('#chapter-body [id^="p-"]'),
@@ -59,42 +66,99 @@ window.initComicTools = function ({
     return {paragraphs,words};
   }
   function element(tag,value){
-    const node=document.createElement(tag);node.textContent=value;return node;
+    const node=document.createElement(tag);
+    node.textContent=value;
+    return node;
   }
   async function sync(){
     if(source.hidden)return;
-    const panel=current();
+    const panel=current(),edition=picker.value;
     if(active===panel.frame)return;
     active?.classList.remove('paired');
     active=panel.frame;
     active.classList.add('paired');
-    const id=++revision;
-    byId('passage-label').textContent='第 '+panel.page+' 頁 · 第 '+panel.number+' 格原文';
-    if(!sourceRequest)passages.textContent='正在讀取原文…';
-    try {
-      sourceRequest??=loadText();
-      const {paragraphs,words}=await sourceRequest;
+    const id=++revision,refs=panel.sources[edition];
+    const title=edition==='wanli'?'詞話本':'崇禎本';
+    byId('passage-label').textContent='第 '+panel.page+' 頁 · 第 '+panel.number+' 格';
+    const href=anchor=>sourceUrl(edition,anchor,panel.page,panel.number,panel.id);
+    if(!refs.length){
+      const link=element('a','翻閱崇禎本第 '+requestedChapter+' 回');
+      link.href=href();
+      passages.replaceChildren(element('p','這一格的崇禎本出處待查。可以切換到詞話本讀原文。'),link);
+      return;
+    }
+    passages.textContent='正在讀取原文…';
+    try{
+      const results=await Promise.all(refs.map(async anchor=>{
+        const path=href(anchor).split('?')[0];
+        if(!texts.has(path))texts.set(path,loadText(path).catch(error=>{
+          texts.delete(path);
+          throw error;
+        }));
+        const {paragraphs,words}=await texts.get(path);
+        const text=paragraphs.get(anchor);
+        if(!text)throw Error(anchor);
+        return {anchor,text,words};
+      }));
       if(id!==revision)return;
       passages.replaceChildren();
-      const ids=[panel.source,panel.extra].filter(Boolean);
-      for(const anchor of ids){
-        const text=paragraphs.get(anchor);
-        const excerpt=element('p',text||'這一段暫時無法顯示。');
-        const link=element('a',anchor===panel.source?'讀前後文':panel.extraLabel||'讀另一段原文');
-        link.href=sourcePath+'?comicPage='+panel.page+'&panel='+panel.number+'#'+anchor;
-        passages.append(excerpt,link);
+      const {review,relation,note,quotes}=panel.sources;
+      if(review==='candidate'){
+        passages.append(element('small','待核 · 依文字比對列出，請參看前後文。'));
       }
-      const glossary=element('dl','');
-      for(const [term,meaning] of words){
-        if(ids.some(anchor=>paragraphs.get(anchor)?.includes(term))){
-          glossary.append(element('dt',term),element('dd',meaning));
+      const reading = Array.from(document.querySelectorAll('[data-reading-frame]')).find(a=>a.dataset.readingFrame===panel.id);
+      if(reading){
+        const link=element('a',reading.textContent);
+        link.href=reading.href;
+        passages.append(link);
+      }
+      if(note){
+        const label=edition==='chongzhen'&&relation==='context'?'相關段落':edition==='chongzhen'&&relation==='abridged'?'略寫':'編者按';
+        passages.append(element('div',label+'｜'+note));
+      }
+      const citation=element('details','');
+      citation.append(element('summary','查看這格的兩版出處'));
+      const lines=['《金瓶梅詞話漫畫》第 '+requestedChapter+' 回第 '+panel.page+' 頁第 '+panel.number+' 格'+(panel.id?'（'+panel.id+'）':'')];
+      for(const key of ['wanli','chongzhen']){
+        const name=key==='wanli'?'詞話本':'崇禎本';
+        const tag=review==='candidate'?'（待核）':key==='chongzhen'&&relation?'（參讀）':'';
+        for(const anchor of panel.sources[key]){
+          const url=sourceUrl(key,anchor,panel.page,panel.number,panel.id);
+          const label=name+tag+'第 '+Number(anchor.slice(2,5))+' 回第 '+Number(anchor.slice(-4))+' 段';
+          lines.push(label+' '+new URL(url,location.href).href);
         }
       }
+      lines.push('段號依本站兩版整理本各自計算。漫畫對白經過改寫，引用時請核對原文。');
+      const field=element('textarea','');
+      field.readOnly=true;
+      field.setAttribute('aria-label','漫畫與兩版出處');
+      field.value=lines.join('\n');
+      field.rows=5;
+      field.onfocus=()=>field.select();
+      citation.append(field);
+      passages.append(citation);
+      const terms=new Map();
+      for(const [i,{anchor,text,words}] of results.entries()){
+        const link=element('a',title+' · 第 '+Number(anchor.slice(2,5))+' 回第 '+Number(anchor.slice(-4))+' 段 ↗');
+        link.href=href(anchor);
+        const excerpt=element('p',text);
+        const quote=quotes?.[edition];
+        if(quote&&text.includes(quote)){
+          const start=text.indexOf(quote);
+          excerpt.replaceChildren(text.slice(0,start),element('mark',quote),text.slice(start+quote.length));
+        }
+        if(i===1&&panel.extraLabel&&edition==='wanli')link.title=panel.extraLabel;
+        passages.append(link,excerpt);
+        for(const [term,meaning] of words)if(text.includes(term))terms.set(term,meaning);
+      }
+      const glossary=document.createElement('dl');
+      for(const [term,meaning] of terms)glossary.append(element('dt',term),element('dd',meaning));
       if(glossary.childElementCount)passages.append(glossary);
       passages.scrollTop=0;
-    } catch {
+    }catch{
       if(id!==revision)return;
-      sourceRequest=null;active?.classList.remove('paired');active=null;
+      active?.classList.remove('paired');
+      active=null;
       const retry=element('button','重新讀取');
       retry.onclick=sync;
       passages.replaceChildren('暫時無法讀取。',retry);

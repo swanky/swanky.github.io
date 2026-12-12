@@ -10,10 +10,15 @@ window.comicChapters[4] = {
           "text": "王婆握著碎銀，側過身。\n王婆：「縣東街的酒好，我去一趟。娘子陪大官人坐坐。」",
           "alt": "王婆已跨到門口，握銀的手垂在身側，回頭看金蓮。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0001",
+          "sources": {
+            "wanli": ["p-004-0005"],
+            "chongzhen": ["p-004-0004"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0005"
+      ]
     },
     {
       "panels": [
@@ -22,10 +27,15 @@ window.comicChapters[4] = {
           "text": "金蓮：「乾娘休去，我的酒已經夠了。」\n她的手停在杯沿，身子還留在凳上。",
           "alt": "金蓮望著門口，手掌懸在自己面前的小酒盞上方。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0002",
+          "sources": {
+            "wanli": ["p-004-0005"],
+            "chongzhen": ["p-004-0004"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0005"
+      ]
     },
     {
       "panels": [
@@ -34,10 +44,15 @@ window.comicChapters[4] = {
           "text": "門合上了。一根繩，從外頭穿過兩邊的門扣。",
           "alt": "王婆穿褐衣，雙手從暗紅袖邊伸出，把麻繩穿過兩扇木門的鐵扣。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0003",
+          "sources": {
+            "wanli": ["p-004-0005"],
+            "chongzhen": ["p-004-0004"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0005"
+      ]
     },
     {
       "panels": [
@@ -46,10 +61,15 @@ window.comicChapters[4] = {
           "text": "縣東街？王婆只走了幾步，就坐下來捻她的麻線。",
           "alt": "茶坊門外，王婆坐在小凳上績麻。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0004",
+          "sources": {
+            "wanli": ["p-004-0005"],
+            "chongzhen": ["p-004-0004"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0005"
+      ]
     },
     {
       "panels": [
@@ -58,10 +78,15 @@ window.comicChapters[4] = {
           "text": "西門慶：「有些熱，勞煩娘子把這件褶子搭在炕邊。」",
           "alt": "金蓮把綠外衣搭好，西門慶穿著內袍坐在桌旁。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0005",
+          "sources": {
+            "wanli": ["p-004-0006"],
+            "chongzhen": ["p-004-0005"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0006"
+      ]
     },
     {
       "panels": [
@@ -70,10 +95,15 @@ window.comicChapters[4] = {
           "text": "",
           "alt": "兩支筷子從桌邊落下，赭紅裙邊露出一隻繡鞋。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0006",
+          "sources": {
+            "wanli": ["p-004-0006"],
+            "chongzhen": ["p-004-0005"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0006"
+      ]
     },
     {
       "panels": [
@@ -83,7 +113,13 @@ window.comicChapters[4] = {
           "alt": "西門慶蹲下，金蓮看著他。",
           "role": "main",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0007",
+          "sources": {
+            "wanli": ["p-004-0006"],
+            "chongzhen": ["p-004-0005"],
+            "review": "checked"
+          }
         },
         {
           "image": "ch4/08.jpg",
@@ -91,7 +127,13 @@ window.comicChapters[4] = {
           "alt": "金蓮抬眼看向門邊，西門慶在桌旁答她。",
           "role": "detail",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0008",
+          "sources": {
+            "wanli": ["p-004-0006"],
+            "chongzhen": ["p-004-0005"],
+            "review": "checked"
+          }
         },
         {
           "image": "ch4/49.jpg",
@@ -99,23 +141,56 @@ window.comicChapters[4] = {
           "alt": "金蓮手留在茶杯邊，目光先轉向門，側臉被簾影切過。",
           "role": "detail",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0009",
+          "sources": {
+            "wanli": ["p-004-0006"],
+            "chongzhen": ["p-004-0005"],
+            "review": "checked"
+          }
         }
       ],
-      "source": "p-004-0006",
       "layout": "lead-two"
     },
     {
       "panels": [
         {
           "image": "ch4/09.jpg",
-          "text": "那一日，兩人就在這間房裡有了私情。門外的麻線，一寸寸從王婆手裡抽過。",
+          "text": "那一日，兩人就在王婆房裡有了私情。門外，王婆還坐在路邊。",
           "alt": "褐色袖口下，王婆的手指一拉一捻，抽出一段細麻線。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0010",
+          "sources": {
+            "wanli": ["p-004-0006", "p-004-0005"],
+            "chongzhen": ["p-004-0005", "p-004-0004"],
+            "review": "checked",
+            "note": "上一段寫王婆從外面把門拴住。詞話本末句作「一頭績著緒」，本站崇禎本作「一頭續著鎖」。圖中捻線依詞話本。"
+          }
+        },
+        {
+          "image": "ch4/insert-52.jpg",
+          "width": 762,
+          "height": 506,
+          "text": "",
+          "alt": "門扉露出一線光，王婆的手搭上門邊。",
+          "id": "jpm-004-0052",
+          "sources": {
+            "wanli": [
+              "p-004-0008"
+            ],
+            "chongzhen": [
+              "p-004-0007"
+            ],
+            "review": "checked",
+            "quotes": {
+              "wanli": "王婆推開房門",
+              "chongzhen": "王婆推開房門"
+            },
+            "note": "原文寫推門，漫畫把這個動作拆開。上一回說好的計策，接下來要演給誰看？"
+          }
         }
-      ],
-      "source": "p-004-0006"
+      ]
     },
     {
       "panels": [
@@ -125,7 +200,13 @@ window.comicChapters[4] = {
           "alt": "王婆推門進來，兩個人一齊抬頭。",
           "role": "main",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0011",
+          "sources": {
+            "wanli": ["p-004-0008"],
+            "chongzhen": ["p-004-0007"],
+            "review": "checked"
+          }
         },
         {
           "image": "ch4/11.jpg",
@@ -133,7 +214,13 @@ window.comicChapters[4] = {
           "alt": "王婆轉身指著門外。",
           "role": "detail",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0012",
+          "sources": {
+            "wanli": ["p-004-0008"],
+            "chongzhen": ["p-004-0007"],
+            "review": "checked"
+          }
         },
         {
           "image": "ch4/12.jpg",
@@ -141,10 +228,15 @@ window.comicChapters[4] = {
           "alt": "金蓮攥住王婆的裙邊。",
           "role": "detail",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0013",
+          "sources": {
+            "wanli": ["p-004-0008"],
+            "chongzhen": ["p-004-0007"],
+            "review": "checked"
+          }
         }
       ],
-      "source": "p-004-0008",
       "layout": "lead-two"
     },
     {
@@ -155,7 +247,13 @@ window.comicChapters[4] = {
           "alt": "王婆站著俯視金蓮。",
           "role": "main",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0014",
+          "sources": {
+            "wanli": ["p-004-0008"],
+            "chongzhen": ["p-004-0007"],
+            "review": "checked"
+          }
         },
         {
           "image": "ch4/14.jpg",
@@ -163,7 +261,13 @@ window.comicChapters[4] = {
           "alt": "金蓮鬆開抓著裙邊的手，仰頭答應。",
           "role": "detail",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0015",
+          "sources": {
+            "wanli": ["p-004-0008"],
+            "chongzhen": ["p-004-0007"],
+            "review": "checked"
+          }
         },
         {
           "image": "ch4/50.jpg",
@@ -171,10 +275,15 @@ window.comicChapters[4] = {
           "alt": "金蓮的指尖鬆開靛色圍裙，王婆低頭看著那隻手。",
           "role": "detail",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0016",
+          "sources": {
+            "wanli": ["p-004-0008"],
+            "chongzhen": ["p-004-0007"],
+            "review": "checked"
+          }
         }
       ],
-      "source": "p-004-0008",
       "layout": "lead-two"
     },
     {
@@ -184,10 +293,15 @@ window.comicChapters[4] = {
           "text": "王婆：「大官人，你答應我的東西呢？你要是一去不來，我也會告訴武大。」\n西門慶：「乾娘放心。」",
           "alt": "王婆又轉向西門慶，伸手討要銀錢。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0017",
+          "sources": {
+            "wanli": ["p-004-0008"],
+            "chongzhen": ["p-004-0007"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0008"
+      ]
     },
     {
       "panels": [
@@ -197,7 +311,13 @@ window.comicChapters[4] = {
           "alt": "一根金頭銀簪從西門慶的黑頭巾抽出。",
           "role": "main",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0018",
+          "sources": {
+            "wanli": ["p-004-0008"],
+            "chongzhen": ["p-004-0007"],
+            "review": "checked"
+          }
         },
         {
           "image": "ch4/17.jpg",
@@ -205,7 +325,13 @@ window.comicChapters[4] = {
           "alt": "西門慶靠近金蓮，將小銀簪放到她原有的花簪旁。",
           "role": "detail",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0019",
+          "sources": {
+            "wanli": ["p-004-0008"],
+            "chongzhen": ["p-004-0007"],
+            "review": "checked"
+          }
         },
         {
           "image": "ch4/18.jpg",
@@ -213,10 +339,15 @@ window.comicChapters[4] = {
           "alt": "金蓮將小簪滑進袖口，髮上仍留著花簪。",
           "role": "detail",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0020",
+          "sources": {
+            "wanli": ["p-004-0008"],
+            "chongzhen": ["p-004-0007"],
+            "review": "checked"
+          }
         }
       ],
-      "source": "p-004-0008",
       "layout": "lead-two"
     },
     {
@@ -226,10 +357,15 @@ window.comicChapters[4] = {
           "text": "金蓮把自己的巾帕遞給西門慶。午後的光已經斜了，武大也該回家了。",
           "alt": "金蓮把折好的巾帕遞到西門慶伸出的掌心。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0021",
+          "sources": {
+            "wanli": ["p-004-0008"],
+            "chongzhen": ["p-004-0007"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0008"
+      ]
     },
     {
       "panels": [
@@ -238,10 +374,15 @@ window.comicChapters[4] = {
           "text": "她從後門先回了家。門簾才放下，武大恰好進門。",
           "alt": "金蓮伸手放下竹簾，武大挑餅走到門前。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0022",
+          "sources": {
+            "wanli": ["p-004-0008"],
+            "chongzhen": ["p-004-0007"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0008"
+      ]
     },
     {
       "panels": [
@@ -250,10 +391,15 @@ window.comicChapters[4] = {
           "text": "王婆留下西門慶，又問了一遍謝禮。他答應回去取一錠銀子，瞧街上無人，這才離開。",
           "alt": "王婆催問謝禮，西門慶回望茶坊門外。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0023",
+          "sources": {
+            "wanli": ["p-004-0009"],
+            "chongzhen": ["p-004-0008"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0009"
+      ]
     },
     {
       "panels": [
@@ -262,17 +408,28 @@ window.comicChapters[4] = {
           "text": "第二天。十兩銀子，一文沒短。",
           "alt": "西門慶將一錠銀子交給王婆。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0024",
+          "sources": {
+            "wanli": ["p-004-0010"],
+            "chongzhen": ["p-004-0009"],
+            "review": "checked"
+          }
         },
         {
           "image": "ch4/23.jpg",
           "text": "王婆喜得連作兩個萬福。可是武大這時還沒出門。\n王婆：「我去他家借個瓢，順道看一眼。」",
           "alt": "王婆低頭捧起銀錠，臉上堆滿笑容。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0025",
+          "sources": {
+            "wanli": ["p-004-0010"],
+            "chongzhen": ["p-004-0009"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0010"
+      ]
     },
     {
       "panels": [
@@ -281,10 +438,15 @@ window.comicChapters[4] = {
           "text": "武家正吃早飯。迎兒應聲去看，是隔壁王奶奶來借瓢。",
           "alt": "王婆在武家後門舉手敲門。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0026",
+          "sources": {
+            "wanli": ["p-004-0010"],
+            "chongzhen": ["p-004-0009"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0010"
+      ]
     },
     {
       "panels": [
@@ -293,10 +455,15 @@ window.comicChapters[4] = {
           "text": "金蓮把瓢遞到她手裡。王婆使個手勢，她立刻明白：人已在茶坊等。",
           "alt": "金蓮遞出葫蘆瓢，王婆豎起兩指向她使眼色。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0027",
+          "sources": {
+            "wanli": ["p-004-0010"],
+            "chongzhen": ["p-004-0009"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0010"
+      ]
     },
     {
       "panels": [
@@ -305,10 +472,15 @@ window.comicChapters[4] = {
           "text": "金蓮催武大吃飯。待他挑起炊餅擔子走遠，她便上樓重新梳妝。",
           "alt": "武大挑起餅擔出門，金蓮目送他走遠。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0028",
+          "sources": {
+            "wanli": ["p-004-0010"],
+            "chongzhen": ["p-004-0009"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0010"
+      ]
     },
     {
       "panels": [
@@ -317,17 +489,28 @@ window.comicChapters[4] = {
           "text": "她換了套鮮亮衣裳，才下樓。",
           "alt": "金蓮對著鏡子整理花簪，身上已換了新衣。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0029",
+          "sources": {
+            "wanli": ["p-004-0010"],
+            "chongzhen": ["p-004-0009"],
+            "review": "checked"
+          }
         },
         {
           "image": "ch4/28.jpg",
           "text": "金蓮：「迎兒，好生看家。你爹若回來，馬上報我知道！」\n她又加重一句，不報信就要挨打。迎兒只得答應。",
           "alt": "家門內，金蓮叮囑迎兒照看門戶。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0030",
+          "sources": {
+            "wanli": ["p-004-0010"],
+            "chongzhen": ["p-004-0009"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0010"
+      ]
     },
     {
       "panels": [
@@ -336,17 +519,28 @@ window.comicChapters[4] = {
           "text": "金蓮一到，王婆就端茶來，問她昨日回去可曾叫武大問出什麼。",
           "alt": "西門慶在茶桌邊望向金蓮，王婆在旁張羅。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0031",
+          "sources": {
+            "wanli": ["p-004-0012"],
+            "chongzhen": ["p-004-0014"],
+            "review": "checked"
+          }
         },
         {
           "image": "ch4/30.jpg",
           "text": "金蓮：「他問壽衣。衣服已經做好，我說還要替乾娘做送終的鞋襪。」",
           "alt": "金蓮在桌邊說起鞋襪，指間理著布片。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0032",
+          "sources": {
+            "wanli": ["p-004-0012"],
+            "chongzhen": ["p-004-0014"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0012"
+      ]
     },
     {
       "panels": [
@@ -355,10 +549,15 @@ window.comicChapters[4] = {
           "text": "金蓮問起年紀。西門慶說自己二十七歲，屬虎，七月二十八日生。",
           "alt": "金蓮在茶桌一邊端杯，向西門慶問話。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0033",
+          "sources": {
+            "wanli": ["p-004-0014"],
+            "chongzhen": ["p-004-0016"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0014"
+      ]
     },
     {
       "panels": [
@@ -367,10 +566,15 @@ window.comicChapters[4] = {
           "text": "金蓮：「你家中有幾位娘子？幾個孩子？」\n西門慶：「除了正妻，還有三四個身邊人。只一個女兒，就要出嫁。」",
           "alt": "西門慶望著金蓮回答她。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0034",
+          "sources": {
+            "wanli": ["p-004-0014"],
+            "chongzhen": ["p-004-0016"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0014"
+      ]
     },
     {
       "panels": [
@@ -380,7 +584,13 @@ window.comicChapters[4] = {
           "alt": "從屋簷望下去，茶坊的屋門連著鄰家小巷。",
           "role": "main",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0035",
+          "sources": {
+            "wanli": ["p-004-0024"],
+            "chongzhen": ["p-004-0022"],
+            "review": "checked"
+          }
         },
         {
           "image": "ch4/34.jpg",
@@ -388,7 +598,13 @@ window.comicChapters[4] = {
           "alt": "一位賣菜婦低頭向另一位街坊耳語。",
           "role": "detail",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0036",
+          "sources": {
+            "wanli": ["p-004-0024"],
+            "chongzhen": ["p-004-0022"],
+            "review": "checked"
+          }
         },
         {
           "image": "ch4/35.jpg",
@@ -396,10 +612,15 @@ window.comicChapters[4] = {
           "alt": "武大高聲叫賣，挑著兩籃炊餅走過街頭。",
           "role": "detail",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0037",
+          "sources": {
+            "wanli": ["p-004-0024"],
+            "chongzhen": ["p-004-0022"],
+            "review": "checked"
+          }
         }
       ],
-      "source": "p-004-0024",
       "layout": "lead-two"
     },
     {
@@ -409,17 +630,28 @@ window.comicChapters[4] = {
           "text": "卻說城裡有個十五六歲的賣果少年，姓喬，生在鄆州，人都喚他鄆哥。家中還有年邁的父親靠他養活。",
           "alt": "鄆哥把淡黃色的雪梨裝進帶把的籃子。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0038",
+          "sources": {
+            "wanli": ["p-004-0027"],
+            "chongzhen": ["p-004-0024"],
+            "review": "checked"
+          }
         },
         {
           "image": "ch4/37.jpg",
           "text": "他剛得了一籃雪梨。西門慶從前常照顧他的買賣，今兒他又提籃找來。",
           "alt": "鄆哥在人來人往的市集提著一籃梨張望。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0039",
+          "sources": {
+            "wanli": ["p-004-0027"],
+            "chongzhen": ["p-004-0024"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0027"
+      ]
     },
     {
       "panels": [
@@ -428,10 +660,15 @@ window.comicChapters[4] = {
           "text": "鄆哥：「老叔，若能見著西門大官人，賺三五十文奉養我爹，也是好事。」",
           "alt": "鄆哥提著梨籃，在陶器攤前向白鬍子的老攤商問路。",
           "width": 881,
-          "height": 881
+          "height": 881,
+          "id": "jpm-004-0040",
+          "sources": {
+            "wanli": ["p-004-0027"],
+            "chongzhen": ["p-004-0024"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0027"
+      ]
     },
     {
       "panels": [
@@ -440,10 +677,15 @@ window.comicChapters[4] = {
           "text": "街坊：「去紫石街王婆茶坊。他和賣炊餅的武大娘子好上了，這時候多半在那裡。」",
           "alt": "陶器攤的老人指向巷子深處，鄆哥順著他的手看去。",
           "width": 881,
-          "height": 881
+          "height": 881,
+          "id": "jpm-004-0041",
+          "sources": {
+            "wanli": ["p-004-0027"],
+            "chongzhen": ["p-004-0024"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0027"
+      ]
     },
     {
       "panels": [
@@ -452,10 +694,15 @@ window.comicChapters[4] = {
           "text": "鄆哥謝過人，直奔紫石街。王婆正坐在茶坊前頭的小凳上績麻。",
           "alt": "鄆哥提梨來到紫石街，茶坊門口的王婆抬頭望見他。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0042",
+          "sources": {
+            "wanli": ["p-004-0027"],
+            "chongzhen": ["p-004-0024"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0027"
+      ]
     },
     {
       "panels": [
@@ -465,7 +712,13 @@ window.comicChapters[4] = {
           "alt": "鄆哥把一籃雪梨放在茶坊地上，向王婆招呼。",
           "role": "main",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0043",
+          "sources": {
+            "wanli": ["p-004-0027"],
+            "chongzhen": ["p-004-0024"],
+            "review": "checked"
+          }
         },
         {
           "image": "ch4/51.jpg",
@@ -473,7 +726,13 @@ window.comicChapters[4] = {
           "alt": "鄆哥往前探身，掌心抓緊了梨籃把手。",
           "role": "detail",
           "width": 1254,
-          "height": 1254
+          "height": 1254,
+          "id": "jpm-004-0044",
+          "sources": {
+            "wanli": ["p-004-0027"],
+            "chongzhen": ["p-004-0024"],
+            "review": "checked"
+          }
         },
         {
           "image": "ch4/42.jpg",
@@ -481,10 +740,15 @@ window.comicChapters[4] = {
           "alt": "王婆在櫃邊發問，鄆哥向屋內一指。",
           "role": "detail",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0045",
+          "sources": {
+            "wanli": ["p-004-0027"],
+            "chongzhen": ["p-004-0024"],
+            "review": "checked"
+          }
         }
       ],
-      "source": "p-004-0027",
       "layout": "lead-two"
     },
     {
@@ -494,10 +758,15 @@ window.comicChapters[4] = {
           "text": "王婆一把揪住他。\n王婆：「人家屋裡，各有內外！」\n鄆哥：「我進去便找得著。」",
           "alt": "王婆攔住鄆哥，兩人隔著茶坊門檻相對。",
           "width": 1536,
-          "height": 1024
+          "height": 1024,
+          "id": "jpm-004-0046",
+          "sources": {
+            "wanli": ["p-004-0027"],
+            "chongzhen": ["p-004-0024"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0027"
+      ]
     },
     {
       "panels": [
@@ -506,10 +775,15 @@ window.comicChapters[4] = {
           "text": "鄆哥：「你別獨個兒吃好處！真要我說出來，只怕賣炊餅的哥哥要發作！」\n這一句，正戳著王婆的痛處。",
           "alt": "鄆哥指向街上，王婆面色一沉。",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0047",
+          "sources": {
+            "wanli": ["p-004-0027"],
+            "chongzhen": ["p-004-0024"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0027"
+      ]
     },
     {
       "panels": [
@@ -519,7 +793,13 @@ window.comicChapters[4] = {
           "alt": "王婆站在茶坊門前伸掌喝止，鄆哥抬起衣袖，向後退開。",
           "role": "main",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0048",
+          "sources": {
+            "wanli": ["p-004-0027"],
+            "chongzhen": ["p-004-0024"],
+            "review": "checked"
+          }
         },
         {
           "image": "ch4/46.jpg",
@@ -527,7 +807,13 @@ window.comicChapters[4] = {
           "alt": "梨籃歪倒，幾顆雪梨沿石板路四散滾開。",
           "role": "detail",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0049",
+          "sources": {
+            "wanli": ["p-004-0027"],
+            "chongzhen": ["p-004-0024"],
+            "review": "checked"
+          }
         },
         {
           "image": "ch4/47.jpg",
@@ -535,10 +821,15 @@ window.comicChapters[4] = {
           "alt": "鄆哥蹲在街上拾梨，眼裡含著淚。",
           "role": "detail",
           "width": 621,
-          "height": 621
+          "height": 621,
+          "id": "jpm-004-0050",
+          "sources": {
+            "wanli": ["p-004-0027"],
+            "chongzhen": ["p-004-0024"],
+            "review": "checked"
+          }
         }
       ],
-      "source": "p-004-0027",
       "layout": "lead-two"
     },
     {
@@ -548,10 +839,15 @@ window.comicChapters[4] = {
           "text": "鄆哥：「我叫你別慌！我偏要說給他聽，教你這場買賣做不成！」\n他提籃走了。要找的是誰，且聽下回。",
           "alt": "鄆哥緊攥梨籃快步走開，抿著嘴回望。王婆還站在遠處的茶坊前。",
           "width": 1536,
-          "height": 1024
+          "height": 1024,
+          "id": "jpm-004-0051",
+          "sources": {
+            "wanli": ["p-004-0027"],
+            "chongzhen": ["p-004-0024"],
+            "review": "checked"
+          }
         }
-      ],
-      "source": "p-004-0027"
+      ]
     }
   ]
 };

@@ -1,0 +1,118 @@
+---
+layout: null
+title: 一格兩讀｜金瓶梅共讀室
+description: 從武松贈緞到簾內看戲，並讀詞話本與崇禎本，循漫畫回到原句。看看一句話換了人說，故事會怎麼變。
+permalink: /jinpingmei/reading/
+---
+{% assign readings = site.data.jinpingmei_readings %}
+{% assign book = site.data.books | where: 'id', 'jinpingmei' | first %}
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  {% include jinpingmei/comic-head.html cover="ch1/37.jpg" %}
+  <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-reading.css' | relative_url }}">
+  <script src="{{ '/assets/js/jinpingmei-reading.js' | relative_url }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#topics">跳至篇目</a>
+<header>
+  <nav aria-label="金瓶梅宇宙">
+    <a href="{{ '/jinpingmei/' | relative_url }}"><b>金</b> 金瓶梅宇宙</a>
+    <a href="{{ '/jinpingmei/comic/' | relative_url }}">漫畫</a>
+    <a href="{{ '/jinpingmei/text/' | relative_url }}">原文</a>
+    <a href="{{ '/jinpingmei/characters/' | relative_url }}">人物</a>
+  </nav>
+</header>
+<main>
+  <div class="front">
+    <div><small>金瓶梅共讀室　／　雙本細讀</small>
+      <h1>一格兩讀</h1>
+      <p>一個人換了座騎，一句話換了人說。<br>翻開同一幕，看看故事變了多少。</p>
+      <a href="#silk">初讀推薦　武松贈緞 ↘</a>
+    </div>
+    <nav id="topics" aria-label="選一篇共讀">
+      {% for r in readings %}
+        <a href="#{{ r.id }}"><small>0{{ forloop.index }}</small><span>{% if r.id == 'farewell' %}百回結局（有劇透）{% else %}{{ r.title }}{% endif %}</span><i>{{ r.tag }}</i></a>
+      {% endfor %}
+    </nav>
+  </div>
+  <div class="bar" hidden>
+    <a href="#topics">換篇</a>
+    <button aria-pressed="false" id="marks">標出關鍵字</button>
+    <button aria-pressed="false" id="large">大字閱讀</button>
+  </div>
+  {% for r in readings %}
+    {% assign next = readings[forloop.index] %}
+    <article id="{{ r.id }}" aria-labelledby="heading-{{ r.id }}" tabindex="-1">
+      <div class="opening">
+        <div>
+          <small>第 0{{ forloop.index }} 篇　／　{{ r.title }}</small>
+          <h2 id="heading-{{ r.id }}">{{ r.question }}</h2>
+          <p>{{ r.lead }}</p>
+          <div class="people">人物
+            {% for person in r.people %}
+              {% assign profile = site.jinpingmei_characters | where: 'name', person | first %}
+              <a href="{{ profile.url | relative_url }}">{{ person }}</a>
+            {% endfor %}
+          </div>
+        </div>
+        {% if r.art %}
+          <figure>
+            <a href="{{ '/jinpingmei/comic/' | relative_url }}{{ r.art.id | slice: 4,3 }}/?frame={{ r.art.id }}">
+              <img loading="lazy" src="{% if r.art.image contains '/insert-' %}{{ '/assets/jinpingmei-comic/' | append: r.art.image | relative_url }}{% else %}{{ site.data.jinpingmei_comic.image_base | append: r.art.image | escape }}{% endif %}" width="{{ r.art.width }}" height="{{ r.art.height }}" alt="{{ r.art.alt | escape }}">
+              <span>讀這格漫畫 ↗</span>
+            </a>
+          </figure>
+        {% else %}<div class="seal">原文選讀<br>第一百回</div>{% endif %}
+      </div>
+      {% for s in r.steps %}
+        <section>
+          <div class="step"><h3>{{ s.title }}</h3>
+            {% if s.frame %}<a href="{{ '/jinpingmei/comic/' | relative_url }}{{ s.frame | slice: 4,3 }}/?frame={{ s.frame }}">看對應畫格 ↗</a>{% endif %}
+          </div>
+          {% if r.id == 'night' and forloop.last %}<small>跨段參讀，兩處寫的是不同動作。</small>{% endif %}
+          <div class="pair">
+            {% for edition in book.editions %}
+              {% assign a = s[edition.id] %}
+              {% assign ch = a.chapter | prepend: '00' | slice: -3,3 %}
+              {% assign par = a.p | prepend: '000' | slice: -4,4 %}
+              {% capture link %}/jinpingmei/text/{% if edition.id == 'chongzhen' %}chongzhen/{% endif %}{{ ch }}/{% endcapture %}
+              {% capture focus %}<mark>{{ a.mark }}</mark>{% endcapture %}
+              <blockquote>
+                <a href="{{ link | relative_url }}#p-{{ ch }}-{{ par }}">{{ edition.label | split: '（' | first }} · 第 {{ a.chapter }} 回第 {{ a.p }} 段 ↗</a>
+                <p>{{ a.quote | replace_first: a.mark, focus }}</p>
+              </blockquote>
+            {% endfor %}
+          </div>
+          <details class="hint"><summary>讀完再看編者提示</summary><p>{{ s.note }}</p></details>
+        </section>
+      {% endfor %}
+      <aside>
+        <small>再想一想</small>
+        <p>{{ r.task }}</p>
+        <label>隨手記<textarea rows="3" placeholder="你注意到什麼？筆記只留在這一頁，離開前記得複製。"></textarea></label>
+        <div class="actions" hidden>
+          <button data-copy="notes">複製筆記與出處</button><button data-copy="link">複製本篇連結</button>
+          <span role="status"></span>
+        </div>
+      </aside>
+      <nav aria-label="接著讀">
+        <a href="#topics">全部篇目 ↑</a>
+        {% if next %}<a href="#{{ next.id }}">下篇　{% if next.id == 'farewell' %}百回結局（有劇透）{% else %}{{ next.title }}{% endif %} →</a>{% endif %}
+      </nav>
+    </article>
+  {% endfor %}
+</main>
+<footer>
+  <h2>如何查證</h2>
+  <p>原文摘句保留本站字形與標點。點版本看前後文。段號依本站分段，引用紙本時請另核頁碼。漫畫依詞話本改編，畫面可能合併不同時刻。編者提示提供一種讀法，歡迎用原句提出不同解釋。</p>
+  <p>2026-12-12 核對本頁摘句。原典含成人內容，建議成年閱讀。</p>
+  <nav aria-label="整理本與延伸閱讀">
+    {% for e in book.editions %}<a href="{{ e.source_page }}">維基文庫 · {{ e.label }} ↗</a>{% endfor %}
+    <a href="{{ '/jinpingmei/guide/' | relative_url }}">新手導讀</a>
+    <a href="{{ '/jinpingmei/glossary/' | relative_url }}">詞語小典</a>
+    <a href="{{ '/jinpingmei/studio/' | relative_url }}">影像工作室</a>
+  </nav>
+</footer>
+</body>
+</html>

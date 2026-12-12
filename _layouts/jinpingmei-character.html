@@ -59,6 +59,11 @@
           <h1 class="reveal">{{ page.name }}</h1>
           {% if page.aliases and page.aliases != "" %}<p class="alias reveal">{{ page.aliases }}</p>{% endif %}
           <p class="tagline reveal">{{ page.tagline }}</p>
+          {% for r in site.data.jinpingmei_readings %}
+            {% if r.people contains page.name %}
+              <p class="jpm-edition-switch"><a href="{{ '/jinpingmei/reading/' | relative_url }}#{{ r.id }}">一格兩讀 · {% if r.id == 'farewell' %}百回結局（有劇透）{% else %}{{ r.title }}{% endif %} ↗</a></p>
+            {% endif %}
+          {% endfor %}
         </div>
         <figure>
           <a href="{{ page.turnaround | relative_url }}" class="jpm-zoom" data-gallery="jpm-character" title="{{ page.name }}三視圖角色設定"><img src="{{ page.turnaround | relative_url }}" alt="{{ page.name }}三視圖角色設定" width="{{ page.turnaround_w | default: 1536 }}" height="{{ page.turnaround_h | default: 1024 }}" fetchpriority="high"></a>
