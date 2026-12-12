@@ -26,3 +26,24 @@ test('手機主選單同步開關語意，並支援 Escape 關閉與焦點返回
   assert.match(css, /\.mobile-nav-toggle:focus-visible/);
   assert.match(css, /width: 44px;[\s\S]*height: 44px;/);
 });
+
+test('分類高亮使用有效屬性，攝影選單和總覽都能找歷年記錄', () => {
+  const [navigation, overview] = header.split('<div id="site-overview"');
+  assert.doesNotMatch(navigation, /(?:class|aria-current)=\\/);
+  for (const section of ['photography', 'technical', 'education', 'nft']) {
+    assert.ok(navigation.includes(`nav_active == '${section}' %} class="active" aria-current="true"`), section);
+  }
+  for (const area of [navigation, overview]) {
+    assert.ok(area.includes("'/photography/archive/' | relative_url"));
+  }
+});
+
+test('手機分類展開狀態與鍵盤操作會隨抽屜開關同步', () => {
+  assert.match(mainJs, /setAttribute\('aria-controls', submenu\.id\)/);
+  assert.match(mainJs, /setAttribute\('aria-expanded', String\(expanded\)\)/);
+  assert.match(mainJs, /classList\.toggle\('dropdown-active', expanded\)/);
+  assert.match(mainJs, /removeAttribute\('aria-expanded'\)/);
+  assert.match(mainJs, /event\.key === ' ' && navParents\.includes\(event\.target\)/);
+  assert.match(mainJs, /event\.key === 'Tab'/);
+  assert.match(css, /\.navbar-mobile \.dropdown ul a\s*\{[^}]*min-height: 44px;[^}]*white-space: normal;/);
+});

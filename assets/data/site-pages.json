@@ -1,0 +1,40 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}只在建置時走訪一次。原文章回依規定不進 sitemap，站內仍可找。NFT 靜態頁沒有 front matter。{%- endcomment -%}
+[
+  [{{ '/nft/' | relative_url | jsonify }}, "制服女孩 NFT 收藏"],
+  [{{ '/nft/collection/' | relative_url | jsonify }}, "收藏展｜Swanky NFT"],
+  [{{ '/nft/oursong/' | relative_url | jsonify }}, "制服女孩 NFT 系列（2021）"],
+  [{{ '/nft/uniform-clonex/' | relative_url | jsonify }}, "Uniform CloneX｜CloneX 水手服女子團體"],
+  [{{ '/nft/uniform-clonex/bunny-awakens/' | relative_url | jsonify }}, "BUNNY AWAKENS 幕後｜Uniform CloneX"],
+  [{{ '/nft/uniform-clonex/lore/' | relative_url | jsonify }}, "CloneX 世界觀與五位成員｜Uniform CloneX"],
+  [{{ '/nft/uniform-clonex/reroll/' | relative_url | jsonify }}, "REROLL 幕後｜Uniform CloneX"]
+  {%- assign entries = site.pages | concat: site.posts | concat: site.web3_wiki | concat: site.jinpingmei_characters | concat: site.jinpingmei | concat: site.books -%}
+  {%- for item in entries -%}
+    {%- assign suffix = item.url | slice: -1, 1 -%}
+    {%- if suffix != '/' or item.redirect_to or item.noindex -%}{%- continue -%}{%- endif -%}
+    {%- assign label = item.title | strip_html | strip -%}
+    {%- if item.collection == 'books' -%}
+      {%- assign work = site.data.books | where: 'id', item.book_id | first -%}
+      {%- assign edition = work.editions | where: 'id', item.edition_id | first -%}
+      {%- capture label -%}{{ work.title }}（{{ edition.label }}）｜{{ label }}{%- endcapture -%}
+    {%- elsif item.collection == 'jinpingmei' -%}
+      {%- capture label -%}{{ item.book }}｜{{ label }}{%- endcapture -%}
+    {%- elsif item.sitemap == false -%}
+      {%- continue -%}
+    {%- elsif item.book_id -%}
+      {%- assign work = site.data.books | where: 'id', item.book_id | first -%}
+      {%- if item.layout == 'book-index' -%}
+        {%- assign edition = work.editions | where: 'id', item.edition_id | first -%}
+        {%- capture label -%}{{ work.title }}｜原文目錄（{{ edition.label }}）{%- endcapture -%}
+      {%- elsif item.layout == 'book-characters' -%}
+        {%- capture label -%}{{ work.title }}｜角色定妝照{%- endcapture -%}
+      {%- elsif item.layout == 'book-home' -%}
+        {%- assign label = work.title -%}
+      {%- endif -%}
+    {%- endif -%}
+    ,[{{ item.url | relative_url | jsonify }},{{ label | jsonify }}]
+  {%- endfor -%}
+]

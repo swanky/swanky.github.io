@@ -13,6 +13,17 @@ for (const {number} of chapters) {
 const panels = buildPanels(window.comicChapters);
 const all = [...panels.values()];
 
+test('漫畫目錄、人物頁和每回的導覽都能直接回主站，讀完本回也能從頁尾回去',()=>{
+  const home = /<a\b[^>]*href="{{\s*'\/'\s*\|\s*relative_url\s*}}"[^>]*>回主站<\/a>/;
+  for (const file of ['jinpingmei/comic/index.html','jinpingmei/comic/cast/index.html','_layouts/jinpingmei-comic.html']) {
+    const page = read(file);
+    assert.match(page.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '', home, file);
+    if (file.startsWith('_layouts/')) {
+      assert.match(page.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? '', home, file);
+    }
+  }
+});
+
 test('漫畫目錄的搜尋範圍涵蓋已收錄的畫格，每格都有原文段落',()=>{
   assert.equal(panels.size,chapters.reduce((sum,item)=>sum+item.panels,0));
   for (const panel of all) {

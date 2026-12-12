@@ -81,11 +81,35 @@
    */
   const overviewPanel = select('#site-overview')
   const overviewTriggers = select('[popovertarget="site-overview"]', true)
+  // 滿版選單切換到獨立閱讀器時不要把遮罩帶進下一頁的跨頁動畫。
+  const overlayNavigation = document.createElement('style')
+  overlayNavigation.textContent = '@view-transition { navigation: none; }'
+  const syncOverlayNavigation = () => {
+    if (document.body.classList.contains('site-overview-open') || select('#navbar.navbar-mobile')) {
+      if (!overlayNavigation.isConnected) document.head.append(overlayNavigation)
+    } else {
+      overlayNavigation.remove()
+    }
+  }
   if (overviewPanel && overviewTriggers.length) {
     const supportsPopover = 'showPopover' in HTMLElement.prototype
+    // 搜尋會更換結果及分區連結，Tab 邊界要依當下可見的項目決定。
+    overviewPanel.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return
+      const items = [...overviewPanel.querySelectorAll('a[href],button:enabled,input:enabled')]
+        .filter(item => item.tabIndex >= 0 && item.getClientRects().length)
+      if (!items.length) return
+      const first = items[0], last = items[items.length - 1]
+      if (event.shiftKey ? event.target === first : event.target === last) {
+        event.preventDefault()
+        const destination = event.shiftKey ? last : first
+        destination.focus()
+      }
+    })
 
     const setOverviewState = (isOpen) => {
       document.body.classList.toggle('site-overview-open', isOpen)
+      syncOverlayNavigation()
       overviewTriggers.forEach((trigger) => {
         if (trigger.getAttribute('popovertargetaction') !== 'hide') {
           trigger.setAttribute('aria-expanded', String(isOpen))
@@ -152,24 +176,68 @@
    */
   const mobileNavbar = select('#navbar')
   const mobileNavToggle = select('.mobile-nav-toggle')
+  const navParents = select('#primary-navigation .dropdown > a', true)
+  const setSubmenu = (link, expanded) => {
+    link.setAttribute('aria-expanded', String(expanded))
+    link.nextElementSibling.classList.toggle('dropdown-active', expanded)
+  }
   const setMobileNavState = (isOpen, returnFocus = false) => {
     if (!mobileNavbar || !mobileNavToggle) return
     mobileNavbar.classList.toggle('navbar-mobile', isOpen)
+    syncOverlayNavigation()
     const icon = mobileNavToggle.querySelector('i')
     icon?.classList.toggle('bi-list', !isOpen)
     icon?.classList.toggle('bi-x', isOpen)
     mobileNavToggle.setAttribute('aria-expanded', String(isOpen))
     mobileNavToggle.setAttribute('aria-label', isOpen ? '關閉主選單' : '開啟主選單')
+    // 桌機的分類連結直接開啟總覽，只有手機抽屜把它當成展開按鈕。
+    navParents.forEach((link, index) => {
+      const submenu = link.nextElementSibling
+      if (isOpen) {
+        submenu.id ||= 'nav-submenu-' + index
+        link.setAttribute('role', 'button')
+        link.setAttribute('aria-controls', submenu.id)
+        setSubmenu(link, false)
+      } else {
+        submenu.classList.remove('dropdown-active')
+        link.removeAttribute('role')
+        link.removeAttribute('aria-controls')
+        link.removeAttribute('aria-expanded')
+      }
+    })
     if (returnFocus) mobileNavToggle.focus()
   }
 
   if (mobileNavbar && mobileNavToggle) {
-    mobileNavToggle.addEventListener('click', () => {
-      setMobileNavState(!mobileNavbar.classList.contains('navbar-mobile'))
+    const firstLink = select('#primary-navigation a')
+    mobileNavToggle.addEventListener('click', (event) => {
+      const opening = !mobileNavbar.classList.contains('navbar-mobile')
+      setMobileNavState(opening)
+      if (opening && event.detail === 0) firstLink?.focus()
+    })
+    window.matchMedia('(max-width: 991px)').addEventListener('change', () => {
+      if (mobileNavbar.classList.contains('navbar-mobile')) setMobileNavState(false)
+    })
+    mobileNavbar.addEventListener('click', (event) => {
+      if (event.target === mobileNavbar && mobileNavbar.classList.contains('navbar-mobile')) {
+        setMobileNavState(false, true)
+      }
     })
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && mobileNavbar.classList.contains('navbar-mobile')) {
+      if (!mobileNavbar.classList.contains('navbar-mobile')) return
+      if (event.key === 'Escape') {
         setMobileNavState(false, true)
+      } else if (event.key === 'Tab') {
+        if (event.shiftKey && event.target === firstLink) {
+          event.preventDefault()
+          mobileNavToggle.focus()
+        } else if (!event.shiftKey && event.target === mobileNavToggle) {
+          event.preventDefault()
+          firstLink?.focus()
+        }
+      } else if (event.key === ' ' && navParents.includes(event.target)) {
+        event.preventDefault()
+        if (!event.repeat) event.target.click()
       }
     })
   }
@@ -178,9 +246,13 @@
    * Mobile nav dropdowns activate
    */
   on('click', '.navbar .dropdown > a', function(e) {
-    if (select('#navbar').classList.contains('navbar-mobile')) {
+    if (mobileNavbar.classList.contains('navbar-mobile')) {
       e.preventDefault()
-      this.nextElementSibling.classList.toggle('dropdown-active')
+      setSubmenu(this, this.getAttribute('aria-expanded') !== 'true')
+    } else if (e.pointerType === 'touch' || (e.detail && window.matchMedia('(hover: none)').matches)) {
+      // 寬螢幕觸控裝置沒有滑鼠懸停，用焦點打開選單，第一個子項可進總覽。
+      e.preventDefault()
+      this.focus()
     }
   }, true)
 

@@ -16,7 +16,7 @@
       document.documentElement.classList.toggle('dark', choice === 'true' || (choice == null && matchMedia('(prefers-color-scheme: dark)').matches));
     } catch {}
   </script>
-  <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-comic.css' | relative_url }}?v=reader-3">
+  <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-comic.css' | relative_url }}?v=reader-4">
 </head>
 <body class="comic-reader">
 <a class="skip" href="#comic">跳到漫畫正文</a>
@@ -36,6 +36,7 @@
     <button type="button" id="more" aria-haspopup="dialog">工具</button>
     <a id="header-source" href="{{ source | relative_url }}"><span>本回</span>原文</a>
     <a href="{{ '/jinpingmei/comic/' | relative_url }}"><span>漫畫</span>目錄</a>
+    <a href="{{ '/' | relative_url }}" aria-label="回主站，史旺基工作室首頁">回主站</a>
     <progress id="chapter-progress" aria-label="本回閱讀進度" value="0" max="1"></progress>
   </nav>
   <noscript><p>請開啟瀏覽器的 JavaScript 閱讀漫畫，或<a href="{{ source | relative_url }}">閱讀本回原文</a>。</p></noscript>
@@ -78,7 +79,14 @@
     {% if next_index < chapters.size %}{% capture next_url %}/jinpingmei/comic/{{ chapters[next_index].number | prepend: '00' | slice: -3, 3 }}/{% endcapture %}<a rel="next" href="{{ next_url | relative_url }}">讀{{ chapters[next_index].label }}漫畫</a>{% else %}<a href="{{ '/jinpingmei/comic/' | relative_url }}">回漫畫目錄</a>{% endif %}
   </nav>
   <span class="sr" id="status" role="status"></span>
-  <footer><div class="footerlinks"><a href="{{ '/jinpingmei/comic/' | relative_url }}">漫畫目錄</a><a href="{{ '/jinpingmei/comic/cast/' | relative_url }}">漫畫人物</a><button type="button" id="returntop">閱讀設定</button></div></footer>
+  <footer>
+    <div class="footerlinks">
+      <a href="{{ '/jinpingmei/comic/' | relative_url }}">漫畫目錄</a>
+      <a href="{{ '/jinpingmei/comic/cast/' | relative_url }}">漫畫人物</a>
+      <button type="button" id="returntop">閱讀設定</button>
+      <a href="{{ '/' | relative_url }}" aria-label="回主站，史旺基工作室首頁">回主站</a>
+    </div>
+  </footer>
 </main>
 <button id="restore-bar" type="button" hidden>顯示工具列</button>
 <button id="pause-scroll" type="button" hidden>暫停捲動</button>

@@ -229,15 +229,6 @@ h1, h2, h3, h4, h5, h6, .font-primary {
   visibility: visible;
 }
 
-@media (max-width: 1366px) {
-  .navbar .dropdown .dropdown ul {
-    left: -90%;
-  }
-  .navbar .dropdown .dropdown:hover > ul {
-    left: -100%;
-  }
-}
-
 /**
 * Mobile Navigation 
 */
@@ -3800,6 +3791,12 @@ section.testimonials {
   color: #E5A300;
 }
 
+.poteto-reading a:is(:hover, :focus-visible) {
+  color: #684300;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 .article-source-link a + a {
   margin-left: 20px;
 }
@@ -5890,11 +5887,14 @@ main#main { scroll-margin-top: var(--header-h); }
   height: auto;
 }
 
-@media (max-width: 1366px) {
-  .navbar .dropdown .dropdown ul { left: auto; right: calc(100% - 4px); transform: translateX(-6px); }
-  .navbar .dropdown .dropdown:hover > ul,
-  .navbar .dropdown .dropdown:focus-within > ul { left: auto; right: calc(100% + 4px); transform: none; }
-  .navbar .dropdown .dropdown > ul::before { left: auto; right: -12px; }
+@media (min-width: 992px) {
+  /* 靠右的選單往左展開，靠左的攝影作品維持向右。 */
+  .navbar .dropdown-inward > ul { left: auto; right: 0; }
+  .navbar .dropdown-inward .dropdown ul { left: auto; right: calc(100% - 4px); transform: translateX(-6px); }
+  .navbar .dropdown-inward .dropdown:hover > ul,
+  .navbar .dropdown-inward .dropdown:focus-within > ul { left: auto; right: calc(100% + 4px); transform: none; }
+  .navbar .dropdown-inward .dropdown > ul::before { left: auto; right: -12px; }
+  .navbar .dropdown-inward .bi-chevron-right { transform: rotate(180deg); }
 }
 
 /* 導覽列右側：總覽鈕（幽靈）＋合作洽詢（金藥丸）＋漢堡 */
@@ -5953,6 +5953,14 @@ main#main { scroll-margin-top: var(--header-h); }
 
 #header .mobile-nav-toggle:hover { background: rgba(255, 255, 255, .1); }
 #header .mobile-nav-toggle:focus-visible { outline-color: #F5C53B; }
+
+/* 992–1199px 時容器只有 960px，讓九個主項與總覽留在同一列。 */
+@media (min-width: 992px) and (max-width: 1199px) {
+  #header .logo { max-width: 122px; }
+  #header .navbar > ul > li > a { padding-left: 10px; }
+  #header .navbar > ul > li > a::after { left: 10px; }
+  #header .site-overview-trigger { margin-left: 12px; }
+}
 
 /* 手機選單：右側滑入的暖紙抽屜（覆蓋層墨色半透明）。
    顏色全部寫死：tests/mobile-nav-contrast 會算三種 header 狀態的對比。 */
@@ -6030,7 +6038,11 @@ main#main { scroll-margin-top: var(--header-h); }
     font-size: 15px;
     color: #4a463f;
     border-radius: 8px;
+    min-height: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
+  .navbar-mobile .dropdown > a[aria-expanded="true"] > .bi-chevron-right { transform: rotate(90deg); }
 
   /* 第二層子選單（攝影寫真 › 作品、古典文學 › 金瓶梅宇宙）：桌機版 .navbar .dropdown .dropdown ul
      的 visibility:hidden／translateX 特異性較高，手機展開後會佔位卻看不見——這裡蓋回來。 */
