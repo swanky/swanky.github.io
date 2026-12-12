@@ -47,22 +47,52 @@
       setLink(jumpBack,exact);
       jumpBack.hidden=false;
     }
-    const link = document.createElement('a');
-    setLink(link,exact || items[0]);
-    if (items.length===1 || !entry.dataset.edition) {
+    if (!entry.dataset.edition) {
+      const link=document.createElement('a');
+      setLink(link,exact || items[0]);
       paragraph.after(link);
       continue;
     }
-    const more = document.createElement('details');
-    const summary = document.createElement('summary');
-    summary.textContent='同段另有 '+(items.length-1)+' 格漫畫';
-    more.append(summary);
-    for (const item of items) {
-      if (item===(exact || items[0])) continue;
-      const other=document.createElement('a');
-      setLink(other,item);
-      more.append(other,document.createElement('br'));
+    const group=document.createElement('details');
+    group.className='jpm-scene-list';
+    const summary=document.createElement('summary');
+    summary.title=exact?'回到原畫格或查看同段漫畫':'查看這段的漫畫（'+items.length+' 格）';
+    summary.setAttribute('aria-label',summary.title);
+    const links=document.createElement('div');
+    for(const item of exact?[exact,...items.filter(other=>other!==exact)]:items){
+      const link=document.createElement('a');
+      setLink(link,item);
+      links.append(link);
     }
-    paragraph.after(link,more);
+    group.append(summary,links);
+    // Keep prose and its stable text anchors free of interface labels.
+    paragraph.after(group);
   }
+  const toggle=document.getElementById('show-scenes');
+  if(!toggle||!targets.size)return;
+  const body=document.getElementById('chapter-body');
+  const key='swanky.comic.text-scenes';
+  function show(on){
+    body.classList.toggle('jpm-with-scenes',on);
+    toggle.setAttribute('aria-pressed',String(on));
+    toggle.textContent=on?'隱藏漫畫圖示':'顯示漫畫圖示';
+  }
+  let enabled=true;
+  try{enabled=localStorage.getItem(key)!=='false';}catch{}
+  body.addEventListener('toggle',event=>{
+    if(!event.target.matches('.jpm-scene-list[open]'))return;
+    for(const other of body.querySelectorAll('.jpm-scene-list[open]'))if(other!==event.target)other.open=false;
+  },true);
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Escape')return;
+    const group=body.querySelector('.jpm-scene-list[open]');
+    if(group){group.open=false;group.querySelector('summary').focus({preventScroll:true});}
+  });
+  toggle.hidden=false;
+  show(enabled);
+  toggle.onclick=()=>{
+    enabled=!enabled;
+    show(enabled);
+    try{localStorage.setItem(key,String(enabled));}catch{}
+  };
 })();

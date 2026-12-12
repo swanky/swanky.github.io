@@ -23,7 +23,8 @@
   {% assign jpm_woodcut = site.data.jinpingmei_illustrations.items | where: "chapter", page.chapter | where: "status", "approved" | first %}
   {% if jpm_woodcut %}{% include jinpingmei/lightbox-css.html %}{% endif %}
   <link href="{{ '/assets/css/_reading-tokens.css' | relative_url }}?v=20260901-1" rel="stylesheet">
-  <link href="{{ '/assets/css/jinpingmei.css' | relative_url }}?v=20261009-1" rel="stylesheet">
+  <link href="{{ '/assets/css/jinpingmei.css' | relative_url }}?v=20261212-3" rel="stylesheet">
+  {% if page.chapter > 0 %}<link rel="stylesheet" href="{{ '/assets/css/jinpingmei-plates.css' | relative_url }}?v=1">{% endif %}
   <script>try{if(localStorage.getItem('jpm-paper')==='1')document.documentElement.classList.add('jpm-paper')}catch(e){}</script>
   <script type="application/ld+json">
   {
@@ -94,7 +95,8 @@
       <p class="jpm-edition-switch"><a href="{{ other_url | relative_url }}">讀{{ other_label }}・{{ page.label }} ⇄</a></p>
       {% if comic %}
         {% capture comic_path %}/jinpingmei/comic/{{ page.chapter | prepend: '00' | slice: -3, 3 }}/{% endcapture %}
-        <p class="jpm-edition-switch"><a id="comic-entry" data-edition="{{ page.edition }}" data-chapter="{{ page.chapter }}" href="{{ comic_path | relative_url }}">{% if page.edition == 'chongzhen' %}詞話本{% endif %}{{ page.label }}漫畫</a> <a id="return-origin" hidden></a></p>
+        <p class="jpm-edition-switch"><button type="button" id="illustrate" data-edition="{{ page.edition }}" data-text="{{ '/jinpingmei/text/' | relative_url }}" data-base="{{ '/jinpingmei/comic/' | relative_url }}" data-images="{{ site.data.jinpingmei_comic.image_base | escape }}" hidden>圖文逐段讀</button> <button type="button" id="jpm-notes" hidden>我的札記</button></p>
+        <p class="jpm-edition-switch"><a id="comic-entry" data-edition="{{ page.edition }}" data-chapter="{{ page.chapter }}" href="{{ comic_path | relative_url }}">{% if page.edition == 'chongzhen' %}詞話本{% endif %}{{ page.label }}漫畫</a> <a id="return-origin" hidden></a> <button id="show-scenes" type="button" aria-pressed="false" aria-controls="chapter-body" hidden>顯示漫畫圖示</button></p>
       {% endif %}
     </header>
 
@@ -160,11 +162,23 @@
   </footer>
 
   {% if jpm_woodcut %}{% include jinpingmei/lightbox.html %}{% endif %}
-  <script src="{{ '/assets/js/jinpingmei-reader.js' | relative_url }}?v=20260915-1" defer></script>
+  <script src="{{ '/assets/js/jinpingmei-reader.js' | relative_url }}?v=20261212-3" defer></script>
   {%- if jpm_anchors and jpm_anchors.size > 0 -%}
   <script src="{{ '/assets/js/chapter-anchors.js' | relative_url }}?v=20260815-1" defer></script>
   {%- endif -%}
   {% if comic %}
+    <button id="jpm-save-selection" type="button" hidden>摘錄這句</button>
+    <dialog id="jpm-pad" aria-labelledby="pad-title">
+      <header><h2 id="pad-title">閱讀札記</h2><button id="jpm-dismiss" type="button">關閉</button></header>
+      <p>選取同一段裡的文字來摘錄。札記只存於這個瀏覽器，清除網站資料前請先匯出。</p>
+      <div id="jpm-compose" hidden><blockquote id="jpm-quote"></blockquote>
+        <label>我的想法（可留白）<textarea id="jpm-thought" rows="3"></textarea></label>
+        <button type="button" id="jpm-save">儲存摘錄與出處</button>
+      </div>
+      <p id="jpm-msg" role="status"></p>
+      <button id="jpm-export" type="button">匯出全部札記</button>
+      <div id="jpm-saved"></div>
+    </dialog>
     {% for number in comic_routes %}
     {% capture comic_script %}/assets/jinpingmei-comic/ch{{ number }}/book.js{% endcapture %}
     <script defer src="{{ comic_script | relative_url }}?v={{ site.time | date: '%s' }}"></script>
@@ -173,6 +187,7 @@
     <script defer src="{{ comic_script | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     {% endfor %}
     <script defer src="{{ '/assets/js/jinpingmei-comic-source.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    <script type="module" src="{{ '/assets/js/jinpingmei-leaves.js' | relative_url }}?v=1"></script>
   {% endif %}
 </body>
 </html>

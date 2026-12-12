@@ -1,0 +1,184 @@
+import {verse} from './jinpingmei-verse.js';
+import {motif,painting} from './jinpingmei-ink.js';
+const body=document.getElementById('chapter-body'), button=document.getElementById('illustrate');
+const byId=id=>document.getElementById(id);
+const entries=Array.from(body.querySelectorAll('p[id^="p-"]'));
+const ed=button.dataset.edition;
+
+const base=button.dataset.base;
+const panels=new Map();
+for(const [n,book] of Object.entries(window.comicChapters||{})){
+  for(const page of book.pages)for(const frame of page.panels){
+    for(const anchor of frame.sources?.[ed]||[]){
+      if(!panels.has(anchor))panels.set(anchor,[]);
+      panels.get(anchor).push({frame,n});
+    }
+  }
+}
+const param=new URL(location.href);
+const artKey='jpm-illuminated';
+function pref(key){try{return localStorage.getItem(key)}catch{return null}}
+function put(key,value){try{localStorage.setItem(key,value);return true}catch{return false}}
+function make(tag,text){const e=document.createElement(tag);if(text)e.textContent=text;return e}
+const strips=[];
+const zoom=make('dialog'), enlarged=make('img'), closeZoom=make('button','關閉大圖');
+zoom.id='jpm-zoom';
+zoom.setAttribute('aria-label','段落插圖');
+closeZoom.type='button';
+zoom.append(closeZoom,enlarged);
+document.body.append(zoom);
+zoom.onclick=event=>{if(event.target===zoom||event.target===closeZoom)zoom.close()};
+zoom.onclose=()=>enlarged.removeAttribute('src');
+function showImage(img){
+  enlarged.alt=img.alt;
+  enlarged.src=img.src;
+  zoom.showModal();
+  zoom.scrollLeft=(zoom.scrollWidth-zoom.clientWidth)/2;
+  zoom.scrollTop=0;
+}
+function addArt(p){
+  const id=p.id, text=p.textContent.trim(), choices=panels.get(id)||[];
+  const scene=motif(text), special=verse(ed,id);
+  const figure=make('figure'),img=make('img'),caption=make('figcaption');
+  figure.className='jpm-plate';figure.dataset.for=id;
+  const src=make('a','第 '+Number(id.slice(-4))+' 段');
+  src.href='#'+id;
+  const note=make('span');
+  const jump=make('a');
+  const art='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(painting(scene,id+text));
+  const expand=make('button');
+  expand.className='jpm-enlarge';
+  expand.type='button';
+  expand.onclick=()=>showImage(img);
+  expand.append(img);
+  img.loading='lazy';img.decoding='async';
+  const total=choices.length+1;
+  let at=special?choices.length:Math.max(0,choices.findIndex(({frame})=>frame.id===param.searchParams.get('frame')||frame.id==='jpm-004-0010'));
+  let failed=false;
+  function draw(){
+    img.onerror=null;
+    const item=choices[at];
+    jump.hidden=!item;
+    if(item){
+      const {frame,n}=item;
+      img.style.aspectRatio=frame.width+' / '+frame.height;
+      img.alt=frame.alt;
+      img.onerror=()=>{at=choices.length;draw();note.textContent+=' · 畫格暫時無法載入'};
+      img.src=button.dataset.images+frame.image.replace(/\.jpg$/,'.webp');
+      note.textContent=frame.sources.relation&&ed==='chongzhen'?'漫畫參讀':'對應漫畫';
+      jump.textContent='讀這格 ↗';
+      jump.href=base+String(n).padStart(3,'0')+'/?frame='+frame.id;
+    }else{
+      img.style.aspectRatio=special&&!failed?'3 / 2':'720 / 260';
+      if(special&&!failed){
+        img.onerror=()=>{failed=true;draw()};
+        img.src=button.dataset.images+special.file;
+        img.alt='意象圖，'+special.alt;
+        note.textContent='意象圖 · '+special.title;
+      }else{
+        img.src=art;img.alt='段落意象圖，'+scene;
+      note.textContent='意象圖 · '+scene;
+      }
+    }
+    expand.setAttribute('aria-label','放大插圖，'+img.alt);
+    if(total>1)next.textContent='換圖 '+(at+1)+'／'+total;
+  }
+  const next=make('button');next.type='button';
+  next.onclick=()=>{at=(at+1)%total;draw()};
+  caption.append(src,note,jump);
+  if(total>1)caption.append(next);
+  figure.append(expand,caption);
+  p.before(figure);strips.push(figure);
+  draw();
+}
+function illustrate(on){
+  if(on&&!strips.length)entries.forEach(addArt);
+  for(const f of strips)f.hidden=!on;
+  button.setAttribute('aria-pressed',String(on));
+  button.textContent=on?'回純文字':'圖文逐段讀';
+  body.classList.toggle('jpm-illustrated',on);
+}
+if(param.searchParams.has('art'))put(artKey,param.searchParams.get('art')==='1');
+illustrate(param.searchParams.has('art')?param.searchParams.get('art')==='1':pref(artKey)==='true');
+button.hidden=false;
+button.onclick=()=>{
+  const on=button.getAttribute('aria-pressed')!=='true';
+  illustrate(on);put(artKey,on);
+  param.searchParams.set('art',on?'1':'0');param.hash=location.hash;
+  history.replaceState(history.state,'',param);
+};
+if(param.searchParams.get('art')==='1'&&/^#p-\d+-\d+$/.test(location.hash)){
+  const target=strips.find(f=>f.dataset.for===location.hash.slice(1));
+  if(target)window.addEventListener('load',()=>requestAnimationFrame(()=>target.scrollIntoView({behavior:'instant'})),{once:true});
+}
+// Reading settings are shared across both transcriptions. Notes keep their edition.
+const pad=byId('jpm-pad'),notesKey='jpm-quotations-v1';
+function notes(){
+  try{
+    const list=JSON.parse(pref(notesKey));
+    return Array.isArray(list)?list.filter(row=>row&&['wanli','chongzhen'].includes(row.ed)&&/^p-\d{3}-\d{4}$/.test(row.id)&&typeof row.quote==='string'&&typeof row.note==='string'):[];
+  }catch{return []}
+}
+function citation(row){
+  const n=row.id.slice(2,5), ref=(row.ed==='wanli'?'詞話本':'崇禎本')+' 第 '+Number(n)+' 回第 '+Number(row.id.slice(-4))+' 段';
+  return [ref,new URL(button.dataset.text+(row.ed==='wanli'?'':'chongzhen/')+n+'/#'+row.id,location.href).href];
+}
+function library(){
+  const list=byId('jpm-saved');list.replaceChildren();
+  const all=notes();byId('jpm-export').disabled=!all.length;
+  if(!all.length)list.textContent='在原文裡選一句話，就能把想法和出處一起存下來。';
+  all.forEach(row=>{
+    const article=make('article'), [ref,href]=citation(row);
+    const link=make('a',ref);link.href=href;
+    link.onclick=()=>pad.close();
+    const del=make('button','刪除');
+    del.onclick=()=>{
+      if(!confirm('刪除這則札記？'))return;
+      const copy=notes(),j=copy.findIndex(item=>item.key===row.key);
+      if(j>=0){copy.splice(j,1);if(put(notesKey,JSON.stringify(copy)))library();else byId('jpm-msg').textContent='沒有刪除，請確認瀏覽器儲存設定。'}
+    };
+    article.append(link,make('blockquote',row.quote),make('p',row.note),del);list.append(article);
+  });
+}
+let pending=null;
+const add=byId('jpm-save-selection');
+document.addEventListener('selectionchange',()=>{
+  if(pad.open)return;
+  const selection=window.getSelection();
+  pending=null;add.hidden=true;
+  if(!selection.rangeCount||selection.isCollapsed)return;
+  const r=selection.getRangeAt(0);
+  const closest=node=>(node.nodeType===1?node:node.parentElement)?.closest('p[id^="p-"]');
+  const p=closest(r.startContainer);
+  if(!p||p!==closest(r.endContainer)||!body.contains(p))return;
+  const quote=r.toString().trim();
+  if(!quote)return;
+  pending={id:p.id,quote,ed};
+  add.hidden=false;
+});
+add.onpointerdown=e=>e.preventDefault();
+function openPad(row){
+  pending=row;
+  byId('jpm-compose').hidden=!row;
+  byId('jpm-quote').textContent=row?row.quote:'';
+  byId('jpm-msg').textContent='';
+  library();pad.showModal();
+}
+add.onclick=()=>{if(pending)openPad(pending)};
+byId('jpm-notes').hidden=false;
+byId('jpm-notes').onclick=()=>openPad(null);
+byId('jpm-dismiss').onclick=()=>pad.close();
+pad.onclose=()=>{add.hidden=true;pending=null;byId('jpm-thought').value=''};
+byId('jpm-save').onclick=()=>{
+  if(!pending)return;
+  const note=byId('jpm-thought');
+  const item={...pending,note:note.value,key:Date.now()+'-'+Math.random()};
+  if(!put(notesKey,JSON.stringify([item,...notes()]))){byId('jpm-msg').textContent='瀏覽器無法儲存，請先複製這則札記。';return}
+  note.value='';pending=null;byId('jpm-compose').hidden=true;library();
+  byId('jpm-msg').textContent='已存到這個瀏覽器。';
+};
+byId('jpm-export').onclick=()=>{
+  const content=notes().map(row=>[...citation(row),row.quote,row.note].join('\n')).join('\n\n');
+  const a=make('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));
+  a.download='金瓶梅閱讀札記.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};

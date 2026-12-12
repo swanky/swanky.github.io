@@ -34,6 +34,23 @@
     }
     window.scrollTo({ top: Math.max(0, bodyTop() + pct * reader.offsetHeight - window.innerHeight), behavior: 'instant' });
   }
+  function paragraphPosition() {
+    if (!reader) return null;
+    const point = 96;
+    const p = Array.from(reader.querySelectorAll('p[id^="p-"]')).find(el=>el.getBoundingClientRect().bottom>=point);
+    if (!p) return null;
+    const r = p.getBoundingClientRect();
+    if (r.top>point || !r.height) return null;
+    return {id:p.id, fraction:(point-r.top)/r.height};
+  }
+  function resumeParagraph(mark) {
+    if (!mark || !Number.isFinite(mark.fraction) || mark.fraction<0 || mark.fraction>1) return false;
+    const p=document.getElementById(mark.id);
+    if (!p || !reader.contains(p) || !p.matches('p[id^="p-"]')) return false;
+    const r=p.getBoundingClientRect();
+    window.scrollBy({top:r.top+mark.fraction*r.height-96,behavior:'instant'});
+    return true;
+  }
   function savePos() {
     var meta = document.querySelector('.jpm-reader-head');
     if (!meta || !reader) return;
@@ -42,6 +59,7 @@
     var pct = currentPct();
     store(POS_KEY, {
       url: location.pathname,
+      paragraph: paragraphPosition(),
       label: h1 ? h1.childNodes[0].textContent.trim() : '',
       edition: vol ? vol.textContent.split('・')[0] : '',
       pct: Math.round(pct * 1000) / 1000,
@@ -69,7 +87,7 @@
     if (location.hash === '#continue' && prevPos && prevPos.url === location.pathname && prevPos.pct > 0.02) {
       window.addEventListener('load', function () {
         setTimeout(function () {
-          scrollToPct(prevPos.pct, prevPos.v);
+          if (!resumeParagraph(prevPos.paragraph)) scrollToPct(prevPos.pct, prevPos.v);
           savePos();
         }, 60);
       });
@@ -89,11 +107,13 @@
   }
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
+      var mark = paragraphPosition();
       var size = b.dataset.size;
       if (size === 'm') root.removeAttribute('data-reader-size');
       else root.setAttribute('data-reader-size', size);
       try { localStorage.setItem(KEY, size); } catch (e) { /* 忽略 */ }
       syncButtons();
+      resumeParagraph(mark);
     });
   });
   syncButtons();
@@ -131,7 +151,7 @@
   var article = document.querySelector('.jpm-reader[data-prev], .jpm-reader[data-next]');
   if (article) {
     document.addEventListener('keydown', function (e) {
-      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (document.querySelector('dialog[open]') || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
       var t = e.target;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
       var url = e.key === 'ArrowLeft' ? article.dataset.prev : (e.key === 'ArrowRight' ? article.dataset.next : '');

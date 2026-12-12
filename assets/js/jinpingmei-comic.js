@@ -69,7 +69,7 @@
   // An animated native fragment jump can continue past the requested panel.
   if(returningToPanel)document.documentElement.style.scrollBehavior='auto';
   let currentPanel=returningToPanel?targetPanel:1;
-  let paged=typeof memory.paged==='boolean'?memory.paged:false;
+  let paged=preference('paged',String(memory.paged===true))==='true';
   function preference(name,fallback) {
     try {return localStorage.getItem('swanky.comic.'+name)??fallback;} catch {return fallback;}
   }
@@ -125,7 +125,7 @@
     foot.textContent='第 '+currentPanel+' 格 · '+(edition==='wanli'?'詞話本':'崇禎本')+' ↗';
     readingTools?.sync();
     try {localStorage.setItem(key,JSON.stringify({id:frame.id,n,page,panel:currentPanel,paged,large,updatedAt:Date.now()}));localStorage.setItem('swanky.comic.last-chapter',JSON.stringify({id:frame.id,n,page,panel:currentPanel}));} catch {}
-    if(location.hash==='#last-page'||/^#ch\d+-p\d+$/i.test(location.hash)){
+    if(params.has('frame')||location.hash==='#last-page'||/^#ch\d+-p\d+$/i.test(location.hash)){
       const hash='#ch'+n+'-p'+page;
       try {
         const url=new URL(location.href);
@@ -430,8 +430,17 @@
   }
   byId('chapter').onchange=()=>{location.href=chapterUrl(Number(byId('chapter').value))+'#ch'+byId('chapter').value+'-p1';};
   byId('page').onchange=()=>go(lookup(pages[at].n,byId('page').value),true);
-  byId('scroll-mode').onclick=()=>{if(paged){paged=false;go(at,true);}};
-  byId('page-mode').onclick=()=>{if(!paged){paged=true;go(at,true);}};
+  function setPaged(on){
+    remember('paged',on);
+    if(paged===on)return;
+    paged=on;
+    returningToPanel=true;
+    display();record();
+    sections[at].querySelectorAll('.frame')[currentPanel-1].scrollIntoView({block:'start',behavior:'instant'});
+    requestAnimationFrame(()=>{returningToPanel=false;});
+  }
+  byId('scroll-mode').onclick=()=>setPaged(false);
+  byId('page-mode').onclick=()=>setPaged(true);
   byId('large').onclick=()=>{
     large=!large;remember('large',large);keepPosition(display);record();
   };

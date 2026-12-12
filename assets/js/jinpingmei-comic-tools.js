@@ -242,14 +242,21 @@ window.initComicTools = function ({
       passages.append(link);
     }
   }
+  function showParallel(on){
+    source.hidden=!on;
+    document.body.classList.toggle('comparing',on);
+    const toggle=byId('parallel-toggle');
+    toggle.setAttribute('aria-controls',source.id);
+    toggle.setAttribute('aria-expanded',String(on));
+    toggle.textContent=on?'收起原文':'對照原文';
+  }
+  // Restore layout before the reader positions its deep link or saved frame.
+  // The first record() fills the selected edition from this frame's sources.
+  showParallel(preference('parallel-open','false')==='true');
   function setParallel(on,fromCaption=false){
     prefs.close();
-    if(on===source.hidden){
-      keepPosition(()=>{
-        source.hidden=!on;
-        document.body.classList.toggle('comparing',on);
-      });
-    }
+    if(on===source.hidden)keepPosition(()=>showParallel(on));
+    remember('parallel-open',on);
     if(on){
       sync();
       const {frame}=current(),rect=frame.getBoundingClientRect();
@@ -332,7 +339,6 @@ window.initComicTools = function ({
     start.disabled=paged||atEnd;
     speed.disabled=paged;
     instruction.textContent=paged?'切回直滑條漫，就能自動捲動。':atEnd?'已到回末。':'點一下或滑動畫面就會暫停。';
-    byId('parallel-toggle').textContent=source.hidden?'對照原文':'收起原文';
     follow.setAttribute('aria-pressed',String(preference('dark',null)===null));
     prefs.showModal();
   };
