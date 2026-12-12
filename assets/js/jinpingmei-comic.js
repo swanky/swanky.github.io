@@ -340,6 +340,17 @@
       const description=caption(line);
       description.append(tools);frame.append(description);
       page.append(frame);
+      if(panel.id==='jpm-027-0034'||panel.id==='jpm-027-0038'){
+        const early=panel.id==='jpm-027-0034';
+        const cut=text('figure','vine-cut'),link=text('a'),still=document.createElement('img');
+        link.href=imageUrl('verse/vine-'+(early?'1':'2')+'.webp');
+        link.target='_blank';link.rel='noopener';
+        still.src=link.href;still.loading='lazy';still.width=1200;still.height=800;
+        still.alt=early?'葡萄架下，金蓮與西門慶相視而笑。':'金蓮蹙眉抬眼，直視面前的人。';
+        link.append(still);
+        const caption=text('figcaption','',early?'補畫 · 投壺時，兩人還笑得出來。':'補畫 · 再看她說「不是耍處」時的眼神。');
+        cut.append(link,caption);page.append(cut);
+      }
       const transcriptLine=text('li','',line||'（無字格）'+(panel.alt||''));
       for(const edition of ['wanli','chongzhen']) {
         panel.sources[edition].forEach((_,k)=>{
@@ -349,6 +360,17 @@
           if(edition==='chongzhen'&&panel.sources.relation)link.prepend('參讀 · ');
           transcriptLine.append(' ',link);
         });
+      }
+      if(panel.id==='jpm-054-0037'){
+        const cut=text('figure','vine-cut'),link=text('a'),still=document.createElement('img');
+        link.href=imageUrl('verse/silk-54.webp');link.target='_blank';link.rel='noopener';
+        still.src=link.href;still.loading='lazy';still.width=1200;still.height=800;
+        still.alt='窗外露出白絹，金蓮回頭示意陳敬濟噤聲。';
+        link.append(still);
+        const source=text('a','','崇禎本第十八段 ↗');
+        source.href=reader.dataset.textBase+'chongzhen/054/?art=1#p-054-0018';
+        const caption=text('figcaption','','崇禎本補畫 · 敬濟聽見金蓮低唱，接了一句就進房摟住她。小玉折回取花樣，金蓮趕緊打發他走。等小玉再進來，金蓮接白絹的手還在抖。 ');
+        caption.append(source);cut.append(link,caption);page.append(cut);
       }
       list.append(transcriptLine);
     });

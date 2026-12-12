@@ -20,6 +20,27 @@ const artKey='jpm-illuminated';
 function pref(key){try{return localStorage.getItem(key)}catch{return null}}
 function put(key,value){try{localStorage.setItem(key,value);return true}catch{return false}}
 function make(tag,text){const e=document.createElement(tag);if(text)e.textContent=text;return e}
+const options=byId('reader-options'), actions=byId('reader-actions');
+const tools=options.parentElement;
+function closeOptions(restore){
+  options.setAttribute('aria-expanded','false');
+  if(restore)options.focus({preventScroll:true});
+}
+options.onclick=()=>options.setAttribute('aria-expanded',String(options.getAttribute('aria-expanded')!=='true'));
+document.addEventListener('click',event=>{
+  if(!tools.contains(event.target))closeOptions(false);
+});
+tools.addEventListener('focusout',event=>{
+  if(event.relatedTarget&&!tools.contains(event.relatedTarget))closeOptions(false);
+});
+tools.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&options.getAttribute('aria-expanded')==='true'){
+    event.stopPropagation();closeOptions(true);
+  }
+});
+actions.addEventListener('click',event=>{
+  if(event.target.closest('a,button')&&options.offsetWidth)closeOptions(true);
+},true);
 const strips=[];
 const zoom=make('dialog'), enlarged=make('img'), closeZoom=make('button','關閉大圖');
 zoom.id='jpm-zoom';
@@ -38,7 +59,9 @@ function showImage(img){
 }
 function addArt(p){
   const id=p.id, text=p.textContent.trim(), choices=panels.get(id)||[];
-  const scene=motif(text), special=verse(ed,id);
+  const scene=motif(text), special=ed==='chongzhen'&&id==='p-054-0018'
+    ? {file:'verse/silk-54.webp',title:'白絹',alt:'窗邊，金蓮回頭示意敬濟噤聲。'}
+    : verse(ed,id);
   const figure=make('figure'),img=make('img'),caption=make('figcaption');
   figure.className='jpm-plate';figure.dataset.for=id;
   const src=make('a','第 '+Number(id.slice(-4))+' 段');
@@ -103,7 +126,13 @@ illustrate(param.searchParams.has('art')?param.searchParams.get('art')==='1':pre
 button.hidden=false;
 button.onclick=()=>{
   const on=button.getAttribute('aria-pressed')!=='true';
+  // Anchor the current paragraph even when dozens of plates above it change height.
+  const top=tools.closest('header').getBoundingClientRect().bottom+12;
+  const anchor=body.getBoundingClientRect().top<=top && entries.find(p=>p.getBoundingClientRect().bottom>top);
+  const before=anchor&&anchor.getBoundingClientRect().top;
+  const y=before>top+50?top:before;
   illustrate(on);put(artKey,on);
+  if(anchor)window.scrollBy({top:anchor.getBoundingClientRect().top-y,behavior:'instant'});
   param.searchParams.set('art',on?'1':'0');param.hash=location.hash;
   history.replaceState(history.state,'',param);
 };
