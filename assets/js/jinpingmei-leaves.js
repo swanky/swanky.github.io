@@ -1,5 +1,4 @@
 import {verse} from './jinpingmei-verse.js?v=2';
-import {motif,painting} from './jinpingmei-ink.js?v=2';
 const body=document.getElementById('chapter-body'), button=document.getElementById('illustrate');
 const byId=id=>document.getElementById(id);
 const entries=Array.from(body.querySelectorAll('p[id^="p-"]'));
@@ -58,59 +57,56 @@ function showImage(img){
   zoom.scrollTop=0;
 }
 function addArt(p){
-  const id=p.id, text=p.textContent.trim(), choices=panels.get(id)||[];
-  const scene=motif(text), special=verse(ed,id);
+  const id=p.id, special=verse(ed,id);
+  const choices=[...(panels.get(id)||[])];
+  if(special)choices.push({special});
+  if(!choices.length)return;
   const figure=make('figure'),img=make('img'),caption=make('figcaption');
   figure.className='jpm-plate';figure.dataset.for=id;
   const src=make('a','第 '+Number(id.slice(-4))+' 段');
   src.href='#'+id;
   const note=make('span');
   const jump=make('a');
-  const art='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(painting(scene,id+text));
   const expand=make('button');
   expand.className='jpm-enlarge';
   expand.type='button';
   expand.onclick=()=>showImage(img);
   expand.append(img);
   img.loading='lazy';img.decoding='async';
-  const total=choices.length+1;
-  const requested=choices.findIndex(({frame})=>frame.id===param.searchParams.get('frame'));
-  const preferred=choices.findIndex(({frame})=>frame.id==='jpm-004-0010');
-  let at=requested>=0 ? requested : special ? choices.length : Math.max(0,preferred);
-  let failed=false;
+  const requested=choices.findIndex(({frame})=>frame?.id===param.searchParams.get('frame'));
+  const preferred=choices.findIndex(({frame})=>frame?.id==='jpm-004-0010');
+  let at=requested>=0 ? requested : special ? choices.length-1 : Math.max(0,preferred);
   function draw(){
-    img.onerror=null;
+    img.onerror=()=>{
+      choices.splice(at,1);
+      if(!choices.length){figure.remove();return}
+      at%=choices.length;
+      draw();
+    };
     const item=choices[at];
-    jump.hidden=!item;
-    if(item){
+    jump.hidden=!item.frame;
+    if(item.frame){
       const {frame,n}=item;
       img.style.aspectRatio=frame.width+' / '+frame.height;
       img.alt=frame.alt;
-      img.onerror=()=>{at=choices.length;draw();note.textContent+=' · 畫格暫時無法載入'};
       img.src=button.dataset.images+frame.image.replace(/\.jpg$/,'.webp');
       note.textContent=frame.sources.relation&&ed==='chongzhen'?'漫畫參讀':'對應漫畫';
       jump.textContent='讀這格 ↗';
       jump.href=base+String(n).padStart(3,'0')+'/?frame='+frame.id;
     }else{
-      img.style.aspectRatio=special&&!failed?'3 / 2':'720 / 260';
-      if(special&&!failed){
-        img.onerror=()=>{failed=true;draw()};
-        img.src=button.dataset.images+special.file;
-        const label=special.supplement?'補畫':'意象圖';
-        img.alt=label+'，'+special.alt;
-        note.textContent=label+' · '+special.title;
-      }else{
-        img.src=art;img.alt='段落意象圖，'+scene;
-        note.textContent='意象圖 · '+scene;
-      }
+      img.style.aspectRatio='3 / 2';
+      img.src=button.dataset.images+special.file;
+      const label=special.supplement?'補畫':'插圖';
+      img.alt=label+'，'+special.alt;
+      note.textContent=label+' · '+special.title;
     }
     expand.setAttribute('aria-label','放大插圖，'+img.alt);
-    if(total>1)next.textContent='換圖 '+(at+1)+'／'+total;
+    if(choices.length>1)next.textContent='換圖 '+(at+1)+'／'+choices.length;
+    else next.remove();
   }
   const next=make('button');next.type='button';
-  next.onclick=()=>{at=(at+1)%total;draw()};
-  caption.append(src,note,jump);
-  if(total>1)caption.append(next);
+  next.onclick=()=>{at=(at+1)%choices.length;draw()};
+  caption.append(src,note,jump,next);
   figure.append(expand,caption);
   p.before(figure);strips.push(figure);
   draw();

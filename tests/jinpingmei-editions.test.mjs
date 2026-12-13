@@ -2,7 +2,6 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {verse} from '../assets/js/jinpingmei-verse.js';
-import {motif} from '../assets/js/jinpingmei-ink.js';
 
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const data=JSON.parse(read('_data/jpm_editions.json'));
@@ -74,5 +73,4 @@ test('合讀場面按實圖分流，補畫不跨用未定位的版本',()=>{
   assert.equal(verse('wanli','p-054-0016'),null);
   assert.equal(verse('chongzhen','p-054-0018').file,'verse/silk-54.webp');
   assert.equal(verse('wanli','p-027-0036').file,verse('chongzhen','p-027-0031').file);
-  assert.equal(motif('抱住不肯放手，取笑夫妻。'),'庭院');
 });

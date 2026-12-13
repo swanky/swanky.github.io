@@ -176,23 +176,61 @@ test('第四回相吻格保留兩版韻文、前文與門外情節，從韻文�
     assert.match(back.href,/frame=jpm-004-0010#ch4-p8$/);
   }
 });
-import {motif,painting} from '../assets/js/jinpingmei-ink.js';
 import {verse} from '../assets/js/jinpingmei-verse.js';
-test('百回兩本逐段插圖，獨立段號與字串安全',()=>{
+test('百回兩本只在有漫畫、專繪或補畫的段落插圖',()=>{
+  const reader=read('assets/js/jinpingmei-leaves.js');
+  assert.doesNotMatch(reader,/jinpingmei-ink|data:image|painting\(/);
+  const books=load(Array.from({length:100},(_,i)=>i+1)).comicChapters;
   for(const edition of ['wanli','chongzhen']){
-    let count=0,plates=0;
+    let count=0,plates=0,plain=0;
     for(let n=1;n<=100;n++){
       const html=read('_jinpingmei/'+(edition==='wanli'?'':'chongzhen-')+String(n).padStart(3,'0')+'.html');
-      for(const [,id,text] of html.matchAll(/<p id="(p-\d+-\d+)">([\s\S]*?)<\/p>/g)){
-        const svg=painting(motif(text),id+text);
-        assert.match(svg,/^<svg .*<\/svg>$/s);
-        assert.doesNotMatch(svg,/NaN|undefined|<script/i);
+      const anchors=new Set();
+      for(const chapter of routes[edition+'-'+String(n).padStart(3,'0')]){
+        for(const page of books[chapter].pages)for(const frame of page.panels){
+          for(const id of frame.sources[edition]||[])anchors.add(id);
+        }
+      }
+      for(const [,id] of html.matchAll(/<p id="(p-\d+-\d+)">/g)){
         if(verse(edition,id))plates++;
+        else if(!anchors.has(id))plain++;
         count++;
       }
     }
-    assert.deepEqual([count,plates],edition==='wanli'?[3731,28]:[2652,24]);
+    assert.deepEqual([count,plates,plain],edition==='wanli'?[3731,28,1457]:[2652,24,777]);
   }
   assert.equal(verse('wanli','p-013-0021').file,verse('chongzhen','p-013-0016').file);
   assert.equal(verse('chongzhen','p-013-0021'),null);
+});
+
+test('崇禎本第二回開頭留白，指定畫格可換圖，載入全敗只留原文',()=>{
+  const element=()=>({
+    dataset:{},style:{},children:[],classList:{toggle(){}},
+    setAttribute(k,v){this[k]=v},addEventListener(){},append(...nodes){this.children.push(...nodes)},
+    before(figure){this.figure=figure},remove(){this.removed=true}
+  });
+  const entries=['0001','0002','0014'].map(s=>({...element(),id:'p-002-'+s}));
+  const button={...element(),dataset:{edition:'chongzhen',base:'/comic/',images:'/gallery/'}};
+  const nodes={illustrate:button,'chapter-body':{...element(),querySelectorAll:()=>entries},
+    'reader-options':{...element(),parentElement:element()}};
+  const document={getElementById:id=>nodes[id]||element(),createElement:element,body:element(),addEventListener(){}};
+  const location={href:'https://example.org/?art=1&frame=jpm-002-0016',hash:''};
+  const window=load(routes['chongzhen-002']);
+  runInNewContext(read('assets/js/jinpingmei-leaves.js').replace(/^import .*;$/gm,''),{verse,window,document,location,URL});
+  assert.ok(!entries[0].figure&&!entries[1].figure);
+  const figure=entries[2].figure;
+  const [expand,caption]=figure.children;
+  const [img]=expand.children;
+  const [,,jump,next]=caption.children;
+  assert.match(jump.href,/jpm-002-0016$/);
+  assert.match(next.textContent,/／3$/);
+  next.onclick();
+  assert.match(jump.href,/jpm-002-0052$/);
+  img.onerror();
+  assert.match(next.textContent,/／2$/);
+  img.onerror();
+  assert.ok(next.removed);
+  assert.match(img.src,/\.webp$/);
+  img.onerror();
+  assert.ok(figure.removed);
 });
