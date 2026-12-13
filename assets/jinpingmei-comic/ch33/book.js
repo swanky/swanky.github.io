@@ -257,7 +257,7 @@ window.comicChapters[33] = {
           "width": 1152,
           "height": 768,
           "text": "經濟回到鋪子，一摸袖裡。鑰匙呢？",
-          "alt": "空袖口，裡頭沒了鑰匙。",
+          "alt": "陳經濟在布疋前翻開衣袖，盯著空空的袖口。",
           "id": "jpm-033-0041",
           "sources": {
             "wanli": [
