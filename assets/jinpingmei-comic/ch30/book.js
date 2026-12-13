@@ -42,9 +42,14 @@ window.comicChapters[30] = {
           "height": 506,
           "id": "jpm-030-0003",
           "sources": {
-            "wanli": ["p-030-0007"],
-            "chongzhen": ["p-030-0006"],
-            "review": "checked"
+            "wanli": [
+              "p-030-0007"
+            ],
+            "chongzhen": [
+              "p-030-0006"
+            ],
+            "review": "checked",
+            "note": "帶夏花兒來的是誰？瓶兒在詞話本說「老馮」，在崇禎本說「老潘」。兩版都寫開價七兩五錢，最後以七兩成交。"
           }
         }
       ]
@@ -442,15 +447,40 @@ window.comicChapters[30] = {
         },
         {
           "image": "ch30/28.jpg",
-          "text": "滿宅的歡喜，一聲聲傳到外頭。金蓮回自己屋裡，關上門，獨自哭了一場。",
+          "text": "大夥兒越是歡喜，金蓮心裡越是生氣。她回自己屋裡，關上門，獨自哭了一場。",
           "alt": "金蓮的臉低在門影裡，手已碰到要闔上的門。",
           "width": 761,
           "height": 505,
           "id": "jpm-030-0028",
           "sources": {
-            "wanli": ["p-030-0033"],
-            "chongzhen": ["p-030-0016"],
+            "wanli": [
+              "p-030-0033"
+            ],
+            "chongzhen": [
+              "p-030-0016"
+            ],
             "review": "checked"
+          }
+        },
+        {
+          "image": "ch30/insert-37.jpg",
+          "text": "月娘留蔡老孃吃了酒飯。臨走，西門慶給了她一錠五兩的銀子，還答應等孩子洗三那天，再給一匹緞子。",
+          "alt": "西門慶笑著把銀子交到蔡老孃手裡。",
+          "width": 900,
+          "height": 600,
+          "id": "jpm-030-0037",
+          "sources": {
+            "wanli": [
+              "p-030-0033"
+            ],
+            "chongzhen": [
+              "p-030-0018"
+            ],
+            "review": "checked",
+            "quotes": {
+              "wanli": "五兩一錠銀子",
+              "chongzhen": "五兩一錠銀子"
+            }
           }
         }
       ]

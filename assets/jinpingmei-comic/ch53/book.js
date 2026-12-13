@@ -1245,10 +1245,14 @@ window.comicChapters[53] = {
           "height": 504,
           "id": "jpm-053-0072",
           "sources": {
-            "wanli": ["p-053-0039"],
-            "chongzhen": ["p-053-0012"],
+            "wanli": [
+              "p-053-0039"
+            ],
+            "chongzhen": [
+              "p-053-0012"
+            ],
             "review": "checked",
-            "note": "可比較應伯爵做東的話題。崇禎本把邀約放在等王姑子到來的空檔。",
+            "note": "誰來請人唱曲？詞話本由伯爵全包。崇禎本裡，伯爵答應請樂工，西門慶另派琴童去請吳銀兒和韓金釧兒。",
             "relation": "context"
           }
         }

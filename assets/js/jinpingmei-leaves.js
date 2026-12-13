@@ -59,6 +59,8 @@ function showImage(img){
 function addArt(p){
   const id=p.id, special=verse(ed,id);
   const choices=[...(panels.get(id)||[])];
+  const related=({frame})=>Boolean(frame.sources.relation&&ed===(frame.sources.contextEdition||'chongzhen'));
+  choices.sort((a,b)=>Number(related(a))-Number(related(b)));
   if(special)choices.push({special});
   if(!choices.length)return;
   const figure=make('figure'),img=make('img'),caption=make('figcaption');
@@ -90,7 +92,7 @@ function addArt(p){
       img.style.aspectRatio=frame.width+' / '+frame.height;
       img.alt=frame.alt;
       img.src=button.dataset.images+frame.image.replace(/\.jpg$/,'.webp');
-      note.textContent=frame.sources.relation&&ed==='chongzhen'?'漫畫參讀':'對應漫畫';
+      note.textContent=related(item)?'漫畫參讀':'對應漫畫';
       jump.textContent='讀這格 ↗';
       jump.href=base+String(n).padStart(3,'0')+'/?frame='+frame.id;
     }else{

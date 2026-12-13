@@ -366,7 +366,8 @@ window.comicChapters[84] = {
             "chongzhen": [
               "p-084-0014"
             ],
-            "review": "checked"
+            "review": "checked",
+            "note": "詞話本說到山頂約四十五里，崇禎本說約四五十里。兩版都寫辰時出發，過了申時才抵達。"
           },
           "width": 760,
           "height": 504

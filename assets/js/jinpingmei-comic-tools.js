@@ -69,7 +69,7 @@ window.initComicTools = function ({
     const lines=['《金瓶梅詞話漫畫》第 '+requestedChapter+' 回第 '+panel.page+' 頁第 '+panel.number+' 格'+(panel.id?'（'+panel.id+'）':'')];
     for(const key of ['wanli','chongzhen']){
       const name=key==='wanli'?'詞話本':'崇禎本';
-      const tag=review==='candidate'?'（待核）':key==='chongzhen'&&relation?'（參讀）':'';
+      const tag=review==='candidate'?'（待核）':key===(panel.sources.contextEdition||'chongzhen')&&relation?'（參讀）':'';
       for(const anchor of panel.sources[key]){
         const url=sourceUrl(key,anchor,panel.page,panel.number,panel.id);
         const label=name+tag+'第 '+Number(anchor.slice(2,5))+' 回第 '+Number(anchor.slice(-4))+' 段';
@@ -120,7 +120,7 @@ window.initComicTools = function ({
     const refs=panel.sources[edition];
     const title=edition==='wanli'?'詞話本':'崇禎本';
     const href=anchor=>sourceUrl(edition,anchor,panel.page,panel.number,panel.id);
-    const relation=edition==='chongzhen'&&panel.sources.relation;
+    const relation=edition===(panel.sources.contextEdition||'chongzhen')&&panel.sources.relation;
     const label=title+(relation==='context'?' · 相關段落':relation==='abridged'?' · 略寫':'');
     column.setAttribute('aria-label',label);
     column.replaceChildren(element('h3',label),element('small',refs.length?'讀取原文中…':'出處待查'));

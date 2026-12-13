@@ -181,6 +181,27 @@ window.comicChapters[2] = {
           }
         },
         {
+          "image": "ch2/insert-56.jpg",
+          "text": "金蓮反問，自從她嫁了武大，連螞蟻都進不了屋，哪來的狗？武松笑著回她，說得好，只要心口相應。",
+          "alt": "武松仍端著酒盞，金蓮隔桌瞪著他。",
+          "width": 900,
+          "height": 600,
+          "id": "jpm-002-0056",
+          "sources": {
+            "wanli": [
+              "p-002-0008"
+            ],
+            "chongzhen": [
+              "p-002-0011"
+            ],
+            "review": "checked",
+            "quotes": {
+              "wanli": "只要心口相應",
+              "chongzhen": "只要心口相應"
+            }
+          }
+        },
+        {
           "image": "ch2/12.jpg",
           "text": "她一手推開酒盞，直奔樓下。哭聲卻還從樓梯上傳來。",
           "alt": "酒盞翻倒，酒灑在桌上。金蓮一手扶欄，一手提裙下樓。",
@@ -188,10 +209,15 @@ window.comicChapters[2] = {
           "height": 506,
           "id": "jpm-002-0012",
           "sources": {
-            "wanli": ["p-002-0008"],
-            "chongzhen": ["p-002-0011"],
+            "wanli": [
+              "p-002-0008"
+            ],
+            "chongzhen": [
+              "p-002-0011"
+            ],
             "review": "checked"
-          }
+          },
+          "legacyPanel": 2
         }
       ]
     },
@@ -875,14 +901,18 @@ window.comicChapters[2] = {
         },
         {
           "image": "ch2/49.jpg",
-          "text": "王婆才慢慢數起自己的本事：說媒、收衣、替人牽線，她都做過。",
+          "text": "王婆說，自己三十六歲就死了丈夫，還有個兒子要養，光靠賣茶哪過得下去？\n王婆才慢慢數起自己的本事：說媒、收衣、替人牽線，她都做過。",
           "alt": "王婆倚著茶桌，一樣一樣數出自己的行當。",
           "width": 1018,
           "height": 506,
           "id": "jpm-002-0049",
           "sources": {
-            "wanli": ["p-002-0031"],
-            "chongzhen": ["p-002-0027"],
+            "wanli": [
+              "p-002-0031"
+            ],
+            "chongzhen": [
+              "p-002-0027"
+            ],
             "review": "checked"
           }
         }

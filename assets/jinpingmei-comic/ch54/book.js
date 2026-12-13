@@ -5,19 +5,52 @@ window.comicChapters[54] = {
     {
       "panels": [
         {
+          "image": "ch54/insert-57.jpg",
+          "text": "崇禎本這一早，西門慶先到觀音庵替官哥兒祈福。他喝了口茶就走，留下書僮禮拜。月娘本想叫陳敬濟去，他推說要看店，心裡盼著趁西門慶出門，去見金蓮。",
+          "alt": "王姑子在佛前宣讀疏文，西門慶合掌行禮。",
+          "width": 900,
+          "height": 600,
+          "id": "jpm-054-0057",
+          "sources": {
+            "wanli": [
+              "p-054-0005"
+            ],
+            "chongzhen": [
+              "p-054-0004",
+              "p-054-0006",
+              "p-054-0007",
+              "p-054-0008"
+            ],
+            "review": "checked",
+            "quotes": {
+              "wanli": "吩咐琴童玳安",
+              "chongzhen": "留我店裏照管"
+            },
+            "relation": "context",
+            "contextEdition": "wanli",
+            "note": "這一格取自崇禎本。詞話本同一早晨從送禮赴宴寫起。"
+          }
+        },
+        {
           "image": "ch54/01.jpg",
-          "text": "西門慶一起身，就打發琴童和玳安往應伯爵家送豬蹄、羊肉。伯爵才請客回來，忙寫回帖，約西門慶一同出城玩去。",
+          "text": "詞話本這天早上，西門慶一起身，就打發琴童和玳安往應伯爵家送豬蹄、羊肉。伯爵才請客回來，忙寫回帖，約西門慶一同出城玩去。",
           "alt": "琴童、玳安把食盒送到應伯爵家。",
           "width": 760,
           "height": 504,
           "id": "jpm-054-0001",
           "sources": {
-            "wanli": ["p-054-0005"],
-            "chongzhen": ["p-054-0004", "p-054-0010"],
+            "wanli": [
+              "p-054-0005"
+            ],
+            "chongzhen": [
+              "p-054-0004",
+              "p-054-0010"
+            ],
             "review": "checked",
-            "note": "崇禎本先寫觀音庵起經，後寫應、常二人來邀。",
+            "note": "詞話本從送肉寫起。崇禎本先交代敬濟推辭去庵裡的差事。",
             "relation": "context"
-          }
+          },
+          "legacyPanel": 1
         },
         {
           "image": "ch54/02.jpg",
@@ -27,12 +60,17 @@ window.comicChapters[54] = {
           "height": 504,
           "id": "jpm-054-0002",
           "sources": {
-            "wanli": ["p-054-0005"],
-            "chongzhen": ["p-054-0010"],
+            "wanli": [
+              "p-054-0005"
+            ],
+            "chongzhen": [
+              "p-054-0010"
+            ],
             "review": "checked",
             "note": "同是安排赴宴，兩版寫到的準備工作有別。",
             "relation": "context"
-          }
+          },
+          "legacyPanel": 2
         }
       ]
     },
@@ -327,10 +365,18 @@ window.comicChapters[54] = {
           "height": 504,
           "id": "jpm-054-0019",
           "sources": {
-            "wanli": ["p-054-0010", "p-054-0009"],
-            "chongzhen": ["p-054-0011", "p-054-0016"],
+            "wanli": [
+              "p-054-0010",
+              "p-054-0009"
+            ],
+            "chongzhen": [
+              "p-054-0011",
+              "p-054-0016",
+              "p-054-0013",
+              "p-054-0014"
+            ],
             "review": "checked",
-            "note": "詞話本寫遊船，崇禎本寫乘轎赴席，席上唱《字字錦》。",
+            "note": "詞話本寫乘船遊園。崇禎本裡，西門慶下轎，先拉著韓金釧兒逛園子。走累了才想起，抬轎的人一天要趕百來里路。",
             "relation": "context"
           }
         }
@@ -468,10 +514,15 @@ window.comicChapters[54] = {
           "height": 504,
           "id": "jpm-054-0027",
           "sources": {
-            "wanli": ["p-054-0013"],
-            "chongzhen": ["p-054-0016", "p-054-0017"],
+            "wanli": [
+              "p-054-0013"
+            ],
+            "chongzhen": [
+              "p-054-0016",
+              "p-054-0017"
+            ],
             "review": "checked",
-            "note": "同寫宴飲。可留意席上有哪些人，又是誰在說笑。",
+            "note": "伯爵為什麼要下跪？詞話本裡，他輸了賭局，求西門慶少罰幾碗酒。崇禎本裡，他講了個「有錢的牛」的笑話，怕又得罪西門慶。",
             "relation": "context"
           }
         }
@@ -487,10 +538,15 @@ window.comicChapters[54] = {
           "height": 504,
           "id": "jpm-054-0028",
           "sources": {
-            "wanli": ["p-054-0013"],
-            "chongzhen": ["p-054-0016", "p-054-0017"],
+            "wanli": [
+              "p-054-0013"
+            ],
+            "chongzhen": [
+              "p-054-0016",
+              "p-054-0017"
+            ],
             "review": "checked",
-            "note": "同寫宴飲。可留意席上有哪些人，又是誰在說笑。",
+            "note": "詞話本裡，金釧兒和銀兒也來罰伯爵喝酒。崇禎本裡，金釧兒取笑伯爵說錯話，伯爵竟動手打了她。",
             "relation": "context"
           }
         }
@@ -651,6 +707,30 @@ window.comicChapters[54] = {
             "note": "同寫宴飲。可留意席上有哪些人，又是誰在說笑。",
             "relation": "context"
           }
+        },
+        {
+          "image": "ch54/insert-58.jpg",
+          "text": "崇禎本在酒席中間，寫了家裡的一場虛驚。敬濟才溜進金蓮房裡，小玉就捧著白絹來了。幸虧忘了拿花樣，又折了回去。金蓮趕緊打發敬濟走。等小玉再來，金蓮接過白絹，手還在抖。",
+          "alt": "金蓮從窗縫看見小玉捧著白絹，揮手叫敬濟離開。",
+          "width": 900,
+          "height": 600,
+          "id": "jpm-054-0058",
+          "sources": {
+            "wanli": [
+              "p-054-0022"
+            ],
+            "chongzhen": [
+              "p-054-0018"
+            ],
+            "review": "checked",
+            "quotes": {
+              "wanli": "酒興將闌",
+              "chongzhen": "金蓮接著絹兒"
+            },
+            "relation": "context",
+            "contextEdition": "wanli",
+            "note": "這一格取自崇禎本。詞話本這時接著寫酒席上的擊鼓傳花，沒有小玉送白絹這一段。"
+          }
         }
       ]
     },
@@ -698,10 +778,14 @@ window.comicChapters[54] = {
           "height": 504,
           "id": "jpm-054-0040",
           "sources": {
-            "wanli": ["p-054-0023"],
-            "chongzhen": ["p-054-0019"],
+            "wanli": [
+              "p-054-0023"
+            ],
+            "chongzhen": [
+              "p-054-0019"
+            ],
             "review": "checked",
-            "note": "可比較散席的緣由與返程。",
+            "note": "詞話本寫琴童把爐子、食具搬上船，伯爵付兩條船的錢。崇禎本寫伯爵騎著牲口，跟著金釧兒的轎子進城。",
             "relation": "context"
           }
         }
@@ -736,9 +820,14 @@ window.comicChapters[54] = {
           "height": 504,
           "id": "jpm-054-0042",
           "sources": {
-            "wanli": ["p-054-0024"],
-            "chongzhen": ["p-054-0020"],
-            "review": "checked"
+            "wanli": [
+              "p-054-0024"
+            ],
+            "chongzhen": [
+              "p-054-0020"
+            ],
+            "review": "checked",
+            "note": "詞話本由迎春、如意兒分說母子的病情。崇禎本裡，瓶兒自己說著說著就落了淚，問西門慶「倘或有些山高水低，丟了孩子教誰看管？」"
           }
         }
       ]
@@ -880,10 +969,14 @@ window.comicChapters[54] = {
           "height": 504,
           "id": "jpm-054-0050",
           "sources": {
-            "wanli": ["p-054-0025"],
-            "chongzhen": ["p-054-0021"],
+            "wanli": [
+              "p-054-0025"
+            ],
+            "chongzhen": [
+              "p-054-0021"
+            ],
             "review": "checked",
-            "note": "同寫任醫官看診，兩本交代的細節有別。",
+            "note": "詞話本裡，西門慶說孩子常生病，累得瓶兒睡不好。崇禎本裡，他向任醫官坦言，幾房之中跟瓶兒格外投契，孩子又全靠她撫養。",
             "relation": "context"
           }
         }
@@ -918,10 +1011,14 @@ window.comicChapters[54] = {
           "height": 504,
           "id": "jpm-054-0052",
           "sources": {
-            "wanli": ["p-054-0026"],
-            "chongzhen": ["p-054-0021"],
+            "wanli": [
+              "p-054-0026"
+            ],
+            "chongzhen": [
+              "p-054-0021"
+            ],
             "review": "checked",
-            "note": "列出崇禎本任醫官診病一段，供比較診後的情節取捨。",
+            "note": "詞話本裡，兩個小廝勸得任醫官收下藥錢。崇禎本裡，任醫官講完別人送他「儒醫神術」的匾額，又笑說自己只求一塊匾。",
             "relation": "context"
           }
         }

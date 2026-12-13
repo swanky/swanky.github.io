@@ -36,12 +36,15 @@
     const label = chapterLabel+'第 '+item.page+' 頁第 '+item.panel+' 格漫畫';
     link.textContent = item.exact ? '回到'+label :
       (item.sources.review==='candidate' ? '待核 · ' :
-        edition==='chongzhen'&&item.sources.relation ? '參讀 · ' : '')+'讀'+label;
+        edition===(item.sources.contextEdition||'chongzhen')&&item.sources.relation ? '參讀 · ' : '')+'讀'+label;
     if (link!==jumpBack) link.className = 'jpm-comic-paragraph';
   }
   for (const [id,items] of targets) {
     const paragraph = document.getElementById(id);
     if (!paragraph) continue;
+    // Keep direct matches ahead of parallel passages from another edition.
+    const related = ({sources}) => Boolean(sources.relation && (sources.contextEdition || 'chongzhen') === edition);
+    items.sort((a,b) => Number(related(a)) - Number(related(b)));
     const exact = items.find(item=>item.exact);
     if (exact) {
       setLink(jumpBack,exact);

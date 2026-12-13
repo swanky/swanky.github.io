@@ -538,9 +538,14 @@ window.comicChapters[48] = {
           "height": 504,
           "id": "jpm-048-0035",
           "sources": {
-            "wanli": ["p-048-0014"],
-            "chongzhen": ["p-048-0019"],
-            "review": "checked"
+            "wanli": [
+              "p-048-0014"
+            ],
+            "chongzhen": [
+              "p-048-0019"
+            ],
+            "review": "checked",
+            "note": "金蓮怕誰看出兩人的曖昧？詞話本說丫鬟，崇禎本說奶娘。"
           }
         },
         {

@@ -344,9 +344,14 @@ window.comicChapters[63] = {
           "height": 504,
           "id": "jpm-063-0023",
           "sources": {
-            "wanli": ["p-063-0007"],
-            "chongzhen": ["p-063-0008"],
-            "review": "checked"
+            "wanli": [
+              "p-063-0007"
+            ],
+            "chongzhen": [
+              "p-063-0008"
+            ],
+            "review": "checked",
+            "note": "兩版都要用大青大綠。詞話本逐件交代珠冠、紅袍和百花裙，崇禎本只說「冠袍齊整」。"
           }
         },
         {
@@ -1042,9 +1047,14 @@ window.comicChapters[63] = {
           "height": 504,
           "id": "jpm-063-0069",
           "sources": {
-            "wanli": ["p-063-0017"],
-            "chongzhen": ["p-063-0021"],
-            "review": "checked"
+            "wanli": [
+              "p-063-0017"
+            ],
+            "chongzhen": [
+              "p-063-0021"
+            ],
+            "review": "checked",
+            "note": "詞話本寫愛月兒下轎時的白襖、藍裙和珠箍。崇禎本從她到靈前燒紙寫起。"
           }
         },
         {

@@ -197,7 +197,7 @@ test('百回兩本只在有漫畫、專繪或補畫的段落插圖',()=>{
         count++;
       }
     }
-    assert.deepEqual([count,plates,plain],edition==='wanli'?[3731,28,1457]:[2652,24,775]);
+    assert.deepEqual([count,plates,plain],edition==='wanli'?[3731,28,1424]:[2652,24,733]);
   }
   assert.equal(verse('wanli','p-013-0021').file,verse('chongzhen','p-013-0016').file);
   assert.equal(verse('chongzhen','p-013-0021'),null);
@@ -254,4 +254,19 @@ test('補戲後仍可由舊頁格找到原格，兩版分開定位新畫格',()=
       assert.equal(new URL(back.href).searchParams.get('frame'),id);
     }
   }
+});
+
+test('結拜和白絹以崇禎本為主，詞話本只作參讀，舊格仍可定位',()=>{
+  const chapters=load([1,54,79]).comicChapters;
+  const panels=n=>chapters[n].pages.flatMap(page=>page.panels);
+  const find=(n,id)=>panels(n).find(f=>f.id===id);
+  const home=find(1,'jpm-001-0064');
+  assert.equal(home.sources.contextEdition,'wanli');
+  assert.deepEqual([...home.sources.wanli],['p-010-0021']);
+  assert.ok(home.sources.chongzhen.includes('p-001-0039'));
+  assert.equal(find(54,'jpm-054-0058').sources.contextEdition,'wanli');
+  assert.equal(find(79,'jpm-079-0001').legacyPanel,1);
+  assert.equal(find(79,'jpm-079-0002').legacyPanel,2);
+  assert.equal(find(1,'jpm-001-0005').legacyPanel,1);
+  assert.equal(panels(79)[0].id,'jpm-079-0077');
 });

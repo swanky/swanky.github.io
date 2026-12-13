@@ -87,9 +87,14 @@ window.comicChapters[55] = {
           "height": 504,
           "id": "jpm-055-0006",
           "sources": {
-            "wanli": ["p-055-0006"],
-            "chongzhen": ["p-055-0007"],
-            "review": "checked"
+            "wanli": [
+              "p-055-0006"
+            ],
+            "chongzhen": [
+              "p-055-0007"
+            ],
+            "review": "checked",
+            "note": "詞話本寫月娘追問動身的日子，西門慶說明天就得走。崇禎本寫過了幾天，才擇定吉日。"
           }
         }
       ]
@@ -909,9 +914,14 @@ window.comicChapters[55] = {
           "height": 504,
           "id": "jpm-055-0060",
           "sources": {
-            "wanli": ["p-055-0015"],
-            "chongzhen": ["p-055-0021"],
-            "review": "checked"
+            "wanli": [
+              "p-055-0015"
+            ],
+            "chongzhen": [
+              "p-055-0021"
+            ],
+            "review": "checked",
+            "note": "兩版都寫西門慶在東京惦記家裡。詞話本還交代，他放心不下鋪子，急著趕回來。"
           }
         }
       ]

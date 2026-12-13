@@ -118,7 +118,8 @@
     const {n,page}=pages[at];
     const entry=pages[at].entry;
     const frame=entry.panels[currentPanel-1];
-    const edition=byId('edition').dataset.mode==='chongzhen'?'chongzhen':'wanli';
+    const mode=byId('edition').dataset.mode;
+    const edition=mode==='chongzhen'||(mode==='both'&&frame.sources.contextEdition==='wanli')?'chongzhen':'wanli';
     byId('header-source').href=sourceUrl(edition,frame.sources[edition][0],page,currentPanel,frame.id);
     const foot=sections[at].querySelector('.folio a');
     foot.href=byId('header-source').href;
@@ -299,8 +300,9 @@
     menu.type='button';
     menu.setAttribute('aria-label',folioText+'，回章目切換頁面');
     menu.addEventListener('click',()=>{if(at!==index)currentPanel=1;at=index;syncControls();record();jumpToContents();});
-    const firstLink=sourceLink(item);
-    firstLink.textContent='第 1 格 · 詞話本 ↗';
+    const alternate=item.entry.panels[0].sources.contextEdition==='wanli';
+    const firstLink=sourceLink(item,0,alternate?'chongzhen':'wanli');
+    firstLink.textContent=alternate?'第 1 格 · 崇禎本 ↗':'第 1 格 · 詞話本 ↗';
     folio.append(menu,firstLink);page.append(folio);
     const script=text('details','page-transcript'),list=text('ol');
     script.append(text('summary','','展開本頁文字稿'));
@@ -357,20 +359,9 @@
           const link=sourceLink(item,j,edition,k);
           if(edition==='wanli'&&k===1&&panel.extraLabel)link.textContent=panel.extraLabel+' ↗';
           if(panel.sources.review==='candidate')link.prepend('待核 · ');
-          if(edition==='chongzhen'&&panel.sources.relation)link.prepend('參讀 · ');
+          if(edition===(panel.sources.contextEdition||'chongzhen')&&panel.sources.relation)link.prepend('參讀 · ');
           transcriptLine.append(' ',link);
         });
-      }
-      if(panel.id==='jpm-054-0037'){
-        const cut=text('figure','vine-cut'),link=text('a'),still=document.createElement('img');
-        link.href=imageUrl('verse/silk-54.webp');link.target='_blank';link.rel='noopener';
-        still.src=link.href;still.loading='lazy';still.width=1200;still.height=800;
-        still.alt='窗外露出白絹，金蓮回頭示意陳敬濟噤聲。';
-        link.append(still);
-        const source=text('a','','崇禎本第十八段 ↗');
-        source.href=reader.dataset.textBase+'chongzhen/054/?art=1#p-054-0018';
-        const caption=text('figcaption','','崇禎本補畫 · 敬濟聽見金蓮低唱，接了一句就進房摟住她。小玉折回取花樣，金蓮趕緊打發他走。等小玉再進來，金蓮接白絹的手還在抖。 ');
-        caption.append(source);cut.append(link,caption);page.append(cut);
       }
       list.append(transcriptLine);
     });

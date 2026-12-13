@@ -12,9 +12,14 @@ window.comicChapters[52] = {
           "height": 504,
           "id": "jpm-052-0001",
           "sources": {
-            "wanli": ["p-052-0005"],
-            "chongzhen": ["p-052-0004"],
-            "review": "checked"
+            "wanli": [
+              "p-052-0005"
+            ],
+            "chongzhen": [
+              "p-052-0004"
+            ],
+            "review": "checked",
+            "note": "夏提刑留客到幾更？詞話本寫二更，崇禎本寫三更。"
           }
         },
         {
@@ -531,14 +536,22 @@ window.comicChapters[52] = {
       "panels": [
         {
           "image": "ch52/34.jpg",
-          "text": "「人都道，他志誠，」\n伯爵才要開口，希大伸手按住他的嘴。\n「桂姐，你唱，休理他！」\n可惜手一放，伯爵又接上了。",
+          "text": "「人都道，他志誠，」\n伯爵才要開口，希大伸手按住他的嘴。\n「桂姐，你唱，休理他！」\n手一放，桂姐唱到前程，伯爵又接上了。\n伯爵：「前程也不敢指望。他到明日，少不了他個招宣襲了罷！」",
           "alt": "謝希大一手掩住應伯爵的嘴，應伯爵瞪大了眼睛。",
           "width": 760,
           "height": 504,
           "id": "jpm-052-0034",
           "sources": {
-            "wanli": ["p-052-0018"],
-            "chongzhen": ["p-052-0022", "p-052-0023", "p-052-0025"],
+            "wanli": [
+              "p-052-0018"
+            ],
+            "chongzhen": [
+              "p-052-0022",
+              "p-052-0023",
+              "p-052-0025",
+              "p-052-0026",
+              "p-052-0027"
+            ],
             "review": "checked"
           }
         }
@@ -744,9 +757,14 @@ window.comicChapters[52] = {
           "height": 504,
           "id": "jpm-052-0047",
           "sources": {
-            "wanli": ["p-052-0025"],
-            "chongzhen": ["p-052-0034"],
-            "review": "checked"
+            "wanli": [
+              "p-052-0025"
+            ],
+            "chongzhen": [
+              "p-052-0034"
+            ],
+            "review": "checked",
+            "note": "李銘把枇杷收進袖裡。詞話本裡，他說要帶回去給三媽吃。崇禎本讓他直接上前彈箏。"
           }
         }
       ]
@@ -931,9 +949,14 @@ window.comicChapters[52] = {
           "height": 504,
           "id": "jpm-052-0058",
           "sources": {
-            "wanli": ["p-052-0033"],
-            "chongzhen": ["p-052-0037"],
-            "review": "checked"
+            "wanli": [
+              "p-052-0033"
+            ],
+            "chongzhen": [
+              "p-052-0037"
+            ],
+            "review": "checked",
+            "note": "詞話本裡，金蓮拿團扇撲蝴蝶，經濟湊來說要幫忙。崇禎本裡，她想摘野紫花，敬濟跟來提醒她當心地滑。"
           }
         },
         {
@@ -962,9 +985,14 @@ window.comicChapters[52] = {
           "height": 504,
           "id": "jpm-052-0060",
           "sources": {
-            "wanli": ["p-052-0033"],
-            "chongzhen": ["p-052-0037"],
-            "review": "checked"
+            "wanli": [
+              "p-052-0033"
+            ],
+            "chongzhen": [
+              "p-052-0037"
+            ],
+            "review": "checked",
+            "note": "詞話本寫瓶兒看見兩個人嬉戲，叫他們撲隻蝴蝶。崇禎本裡，她沒看出金蓮在推敬濟，還以為她在撲蝶。"
           }
         }
       ]

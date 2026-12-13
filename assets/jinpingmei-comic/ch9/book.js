@@ -12,9 +12,14 @@ window.comicChapters[9] = {
           "height": 1254,
           "id": "jpm-009-0001",
           "sources": {
-            "wanli": ["p-009-0005"],
-            "chongzhen": ["p-009-0004"],
-            "review": "checked"
+            "wanli": [
+              "p-009-0005"
+            ],
+            "chongzhen": [
+              "p-009-0004"
+            ],
+            "review": "checked",
+            "note": "臨走前如何答覆武松？詞話本先交代要說金蓮另嫁外地客人，西門慶給王婆一兩銀子。崇禎本由王婆保證能應付武松，謝銀是三兩。"
           }
         }
       ]
@@ -196,14 +201,19 @@ window.comicChapters[9] = {
         },
         {
           "image": "ch9/13.jpg",
-          "text": "月娘叫她「六姐」，吃飯喝茶都和她在一起。李嬌兒等人背地裡埋怨，說她們這些舊人倒沒人理了。",
+          "text": "月娘叫她「六姐」，吃飯喝茶都和她在一起。李嬌兒等人背地裡埋怨，說她們這些舊人倒沒人理了。西門慶和金蓮呢？正是如膠似漆的時候。",
           "alt": "廊邊的李嬌兒攤手向人訴苦；隔著門，月娘正與金蓮在桌邊飲茶。",
           "width": 626,
           "height": 626,
           "id": "jpm-009-0013",
           "sources": {
-            "wanli": ["p-009-0012"],
-            "chongzhen": ["p-009-0009"],
+            "wanli": [
+              "p-009-0012",
+              "p-009-0015"
+            ],
+            "chongzhen": [
+              "p-009-0009"
+            ],
             "review": "checked"
           }
         }
@@ -507,6 +517,27 @@ window.comicChapters[9] = {
             "wanli": ["p-009-0022"],
             "chongzhen": ["p-009-0015"],
             "review": "checked"
+          }
+        },
+        {
+          "image": "ch9/insert-44.jpg",
+          "text": "知縣問過鄆哥，退到後堂商議。從知縣到經手的吏員，早就和西門慶有瓜葛。",
+          "alt": "知縣拿著狀子，兩名吏員湊近低語。",
+          "width": 900,
+          "height": 600,
+          "id": "jpm-009-0044",
+          "sources": {
+            "wanli": [
+              "p-009-0022"
+            ],
+            "chongzhen": [
+              "p-009-0015"
+            ],
+            "review": "checked",
+            "quotes": {
+              "wanli": "上下都是與西門慶有首尾的",
+              "chongzhen": "上下都是與西門慶有首尾的"
+            }
           }
         }
       ]

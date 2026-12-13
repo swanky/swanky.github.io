@@ -100,7 +100,8 @@ window.comicChapters[8] = {
             "chongzhen": [
               "p-008-0004"
             ],
-            "review": "checked"
+            "review": "checked",
+            "note": "迎兒找不到西門慶，回來就挨罵。詞話本多寫金蓮打她的臉，兩版都寫金蓮餓著她，不給飯吃。"
           }
         }
       ]
@@ -835,7 +836,7 @@ window.comicChapters[8] = {
         },
         {
           "image": "ch8/51.jpg",
-          "text": "",
+          "text": "武松一回來，他們就得分開。西門慶捨不得金蓮，求王婆替兩人遮掩，答應再給重謝。",
           "alt": "西門慶緊抓那封家信，臉色轉白。",
           "width": 1247,
           "height": 628,
