@@ -55,6 +55,16 @@ export function logicalLines(block) {
   return out.filter(Boolean);
 }
 
+// 素材原檔在句子中間多了空行、把一句話切成兩段的地方（逐處人工核對 Gutenberg 原檔）。
+// 段落編號照素材包不動（搜尋、導讀、錨點都靠它），只在畫面上把下一段接回來：
+// 兩個 <p id> 外包一層 .bk-joined，由 CSS 排成同一段。key＝前段 id。
+const JOIN_NEXT = {
+  'shuihu/gutenberg-23863': new Set([
+    'p-024-0015', // 「武大叫道：『我也」｜「氣悶！』」（pg23863.txt 第 5925–5927 行）
+    'p-064-0020', // 「對王定六」｜「道：『賢弟恩義…』」（pg23863.txt 第 15551–15553 行）
+  ]),
+}[`${bookId}/${editionId}`] || new Set();
+
 mkdirSync('_books', { recursive: true });
 // 先清掉本 (book, edition) 的舊輸出，避免縮小匯入範圍時留下孤兒檔
 const prefix = `${bookId}-${editionId}-`;
@@ -77,9 +87,19 @@ for (const entry of index) {
   const { label, couplet } = splitHeading(entry.heading);
   // p0001 是回目本身，由 layout 當標題渲染，不重複進正文；正文從 p0002 起，
   // 編號沿用素材包的正典序號，才對得回 content/ 與未來的段落級引用。
-  const body = paras.slice(1)
-    .map((p, i) => `<p id="p-${pad}-${String(i + 2).padStart(4, '0')}">${logicalLines(p).map(esc).join('<br>')}</p>`)
-    .join('\n');
+  const tags = paras.slice(1).map((p, i) => {
+    const id = `p-${pad}-${String(i + 2).padStart(4, '0')}`;
+    return { id, html: `<p id="${id}">${logicalLines(p).map(esc).join('<br>')}</p>` };
+  });
+  const lines = [];
+  for (let i = 0; i < tags.length; i++) {
+    if (JOIN_NEXT.has(tags[i].id)) {
+      if (!tags[i + 1]) throw new Error(`${tags[i].id} 是本回最後一段，沒有下一段可接`);
+      lines.push(`<div class="bk-joined">${tags[i].html}${tags[i + 1].html}</div>`);
+      i++;
+    } else lines.push(tags[i].html);
+  }
+  const body = lines.join('\n');
 
   const urlEd = isPrimary ? '' : `${editionId}/`;
   const permalink = `/${bookId}/text/${urlEd}${pad}/`;

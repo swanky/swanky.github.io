@@ -54,6 +54,16 @@ const SLUGS = {
   },
 };
 
+// 已在站內換過的主圖：不從素材包轉檔、尺寸照站內現檔，避免重跑時把新圖蓋回舊圖。
+// 2026-12-13（efcf2a76）：這三位改用《金瓶梅》定妝照同一張臉、服裝維持水滸，檔案在 assets/img/books/shuihu/characters/。
+const LOCKED_MAIN = {
+  shuihu: {
+    'pan-jinlian': { width: 1680, height: 945 },
+    'wang-po': { width: 1672, height: 941 },
+    'wu-song': { width: 1671, height: 941 },
+  },
+};
+
 // 畫風對照圖的檔名字尾 → 訪客看得懂的標籤
 const VARIANT_LABELS = { ghibli: '動畫風', realistic: '寫實繪畫風', photoreal: '擬真版' };
 
@@ -101,7 +111,9 @@ for (const [bookId, folder] of Object.entries(BOOKS)) {
 
     const mainSrc = join(SRC_BASE, folder, 'images', main.file);
     seenSha.set(sha256File(mainSrc), main.file);
-    plan.push({ src: mainSrc, dst: `assets/img/books/${bookId}/characters/${slug}.jpg` });
+    const locked = LOCKED_MAIN[bookId]?.[slug];
+    if (locked) console.warn(`保留站內主圖（LOCKED_MAIN）：${bookId}/${slug}.jpg`);
+    else plan.push({ src: mainSrc, dst: `assets/img/books/${bookId}/characters/${slug}.jpg` });
 
     const rec = {
       slug,
@@ -112,8 +124,8 @@ for (const [bookId, folder] of Object.entries(BOOKS)) {
       one_liner: c.oneLiner,
       identity: c.persona.identity,
       image: `${slug}.jpg`,
-      width: main.width,
-      height: main.height,
+      width: locked?.width ?? main.width,
+      height: locked?.height ?? main.height,
       alt: main.alt_zh,
     };
 
