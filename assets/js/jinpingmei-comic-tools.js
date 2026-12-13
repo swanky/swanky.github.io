@@ -156,9 +156,11 @@ window.initComicTools = function ({
         const compact=picker.dataset.mode==='both'&&text.length>(mobile?88:165);
         let focus=start;
         if(compact&&focus<0){
+          // 漫畫統一用「回」。僅定位時比對異體字，原文顯示及標句仍用底本。
+          const comparable=text.replaceAll('囬','回');
           for(const [,line] of (panel.caption||'').matchAll(/「([^「」]{6,})」/gu)){
-            const pos=text.indexOf(line);
-            if(pos!==-1&&pos===text.lastIndexOf(line)){focus=pos;break;}
+            const pos=comparable.indexOf(line);
+            if(pos!==-1&&pos===comparable.lastIndexOf(line)){focus=pos;break;}
           }
         }
         const boundary=i=>i>0&&i<text.length&&text.charCodeAt(i)>=0xdc00&&text.charCodeAt(i)<=0xdfff?i-1:i;

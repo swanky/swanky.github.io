@@ -70,7 +70,7 @@ export function audit(write=false) {
       }
       // A short line can span punctuation but must occur in a single linked paragraph.
       for(const [,line] of text.matchAll(/「([^「」]+)」/gu))
-        assert.ok(linked.some(t=>t.includes(line)),id+' 引文未見於本格兩版段落「'+line+'」');
+        assert.ok(linked.some(t=>t.replaceAll('囬','回').includes(line)),id+' 引文未見於本格兩版段落「'+line+'」');
     }
   }
   for(const [path,data] of [['_data/jinpingmei_comic_routes.json',routes],['tests/jinpingmei-comic-texts.json',fingerprints]]) {

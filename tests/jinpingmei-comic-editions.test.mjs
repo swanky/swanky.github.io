@@ -22,6 +22,7 @@ test('百回漫畫正文和插圖圖說不夾帶版本考據或製作說明',()=
     for(const panel of pages.flatMap(p=>p.panels)){
       for(const field of ['text','alt','insetCaption']){
         assert.doesNotMatch(panel[field]??'',editorial,panel.id+' '+field);
+        assert.doesNotMatch(panel[field]??'',/囬/u,panel.id+' '+field+' 漫畫統一用「回」，原文引句保留底本字形');
       }
       if(['jpm-001-0060','jpm-001-0005','jpm-027-0038','jpm-054-0057','jpm-054-0001','jpm-054-0058','jpm-075-0001'].includes(panel.id)){
         assert.ok(panel.sources.note?.trim(),panel.id+' 保留版本差異供對照');
