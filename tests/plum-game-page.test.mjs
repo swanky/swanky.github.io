@@ -157,10 +157,33 @@ test('遊戲實機圖與主線、列傳、養成和結局導覽完整', () => {
   assert.equal(new Set(ids).size, ids.length);
   for (const [,target] of page.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(target), target);
   const shots = [...page.matchAll(/class="shot" data-lightbox-src="{{ '([^']+)'/g)];
-  assert.ok(shots.length >= 7);
+  const data = readFileSync(join(root, '_data/plum.yml'), 'utf8');
+  const gallery = [...data.matchAll(/^  - file: ([\w-]+\.jpg)$/gm)].map(m => m[1]);
+  assert.equal(new Set(gallery).size, 10);
+  assert.match(page, /for shot in site\.data\.plum\.gallery/);
+  for (const file of gallery) {
+    assert.ok(readFileSync(join(root, 'assets/img/games/plum/v061', file)).length > 0);
+  }
+  assert.ok(shots.length >= 5);
   for (const [,path] of shots) {
     assert.match(path, /^\/assets\/img\/games\/plum\/v061\/.+\.jpg$/);
-    assert.ok(readFileSync(join(root, path)).length > 0);
+    assert.ok(gallery.includes(path.split("/").pop()), path);
   }
   assert.doesNotMatch(page, /games\/plum\/(live|rebuild)\/|Steam 頁面籌備中/);
+});
+
+test('五位角色沿用原有網址，每位有全身立繪與兩張概念分鏡', () => {
+  const data = readFileSync(join(root, '_data/plum.yml'), 'utf8');
+  const ids = [...data.matchAll(/^  - id: (\w+)$/gm)].map(m => m[1]);
+  assert.deepEqual(ids, ['pan', 'li', 'wu', 'chunmei', 'huilian']);
+  for (const id of ids) {
+    for (const path of ['full/' + id + '-full.webp', 'cinematic/' + id + '-a.webp', 'cinematic/' + id + '-b.webp']) {
+      assert.ok(readFileSync(join(root, 'assets/img/games/plum/characters', path)).length > 0);
+      if (path.startsWith('cinematic/')) assert.ok(data.includes(path));
+    }
+  }
+  assert.ok(page.includes('href="#cast-{{ person.id }}"'));
+  assert.ok(page.includes('id="cast-{{ person.id }}"'));
+  assert.match(page, /class="home-link" href="{{ '\/' \| relative_url }}"/);
+  assert.match(page, /href="{{ '\/jinpingmei\/' \| relative_url }}">金瓶梅宇宙/);
 });
