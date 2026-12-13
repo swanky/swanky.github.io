@@ -115,6 +115,27 @@ window.comicChapters[34] = {
           }
         },
         {
+          "image": "ch34/insert-41.jpg",
+          "width": 900,
+          "height": 600,
+          "text": "韓道國從袖裡掏出帖子，雙膝一跪，求西門慶看在應二叔的情分上幫他。",
+          "alt": "韓道國跪著捧起帖子，應伯爵坐在他身後。",
+          "id": "jpm-034-0041",
+          "sources": {
+            "review": "checked",
+            "quotes": {
+              "wanli": "韓道國便向袖中取出",
+              "chongzhen": "韓道國便向袖中取出"
+            },
+            "wanli": [
+              "p-034-0010"
+            ],
+            "chongzhen": [
+              "p-034-0005"
+            ]
+          }
+        },
+        {
           "image": "ch34/08.jpg",
           "text": "帖上寫著「犯婦王氏乞青目免提。」西門慶說，寫韓二一人就夠了。他叫人去放了王氏，查出街坊的姓名，改好報單。明早由他親自審。",
           "alt": "西門慶看完說帖，叫來一名青衣差役，低聲交代。",
@@ -122,10 +143,15 @@ window.comicChapters[34] = {
           "height": 504,
           "id": "jpm-034-0008",
           "sources": {
-            "wanli": ["p-034-0010"],
-            "chongzhen": ["p-034-0005"],
+            "wanli": [
+              "p-034-0010"
+            ],
+            "chongzhen": [
+              "p-034-0005"
+            ],
             "review": "checked"
-          }
+          },
+          "legacyPanel": 2
         }
       ]
     },

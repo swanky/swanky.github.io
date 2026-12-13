@@ -548,6 +548,27 @@ window.comicChapters[47] = {
             "chongzhen": ["p-047-0019"],
             "review": "checked"
           }
+        },
+        {
+          "image": "ch47/insert-49.jpg",
+          "width": 900,
+          "height": 600,
+          "text": "樂三嫂把西門慶肯等的消息帶回去，苗青一聽，喜出望外。",
+          "alt": "樂三嫂俯身報信，苗青抬起頭笑了。",
+          "id": "jpm-047-0049",
+          "sources": {
+            "review": "checked",
+            "quotes": {
+              "wanli": "囬報苗青",
+              "chongzhen": "回報苗青"
+            },
+            "wanli": [
+              "p-047-0016"
+            ],
+            "chongzhen": [
+              "p-047-0019"
+            ]
+          }
         }
       ]
     },

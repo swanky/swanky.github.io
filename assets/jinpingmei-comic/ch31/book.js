@@ -50,6 +50,27 @@ window.comicChapters[31] = {
           }
         },
         {
+          "image": "ch31/insert-41.jpg",
+          "width": 900,
+          "height": 600,
+          "text": "說著，吳典恩就跪了下去。應伯爵嚇了一跳，連忙伸手拉他起來。",
+          "alt": "吳典恩跪在地上抬頭求助，應伯爵彎腰拉住他的衣袖。",
+          "id": "jpm-031-0041",
+          "sources": {
+            "review": "checked",
+            "quotes": {
+              "wanli": "跪在地下",
+              "chongzhen": "跪在地下"
+            },
+            "wanli": [
+              "p-031-0003"
+            ],
+            "chongzhen": [
+              "p-031-0004"
+            ]
+          }
+        },
+        {
           "image": "ch31/04.jpg",
           "text": "吳典恩估著得用七八十兩，借據上卻還空著數目。應伯爵叫他索性填上一百兩，說西門慶看在自己面上，興許連利錢都免了。",
           "alt": "一根手指點向借據上的空白處，旁邊擱著墨硯。",
@@ -57,10 +78,15 @@ window.comicChapters[31] = {
           "height": 504,
           "id": "jpm-031-0004",
           "sources": {
-            "wanli": ["p-031-0003"],
-            "chongzhen": ["p-031-0004"],
+            "wanli": [
+              "p-031-0003"
+            ],
+            "chongzhen": [
+              "p-031-0004"
+            ],
             "review": "checked"
-          }
+          },
+          "legacyPanel": 2
         }
       ]
     },

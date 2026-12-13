@@ -63,6 +63,27 @@ window.comicChapters[89] = {
           "height": 500
         },
         {
+          "image": "ch89/insert-49.jpg",
+          "width": 900,
+          "height": 600,
+          "text": "薛嫂回來一說，月娘氣壞了。當年陳家吃官司，是誰收留了他們？可她還是囑咐大姐，明天再去，別怕他。",
+          "alt": "月娘皺眉向大姐伸出手，大姐低著頭，攥緊袖口。",
+          "id": "jpm-089-0049",
+          "sources": {
+            "review": "checked",
+            "quotes": {
+              "wanli": "你明日還去",
+              "chongzhen": "你明日還去"
+            },
+            "wanli": [
+              "p-089-0005"
+            ],
+            "chongzhen": [
+              "p-089-0008"
+            ]
+          }
+        },
+        {
           "image": "ch89/04.jpg",
           "text": "次日，玳安又送大姐回陳家。趁經濟上墳添土，張氏把媳婦留了下來。",
           "alt": "次日，同一扇門，這回跟轎的是玳安。",
@@ -78,7 +99,8 @@ window.comicChapters[89] = {
             "review": "checked"
           },
           "width": 756,
-          "height": 500
+          "height": 500,
+          "legacyPanel": 2
         }
       ]
     },
@@ -789,7 +811,7 @@ window.comicChapters[89] = {
       "panels": [
         {
           "image": "ch89/39.jpg",
-          "text": "「大娘還不知龐大姐說話！說的潘六姐死了，多虧姐姐如今把他埋在這裡。」月娘聽了就不再說話。",
+          "text": "玉樓替春梅解釋。「大娘還不知龐大姐說話！說的潘六姐死了，多虧姐姐如今把他埋在這裡。」月娘聽了就不再說話。",
           "alt": "玉樓望著月娘，春梅坐在對面。",
           "id": "jpm-089-0039",
           "sources": {

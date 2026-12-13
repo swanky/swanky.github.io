@@ -197,7 +197,7 @@ test('百回兩本只在有漫畫、專繪或補畫的段落插圖',()=>{
         count++;
       }
     }
-    assert.deepEqual([count,plates,plain],edition==='wanli'?[3731,28,1457]:[2652,24,777]);
+    assert.deepEqual([count,plates,plain],edition==='wanli'?[3731,28,1457]:[2652,24,775]);
   }
   assert.equal(verse('wanli','p-013-0021').file,verse('chongzhen','p-013-0016').file);
   assert.equal(verse('chongzhen','p-013-0021'),null);
@@ -223,14 +223,35 @@ test('崇禎本第二回開頭留白，指定畫格可換圖，載入全敗只�
   const [img]=expand.children;
   const [,,jump,next]=caption.children;
   assert.match(jump.href,/jpm-002-0016$/);
-  assert.match(next.textContent,/／3$/);
+  assert.equal(next.textContent,'換圖 4／5');
   next.onclick();
   assert.match(jump.href,/jpm-002-0052$/);
   img.onerror();
+  assert.match(jump.href,/jpm-002-0015$/);
+  img.onerror();
+  assert.match(jump.href,/jpm-002-0054$/);
+  img.onerror();
+  assert.match(jump.href,/jpm-002-0055$/);
   assert.match(next.textContent,/／2$/);
   img.onerror();
   assert.ok(next.removed);
   assert.match(img.src,/\.webp$/);
   img.onerror();
   assert.ok(figure.removed);
+});
+
+test('補戲後仍可由舊頁格找到原格，兩版分開定位新畫格',()=>{
+  for(const [n,page,old,newId] of [[19,32,40,42],[31,2,4,41],[34,5,8,41],[89,2,4,49]]){
+    const panels=buildPanels(load([n]).comicChapters);
+    assert.equal(Number(panels.legacy.get(n+'-'+page+'-2').id.slice(-4)),old);
+    assert.equal(Number(panels.get(n+'-'+page+'-2').id.slice(-4)),newId);
+  }
+  for(const [n,no,w,z] of [[2,54,12,14],[2,55,12,14],[62,97,11,11],[89,49,5,8],[92,57,32,28]]){
+    const serial=String(n).padStart(3,'0');
+    const id='jpm-'+serial+'-'+String(no).padStart(4,'0');
+    for(const [ed,p] of [['wanli',w],['chongzhen',z]]){
+      const {back}=reverse(ed,serial,'p-'+serial+'-'+String(p).padStart(4,'0'),id);
+      assert.equal(new URL(back.href).searchParams.get('frame'),id);
+    }
+  }
 });

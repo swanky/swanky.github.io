@@ -75,7 +75,7 @@ window.comicChapters[2] = {
       "panels": [
         {
           "image": "ch2/05.jpg",
-          "text": "金蓮上樓重新勻粉、挽髮。隔了這麼多天，他怎麼突然回來了？",
+          "text": "金蓮上樓重新勻粉、挽髮。隔了這麼多天，他怎麼突然回來了？她心裡一動，莫非武松也惦記著她？",
           "alt": "金蓮面對銅鏡整理花簪，眼睛看向樓梯。",
           "width": 762,
           "height": 506,
@@ -238,6 +238,48 @@ window.comicChapters[2] = {
             "wanli": ["p-002-0012"],
             "chongzhen": ["p-002-0014"],
             "review": "checked"
+          }
+        },
+        {
+          "image": "ch2/insert-54.jpg",
+          "width": 900,
+          "height": 600,
+          "text": "金蓮連罵了三四天。太陽還掛得老高，家門就關得像牢門，街坊看了不笑話嗎？",
+          "alt": "金蓮皺起眉頭，指著日光斜照的木門質問武大。",
+          "id": "jpm-002-0054",
+          "sources": {
+            "review": "checked",
+            "quotes": {
+              "wanli": "日頭在半天",
+              "chongzhen": "日頭在半天"
+            },
+            "wanli": [
+              "p-002-0012"
+            ],
+            "chongzhen": [
+              "p-002-0014"
+            ]
+          }
+        },
+        {
+          "image": "ch2/insert-55.jpg",
+          "width": 900,
+          "height": 600,
+          "text": "武大說，笑就由他們笑，能省下多少是非。金蓮又罵他自己做不得主。\n武大搖搖手。「由他，我兄弟說的是金石之語。」",
+          "alt": "武大轉過身，抬手回答金蓮。",
+          "id": "jpm-002-0055",
+          "sources": {
+            "review": "checked",
+            "quotes": {
+              "wanli": "我兄弟說的是金石之語",
+              "chongzhen": "我兄弟說的是金石之語"
+            },
+            "wanli": [
+              "p-002-0012"
+            ],
+            "chongzhen": [
+              "p-002-0014"
+            ]
           }
         }
       ]

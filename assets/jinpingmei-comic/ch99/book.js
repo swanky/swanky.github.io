@@ -735,7 +735,7 @@ window.comicChapters[99] = {
       "panels": [
         {
           "image": "ch99/35.jpg",
-          "text": "書房裡有女人的笑聲。",
+          "text": "張勝巡到角門，聽見書房裡有女人的笑聲。他按住手鈴，悄悄湊到窗下。",
           "alt": "張勝在書院外停步，手裡提著一隻小鈴。",
           "id": "jpm-099-0035",
           "sources": {
@@ -810,6 +810,27 @@ window.comicChapters[99] = {
           },
           "width": 756,
           "height": 500
+        },
+        {
+          "image": "ch99/insert-61.jpg",
+          "width": 900,
+          "height": 600,
+          "text": "張勝在窗外聽了個清楚。他一聲沒吭，心裡卻打定了主意。",
+          "alt": "張勝從窗邊退開，垂下眼，抿緊嘴唇。",
+          "id": "jpm-099-0061",
+          "sources": {
+            "review": "checked",
+            "quotes": {
+              "wanli": "口中不言，心內暗道",
+              "chongzhen": "口中不言，心內暗道"
+            },
+            "wanli": [
+              "p-099-0032"
+            ],
+            "chongzhen": [
+              "p-099-0017"
+            ]
+          }
         }
       ]
     },
@@ -817,8 +838,8 @@ window.comicChapters[99] = {
       "panels": [
         {
           "image": "ch99/39.jpg",
-          "text": "「比是教他算計我們，我先算計了他罷！」",
-          "alt": "石階旁，巡夜的手鈴落在地上。",
+          "text": "張勝心想，「比是教他算計我們，我先算計了他罷！」\n他撇下手鈴，往前頭去了。",
+          "alt": "石階旁，張勝的手鈴落在地上。",
           "id": "jpm-099-0039",
           "sources": {
             "wanli": [
