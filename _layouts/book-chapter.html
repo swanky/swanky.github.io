@@ -22,7 +22,7 @@
 {%- endif -%}
 {%- assign seal = book.title | slice: 0, 1 -%}
 <head>
-  {%- include book/head.html page_title=page_title description=page.description -%}
+  {%- include book/head.html page_title=page_title description=page.description og_image=book.og_image og_image_width=1200 og_image_height=630 og_image_alt=book.og_image_alt -%}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -94,6 +94,8 @@
       <span class="bk-meta">{{ book.title }}・{{ edition.label }}</span>
       <h1>{{ page.label }}{% if page.couplet != '' %}<small>{{ page.couplet }}</small>{% endif %}</h1>
     </header>
+
+    {% include book/chapter-guide.html book_id=book.id edition_id=edition.id chapter=page.chapter %}
 
     {%- if bk_anchors and bk_anchors.size > 0 -%}
     {% include chapter-anchors.html anchors=bk_anchors prefix='bk' id_mode='id' chapter=page.chapter fidelity=edition.text_fidelity %}

@@ -18,7 +18,7 @@
 {%- endif -%}
 {%- capture page_desc %}《{{ book.title }}》{{ edition.label }}原文回目列表，共收錄 {{ chapters.size }} 篇，{{ fidelity_claim }}。{% endcapture -%}
 <head>
-  {%- include book/head.html page_title=page_title description=page_desc og_type='website' -%}
+  {%- include book/head.html page_title=page_title description=page_desc og_type='website' og_image=book.og_image og_image_width=1200 og_image_height=630 og_image_alt=book.og_image_alt -%}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -74,7 +74,7 @@
     <ol id="chapter-list" class="bk-chapter-list">
       {%- for c in chapters %}
       {%- comment -%}對句為空時不可退回 label——否則同一行印兩次回數（正式站曾出現）{%- endcomment -%}
-      <li><a href="{{ c.url | relative_url }}"><span class="no">{{ c.label }}</span>{% if c.couplet != '' %}<span class="ttl">{{ c.couplet }}</span>{% endif %}</a></li>
+      <li><a href="{{ c.url | relative_url }}"><span class="no">{{ c.label }}</span>{% if c.couplet != '' %}<span class="ttl">{{ c.couplet }}</span>{% endif %}</a>{% assign c_key = c.chapter | prepend: 'c' %}{% assign c_brief = site.data.book_guides[book.id][edition.id][c_key].brief %}{% if c_brief %}<p class="bk-brief">{{ c_brief }}</p>{% endif %}</li>
       {%- endfor %}
     </ol>
 

@@ -1,0 +1,27 @@
+{%- comment -%}
+  通用「本回導讀」：資料在 _data/book_guides/<book_id>.yml，依 edition_id → c<回數> 查表；
+  沒有資料的書或回不輸出（金瓶梅另有自己的 jinpingmei/chapter-guide.html，不走這裡）。
+  參數：book_id、edition_id、chapter
+{%- endcomment -%}
+{%- assign bg_key = include.chapter | prepend: 'c' -%}
+{%- assign bg = site.data.book_guides[include.book_id][include.edition_id][bg_key] -%}
+{%- if bg and bg.intro -%}
+<details class="bk-guide">
+  <summary><b>本回導讀</b><span>看不懂古文？先讀這段白話說明</span></summary>
+  <div class="bk-guide-body">
+    <p class="bk-guide-intro">{{ bg.intro }}</p>
+    {%- if bg.highlights %}
+    <ul class="bk-guide-hl">
+      {%- for h in bg.highlights %}<li>{{ h.text }}</li>{% endfor %}
+    </ul>
+    {%- endif %}
+    {%- if bg.cast %}
+    <p class="bk-guide-subhead">本回主要人物</p>
+    <dl class="bk-guide-cast">
+      {%- for p in bg.cast %}<dt>{{ p.name }}</dt><dd>{{ p.note }}</dd>{% endfor %}
+    </dl>
+    {%- endif %}
+    <p class="bk-guide-ai">白話導讀由 AI 依本回原文整理、抽樣人工核對，只是入門的梯子，並非原文；下方原文一字未刪改。</p>
+  </div>
+</details>
+{%- endif -%}
