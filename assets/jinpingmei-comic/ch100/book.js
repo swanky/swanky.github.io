@@ -1140,7 +1140,7 @@ window.comicChapters[100] = {
       "panels": [
         {
           "image": "ch100/55.jpg",
-          "text": "原來是岱嶽雪洞裡的普靜。十年前那句許諾，他還記得。",
+          "text": "原來是岱嶽雪洞裡的普靜。當年月娘在山洞裡許下的諾言，他可沒忘。",
           "alt": "月娘大驚，和尚拄著九環錫杖。",
           "id": "jpm-100-0055",
           "sources": {
@@ -1150,6 +1150,7 @@ window.comicChapters[100] = {
             "chongzhen": [
               "p-100-0032"
             ],
+            "note": "第八十四回約好十五年後再來，這裡普靜卻說是十年前的事。兩版都有這處出入。",
             "review": "checked"
           },
           "width": 756,

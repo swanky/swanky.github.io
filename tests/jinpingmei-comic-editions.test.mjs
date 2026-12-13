@@ -12,6 +12,45 @@ const load = numbers => {
   for(const n of numbers)runInNewContext(read('assets/jinpingmei-comic/ch'+n+'/book.js'),{window});
   return window;
 };
+test('百回漫畫正文和插圖圖說不夾帶版本考據或製作說明',()=>{
+  const numbers=JSON.parse(read('_data/jinpingmei_comic.json')).chapters.map(ch=>ch.number);
+  const chapters=load(numbers).comicChapters;
+  const editorial=/崇禎本|詞話本|萬曆本|兩版|兩本都|版本|原著|底本|編者按|改編|補畫|這一格|這裡把|(?:^|[。，])書裡|說書人(?:先|又|忽然|特別|順筆|說|把|點破|揭了底|留下一句|從這裡|講到|這才|卻|引出|問)/u;
+  for(const n of numbers){
+    const {title,pages}=chapters[n];
+    assert.doesNotMatch(title,editorial);
+    for(const panel of pages.flatMap(p=>p.panels)){
+      for(const field of ['text','alt','insetCaption']){
+        assert.doesNotMatch(panel[field]??'',editorial,panel.id+' '+field);
+      }
+      if(['jpm-001-0060','jpm-001-0005','jpm-027-0038','jpm-054-0057','jpm-054-0001','jpm-054-0058','jpm-075-0001'].includes(panel.id)){
+        assert.ok(panel.sources.note?.trim(),panel.id+' 保留版本差異供對照');
+      }
+      if(['jpm-027-0034','jpm-027-0038'].includes(panel.id))assert.ok(panel.insetCaption?.trim(),panel.id);
+    }
+  }
+  const reader=read('assets/js/jinpingmei-comic.js');
+  assert.match(reader,/text\('figcaption','',panel\.insetCaption\)/);
+});
+test('漫畫白話解釋都有實際用例，較長的稱呼優先',()=>{
+  const words=JSON.parse(read('_data/jinpingmei_comic_words.json'));
+  const terms=Object.keys(words);
+  for(const term of terms){
+    assert.match(term,/^\p{Script=Han}+$/u);
+    assert.ok(words[term].trim(),term);
+  }
+  const pattern=new RegExp(terms.sort((a,b)=>b.length-a.length).join('|'),'gu');
+  assert.deepEqual('玳安兒在生藥鋪'.match(pattern),['玳安兒','生藥鋪']);
+  const chapters=JSON.parse(read('_data/jinpingmei_comic.json')).chapters;
+  const books=load(chapters.map(c=>c.number)).comicChapters;
+  const seen=new Set();
+  for(const book of Object.values(books)){
+    for(const page of book.pages)for(const panel of page.panels){
+      for(const term of panel.text.match(pattern)??[])seen.add(term);
+    }
+  }
+  assert.deepEqual(seen,new Set(terms));
+});
 test('逐格核對雙本段號、引文、分段指紋與反查索引',()=>{
   const report=audit();
   assert.ok(report.edges>=report.frames);

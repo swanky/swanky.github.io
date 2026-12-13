@@ -152,6 +152,31 @@
     a.href=sourceUrl(edition,anchor,item.page,j+1,frame.id);
     return a;
   }
+  const words=JSON.parse(byId('comic-words')?.textContent||'{}');
+  // Match ambiguous phrases before their shorter glossary entries.
+  const skipPhrases=['三更四點','管保人人','折挫渾家','倘秀才','二三更'];
+  const wordPattern=new RegExp([...skipPhrases,...Object.keys(words).sort((a,b)=>b.length-a.length)].join('|'),'gu');
+  function explainWords(block) {
+    const line=block.textContent;
+    let offset=0;
+    for(const match of line.matchAll(wordPattern)) {
+      const term=match[0];
+      if(!words[term])continue;
+      if(!offset)block.replaceChildren();
+      const button=text('button','word-help',term);
+      button.type='button';
+      button.setAttribute('aria-haspopup','dialog');
+      button.setAttribute('aria-label','看白話解釋，'+term);
+      button.onclick=()=>{
+        byId('word-title').textContent=term;
+        byId('word-meaning').textContent=words[term];
+        byId('word-help').showModal();
+      };
+      block.append(line.slice(offset,match.index),button);
+      offset=match.index+term.length;
+    }
+    if(offset)block.append(line.slice(offset));
+  }
   function caption(value) {
     const out=text('figcaption','script');
     for(const line of value.split(/\n+/).map(s=>s.trim()).filter(Boolean)) {
@@ -162,6 +187,7 @@
       } else if (/^篤[。！!]?$/u.test(line)) out.append(text('span','sound',line));
       else out.append(text('p','narration',line));
     }
+    out.querySelectorAll('.narration,.bubble').forEach(explainWords);
     return out;
   }
   const viewer=byId('viewer'),sharing=byId('sharing'),collection=byId('collection');
@@ -350,7 +376,7 @@
         still.src=link.href;still.loading='lazy';still.width=1200;still.height=800;
         still.alt=early?'葡萄架下，金蓮與西門慶相視而笑。':'金蓮蹙眉抬眼，直視面前的人。';
         link.append(still);
-        const caption=text('figcaption','',early?'補畫 · 投壺時，兩人還笑得出來。':'補畫 · 「不是耍處。」兩版都寫金蓮先開口，西門慶才替她披衣。這裡把兩個時刻畫在一起。');
+        const caption=text('figcaption','',panel.insetCaption);
         cut.append(link,caption);page.append(cut);
       }
       const transcriptLine=text('li','',line||'（無字格）'+(panel.alt||''));
