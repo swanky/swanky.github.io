@@ -134,3 +134,33 @@ test('十部曲十集全數接上播放器，沒有集數還停在籌備狀態',
     assert.match(c, /class="cycle-watch-link"/, `仍有卡片沒有觀看連結：${c.slice(0, 120)}`);
   }
 });
+
+test('遊戲介紹頁保留正式遊戲入口、追蹤位置與搜尋資訊', () => {
+  const links = [...page.matchAll(/<a [^>]*href="https:\/\/project-plum\.pages\.dev\/?"[^>]*>/g)];
+  assert.equal(links.length, 4);
+  assert.deepEqual(links.map(([link]) =>
+    link.match(/gtag\('event', 'plum_play_click', \{location: '([^']+)'\}/)?.[1]
+  ), ['hero', 'slice', 'trailer', 'final']);
+  assert.match(page, /{% include gtag.html %}/);
+  assert.match(page, /rel="canonical" href="{{ page.url \| absolute_url }}"/);
+  assert.match(page, /"@type": "VideoGame"/);
+  assert.match(page, /"softwareVersion": "0\.6\.1"/);
+  assert.match(page, /property="og:image"/);
+  assert.match(page, /name="twitter:image"/);
+});
+
+test('遊戲實機圖與主線、列傳、養成和結局導覽完整', () => {
+  for (const heading of ['十三戰', '人物列傳', '同行篇', '轉職', '精通', '繡線', '多重結局']) {
+    assert.ok(page.includes(heading), heading);
+  }
+  const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const [,target] of page.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(target), target);
+  const shots = [...page.matchAll(/class="shot" data-lightbox-src="{{ '([^']+)'/g)];
+  assert.ok(shots.length >= 7);
+  for (const [,path] of shots) {
+    assert.match(path, /^\/assets\/img\/games\/plum\/v061\/.+\.jpg$/);
+    assert.ok(readFileSync(join(root, path)).length > 0);
+  }
+  assert.doesNotMatch(page, /games\/plum\/(live|rebuild)\/|Steam 頁面籌備中/);
+});
