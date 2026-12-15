@@ -238,6 +238,7 @@ description: 研究素材並製作、審稿、發布 Swanky 網站技術專欄�
    - Review Build（`--unpublished`）：文章、Banner、圖表、站內連結與來源連結都存在。
 6. 啟動只讀 static server；以桌機與真實 390px device metrics 做 browser QA：H1、TLDR、TOC、文章欄寬、圖文節奏、表格、SVG、console、HTTP 200、`scrollWidth <= innerWidth`。
 7. 最後一次改文章、front matter、Banner 或圖表後，至少增量重建 `build-review` 並重跑 QA；不得拿 stale build 當證據。完整（刪目錄重做）的 build 留到第 9 步 push 前那一次。
+   - 增量重建後，先執行 `cmp assets/css/style.css "<工作目錄>/build-review/assets/css/style.css"` 確認主樣式檔沒被蓋掉，再看桌機整頁截圖。2026-12-15 曾有增量重建把它換成另一份樣式，整個預覽站失去版型；元素截圖和數值檢查都沒抓到。不一致就用 repo 原檔蓋回，或刪目錄重建。瀏覽器要清快取再看。
    - 預覽草稿時，執行 `bundle exec ruby tools/check-article-format.rb "<工作目錄>/build-review" <slug>`，確認實際檢查到該篇且零錯誤。省略 slug 的全站檢查會略過未發布文章。長文須核對「30 秒結論」與分組「本文大綱」，不可用自動產生的橫排目錄代替。章節跳轉集中在大綱，正文中間不另插跳轉列。從大綱逐節跳入，檢查指涉和圖說是否讀得懂。
 8. 檢查 git diff 只包含 scope manifest，且沒有覆蓋使用者原有 dirty files。
 
