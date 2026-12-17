@@ -33,13 +33,13 @@ keywords: 虛擬資產服務法, VASP, 許可制, 客戶資產分離, 冷熱錢�
 
 2026 年 6 月 30 日，立法院三讀通過《虛擬資產服務法》。我當時寫過一篇〈[交易所的競爭，正從流量戰走向信任戰]({{ '/2026/06/30/vasp-act-trust-war/' | relative_url }})〉，談的是牌照會變成信任門檻。五個月過去，這句話還成立，但工程師現在面對的，已經不是方向問題。
 
-全國法規資料庫在我 2026 年 12 月 4 日讀到的頁面上，仍標著「部分或全部條文尚未生效，最後生效日期：未定」。母法依第 56 條，施行日期由行政院定之。[[1]](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400163)
+全國法規資料庫在我 2026 年 12 月 17 日讀到的頁面上，仍標著「部分或全部條文尚未生效，最後生效日期：未定」。母法依第 56 條，施行日期由行政院定之。[[1]](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400163)
 
 可是 10 月 20 日，境內虛擬資產服務商（VASP, Virtual Asset Service Provider）之間的轉帳規則（Travel Rule）已經開始擋出金。金管會新聞稿寫得很清楚：民眾把虛擬資產轉到其他境內 VASP 時，要先提供辦法所定的必要資訊，業者取得並提供給接收方之後，才得執行移轉。[[13]](https://www.fsc.gov.tw/ch/home.jsp?dataserno=202610200001&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0)
 
 這就是我這次想拆的事。法律時程不是一條直線。有的控制點已經在現行洗錢防制登記體制下生效，有的寫在已公布、待施行的母法裡，有的還只是預告中的子法草案。混在一起講，系統會裝錯開關。
 
-本文不是法律意見，也不能取代律師與主管機關的解釋。資料截點為 2026 年 12 月 4 日（台北時間）。子法草案的預告期是 11 月 6 日到 12 月 16 日，條文號碼、數字與用語都可能在定稿時改變。[[5]](https://www.fsc.gov.tw/ch/home.jsp?dataserno=202611060002&dtable=NoticeLaw&id=133&mcustomize=lawnotice_view.jsp&parentpath=0)
+本文不是法律意見，也不能取代律師與主管機關的解釋。資料截點為 2026 年 12 月 17 日（台北時間）。子法草案的預告期 11 月 6 日到 12 月 16 日已經結束，但截至資料截點還沒定稿發布，條文號碼、數字與用語都可能在定稿時改變。[[5]](https://www.fsc.gov.tw/ch/home.jsp?dataserno=202611060002&dtable=NoticeLaw&id=133&mcustomize=lawnotice_view.jsp&parentpath=0)
 
 <div class="article-tldr"><span class="article-tldr-label">30 秒結論</span>
 <ul>
@@ -80,7 +80,7 @@ keywords: 虛擬資產服務法, VASP, 許可制, 客戶資產分離, 冷熱錢�
   <a href="{{ '/assets/img/technical/vasp-act-for-engineers/timeline.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="vasp-act-for-engineers" data-type="image">
     <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/vasp-act-for-engineers/timeline-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/vasp-act-for-engineers/timeline.svg' | relative_url }}" alt="時間軸：2026 年 1 月 1 日冷熱錢包令生效，6 月 30 日三讀，7 月 22 日公布，10 月 20 日 Travel Rule 實施，11 月 6 日子法草案預告，施行日尚未公告。" style="width:100%;height:auto"></picture>
   </a>
-  <figcaption>自製圖解。綠為已發生且已對過一手來源；紅為草案預告中；黃為尚未發生或預測。資料截點 2026-12-04（台北時間）。</figcaption>
+  <figcaption>自製圖解。綠為已發生且已對過一手來源；紅為草案、尚未定稿；黃為尚未發生或預測。資料截點 2026-12-17（台北時間）。</figcaption>
 </figure>
 
 6 月 30 日三讀，是金管會新聞稿當天確認的。[[2]](https://www.fsc.gov.tw/ch/home.jsp?dataserno=202606300002&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0) 7 月 22 日總統公布，全文 56 條；金管會主管法規系統記載公布字號為華總一經字第 11500067161 號，並註明條文尚未施行。[[3]](https://law.fsc.gov.tw/LawContent.aspx?id=GL004301) 這些都已發生。
@@ -95,7 +95,7 @@ keywords: 虛擬資產服務法, VASP, 許可制, 客戶資產分離, 冷熱錢�
 
 12 月 3 日，金管會另預告將依本法設立的 VASP 與取得許可的穩定幣發行人，公告為《金融消費者保護法》第三條第一項的金融服務業，預告期 30 日，說明欄寫明應自本法施行之日生效。[[17]](https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032224/ch04/type3/gov36/num4/Eg.pdf)
 
-所以，今天這個時間點的正確說法是：母法已公布、待施行；八項子法在預告期；Travel Rule 與冷熱錢包令，則已經在現行體制下生效。
+所以，今天這個時間點的正確說法是：母法已公布、待施行；八項子法預告期已過、尚未定稿；Travel Rule 與冷熱錢包令，則已經在現行體制下生效。
 
 ## 從登記制到許可制，產品目錄要先綁什麼？ {#license}
 
@@ -254,13 +254,13 @@ keywords: 虛擬資產服務法, VASP, 許可制, 客戶資產分離, 冷熱錢�
 
 第五，把 ISO 27001 或 SOC 2 Type 2 的控制項，對到分帳、金鑰與 Travel Rule。每一項控制有負責人、頻率與證據位置。委外清冊要含雲端、錢包系統、身分確認與鏈上分析；母法第 15 條把受託人的過失留在你身上，這張清冊就是責任地圖。
 
-12 月 16 日子法預告期結束之後，金管會還要整理意見、定稿發布。定稿日期未公布。若今晚你只能做一件事，我會做第一件：讓一筆缺欄位的出金，在簽署之前就被擋下來。
+12 月 16 日，子法預告期結束了。接下來金管會要整理意見、定稿發布；到 12 月 17 日為止，金管會網站與行政院公報都還沒有刊出定稿。定稿日期未公布。若今晚你只能做一件事，我會做第一件：讓一筆缺欄位的出金，在簽署之前就被擋下來。
 
 母法施行日仍是空白。空白不可怕，可怕的是用預測填進去，再讓系統以為那是確定值。
 
 ## 參考資料
 
-- **[1]** [來源：全國法規資料庫，虛擬資產服務法（全文 56 條，2026-07-22 公布；讀取 2026-12-04）](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400163)
+- **[1]** [來源：全國法規資料庫，虛擬資產服務法（全文 56 條，2026-07-22 公布；讀取 2026-12-17）](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400163)
 - **[2]** [來源：金融監督管理委員會新聞稿，立法院院會三讀通過「虛擬資產服務法」（2026-06-30）](https://www.fsc.gov.tw/ch/home.jsp?dataserno=202606300002&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0)
 - **[3]** [來源：金管會主管法規共用系統，虛擬資產服務法（華總一經字第11500067161號）](https://law.fsc.gov.tw/LawContent.aspx?id=GL004301)
 - **[4]** [來源：金融監督管理委員會新聞稿，預告「虛擬資產服務法」有關虛擬資產服務商管理之 8 項授權法規命令草案（2026-11-03）](https://www.fsc.gov.tw/ch/home.jsp?dataserno=202611030001&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0)
