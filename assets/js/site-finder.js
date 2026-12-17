@@ -1,16 +1,19 @@
-// Only the titles and paths are indexed. Queries stay in the browser.
-const normalize = text => text.normalize('NFKC').toLowerCase().replace(/臺/g, '台').trim();
+// The optional third column contains public search aliases. Queries stay in the browser.
+const normalize = text => text.normalize('NFKC').toLowerCase().replace(/臺/g, '台').trim().replace(/[?。]+$/, '').trim();
+const compact = text => normalize(text).replace(/\s+/g, '');
 
 export function preparePages(rows, labels = new Map()) {
-  return rows.map(([path, title]) => {
+  return rows.map(([path, title, aliases]) => {
     const chapter = path.match(/\/(?:comic|text)\/(?:[^/]+\/)?(\d{3})\/$/);
     const name = labels.get(path) || '';
-    const terms = [title, name, path];
+    const variants = Array.isArray(aliases) ? aliases.filter(s => typeof s === 'string') : [];
+    const exact = [title, ...variants].map(compact);
+    const terms = [title, name, path, ...variants, ...exact];
     if (chapter) {
       terms.push(path.includes('/comic/') ? '漫畫' : '原文');
       if (Number(chapter[1])) terms.push(`第${Number(chapter[1])}回`);
     }
-    return {path, title, name, search: normalize(terms.join(' '))};
+    return {path, title, name, exact, search: normalize(terms.join(' '))};
   });
 }
 
@@ -18,9 +21,13 @@ export function findPages(pages, query) {
   const phrase = normalize(query);
   if (!phrase) return [];
   const words = phrase.split(/\s+/);
+  const key = compact(phrase);
   const score = row => {
     const title = normalize(row.title);
     if (row.path === phrase || title === phrase || normalize(row.name) === phrase) return 0;
+    // Prefer a term's own entry over another question that lists it as an alias.
+    if (compact(title.split(/[|(]/, 1)[0]) === key) return 0.25;
+    if (row.exact.includes(key)) return 0.5;
     if (row.name && normalize(row.name).includes(phrase)) return 1;
     if (title.startsWith(phrase)) return 2;
     return row.name ? 3 : 4;
@@ -50,6 +57,12 @@ function setup(finder) {
     if (name !== '總覽') names.set(a.pathname, name);
   }
   let pages, pending, matches = [];
+  results.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link?.hash || link.pathname !== location.pathname || link.search !== location.search ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+    overview.querySelector('.site-overview__close')?.click();
+  });
 
   async function loadPages() {
     const response = await fetch(finder.dataset.index);
@@ -98,7 +111,7 @@ function setup(finder) {
       feedback.textContent = '找不到符合的頁面。換個關鍵字，或從下方分類瀏覽。';
       return;
     }
-    feedback.textContent = `找到 ${matches.length} 個頁面`;
+    feedback.textContent = `找到 ${matches.length} 筆結果`;
     grid.hidden = true;
     results.hidden = false;
     append();

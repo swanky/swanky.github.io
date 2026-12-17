@@ -1,0 +1,95 @@
+/* AI 知識庫。保留教材的紙色與墨色，標題和詞名可以直接連結。 */
+.aiw { --aiw-wash: #fff0c8; --aiw-night: #25231f; line-height: 1.75; overflow-wrap: anywhere; }
+.aiw [hidden] { display: none !important; }
+.aiw :focus-visible { outline: 3px solid #ba7900; outline-offset: 4px; }
+.aiw section { padding: 0; overflow: visible; }
+.aiw h1, .aiw h2, .aiw h3 { color: inherit; line-height: 1.36; font-weight: 700; text-wrap: pretty; }
+.aiw h1 { font-size: clamp(2rem, 4.3vw, 3.3rem); margin: 0 0 12px; }
+.aiw h2 { font-size: clamp(1.4rem, 2.5vw, 1.85rem); margin: 0 0 18px; }
+.aiw p { margin: 0; }
+.aiw a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.aiw button { font: inherit; background: none; border: 0; color: inherit; cursor: pointer; }
+.aiw-banner { background: var(--aiw-night); color: var(--edu-paper); padding: 20px 0 40px; }
+.aiw-banner p, .aiw-trail { color: #eee7da; }
+.aiw-trail { display: flex; align-items: center; gap: 10px; font-size: .92rem; margin-bottom: 21px; }
+.aiw-trail a, .aiw-trail a:hover, .aiw-tag { color: #ffd574; }
+.aiw-trail a { padding: 7px 0; }
+.aiw-intro, .aiw-reader { display: grid; grid-template-columns: 4fr 5fr; gap: 40px; align-items: center; }
+.aiw-intro p, .aiw-lead { font-size: clamp(1.02rem, 1.7vw, 1.18rem); }
+.aiw-field { background: var(--edu-paper); border-radius: 9px; overflow: hidden; display: flex; }
+.aiw-field:focus-within { outline: 3px solid var(--edu-gold); outline-offset: 3px; }
+.aiw-field input { width: 100%; min-width: 0; border: 0; background: none; padding: 14px 18px; outline: 0; font-size: 1.08rem; color: var(--edu-ink); }
+.aiw-field input::-webkit-search-cancel-button { appearance: none; }
+.aiw-field button { color: var(--edu-gold-dark); padding: 0 18px; white-space: nowrap; font-weight: 700; }
+.aiw-field button:focus-visible { outline-offset: -5px; }
+.aiw-quick, .aiw-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; font-size: .94rem; }
+.aiw-quick { margin: 5px 0 -10px; color: #e1dbcf; }
+.aiw-quick button { color: #ffd574; padding: 8px 3px; min-height: 44px; }
+.aiw-quick button:hover, .aiw-quick button[aria-pressed=true] { text-decoration: underline; text-underline-offset: .3em; }
+.aiw-toolbar, .aiw-toolbar nav { display: flex; justify-content: space-between; align-items: center; gap: 4px 20px; flex-wrap: wrap; }
+.aiw-toolbar { padding: 8px 0; border-bottom: 1px solid var(--edu-line); }
+.aiw-toolbar a, .aiw-toolbar nav span { padding: 8px 0; font-weight: 700; }
+.aiw-toolbar a span { font-weight: 400; }
+.aiw-toolbar > a { font-size: .94rem; font-weight: 500; }
+.aiw #aiw-results { display: flex; flex-direction: column; gap: 50px; padding: 36px 0 56px; }
+.aiw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 42px; }
+.aiw a.aiw-question { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 16px 6px; font-size: 1.09rem; font-weight: 700; color: var(--edu-ink); line-height: 1.6; border-top: 1px solid var(--edu-line); }
+.aiw-question small { display: block; color: var(--edu-muted); font-weight: 400; font-size: .84rem; }
+.aiw-number { font-variant-numeric: tabular-nums; color: var(--edu-gold-dark); }
+.aiw .aiw-question:hover, .aiw-term:hover { background: var(--edu-cream); text-decoration: none; }
+.aiw .aiw-note, .aiw-foot { font-size: .94rem; color: var(--edu-muted); }
+.aiw #terms h2 { margin-bottom: 8px; }
+.aiw #terms .aiw-grid { margin-top: 20px; }
+.aiw-term { border-top: 1px solid var(--edu-line); padding: 20px 10px 10px; }
+.aiw-term:target { background: var(--aiw-wash); border-top-color: var(--edu-gold-dark); }
+.aiw-term h3 { font: 700 1.22rem/1.4 var(--font-sans, sans-serif); margin: 0 0 8px; }
+.aiw-term h3 a { color: var(--edu-ink); }
+.aiw-term h3 span { color: var(--edu-gold-dark); }
+.aiw-term div { display: flex; gap: 0 18px; flex-wrap: wrap; font-size: .94rem; }
+.aiw-term div a, .aiw-foot a { padding: 9px 0; }
+.aiw-foot { border-top: 1px solid var(--edu-line); padding: 20px 0 44px; }
+.aiw-foot span { margin-left: auto; }
+.aiw-empty p { margin-bottom: 18px; }
+
+/* 單題閱讀與練習 */
+.aiw-tag { font-size: .92rem; margin-bottom: 8px; }
+.aiw-lead { max-width: 41em; }
+.aiw-reader { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); align-items: start; gap: clamp(34px, 6vw, 90px); padding: 46px 0 60px; }
+.aiw-reader section { font-size: 1.08rem; line-height: 1.9; }
+.aiw-reader section + section { margin-top: 38px; }
+.aiw-steps { margin: 0; padding: 0 0 0 1.6em; }
+.aiw-steps li { padding-left: .5em; margin: 10px 0; }
+.aiw-steps li::marker { color: var(--edu-gold-dark); font-weight: 700; }
+.aiw .aiw-exception { padding-left: 20px; border-left: 4px solid var(--edu-gold); }
+.aiw .aiw-drill { background: var(--edu-cream); padding: 24px; border-radius: 10px; }
+.aiw-drill details { border-top: 1px solid var(--edu-line); margin-top: 14px; }
+.aiw-drill summary { color: var(--edu-gold-dark); padding: 12px 0 3px; font-weight: 700; }
+.aiw-drill details p { padding-top: 10px; }
+.aiw-ref { display: inline-block; margin: 10px 0; text-decoration: underline; text-underline-offset: .24em; }
+.aiw-reader aside h2 { font-size: 1.35rem; margin-bottom: 12px; }
+.aiw-reader aside h2:not(:first-child) { margin-top: 32px; }
+.aiw-reader .aiw-prompt { margin-bottom: 16px; }
+.aiw-line, .aiw-back { display: block; padding: 12px 0; }
+.aiw-line { border-bottom: 1px solid var(--edu-line); }
+.aiw .aiw-pick { background: var(--aiw-night); color: var(--edu-paper); display: inline-block; font-weight: 700; border-radius: 8px; padding: 12px 18px; }
+.aiw .aiw-pick:hover { color: #ffd574; }
+.aiw .aiw-back { margin-top: 18px; }
+
+@media (max-width: 780px) {
+  .aiw-intro, .aiw-reader, .aiw-grid { grid-template-columns: minmax(0, 1fr); }
+  .aiw-intro { gap: 20px; }
+  .aiw-banner { padding: 9px 0 24px; }
+  .aiw-trail { margin-bottom: 12px; }
+  .aiw h1 { margin-bottom: 8px; }
+  .aiw-toolbar, .aiw-toolbar nav { column-gap: 12px; }
+  .aiw-field input { padding: 13px 10px; font-size: 1rem; }
+  .aiw-field button { padding: 0 12px; }
+  .aiw-quick { font-size: .9rem; gap: 0 10px; }
+  .aiw #aiw-results { padding: 26px 0 34px; gap: 36px; }
+  .aiw a.aiw-question { padding: 13px 0; gap: 10px; }
+  .aiw-term { padding: 16px 5px 8px; }
+  .aiw-foot span { margin-left: 0; }
+  .aiw-reader { padding: 28px 0 36px; }
+  .aiw-reader section + section { margin-top: 28px; }
+  .aiw .aiw-drill { padding: 18px; }
+}

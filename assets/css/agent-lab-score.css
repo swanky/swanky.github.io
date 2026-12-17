@@ -1,0 +1,197 @@
+.al-score {
+  --als-ink: #122e44;
+  --als-sea: #00675e;
+  --als-mint: #75efcd;
+  --als-line: #c9dadb;
+  min-width: 0;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  container: al-score / inline-size;
+}
+.al-score * { box-sizing: border-box; }
+.al-score > p { margin: .85rem 0; }
+.al-score a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.al-score a:hover { text-decoration-thickness: 2px; }
+.al-score :is(button, input, summary, a):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+.al-score .als-board {
+  margin: 1.25rem 0 .8rem;
+  padding: clamp(1rem, 4cqi, 2rem);
+  border-radius: 18px;
+  background: linear-gradient(120deg, #102a45, #093d48);
+  color: #f7fcff;
+  border: 1px solid #386376;
+}
+.al-score .als-board h3 {
+  margin: 0 0 .7rem;
+  color: #fff;
+  font-size: clamp(1.15rem, 3.5cqi, 1.55rem);
+  line-height: 1.4;
+}
+.al-score .als-board p { color: #e3f0f3; margin: .6rem 0; }
+.al-score .als-board strong { color: var(--als-mint); font-weight: 750; }
+.al-score .als-hits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: center;
+  margin: 1.15rem 0 .6rem;
+}
+.al-score .als-hits span {
+  flex: 1 0 min(100%, 14rem);
+  display: grid;
+  grid-template-columns: repeat(22, 1fr);
+  gap: clamp(2px, .55cqi, 5px);
+}
+.al-score .als-hits i {
+  height: 1.15rem;
+  background: var(--als-mint);
+  border-radius: 3px;
+}
+.al-score .als-hits i.als-miss { background: transparent; border: 1px solid #ffdc98; }
+.al-score .als-board .als-legend { font-size: .9rem; color: #c7dfe7; }
+.al-score .als-totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 1.15rem 0;
+  padding: 1.1rem 0;
+  border-block: 1px solid #507684;
+  font-size: .95rem;
+  text-align: center;
+  line-height: 1.4;
+}
+.al-score .als-totals > div + div { border-left: 1px solid #507684; }
+.al-score .als-totals strong {
+  display: block;
+  margin-top: .3rem;
+  font: 700 clamp(1.45rem, 7.4cqi, 2.75rem)/1.1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.al-score .als-totals [data-market-mean] { color: #fff; }
+.al-score .als-controls label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  color: #f7fcff;
+  font-weight: 600;
+}
+.al-score .als-controls strong { font-size: 1.25rem; }
+.al-score .als-controls input {
+  width: 100%;
+  min-height: 44px;
+  margin: .2rem 0;
+  display: block;
+  cursor: pointer;
+  accent-color: var(--als-mint);
+  color: #fff;
+  color-scheme: dark;
+}
+.al-score .als-presets {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+.al-score .als-presets button {
+  min-height: 44px;
+  padding: .4rem clamp(.5rem, 2.8cqi, 1.2rem);
+  border: 1px solid #92b9c3;
+  border-radius: 10px;
+  color: #f2ffff;
+  background: transparent;
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.al-score .als-presets button:hover { background: #215764; border-color: var(--als-mint); }
+.al-score .als-presets button[data-score-reset] { margin-left: auto; color: var(--als-mint); }
+.al-score .als-board .als-formula { margin: 1rem 0 .45rem; color: #fff; font-weight: 600; }
+.al-score .als-board #als-tip { margin-bottom: 0; font-size: .94rem; }
+.al-score .als-fold {
+  margin: .9rem 0 1.3rem;
+  padding: 0 clamp(.75rem, 2.8cqi, 1.3rem);
+  color: var(--als-ink);
+  background: #f4fbfa;
+  border: 1px solid var(--als-line);
+  border-radius: 12px;
+}
+.al-score .als-fold p { color: var(--als-ink); font-size: .95rem; margin: .55rem 0 1.15rem; }
+.al-score .als-fold :is(a, strong) { color: var(--als-sea); }
+.al-score .als-fold summary {
+  cursor: pointer;
+  color: var(--als-sea);
+  padding-block: .8rem;
+  min-height: 44px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.al-score .als-fold summary:hover { color: #003f3a; }
+.al-score .als-fold .als-row { margin: 0; padding: 0; border: 0; border-top: 1px solid var(--als-line); border-radius: 0; background: transparent; }
+.al-score .als-head,
+.al-score .als-row summary {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2.3fr .9fr 1.1fr 1.2fr 1.2fr 1rem;
+  gap: .5rem;
+  font-size: .93rem;
+  font-weight: 500;
+  text-align: right;
+  color: var(--als-ink);
+  list-style: none;
+}
+.al-score .als-head { color: #445f6a; font-size: .85rem; margin: .8rem 0 .45rem; }
+.al-score .als-head span:first-child,
+.al-score .als-place { text-align: left; }
+.al-score .als-place strong { color: var(--als-ink); margin-left: .6rem; }
+.al-score .als-verdict { color: var(--als-sea); }
+.al-score .als-row[data-result="0"] .als-verdict { color: #a03d17; font-weight: bold; }
+.al-score .als-row summary::-webkit-details-marker { display: none; }
+.al-score .als-row summary::after {
+  content: '';
+  justify-self: center;
+  width: .48rem;
+  height: .48rem;
+  border: solid var(--als-sea);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.al-score .als-row[open] summary::after { transform: rotate(225deg); }
+.al-score .als-row summary:hover { background: #e2f4ef; }
+.al-score .als-work {
+  padding: .65rem .85rem;
+  background: #e0f2ed;
+  color: var(--als-ink);
+  border-left: 3px solid var(--als-sea);
+  font-size: .92rem;
+  margin-bottom: .7rem;
+}
+.al-score .als-label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+@container al-score (max-width: 37rem) {
+  .al-score .als-head { display: none; }
+  .al-score .als-row summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 1rem;
+    gap: .5rem .25rem;
+    font-size: .92rem;
+    text-align: left;
+  }
+  .al-score .als-place { grid-column: 1 / 3; }
+  .al-score .als-row summary::after { grid-column: 4; grid-row: 1; }
+  .al-score .als-label {
+    display: block;
+    position: static;
+    clip-path: none;
+    width: auto;
+    height: auto;
+    font-size: .83rem;
+    color: #455e67;
+  }
+}
+@container al-score (max-width: 22rem) {
+  .al-score .als-totals { font-size: .85rem; }
+  .al-score .als-presets { gap: .35rem; }
+  .al-score .als-presets button { padding-inline: .4rem; font-size: .85rem; }
+}

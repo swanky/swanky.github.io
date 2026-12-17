@@ -1,0 +1,44 @@
+<details>
+  <summary>同一趟採買，背後有幾筆錢？</summary>
+  <p>換到工作室這一邊看。假設你付了訂金，攝影師的 AI 助理又替這場外拍買了一份日照資料、做了八張構圖示意圖。從付訂金這一刻算起，每次都單獨付費，誰的帳上多了幾筆？</p>
+  <ul>
+    <li><strong>你付一筆。</strong>收款人是工作室。你只同意付這次外拍的訂金。</li>
+    <li><strong>工作室付九筆。</strong>資料商收一筆，生圖服務商收八筆。這九筆用工作室自己的預算。換個收費方式，八張圖合併請款，工作室就只付兩筆，你的訂金一樣。</li>
+  </ul>
+  <p>拿張紙畫三欄，逐筆填「誰同意、從哪裡扣、誰收款」。光看見綁了信用卡，連第二欄都可能填錯。</p>
+  <ul>
+    <li><a href="https://openai.com/index/introducing-chatgpt-wallet/">ChatGPT Wallet 發表時的流程</a>要求使用者逐筆確認品項、總額和卡片，再用臉部辨識等方式核准。初期對象是美國境內年滿 18 歲、持合格美國發行卡片的 Pro 訂戶。</li>
+    <li><a href="https://app.visacli.sh/docs/your-visa-card">Visa CLI 的錢包範例</a>用合格的美國 Visa 卡驗證帳號持有人，綁卡時不扣款。助理付款時，動用的是錢包裡的穩定幣 OUSD。</li>
+  </ul>
+  <h3>工作室要按九次確認嗎？</h3>
+  <p>得看工具支援哪種授權。Google 發表的<a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol">代理付款協定（AP2）</a>示範了兩種做法。人在場時，看到購物車才簽名。人不在時，可以事先簽下價格、時間等條件。假設只准這家服務商在週五前做八張，第九張再便宜也得停。這種限制還得有付款工具逐筆把關。</p>
+  <p>讀規格時，可以把同一張示意圖的採買拆成兩個問題。</p>
+  <ol>
+    <li><strong>怎麼下單？</strong><a href="https://openai.com/index/buy-it-in-chatgpt/">代理商務協定（ACP）</a>讓助理和商家合作完成購買。<a href="https://developers.googleblog.com/en/under-the-hood-universal-commerce-protocol-ucp/">通用商務協定（UCP）</a>還讓助理查出商家支援哪些功能和付法。</li>
+    <li><strong>程式怎麼按次付費？</strong><a href="https://docs.x402.org/introduction">x402</a> 和<a href="https://docs.stripe.com/payments/machine/mpp">機器付款協定（MPP）</a>都能用網站回覆的 402 代碼告知收費條件。光看見 402，還不知道是哪套規格。以 Stripe 的 MPP 為例，依商家資格與設定，可以走卡片或穩定幣。</li>
+  </ol>
+</details>
+
+<details>
+  <summary>錢扣了，照片沒拿到，該找誰？</summary>
+  <p><strong>先拿訂單編號找工作室。</strong>對照約定的交件日、張數和交件方式，留下付款紀錄與對話。如果已過交件日，請工作室說明補交或退款安排。接下來要看這筆訂金怎麼付。</p>
+  <ul>
+    <li><strong>刷卡。</strong><a href="https://www.canada.ca/en/financial-consumer-agency/services/merchants/overview-card-payment.html">加拿大金融消費者管理局的刷卡流程</a>把發卡銀行核准和後續撥款分開。商家的收款業者還要透過卡片網路向發卡銀行請款。若商家未交件又無法解決，可儘早向發卡銀行詢問爭議款期限與所需證明。<a href="https://www.visa.co.uk/chargeback.html">Visa 英國的說明</a>也提醒，申請後仍可能追不回款項，實際條件請查自己的銀行。</li>
+    <li><strong>直接轉 USDC 到工作室錢包。</strong>依<a href="https://www.circle.com/legal/usdc-terms">發行商 Circle 的條款</a>，原轉帳無法撤回。若雙方約定退費，要由有權動用款項的人另外轉回。對帳時再核對那筆退款紀錄。</li>
+    <li><strong>透過收款平台付穩定幣。</strong>以<a href="https://docs.stripe.com/payments/machine">Stripe 的機器付款服務</a>為例，商家收到的是以法定貨幣結算的帳戶餘額，能從後台辦退款。這跟直接匯進店家錢包的處理方式不同。</li>
+  </ul>
+  <p>假設你另外買了電子相簿。服務商若啟用<a href="https://docs.x402.org/extensions/offer-receipt">x402 的簽章收據功能</a>，你能從收據核對相簿網址、付款錢包、使用的網路和開立時間。至於全家人都看鏡頭的那一張有沒有放進去，打開相簿才知道。</p>
+  <p>再試一題。工作室另送一枚代表照片的非同質化代幣（NFT），你能拿照片刊登廣告嗎？用<a href="https://eips.ethereum.org/EIPS/eip-721">代幣標準 ERC-721 的查詢功能</a>能查哪個地址持有那枚代幣。要確認照片能不能商用，還得翻出授權約定。<a href="https://www.copyright.gov/policy/nft-study/Joint-USPTO-USCO-Report-on-NFTs-and-Intellectual-Property.pdf#page=16">美國著作權局與專利商標局的聯合研究</a>也把代幣持有與作品權利分開討論。</p>
+</details>
+
+<details>
+  <summary>十筆付款，能算成 AI 帶來十張新訂單嗎？</summary>
+  <p>回頭看示意圖逐張付費的例子。工作室只接到一張訂單，光是準備工作就付了九次錢。下次看到「AI 交易暴增」，先圈出報告在數什麼。</p>
+  <ol>
+    <li><strong>數付款，還是算金額？</strong><a href="https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain">TRM Labs 在 2026 年 9 月的分析</a>追蹤了 2025 年 5 月以來，Base、Solana 和 Polygon 三條鏈上已知的 x402 代結算服務。共約 1 億 9,890 萬筆結算，合計約 5,270 萬美元。</li>
+    <li><strong>哪些像是 AI 在買？</strong>研究團隊排除自己付給自己、付款人過度集中、買家太少等情形，剩下約 2,562 萬美元。用寬、嚴兩套條件估計，當中約 0.6% 到 7.5% 的<strong>金額</strong>像是 AI 代理支付。兩套都看付款價格有沒有變化。要是攝影師的助理每次都買同價的圖，就可能被當成定時執行的程式，漏算了。</li>
+    <li><strong>AI 推薦，還是 AI 下單？</strong><a href="https://www.triplewhale.com/bfcm-2026">Triple Whale 的 2026 年黑色星期五至網路星期一報告</a>分列兩個數字。由 AI 介紹來的顧客下了 94,553 筆訂單，歸為 AI 代理下單的有 5,708 筆。報告沒有交代兩組是否重疊，不能直接相除當作轉換率。</li>
+  </ol>
+  <p>在台灣，<a href="https://www.mastercard.com/news/ap/zh-tw/新聞中心/新聞稿/zh-tw/2026/mar/萬事達卡攜手星展銀行-台灣-完成第一筆代理式ai支付交易/">萬事達卡與星展銀行在 2026 年 3 月公布的案例</a>是消費者選定機場接送方案，再由 AI 用綁定的卡片完成預訂與付款。這能證明那一筆做到了。要知道你的卡能不能拿來訂外拍，還得查銀行和工作室支援哪些服務。</p>
+  <p>延伸閱讀｜<a href="{{ '/education/crypto/wiki/agent-payment-volume/' | relative_url }}">怎麼核對付款數字</a>、<a href="{{ '/education/crypto/wiki/agent-payment-timeline/' | relative_url }}">從規格發表到實際開放</a>。本組資料查核於 2026 年 12 月 17 日。</p>
+</details>

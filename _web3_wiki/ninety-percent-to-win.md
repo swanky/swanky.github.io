@@ -45,3 +45,5 @@ illus:
 還有一件事容易漏掉。截圖上的數字如果來自[預測市場]({{ '/education/crypto/wiki/prediction-platforms/' | relative_url }})，那是買賣的人出的價，沒有人去問過每一位選民。讀之前先把圖上的題目補回來：它問的是「會不會贏」，還是「拿了幾票」？
 
 在台灣，選舉行情是拿來看的，不拿財物下注，貼出去或引述前也要看[選舉資料的發布規定]({{ '/education/crypto/wiki/taiwan-legal-boundary/' | relative_url }})。
+
+[用同一份名單，重算 22 個縣市的預測分數]({{ '/education/crypto/learn/agent-payments-and-prediction/' | relative_url }}#score)

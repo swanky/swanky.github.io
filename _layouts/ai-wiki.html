@@ -1,0 +1,59 @@
+---
+layout: home
+---
+{% assign entry = site.data.ai_wiki_terms | where: 'id', page.term_id | first %}
+{% assign tasks = site.data.prompt_tasks | concat: site.data.prompt_classics %}
+{% assign practice = tasks | where: 'id', page.task | first %}
+{% assign hub = '/education/ai/wiki/' | relative_url %}
+<link rel="stylesheet" href="{{ '/assets/css/ai-wiki.css' | relative_url }}?v=20261217-1">
+<main id="main" class="education-page aiw">
+  <article>
+    <header class="aiw-banner">
+      <div class="edu-container">
+        <nav aria-label="目前位置" class="aiw-trail">
+          <a href="{{ '/education/ai/' | relative_url }}">AI 學習分享</a><span aria-hidden="true">／</span><a href="{{ hub }}">AI 知識庫</a>
+        </nav>
+        <div class="aiw-tag">{{ page.topic }}　／　問題 {{ page.order | prepend: '0' | slice: -2, 2 }}</div>
+        <h1>{{ page.title }}</h1>
+        <p class="aiw-lead">{{ page.description }}</p>
+      </div>
+    </header>
+    <div class="edu-container aiw-reader">
+      <div>
+        <section>
+          <h2>先做這三步</h2>
+          <ol class="aiw-steps">
+            {% for step in page.steps %}<li>{{ step }}</li>{% endfor %}
+          </ol>
+        </section>
+        <section class="aiw-exception">
+          <h2>換個情況想想</h2>
+          <p>{{ page.counter }}</p>
+        </section>
+        <section class="aiw-drill">
+          <h2>換你試一次</h2>
+          <p>{{ page.exercise }}</p>
+          <details>
+            <summary>對照參考答案</summary>
+            <p>{{ page.answer }}</p>
+          </details>
+        </section>
+        <section id="source">
+          <h2>為什麼這樣判斷？</h2>
+          <p>{{ page.mechanism }}</p>
+          <a class="aiw-ref" href="{{ page.source_url }}">{{ page.source_label }}（英文）<span aria-hidden="true"> ↗</span></a>
+          <p class="aiw-note">官方資料查核於 <time datetime="{{ page.verified | date: '%F' }}">{{ page.verified | date: '%Y 年 %m 月 %d 日' }}</time>。步驟與練習為本站建議。</p>
+        </section>
+      </div>
+      <aside aria-label="延伸學習">
+        <h2>回到原文</h2>
+        {% for resource in page.resources %}<a class="aiw-line" href="{{ resource.url | relative_url }}">{{ resource.label }}</a>{% endfor %}
+        <a class="aiw-line" href="{{ hub }}#{{ entry.id }}">名詞解釋　{{ entry.term }}</a>
+        <h2>帶一句提示詞回去</h2>
+        {% if page.instruction %}<p class="aiw-prompt">{{ page.instruction }}</p>{% endif %}
+        <a class="aiw-pick" href="{{ '/education/ai/prompt-cheatsheet/' | relative_url }}#pick={{ page.task }}">{{ practice.title }} <span aria-hidden="true">↗</span></a>
+        <a class="aiw-back" href="{{ hub }}">← 查別的問題或名詞</a>
+      </aside>
+    </div>
+  </article>
+</main>

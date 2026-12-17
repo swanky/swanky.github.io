@@ -1,0 +1,105 @@
+---
+layout: home
+title: AI 可以付這筆錢嗎？下雨了，誰說該退？
+seo_title: AI 代理付款與預測市場｜一張訂單的六次決定
+description: 從一張週六外拍訂單練習 AI 付款與預測市場。改授權、查收款人，重算台灣 22 縣市的預測分數，再用同一場雨比較兩份退款約定。六幕免費實作，不用錢包。
+permalink: /education/crypto/learn/agent-payments-and-prediction/
+nav_active: education
+course_name: AI 代理付款與預測市場，一張訂單的六次決定
+course_free: true
+course_workload: PT30M
+verified: 2026-12-17
+aliases: [Web3 Meetup, AI 付款, AI 代理付款與預測市場, AI Agent 支付, x402, 布萊爾分數, 外拍訂金, 代理付款, 預測市場, AI 助理付款]
+cover_image: /assets/img/linkedin/agent-nfts-identity-wallet-binding.jpg
+breadcrumbs:
+  - { name: 首頁, url: / }
+  - { name: 教育訓練, url: /education/ }
+  - { name: Web3 學習分享, url: /education/crypto/ }
+  - { name: AI 付款與預測市場, url: /education/crypto/learn/agent-payments-and-prediction/ }
+---
+{% assign acts = site.data.agent_lab %}
+<link rel="stylesheet" href="{{ '/assets/css/agent-lab.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/agent-lab-score.css' | relative_url }}">
+<main id="main" class="al">
+  <div class="al-wrap">
+    <div class="al-top"><a href="{{ '/education/crypto/' | relative_url }}#self-study">← Web3 學習分享</a> <span>免費自學 · 給第一次接觸的人 · 約 30 分鐘</span></div>
+    <header class="al-hero">
+      <div>
+        <p class="al-kicker">AI 代理付款 × 預測市場</p>
+        <h1>AI 可以付這筆錢嗎？<br>下雨了，誰說該退？</h1>
+        <p>你只說「問問週六能不能拍」。助理卻帶回一張訂金單。從這裡開始，替一張全家福訂單做六次決定。</p>
+        <div class="al-routes"><a href="#permission">先看錢付給誰 ↓</a><a href="#event">從八成會下雨開始 ↓</a></div>
+      </div>
+      <figure><img src="{{ '/assets/img/web3-wiki/path-can-ai-spend-my-money-768.webp' | relative_url }}" alt="AI 生成插畫，機器人拿著卡片走向結帳口，史旺姬握著控制旋鈕。" width="768" height="512" fetchpriority="high"><figcaption>AI 生成插畫</figcaption></figure>
+    </header>
+    <p class="al-note">訂單、金額、八成預報和退款條件都是練習。只讀歷史資料，不連錢包、不轉帳、不下注。</p>
+    <div class="al-book">
+      <nav class="al-map" aria-label="一張訂單的六次決定">
+        <strong>一張訂單，六次決定</strong>
+        {% for act in acts %}<a href="#{{ act.id }}"><span>0{{ forloop.index }}</span>{{ act.short }}</a>{% endfor %}
+        <a href="#takeaway">我的三問卡</a>
+        <div data-progress hidden><output id="al-progress" aria-live="polite"></output><button type="button" id="al-reset">重新練習</button></div>
+      </nav>
+      <div class="al-content">
+        <noscript><p>這裡顯示全六幕。先想好答案，再展開每題的解說。動手調整數字需要開啟 JavaScript。</p></noscript>
+        {% for act in acts %}
+        {% assign next = acts[forloop.index] %}
+        <section class="al-scene" id="{{ act.id }}" aria-labelledby="title-{{ act.id }}" tabindex="-1">
+          <p class="al-kicker">第 {{ forloop.index }} 幕　{% if forloop.index < 4 %}付款與授權{% else %}預測與判定{% endif %}</p>
+          <h2 id="title-{{ act.id }}">{{ act.title }}</h2>
+          <p class="al-story">{{ act.lead }}</p>
+          <div class="al-choice" data-answer="{{ act.answer }}">
+            <h3>{{ act.question }}</h3>
+            {% for opt in act.options %}
+            <button type="button" data-option="{{ forloop.index0 }}" hidden>{{ opt[0] }}</button>
+            {% endfor %}
+            <p class="al-feedback" role="status"></p>
+            <details class="al-explain">
+              <summary>看每個選項的理由</summary>
+              {% for opt in act.options %}<p><strong>{% if forloop.index0 == act.answer %}建議選「{{ opt[0] }}」{% else %}「{{ opt[0] }}」{% endif %}</strong><br><span>{{ opt[1] }}</span></p>{% endfor %}
+            </details>
+          </div>
+          {% include agent-lab-cases.html %}
+          <aside class="al-rule"><strong>這一幕帶走一句</strong><p>{{ act.rule }}</p></aside>
+          <div class="al-reading"><strong>查觀念</strong>{% for ref in act.read %}<a href="{{ '/education/crypto/wiki/' | append: ref[0] | append: '/' | relative_url }}">{{ ref[1] }}</a>{% endfor %}</div>
+          <div class="al-bottom"><a href="#{{ act.id }}">這一幕的連結</a><a class="al-next" href="#{{ next.id | default: 'takeaway' }}">{% if next %}下一幕，{{ next.short }}{% else %}整理我的三問卡{% endif %} →</a></div>
+        </section>
+        {% endfor %}
+        <section class="al-scene" id="takeaway" aria-labelledby="title-takeaway" tabindex="-1">
+          <p class="al-kicker">帶回工作現場</p><h2 id="title-takeaway">下一次有人催你「先付再說」</h2>
+          <div class="al-ticket" id="al-card">
+            <h3>付款前，先問這三句</h3>
+            <ol>
+              <li><strong>我准了什麼？</strong>查詢、訂金還是尾款？每筆多少，總共多少，授權到幾點？</li>
+              <li><strong>錢給了誰？</strong>三個帳號都一樣，哪一個是直接跟店家確認的？如果是代收，包含這張單嗎？</li>
+              <li><strong>有爭議看哪份紀錄？</strong>先找訂單和交易編號，再對退款條款。誰能判定、誰能退款、何時回覆？</li>
+            </ol>
+          </div>
+          <button class="al-btn" type="button" data-copy hidden>複製三問卡</button>
+          <span data-copied role="status"></span>
+          <div id="al-record" hidden><h3>這次的決定</h3><ol></ol><p>只在這個分頁暫記最後一次選擇，分享網址不會附上答案。</p></div>
+          <h3>換你訂活動場地</h3>
+          <p>主辦人只准查空檔。場地方說今晚前匯款才保留，傳來一張代收帳戶截圖。昨天另一位同事付過款，收據上沒有活動編號。你先查哪一件事？</p>
+          <details class="al-fold"><summary>看一種可以直接回給主辦人的說法</summary>
+            <p>「我先停在查檔期。請你和昨天付款的同事確認是不是同一場活動，再用合約上的電話向場地方核對入帳、訂位和代收範圍。需要我代查的話，請先確認能提供哪些資料。若昨天已付清這張單，就不重付。若還缺款，等你看過差額、期限和退款條件再決定。」</p>
+            <p>收到「明天下雨機率八成」時，再追問一句，活動是看哪一站的日報，還是看場地方的停辦通知？</p>
+          </details>
+          <h3>把五個問題留給設計服務的人</h3>
+          <dl class="al-ledger">
+            <dt>誰記帳？</dt><dd>付款方與收款方各留訂單和交易編號。鏈上轉帳可以查到，店家日曆另查。</dd>
+            <dt>誰能改？</dt><dd>把更正交易和改報價分開記。新報價不會改寫已結算的舊款。</dd>
+            <dt>誰能退？</dt><dd>畫出商家、收款服務和發卡機構各自能做的事，先定出逾時的聯絡窗口。</dd>
+            <dt>誰能證明身分？</dt><dd>認出某個助理之後，還要驗這一筆的用途、金額與有效期。</dd>
+            <dt>誰能判定？</dt><dd>事前寫下資料來源、版本和異議期限。保留原預測，別拿事後才看到的新聞改答案。</dd>
+          </dl>
+          <p>團隊也能試做無獎品、無押金的預測。先寫「週五 18 時前，會收到至少十份完整報名嗎？」記下每個人的機率，約好依哪份報名表、如何剔除重複。到期後用第五幕的方法算分，和固定報上次達標比例的做法比較。</p>
+          <div class="al-reading"><a href="{{ '/education/crypto/wiki/web2-web3-five-questions/' | relative_url }}">比較傳統服務和鏈上服務</a><a href="{{ '/education/ai/wiki/stop-actions/' | relative_url }}">AI 做到哪一步要停？</a></div>
+          <div class="al-bottom"><a href="#permission">回第一幕</a><a class="al-next" href="{{ '/education/crypto/wiki/' | relative_url }}">查 Web3 知識庫 →</a></div>
+        </section>
+      </div>
+    </div>
+    <p class="al-note">2026 年 12 月 17 日查核。各幕附原始資料與延伸閱讀。練習中的處理時限由假想工作室自訂，實際交易要看適用的契約與規定。</p>
+  </div>
+</main>
+<script type="module" src="{{ '/assets/js/agent-lab.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/agent-lab-score.js' | relative_url }}"></script>

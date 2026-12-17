@@ -45,3 +45,5 @@ illus:
 第二個是以為付錯了都能退。能不能退、找誰退，要看錢是怎麼付的。刷卡有發卡銀行可以受理爭議，直接轉出去的款項要靠收款人自己轉回來。
 
 照下面四步讀，先看助理能做到哪一步，再看付錢前後各有什麼把關。
+
+[動手試一次，連查三次檔期，哪筆得停？]({{ '/education/crypto/learn/agent-payments-and-prediction/' | relative_url }}#permission)

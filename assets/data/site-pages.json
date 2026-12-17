@@ -35,6 +35,21 @@ sitemap: false
         {%- assign label = work.title -%}
       {%- endif -%}
     {%- endif -%}
-    ,[{{ item.url | relative_url | jsonify }},{{ label | jsonify }}]
+    {%- if item.wiki_id == 'token' -%}
+      {%- assign label = "代幣（Web3 Token）｜Web3 知識庫" -%}
+    {%- endif -%}
+    ,[{{ item.url | relative_url | jsonify }},{{ label | jsonify }}
+      {%- if item.wiki_id == 'token' -%},["代幣","Token","Web3 Token","Web3 代幣","通證"]
+      {%- elsif item.aliases -%},{{ item.aliases | jsonify }}{% endif -%}]
+  {%- endfor -%}
+  {%- for word in site.data.ai_wiki_terms -%}
+    {%- capture label -%}{{ word.term }}{% if word.id == 'token' %}（AI 用量）{% endif %}｜AI 知識庫{%- endcapture -%}
+    ,[{{ '/education/ai/wiki/' | relative_url | append: '#' | append: word.id | jsonify }},{{ label | jsonify }},[{{ word.term | jsonify }}
+      {%- for term in word.aliases -%}
+        {%- if word.id == 'token' -%}
+          {%- if term == 'Web3 Token' or term == '代幣' -%}{%- continue -%}{%- endif -%}
+        {%- endif -%}
+        ,{{ term | jsonify }}
+      {%- endfor -%}]]
   {%- endfor -%}
 ]

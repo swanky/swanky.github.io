@@ -1,0 +1,98 @@
+---
+layout: home
+title: AI 知識庫
+description: 聊久了 AI 忘記前面的話、追問三次還是不對、Skill 沒被用上？用關鍵字查處理步驟、反例和練習，也能查 AI 名詞，回到教材核對原文。
+permalink: /education/ai/wiki/
+aliases: [AI 小辭典, AI 字典, AI 常見問題, 人工智慧名詞, AI 問答]
+nav_active: education
+verified: 2026-12-17
+breadcrumbs:
+  - { name: 首頁, url: / }
+  - { name: AI 學習分享, url: /education/ai/ }
+  - { name: AI 知識庫, url: /education/ai/wiki/ }
+---
+{% assign questions = site.pages | where: 'layout', 'ai-wiki' | sort: 'order' %}
+{% assign terms = site.data.ai_wiki_terms %}
+<link rel="stylesheet" href="{{ '/assets/css/ai-wiki.css' | relative_url }}?v=20261217-1">
+<main id="main" class="education-page aiw">
+  <header class="aiw-banner">
+    <div class="edu-container">
+      <nav aria-label="目前位置" class="aiw-trail">
+        <a href="{{ '/education/ai/' | relative_url }}">AI 學習分享</a><span aria-hidden="true">／</span><span>AI 知識庫</span>
+      </nav>
+      <div class="aiw-intro">
+        <div>
+          <h1>AI 知識庫</h1>
+          <p>查一句卡住的問題，或一個剛聽到的名詞。</p>
+        </div>
+        <div class="aiw-find" role="search" hidden>
+          <label for="aiw-query" class="visually-hidden">搜尋問題或名詞</label>
+          <div class="aiw-field">
+            <input id="aiw-query" type="search" placeholder="試試「忘了前面」或「Token」" autocomplete="off" maxlength="100" enterkeyhint="search" aria-controls="aiw-results">
+            <button type="button" data-reset>清除</button>
+          </div>
+          <div class="aiw-quick">
+            <span>試著查</span>
+            {% assign examples = '交接,週報,Token,權限' | split: ',' %}
+            {% for example in examples %}<button type="button" data-find="{{ example }}">{{ example }}</button>{% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="edu-container">
+    <div class="aiw-toolbar">
+      <nav aria-label="知識庫索引">
+        <a href="#questions">問題 <span data-question-total>{{ questions.size }}</span></a>
+        <a href="#terms">名詞 <span data-term-total>{{ terms.size }}</span></a>
+      </nav>
+      <a href="{{ '/education/ai/prompt-cheatsheet/' | relative_url }}">台灣版提示詞小抄 ↗</a>
+    </div>
+    <p class="visually-hidden" role="status" aria-live="polite" data-status></p>
+    <div id="aiw-results">
+      <div class="aiw-empty" hidden>
+        <h2>這裡找不到相符的內容</h2>
+        <p>試著縮短關鍵字，像「忘記」或「會議」。</p>
+        <button class="aiw-pick" type="button" data-reset>清除搜尋，回到完整清單</button>
+      </div>
+      <section id="questions">
+        <h2>你碰到哪個問題？</h2>
+        <div class="aiw-grid">
+          {% for q in questions %}
+          <a class="aiw-question" href="{{ q.url | relative_url }}" data-name="{{ q.title | escape }}" data-aliases="{{ q.aliases | join: '|' | escape }}" data-topic="{{ q.topic }}" data-text="{{ q.description | escape }}">
+            <span class="aiw-number">{{ q.order | prepend: '0' | slice: -2, 2 }}</span>
+            <span><small>{{ q.topic }}</small>{{ q.title }}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+      <section id="terms">
+        <h2>AI 名詞速查</h2>
+        <p class="aiw-note">整理自 AI 自學教材。點詞名取得固定網址，點「讀原文」看完整例子。</p>
+        <div class="aiw-grid">
+          {% for item in terms %}
+          {% assign g = site.data.ai_learn.glossary | where: 'term', item.term | first %}
+          {% assign lesson = '/education/ai/learn/' | append: g.module | append: '/' | append: g.chapter | append: '/' %}
+          <article class="aiw-term" id="{{ item.id }}" data-name="{{ item.term | escape }}" data-aliases="{{ item.aliases | join: '|' | escape }}">
+            <h3><a href="#{{ item.id }}">{{ item.term }} <span aria-hidden="true">#</span></a></h3>
+            <p data-definition>{{ item.summary | default: g.text }}</p>
+            <div>
+              <a href="{{ lesson | relative_url }}#{{ item.anchor }}" aria-label="讀原文，{{ item.term }}">讀原文 →</a>
+              {% assign match = questions | where: 'term_id', item.id | first %}
+              {% if match %}<a href="{{ match.url | relative_url }}" aria-label="看練習，{{ match.title }}">看練習 →</a>{% endif %}
+              {% if item.id == 'token' %}<a href="{{ '/education/crypto/wiki/token/' | relative_url }}">查 Web3 代幣 →</a>{% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+    <footer class="aiw-foot">
+      <a href="{{ '/education/ai/' | relative_url }}#self-study">從自學教材開始</a>
+      <a href="{{ '/technical/ai-video/glossary/' | relative_url }}">另查 AI 影片製作名詞</a>
+      <span>查核日 <time datetime="{{ page.verified | date: '%F' }}">{{ page.verified | date: '%F' }}</time></span>
+    </footer>
+  </div>
+</main>
+<script type="module" src="{{ '/assets/js/ai-wiki.js' | relative_url }}?v=20261217-1"></script>
