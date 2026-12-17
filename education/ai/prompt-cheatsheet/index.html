@@ -1,8 +1,8 @@
 ---
 layout: home
 title: 台灣版提示詞小抄
-seo_title: 台灣版提示詞小抄｜按任務、模型和思考用量挑一句
-description: 從改台灣口吻、整理會議到查證資料，按任務挑提示詞，依模型和思考用量調整，試填範例、一鍵複製或收藏。
+seo_title: 台灣版提示詞小抄｜按角色、任務和模型版本挑一句
+description: 從萬用提示詞到會議分工、改稿和查證，依角色或任務找小抄，按模型版本換寫法，試填、收藏、一鍵複製。
 keywords: 提示詞,台灣版提示詞小抄,Prompt,ChatGPT,Claude,Gemini,思考用量,effort,台灣用語
 permalink: /education/ai/prompt-cheatsheet/
 nav_active: education
@@ -20,28 +20,28 @@ breadcrumbs:
 {% assign column = site.posts | where_exp: "p", "p.url contains 'ai-prompt-intj'" | first %}
 {% assign originals = column.content | split: '<section class="ip-prompt">' %}
 {% assign tasks = site.data.prompt_classics | concat: site.data.prompt_tasks %}
-<link rel="stylesheet" href="{{ '/assets/css/prompt-cheatsheet.css' | relative_url }}?v=20261217a">
+<link rel="stylesheet" href="{{ '/assets/css/prompt-cheatsheet.css' | relative_url }}?v=20261217b">
 <main id="main" class="education-page pc">
   <div class="pc-wrap">
     <header class="pc-hero">
-      <div>
-        <div class="pc-kicker"><a href="{{ '/education/ai/' | relative_url }}">AI 學習分享</a><span>／</span>隨手用工具</div>
-        <h1>台灣版<span>提示詞小抄</span></h1>
-        <p>下次想跟 AI 說「再好一點」，挑一句接在任務後面。</p>
-      </div>
-      <img src="{{ '/assets/img/ai-learn/prompt-writing/d1-768.webp' | relative_url }}" width="768" height="512" alt="史旺姬和夥伴翻開一本浮出各種創作點子的書。">
+      <h1>台灣版<span>提示詞小抄</span></h1>
+      <div><a href="{{ column.url | relative_url }}#words">讀原專欄</a><a href="#guide">怎麼選？</a></div>
     </header>
+    <nav id="pc-shortcuts" aria-label="常用提示詞" hidden></nav>
 
     <div class="pc-board" id="pc-board" hidden>
       <aside class="pc-picker" aria-label="挑選提示詞">
-        <div class="pc-shelf"><strong>你想做什麼？</strong><span id="pc-count" role="status"></span></div>
+        <div class="pc-shelf"><strong>找小抄</strong><span id="pc-count" role="status"></span></div>
         <label class="pc-search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
           <input type="search" id="pc-search" autocomplete="off" aria-label="搜尋提示詞" placeholder="找「最神」、會議、LINE…">
         </label>
-        <div class="pc-tabs" id="pc-filters" role="group" aria-label="篩選用途">
-          {% assign filters = '全部,收藏,原文,寫作,工作,研究,程式' | split: ',' %}
-          {% for filter in filters %}<button type="button">{{ filter }}</button>{% endfor %}
+        <div class="pc-sort">
+          <label>依角色<select id="pc-role" aria-label="依角色推薦"></select></label>
+          <label>依任務<select id="pc-filter" aria-label="依任務篩選">
+            {% assign filters = '全部,收藏,原文,寫作,工作,研究,程式' | split: ',' %}
+            {% for filter in filters %}<option value="{{ filter }}">{{ filter }}</option>{% endfor %}
+          </select></label>
         </div>
         <button id="pc-menu" type="button" aria-expanded="false" aria-controls="pc-list">展開全部提示詞</button>
         <div id="pc-list" class="pc-list" role="group" aria-label="任務清單"></div>
@@ -55,47 +55,62 @@ breadcrumbs:
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg><span>收藏</span>
           </button>
         </div>
+        <p id="pc-hint"></p>
         <div class="pc-settings">
-          <label>你用的模型
-            <select id="pc-model">
-              <option value="any">不限模型</option>
-              <option value="gpt">GPT-6.2、GPT-5.5</option>
-              <option value="literal">GPT-4.1</option>
-              <option value="claude">Claude Sonnet 5.5</option>
-              <option value="gemini">Gemini 3、4</option>
-            </select>
-          </label>
           <div>
-            <span id="pc-effort-label">思考用量（effort）</span>
+            <span id="pc-model-label">模型與版本</span>
+            <button type="button" id="pc-model" aria-labelledby="pc-model-label pc-model-name" aria-haspopup="dialog" aria-controls="pc-picker">
+              <span id="pc-model-name">不限模型</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <div>
+            <span id="pc-effort-label">提示詞寫法</span>
             <div class="pc-levels" role="group" aria-labelledby="pc-effort-label">
-              <button type="button" data-level="fast">快答</button><button type="button" data-level="auto">一般</button><button type="button" data-level="deep">深思</button>
+              <button type="button" data-level="fast">精簡</button><button type="button" data-level="auto">完整</button><button type="button" data-level="deep">加查核</button>
             </div>
           </div>
         </div>
-        <div class="pc-advice"><b id="pc-rec"></b><span id="pc-advice"></span> <a href="#guide">怎麼選？</a></div>
+        <div class="pc-advice"><b id="pc-rec"></b> <span id="pc-advice"></span> <button type="button" class="pc-link" id="pc-why" aria-controls="pc-detail" aria-expanded="false">版本差在哪？</button></div>
+        <div id="pc-detail" hidden>
+          <p id="pc-note"></p>
+          <div class="pc-alt"><a id="pc-source" href="#guide">官方說明</a><button type="button" class="pc-link" id="pc-alternate"></button></div>
+        </div>
         <div class="pc-note">
-          <div class="pc-note-top"><span id="pc-variant"></span><button id="pc-reset" type="button" class="pc-link" hidden>回到原句</button></div>
-          <div class="pc-text" id="pc-text" tabindex="0"></div>
           <div class="pc-actions">
             <button id="pc-copy" class="pc-primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h1"/></svg><span>複製提示詞</span></button>
             <button type="button" id="pc-share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6M7 11l-2 2a4 4 0 0 0 6 6l2-2m-2-10 2-2a4 4 0 0 1 6 6l-2 2"/></svg>複製連結</button>
+            <button type="button" class="pc-intro" id="pc-intro" aria-label="複製一句介紹和連結">介紹＋連結</button>
           </div>
           <input type="text" id="pc-manual" aria-label="手動複製這個連結" readonly hidden>
+          <div class="pc-text" id="pc-text" tabindex="0"></div>
+          <div class="pc-note-top"><span id="pc-variant"></span><button id="pc-reset" type="button" class="pc-link" hidden>回到原句</button></div>
         </div>
         <div class="pc-feedback" role="status" id="pc-feedback" aria-atomic="true"></div>
         <div class="pc-try">
-          <button type="button" id="pc-example" class="pc-link">試填一個例子</button>
           <button type="button" id="pc-edit" class="pc-link" aria-expanded="false" aria-controls="pc-inputs">加上我的任務</button>
+          <button type="button" id="pc-example" class="pc-link">試填一個例子</button>
         </div>
         <p id="pc-sample" hidden></p>
         <div id="pc-inputs" hidden>
           <label for="pc-brief">你的任務和材料</label>
-          <textarea id="pc-brief" rows="4" autocomplete="off" placeholder="貼一小段原文，或寫下要交給誰、要做什麼。"></textarea>
-          <div><span>上方會合併成一份，可一起複製。</span> <button type="button" class="pc-link" id="pc-clear">清除內容</button></div>
+          <textarea id="pc-brief" rows="4" autocomplete="off" spellcheck="false" placeholder="貼一小段原文，或寫下要交給誰、要做什麼。"></textarea>
+          <div><span>複製整份會包含這裡的內容。</span> <button type="button" class="pc-link" id="pc-clear">清除內容</button></div>
         </div>
-        <p class="pc-privacy">連結只帶小抄、模型和用量。你寫的內容只留在這一頁，這裡不會送給模型。收藏只記在這個瀏覽器。</p>
+        <p class="pc-privacy">連結只帶小抄、模型和寫法。你填的內容只留在本頁，不會交給 AI。收藏、複製紀錄和上次複製的設定只記在這個瀏覽器。<button type="button" id="pc-forget" class="pc-link">清除紀錄</button></p>
       </section>
     </div>
+
+    <dialog id="pc-picker" aria-labelledby="pc-choose">
+      <div class="pc-dhead"><h2 id="pc-choose">選模型與版本</h2><button type="button" id="pc-close" aria-label="關閉模型選單">關閉</button></div>
+      <label class="pc-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <input id="pc-find" type="search" placeholder="找 Opus、Fable、Astra 或 6.2…" aria-label="搜尋模型或版號" autocomplete="off">
+      </label>
+      <p class="pc-caption">「新款」標出各系列現行版本，能選哪些要看方案。往下還有 Gemini、Grok 和 DeepSeek。</p>
+      <div id="pc-versions"></div>
+      <div class="pc-dfoot"><button type="button" id="pc-any">不限模型</button><span>找不到版本就用這個<br>查核於 2026 年 12 月 17 日</span></div>
+    </dialog>
 
     <div id="pc-archive" class="pc-archive">
       <h2>挑一段接在你的任務後面</h2>
@@ -116,25 +131,25 @@ breadcrumbs:
         <p>「週三中午揪同事散步」可以讓 AI 自由發揮。「下雨就取消」要寫進每一版。換了更會推理的模型，也猜不到這條約定。</p>
       </div>
       <div class="pc-read">
-        <details open><summary>快答、一般、深思，差在哪裡？</summary>
-          <p>快答把要求縮成幾句，適合短訊息。一般保留完整交代。深思多加一個能驗收的問題，適合資料核對和方案取捨。這三個按鈕只改要複製的文字。想改模型投入的思考用量，請到你用的服務裡選。沒有這個選項就照常貼上。</p>
-          <p>我會先用同一份材料試兩次。像會議裡「小芸提議借桌子」，兩版有沒有把她寫成負責人？挑能分清提議與承諾的那版。若兩版都對，留短的就好。</p>
+        <details open><summary>第一次來，先複製哪一段？</summary>
+          <p>先選「萬用首選」，把任務貼在前面。例如「替我寫家長群組通知，週五遇雨改在教室，還沒決定要不要帶雨衣」。拿到通知，看看它有沒有擅自寫成「請帶雨衣」。把這件事講對了，再調語氣。</p>
+          <p>想看同行常做的事，從「依角色」挑一種，相關小抄會排在前面。想直接找會議、查證或寫程式，用「依任務」或搜尋。常用的可以收藏。下次直接開小抄時，會回到上次複製的那張。朋友傳來的連結則照連結開啟。</p>
         </details>
-        <details><summary>新模型少寫一點，舊模型多寫一點？</summary>
-          <p>我會看任務要留多少自由。<a href="https://developers.openai.com/cookbook/examples/gpt4-1_prompting_guide/">GPT-4.1 指南</a>提醒它很照字面做，指定分工表的欄位、缺資料怎麼填會有幫助。<a href="https://developers.openai.com/api/docs/guides/latest-model?model=gpt-5.5">GPT-5.5</a> 和 <a href="https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra">GPT-6.2</a> 可以先說要交什麼、怎樣算完成、哪些事留給你決定。要固定格式或有金額上限，一樣要寫明。</p>
-          <p><a href="https://developers.openai.com/api/docs/guides/reasoning-best-practices">OpenAI 的推理建議</a>是先試直接的要求，必要時再加例子。要查帳，就請它交出能重算的算式。<a href="https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-chatgpt-and-codex">GPT-6 的用量說明</a>也提醒，調高用量不保證結果變好，缺的文件還是得補。</p>
+        <details><summary>精簡、完整、加查核，和思考用量有什麼關係？</summary>
+          <p>「精簡」留下短要求，「完整」保留整段要求，「加查核」多附一道檢查。例如小芸只提議借桌子，分工表有沒有把她寫成負責人？同一份材料試兩次，兩版都答對就留短的。</p>
+          <p>小抄只改文字。思考用量（effort）要在你用的服務裡調整。短訊息可先試較低用量，要比對多份資料再調高。不同款的同名等級不能直接換算。操作方式見 <a href="https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt">ChatGPT</a>、<a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">Claude</a> 和 <a href="https://support.google.com/gemini/answer/18648722?co=GENIE.Platform%3DDesktop&amp;hl=en">Gemini</a> 的說明。</p>
         </details>
-        <details><summary>用 Claude 或 Gemini，該怎麼放材料？</summary>
-          <p><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5">Claude Sonnet 5.5</a> 遇到開放式要求，有時會多做一步。只想看點子，可以明說「先給三個題目，等我選完再寫文章」。<a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">Claude 的設定說明</a>把思考模式和用量分開，能調整哪些項目要看模型。提高用量可能花更多時間。</p>
-          <p><a href="https://aistudio.google.com/docs/prompting-strategies">Google 的 Gemini 指南</a>建議重要的共通規則先說，長文件放中間，具體問題留到最後。<a href="https://support.google.com/gemini/answer/18648722?co=GENIE.Platform%3DDesktop&hl=zh-Hant">Gemini 的自動模式</a>可以代選模型與思考程度，手動選項依帳戶與方案而異。</p>
+        <details><summary>同一系列換了版本，提示詞也要重寫嗎？</summary>
+          <p>先保留原來那一份，一次改一個條件。像 <a href="https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra">GPT-6.3 Astra</a> 可以先試著拿掉籠統的排版規定。要把信件交給 <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5">Opus 5.5</a> 整理，先標清楚哪段是信件、哪段是你交代的事。</p>
+          <p>按「模型與版本」選擇，再按「版本差在哪？」看依據。切換版本會保留這張小抄的材料。不同型號可能共用同一種寫法。各家定位可查 <a href="https://developers.openai.com/api/docs/guides/model-selection">OpenAI</a>、<a href="https://platform.claude.com/docs/en/models/overview">Claude</a>、<a href="https://aistudio.google.com/docs/models">Gemini</a>、<a href="https://docs.grok.com/developers/models">Grok</a>、<a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek</a>。其中有些版本只在開發工具裡提供。</p>
         </details>
         <details><summary>想找「最牛逼」那篇的完整小抄？</summary>
-          <p><a href="{{ column.url | relative_url }}#words">原文的二十種說法</a>可以換語氣。這裡收錄原文七段完整提示詞，另寫九段日常情境。要複製原句，選「不限模型」和「一般」，不要加自己的任務。工程範例的時間與測試次數請依專案調整。</p>
-          <p>想把每天都要交代的事做成固定格式，可以接著讀<a href="{{ '/education/ai/learn/prompt-writing/template/' | relative_url }}#template">把工作寫成可重複使用的模板</a>。</p>
+          <p>從「依任務」選「原文」，就能找到<a href="{{ column.url | relative_url }}#words">原專欄</a>的七段提示詞。按「回到原句」可暫時收起你的材料。工程範例的時間與測試次數請依專案調整。</p>
+          <p>想把每天都要交代的事做成固定格式，可以讀<a href="{{ '/education/ai/learn/prompt-writing/template/' | relative_url }}#template">把工作寫成可重複使用的模板</a>。</p>
         </details>
-        <p class="pc-date">官方文件查核於 2026 年 12 月 17 日。各版提示詞和用量搭配是本站的編輯建議，尚未逐款模型對照實測。不同服務的同名等級也不能直接換算。</p>
+        <p class="pc-date">官方文件查核於 2026 年 12 月 17 日。寫法和用量是本站編輯建議，尚未逐款模型對照實測。</p>
       </div>
     </section>
   </div>
 </main>
-<script type="module" src="{{ '/assets/js/prompt-cheatsheet.js' | relative_url }}?v=20261217a"></script>
+<script type="module" src="{{ '/assets/js/prompt-cheatsheet.js' | relative_url }}?v=20261217b"></script>

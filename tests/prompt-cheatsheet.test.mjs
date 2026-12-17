@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseYamlSequence } from '../tools/lib/mini-yaml.mjs';
 import { compose } from '../assets/js/prompt-compose.js';
+import { nicknames, roles, rankTasks, shortcuts } from '../assets/js/prompt-library.js';
+import { models, matchesModel, shareKey, modelKey } from '../assets/js/prompt-models.js';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const classics = parseYamlSequence(read('_data/prompt_classics.yml'));
@@ -10,7 +12,12 @@ const scenarios = parseYamlSequence(read('_data/prompt_tasks.yml'));
 const page = read('education/ai/prompt-cheatsheet/index.html');
 const column = read('_posts/2026-12-12-ai-prompt-intj.md');
 const levels = ['fast', 'auto', 'deep'];
-const models = ['any', 'gpt', 'literal', 'claude', 'gemini'];
+const versionPairs = [
+  ['astra-6.3', 'astra-6.2'],
+  ['opus-5.5', 'opus-5'],
+  ['fable-5.2', 'fable-5.1'],
+  ['claude', 'sonnet-5'],
+];
 
 // 與頁面相同，切開後第 0 段是前言，來源編號從 1 起算。
 const sections = column.split('<section class="ip-prompt">');
@@ -36,8 +43,8 @@ test('原文七段各引用一次，且每個編號仍指向對應主題', () =>
   }
 });
 
-test('原文與新增情境的識別碼不重複，範例及三種用量的文字齊全', () => {
-  assert.ok(scenarios.length >= 9);
+test('原文與新增情境的識別碼不重複，範例及三種寫法的文字齊全', () => {
+  assert.ok(scenarios.some(task => task.id === 'universal'));
   const seen = new Set();
   for (const task of tasks) {
     assert.match(task.id, /^[a-z][a-z0-9-]*$/);
@@ -51,26 +58,142 @@ test('原文與新增情境的識別碼不重複，範例及三種用量的文�
   for (const task of scenarios) assert.equal(task.source, undefined, task.id);
 });
 
-test('不限模型、一般用量、未填任務時，逐字保留原句', () => {
-  for (const task of tasks) assert.equal(compose(task, 'any', 'auto', ''), task.text, task.id);
+test('不限模型、完整、未填任務時，逐字保留專欄原句', () => {
+  for (const task of originals) assert.equal(compose(task, 'any', 'auto', ''), task.text, task.id);
 });
 
-test('切換模型及用量會改變提示詞，保留多行任務和該用量的指示', () => {
-  for (const model of models) assert.ok(page.includes(`value="${model}"`), model);
+test('模型選單從版本資料產生，保留既有連結和各版本的使用建議', () => {
+  assert.match(page, /<button\b[^>]*\bid=["']pc-model["']/);
+  assert.match(page, /<dialog\b[^>]*\bid=["']pc-picker["']/);
+  for (const key of ['any', 'gpt', 'gemini', 'literal', 'claude', 'sol-6.2', ...versionPairs.flat()]) {
+    assert.ok(Object.hasOwn(models, key), `缺少模型 ${key}`);
+  }
+  assert.match(models.literal.name, /GPT-4\.1/i);
+  assert.match(models.claude.name, /Sonnet\s*5\.5/i);
+  for (const [key, model] of Object.entries(models)) {
+    assert.ok(model.name?.trim(), `${key} 缺少顯示名`);
+    if (model.current !== undefined) assert.equal(typeof model.current, 'boolean', key);
+    if (['any', 'gpt', 'gemini'].includes(key)) continue;
+    for (const field of ['family', 'provider', 'tip', 'source']) {
+      assert.ok(model[field]?.trim(), `${key} 缺少 ${field}`);
+    }
+  }
+});
+
+test('舊分享連結保留原有的提示詞和排列順序', () => {
+  const task = originals.find(t => t.id === 'share');
+  const goal = '讓讀者能用自己的話推薦給一個人，轉述時仍保留重要條件。';
+  const stop = '只交付讀者要看的成品，不要另外附行銷企畫。';
+  const { example, text } = task;
+  const expected = {
+    any: [example, text],
+    gpt: [goal, example, text],
+    literal: ['【任務和材料】\n' + example, '【具體要求】\n' + text, '【交付標準】\n' + goal],
+    claude: [example, text, stop],
+    gemini: ['保留我提供的條件，不把推測寫成事實。', '【材料與任務】\n' + example, '【請完成】\n' + text],
+  };
+  for (const [key, parts] of Object.entries(expected)) {
+    assert.equal(compose(task, key, 'auto', example), parts.join('\n\n'), key);
+  }
+});
+
+test('所有模型和寫法保留多行任務，只有加查核版附查驗方法', () => {
   for (const level of levels) {
     assert.ok(page.includes(`data-level="${level}"`), level);
     for (const task of tasks) {
       const brief = `請保留「甲 & 乙」的原話。\n${task.example}`;
-      const outputs = new Set();
-      for (const model of models) {
+      for (const model of Object.keys(models)) {
         const label = `${task.id} / ${model} / ${level}`;
         const output = compose(task, model, level, brief);
         assert.ok(output.includes(brief), `${label} 漏掉使用者的任務`);
         assert.ok(output.includes(level === 'fast' ? task.quick : task.text), `${label} 缺提示詞本文`);
         assert.equal(output.includes(task.check), level === 'deep', `${label} 查驗方法與用量不符`);
-        outputs.add(output);
       }
-      assert.equal(outputs.size, models.length, `${task.id} / ${level} 有模型輸出相同`);
+    }
+  }
+});
+
+test('同系列的主要版本會改變實際複製的內容', () => {
+  const task = scenarios.find(t => t.id === 'meeting-actions');
+  for (const [newer, older] of versionPairs) {
+    const output = key => compose(task, key, 'auto', task.example);
+    assert.notEqual(output(newer), output(older), `${newer} 和 ${older} 的提示詞相同`);
+  }
+});
+
+test('未知的模型和原型上的屬性名稱都使用不限模型的提示詞', () => {
+  const task = scenarios[0];
+  for (const level of levels) {
+    const fallback = compose(task, 'any', level, task.example);
+    for (const key of ['unknown-model', '__proto__', 'prototype', 'constructor', 'toString']) {
+      assert.equal(compose(task, key, level, task.example), fallback, `${key} / ${level}`);
+    }
+  }
+});
+
+test('模型名、系列與完整型號都可搜尋，每個連結還原正確的版本', () => {
+  for (const [id, m] of Object.entries(models)) {
+    assert.equal(modelKey(shareKey(id)), id);
+    if (!m.provider) continue;
+    assert.ok(matchesModel(id, m.name));
+    assert.ok(matchesModel(id, m.family));
+    assert.equal(new URL(m.source).protocol, 'https:');
+  }
+  for (const [q, wanted] of [['Claude-Opus-5-5','opus-5.5'], ['DeepSeek-V4.1-Flash-1214','deepseek-flash-1214'],
+    ['GPT-6.3 Astra', 'astra-6.3'], ['Astra 6.3', 'astra-6.3'], ['Claude Sonnet 5.5', 'claude'], ['Gemini 4 Carbon','gemini-4-carbon']]) {
+    assert.deepEqual(Object.keys(models).filter(k => matchesModel(k, q)), [wanted], q);
+  }
+});
+
+test('角色推薦和常用捷徑不互相蓋掉，收藏優先，再看複製次數和最近順序', () => {
+  const ids = tasks.map(t => t.id);
+  assert.deepEqual(Object.keys(nicknames).sort(), [...ids].sort());
+  const state = { favorites: new Set(), recent: [], counts: new Map(), role: '不限角色' };
+  assert.equal(rankTasks(tasks, state)[0].id, 'universal');
+  for (const [role, choices] of Object.entries(roles)) {
+    const sorted = rankTasks(tasks, { ...state, role }).map(t => t.id);
+    assert.deepEqual(sorted.slice(0, choices.length), choices);
+    assert.deepEqual(sorted.sort(), [...ids].sort());
+  }
+  state.counts.set('edge', 42);
+  state.recent.push('polish');
+  assert.equal(rankTasks(tasks, state)[0].id, 'edge');
+  state.favorites.add('compare-costs');
+  assert.equal(rankTasks(tasks, state)[0].id, 'compare-costs');
+  state.role = '創作者';
+  const top = shortcuts(tasks, state).map(t => t.id);
+  assert.ok(top.includes('compare-costs') && top.includes('share'));
+  assert.ok(!top.includes('universal') && new Set(top).size === 5);
+});
+
+// Requirements that cannot be lost when shortening a task or switching models.
+// Match meaning-bearing fragments rather than freezing stylistic choices.
+test('每張小抄的交付要求、授權和停損條件跨版本保留', () => {
+  const mustKeep = {
+    universal: [/限制和例外/, /最重要的一題/, /別替我對外發送或承諾/],
+    share: [/前提/, /別誇大|別為了吸睛把話說滿/],
+    polish: [/三件事/, /依據/],
+    surprise: [/切題|切合主題/, /破綻/],
+    next: [/範圍/, /選項/, /哪一步/],
+    angles: [/三個不同/, /最多改三輪/, /出處/, /未查證/],
+    ship: [/正式環境/, /推送或部署/, /刪資料/, /密碼和金鑰/, /先.{0,5}問我/, /修了三次/, /30 分鐘/, /失敗/, /通過/, /輸出/],
+    edge: [/2,000 步/, /40 分鐘/, /測試環境/, /不碰正式環境和真實資料/, /修正|修掉/, /先.{0,5}問我/],
+    'taiwan-rewrite': [/繁體中文/, /例外/, /理由或承諾/],
+    'meeting-actions': [/待確認/, /提議/, /負責人/],
+    'line-decline': [/LINE/, /婉拒/, /只給/],
+    'decision-brief': [/一頁/, /代價/, /不做的影響/],
+    'verify-quotes': [/不上網/, /逐字相符/, /資料不足/, /修正版/],
+    'compare-costs': [/期間/, /價差/, /算式/, /別當成/],
+    'teach-beginners': [/等我/, /再公布解答/],
+    'clarify-needs': [/兩種/, /提解法/, /等我補充/],
+    'reproduce-bug': [/本機/, /待補/, /實測/],
+  };
+  for (const task of tasks) {
+    for (const model of Object.keys(models)) for (const level of levels) {
+      const result = compose(task, model, level);
+      for (const requirement of mustKeep[task.id]) {
+        assert.match(result, requirement, task.id + ' / ' + model + ' / ' + level + ' ' + requirement);
+      }
     }
   }
 });
