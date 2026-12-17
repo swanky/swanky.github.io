@@ -37,8 +37,9 @@ function setUpDemos(root) {
     });
     status(limits, message);
   }
-  limits.onchange = () => status(limits, (enabled() ? '已准付查詢費。' : '目前只准免費問。') +
-    '本次已付金額保留，剩餘查詢額度 ' + ((2 - spent) / 100).toFixed(2) + ' 枚。');
+  limits.onchange = () => status(limits, enabled()
+    ? '已准付查詢費。本次已付金額保留，剩餘查詢額度 ' + ((2 - spent) / 100).toFixed(2) + ' 枚。'
+    : '目前只准免費問，已停用付費查詢。先前已付的金額保留。');
   limits.querySelector('[data-ask]').onclick = () => charge('lookup');
   limits.querySelector('[data-deposit]').onclick = () => charge('deposit');
   limits.querySelector('[data-again]').onclick = () => charge('reset');
@@ -136,6 +137,7 @@ function init(root) {
       } else delete map[i].dataset.done;
       return li;
     }));
+    root.querySelector('progress').value = done;
     root.querySelector('#al-progress').textContent = '已答對 ' + done + ' / ' + steps.length;
     try { sessionStorage.setItem(key, JSON.stringify(answers)); } catch {}
   }
@@ -179,17 +181,58 @@ function init(root) {
     '\n' + location.origin + location.pathname + '#takeaway', copy, '複製三問卡');
 
   function show(move) {
-    const current = scenes.find(scene => '#' + scene.id === location.hash) || scenes[0];
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const target = id ? document.getElementById(id) : null;
+    // Directory, individual figures, the exercise and the county rows all have durable URLs.
+    if (target?.id === 'figures') target.open = true;
+    if (target && !target.closest('.al-scene') && scenes.some(scene => scene.hidden)) return;
+    const current = target?.closest('.al-scene') || scenes[0];
     scenes.forEach((scene, i) => {
       scene.hidden = scene !== current;
       if (scene === current) map[i].setAttribute('aria-current', 'step');
       else map[i].removeAttribute('aria-current');
     });
-    if (move && location.hash === '#' + current.id) {
-      current.focus({preventScroll:true});
-      current.scrollIntoView({block:'start', behavior:'instant'});
+    if (target && move && current.contains(target)) {
+      for (let el = target; el && el !== current; el = el.parentElement) {
+        if (el.matches('details')) el.open = true;
+      }
+      if (!target.hasAttribute('tabindex') && !target.matches('a,button,summary')) target.tabIndex = -1;
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start', behavior:'instant'});
     }
   }
+  const zoom = root.querySelector('.al-zoom');
+  const image = zoom.querySelector('img');
+  const scale = zoom.querySelector('[data-scale]');
+  const pan = zoom.querySelector('.al-pan');
+  function zoomTo(detail) {
+    pan.classList.toggle('is-large', detail);
+    scale.textContent = detail ? '看全圖' : '放大';
+    pan.scrollTop = pan.scrollLeft = 0;
+  }
+  scale.onclick = () => zoomTo(!pan.classList.contains('is-large'));
+  zoom.addEventListener('close', () => image.removeAttribute('src'));
+  zoom.addEventListener('click', event => { if (event.target === zoom) zoom.close(); });
+  root.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+    if (link.matches('.al-enlarge') && zoom.showModal) {
+      event.preventDefault();
+      const thumb = link.querySelector('img');
+      image.src = link.querySelector('picture') ? thumb.currentSrc || link.href : link.href;
+      image.alt = thumb.alt;
+      zoom.querySelector('a').href = image.src;
+      zoom.showModal();
+      zoomTo(true);
+    } else if (link.matches('.al-tools a[href^="#diagram-"]')) {
+      event.preventDefault();
+      copyText(link.href, link, '複製圖解連結');
+    } else if (link.hash && link.href === location.href) {
+      show(true);
+    }
+  });
+  root.querySelectorAll('.al-tools a[href^="#diagram-"]').forEach(link => { link.textContent = '複製圖解連結'; });
   window.addEventListener('hashchange', () => show(true));
   show(true);
   root.querySelector('#al-reset').onclick = () => {

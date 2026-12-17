@@ -2,6 +2,8 @@
 {% assign als_n = als_data.size %}
 {% assign als_hits = 0 %}
 {% assign als_sum = 0 %}
+{% assign als_missed_sum = 0 %}
+{% assign als_samples = '' %}
 {% assign als_article = '/technical/taiwan-election-polymarket-scorecard/' | relative_url %}
 {% comment %}算式以萬分之一為單位，平方後累加，最後才換回小數。{% endcomment %}
 {% capture als_rows %}
@@ -18,16 +20,31 @@
     {% assign als_error = row.price | minus: als_actual %}
     {% assign als_loss = als_error | times: als_error %}
     {% assign als_sum = als_sum | plus: als_loss %}
+    {% if als_y == 0 %}{% assign als_missed_sum = als_missed_sum | plus: als_loss %}{% endif %}
     {% assign als_digits = als_loss | plus: 5000 | divided_by: 10000 | prepend: '0000' | slice: -4, 4 %}
+    {% capture als_bars %}
+      <span class="als-bars" aria-hidden="true">
+        <i style="width:{{ als_loss | divided_by: 1000000.0 }}%"></i>
+        <i data-fixed-bar style="width:{{ als_fixed_loss | times: 100 }}%"></i>
+      </span>
+      <span class="als-market"><span class="als-label">市場失分</span>0.{{ als_digits }}</span>
+      <span class="als-fixed"><span class="als-label">固定失分</span><span data-fixed-loss>{{ als_fixed_loss }}</span></span>
+    {% endcapture %}
+    {% if als_y == 0 or row.area == '台北市' %}
+      {% capture als_samples %}{{ als_samples }}
+        <a class="als-sample" data-area="{{ row.area }}" data-result="{{ als_y }}" href="#als-{{ row.area }}">
+          <span>{{ row.area }}</span>{{ als_bars }}
+        </a>
+      {% endcapture %}
+    {% endif %}
     <details class="als-row" data-price="{{ row.price }}" data-result="{{ als_y }}">
       <summary>
         <span class="als-place">{{ row.area }}<strong>{{ row.pick }}</strong></span>
         <span class="als-verdict">{% if als_y == 1 %}命中{% else %}未中{% endif %}</span>
         <span class="als-price"><span class="als-label">原價</span>{{ row.price | divided_by: 100.0 | append: '%' | replace: '.0%', '%' }}</span>
-        <span class="als-market"><span class="als-label">市場失分</span>0.{{ als_digits }}</span>
-        <span class="als-fixed"><span class="als-label">固定失分</span><span data-fixed-loss>{{ als_fixed_loss }}</span></span>
+        {{ als_bars }}
       </summary>
-      <div class="als-work">
+      <div class="als-work" id="als-{{ row.area }}">
         <div>開票第一名是{{ row.winner }}，{{ row.pick }}這題記 {{ als_y }}。</div>
         <div>市場（{{ row.price | divided_by: 10000.0 }} − {{ als_y }}）² ≈ 0.{{ als_digits }}</div>
         <div>固定（<span data-probability>0.80</span> − {{ als_y }}）² ＝ <span data-fixed-loss>{{ als_fixed_loss }}</span></div>
@@ -36,6 +53,7 @@
   {% endfor %}
 {% endcapture %}
 {% assign als_misses = als_n | minus: als_hits %}
+{% assign als_share = als_missed_sum | times: 100.0 | divided_by: als_sum | round: 1 %}
 {% assign als_market_mean = als_sum | divided_by: als_n | plus: 5000 | divided_by: 10000 %}
 {% assign als_fixed_missed = als_misses | times: 6400 %}
 {% assign als_fixed_mean = als_hits | times: 400 | plus: als_fixed_missed | times: 1.0 | divided_by: als_n | round %}
@@ -43,14 +61,38 @@
   <p>週六指定測站全天降水會達到 0.01 英吋嗎？你估八成，我估六成。要是沒達標，誰離答案比較遠？</p>
   <p>沒達標記 0，達標記 1。沒達標那天，你的失分是 0.8 × 0.8 ＝ 0.64，我只有 0.36。把每題「預測機率減結果」的差乘以自己，再取平均，就是這裡用的<strong>布萊爾分數（Brier score），越低越好。</strong></p>
 
-  <div class="als-board">
-    <h3>同一份名單，兩種把握</h3>
-    <p>換一張有 {{ als_n }} 題的考卷。2026 年台灣縣市長選舉，每個縣市都挑預測市場最看好的那個人。兩邊都用這份名單，只問「這個人開票拿第一嗎？」有就記 1，沒有記 0。</p>
-    <div class="als-hits">
-      <strong>{{ als_hits }}／{{ als_n }} 人命中</strong>
-      <span aria-hidden="true">{% for row in als_data %}<i{% if row.pick != row.winner %} class="als-miss"{% endif %}></i>{% endfor %}</span>
+  <h3>市場看好的 {{ als_n }} 人，誰沒拿第一？</h3>
+  <p>換一張考卷。2026 年台灣縣市長選舉，取投票日上午八點前最後一筆價格，每個縣市都選預測市場 Polymarket 最看好的人。這個人開票拿第一就記 1，沒有就記 0。</p>
+  <figure class="als-atlas" id="diagram-map" tabindex="-1">
+    <div class="als-map">
+      <img src="{{ '/assets/img/agent-lab-score/map.svg' | relative_url }}" width="440" height="784" alt="台灣 22 縣市命中地圖。未中三地，雲林前兩名差 173 票（0.05 個百分點），台中差 35,079 票（2.29 個百分點），新北差 64,925 票（2.97 個百分點）。">
+      <a href="#als-新北市" data-area="新北市" style="top:24.26%" aria-label="看新北市算式"></a>
+      <a href="#als-台中市" data-area="台中市" style="top:33.67%" aria-label="看台中市算式"></a>
+      <a href="#als-雲林縣" data-area="雲林縣" style="top:43.55%" aria-label="看雲林縣算式"></a>
     </div>
-    <p class="als-legend">名單不換，命中人數就不變。三個空格是雲林、台中和新北。</p>
+    <div class="als-outcome">
+      <p>沒中的 {{ als_misses }} 題，占市場總失分的</p>
+      <strong>{{ als_share }}%</strong>
+      <p>光是雲林，市場給張嘉郡 82% 的勝算，開票第一名卻是劉建國。這一題就失了 0.82² ＝ 0.6724 分。</p>
+      <p>選情有多接近？雲林原開票結果前兩名只差 173 票，得票率相差 0.05 個百分點。知道票差之後，仍無法倒推選前就是五五波。</p>
+      <p class="als-note">點地圖上的縣市名看算式，或<a href="{{ '/assets/img/agent-lab-score/map.svg' | relative_url }}">另開命中地圖</a>。</p>
+    </div>
+    <figcaption>依<a href="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/taiwan-map.svg' | relative_url }}">原專欄地圖</a>與 11 月 29 日開票表改繪。金門、連江另行放大。縣市界線取自內政部國土測繪中心「直轄市、縣市界線」（政府資料開放授權條款第 1 版）。<div class="al-tools"><a href="#diagram-map">這張圖的連結</a></div></figcaption>
+  </figure>
+  <div class="als-ranks">
+    <figure id="diagram-scorecard" tabindex="-1">
+      <a href="{{ '/assets/img/agent-lab-score/scorecard.svg' | relative_url }}"><img src="{{ '/assets/img/agent-lab-score/scorecard.svg' | relative_url }}" width="400" height="884" alt="另開 22 縣市價格圖。金門最高，台北最低。沒中的三題是雲林 82%、台中 75%、新北 63.5%。"></a>
+      <figcaption>越長代表市場越看好。預測價格從 0% 起算，青綠代表命中，赭紅代表未中。<div class="al-tools"><a href="#diagram-scorecard">這張圖的連結</a></div></figcaption>
+    </figure>
+    <figure id="diagram-brier" tabindex="-1">
+      <a href="{{ '/assets/img/agent-lab-score/brier.svg' | relative_url }}"><img src="{{ '/assets/img/agent-lab-score/brier.svg' | relative_url }}" width="400" height="884" alt="另開 22 題市場失分圖。雲林 0.6724、台中 0.5625、新北 0.4032，三題合占 67.6%。"></a>
+      <figcaption>改按<a href="{{ als_article }}#scorecard">各題失分</a>排序。台北雖然命中，市場只給 55.5%，失分排第四。<div class="al-tools"><a href="#diagram-brier">這張圖的連結</a></div></figcaption>
+    </figure>
+  </div>
+
+  <h3>同一份名單，兩種把握</h3>
+  <p>假如你也選這 {{ als_n }} 人，卻每題都報八成，平均失分會比市場低嗎？名單不換，命中人數就不變。</p>
+  <div class="als-board">
     <div class="als-totals">
       <div>市場逐題估<strong data-market-mean>0.{{ als_market_mean }}</strong></div>
       <div>每題都報 <span data-percent>80%</span><strong data-fixed-mean>0.{{ als_fixed_mean }}</strong></div>
@@ -64,6 +106,10 @@
         <button type="button" data-confidence="80" data-score-reset>回到八成</button>
       </div>
     </div>
+    <p class="als-note">先看失分最多的四題。上條是市場，命中用青綠，未中用赭紅。下條是你的固定估計，用金色。每條從 0 起算，滿格是失 1 分。</p>
+    <div class="als-sample als-heading" aria-hidden="true"><span>縣市</span><span>單題失分</span><span>市場</span><span>固定</span></div>
+    {{ als_samples }}
+    <p>沒中的三題占市場總失分的 <strong>{{ als_share }}%</strong>（{{ als_missed_sum | divided_by: 100000000.0 }} ÷ {{ als_sum | divided_by: 100000000.0 }}）。換成每題都報 <span data-percent>80%</span>，它們占你總失分的 <strong data-fixed-share>71.6%</strong>。</p>
     <p class="als-formula">（{{ als_hits }} × <span data-hit-loss>0.04</span> ＋ {{ als_misses }} × <span data-miss-loss>0.64</span>）÷ {{ als_n }} ≈ <strong data-fixed-mean>0.{{ als_fixed_mean }}</strong></p>
     <p id="als-tip" role="status" aria-atomic="true">報八成時，沒中一題的失分抵得過命中十六題。這一輪，市場逐題估的平均失分較低。</p>
     <noscript><p>如果每題都報五成，無論有沒有命中，每題都失 0.25 分。若全報十成，三題落空各失 1 分，平均約 0.1364。</p></noscript>
@@ -72,7 +118,7 @@
   <details class="als-fold">
     <summary>展開 {{ als_n }} 個縣市，逐題看算式</summary>
     <p>點縣市看人選和開票第一名。原價換成機率後才計分。畫面上的失分四捨五入到小數點後四位，平均用未捨入的值算。</p>
-    <div class="als-head" aria-hidden="true"><span>縣市與市場人選</span><span>結果</span><span>原價</span><span>市場失分</span><span>固定失分</span></div>
+    <div class="als-head" aria-hidden="true"><span>縣市與市場人選</span><span>結果</span><span>原價</span><span>單題失分</span><span>市場失分</span><span>固定失分</span></div>
     {{ als_rows }}
     <p>市場共失 {{ als_sum | divided_by: 100000000.0 }} 分。除以 {{ als_n }} 題，平均約 0.{{ als_market_mean }}。</p>
   </details>
@@ -80,10 +126,43 @@
   <h3>多猜對一人，分數卻變差了</h3>
   <p>看<a href="{{ als_article }}#brier">原專欄的時間對照表</a>。投票前 30 天的名單中了 20 人，分數約 0.128，比投票日早上中 19 人的 0.110 還高。這個反例換了取價時間和人選，前一個月的逐題價格未能重算。</p>
   <p>固定八成是看過結果才選的，還借用了市場挑的人。這 {{ als_n }} 題來自同一天的選舉，可能受相同因素影響。拿它們比兩種估法，還推不出市場長期比民調準。</p>
+
+  <h3>雲林的 82%，二十分鐘後剩多少？</h3>
+  <p>11 月 28 日下午四點開始開票。到了五點，新北蘇巧慧、台中江啟臣的價格都跌到一成以下。雲林張嘉郡到了晚上九點四十還有 82%，十點就只剩 19%。早上的考卷仍用投票前的價格計分。</p>
+  <figure class="als-night" id="diagram-election-night" tabindex="-1">
+    <div class="als-plot">
+      <a href="{{ '/assets/img/agent-lab-score/election-night.svg' | relative_url }}"><img src="{{ '/assets/img/agent-lab-score/election-night.svg' | relative_url }}" width="460" height="476" alt="另開開票夜走勢。新北和台中在五點都跌到一成以下，雲林反覆起落，晚上十點四十跌到 0.5%。"></a>
+      <div class="als-window" aria-hidden="true"><span class="als-cursor" hidden></span></div>
+    </div>
+    <div class="als-time" hidden>
+      <p>選一個時間，對照原文的九筆紀錄。</p>
+      <button type="button" data-prev>上一筆</button>
+      <select aria-label="選開票夜的時間（台北時間）">{% for point in site.data.agent_lab_series %}<option{% if point.time == '21:40' %} selected{% endif %}>{{ point.time }}</option>{% endfor %}</select>
+      <button type="button" data-next>下一筆</button>
+      <div class="als-reading" role="status" aria-atomic="true">
+        <span class="als-label" data-time></span>
+        <span>新北<strong data-price-at></strong></span>
+        <span>台中<strong data-price-at></strong></span>
+        <span>雲林<strong data-price-at></strong></span>
+      </div>
+    </div>
+    <figcaption>台北時間 16:00 至隔天 02:00，沿用<a href="{{ '/assets/img/technical/taiwan-election-polymarket-scorecard/election-night.svg' | relative_url }}">原圖</a>每 20 分鐘一筆的折線。兩次取樣之間的起伏看不到。價格轉向也不等於市場已結案。新北和台中凌晨一點多才結案，線畫到 01:00。<div class="al-tools"><a href="#diagram-election-night">這張圖的連結</a></div></figcaption>
+  </figure>
+  <details class="als-fold">
+    <summary>對照開票夜的九個時間點</summary>
+    <table class="als-prices">
+      <thead><tr><th scope="col">時間</th><th scope="col">新北</th><th scope="col">台中</th><th scope="col">雲林</th></tr></thead>
+      <tbody>{% for point in site.data.agent_lab_series %}
+        <tr><th scope="row">{{ point.time }}</th><td>{{ point.taipei }}</td><td>{{ point.taichung }}</td><td>{{ point.yunlin }}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+    <p>讀值採用<a href="{{ als_article }}#night">原專欄開票夜的表格與文字</a>。17:00 之後，新北和台中只寫「低於一成」，因此保留範圍。</p>
+  </details>
   <details class="als-fold">
     <summary>這份考卷的時間和答案怎麼定？</summary>
     <p><strong>價格。</strong>用<a href="{{ als_article }}#scorecard">站內 2026 年 11 月 29 日封存的原表</a>。原文回查 Polymarket 每十分鐘一筆的紀錄，取 11 月 28 日台北時間上午八點以前最近一筆，選各縣市列名者中價格最高的一人。<a href="https://docs.polymarket.com/concepts/prices-orderbook">市場價格</a>在這裡近似勝選機率，和得票率是兩回事。這次只重算已刊數字，沒能逐筆核對平台當時的報價和時間戳記。</p>
     <p><strong>結果。</strong>依<a href="https://www.businessweekly.com.tw/focus/blog/3023669">《商業周刊》11 月 29 日開票表</a>記 1 或 0。逐一對照<a href="https://web.cec.gov.tw/api/file/75e342d7-567e-48b9-bf11-bf9bf690df09.pdf">中選會 12 月 4 日公告前兩頁</a>，22 位第一名都在當選名單上。後來<a href="https://www.judicial.gov.tw/tw/cp-1888-1667962-d4251-1.html">花蓮重新計票</a>，前兩名差距從 357 票變成 238 票，第一名沒換人，這題分數也不變。</p>
+    <p><strong>雲林的 173 票是原開票差距。</strong>見<a href="https://vote.cec.gov.tw/2026-local/zh-TW/TC/10009000000000000.html">中選會開票表</a>。據<a href="https://www.cna.com.tw/news/aloc/202612120106.aspx">中央社採訪雲林地院</a>，12 月 12 日已完成驗票。截至 12 月 17 日，尚未查到官方公布的重計票數。若改用重計結果評分，而雲林第一名換人，命中題數（19／22）和三題占總失分的比例（67.6%）都得重算。</p>
     <p><strong>算法。</strong>見<a href="https://confluence.ecmwf.int/spaces/WLS/pages/394992254/Verification">歐洲中期天氣預報中心的計分說明</a>，也可以用<a href="{{ als_article }}#pm-calc">單題練習</a>驗算，再讀<a href="{{ als_article }}#limits">原專欄的資料限制</a>。查核日為 2026 年 12 月 17 日。</p>
   </details>
   <p>回到週六的外拍。只看這一天的降水量，還看不出「八成」報得準不準。得把同一測站、同一門檻、同一預報時間報八成的日子找出來，看有幾成真的達標。這叫<a href="{{ '/education/crypto/wiki/calibration/' | relative_url }}">校準</a>。</p>

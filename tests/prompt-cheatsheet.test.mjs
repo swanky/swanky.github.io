@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { parseYamlSequence } from '../tools/lib/mini-yaml.mjs';
 import { compose } from '../assets/js/prompt-compose.js';
 import { nicknames, roles, rankTasks, shortcuts } from '../assets/js/prompt-library.js';
+import { findTasks, uses } from '../assets/js/prompt-situations.js';
 import { models, matchesModel, shareKey, modelKey } from '../assets/js/prompt-models.js';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
@@ -26,6 +27,48 @@ const originals = classics.map(task => ({
   text: sections[task.source]?.split('</section>')[0].match(/<p>(.*?)<\/p>/s)?.[1].trim(),
 }));
 const tasks = [...originals, ...scenarios];
+
+test('逐卡連到知識庫問題，無腳本時仍有完整原句與連結', () => {
+  const table = page.match(/^wiki_questions:\r?\n((?:  [\w-]+: [\w-]+\r?\n)+)/m)?.[1];
+  assert.ok(table);
+  const links = new Map([...table.matchAll(/^  ([\w-]+): ([\w-]+)$/gm)].map(([, id, slug]) => [id, slug]));
+  assert.equal(links.size, tasks.length);
+  for (const { id } of tasks) {
+    const slug = links.get(id);
+    const question = read('education/ai/wiki/' + slug + '/index.html');
+    assert.match(question, /^layout: ai-wiki$/m, id);
+    assert.ok(question.includes('permalink: /education/ai/wiki/' + slug + '/'), id);
+  }
+  assert.match(page, /page\.wiki_questions\[task\.id\]/);
+  assert.match(page, /<summary>{{ task.title \| escape }}<\/summary><p>{{ snippet \| escape }}<\/p>\s+{% if issue %}<a href="{{ issue.url \| relative_url }}"/);
+});
+
+test('常用順序、最近複製與多關鍵字搜尋各自生效', () => {
+  const recent = ['teach-beginners', 'share', 'polish', 'decision-brief'];
+  const favorites = new Set(['polish', 'ship']);
+  const ordered = rankTasks(tasks, { favorites, recent, role: '不限角色', counts: new Map() })
+    .map(t => ({ ...t, keys: t.keywords }));
+  const matches = (query, filter = '全部') =>
+    findTasks(ordered, { filter, query, favorites, recent }).map(t => t.id);
+  assert.deepEqual(matches(''), ordered.map(t => t.id));
+  assert.deepEqual(matches('', '最近複製'), recent);
+  assert.deepEqual(matches('最神', '最近複製'), ['share']);
+  assert.deepEqual(matches('', '收藏'), ['polish', 'ship']);
+  assert.deepEqual(matches('', '通用'), ['universal']);
+  assert.equal(matches('', '原文').length, 7);
+  assert.equal(matches('報價', '原文').length, 0);
+  for (const [query, expected] of [
+    ['最頂、最神', 'share'], ['沒這張 xyz987', undefined], ['主管 簡報', 'decision-brief'],
+    ['提議，會議', 'meeting-actions'], ['LINE 代班', 'line-decline'],
+    ['臺灣，改稿', 'taiwan-rewrite'], ['Ｃｏｄｅｘ', 'ship'],
+    ['會後追蹤', 'meeting-actions'], ['哪個划算', 'compare-costs']
+  ]) assert.equal(matches(query)[0], expected, query);
+  for (const [id, nickname] of Object.entries(nicknames)) assert.equal(matches(nickname)[0], id, nickname);
+  for (const { id, hint } of tasks) {
+    assert.ok(hint && uses[id], id);
+    assert.equal(matches(uses[id])[0], id, uses[id]);
+  }
+});
 
 test('原文七段各引用一次，且每個編號仍指向對應主題', () => {
   assert.match(page, /site\.data\.prompt_classics/);

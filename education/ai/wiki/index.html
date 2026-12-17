@@ -1,7 +1,7 @@
 ---
 layout: home
 title: AI 知識庫
-description: 聊久了 AI 忘記前面的話、追問三次還是不對、Skill 沒被用上？用關鍵字查處理步驟、反例和練習，也能查 AI 名詞，回到教材核對原文。
+description: 聊久了 AI 忘記前面的話、查資料引用錯版本、想讓 AI 只寫草稿？從四條圖文路線開始，或直接查問題和名詞。每題附圖解、反例、練習和出處。
 permalink: /education/ai/wiki/
 aliases: [AI 小辭典, AI 字典, AI 常見問題, 人工智慧名詞, AI 問答]
 nav_active: education
@@ -13,22 +13,26 @@ breadcrumbs:
 ---
 {% assign questions = site.pages | where: 'layout', 'ai-wiki' | sort: 'order' %}
 {% assign terms = site.data.ai_wiki_terms %}
-<link rel="stylesheet" href="{{ '/assets/css/ai-wiki.css' | relative_url }}?v=20261217-1">
+{% assign paths = site.data.ai_wiki_paths %}
+{% assign tasks = site.data.prompt_tasks | concat: site.data.prompt_classics %}
+<link rel="stylesheet" href="{{ '/assets/css/ai-wiki.css' | relative_url }}?v=20261217-2">
 <main id="main" class="education-page aiw">
-  <header class="aiw-banner">
+  <header class="aiw-banner aiw-cover">
     <div class="edu-container">
       <nav aria-label="目前位置" class="aiw-trail">
         <a href="{{ '/education/ai/' | relative_url }}">AI 學習分享</a><span aria-hidden="true">／</span><span>AI 知識庫</span>
       </nav>
       <div class="aiw-intro">
-        <div>
+        <div class="aiw-welcome">
+          <span class="aiw-tag">給初學者　／　每題約 2 分鐘</span>
           <h1>AI 知識庫</h1>
-          <p>查一句卡住的問題，或一個剛聽到的名詞。</p>
+          <p>工作遇到難題？查個詞，或跟著圖解做一次。</p>
         </div>
+        <img class="aiw-cover-art" src="{{ '/assets/img/ai-learn/ai-basics/p1-768.webp' | relative_url }}" width="768" height="512" alt="史旺姬把青色便條交給小機器人，桌上有三塊發光的積木，老師在旁比讚。">
         <div class="aiw-find" role="search" hidden>
           <label for="aiw-query" class="visually-hidden">搜尋問題或名詞</label>
           <div class="aiw-field">
-            <input id="aiw-query" type="search" placeholder="試試「忘了前面」或「Token」" autocomplete="off" maxlength="100" enterkeyhint="search" aria-controls="aiw-results">
+            <input id="aiw-query" type="search" placeholder="查問題或名詞，例如 Token" autocomplete="off" maxlength="100" enterkeyhint="search" aria-controls="aiw-results">
             <button type="button" data-reset>清除</button>
           </div>
           <div class="aiw-quick">
@@ -43,12 +47,44 @@ breadcrumbs:
   <div class="edu-container">
     <div class="aiw-toolbar">
       <nav aria-label="知識庫索引">
-        <a href="#questions">問題 <span data-question-total>{{ questions.size }}</span></a>
-        <a href="#terms">名詞 <span data-term-total>{{ terms.size }}</span></a>
+        <a href="#paths" data-browse>情境路線</a>
+        <a href="#questions">查問題 <span data-question-total>{{ questions.size }}</span></a>
+        <a href="#terms">查名詞 <span data-term-total>{{ terms.size }}</span></a>
+        <a href="#concepts" data-browse>想懂為什麼</a>
       </nav>
       <a href="{{ '/education/ai/prompt-cheatsheet/' | relative_url }}">台灣版提示詞小抄 ↗</a>
     </div>
     <p class="visually-hidden" role="status" aria-live="polite" data-status></p>
+    <section id="paths" class="aiw-paths" data-browse>
+      <h2>從你遇到的一件事開始</h2>
+      <p class="aiw-note">展開三步做法。哪一步卡住了，就點進那道題看例子。</p>
+      {% for path in paths %}
+      <details class="aiw-route" id="path-{{ path.id }}" name="aiw-routes">
+        <summary>
+          <img src="{{ '/assets/img/ai-learn/' | append: path.image | append: '-768.webp' | relative_url }}" width="768" height="512" alt="{{ path.alt | escape }}" decoding="async">
+          <span><small>路線 {{ forloop.index | prepend: '0' }}</small><strong>{{ path.title }}</strong><span>{{ path.lead }}</span></span>
+          <span class="aiw-fold" aria-hidden="true"></span>
+        </summary>
+        <div class="aiw-open">
+          <ol>
+            {% for unit in path.units %}
+              {% assign address = page.permalink | append: unit.slug | append: '/' %}
+              {% assign q = questions | where: 'permalink', address | first %}
+              {% assign word = terms | where: 'id', q.term_id | first %}
+              <li>
+                <a class="aiw-step-link" href="{{ address | relative_url }}">{{ q.title }}</a>
+                <p>{{ unit.action }}</p>
+                <a href="#{{ word.id }}">查「{{ word.term }}」</a>
+              </li>
+            {% endfor %}
+          </ol>
+          <p><strong>做完後試試看　</strong>{{ path.check }}</p>
+          {% assign practice = tasks | where: 'id', path.task | first %}
+          <a class="aiw-line" href="{{ '/education/ai/prompt-cheatsheet/' | relative_url }}#pick={{ path.task }}">用提示詞小抄練習　{{ practice.title }} →</a>
+        </div>
+      </details>
+      {% endfor %}
+    </section>
     <div id="aiw-results">
       <div class="aiw-empty" hidden>
         <h2>這裡找不到相符的內容</h2>
@@ -59,11 +95,32 @@ breadcrumbs:
         <h2>你碰到哪個問題？</h2>
         <div class="aiw-grid">
           {% for q in questions %}
-          <a class="aiw-question" href="{{ q.url | relative_url }}" data-name="{{ q.title | escape }}" data-aliases="{{ q.aliases | join: '|' | escape }}" data-topic="{{ q.topic }}" data-text="{{ q.description | escape }}">
+          {% assign slug = q.permalink | split: '/' | last %}
+          {% for path in paths %}
+            {% assign unit = path.units | where: 'slug', slug | first %}
+            {% if unit %}{% assign route_title = path.title %}{% break %}{% endif %}
+          {% endfor %}
+          <a class="aiw-question" href="{{ q.url | relative_url }}" data-name="{{ q.title | escape }}" data-aliases="{{ q.aliases | join: '|' | escape }}" data-topic="{{ q.topic }}" data-text="{{ q.description | escape }} {{ unit.concept | escape }} {{ unit.short | escape }} {{ unit.action | escape }} {{ route_title | escape }}">
             <span class="aiw-number">{{ q.order | prepend: '0' | slice: -2, 2 }}</span>
             <span><small>{{ q.topic }}</small>{{ q.title }}</span>
             <span aria-hidden="true">→</span>
           </a>
+          {% endfor %}
+        </div>
+      </section>
+      <section id="concepts" data-browse>
+        <h2>想懂為什麼</h2>
+        <p class="aiw-note">選一句你想弄清楚的話，直接看圖解和背後的原因。</p>
+        <div class="aiw-concepts">
+          {% for path in paths %}
+          <div>
+            <h3>{{ path.theme }}</h3>
+            {% for unit in path.units %}
+              <a href="{{ page.permalink | append: unit.slug | append: '/' | relative_url }}#why">
+                <strong>{{ unit.concept }}</strong><span>{{ unit.short }}</span>
+              </a>
+            {% endfor %}
+          </div>
           {% endfor %}
         </div>
       </section>
@@ -95,4 +152,4 @@ breadcrumbs:
     </footer>
   </div>
 </main>
-<script type="module" src="{{ '/assets/js/ai-wiki.js' | relative_url }}?v=20261217-1"></script>
+<script type="module" src="{{ '/assets/js/ai-wiki.js' | relative_url }}?v=20261217-2"></script>

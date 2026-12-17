@@ -5,7 +5,18 @@ layout: home
 {% assign tasks = site.data.prompt_tasks | concat: site.data.prompt_classics %}
 {% assign practice = tasks | where: 'id', page.task | first %}
 {% assign hub = '/education/ai/wiki/' | relative_url %}
-<link rel="stylesheet" href="{{ '/assets/css/ai-wiki.css' | relative_url }}?v=20261217-1">
+{% assign slug = page.permalink | split: '/' | last %}
+{% for route in site.data.ai_wiki_paths %}
+  {% assign unit = route.units | where: 'slug', slug | first %}
+  {% if unit %}
+    {% assign path = route %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+{% assign before = site.data.ai_wiki_terms | where: 'id', unit.before | first %}
+{% assign before_lesson = site.data.ai_learn.glossary | where: 'term', before.term | first %}
+{% assign entry_lesson = site.data.ai_learn.glossary | where: 'term', entry.term | first %}
+<link rel="stylesheet" href="{{ '/assets/css/ai-wiki.css' | relative_url }}?v=20261217-2">
 <main id="main" class="education-page aiw">
   <article>
     <header class="aiw-banner">
@@ -13,24 +24,41 @@ layout: home
         <nav aria-label="目前位置" class="aiw-trail">
           <a href="{{ '/education/ai/' | relative_url }}">AI 學習分享</a><span aria-hidden="true">／</span><a href="{{ hub }}">AI 知識庫</a>
         </nav>
-        <div class="aiw-tag">{{ page.topic }}　／　問題 {{ page.order | prepend: '0' | slice: -2, 2 }}</div>
+        <div class="aiw-tag">{{ page.topic }}　／　問題 {{ page.order | prepend: '0' | slice: -2, 2 }}　／　約 2 分鐘</div>
         <h1>{{ page.title }}</h1>
         <p class="aiw-lead">{{ page.description }}</p>
+        <nav class="aiw-jump" aria-label="這一題的讀法">
+          <a href="#action">先看做法</a><a href="#why">看圖懂原因</a><a href="#practice">做練習</a><a href="#source">查出處</a>
+        </nav>
       </div>
     </header>
     <div class="edu-container aiw-reader">
       <div>
-        <section>
+        <section id="action">
           <h2>先做這三步</h2>
           <ol class="aiw-steps">
             {% for step in page.steps %}<li>{{ step }}</li>{% endfor %}
           </ol>
         </section>
+        <section id="why">
+          <span class="edu-eyebrow">想懂為什麼</span>
+          <h2>{{ unit.concept }}</h2>
+          <p>{{ page.mechanism }}</p>
+          <figure class="aiw-flow">
+            <h3>{{ unit.figure }}</h3>
+            {% include ai-wiki-flow.html unit=unit %}
+            <figcaption>
+              <strong>{{ unit.takeaway }}</strong>
+              <span>自製示意圖，依<a href="#source"><u>本題出處</u></a>與教學案例整理，查核日 {{ page.verified | date: '%F' }}。</span>
+            </figcaption>
+          </figure>
+          <p>{{ unit.detail }}</p>
+        </section>
         <section class="aiw-exception">
           <h2>換個情況想想</h2>
           <p>{{ page.counter }}</p>
         </section>
-        <section class="aiw-drill">
+        <section id="practice" class="aiw-drill">
           <h2>換你試一次</h2>
           <p>{{ page.exercise }}</p>
           <details>
@@ -39,19 +67,37 @@ layout: home
           </details>
         </section>
         <section id="source">
-          <h2>為什麼這樣判斷？</h2>
-          <p>{{ page.mechanism }}</p>
+          <h2>查核出處</h2>
           <a class="aiw-ref" href="{{ page.source_url }}">{{ page.source_label }}（英文）<span aria-hidden="true"> ↗</span></a>
           <p class="aiw-note">官方資料查核於 <time datetime="{{ page.verified | date: '%F' }}">{{ page.verified | date: '%Y 年 %m 月 %d 日' }}</time>。步驟與練習為本站建議。</p>
         </section>
       </div>
       <aside aria-label="延伸學習">
-        <h2>回到原文</h2>
-        {% for resource in page.resources %}<a class="aiw-line" href="{{ resource.url | relative_url }}">{{ resource.label }}</a>{% endfor %}
-        <a class="aiw-line" href="{{ hub }}#{{ entry.id }}">名詞解釋　{{ entry.term }}</a>
+        <h2>先懂這兩個詞</h2>
+        <dl class="aiw-primer">
+          <dt><a href="{{ hub }}#{{ before.id }}">{{ before.term }}</a></dt>
+          <dd>{{ before.summary | default: before_lesson.text }}</dd>
+          <dt><a href="{{ hub }}#{{ entry.id }}">{{ entry.term }}</a></dt>
+          <dd>{{ entry.summary | default: entry_lesson.text }}</dd>
+        </dl>
         <h2>帶一句提示詞回去</h2>
         {% if page.instruction %}<p class="aiw-prompt">{{ page.instruction }}</p>{% endif %}
         <a class="aiw-pick" href="{{ '/education/ai/prompt-cheatsheet/' | relative_url }}#pick={{ page.task }}">{{ practice.title }} <span aria-hidden="true">↗</span></a>
+        <h2>回到原文</h2>
+        {% for resource in page.resources %}<a class="aiw-line" href="{{ resource.url | relative_url }}">{{ resource.label }}</a>{% endfor %}
+        <h2>同一路線的問題</h2>
+        <a class="aiw-companion" href="{{ hub }}#path-{{ path.id }}">
+          <img src="{{ '/assets/img/ai-learn/' | append: path.image | append: '-768.webp' | relative_url }}" width="768" height="512" alt="{{ path.alt | escape }}">
+          <strong>{{ path.title }} →</strong>
+        </a>
+        {% for sibling in path.units %}
+          {% unless sibling.slug == slug %}
+            {% assign link = '/education/ai/wiki/' | append: sibling.slug | append: '/' %}
+            {% assign related = site.pages | where: 'permalink', link | first %}
+            <a class="aiw-line" href="{{ link | relative_url }}">{{ related.title }}</a>
+          {% endunless %}
+        {% endfor %}
+        <a class="aiw-line" href="{{ hub }}#concepts">看更多觀念圖解 →</a>
         <a class="aiw-back" href="{{ hub }}">← 查別的問題或名詞</a>
       </aside>
     </div>

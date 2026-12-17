@@ -1,0 +1,18 @@
+{% assign chart = diagrams | where: 'id', include.id | first %}
+{% assign base_url = '/assets/img/diagrams/agent-payments-and-prediction/' | append: chart.id %}
+{% assign desktop_src = base_url | append: '.svg' | relative_url %}
+<figure class="al-diagram" id="diagram-{{ chart.id }}" tabindex="-1">
+  <h3>{{ chart.title | escape }}</h3>
+  <a class="al-enlarge" href="{{ desktop_src }}" aria-label="放大圖解。{{ chart.alt | escape }}">
+    <picture>
+      <source media="(max-width: 740px)" srcset="{{ base_url | append: '-mobile.svg' | relative_url }}" width="{{ chart.m[0] }}" height="{{ chart.m[1] }}">
+      <img width="{{ chart.d[0] }}" height="{{ chart.d[1] }}" src="{{ desktop_src }}" alt="{{ chart.alt | escape }}">
+    </picture>
+  </a>
+  <figcaption>{% assign byline = chart.caption | slice: 0, 2 %}{% unless byline == '自製' %}自製示意圖。{% endunless %}{{ chart.caption | escape }}
+    <div class="al-tools"><a href="#diagram-{{ chart.id }}">這張圖的連結</a>
+    {% if chart.links.size > 0 %}<details><summary>圖解依據（{{ chart.links.size }}）</summary>
+      <ul>{% for source in chart.links %}<li><a href="{{ source[1] | escape }}">{{ source[0] | escape }}</a></li>{% endfor %}</ul>
+    </details>{% endif %}</div>
+  </figcaption>
+</figure>

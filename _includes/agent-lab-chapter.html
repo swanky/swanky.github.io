@@ -1,0 +1,55 @@
+{% case act.id %}
+{% when 'permission' %}
+  {% include agent-lab-story.html id="trio" %}
+  {% include agent-lab-story.html id="checkout" %}
+  {% include agent-lab-story.html id="stock" %}
+  {% include agent-lab-story.html id="approve" %}
+  {% include agent-lab-figure.html id="agent-payment-journey" %}
+  <details><summary>兩張收據背後，銀行和區塊鏈各記了什麼？</summary>
+    {% include agent-lab-figure.html id="ledger-two-worlds" %}
+    {% include agent-lab-figure.html id="pay-routes" %}
+    {% include agent-lab-figure.html id="agent-payment-crossovers" %}
+  </details>
+  <p>現在換你當助理。把「只准查庫存」換成「只准問檔期」，看看哪一步該停。</p>
+{% when 'recipient' %}
+  {% include agent-lab-story.html id="vending" %}
+  {% include agent-lab-figure.html id="x402-vending" %}
+  <details><summary>拆開第二次請求，追到收款代辦</summary>
+    {% include agent-lab-figure.html id="x402-flow" %}
+    <p>報價放在 <code>PAYMENT-REQUIRED</code>，付款授權放在 <code>PAYMENT-SIGNATURE</code>，結算結果放在 <code>PAYMENT-RESPONSE</code>。這三個欄位分別回答要付多少、同意付哪一筆、最後有沒有付成。</p>
+    <p>在這個例子裡，代辦負責把交易送上鏈，也得有錢付鏈上手續費。如果送出後等不到確認，<a href="https://docs.x402.org/core-concepts/facilitator">代辦回覆的待確認狀態</a> <code>settlement_pending</code> 表示結果還要查。先拿 <code>network</code> 指定的網路和 <code>transaction</code> 裡的交易編號對帳，別急著重簽。</p>
+  </details>
+  {% include agent-lab-story.html id="guard" %}
+  {% include agent-lab-figure.html id="id-auth" %}
+{% when 'receipt' %}
+  {% include agent-lab-story.html id="campaign" %}
+  <details><summary>怎麼讀付款新聞？先看它解決哪一步，再查誰能用</summary>
+    {% include agent-lab-figure.html id="layers-stack" %}
+    {% include agent-lab-figure.html id="timeline" %}
+    {% include agent-lab-figure.html id="agent-payment-roadmap" %}
+  </details>
+  {% include agent-lab-story.html id="rights" %}
+  {% include agent-lab-figure.html id="undo-or-not" %}
+{% when 'event' %}
+  {% include agent-lab-story.html id="news" %}
+  <p>預測市場把未來的事寫成可交易的題目。先用一個假設的例子，「比賽當天會下雨嗎？」以平台使用的結算單位 pUSD 計價，假設有人願意出 0.70 買「會」，有人願意出 0.30 買「不會」。題目什麼時候截止、在哪裡量雨，得先講清楚。</p>
+  {% include agent-lab-figure.html id="yesno" %}
+  {% include agent-lab-story.html id="poll" %}
+  {% include agent-lab-figure.html id="normal" %}
+  <details><summary>兩種市場，從出價到兌回，哪幾步查得到？</summary>
+    {% include agent-lab-figure.html id="market-arch" %}
+    {% include agent-lab-figure.html id="five-stages" %}
+    {% include agent-lab-figure.html id="trust-boundary" %}
+  </details>
+{% when 'score' %}
+  <p>「我猜中 19 題，這樣算準嗎？」小赫把猜錯的地方圈起來。「先看有多篤定。你說有 51% 機會和 99% 機會，猜錯的代價應該一樣嗎？」</p>
+  <p class="al-jump"><a href="#diagram-map">看命中地圖</a><a href="#diagram-brier">看失分</a><a href="#diagram-election-night">看開票夜</a></p>
+{% when 'rain' %}
+  {% include agent-lab-story.html id="dispute" %}
+  <p>把外面的結果帶進合約，需要一套稱為「預言機」的機制。它怎麼處理有人反對的情況？先看採用 UMA 這套機制的題目。<a href="https://blog.uma.xyz/articles/managed-proposers">UMA 在 2025 年 8 月說明</a>，題目可限制誰能提案，其他人仍可提出異議。</p>
+  {% include agent-lab-figure.html id="uma" %}
+  <details><summary>如果開票結果更正，誰有權改答案？</summary>
+    {% include agent-lab-figure.html id="who-decides" %}
+  </details>
+  {% include agent-lab-story.html id="sensor" %}
+{% endcase %}

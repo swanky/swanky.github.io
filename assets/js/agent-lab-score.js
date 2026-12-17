@@ -16,12 +16,14 @@ export function compareForecasts(rows, confidence) {
   const misses = rows.length - hits;
   const hitLoss = (100 - confidence) ** 2;
   const missLoss = confidence ** 2;
+  const fixedSum = hits * hitLoss + misses * missLoss;
   return {
     confidence, hits, misses,
     hitLoss: hitLoss / 10000,
     missLoss: missLoss / 10000,
     market: marketSum / (rows.length * 100000000),
-    fixed: (hits * hitLoss + misses * missLoss) / (rows.length * 10000),
+    fixed: fixedSum / (rows.length * 10000),
+    fixedMissShare: fixedSum ? misses * missLoss / fixedSum : 0,
   };
 }
 
@@ -36,9 +38,35 @@ function explain({ confidence, hits, misses, market, fixed }) {
   return `${reason}這一輪，${lower}的平均失分較低。`;
 }
 
+function setupNight(panel) {
+  const controls = panel.querySelector('.als-time');
+  const cursor = panel.querySelector('.als-cursor');
+  const previous = controls.querySelector('[data-prev]');
+  const next = controls.querySelector('[data-next]');
+  const select = controls.querySelector('select');
+  const rows = panel.querySelector('.als-prices tbody').rows;
+  const readings = controls.querySelectorAll('[data-price-at]');
+  function showTime() {
+    const index = select.selectedIndex;
+    const [hour, minute] = select.value.split(':').map(Number);
+    // 原圖從 16:00 至次日 02:00，九個可查的時間點並非等距。
+    cursor.style.left = ((hour - 16) * 60 + minute) / 600 * 100 + '%';
+    controls.querySelector('[data-time]').textContent = select.value;
+    readings.forEach((node, i) => { node.textContent = rows[index].cells[i + 1].textContent; });
+    previous.disabled = index === 0;
+    next.disabled = index === rows.length - 1;
+  }
+  select.addEventListener('change', showTime);
+  previous.addEventListener('click', () => { select.selectedIndex--; showTime(); });
+  next.addEventListener('click', () => { select.selectedIndex++; showTime(); });
+  showTime();
+  cursor.hidden = controls.hidden = false;
+}
+
 function setupScore(panel) {
   const slider = panel.querySelector('#al-score-confidence');
   const entries = [...panel.querySelectorAll('[data-price][data-result]')];
+  const comparisons = panel.querySelectorAll('[data-result]');
   const rows = entries.map(({ dataset }) => ({
     price: Number(dataset.price),
     result: Number(dataset.result),
@@ -56,8 +84,11 @@ function setupScore(panel) {
     write(panel, '[data-fixed-mean]', fixed.toFixed(4));
     write(panel, '[data-hit-loss]', hitLoss);
     write(panel, '[data-miss-loss]', missLoss);
-    entries.forEach((entry, i) => {
-      write(entry, '[data-fixed-loss]', (rows[i].result ? hitLoss : missLoss).toFixed(4));
+    write(panel, '[data-fixed-share]', (scores.fixedMissShare * 100).toFixed(1) + '%');
+    comparisons.forEach(entry => {
+      const loss = entry.dataset.result === '1' ? hitLoss : missLoss;
+      write(entry, '[data-fixed-loss]', loss.toFixed(4));
+      entry.querySelector('[data-fixed-bar]').style.width = loss * 100 + '%';
     });
     write(panel, '#als-tip', explain(scores));
     return scores;
@@ -72,8 +103,21 @@ function setupScore(panel) {
       change();
     });
   }
+  for (const link of panel.querySelectorAll('a[data-area]')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const row = document.getElementById('als-' + link.dataset.area)?.closest('details');
+      if (!row) return;
+      event.preventDefault();
+      row.closest('.als-fold').open = true;
+      row.open = true;
+      row.querySelector('summary').focus({ preventScroll: true });
+      row.scrollIntoView({ block: 'center' });
+    });
+  }
   render();
   panel.querySelector('.als-controls').hidden = false;
+  setupNight(panel);
 }
 
 if (typeof document !== 'undefined') document.querySelectorAll('.al-score').forEach(setupScore);

@@ -63,3 +63,86 @@ test('空白資料、錯誤單位與無效結果不算入分數', () => {
     assert.throws(() => compareForecasts([row], 80), RangeError);
   }
 });
+
+const chart = name => read('assets/img/agent-lab-score/' + name + '.svg');
+const archive = name => read('assets/img/technical/taiwan-election-polymarket-scorecard/' + name + '.svg');
+const series = parseYamlSequence(read('_data/agent_lab_series.yml'));
+const article = read('_posts/2026-11-29-taiwan-election-polymarket-scorecard.md');
+
+test('三題未中占市場總失分的 67.6%，固定估計調整後仍以未捨入的失分為分母', () => {
+  const missed = rows.filter(row => !row.result).reduce((total, row) => total + row.price ** 2, 0);
+  assert.equal(missed, 163812500);
+  assert.equal((100 * missed / 242189300).toFixed(1), '67.6');
+  for (const [p, pct] of [[0,'0.0'], [50,'13.6'], [80,'71.6'], [100,'100.0']]) {
+    assert.equal((100 * compareForecasts(rows, p).fixedMissShare).toFixed(1), pct);
+  }
+});
+
+test('四張選舉圖都有獨立錨點與圖片；地圖沿用原圖界線和三組票差', () => {
+  const html = read('_includes/agent-lab-score.html');
+  for (const id of ['map','scorecard','brier','election-night']) {
+    assert.equal(html.split('id="diagram-' + id + '"').length, 2);
+    assert.ok(html.includes('/assets/img/agent-lab-score/' + id + '.svg'));
+    assert.match(chart(id), /<title\b/);
+    assert.match(chart(id), /<desc\b/);
+  }
+  const outlines = svg => [...svg.matchAll(/<path\b[^>]*\bd="([^"]+)"/g)].map(([, path]) => path);
+  const old = outlines(archive('taiwan-map'));
+  assert.deepEqual(outlines(chart('map')).slice(0, 20), old.slice(0, 20));
+  const misses = outlines(chart('map').split('\n').filter(line => line.includes('#B44B2E')).join(''));
+  // 原圖給雲林描邊時只取本島上的輪廓，其餘四個小區塊仍包含在完整縣界中。
+  assert.equal(misses.length, 3);
+  for (const path of old.slice(20, 23)) assert.ok(misses.some(outline => outline.includes(path)));
+  for (const row of data.filter(row => row.pick !== row.winner)) {
+    const tr = article.split('<!-- AUTO:full22 -->')[1].split('<tr><td>' + row.area + '</td>')[1].split('</tr>')[0];
+    const cells = [...tr.matchAll(/<td[^>]*>(.*?)<\/td>/g)].map(([, value]) => value);
+    const line = chart('map').split('\n').find(line => line.includes('>' + row.area + '<') && line.includes('translate'));
+    for (const index of [1, 3, 4]) assert.ok(line.includes('>' + cells[index] + '<'), row.area);
+  }
+});
+
+test('市場價格、失分兩圖各自排序，保留 22 個原始數值、條長與顏色', () => {
+  for (const id of ['scorecard','brier']) {
+    const actual = [...chart(id).matchAll(/<g transform="translate[^>]*><text[^>]*>(.*?)<\/text><rect[^>]* width="([^"]+)"[^>]* fill="([^"]+)"\/><text[^>]*>(.*?)<\/text>/g)];
+    const expected = data.map(({ area, price, pick, winner }) => {
+      const result = pick === winner;
+      const loss = (price - (result ? 10000 : 0)) ** 2;
+      return { area, result, value: id === 'brier' ? loss / 1e8 : price / 10000,
+        label: id === 'brier' ? (Math.round(loss / 10000) / 10000).toFixed(4) : price / 100 + '%' };
+    }).sort((a,b) => b.value - a.value);
+    assert.equal(actual.length, 22);
+    actual.forEach(([, area, width, color, label], i) => {
+      const item = expected[i];
+      assert.equal(area, item.area);
+      assert.equal(color, item.result ? '#218276' : '#B44B2E', area);
+      assert.equal(label, item.label, area);
+      assert.ok(Math.abs(Number(width) - 200 * item.value / (id === 'brier' ? .7 : 1)) < .00001, area);
+    });
+  }
+});
+
+test('開票夜保留原圖 87 個取樣點，九個時間的讀值只採原文有記載的精度', () => {
+  const lines = svg => [...svg.matchAll(/<polyline\b[^>]*points="([^"]+)"/g)].map(([, points]) => points.split(' '));
+  const values = lines(chart('election-night'));
+  assert.deepEqual(values, lines(archive('election-night')));
+  assert.deepEqual(values.map(points => points.length), [28, 28, 31]);
+  const section = article.split('{#night}')[1].split('{#volume}')[0];
+  assert.deepEqual(series.map(row => row.time), ['16:00','16:20','16:40','17:00','18:40','20:00','21:40','22:00','22:40']);
+  assert.equal(section.split('到結案前，每一筆都低於一成').length - 1, 2);
+  for (const row of series) {
+    const [h, m] = row.time.split(':').map(Number);
+    const i = (h - 16) * 3 + m / 20;
+    [row.taichung, row.taipei, row.yunlin].forEach((value, j) => {
+      const [, y] = values[j][i].split(',').map(Number);
+      if (j < 2 && i > 3) {
+        assert.equal(value, '低於 10%');
+        assert.ok(y > 445);
+      } else {
+        assert.ok(section.includes(value));
+        // 原文 22:00 的 19% 只報至整數，繪圖座標則四捨五入至 0.1。
+        const tolerance = value.includes('.') ? .05 : .5;
+        assert.ok(Math.abs((480 - y) / 3.5 - parseFloat(value)) <= tolerance + .05 / 3.5, row.time);
+      }
+    });
+  }
+});

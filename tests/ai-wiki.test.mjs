@@ -123,3 +123,57 @@ test('the questions listed under 卡關時翻這裡 lead to usable answers', () 
     }
   }
 });
+
+test('four study paths cover every question, with course pictures, prompts and three-part diagrams', () => {
+  const paths = read('_data/ai_wiki_paths.yml').split(/^- id: /m).slice(1);
+  const tasks = ['tasks', 'classics'].flatMap(group =>
+    Array.from(read('_data/prompt_' + group + '.yml').matchAll(/^- id: (.+)$/gm), m => m[1]));
+  const ids = paths.map(p => p.split('\n')[0]);
+  assert.ok(ids.length >= 4);
+  assert.equal(new Set(ids).size, ids.length);
+  const coverage = [];
+  for (const path of paths) {
+    const route = path.replace(/^  /gm, '');
+    assert.ok(tasks.includes(field(route, 'task')));
+    for (const key of ['title', 'theme', 'lead', 'alt', 'check']) assert.ok(field(route, key), key);
+    const [course, image] = field(route, 'image').split('/');
+    assert.ok(list('assets/img/ai-learn/' + course).includes(image + '-768.webp'));
+    const units = path.split(/^    - slug: /m).slice(1);
+    assert.equal(units.length, 3);
+    for (const unit of units) {
+      const slug = unit.split('\n')[0];
+      coverage.push(slug);
+      const body = unit.replace(/^      /gm, '');
+      for (const key of ['action', 'concept', 'short', 'detail', 'figure', 'takeaway']) {
+        assert.ok(field(body, key), slug + ' missing ' + key);
+      }
+      const prerequisite = field(body, 'before');
+      assert.ok(terms.some(t => t.slug === '#' + prerequisite), prerequisite);
+      const stages = [...body.matchAll(/^  - (\[.+\])$/gm)].map(m => JSON.parse(m[1]));
+      assert.equal(stages.length, 3, slug);
+      for (const labels of stages) {
+        assert.equal(labels.length, 3, slug);
+        assert.ok(labels.every((label, i) => label.length > 0 && label.length <= (i ? 10 : 8)), slug);
+      }
+    }
+  }
+  assert.deepEqual(coverage.sort(), pages.map(p => p.slug).sort());
+});
+
+test('each mechanism has a desktop and mobile illustration and keeps its source link', () => {
+  const home = read(root + 'index.html');
+  const layout = read('_layouts/ai-wiki.html');
+  const diagram = read('_includes/ai-wiki-flow.html');
+  for (const id of ['paths', 'concepts', 'terms', 'questions']) {
+    assert.ok(home.includes('id="' + id + '"') && home.includes('href="#' + id + '"'));
+  }
+  for (const id of ['action', 'why', 'practice', 'source']) assert.ok(layout.includes('id="' + id + '"'));
+  assert.ok(layout.includes('include ai-wiki-flow.html unit=unit'));
+  assert.ok(layout.includes('#path-{{ path.id }}'));
+  assert.ok(layout.includes('#pick={{ page.task }}'));
+  assert.equal(diagram.match(/<svg /g)?.length, 2);
+  for (const view of ['wide', 'tall']) {
+    assert.ok(diagram.includes('aria-labelledby="aiw-' + view + '-title aiw-' + view + '-desc"'));
+  }
+  assert.equal(diagram.match(/role="img"/g)?.length, 2);
+});

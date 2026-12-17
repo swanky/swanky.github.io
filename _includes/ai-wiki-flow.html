@@ -1,0 +1,52 @@
+{% comment %}
+  套用 site-zh。兩個方向共用原稿的三步，以第二步標出判斷點。
+  案例與例外留在原文。三個單色圖示來自 site-diagram 的 Tabler Icons (MIT)。
+{% endcomment %}
+{% capture flow_desc %}{% for part in include.unit.flow %}{{ part[0] }}，{{ part[1] }}，{{ part[2] }}。{% endfor %}{% endcapture %}
+{% capture file_icon %}<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/>{% endcapture %}
+{% capture search_icon %}<path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/>{% endcapture %}
+{% capture log_icon %}{{ file_icon }}<path d="M9 9l1 0"/><path d="M9 13l6 0"/><path d="M9 17l6 0"/>{% endcapture %}
+<svg xmlns="http://www.w3.org/2000/svg" class="aiw-wide" role="img" width="728" height="200" viewBox="0 0 728 200" aria-labelledby="aiw-wide-title aiw-wide-desc" fill="#232020" text-anchor="middle">
+  <title id="aiw-wide-title">{{ include.unit.takeaway }}</title>
+  <desc id="aiw-wide-desc">{{ flow_desc }}</desc>
+  <defs><marker id="aiw-right" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#8a5d00"/></marker></defs>
+  <g stroke="#8a5d00" stroke-width="2" marker-end="url(#aiw-right)">
+    <line x1="224" y1="100" x2="259" y2="100"/>
+    <line x1="464" y1="100" x2="499" y2="100"/>
+  </g>
+  {% for part in include.unit.flow %}
+  <g transform="translate({{ forloop.index0 | times: 240 | plus: 24 }},24)">
+    <rect width="200" height="152" rx="10" stroke-width="2" {% if forloop.index == 2 %}fill="#fff3d4" stroke="#e5a300"{% else %}fill="#fffdf9" stroke="#d9d0bf"{% endif %}/>
+    <circle cx="26" cy="26" r="15" fill="{% if forloop.index == 2 %}#e5a300{% else %}#faf5ea{% endif %}"/>
+    <text x="26" y="31" font-size="16" font-weight="700">0{{ forloop.index }}</text>
+    <g transform="translate(88,16)" fill="none" stroke="#8a5d00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      {% if forloop.first %}{{ file_icon }}{% elsif forloop.last %}{{ log_icon }}{% else %}{{ search_icon }}{% endif %}
+    </g>
+    <text x="100" y="69" font-size="20" font-weight="700">{{ part[0] }}</text>
+    <text x="100" y="101" font-size="17">{{ part[1] }}</text>
+    <text x="100" y="126" font-size="17">{{ part[2] }}</text>
+  </g>
+  {% endfor %}
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="aiw-tall" role="img" width="400" height="424" viewBox="0 0 400 424" aria-labelledby="aiw-tall-title aiw-tall-desc" fill="#232020">
+  <title id="aiw-tall-title">{{ include.unit.takeaway }}</title>
+  <desc id="aiw-tall-desc">{{ flow_desc }}</desc>
+  <defs><marker id="aiw-down" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#8a5d00"/></marker></defs>
+  <g stroke="#8a5d00" stroke-width="2" marker-end="url(#aiw-down)">
+    <line x1="200" y1="128" x2="200" y2="155"/>
+    <line x1="200" y1="264" x2="200" y2="291"/>
+  </g>
+  {% for part in include.unit.flow %}
+  <g transform="translate(24,{{ forloop.index0 | times: 136 | plus: 24 }})">
+    <rect width="352" height="104" rx="10" stroke-width="2" {% if forloop.index == 2 %}fill="#fff3d4" stroke="#e5a300"{% else %}fill="#fffdf9" stroke="#d9d0bf"{% endif %}/>
+    <circle cx="47" cy="31" r="17" fill="{% if forloop.index == 2 %}#e5a300{% else %}#faf5ea{% endif %}"/>
+    <text x="47" y="37" text-anchor="middle" font-size="17" font-weight="700">0{{ forloop.index }}</text>
+    <g transform="translate(35,60)" fill="none" stroke="#8a5d00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      {% if forloop.first %}{{ file_icon }}{% elsif forloop.last %}{{ log_icon }}{% else %}{{ search_icon }}{% endif %}
+    </g>
+    <text x="94" y="33" font-size="21" font-weight="700">{{ part[0] }}</text>
+    <text x="94" y="61" font-size="18">{{ part[1] }}</text>
+    <text x="94" y="86" font-size="18">{{ part[2] }}</text>
+  </g>
+  {% endfor %}
+</svg>

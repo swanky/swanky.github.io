@@ -16,7 +16,11 @@
       <div class="sm-profile__portrait">
         {% if t.presentations %}
         <div class="sm-switch" data-sm-switch>
-          {% for pr in t.presentations %}<div class="sm-switch__pane" data-key="{{ pr.key }}"{% unless forloop.first %} hidden{% endunless %}>{% include models/digital.html t=t file=pr.file label=pr.label w=pr.w h=pr.h sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 480px" gallery="sm-profile" eager=forloop.first %}</div>{% endfor %}
+          {% if t.slug == 'xiao-he' %}<noscript><style>
+            .sm-switch .sm-switch__tabs { display: none; }
+            .sm-switch #agent[hidden] { display: block !important; margin-top: 1rem; }
+          </style></noscript>{% endif %}
+          {% for pr in t.presentations %}<div class="sm-switch__pane"{% if pr.key == 'agent' %} id="agent" style="scroll-margin-top: 7rem"{% endif %} data-key="{{ pr.key }}"{% unless forloop.first %} hidden{% endunless %}>{% include models/digital.html t=t file=pr.file label=pr.label w=pr.w h=pr.h sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 480px" gallery="sm-profile" eager=forloop.first %}</div>{% endfor %}
           <p class="sm-switch__tabs" aria-label="切換形象">{% for pr in t.presentations %}<button type="button" class="sm-switch__tab" data-key="{{ pr.key }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ pr.label }}</button>{% endfor %}</p>
         </div>
         {% elsif t.digital %}{% include models/digital.html t=t sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 480px" gallery="sm-profile" eager=true %}{% else %}{% include models/photo.html book=tp_portrait.book kind=tp_portrait.kind n=tp_portrait.n sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) 42vw, 480px" gallery="sm-profile" eager=true %}{% endif %}
@@ -31,7 +35,7 @@
           <div><dt>身分</dt><dd>{{ t.kind_label }}</dd></div>
           <div><dt>出道</dt><dd>{{ t.debut }}</dd></div>
           {% for f in t.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}
-          <div><dt>作品</dt><dd>{% if t.books.size > 0 %}{{ t.books.size }} 本寫真集 · {{ tp_count }} 張{% if pack %} · 角色寫真 {{ pack.shots.size }} 幀{% endif %}{% else %}籌備中，尚無公開作品{% endif %}</dd></div>
+          <div><dt>作品</dt><dd>{% if t.books.size > 0 %}{{ t.books.size }} 本寫真集 · {{ tp_count }} 張{% if pack %} · 角色寫真 {{ pack.shots.size }} 幀{% endif %}{% else %}{% if t.feature %}教學故事《小赫的兩張收據》{% else %}籌備中，尚無公開作品{% endif %}{% endif %}</dd></div>
           {% if t.source %}<div><dt>改編來源</dt><dd><a href="{{ t.source.url | relative_url }}">{{ t.source.label }}</a></dd></div>{% endif %}
           {% if t.links %}<div><dt>對照</dt><dd>{% for l in t.links %}<a href="{{ l.url | relative_url }}">{{ l.label }}</a>{% unless forloop.last %}<span class="sm-facts__sep">／</span>{% endunless %}{% endfor %}</dd></div>{% endif %}
           {% if t.commercial == false %}<div><dt>合作</dt><dd>{{ t.flag }}</dd></div>{% endif %}
@@ -40,6 +44,7 @@
         {% if t.traits %}<dl class="sm-traits">{% for tr in t.traits %}<div><dt>{{ tr.label }}</dt><dd>{{ tr.text }}</dd></div>{% endfor %}</dl>{% endif %}
         {% if t.disclosure %}<p class="sm-disclosure">{{ t.disclosure }}</p>{% endif %}
         <div class="sm-actions">
+          {% if t.feature %}<a class="sm-btn" href="{{ t.feature.url | relative_url }}">{{ t.feature.label }}</a>{% endif %}
           {% if t.books.size > 0 %}<a class="sm-btn" href="#portfolio">看作品集</a>{% endif %}
           <a class="sm-btn sm-btn--ghost" href="{{ '/photography/models/inquiry/' | relative_url }}">合作洽詢</a>
         </div>
@@ -142,7 +147,12 @@
     <div class="sm-shell">
       <header class="sm-section__head">
         <h2 id="portfolio-title">作品</h2>
+        {% if t.feature %}
+        <p>小赫接到一份 20 支加油棒的採買清單。她能替史旺基查價，哪一步要等他點頭？</p>
+        <a class="sm-btn" href="{{ t.feature.url | relative_url }}">讀《小赫的兩張收據》</a>
+        {% else %}
         <p>{{ t.name }}的寫真作品籌備中，目前只有這張名冊照；企劃合作可先到<a href="{{ '/photography/models/inquiry/' | relative_url }}">合作洽詢</a>談。</p>
+        {% endif %}
       </header>
     </div>
   </section>
@@ -189,4 +199,36 @@
 
   {% include models/footer.html %}
 </main>
-{% if t.presentations %}<script>(function(){var w=document.querySelector('[data-sm-switch]');if(!w)return;var tabs=w.querySelectorAll('.sm-switch__tab'),panes=w.querySelectorAll('.sm-switch__pane');tabs.forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-key');panes.forEach(function(p){p.hidden=p.getAttribute('data-key')!==k;});tabs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});});});})();</script>{% endif %}
+{% if t.presentations %}
+<script>
+(function () {
+  var box = document.querySelector('[data-sm-switch]');
+  if (!box) return;
+  var tabs = box.querySelectorAll('.sm-switch__tab');
+  var panes = box.querySelectorAll('.sm-switch__pane');
+  var agent = box.querySelector('button[data-key="agent"]');
+  function show(tab) {
+    panes.forEach(function (pane) { pane.hidden = pane.dataset.key !== tab.dataset.key; });
+    tabs.forEach(function (button) { button.setAttribute('aria-pressed', String(button === tab)); });
+  }
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      show(tab);
+      if (agent) {
+        var url = new URL(location.href);
+        url.hash = tab === agent ? 'agent' : '';
+        history.replaceState(history.state, '', url);
+      }
+    });
+  });
+  if (agent) {
+    function followLink() {
+      if (location.hash === '#agent') show(agent);
+      else if (!location.hash) show(tabs[0]);
+    }
+    followLink();
+    window.addEventListener('hashchange', followLink);
+  }
+})();
+</script>
+{% endif %}

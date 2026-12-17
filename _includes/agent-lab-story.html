@@ -1,0 +1,14 @@
+{% assign strip = site.data.agent_lab_story | where: 'id', include.id | first %}
+{% assign strip_url = '/assets/img/agent-lab/' | append: strip.id %}
+<div class="al-strip" id="story-{{ strip.id }}" tabindex="-1">
+  <a class="al-enlarge" href="{{ strip_url | append: '.webp' | relative_url }}" aria-label="放大插畫。{{ strip.alt | escape }}">
+    <img src="{{ strip_url | append: '-768.webp' | relative_url }}" width="768" height="512" loading="lazy" decoding="async" alt="AI 生成插畫：{{ strip.alt | escape }}">
+  </a>
+  <div>
+    <h3>{{ strip.title | escape }}</h3>
+    <p>{{ strip.text | escape }}</p>
+    {% if strip.link %}<a href="{{ strip.link[1] | escape }}">{{ strip.link[0] | escape }}</a>{% endif %}
+    {% if strip.ref %}<a href="{{ '/education/crypto/wiki/' | append: strip.ref[0] | append: '/' | relative_url }}">{{ strip.ref[1] }}</a>{% endif %}
+    {% if strip.id == 'trio' %}<a href="{{ '/photography/models/talent/xiao-he/' | relative_url }}#agent">看小赫的兩種形象</a>{% endif %}
+  </div>
+</div>

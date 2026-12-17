@@ -1,16 +1,20 @@
 ---
 layout: home
-title: AI 可以付這筆錢嗎？下雨了，誰說該退？
-seo_title: AI 代理付款與預測市場｜一張訂單的六次決定
-description: 從一張週六外拍訂單練習 AI 付款與預測市場。改授權、查收款人，重算台灣 22 縣市的預測分數，再用同一場雨比較兩份退款約定。六幕免費實作，不用錢包。
+title: AI 可以付這筆錢嗎？小赫的兩張收據
+seo_title: AI 代理付款與預測市場｜小赫的兩張收據
+description: 小赫付了查詢費，買到的只是「有貨」。跟史旺基、史旺姬和小赫看懂 AI 代理付款與預測市場，練習查收款人、重算台灣 22 縣市的預測分數，再判斷外拍訂金該不該退。
 permalink: /education/crypto/learn/agent-payments-and-prediction/
 nav_active: education
-course_name: AI 代理付款與預測市場，一張訂單的六次決定
+use_ai_learn: true
+course_name: AI 代理付款與預測市場，小赫的兩張收據
 course_free: true
 course_workload: PT30M
 verified: 2026-12-17
-aliases: [Web3 Meetup, AI 付款, AI 代理付款與預測市場, AI Agent 支付, x402, 布萊爾分數, 外拍訂金, 代理付款, 預測市場, AI 助理付款]
-cover_image: /assets/img/linkedin/agent-nfts-identity-wallet-binding.jpg
+aliases: [小赫, 史旺姬, 加油棒, 小赫的兩張收據, Web3 Meetup, AI 付款, AI 代理付款與預測市場, AI Agent 支付, x402, 布萊爾分數, 外拍訂金, 代理付款, 預測市場, AI 助理付款]
+og_image: /assets/img/agent-lab/cover.webp
+og_image_width: 1536
+og_image_height: 1024
+og_image_alt: 史旺基、史旺姬和機器人小赫在球場上拿出錢包與加油棒。
 breadcrumbs:
   - { name: 首頁, url: / }
   - { name: 教育訓練, url: /education/ }
@@ -18,35 +22,51 @@ breadcrumbs:
   - { name: AI 付款與預測市場, url: /education/crypto/learn/agent-payments-and-prediction/ }
 ---
 {% assign acts = site.data.agent_lab %}
-<link rel="stylesheet" href="{{ '/assets/css/agent-lab.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/agent-lab-score.css' | relative_url }}">
-<main id="main" class="al">
-  <div class="al-wrap">
-    <div class="al-top"><a href="{{ '/education/crypto/' | relative_url }}#self-study">← Web3 學習分享</a> <span>免費自學 · 給第一次接觸的人 · 約 30 分鐘</span></div>
-    <header class="al-hero">
-      <div>
-        <p class="al-kicker">AI 代理付款 × 預測市場</p>
-        <h1>AI 可以付這筆錢嗎？<br>下雨了，誰說該退？</h1>
-        <p>你只說「問問週六能不能拍」。助理卻帶回一張訂金單。從這裡開始，替一張全家福訂單做六次決定。</p>
-        <div class="al-routes"><a href="#permission">先看錢付給誰 ↓</a><a href="#event">從八成會下雨開始 ↓</a></div>
+{% assign diagrams = site.data.agent_lab_flows | concat: site.data.agent_lab_industry | concat: site.data.agent_lab_ledger | concat: site.data.agent_lab_market | concat: site.data.agent_lab_examples %}
+{% assign directory = "ledger-two-worlds,pay-routes,agent-payment-journey,agent-payment-crossovers,layers-stack,timeline,agent-payment-roadmap,x402-vending,x402-flow,id-auth,undo-or-not,yesno,market-arch,normal,map,scorecard,brier,election-night,five-stages,trust-boundary,who-decides,uma,summary-grid" | split: "," %}
+<link rel="stylesheet" href="{{ '/assets/css/agent-lab.css' | relative_url }}?v=3">
+<link rel="stylesheet" href="{{ '/assets/css/agent-lab-score.css' | relative_url }}?v=3">
+<main id="main" class="education-page ae-page al" data-act="history">
+  <header class="edu-hero">
+    <div class="edu-container edu-hero__grid">
+      <div class="edu-hero__content">
+        <a class="edu-hero__status" href="{{ '/education/crypto/' | relative_url }}#self-study">← Web3 學習分享　·　免費練習約 30 分鐘</a>
+        <span class="edu-eyebrow">AI 代理付款 × 預測市場</span>
+        <h1>買 20 支加油棒，<br>第一筆錢只買到「有貨」</h1>
+        <p class="edu-hero__lead">同一趟採買，為什麼有兩張收據？換成選舉，猜中 19 個縣市，為什麼還要看猜錯的 3 個？跟小赫從頭對一次帳。</p>
+        <div class="edu-hero__actions">
+          <a class="edu-btn" href="#permission">從 20 支加油棒開始</a>
+          <a class="edu-btn edu-btn--ghost" href="#score">重算 22 縣市成績</a>
+        </div>
       </div>
-      <figure><img src="{{ '/assets/img/web3-wiki/path-can-ai-spend-my-money-768.webp' | relative_url }}" alt="AI 生成插畫，機器人拿著卡片走向結帳口，史旺姬握著控制旋鈕。" width="768" height="512" fetchpriority="high"><figcaption>AI 生成插畫</figcaption></figure>
-    </header>
-    <p class="al-note">訂單、金額、八成預報和退款條件都是練習。只讀歷史資料，不連錢包、不轉帳、不下注。</p>
+      {% include ai-learn/illus.html src="/assets/img/agent-lab/cover.webp" width="1536" height="1024" eager=true alt="AI 生成插畫：球場看台上，史旺姬、戴笑臉大帽的史旺基和銀色機器人小赫看著錢包和加油棒。" %}
+    </div>
+  </header>
+  <div class="al-wrap">
     <div class="al-book">
-      <nav class="al-map" aria-label="一張訂單的六次決定">
-        <strong>一張訂單，六次決定</strong>
+      <nav id="lessons" class="al-map" aria-label="六幕與三問卡">
         {% for act in acts %}<a href="#{{ act.id }}"><span>0{{ forloop.index }}</span>{{ act.short }}</a>{% endfor %}
         <a href="#takeaway">我的三問卡</a>
-        <div data-progress hidden><output id="al-progress" aria-live="polite"></output><button type="button" id="al-reset">重新練習</button></div>
+        <div data-progress hidden><output id="al-progress" aria-live="polite"></output><progress max="6" value="0" aria-label="答對題數"></progress><button type="button" id="al-reset">重新練習</button></div>
       </nav>
+      <details class="al-index" id="figures">
+        <summary>找圖解　·　從付款流程到開票夜，共 {{ directory.size }} 張</summary>
+        <ol>{% for id in directory %}
+          {% assign meta = diagrams | where: 'id', id | first %}
+          <li><a href="#diagram-{{ id }}">{% case id %}{% when 'map' %}22 縣市命中地圖{% when 'scorecard' %}按價格排的成績單{% when 'brier' %}22 題的失分比較{% when 'election-night' %}開票夜，三條線怎麼翻轉？{% else %}{{ meta.title }}{% endcase %}</a></li>
+        {% endfor %}</ol>
+      </details>
+      <p class="al-note">六幕練習約 30 分鐘，圖解可另讀。先讀三人的故事，再換你替外拍訂單做決定。故事和練習金額都是假設。歷史資料只用來對答案，不連錢包、不轉帳、不下注。</p>
       <div class="al-content">
         <noscript><p>這裡顯示全六幕。先想好答案，再展開每題的解說。動手調整數字需要開啟 JavaScript。</p></noscript>
         {% for act in acts %}
         {% assign next = acts[forloop.index] %}
         <section class="al-scene" id="{{ act.id }}" aria-labelledby="title-{{ act.id }}" tabindex="-1">
           <p class="al-kicker">第 {{ forloop.index }} 幕　{% if forloop.index < 4 %}付款與授權{% else %}預測與判定{% endif %}</p>
-          <h2 id="title-{{ act.id }}">{{ act.title }}</h2>
+          <h2 id="title-{{ act.id }}">{{ act.story }}</h2>
+          <p class="al-jump"><a href="#exercise-{{ act.id }}">直接做練習 ↓</a> <a href="#figures">找圖解</a> <a href="#lessons">換一幕</a></p>
+          {% include agent-lab-chapter.html %}
+          <h3 id="exercise-{{ act.id }}" class="al-exercise">外拍練習 · {{ act.title }}</h3>
           <p class="al-story">{{ act.lead }}</p>
           <div class="al-choice" data-answer="{{ act.answer }}">
             <h3>{{ act.question }}</h3>
@@ -59,14 +79,19 @@ breadcrumbs:
               {% for opt in act.options %}<p><strong>{% if forloop.index0 == act.answer %}建議選「{{ opt[0] }}」{% else %}「{{ opt[0] }}」{% endif %}</strong><br><span>{{ opt[1] }}</span></p>{% endfor %}
             </details>
           </div>
+          {% if act.example %}{% include agent-lab-figure.html id=act.example %}{% endif %}
           {% include agent-lab-cases.html %}
           <aside class="al-rule"><strong>這一幕帶走一句</strong><p>{{ act.rule }}</p></aside>
           <div class="al-reading"><strong>查觀念</strong>{% for ref in act.read %}<a href="{{ '/education/crypto/wiki/' | append: ref[0] | append: '/' | relative_url }}">{{ ref[1] }}</a>{% endfor %}</div>
-          <div class="al-bottom"><a href="#{{ act.id }}">這一幕的連結</a><a class="al-next" href="#{{ next.id | default: 'takeaway' }}">{% if next %}下一幕，{{ next.short }}{% else %}整理我的三問卡{% endif %} →</a></div>
+          <div class="al-bottom"><a href="#{{ act.id }}">這一幕的連結</a>
+            <a href="#lessons">六幕總覽</a>
+            {% unless forloop.first %}{% assign prev_i = forloop.index0 | minus: 1 %}<a href="#{{ acts[prev_i].id }}">← 上一幕</a>{% endunless %}
+            <a class="al-next" href="#{{ next.id | default: 'takeaway' }}">{% if next %}下一幕，{{ next.short }}{% else %}整理我的三問卡{% endif %} →</a></div>
         </section>
         {% endfor %}
         <section class="al-scene" id="takeaway" aria-labelledby="title-takeaway" tabindex="-1">
           <p class="al-kicker">帶回工作現場</p><h2 id="title-takeaway">下一次有人催你「先付再說」</h2>
+          {% include agent-lab-story.html id="finish" %}
           <div class="al-ticket" id="al-card">
             <h3>付款前，先問這三句</h3>
             <ol>
@@ -84,6 +109,7 @@ breadcrumbs:
             <p>「我先停在查檔期。請你和昨天付款的同事確認是不是同一場活動，再用合約上的電話向場地方核對入帳、訂位和代收範圍。需要我代查的話，請先確認能提供哪些資料。若昨天已付清這張單，就不重付。若還缺款，等你看過差額、期限和退款條件再決定。」</p>
             <p>收到「明天下雨機率八成」時，再追問一句，活動是看哪一站的日報，還是看場地方的停辦通知？</p>
           </details>
+          {% include agent-lab-figure.html id="summary-grid" %}
           <h3>把五個問題留給設計服務的人</h3>
           <dl class="al-ledger">
             <dt>誰記帳？</dt><dd>付款方與收款方各留訂單和交易編號。鏈上轉帳可以查到，店家日曆另查。</dd>
@@ -94,12 +120,14 @@ breadcrumbs:
           </dl>
           <p>團隊也能試做無獎品、無押金的預測。先寫「週五 18 時前，會收到至少十份完整報名嗎？」記下每個人的機率，約好依哪份報名表、如何剔除重複。到期後用第五幕的方法算分，和固定報上次達標比例的做法比較。</p>
           <div class="al-reading"><a href="{{ '/education/crypto/wiki/web2-web3-five-questions/' | relative_url }}">比較傳統服務和鏈上服務</a><a href="{{ '/education/ai/wiki/stop-actions/' | relative_url }}">AI 做到哪一步要停？</a></div>
+          {% include agent-lab-story.html id="closing" %}
           <div class="al-bottom"><a href="#permission">回第一幕</a><a class="al-next" href="{{ '/education/crypto/wiki/' | relative_url }}">查 Web3 知識庫 →</a></div>
         </section>
       </div>
     </div>
-    <p class="al-note">2026 年 12 月 17 日查核。各幕附原始資料與延伸閱讀。練習中的處理時限由假想工作室自訂，實際交易要看適用的契約與規定。</p>
+    <p class="al-note">圖解為本站自製示意圖，2026 年 12 月 17 日查核。各幕附出處與延伸閱讀。練習中的處理時限由假想工作室自訂，實際交易要看適用的契約與規定。</p>
   </div>
+  <dialog class="al-zoom" aria-label="放大圖片"><form method="dialog"><a target="_blank" rel="noopener">另開原圖</a><button type="button" data-scale>看全圖</button><button type="submit" autofocus>關閉 ×</button></form><div class="al-pan" tabindex="0" aria-label="捲動查看圖片"><img alt=""></div></dialog>
 </main>
-<script type="module" src="{{ '/assets/js/agent-lab.js' | relative_url }}"></script>
-<script type="module" src="{{ '/assets/js/agent-lab-score.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/agent-lab.js' | relative_url }}?v=3"></script>
+<script type="module" src="{{ '/assets/js/agent-lab-score.js' | relative_url }}?v=3"></script>

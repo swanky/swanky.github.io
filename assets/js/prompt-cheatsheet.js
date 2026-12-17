@@ -2,12 +2,15 @@ import { compose } from './prompt-compose.js?v=20261217b';
 import { modelKey, shareKey } from './prompt-models.js?v=20261217b';
 import { connectPicker, showModel } from './prompt-picker.js?v=20261217b';
 import { nicknames, roles, rankTasks, shortcuts } from './prompt-library.js?v=20261217b';
+import { findTasks, uses } from './prompt-situations.js?v=20261217d';
 
 const el = id => document.getElementById('pc-' + id);
 const archive = el('archive');
 const tasks = Array.from(archive.querySelectorAll('[data-id]'), node => ({
   ...node.dataset,
   title: node.querySelector('summary').textContent,
+  question: node.querySelector('a')?.textContent,
+  url: node.querySelector('a')?.getAttribute('href'),
   text: node.querySelector('p').textContent.trim()
 }));
 const levels = { fast: '精簡', auto: '完整', deep: '加查核' };
@@ -20,15 +23,7 @@ const narrow = window.matchMedia('(max-width: 800px)');
 const byId = id => tasks.find(t => t.id === id);
 const storeKey = 'swanky.prompt-cards.v1';
 const drafts = new Map(); // Never save a reader's material in storage or a URL.
-// Keep titles people remember from the article searchable after shortening a menu label.
-const aliases = {
-  next: '想看 AI 多做一步',
-  angles: '通用型：研究、文章、簡報和一般創作',
-  ship: '工程型：交給 Claude Code、Codex 這類寫程式的 agent',
-  edge: '對抗驗證型：重構、複雜功能、品質改善和測試'
-};
 const paused = new Set();
-const normalized = s => s.normalize('NFKC').toLowerCase().replace(/臺/g, '台').replace(/[\s、,:：]/g, '');
 let favorites = new Set(), recent = [], active, model, level, lastCopy, filter = '全部';
 let expanded = false, timer;
 function readHistory() {
@@ -88,8 +83,9 @@ function sync() {
 function setOpen(open) {
   expanded = open;
   list.hidden = narrow.matches && !expanded;
+  el('speed').hidden = list.hidden || !list.childElementCount;
   el('menu').setAttribute('aria-expanded', String(!list.hidden));
-  el('menu').textContent = expanded ? '收起清單' : '換一張小抄　⌄';
+  el('menu').textContent = expanded ? '收起清單' : '清單 ' + list.childElementCount + ' ▾';
 }
 
 function renderShortcuts() {
@@ -103,19 +99,19 @@ function renderShortcuts() {
     b.title = title;
     b.setAttribute('aria-pressed', String(active.id === id));
     b.textContent = (favorites.has(id) ? '★ ' : '') + nicknames[id];
+    const use = document.createElement('small');
+    use.textContent = uses[id];
+    b.append(use);
     box.append(b);
   }
 }
 
-function renderList() {
-  const query = normalized(el('search').value);
-  const matches = ordered().filter(task => {
-    const group = filter === '全部' || (filter === '收藏' && favorites.has(task.id)) ||
-      (filter === '原文' && task.source) || filter === task.group;
-    return group && normalized([task.title, nicknames[task.id], aliases[task.id], task.keys, task.group, task.hint, task.text, task.example].join(' ')).includes(query);
-  });
+function renderList(selectFirst = false) {
+  const query = el('search').value;
+  const matches = findTasks(ordered(), { query, filter, favorites, recent });
+  el('manual-task').hidden = true;
   el('sheet').hidden = matches.length === 0;
-  if (matches.length && !matches.includes(active)) {
+  if (matches.length && (selectFirst || !matches.includes(active))) {
     active = matches[0];
     loadBrief();
     renderCard();
@@ -125,10 +121,14 @@ function renderList() {
   el('count').textContent = matches.length + ' 張';
   el('empty').hidden = matches.length > 0;
   el('empty').querySelector('p').textContent = filter === '收藏' && !favorites.size ?
-    '還沒有收藏。按小抄右上角的「收藏」，下次就能在這裡找到它。' : '找不到符合的提示詞，換個說法或清除篩選試試。';
+    '還沒有收藏。按小抄右上角的「收藏」，下次就能在這裡找到它。' :
+    filter === '最近複製' && !recent.length ? '複製小抄後，最近用過的四張會留在這裡。' :
+    '找不到符合的提示詞，換個說法或清除篩選試試。';
   el('menu').hidden = !matches.length;
   list.replaceChildren();
   for (const task of matches) {
+    const row = document.createElement('div');
+    row.className = 'pc-row';
     const b = document.createElement('button');
     b.type = 'button';
     b.dataset.key = task.id;
@@ -136,9 +136,16 @@ function renderList() {
     const label = document.createElement('span');
     label.textContent = (favorites.has(task.id) ? '★ ' : '') + task.title;
     const hint = document.createElement('small');
-    hint.textContent = task.source ? task.text.split('。')[0] + '。' : task.hint;
+    hint.textContent = task.hint;
     b.append(label, hint);
-    list.append(b);
+    const copyButton = document.createElement('button');
+    copyButton.type = 'button';
+    copyButton.dataset.copy = task.id;
+    copyButton.textContent = '複製';
+    copyButton.setAttribute('aria-label', '複製「' + task.title + '」，不含你的材料');
+    copyButton.setAttribute('aria-describedby', 'pc-speed');
+    row.append(b, copyButton);
+    list.append(row);
   }
   setOpen(expanded);
 }
@@ -154,8 +161,7 @@ function updateText() {
   const raw = model === 'any' && level === 'auto' && !brief.trim();
   el('text').textContent = compose(active, model, level, brief);
   el('text').scrollTop = 0;
-  el('variant').textContent = raw ? (active.source ? '專欄原句' : '完整提示詞') :
-    (level === 'fast' ? '精簡版' : level === 'deep' ? '附查驗要求' : '完整提示詞') + (brief.trim() ? ' · 已加任務' : '');
+  el('variant').textContent = raw && active.source ? '專欄原句' : levels[level] + (brief.trim() ? ' · 已加任務' : '');
   el('reset').hidden = raw;
   el('manual').hidden = true;
   el('copy').querySelector('span').textContent = brief.trim() ? '複製整份' : '複製提示詞';
@@ -173,7 +179,16 @@ function renderCard() {
   el('label').textContent = active.group + '　／　' + nicknames[active.id];
   el('title').textContent = active.title;
   el('hint').textContent = active.hint;
+  const related = el('related');
+  related.parentElement.hidden = !active.url;
+  if (active.url) {
+    related.href = active.url;
+    related.textContent = active.question;
+  }
   showModel(model, active);
+  const modelName = el('model-name').textContent;
+  el('current').textContent = modelName;
+  el('speed').textContent = '直接複製「' + modelName + ' · ' + levels[level] + '」，不含你的材料。';
   choices.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.level === level)));
   renderBookmark();
   el('rec').textContent = active.level === level ? '' : '這題可試「' + levels[active.level] + '」。';
@@ -221,7 +236,7 @@ function filterBy(value) {
   el('filter').value = value;
   expanded = true;
   list.scrollTop = 0;
-  renderList();
+  renderList(Boolean(el('search').value.trim()) || filter === '最近複製');
 }
 
 el('filter').addEventListener('change', e => filterBy(e.target.value));
@@ -257,6 +272,10 @@ narrow.addEventListener('change', () => setOpen(false));
 list.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
+  if (b.dataset.copy) {
+    copy(false, false, byId(b.dataset.copy));
+    return;
+  }
   pick(byId(b.dataset.key), true);
   sync();
 });
@@ -268,6 +287,10 @@ el('fav').addEventListener('click', () => {
   renderList();
   renderCard();
   notify(save() ? (favorites.has(id) ? '已收藏，下次會排在前面。' : '已取消收藏。') : '目前瀏覽器只能暫存到這頁關閉。');
+});
+el('configure').addEventListener('click', () => {
+  el('model').focus({preventScroll: true});
+  el('settings').scrollIntoView({block: 'center'});
 });
 connectPicker(() => model, key => {
   model = modelKey(key);
@@ -336,15 +359,20 @@ el('forget').addEventListener('click', () => {
   notify('這個瀏覽器的小抄紀錄已清除。');
 });
 
-async function copy(share, intro = false) {
-  const taskId = active.id;
+async function copy(share, intro = false, quickTask = null) {
+  const taskId = quickTask?.id || active.id;
   const settings = { id: taskId, model, level };
-  const value = share ? (intro ? '下次要「' + active.title + '」，這張小抄可以直接複製。 ' + link() : link()) : el('text').textContent;
+  let value = el('text').textContent;
+  if (share) value = intro ? '下次要「' + active.title + '」，這張小抄可以直接複製。 ' + link() : link();
+  // A list action always copies the template, even if this card has a draft.
+  if (quickTask) value = compose(quickTask, model, level);
+  el('manual-task').hidden = true;
+  el('manual').hidden = true;
   try {
     await navigator.clipboard.writeText(value);
   } catch {
-    if (share) {
-      const field = el('manual');
+    if (share || quickTask) {
+      const field = el(quickTask ? 'manual-task' : 'manual');
       field.hidden = false;
       field.value = value;
       field.focus();
@@ -366,9 +394,12 @@ async function copy(share, intro = false) {
     lastCopy = settings;
     counts.set(taskId, (counts.get(taskId) || 0) + 1);
     recent = [taskId, ...recent.filter(id => id !== taskId)].slice(0, 4);
+    const keepFocus = quickTask && document.activeElement?.dataset.copy === taskId;
     renderList();
+    if (keepFocus) list.querySelector('[data-copy="' + taskId + '"]')?.focus({preventScroll: true});
     const stored = save();
-    notify('已複製，可以貼給 AI 了。' + (stored ? '' : '目前無法記住常用順序。'));
+    const message = quickTask ? '已複製「' + nicknames[taskId] + '」，不含你的材料。' : '已複製，可以貼給 AI 了。';
+    notify(message + (stored ? '' : '目前無法記住常用順序。'));
   }
 }
 // A toast still needs to be visible when the search results are empty.

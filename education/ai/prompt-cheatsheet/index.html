@@ -7,6 +7,24 @@ keywords: 提示詞,台灣版提示詞小抄,Prompt,ChatGPT,Claude,Gemini,思考
 permalink: /education/ai/prompt-cheatsheet/
 nav_active: education
 cover_image: /assets/img/ai-learn/prompt-writing/d1-og.jpg
+wiki_questions:
+  universal: repeat-task
+  share: check-quotes
+  polish: retry
+  surprise: retry
+  next: context
+  angles: check-quotes
+  ship: verify-fix
+  edge: verify-fix
+  taiwan-rewrite: private-data
+  meeting-actions: meeting-notes
+  line-decline: stop-actions
+  decision-brief: check-quotes
+  verify-quotes: check-quotes
+  compare-costs: token-cost
+  teach-beginners: retry
+  clarify-needs: retry
+  reproduce-bug: verify-fix
 breadcrumbs:
   - name: 主頁
     url: /
@@ -20,30 +38,35 @@ breadcrumbs:
 {% assign column = site.posts | where_exp: "p", "p.url contains 'ai-prompt-intj'" | first %}
 {% assign originals = column.content | split: '<section class="ip-prompt">' %}
 {% assign tasks = site.data.prompt_classics | concat: site.data.prompt_tasks %}
-<link rel="stylesheet" href="{{ '/assets/css/prompt-cheatsheet.css' | relative_url }}?v=20261217b">
+{% assign questions = site.pages | where: 'layout', 'ai-wiki' %}
+<link rel="stylesheet" href="{{ '/assets/css/prompt-cheatsheet.css' | relative_url }}?v=20261217d">
 <main id="main" class="education-page pc">
   <div class="pc-wrap">
     <header class="pc-hero">
       <h1>台灣版<span>提示詞小抄</span></h1>
-      <div><a href="{{ column.url | relative_url }}#words">讀原專欄</a><a href="#guide">怎麼選？</a></div>
+      <nav aria-label="提示詞使用說明"><a href="{{ column.url | relative_url }}#words">讀原專欄</a><a href="{{ '/education/ai/wiki/' | relative_url }}">AI 知識庫</a><a href="#guide">怎麼選？</a></nav>
     </header>
     <nav id="pc-shortcuts" aria-label="常用提示詞" hidden></nav>
 
     <div class="pc-board" id="pc-board" hidden>
       <aside class="pc-picker" aria-label="挑選提示詞">
         <div class="pc-shelf"><strong>找小抄</strong><span id="pc-count" role="status"></span></div>
-        <label class="pc-search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-          <input type="search" id="pc-search" autocomplete="off" aria-label="搜尋提示詞" placeholder="找「最神」、會議、LINE…">
-        </label>
+        <div class="pc-query">
+          <label class="pc-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            <input type="search" id="pc-search" autocomplete="off" enterkeyhint="search" aria-label="搜尋提示詞" placeholder="找會議、最神…">
+          </label>
+          <button id="pc-menu" type="button" aria-expanded="false" aria-controls="pc-list">展開全部提示詞</button>
+        </div>
         <div class="pc-sort">
           <label>依角色<select id="pc-role" aria-label="依角色推薦"></select></label>
           <label>依任務<select id="pc-filter" aria-label="依任務篩選">
-            {% assign filters = '全部,收藏,原文,寫作,工作,研究,程式' | split: ',' %}
+            {% assign filters = '全部,收藏,最近複製,原文,通用,寫作,工作,研究,程式' | split: ',' %}
             {% for filter in filters %}<option value="{{ filter }}">{{ filter }}</option>{% endfor %}
           </select></label>
         </div>
-        <button id="pc-menu" type="button" aria-expanded="false" aria-controls="pc-list">展開全部提示詞</button>
+        <p id="pc-speed" hidden></p>
+        <textarea id="pc-manual-task" rows="3" aria-label="手動複製這張提示詞" readonly hidden></textarea>
         <div id="pc-list" class="pc-list" role="group" aria-label="任務清單"></div>
         <div id="pc-empty" hidden><p></p><button type="button" class="pc-link">看全部提示詞</button></div>
       </aside>
@@ -56,7 +79,26 @@ breadcrumbs:
           </button>
         </div>
         <p id="pc-hint"></p>
-        <div class="pc-settings">
+        <div class="pc-note">
+          <div class="pc-note-top">
+            <button type="button" id="pc-configure" aria-controls="pc-settings"><span class="visually-hidden">調整模型和寫法，現在是</span><span><span id="pc-current"></span> · <span id="pc-variant"></span></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+            <button id="pc-copy" class="pc-primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h1"/></svg><span>複製提示詞</span></button>
+          </div>
+          <div class="pc-text" id="pc-text" tabindex="0" aria-label="將複製的提示詞"></div>
+          <div class="pc-try">
+            <button type="button" id="pc-edit" class="pc-link" aria-expanded="false" aria-controls="pc-inputs">加上我的任務</button>
+            <button type="button" id="pc-example" class="pc-link">試填一個例子</button>
+            <button id="pc-reset" type="button" class="pc-link" hidden>回到原句</button>
+          </div>
+          <p id="pc-sample" hidden></p>
+          <div id="pc-inputs" hidden>
+            <label for="pc-brief">你的任務和材料</label>
+            <textarea id="pc-brief" rows="4" autocomplete="off" spellcheck="false" placeholder="貼一小段原文，或寫下要交給誰、要做什麼。"></textarea>
+            <div><span>複製整份會包含這裡的內容。</span> <button type="button" class="pc-link" id="pc-clear">清除內容</button></div>
+          </div>
+        </div>
+        <div class="pc-feedback" role="status" id="pc-feedback" aria-atomic="true"></div>
+        <div class="pc-settings" id="pc-settings">
           <div>
             <span id="pc-model-label">模型與版本</span>
             <button type="button" id="pc-model" aria-labelledby="pc-model-label pc-model-name" aria-haspopup="dialog" aria-controls="pc-picker">
@@ -76,27 +118,13 @@ breadcrumbs:
           <p id="pc-note"></p>
           <div class="pc-alt"><a id="pc-source" href="#guide">官方說明</a><button type="button" class="pc-link" id="pc-alternate"></button></div>
         </div>
-        <div class="pc-note">
-          <div class="pc-actions">
-            <button id="pc-copy" class="pc-primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h1"/></svg><span>複製提示詞</span></button>
-            <button type="button" id="pc-share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6M7 11l-2 2a4 4 0 0 0 6 6l2-2m-2-10 2-2a4 4 0 0 1 6 6l-2 2"/></svg>複製連結</button>
-            <button type="button" class="pc-intro" id="pc-intro" aria-label="複製一句介紹和連結">介紹＋連結</button>
-          </div>
-          <input type="text" id="pc-manual" aria-label="手動複製這個連結" readonly hidden>
-          <div class="pc-text" id="pc-text" tabindex="0"></div>
-          <div class="pc-note-top"><span id="pc-variant"></span><button id="pc-reset" type="button" class="pc-link" hidden>回到原句</button></div>
+        <div class="pc-actions">
+          <button type="button" id="pc-share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6M7 11l-2 2a4 4 0 0 0 6 6l2-2m-2-10 2-2a4 4 0 0 1 6 6l-2 2"/></svg>複製連結</button>
+          <button type="button" class="pc-intro" id="pc-intro" aria-label="複製介紹＋連結">介紹＋連結</button>
+          <span>分享這張小抄，不含你填的內容。</span>
         </div>
-        <div class="pc-feedback" role="status" id="pc-feedback" aria-atomic="true"></div>
-        <div class="pc-try">
-          <button type="button" id="pc-edit" class="pc-link" aria-expanded="false" aria-controls="pc-inputs">加上我的任務</button>
-          <button type="button" id="pc-example" class="pc-link">試填一個例子</button>
-        </div>
-        <p id="pc-sample" hidden></p>
-        <div id="pc-inputs" hidden>
-          <label for="pc-brief">你的任務和材料</label>
-          <textarea id="pc-brief" rows="4" autocomplete="off" spellcheck="false" placeholder="貼一小段原文，或寫下要交給誰、要做什麼。"></textarea>
-          <div><span>複製整份會包含這裡的內容。</span> <button type="button" class="pc-link" id="pc-clear">清除內容</button></div>
-        </div>
+        <input type="text" id="pc-manual" aria-label="手動複製這個連結" readonly hidden>
+        <div class="pc-related" hidden><span>AI 知識庫</span><a id="pc-related"></a></div>
         <p class="pc-privacy">連結只帶小抄、模型和寫法。你填的內容只留在本頁，不會交給 AI。收藏、複製紀錄和上次複製的設定只記在這個瀏覽器。<button type="button" id="pc-forget" class="pc-link">清除紀錄</button></p>
       </section>
     </div>
@@ -115,11 +143,14 @@ breadcrumbs:
     <div id="pc-archive" class="pc-archive">
       <h2>挑一段接在你的任務後面</h2>
       {% for task in tasks %}
+        {% assign issue_url = '/education/ai/wiki/' | append: page.wiki_questions[task.id] | append: '/' %}
+        {% assign issue = questions | where: 'url', issue_url | first %}
         {% if task.source %}
           {% assign snippet = originals[task.source] | split: '</section>' | first | split: '<p>' | last | split: '</p>' | first | strip_html | strip %}
         {% else %}{% assign snippet = task.text %}{% endif %}
         <details data-id="{{ task.id }}" data-group="{{ task.group }}" data-keys="{{ task.keywords | escape }}" data-source="{{ task.source }}" data-level="{{ task.level }}" data-quick="{{ task.quick | escape }}" data-check="{{ task.check | escape }}" data-hint="{{ task.hint | escape }}" data-example="{{ task.example | escape }}">
           <summary>{{ task.title | escape }}</summary><p>{{ snippet | escape }}</p>
+          {% if issue %}<a href="{{ issue.url | relative_url }}">{{ issue.title | escape }}</a>{% endif %}
         </details>
       {% endfor %}
     </div>
@@ -133,7 +164,9 @@ breadcrumbs:
       <div class="pc-read">
         <details open><summary>第一次來，先複製哪一段？</summary>
           <p>先選「萬用首選」，把任務貼在前面。例如「替我寫家長群組通知，週五遇雨改在教室，還沒決定要不要帶雨衣」。拿到通知，看看它有沒有擅自寫成「請帶雨衣」。把這件事講對了，再調語氣。</p>
-          <p>想看同行常做的事，從「依角色」挑一種，相關小抄會排在前面。想直接找會議、查證或寫程式，用「依任務」或搜尋。常用的可以收藏。下次直接開小抄時，會回到上次複製的那張。朋友傳來的連結則照連結開啟。</p>
+          <p>從「依角色」挑一種，相關小抄會排在前面。「依任務」可以找收藏和最近複製的四張。清單右邊的「複製」沿用目前的模型和寫法，不會帶上你填的材料。</p>
+          <p>要連材料一起複製，請點開小抄，選「加上我的任務」。填入內容後，「複製提示詞」就會變成「複製整份」。</p>
+          <p>下次直接開小抄時，會回到上次複製的那張。朋友傳來的連結則照連結開啟。</p>
         </details>
         <details><summary>精簡、完整、加查核，和思考用量有什麼關係？</summary>
           <p>「精簡」留下短要求，「完整」保留整段要求，「加查核」多附一道檢查。例如小芸只提議借桌子，分工表有沒有把她寫成負責人？同一份材料試兩次，兩版都答對就留短的。</p>
@@ -153,4 +186,4 @@ breadcrumbs:
     </section>
   </div>
 </main>
-<script type="module" src="{{ '/assets/js/prompt-cheatsheet.js' | relative_url }}?v=20261217b"></script>
+<script type="module" src="{{ '/assets/js/prompt-cheatsheet.js' | relative_url }}?v=20261217d"></script>

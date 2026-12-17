@@ -34,6 +34,8 @@ function setup(root) {
   const status = root.querySelector('[data-status]');
   const empty = root.querySelector('.aiw-empty');
   const results = root.querySelector('#aiw-results');
+  const browsing = root.querySelectorAll('[data-browse]');
+  const concepts = root.querySelector('#concepts');
   const lists = ['questions', 'terms'].map(id => {
     const section = root.querySelector('#' + id);
     const grid = section.querySelector('.aiw-grid');
@@ -51,6 +53,7 @@ function setup(root) {
 
   function update() {
     const query = input.value.trim();
+    for (const node of browsing) node.hidden = Boolean(query);
     const [questions, terms] = lists.map(({ section, grid, link, items }) => {
       const ranking = items.map(item => ({ node: item.node, score: matchEntry(item.index, query) }));
       ranking.sort((a, b) => b.score - a.score);
@@ -64,6 +67,7 @@ function setup(root) {
     });
     const first = terms.top > questions.top ? terms.section : questions.section;
     if (results.firstElementChild !== first) results.prepend(first);
+    if (!query && concepts.nextElementSibling !== terms.section) terms.section.before(concepts);
     empty.hidden = Boolean(questions.count || terms.count);
     status.textContent = empty.hidden
       ? '找到 ' + questions.count + ' 道問題和 ' + terms.count + ' 個名詞'
@@ -80,10 +84,15 @@ function setup(root) {
   }
   function revealHash() {
     const target = document.getElementById(location.hash.slice(1));
-    if (!target || !results.contains(target) || !target.closest('[hidden]')) return;
-    input.value = '';
-    update();
-    target.scrollIntoView();
+    if (!target || !root.contains(target)) return;
+    const hidden = target.closest('[hidden]');
+    const route = target.matches('details.aiw-route');
+    if (hidden && (results.contains(target) || target.closest('[data-browse]'))) {
+      input.value = '';
+      update();
+    }
+    if (route) target.open = true;
+    if (hidden || route) target.scrollIntoView();
   }
   controls.hidden = false;
   input.addEventListener('input', event => { if (!event.isComposing) update(); });
