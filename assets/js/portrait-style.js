@@ -4,7 +4,7 @@
   const controls = document.querySelector('.ps-modes');
   const caption = document.querySelector('#ps-caption');
   const observations = {
-    hands: '先選一張，再按「看眼神」。留意針尖、扇骨和簾子的斜線把你的目光帶向哪裡。',
+    hands: '先在心裡選一張，再按「看眼神」。針身、扇骨和簾子的斜線，把你的目光帶向哪裡？',
     gaze: '我選掀簾。她的目光直直迎過來。你猜的那一張，眼神和手勢往同一個方向嗎？',
     scene: caption.textContent
   };

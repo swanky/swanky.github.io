@@ -3,6 +3,9 @@ title: "AI 交來的程式看不完，那要看什麼？Lauren Tan：改看證�
 seo_title: "All Code Is Slop (Except Mine) 解讀：Lauren Tan 談 AI 程式驗證、形式方法與 11,000 條 PR"
 date: 2026-11-15
 published: true
+last_modified_at: 2026-12-18
+use_evidence_lab: true
+show_home_return: true
 categories: [technical]
 tags: [ai-agent, agentic-engineering, verification, pstack, software-engineering, poteto]
 layout: article
@@ -57,7 +60,7 @@ related_posts:
   - poteto-pstack-trust-before-scale
   - pstack-six-skills-workday
   - cognitive-surrender-ai-review
-description: "AI 一天交幾十條修改，人看不完。Lauren Tan 的團隊改看操作影片、截圖與狀態圖。這篇拆她用了哪些驗證、數字怎麼讀，以及我不買單的地方。"
+description: "AI 交來的程式看不完，Lauren Tan 的團隊改看操作影片、截圖與狀態圖。用模擬資料拆分 PR，驗算四起事故沒變，每萬筆 PR 的事故數怎會少 75%。"
 keywords: Lauren Tan, Poteto, All Code Is Slop, AI Engineer CODE 2026, 驗證, verification, TLA+, Lean, Bombadil, pstack, statechart, code review, Agentic Engineering, 史旺基, Swanky Studio
 ---
 
@@ -68,6 +71,8 @@ AI 幫你改完程式，回了一句：「我測過了，沒問題。」
 Lauren Tan（網路上叫 Poteto）在 11 月 11 日的 AI Engineer CODE 大會上，給了另一個答案。她說團隊的 code review（合併前由人檢查程式修改），已經縮成在看另一種東西：操作影片、截圖、狀態圖，還有數學驗證的結果。[[2]](https://www.youtube.com/watch?v=ZZ19zhYnDKY&t=4260s)
 
 **我的判斷：「改看證據」這一步我買單。她接著說的「最後會沒東西可 review」，我不買單。**
+
+**12 月 18 日更新**　[同樣四起事故，只改 PR 怎麼拆，看看報表能差多少。](#pr-lab)
 
 <div class="article-tldr">
   <span class="article-tldr-label">30 秒結論</span>
@@ -97,6 +102,7 @@ Lauren Tan（網路上叫 Poteto）在 11 月 11 日的 AI Engineer CODE 大會�
     <li class="article-toc-part"><span class="article-toc-part-title">哪些可以帶走，哪些不行</span><ol class="article-toc-items">
       <li><a href="#numbers">11,000 與 0.5%，各自的分母是什麼</a></li>
       <li><a href="#limits">我不買單的兩句話</a></li>
+      <li><a href="#pr-lab">四起事故沒少，為什麼報表好看了 75%？</a></li>
       <li><a href="#start">如果是我，會從這三件事開始</a></li>
     </ol></li>
   </ol>
@@ -1093,7 +1099,7 @@ Google 的做法可以當對照。《Software Engineering at Google》把測試�
 
 **第二句：回退率約 0.5%，所以品質沒有下降。**
 
-回退率量的是「被整條撤掉的 PR 佔多少」。有錯的 PR 不一定會被回退，更常見的做法是再開一條 PR 補上。還沒被發現的錯，當然也不在裡面。在一個 AI 會自動開修正 PR 的團隊，回退率偏低甚至是可以預期的：錯被下一條 PR 蓋過去了，而那一條也算進 11,000。
+回退率量的是「被整條撤掉的 PR 佔多少」。有錯的 PR 不一定會被回退，也可能再開一條 PR 補上。還沒被發現的錯，當然也不在裡面。在一個 AI 會自動開修正 PR 的團隊，回退率偏低甚至是可以預期的：錯被下一條 PR 蓋過去了，而那一條也算進 11,000。
 
 <figure>
   <a href="{{ '/assets/img/technical/all-code-is-slop-verification-evidence/revert-rate.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="all-code-is-slop" data-type="image">
@@ -1102,7 +1108,38 @@ Google 的做法可以當對照。《Software Engineering at Google》把測試�
   <figcaption>自製示意圖，三格的實際比例沒有公開。0.5% 為團隊自述。來源：<a href="https://www.youtube.com/watch?v=ZZ19zhYnDKY&t=4500s">[2]</a></figcaption>
 </figure>
 
-我不是說她的品質不好。產品變快是使用者感覺得到的事，她敢在台上講，應該有底氣。我是說，**0.5% 這個數字證明不了她想證明的事**，要看的是使用者遇到的問題有沒有變少。
+**光看 0.5% 的回退率，還判斷不了品質有沒有變。** 我會再看使用者遇到的問題有沒有變少。
+
+## 四起事故沒少，為什麼報表好看了 75%？ {#pr-lab}
+
+如果主管看完圖，問我能不能把每人每週的 PR 數訂成目標，我想先借他的電腦，拖一下這個滑桿。
+
+{% include evidence-lab.html topic="pr" %}
+
+這是我設計的反例。把同一項修改拆成測試、資料表、後端和畫面四筆 PR，最後仍一起上線。假設交到使用者手上的程式一模一樣，每萬筆 PR 的事故數就從 50 降到 12.5。**少掉的那 75%，沒替使用者少掉任何一起事故。**
+
+### 回頭看原圖，先把兩條線拆開讀
+
+[Jean-Michel Lemieux 貼的 Shopify 圖表](https://x.com/jmwind/status/2133007274528379291)有兩個刻度。橘色虛線看右邊，每週合併幾千筆 PR。藍色實線看左邊，每萬筆合併 PR 對應幾起被評為 bad 或 worst 的事故。它按事故建檔週計算，每次看連續四週。圖尾的 0.08 是每萬筆合併 PR 對應的事故起數。圖上沒把事故逐一連回造成問題的 PR，算不出幾成 PR 引發事故，也不能拿它和 Lauren 演講裡的回退率比。
+
+原圖沒有告訴我們一項功能拆了幾筆。我也沒有證據說 Shopify 把工作切細了。這個實驗只指出一件事。**在比較兩支團隊之前，先查兩邊怎麼切工作。** 小批次有可能讓人更早發現錯誤，值得再看的是，同樣大小的需求從提出到可用花了多久，有多少人真的用成了。
+
+[Lauren 在 X 的回應](https://x.com/poteto/status/2133398629218210138)把 PR 和提交次數當作找人聊聊的線索。她還提到完成的專案和成品品質。這一點我會留著。有人連續交完幾件難做的事，我會找他問哪一步省了時間，再請第二組人用同一招試一輪。能不能在另一個服務重現，比誰排第一有用。
+
+### 讓 AI 交一份能對帳的事故紀錄
+
+拿上面的例子開會，我會先給 AI 兩筆可手算的驗收資料。
+
+- 第 7 次部署出了三起不同事故，編號 12、13、14。值班人員把整版退回去。
+- 第 31 次部署出了第 15 號事故，團隊緊急補了一版。假設回退和緊急修補也各部署一次，都已算進這四週的 40 次部署。其餘部署沒出事。
+
+按 [DORA 的變更失敗率定義](https://dora.dev/guides/dora-metrics-four-keys/)，看的是多少比例的部署需要立即介入。回退和緊急修補都算。第 7 次部署有三起事故，分子仍只加一。把上面的通知重送兩次，報表應該只有通知數跟著變。
+
+我會分開存部署、事故和通知，各自有編號。再用一張對照表記錄哪次部署引發哪起事故、誰確認的。先按部署編號去重，才拿需要介入的部署數除以全部部署數。找不到原因的事故另列，保留給人查。否則把三張表接在一起數列數，值班系統重試一次，軟體品質就跟著變一次。
+
+還有一個容易穿幫的地方。週日部署，週二才報案，算哪一週？我的做法是事故趨勢照建檔週看，部署風險回填到上線那週，標出資料截至哪一天。最近一週還在等遲來的通報，先保留判斷。**如果這張圖要用來決定能不能加快發布，我還要看結帳失敗的訂單數、總訂單數和受影響時間。** 四起事故全發生在半夜，和擋住午間尖峰結帳，我會做不同的決定。
+
+想看 Lauren 演講裡哪些體感指標往反方向走，去 [POTETO CLUB 對照三張投影片的數字與這次更新](https://poteto-club.betterazalea.chatgpt.site/columns/reading-the-pr-chart/#update)。換成遊戲，同樣的陷阱藏在[每秒 60 格的兩次轉彎]({{ '/technical/xqc-ai-livestream/' | relative_url }}#frame-lab)。本節資料查核於 2026 年 12 月 18 日。
 
 ## 如果是我，會從這三件事開始 {#start}
 
@@ -1122,7 +1159,7 @@ Google 的做法可以當對照。《Software Engineering at Google》把測試�
 
 ## 參考資料
 
-演講時間點連結對應主辦單位的整場直播錄影。官方逐字稿為機器轉錄，頁面註明仍有辨識錯誤；本文的引述是中文轉述，不是逐字翻譯。卡片裡的工具連結直接連到各自的官方說明頁，不另外編號。資料查核日：2026-11-15。
+演講時間點連結對應主辦單位的整場直播錄影。官方逐字稿為機器轉錄，頁面註明仍有辨識錯誤；本文的引述是中文轉述，不是逐字翻譯。卡片裡的工具連結直接連到各自的官方說明頁，不另外編號。原文查核於 2026 年 11 月 15 日。新增的事故率實驗及貼文查核於 12 月 18 日，來源連結附在該節。
 
 - **[1]** [AI Engineer CODE 2026：Lauren Tan〈All Code Is Slop (Except Mine)〉演講頁與逐字稿](https://ai.engineer/code/2026/talks/lauren-tan)
 - **[2]** [AI Engineer：AIE CODE 整場直播錄影（本場約 1:01:02–1:18:38）](https://www.youtube.com/watch?v=ZZ19zhYnDKY&t=3662s)

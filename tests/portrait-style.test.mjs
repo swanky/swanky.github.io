@@ -20,7 +20,8 @@ test('圖鑑以公開的主題直接進入比較或觀察，分享不攜帶讀�
 test('不同作品帶讀者到對應的觀察題，保留主站導覽和原作入口', () => {
   const landing = read('photography/portrait-style/index.html');
   assert.ok(landing.includes('permalink: ' + atlas.study));
-  assert.match(landing, /relative_url }}">回主站/);
+  assert.match(landing, /show_home_return: true/);
+  assert.match(read('_includes/header.html'), /relative_url }}">回主站/);
   assert.match(read('_includes/header.html'), /site\.data\.portrait_style\.study/);
   for (const [path, topic, hash] of [
     ['photography', 'study'], ['photography/learn', 'blue'], ['photography/models', 'line'],

@@ -1,0 +1,43 @@
+{% assign lab = include.topic %}
+<section class="evidence-lab" data-lab="{{ lab }}" aria-labelledby="{{ lab }}-question">
+  <p class="ev-label">動手驗算　／　模擬資料</p>
+  {% if lab == 'pr' %}
+  <h3 id="pr-question">同樣四起事故，報表能好看多少？</h3>
+  <p>固定四週內的 800 項修改、40 次部署和 4 起事故。只改每項修改拆成幾筆合併請求（PR）。</p>
+  <noscript><p>原來每項修改合成 1 筆，現在每項拆成 4 筆。</p></noscript>
+  <div hidden data-controls>
+    <label for="ev-split">每項修改拆成 <span data-count>4</span> 筆 PR</label>
+    <input id="ev-split" type="range" min="1" max="4" value="4" step="1">
+    <div class="ev-axis" aria-hidden="true"><span>1 筆</span><span>2 筆</span><span>3 筆</span><span>4 筆</span></div>
+  </div>
+  <div class="ev-line"><b>原來，每萬筆 PR</b><strong>50 起</strong></div>
+  <div class="ev-meter" aria-hidden="true"><i></i></div>
+  <div class="ev-line"><b>現在，每萬筆 PR</b><strong data-rate>12.5 起</strong></div>
+  <div class="ev-meter" aria-hidden="true"><i data-bar style="width:25%"></i></div>
+  <p data-result role="status">4 ÷ 3,200 × 10,000 ＝ 12.5。比原來少 75%，實際事故仍有 4 起。</p>
+  <label hidden data-controls class="ev-check"><input type="checkbox" id="ev-repeat">每起事故再通知值班人員兩次</label>
+  <p class="ev-fact" data-events role="status">通知 4 次，事故 4 起，須立即處理的部署 2 次。變更失敗率仍是 2 ÷ 40 ＝ 5%。</p>
+  {% elsif lab == 'frame' %}
+  <h3 id="frame-question">你在哪一刻打方向盤？</h3>
+  <p data-controls hidden>每列都是一秒。細直線分隔每一格，斜紋是耗時 40 毫秒的慢格。黑框圈出轉向後的 200 毫秒。</p>
+  <div hidden data-controls>
+    <label for="ev-offset">在第 <span data-count>400</span> 毫秒轉向</label>
+    <input id="ev-offset" type="range" min="0" max="800" step="10" value="400">
+    <div class="ev-axis" aria-hidden="true"><span>開始就轉</span><span>第 800 毫秒</span></div>
+    {% for row in (1..2) %}
+    <div class="ev-line"><b>{% if row == 1 %}甲・慢格分散{% else %}乙・慢格集中{% endif %}</b><span>框內慢格 <strong data-ms>{% if row == 1 %}80{% else %}200{% endif %}</strong> 毫秒</span></div>
+    <div class="ev-track" aria-hidden="true"><span data-timeline></span><i data-window></i></div>
+    {% endfor %}
+    <div class="ev-axis ev-scale" aria-hidden="true"><span>0</span><span>500</span><span>1,000 毫秒</span></div>
+  </div>
+  <noscript><p>兩組都是每秒 60 格。假設你在第 400 毫秒轉向，觀察接下來的 200 毫秒。</p></noscript>
+  <p data-result role="status">第 400 到 600 毫秒，甲有 80 毫秒落在慢格內，乙有 200 毫秒。</p>
+  <p class="ev-fact">整秒裡，甲最長連續 40 毫秒都是慢格，乙則長達 400 毫秒。<span data-controls hidden>試把轉向時間移到最左邊。</span></p>
+  {% endif %}
+  <div class="ev-actions" hidden data-controls>
+    <button type="button" data-share>複製這組數字和連結</button>
+    <button type="button" data-reset>重設</button>
+    <span role="status" data-message></span>
+  </div>
+</section>
+<script type="module" src="{{ '/assets/js/evidence-lab.js' | relative_url }}?v=20261218"></script>
