@@ -9,6 +9,18 @@
 {%- capture book_url %}/{{ book.id }}/{% endcapture -%}
 {%- assign seal = book.title | slice: 0, 1 -%}
 {%- assign chapters = site.books | where: 'book_id', page.book_id | where: 'edition_id', page.edition_id | sort: 'chapter' -%}
+{%- assign missing_count = edition.missing_chapters | size -%}
+{%- assign toc = chapters -%}
+{%- if missing_count > 0 -%}
+  {%- comment -%}只在目錄補上其他版本的連結，不計入本底本的收錄篇數。{%- endcomment -%}
+  {%- assign primary = book.editions | where: 'id', book.primary_edition | first -%}
+  {%- assign primary_chapters = site.books | where: 'book_id', page.book_id | where: 'edition_id', book.primary_edition -%}
+  {%- for n in edition.missing_chapters -%}
+    {%- assign alternate = primary_chapters | where: 'chapter', n -%}
+    {%- assign toc = toc | concat: alternate -%}
+  {%- endfor -%}
+  {%- assign toc = toc | sort: 'chapter' -%}
+{%- endif -%}
 {%- capture page_title %}{{ book.title }}{{ edition.label }}回目｜原文全文{% endcapture -%}
 {%- comment -%}忠實度說法跟著 text_fidelity 走，不把「一字未刪改」寫死（同 book-chapter.html 的分岔）{%- endcomment -%}
 {%- if edition.text_fidelity == 'verbatim' -%}
@@ -27,7 +39,7 @@
     "author": { "@type": "Person", "name": {{ book.author | jsonify }} },
     "bookEdition": {{ edition.label | jsonify }},
     "inLanguage": "zh-TW",
-    "numberOfPages": {{ edition.chapter_count }},
+    {% if missing_count == 0 %}"numberOfPages": {{ edition.chapter_count }},{% endif %}
     "url": {{ page.url | absolute_url | jsonify }},
     "description": {{ book.blurb | jsonify }}
   }
@@ -64,7 +76,12 @@
       <ul class="bk-facts">
         <li>{{ book.author }}</li>
         <li>{{ book.era }}代</li>
+        {% if missing_count > 0 %}
+        <li>收至第 {{ chapters.last.chapter }} 回</li>
+        <li>底本缺第 {{ edition.missing_chapters | join: '、' }} 回</li>
+        {% else %}
         <li>全書 {{ edition.chapter_count }} 回</li>
+        {% endif %}
         <li>目前收錄 {{ chapters.size }} 篇</li>
       </ul>
     </header>
@@ -72,16 +89,25 @@
     <p class="bk-resume" data-resume hidden>接著上次讀：<a href="#"><b data-resume-label></b> ▶</a></p>
 
     <ol id="chapter-list" class="bk-chapter-list">
-      {%- for c in chapters %}
+      {%- for c in toc %}
+      {%- if c.edition_id != edition.id %}
+      <li><a href="{{ c.url | relative_url }}"><span class="no">{{ c.label }}</span><span class="ttl">此版本缺這一回，改讀{{ primary.label }} →</span></a></li>
+      {%- continue %}
+      {%- endif %}
       {%- comment -%}對句為空時不可退回 label——否則同一行印兩次回數（正式站曾出現）{%- endcomment -%}
       <li><a href="{{ c.url | relative_url }}"><span class="no">{{ c.label }}</span>{% if c.couplet != '' %}<span class="ttl">{{ c.couplet }}</span>{% endif %}</a>{% assign c_key = c.chapter | prepend: 'c' %}{% assign c_brief = site.data.book_guides[book.id][edition.id][c_key].brief %}{% if c_brief %}<p class="bk-brief">{{ c_brief }}</p>{% endif %}</li>
       {%- endfor %}
     </ol>
 
     {%- if edition.imported_chapters < edition.chapter_count %}
-    <aside class="bk-note" aria-label="收錄進度">
+    <aside class="bk-note" aria-label="{% if missing_count > 0 %}底本缺回說明{% else %}收錄進度{% endif %}">
+      {% if missing_count > 0 %}
+      <h2>底本缺回說明</h2>
+      <p>這份底本缺第 {{ edition.missing_chapters | join: '、' }} 回。本站收錄的 {{ chapters.size }} 篇都出自這份底本，其他版本的文字另列，不混入正文。</p>
+      {% else %}
       <h2>收錄進度</h2>
       <p>《{{ book.title }}》{{ edition.label }}全書 {{ edition.chapter_count }} 回，目前先收 {{ chapters.size }} 篇上線。這是刻意的：先用少量章回確認閱讀體驗與資料結構站得住，再往下補齊，不一次倒進來。</p>
+      {% endif %}
       <dl>
         <dt>底本</dt><dd>{{ edition.label }}{% if edition.note %}（{{ edition.note }}）{% endif %}</dd>
         <dt>文字來源</dt><dd><a href="{{ edition.source_page }}" target="_blank" rel="noopener noreferrer">{{ edition.source_page }}</a></dd>
