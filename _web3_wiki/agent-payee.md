@@ -22,9 +22,9 @@ deep:
   - title: 改一格收款資料，看看能不能付
     url: /education/crypto/learn/agent-payments-and-prediction/#recipient
     note: 把舊報價換掉，再試試工作室正式委託別人代收的情形。
-  - title: 三筆紀錄的收款地址一字不差，AI 怎麼還把訂金匯錯人？
+  - title: 當 NFT 擁有 AI 大腦和自己的錢包，買下它的人究竟買到了什麼？
     url: /technical/agent-nfts-identity-wallet-binding/#transfer
-    note: 讀七號的交接過程，分清不同做法會留下哪些舊設定。
+    note: 對照兩種轉讓方式，看看哪一種會保留原來的收款地址。
 sources:
   - name: ERC-8004 代理身分規格草案
     url: https://eips.ethereum.org/EIPS/eip-8004
