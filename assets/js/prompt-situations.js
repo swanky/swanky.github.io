@@ -1,4 +1,4 @@
-import { nicknames } from './prompt-library.js?v=20261217b';
+import { nicknames } from './prompt-library.js?v=20261218a';
 
 export const uses = {
   universal: '從想法到成品', share: '寫出轉傳理由', polish: '交件前找漏洞', next: '補齊下一步',
@@ -11,13 +11,14 @@ export const uses = {
 // Keep the article's longer headings searchable alongside everyday descriptions.
 const aliases = {
   universal: '想法 說不清楚 交辦 任務 請 AI 幫忙 不知道怎麼問',
-  share: '最頂最神最令人驚豔 值得分享 轉傳給朋友',
-  polish: '檢閱 論點 是否可信 找漏洞 挑毛病',
-  next: '想看 AI 多做一步',
+  share: '讓人看完想轉傳 最頂最神最令人驚豔 值得分享 轉傳給朋友',
+  surprise: '兼顧細節與創意',
+  polish: '可落地實證 檢閱 論點 是否可信 找漏洞 挑毛病',
+  next: '想看AI多做一步 多想一步',
   angles: '通用型：研究、文章、簡報和一般創作',
-  ship: '工程型：交給 Claude Code、Codex 這類寫程式的 agent',
+  ship: 'AI說修好了 工程型：交給 Claude Code、Codex 這類寫程式的 agent',
   edge: '對抗驗證型：重構、複雜功能、品質改善和測試 測邊界',
-  'taiwan-rewrite': '台灣腔 改稿 去除 AI 感 去掉AI味 不要機器味 像真人說話',
+  'taiwan-rewrite': 'AI味太重 太像AI 去AI腔 台灣腔 改稿 去除 AI 感 去掉AI味 不要機器味 像真人說話',
   'meeting-actions': '會後追蹤 會議摘要 整理會議重點 會後整理 整理會議記錄 會議分工表 誰負責',
   'line-decline': '拒絕同事 不想答應 怎麼拒絕 想婉拒 回絕',
   'decision-brief': '給主管看 報告老闆 主管摘要 一頁簡報',
@@ -36,6 +37,11 @@ export function findTasks(ordered, { query, filter, favorites, recent }) {
     : ordered.filter(task => filter === '全部' || (filter === '收藏' && favorites.has(task.id)) ||
         (filter === '原文' && task.source) || filter === task.group);
   if (!phrase) return candidates;
+  // This request needs a choice of outcome, even on a return visit.
+  if (phrase === '再好一點') {
+    return ['share', 'polish', 'surprise', 'next']
+      .map(id => candidates.find(task => task.id === id)).filter(Boolean);
+  }
 
   // A precise name beats an incidental hit in an example. Preserve personal order on ties.
   return candidates.map(task => {

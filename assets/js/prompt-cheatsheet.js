@@ -1,32 +1,38 @@
 import { compose } from './prompt-compose.js?v=20261217b';
 import { modelKey, shareKey } from './prompt-models.js?v=20261217b';
 import { connectPicker, showModel } from './prompt-picker.js?v=20261217b';
-import { nicknames, roles, rankTasks, shortcuts } from './prompt-library.js?v=20261217b';
-import { findTasks, uses } from './prompt-situations.js?v=20261217d';
+import { nicknames, roles, rankTasks } from './prompt-library.js?v=20261218a';
+import { findTasks } from './prompt-situations.js?v=20261218a';
 
 const el = id => document.getElementById('pc-' + id);
 const archive = el('archive');
 const tasks = Array.from(archive.querySelectorAll('[data-id]'), node => ({
   ...node.dataset,
   title: node.querySelector('summary').textContent,
+  inspect: node.querySelector('.pc-look span').textContent,
   question: node.querySelector('a')?.textContent,
   url: node.querySelector('a')?.getAttribute('href'),
   text: node.querySelector('p').textContent.trim()
 }));
 const levels = { fast: '精簡', auto: '完整', deep: '加查核' };
-const ordered = () => rankTasks(tasks, { favorites, recent, counts, role: el('role').value });
+const directions = [...el('shortcuts').querySelectorAll('[data-key]')];
+const personal = el('personal');
+const views = [...personal.querySelectorAll('button')];
+const search = el('search');
 for (const name of Object.keys(roles)) el('role').append(new Option(name, name));
 const counts = new Map();
 const choices = [...document.querySelectorAll('.pc-levels button')];
 const list = el('list');
-const narrow = window.matchMedia('(max-width: 800px)');
 const byId = id => tasks.find(t => t.id === id);
 const storeKey = 'swanky.prompt-cards.v1';
 const drafts = new Map(); // Never save a reader's material in storage or a URL.
 const paused = new Set();
-let favorites = new Set(), recent = [], active, model, level, lastCopy, filter = '全部';
-let expanded = false, timer;
+let favorites = new Set(), recent = [], active, model, level, lastCopy, view = '', timer;
+// A browser may allow reads but reject writes (for example, a full quota).
+// Keep subsequent changes in this tab instead of reloading stale data.
+let memoryOnly = false;
 function readHistory() {
+  if (memoryOnly) return;
   let saved;
   try { saved = JSON.parse(localStorage.getItem(storeKey)); }
   catch { return; } // Browsers can disable storage. Keep this tab's in-memory data.
@@ -64,7 +70,10 @@ function save() {
   try {
     localStorage.setItem(storeKey, JSON.stringify({ favorites: [...favorites], recent, counts: Object.fromEntries(counts), lastCopy }));
     return true;
-  } catch { return false; }
+  } catch {
+    memoryOnly = true;
+    return false;
+  }
 }
 
 function link() {
@@ -81,50 +90,43 @@ function sync() {
 }
 
 function setOpen(open) {
-  expanded = open;
-  list.hidden = narrow.matches && !expanded;
-  el('speed').hidden = list.hidden || !list.childElementCount;
-  el('menu').setAttribute('aria-expanded', String(!list.hidden));
-  el('menu').textContent = expanded ? '收起清單' : '清單 ' + list.childElementCount + ' ▾';
-}
-
-function renderShortcuts() {
-  const box = el('shortcuts');
-  const top = shortcuts(tasks, { favorites, recent, counts, role: el('role').value });
-  box.replaceChildren();
-  for (const {id, title} of [byId('universal'), ...top]) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.dataset.key = id;
-    b.title = title;
-    b.setAttribute('aria-pressed', String(active.id === id));
-    b.textContent = (favorites.has(id) ? '★ ' : '') + nicknames[id];
-    const use = document.createElement('small');
-    use.textContent = uses[id];
-    b.append(use);
-    box.append(b);
+  el('results').hidden = !open;
+  el('menu').setAttribute('aria-expanded', String(open));
+  el('menu').textContent = open ? '收起清單' : '全部小抄';
+  if (!open) {
+    view = '';
+    search.value = '';
+    el('filter').value = '全部';
+    el('manual-task').hidden = true;
+    for (const button of views) button.setAttribute('aria-pressed', 'false');
   }
 }
 
-function renderList(selectFirst = false) {
-  const query = el('search').value;
-  const matches = findTasks(ordered(), { query, filter, favorites, recent });
+for (const button of directions) {
+  const task = byId(button.dataset.key);
+  button.querySelector('span').textContent = task.title;
+  button.querySelector('small').textContent = nicknames[task.id];
+}
+
+// The four choices never move. Apply copy history only in the personal lists.
+function renderList() {
+  for (const button of views) {
+    const key = button.dataset.view;
+    button.hidden = !(key === '收藏' ? favorites.size : key === '最近複製' ? recent.length : counts.size > 1);
+    if (button.hidden && key === view) view = '';
+    button.setAttribute('aria-pressed', String(view === key));
+  }
+  personal.hidden = views.every(b => b.hidden);
+  el('forget').hidden = personal.hidden && !lastCopy && !counts.size;
+  const filter = view && view !== '常用' ? view : el('filter').value;
+  const order = rankTasks(tasks, {
+    role: el('role').value, favorites: view === '收藏' ? favorites : new Set(),
+    recent: view ? recent : [], counts: view ? counts : new Map()
+  });
+  const matches = findTasks(order, { query: search.value, filter, favorites, recent });
   el('manual-task').hidden = true;
-  el('sheet').hidden = matches.length === 0;
-  if (matches.length && (selectFirst || !matches.includes(active))) {
-    active = matches[0];
-    loadBrief();
-    renderCard();
-    sync();
-  }
-  renderShortcuts();
   el('count').textContent = matches.length + ' 張';
   el('empty').hidden = matches.length > 0;
-  el('empty').querySelector('p').textContent = filter === '收藏' && !favorites.size ?
-    '還沒有收藏。按小抄右上角的「收藏」，下次就能在這裡找到它。' :
-    filter === '最近複製' && !recent.length ? '複製小抄後，最近用過的四張會留在這裡。' :
-    '找不到符合的提示詞，換個說法或清除篩選試試。';
-  el('menu').hidden = !matches.length;
   list.replaceChildren();
   for (const task of matches) {
     const row = document.createElement('div');
@@ -147,7 +149,6 @@ function renderList(selectFirst = false) {
     row.append(b, copyButton);
     list.append(row);
   }
-  setOpen(expanded);
 }
 
 function showBrief(open) {
@@ -161,7 +162,8 @@ function updateText() {
   const raw = model === 'any' && level === 'auto' && !brief.trim();
   el('text').textContent = compose(active, model, level, brief);
   el('text').scrollTop = 0;
-  el('variant').textContent = raw && active.source ? '專欄原句' : levels[level] + (brief.trim() ? ' · 已加任務' : '');
+  el('hint').textContent = brief.trim() === active.example ? active.inspectExample : active.inspect;
+  el('variant').textContent = levels[level] + (brief.trim() ? ' · 已加任務' : raw && active.source ? ' · 原句' : '');
   el('reset').hidden = raw;
   el('manual').hidden = true;
   el('copy').querySelector('span').textContent = brief.trim() ? '複製整份' : '複製提示詞';
@@ -172,13 +174,15 @@ function updateText() {
 function renderBookmark() {
   const marked = favorites.has(active.id);
   el('fav').setAttribute('aria-pressed', String(marked));
-  el('fav').querySelector('span').textContent = marked ? '已收藏' : '收藏';
+  el('fav').querySelector('span').textContent = marked ? '已收藏' : '收藏這張';
 }
 
 function renderCard() {
-  el('label').textContent = active.group + '　／　' + nicknames[active.id];
+  const universal = active.id === 'universal';
+  el('label').hidden = !universal;
+  el('universal').hidden = universal;
+  for (const button of directions) button.setAttribute('aria-pressed', String(button.dataset.key === active.id));
   el('title').textContent = active.title;
-  el('hint').textContent = active.hint;
   const related = el('related');
   related.parentElement.hidden = !active.url;
   if (active.url) {
@@ -188,7 +192,7 @@ function renderCard() {
   showModel(model, active);
   const modelName = el('model-name').textContent;
   el('current').textContent = modelName;
-  el('speed').textContent = '直接複製「' + modelName + ' · ' + levels[level] + '」，不含你的材料。';
+  el('speed').textContent = '清單只複製「' + modelName + ' · ' + levels[level] + '」，不含你的材料。';
   choices.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.level === level)));
   renderBookmark();
   el('rec').textContent = active.level === level ? '' : '這題可試「' + levels[active.level] + '」。';
@@ -203,12 +207,12 @@ function loadBrief() {
 function pick(task, focus = false) {
   active = task;
   loadBrief();
-  expanded = false;
+  setOpen(false);
   renderList();
   renderCard();
-  if (focus && !el('sheet').hidden) {
+  if (focus) {
     el('title').focus({ preventScroll: true });
-    if (narrow.matches || el('sheet').getBoundingClientRect().top < 70) {
+    if (el('sheet').getBoundingClientRect().top < 76 || el('copy').getBoundingClientRect().bottom > innerHeight) {
       el('sheet').scrollIntoView({ block: 'start', behavior: 'instant' });
     }
   }
@@ -218,57 +222,83 @@ function readLink() {
   const params = new URLSearchParams(location.hash.slice(1));
   model = modelKey(params.get('model'));
   level = Object.hasOwn(levels, params.get('level')) ? params.get('level') : 'auto';
-  el('search').value = '';
-  filter = el('filter').value = '全部';
   const chosen = byId(params.get('pick'));
+  if (chosen && drafts.get(chosen.id)) paused.add(chosen.id);
   const restore = !params.has('pick') && !params.has('level') && !params.has('model') && lastCopy;
   if (restore) {
     model = lastCopy.model;
     level = lastCopy.level;
   }
-  pick(chosen || (restore && byId(restore.id)) || ordered()[0]);
+  pick(chosen || (restore && byId(restore.id)) || byId('universal'));
   if (params.has('model') && model === 'any' && params.get('model') !== 'any') notify('找不到這個版本，已改用不限模型。');
-  if (chosen && narrow.matches) requestAnimationFrame(() => el('sheet').scrollIntoView({ block: 'start', behavior: 'instant' }));
 }
 
-function filterBy(value) {
-  filter = value;
-  el('filter').value = value;
-  expanded = true;
+function openList(nextView = '') {
+  view = nextView;
+  setOpen(true);
+  renderList();
   list.scrollTop = 0;
-  renderList(Boolean(el('search').value.trim()) || filter === '最近複製');
 }
 
-el('filter').addEventListener('change', e => filterBy(e.target.value));
-el('role').addEventListener('change', () => {
-  el('search').value = '';
-  list.scrollTop = 0;
-  pick(ordered()[0]);
-  sync();
+el('filter').addEventListener('change', () => openList());
+el('role').addEventListener('change', () => openList(view));
+personal.addEventListener('click', e => {
+  const key = e.target.closest('button')?.dataset.view;
+  if (!key) return;
+  if (key === view) return setOpen(false);
+  search.value = '';
+  el('filter').value = '全部';
+  el('role').selectedIndex = 0;
+  openList(key);
 });
+
 el('shortcuts').addEventListener('click', e => {
   const b = e.target.closest('button[data-key]');
   if (!b) return;
-  filter = el('filter').value = '全部';
-  el('search').value = '';
   pick(byId(b.dataset.key));
   sync();
-  el('shortcuts').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
 });
-el('search').addEventListener('input', e => { if (!e.isComposing) filterBy(filter); });
-el('search').addEventListener('compositionend', () => filterBy(filter));
-el('search').addEventListener('keydown', e => {
+function backToDefault() {
+  pick(byId('universal'), true);
+  sync();
+}
+el('universal').addEventListener('click', backToDefault);
+function runSearch() {
+  // A new phrase searches every card, even right after browsing a personal list.
+  if (view) el('filter').value = '全部';
+  openList();
+}
+search.addEventListener('input', e => { if (!e.isComposing) runSearch(); });
+search.addEventListener('compositionend', runSearch);
+search.addEventListener('keydown', e => {
   if (e.isComposing || e.keyCode === 229) return;
-  if (e.key === 'Enter') { e.preventDefault(); list.querySelector('button')?.click(); }
-  if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); list.querySelector('button')?.focus(); }
+  if (e.key === 'Enter' || e.key === 'ArrowDown') {
+    e.preventDefault();
+    if (el('results').hidden) openList();
+    const results = list.querySelectorAll('[data-key]');
+    if (e.key === 'Enter' && results.length === 1) results[0].click();
+    else (results[0] || el('empty').querySelector('button')).focus();
+  }
 });
-el('menu').addEventListener('click', () => setOpen(!expanded));
-el('empty').querySelector('button').addEventListener('click', () => {
-  el('search').value = '';
-  filterBy('全部');
-  el('search').focus();
+el('menu').addEventListener('click', () => {
+  if (el('results').hidden) openList();
+  else setOpen(false);
 });
-narrow.addEventListener('change', () => setOpen(false));
+el('board').addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || e.isComposing || e.keyCode === 229 || el('results').hidden) return;
+  e.preventDefault();
+  setOpen(false);
+  search.focus();
+});
+const [emptyDefault, emptyAll] = el('empty').querySelectorAll('button');
+emptyDefault.addEventListener('click', backToDefault);
+emptyAll.addEventListener('click', () => {
+  search.value = '';
+  el('filter').value = '全部';
+  openList();
+  search.focus();
+});
+
 list.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
@@ -286,12 +316,24 @@ el('fav').addEventListener('click', () => {
   if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
   renderList();
   renderCard();
-  notify(save() ? (favorites.has(id) ? '已收藏，下次會排在前面。' : '已取消收藏。') : '目前瀏覽器只能暫存到這頁關閉。');
+  notify(save() ? (favorites.has(id) ? '已加入這個瀏覽器的「我的收藏」。' : '已取消收藏。') : '目前瀏覽器只能暫存到這頁關閉。');
 });
-el('configure').addEventListener('click', () => {
-  el('model').focus({preventScroll: true});
-  el('settings').scrollIntoView({block: 'center'});
+function setAdjust(open) {
+  el('adjust').hidden = !open;
+  el('configure').setAttribute('aria-expanded', String(open));
+}
+function showGuide() {
+  setAdjust(true);
+  el('guide').open = true;
+  requestAnimationFrame(() => el('guide').scrollIntoView({block: 'nearest'}));
+}
+el('configure').addEventListener('click', () => setAdjust(el('adjust').hidden));
+el('source').addEventListener('click', e => {
+  if (el('source').getAttribute('href') !== '#guide') return;
+  e.preventDefault();
+  showGuide();
 });
+
 connectPicker(() => model, key => {
   model = modelKey(key);
   renderCard();
@@ -346,24 +388,25 @@ el('reset').addEventListener('click', () => {
 
 el('forget').addEventListener('click', () => {
   if (!window.confirm('要清除這個瀏覽器裡的小抄收藏、複製紀錄和上次設定嗎？本頁正在編輯的內容會保留。')) return;
-  try { localStorage.removeItem(storeKey); }
-  catch { notify('瀏覽器不允許清除紀錄。'); return; }
+  try {
+    localStorage.removeItem(storeKey);
+    memoryOnly = false;
+  } catch { memoryOnly = true; }
   favorites.clear();
   counts.clear();
   recent = [];
   lastCopy = undefined;
-  filter = el('filter').value = '全部';
-  el('search').value = '';
+  setOpen(false);
   renderList();
   renderCard();
-  notify('這個瀏覽器的小抄紀錄已清除。');
+  notify(memoryOnly ? '已清除本頁暫存，無法存取瀏覽器的紀錄。' : '這個瀏覽器的小抄紀錄已清除。');
 });
 
 async function copy(share, intro = false, quickTask = null) {
   const taskId = quickTask?.id || active.id;
   const settings = { id: taskId, model, level };
   let value = el('text').textContent;
-  if (share) value = intro ? '下次要「' + active.title + '」，這張小抄可以直接複製。 ' + link() : link();
+  if (share) value = intro ? active.intro + '\n' + link() : link();
   // A list action always copies the template, even if this card has a draft.
   if (quickTask) value = compose(quickTask, model, level);
   el('manual-task').hidden = true;
@@ -398,21 +441,20 @@ async function copy(share, intro = false, quickTask = null) {
     renderList();
     if (keepFocus) list.querySelector('[data-copy="' + taskId + '"]')?.focus({preventScroll: true});
     const stored = save();
-    const message = quickTask ? '已複製「' + nicknames[taskId] + '」，不含你的材料。' : '已複製，可以貼給 AI 了。';
-    notify(message + (stored ? '' : '目前無法記住常用順序。'));
+    const message = '已複製' + (quickTask ? '模板，不含材料' : '') + '。';
+    notify(message + (stored ? '這個瀏覽器下次會開啟「' + byId(taskId).title + '」。' : '這個瀏覽器無法儲存紀錄。'));
   }
 }
-// A toast still needs to be visible when the search results are empty.
-el('board').append(el('feedback'));
 el('copy').addEventListener('click', () => copy(false));
 el('share').addEventListener('click', () => copy(true));
 el('intro').addEventListener('click', () => copy(true, true));
 window.addEventListener('hashchange', () => {
-  if (location.hash.startsWith('#pick=')) readLink();
+  if (location.hash === '#guide') showGuide();
+  else if (!location.hash || new URLSearchParams(location.hash.slice(1)).has('pick')) readLink();
 });
 if (tasks.every(t => t.text && t.check && t.quick)) {
   readLink();
   archive.hidden = true;
-  el('shortcuts').hidden = false;
   el('board').hidden = false;
+  if (location.hash === '#guide') showGuide();
 }

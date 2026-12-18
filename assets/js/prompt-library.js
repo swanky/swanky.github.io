@@ -1,7 +1,7 @@
 // Names people remember from the column are also shortcuts and search terms.
 export const nicknames = {
   universal: '萬用首選', share: '最頂、最神', polish: '無懈可擊', surprise: '驚為天人',
-  next: '多想一步', angles: '三種切角', ship: '工程驗收', edge: '對抗驗證',
+  next: '完美到讓我害怕', angles: '三種切角', ship: '工程驗收', edge: '對抗驗證',
   'taiwan-rewrite': '去 AI 腔', 'meeting-actions': '會議分工', 'line-decline': 'LINE 婉拒',
   'decision-brief': '主管簡報', 'verify-quotes': '查核引述', 'compare-costs': '比較報價',
   'teach-beginners': '教我入門', 'clarify-needs': '釐清需求', 'reproduce-bug': '重現錯誤'

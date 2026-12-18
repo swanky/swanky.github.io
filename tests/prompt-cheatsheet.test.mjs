@@ -240,3 +240,38 @@ test('每張小抄的交付要求、授權和停損條件跨版本保留', () =>
     }
   }
 });
+
+test('再好一點讓讀者自己選方向，口語、標點、全半形搜尋仍命中原卡', () => {
+  const state = { favorites: new Set(['next']), recent: ['ship'], role: '工程師', counts: new Map([['edge', 99]]) };
+  const ordered = rankTasks(tasks, state).map(t => ({ ...t, keys: t.keywords }));
+  const hits = (query, filter = '全部') => findTasks(ordered, { query, filter, ...state }).map(t => t.id);
+  const directions = ['share', 'polish', 'surprise', 'next'];
+  assert.deepEqual(hits('「 再 好 一 點！」'), directions);
+  assert.deepEqual(hits('再好一點', '寫作'), ['share', 'surprise']);
+  assert.deepEqual(hits('再好一點', '收藏'), ['next']);
+  assert.deepEqual(directions.map(id => tasks.find(t => t.id === id).title),
+    ['讓人想轉傳', '交出去經得起挑剔', '有驚喜，也站得住腳', '替我多想一步']);
+  for (const [query, id] of [
+    ['ＡＩ 味太重！', 'taiwan-rewrite'], ['太像 AI', 'taiwan-rewrite'], ['去 AI 腔', 'taiwan-rewrite'],
+    ['最頂、最神', 'share'], ['可落地實證', 'polish'], ['會議', 'meeting-actions'], ['AI 說修好了', 'ship'],
+    ['工程驗收', 'ship'], ['讓人看完想轉傳', 'share'], ['兼顧細節與創意', 'surprise'], ['多想一步', 'next']
+  ]) assert.equal(hits(query)[0], id, query);
+  for (const task of tasks) assert.equal(hits(task.title)[0], task.id, task.title);
+});
+
+test('17 張公開介紹與讀者核對句各有用途，不進入給 AI 的文字', () => {
+  assert.equal(tasks.length, 17);
+  for (const key of ['inspect', 'inspect_example', 'intro']) {
+    assert.equal(new Set(tasks.map(t => t[key])).size, tasks.length, key);
+    for (const task of tasks) {
+      assert.ok(task[key]?.trim(), task.id);
+      assert.doesNotMatch(task[key], /https?:|utm_|#pick=|[\r\n]/, task.id);
+      for (const level of levels) {
+        assert.ok(!compose(task, 'any', level, task.example).includes(task[key]), task.id);
+      }
+    }
+  }
+  const meeting = tasks.find(t => t.id === 'meeting-actions');
+  assert.doesNotMatch(meeting.inspect, /小芸|阿文/);
+  assert.match(meeting.inspect_example, /小芸/);
+});

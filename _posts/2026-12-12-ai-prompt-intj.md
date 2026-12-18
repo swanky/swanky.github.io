@@ -2,7 +2,7 @@
 title: "AI 提示詞寫「最牛逼」會比「最棒」好嗎？台灣版提示詞小抄"
 seo_title: "AI 提示詞怎麼寫？從「最牛逼」到「要可落地實證的」，台灣人的繁中 Prompt 小抄"
 date: 2026-12-12
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 published: true
 categories: [technical]
 tags: [提示詞, 繁體中文, ChatGPT, AI 寫作, 提示詞敏感度]
@@ -33,6 +33,7 @@ extra_css: |
   .post-content .ip-words tr :is(th,td) { font-size: 1rem; text-align: left; vertical-align: middle; padding: .65em; white-space: normal; min-width: 0; line-height: 1.65; letter-spacing: normal; overflow-wrap: anywhere }
   .post-content .ip-words th:first-child { width: 35% }
   .post-content .ip-copy { display: inline-block; font: inherit; font-weight: 700; text-align: left; border: 1px solid #c8ac6c; border-radius: 7px; color: #694700; background: #fffaf0; padding: .4em .6em; min-height: 44px; max-width: 100%; cursor: pointer }
+  .post-content .ip-prompt .ip-try { display: inline-block; margin-left: 1rem; padding: .65rem 0; font-size: .95rem; text-decoration: underline; text-underline-offset: .22em }
   .post-content .ip-copy::after { content: ""; display: inline-block; width: .62em; height: .76em; border: 1.5px solid; box-shadow: 3px 3px 0 -1px #fffaf0, 3px 3px 0 currentColor; margin: 0 .35em 0 .55em }
   .post-content .ip-copy:is(:focus-visible,:hover) { background: #ffecb4 }
   #ip-status:not(:empty) { position: fixed; bottom: 4rem; left: 50%; transform: translateX(-50%); width: max-content; max-width: 90vw; padding: .65em 1em; border-radius: 8px; color: white; background: #232020; z-index: 1090; pointer-events: none }
@@ -660,7 +661,9 @@ Kostić 等人在 2026 年發表的《Same Meaning, Different Scores》，讓 23
     }
     timer = setTimeout(() => { status.textContent = ''; }, 2200);
   }
-  for (const section of document.querySelectorAll('.ip-prompt')) {
+  {% assign by_source = site.data.prompt_classics | sort: 'source' %}
+  const cardIds = {{ by_source | map: 'id' | jsonify }};
+  for (const [index, section] of document.querySelectorAll('.ip-prompt').entries()) {
     const prompt = section.querySelector('p');
     const button = document.createElement('button');
     button.type = 'button';
@@ -669,6 +672,13 @@ Kostić 等人在 2026 年發表的《Same Meaning, Different Scores》，讓 23
     button.setAttribute('aria-label', '複製這段「' + section.querySelector('h3').textContent + '」');
     button.addEventListener('click', () => copy(prompt.textContent, prompt));
     section.append(button);
+    if (!cardIds[index]) continue;
+    const link = document.createElement('a');
+    link.className = 'ip-try';
+    link.href = "{{ '/education/ai/prompt-cheatsheet/' | relative_url }}#pick=" + cardIds[index] + '&model=any&level=auto';
+    link.textContent = '用這段試填';
+    link.setAttribute('aria-label', '用這段試填「' + section.querySelector('h3').textContent + '」');
+    section.append(link);
   }
 })();
 </script>
