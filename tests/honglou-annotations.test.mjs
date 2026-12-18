@@ -131,7 +131,8 @@ test('對位是真的：每條錨點引文都是正文該位置之前的實際�
   assert.equal(checked, TOTAL_NOTES);
   // 對位覆蓋率會隨底本重抓而微調，但不該崩掉——掉下來代表標記在轉換途中被吃掉了
   assert.ok(inPara >= 3700, `只有 ${inPara} 條對到段內位置，低於預期（應約 3769）`);
-  assert.ok(withAnchor >= 3500, `只有 ${withAnchor} 條附得出引文，低於預期（應約 3585）`);
+  assert.ok(withAnchor >= 3500, `只有 ${withAnchor} 條附得出引文，低於預期（應約 3611）`);
+  assert.ok(withAnchor < inPara && inPara < checked, '須區分有引文、只有段內位置與獨立批語');
 });
 
 test('每一回頁面的批語條數與該回資料檔筆數相符，全書合計 4008', () => {
@@ -280,7 +281,8 @@ test('有批語的章回頁：說明文案用白話、不再宣稱沒有對位�
   assert.equal((rendered.match(/一字未刪改/g) || []).length, 1);
   // 已經逐段對位了，舊的「沒有標明寫在哪一句旁邊」不能再留著
   assert.equal(rendered.includes('抄本本身沒有標明'), false, '文案還在說抄本沒有標明位置，但現在已經對位了');
-  assert.match(rendered, /照抄本原本夾在正文裡的位置/, '沒有說明批語位置的依據');
+  // 資料能證明謄本的段內位置與引文，不能證明與原抄本版面相同。
+  assert.doesNotMatch(rendered, /照抄本原本夾在正文裡的位置/);
   // 工具列要有把批語收起來的開關（預設顯示）
   assert.match(rendered, /ann_toggle=has_ann/, 'topbar 沒有收到批語開關的參數');
   const topbar = readFileSync('_includes/book/topbar.html', 'utf8');
@@ -290,6 +292,8 @@ test('有批語的章回頁：說明文案用白話、不再宣稱沒有對位�
   const jargon = ['對位', '段落 id', 'jsonl', 'JSON', 'id 欄位', 'schema', 'render', '索引', '快取', 'offset'];
   const copy = /\{%-?\s*if has_ann\s*-?%\}([\s\S]*?)\{%-?\s*endif\s*-?%\}/.exec(rendered);
   assert.ok(copy, '找不到批語說明文案');
+  assert.match(copy[1], /能對到原句的批語，開頭用引號標出那句話/, '要說明怎麼辨認批語對應的正文');
+  assert.match(copy[1], /回前總評等批語未必有對應的原句/, '不能暗示每條批語都有對應引文');
   for (const w of jargon) {
     assert.ok(!copy[1].includes(w), `批語說明出現訪客看不懂的用語「${w}」`);
   }
