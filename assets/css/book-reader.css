@@ -77,6 +77,33 @@ html.bk-paper {
 /* 觸控目標：連結與按鈕都撐到 40px 高（WCAG 2.5.8 的 24px 只是下限，閱讀工具列
  * 手指點的頻率高，給到 40px）。視覺尺寸不變，靠 padding 把可點範圍撐開。 */
 .bk-topnav a { display: inline-flex; align-items: center; min-height: 40px; letter-spacing: .06em; white-space: nowrap; }
+.bk-tools { display: flex; align-items: center; gap: .62rem; font-size: .82rem; }
+.bk-topbar--reader .bk-topnav { order: 1; }
+.bk-topbar--reader .bk-brand { flex: 1; }
+.bk-alternate, .bk-gap { display: inline-flex; align-items: center; min-height: 40px; white-space: nowrap; }
+.bk-alternate { text-decoration: underline !important; text-underline-offset: .28em; }
+.bk-gap, .bk-omission { color: var(--bk-muted); }
+.bk-omission { margin: 2rem 0 0; border-top: 1px solid var(--bk-line); padding: 1rem 0; }
+.bk :focus-visible { outline: 2px solid var(--bk-gold-bright); outline-offset: 3px; }
+.bk :is(#chapter-body, #chapter-list, #editions, #charlist, .bk-char, .bk-chapter-list a, .bk-reader a) { scroll-margin-top: 8rem; }
+
+/* 窄螢幕上導覽、閱讀工具分兩行。回主站仍在第一行右側。 */
+@media (max-width: 960px) {
+  .bk-topbar--reader { flex-wrap: wrap; gap: .25rem .5rem; padding-block: .4rem; }
+  .bk-topbar--reader .bk-topnav { order: 0; }
+  .bk-topbar--reader .bk-brand small { display: none; }
+  .bk-tools { width: 100%; justify-content: flex-end; gap: .4rem; flex-wrap: wrap; }
+  .bk-alternate, .bk-gap { margin-right: auto; font-size: .8rem; }
+}
+@media (max-width: 360px) {
+  .bk .bk-topbar { column-gap: .35rem; padding-inline: .65rem; }
+  .bk .bk-topnav { gap: .56rem; }
+  .bk .bk-brand { gap: .35rem; }
+  .bk .bk-brand span:not(.bk-seal) { font-size: .84rem; letter-spacing: .025em; }
+  .bk .bk-tools { gap: .26rem; }
+  .bk .bk-sizer button { min-width: 30px; padding-inline: .22rem; }
+  .bk .bk-paper-btn { min-width: 34px; padding-inline: .28rem; }
+}
 
 .bk-sizer { display: inline-flex; border: 1px solid var(--bk-line); }
 .bk-sizer button { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; min-height: 38px; background: none; border: 0; padding: .2rem .45rem; color: var(--bk-muted); font-family: var(--bk-serif); cursor: pointer; line-height: 1.6; }
@@ -104,6 +131,7 @@ html.bk-paper {
 .bk-reader .bk-joined { margin: 0 0 1.5em; text-align: justify; text-indent: 2em; }
 .bk-reader .bk-joined > p { display: inline; margin: 0; text-indent: 0; }
 .bk-reader p:target { background: color-mix(in srgb, var(--bk-gold) 18%, transparent); outline: 1px solid var(--bk-line); outline-offset: .3em; }
+.bk-reader ::highlight(bk-quote) { color: var(--bk-on-gold); background: var(--bk-gold); }
 
 /* ── 換頁 ─────────────────────────────── */
 .bk-pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: .8rem; align-items: stretch; margin: clamp(34px, 5vw, 52px) 0 0; }

@@ -65,7 +65,23 @@
   {%- assign has_ann = false -%}
   {%- if content contains 'annotations:begin' -%}{%- assign has_ann = true -%}{%- endif -%}
 
-  {%- include book/topbar.html brand_url=book_url brand_name=book.title brand_sub=edition.label seal=seal toc_url=toc_url reader_tools=true ann_toggle=has_ann -%}
+  {%- comment -%}只配對同書同回。分段、回目文字因底本而異，不能照搬段號。{%- endcomment -%}
+  {%- capture edition_links -%}
+    {%- if book.editions.size > 1 -%}
+      {%- assign same_chapter = site.books | where: 'book_id', page.book_id | where: 'chapter', page.chapter -%}
+      {%- for other in book.editions -%}
+        {%- if other.id == edition.id -%}{%- continue -%}{%- endif -%}
+        {%- assign alt = same_chapter | where: 'edition_id', other.id | first -%}
+        {%- assign short_name = other.label | split: '（' | first -%}
+        {%- if alt -%}
+          <a class="bk-alternate" href="{{ alt.url | relative_url }}" aria-label="換讀{{ short_name }}{{ alt.label }}，從回首開始">換讀{{ short_name }}</a>
+        {%- elsif other.missing_chapters contains page.chapter -%}
+          <span class="bk-gap">{{ short_name }}缺此回</span>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- include book/topbar.html brand_url=book_url brand_name=book.title brand_sub=edition.label seal=seal toc_url=toc_url reader_tools=true ann_toggle=has_ann edition_links=edition_links -%}
 
   {%- assign siblings = site.books | where: 'book_id', page.book_id | where: 'edition_id', page.edition_id | sort: 'chapter' -%}
   {%- assign idx = -1 -%}
@@ -101,11 +117,20 @@
     {% include chapter-anchors.html anchors=bk_anchors prefix='bk' id_mode='id' chapter=page.chapter fidelity=edition.text_fidelity %}
     {%- endif -%}
 
-    <article id="chapter-body" class="bk-reader" data-book="{{ book.id }}" data-prev="{% if prev_c %}{{ prev_c.url | relative_url }}{% endif %}" data-next="{% if next_c %}{{ next_c.url | relative_url }}{% endif %}">
+    <article id="chapter-body" class="bk-reader" data-book="{{ book.id }}"{% if book.editions.size > 1 %} data-edition="{{ edition.label | split: '（' | first }}"{% endif %} data-prev="{% if prev_c %}{{ prev_c.url | relative_url }}{% endif %}" data-next="{% if next_c %}{{ next_c.url | relative_url }}{% endif %}">
       {% include book/chapter-text.html %}
     </article>
 
     {%- comment -%}沒有上一篇／下一篇時加修飾 class，讓格線收攏（卷首、楔子、末回）{%- endcomment -%}
+    {%- for n in edition.missing_chapters -%}
+      {%- assign before = n | minus: 1 -%}
+      {%- assign after = n | plus: 1 -%}
+      {%- if page.chapter == before or page.chapter == after -%}
+        {%- assign replacement = site.books | where: 'book_id', page.book_id | where: 'edition_id', book.primary_edition | where: 'chapter', n | first -%}
+        {%- assign primary = book.editions | where: 'id', book.primary_edition | first -%}
+        {% if replacement %}<p class="bk-omission">這份底本缺{{ replacement.label }}。<a href="{{ replacement.url | relative_url }}">改讀{{ primary.label }}{{ replacement.label }}</a>，或照本版順序翻頁。</p>{% endif %}
+      {%- endif -%}
+    {%- endfor -%}
     <nav class="bk-pager{% unless prev_c %} bk-pager--noprev{% endunless %}{% unless next_c %} bk-pager--nonext{% endunless %}" aria-label="回目換頁">
       {%- if prev_c %}
       <a href="{{ prev_c.url | relative_url }}" rel="prev"><span class="dir">◀ 上一篇</span><span class="ttl">{{ prev_c.label }}{% if prev_c.couplet != '' %}　{{ prev_c.couplet | truncate: 18 }}{% endif %}</span></a>
@@ -136,7 +161,7 @@
       <p>本頁是《{{ book.title }}》{{ edition.label }}的原文，站上<b>不做任何改動</b>。但有一點要老實說：這份謄本有一部分用字被轉換過（例如「裡」寫成「里」、「於」寫成「于」），所以我們不會說它一字未改。想讀用字更講究的版本，可以對照本書的其他底本。</p>
       {%- endcase -%}
       {%- if has_ann -%}
-      <p>這一回的批語照抄本原本夾在正文裡的位置，分別列在它所批的那一段後面；每條開頭用引號標出它旁邊的那一句原文，接著是出處記號與批語本文。批語字體小一級、左邊有一道細線，和正文分得開，正文一個字都沒有被夾進去。想只讀原文，按上方工具列的「批」就能把批語收起來。</p>
+      <p>本站將批語與正文分開。能對到原句的批語，開頭用引號標出那句話。回前總評等批語未必有對應的原句。想只讀原文，按上方工具列的「批」即可收起。</p>
       {%- endif -%}
       <dl>
         <dt>底本</dt><dd>{{ edition.label }}{% if edition.note %}（{{ edition.note }}）{% endif %}</dd>
@@ -149,7 +174,7 @@
   </main>
 
   {%- include book/footer.html -%}
-  <script src="{{ '/assets/js/book-reader.js' | relative_url }}?v=20260908-1" defer></script>
+  <script src="{{ '/assets/js/book-reader.js' | relative_url }}?v=20261218-2" defer></script>
   {%- if bk_anchors and bk_anchors.size > 0 -%}
   <script src="{{ '/assets/js/chapter-anchors.js' | relative_url }}?v=20260815-1" defer></script>
   {%- endif -%}

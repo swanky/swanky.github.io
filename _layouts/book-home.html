@@ -10,8 +10,21 @@
 {%- assign chars = site.data.book_characters[page.book_id] -%}
 {%- capture page_title %}{{ book.title }}　原文閱讀{% endcapture -%}
 {%- capture page_desc %}{{ book.title }}（{{ book.author }}・{{ book.era }}代）原文全文閱讀。{{ book.blurb }}{% endcapture -%}
+{%- assign cover = book.og_image -%}
+{%- assign cover_alt = book.og_image_alt -%}
+{%- if page.home_feature -%}
+  {%- assign page_title = page.title -%}
+  {%- assign page_desc = page.description -%}
+  {%- assign cover = page.og_image -%}
+  {%- assign cover_alt = page.og_image_alt -%}
+  {%- assign jump = page.url | append: '#lookup' -%}
+  {%- assign portraits_url = page.url | append: 'characters/' -%}
+{%- endif -%}
 <head>
-  {%- include book/head.html page_title=page_title description=page_desc og_type='website' og_image=book.og_image og_image_width=1200 og_image_height=630 og_image_alt=book.og_image_alt -%}
+  {%- include book/head.html page_title=page_title description=page_desc og_type='website' og_image=cover og_image_width=1200 og_image_height=630 og_image_alt=cover_alt -%}
+  {% if page.home_feature %}
+  <link rel="stylesheet" href="{{ page.home_feature | prepend: '/assets/css/' | append: '.css' | relative_url }}?v=20261218-2">
+  {% endif %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -21,7 +34,7 @@
     "author": { "@type": "Person", "name": {{ book.author | jsonify }} },
     "inLanguage": "zh-TW",
     "url": {{ page.url | absolute_url | jsonify }},
-    "description": {{ book.blurb | jsonify }}
+    "description": {{ page.description | default: book.blurb | jsonify }}
   }
   </script>
   <script type="application/ld+json">
@@ -37,16 +50,25 @@
 </head>
 <body class="bk" data-book="{{ book.id }}">
   <a class="bk-skip" href="#editions">跳到版本列表</a>
-  {%- include book/topbar.html brand_url='/books/' brand_name='古典小說書房' brand_sub='CLASSIC NOVELS' seal=seal -%}
+  {%- include book/topbar.html brand_url='/books/' brand_name='古典小說書房' brand_sub='CLASSIC NOVELS' seal=seal toc_url=jump toc_label='選回' portraits_url=portraits_url -%}
 
-  <main class="bk-shell-narrow">
+  <main class="{% if page.home_feature %}bk-shell {{ page.home_feature }}{% else %}bk-shell-narrow{% endif %}">
+    <div class="bk-home-path">
     <nav class="bk-crumb" aria-label="麵包屑">
       <ol>
         <li><a href="{{ '/books/' | relative_url }}">古典小說書房</a></li>
         <li aria-current="page">{{ book.title }}</li>
       </ol>
     </nav>
+    {% if page.home_feature %}
+      <a href="#editions">選版本</a>
+      <button type="button" data-paper-toggle aria-pressed="false" aria-label="米紙模式" hidden><span>米紙</span><span>深色</span></button>
+    {% endif %}
+    </div>
 
+    {% if page.home_feature %}
+    {% include book/{{ page.home_feature }}.html %}
+    {% else %}
     <header class="bk-hero">
       <span class="bk-kicker">{{ book.author }}・{{ book.era }}代</span>
       <h1>{{ book.title }}</h1>
@@ -124,9 +146,13 @@
       </dl>
       {%- endfor %}
     </aside>
+    {% endif %}
   </main>
 
   {%- include book/footer.html -%}
-  <script src="{{ '/assets/js/book-reader.js' | relative_url }}?v=20260811-1" defer></script>
+  <script src="{{ '/assets/js/book-reader.js' | relative_url }}?v=20261218-2" defer></script>
+  {% if page.home_feature %}
+  <script type="module" src="{{ page.home_feature | prepend: '/assets/js/' | append: '.js' | relative_url }}?v=20261218-2"></script>
+  {% endif %}
 </body>
 </html>

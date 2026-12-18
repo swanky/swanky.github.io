@@ -1,30 +1,31 @@
 {%- comment -%}
-  通用頂欄。參數：
-    brand_url / brand_name（必填）、brand_sub（選；小標）、seal（選；朱印一字）
-    toc_url / toc_label（選；有值才顯示「回目」入口）
-    reader_tools（選；true 時顯示字級與米紙鈕——只有章回頁需要）
-    ann_toggle（選；true 時多一個批語顯示／隱藏鈕——只有帶批語的底本需要）
+  通用頂欄。brand_url／brand_name 必填。可傳 brand_sub、seal、toc_url／toc_label、portraits_url。
+  章回頁傳 reader_tools，可另外傳 edition_links（用回號配對的連結）及 ann_toggle。
 {%- endcomment -%}
-  <header class="bk-topbar">
+  <header class="bk-topbar{% if include.reader_tools %} bk-topbar--reader{% endif %}">
     <a class="bk-brand" href="{{ include.brand_url | relative_url }}">
       {%- if include.seal %}<span class="bk-seal" aria-hidden="true">{{ include.seal }}</span>{% endif -%}
       <span>{{ include.brand_name }}{% if include.brand_sub %}<small>{{ include.brand_sub }}</small>{% endif %}</span>
     </a>
     <nav class="bk-topnav" aria-label="閱讀導覽">
       {%- if include.toc_url %}<a href="{{ include.toc_url | relative_url }}">{{ include.toc_label | default: '回目列表' }}</a>{% endif %}
+      {%- if include.portraits_url %}<a class="hide-m" href="{{ include.portraits_url | relative_url }}">人物</a>{% endif %}
       <a href="{{ '/books/search/' | relative_url }}">找原文</a>
-      <a class="hide-m" href="{{ '/books/' | relative_url }}">全部作品</a>
+      {% unless include.toc_url == '/books/' %}<a class="hide-m" href="{{ '/books/' | relative_url }}">全部作品</a>{% endunless %}
       <a href="{{ '/' | relative_url }}">回主站</a>
-      {%- if include.reader_tools %}
-      <span class="bk-sizer" role="group" aria-label="調整文字大小">
-        <button type="button" class="sz-s" data-size="s" aria-pressed="false">文</button>
-        <button type="button" class="sz-m" data-size="m" aria-pressed="true">文</button>
-        <button type="button" class="sz-l" data-size="l" aria-pressed="false">文</button>
-      </span>
-      <button type="button" class="bk-paper-btn" data-paper-toggle aria-pressed="false" title="深色底／米紙色底切換">紙</button>
-      {%- if include.ann_toggle %}
-      <button type="button" class="bk-paper-btn bk-ann-btn" data-ann-toggle aria-pressed="true" title="目前顯示批語，按一下隱藏">批</button>
-      {%- endif %}
-      {%- endif %}
     </nav>
+    {%- if include.reader_tools %}
+    <div class="bk-tools" role="group" aria-label="閱讀工具">
+      {{ include.edition_links }}
+      <span class="bk-sizer" role="group" aria-label="調整文字大小">
+        <button type="button" class="sz-s" data-size="s" aria-pressed="false" aria-label="小字">文</button>
+        <button type="button" class="sz-m" data-size="m" aria-pressed="true" aria-label="中字">文</button>
+        <button type="button" class="sz-l" data-size="l" aria-pressed="false" aria-label="大字">文</button>
+      </span>
+      <button type="button" class="bk-paper-btn" data-paper-toggle aria-pressed="false" aria-label="米紙模式" title="深色底／米紙色底切換">紙</button>
+      {%- if include.ann_toggle %}
+      <button type="button" class="bk-paper-btn bk-ann-btn" data-ann-toggle aria-pressed="true" aria-label="顯示批語" title="目前顯示批語，按一下隱藏">批</button>
+      {%- endif %}
+    </div>
+    {%- endif %}
   </header>

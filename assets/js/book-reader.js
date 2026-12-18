@@ -34,23 +34,52 @@
     var pct = currentPct();
     store(POS_KEY, {
       url: location.pathname,
-      label: h1 ? h1.childNodes[0].textContent.trim() : '',
+      label: (reader.dataset.edition ? reader.dataset.edition + '・' : '') +
+        (h1 ? h1.childNodes[0].textContent.trim() : ''),
       pct: Math.round(pct * 1000) / 1000,
       t: Date.now()
     });
     if (!markedRead && pct >= 0.7) {
       markedRead = true;
-      var set = load(SET_KEY) || [];
+      var set = load(SET_KEY);
+      if (!Array.isArray(set)) set = [];
       if (set.indexOf(location.pathname) === -1) { set.push(location.pathname); store(SET_KEY, set); }
     }
   }
 
   if (reader) {
+    // 先用穩定的段號，再在該段內逐字定位。選取範圍與標記都不改寫底本。
+    var quote = new URLSearchParams(location.search).get('quote');
+    if (quote && quote.length <= 160) window.addEventListener('load', function () {
+      var p = document.getElementById(location.hash.slice(1));
+      if (!p || !reader.contains(p) || !p.matches('p[id^="p-"]')) return;
+      var walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      var node;
+      while ((node = walker.nextNode())) {
+        var start = node.data.indexOf(quote);
+        if (start === -1) continue;
+        var range = new Range();
+        range.setStart(node, start);
+        range.setEnd(node, start + quote.length);
+        if (window.CSS && CSS.highlights && window.Highlight) {
+          CSS.highlights.set('bk-quote', new Highlight(range));
+        }
+        requestAnimationFrame(function () {
+          var top = range.getBoundingClientRect().top;
+          window.scrollBy({ top: top - Math.max(132, window.innerHeight * .3), behavior: 'instant' });
+        });
+        break;
+      }
+    });
     var prevPos = load(POS_KEY); // 先取舊值，savePos 會覆寫
     window.addEventListener('scroll', function () {
       if (posTimer) clearTimeout(posTimer);
       posTimer = setTimeout(savePos, 300);
     }, { passive: true });
+    window.addEventListener('pagehide', function () {
+      clearTimeout(posTimer);
+      savePos();
+    });
     savePos();
     // 從目錄「接著上次讀」進來（#continue）：等版面穩定後跳回上次位置
     if (location.hash === '#continue' && prevPos && prevPos.url === location.pathname && prevPos.pct > 0.02) {
@@ -65,17 +94,24 @@
 
   // ── 目錄頁：續讀入口與已讀標記 ──
   var resume = document.querySelector('[data-resume]');
-  if (resume) {
+  function syncResume() {
     var pos = load(POS_KEY);
-    if (pos && pos.url) {
+    if (pos && typeof pos.url === 'string' && pos.url.startsWith('/' + bookId + '/text/') &&
+        !/[?#\\]|\.\./.test(pos.url)) {
       var a = resume.querySelector('a');
       a.setAttribute('href', pos.url + '#continue');
       a.querySelector('[data-resume-label]').textContent = pos.label || '上次讀到的地方';
       resume.hidden = false;
+    } else {
+      resume.hidden = true;
     }
   }
-  var readSet = load(SET_KEY) || [];
-  if (readSet.length) {
+  if (resume) {
+    syncResume();
+    window.addEventListener('pageshow', syncResume);
+  }
+  var readSet = load(SET_KEY);
+  if (Array.isArray(readSet) && readSet.length) {
     document.querySelectorAll('.bk-chapter-list a').forEach(function (a) {
       if (readSet.indexOf(new URL(a.href, location.href).pathname) !== -1) a.parentNode.classList.add('is-read');
     });
@@ -105,6 +141,7 @@
   // ── 米紙模式（跨作品共用偏好；class 由 layout head 的防閃爍腳本先行套用）──
   var paperBtn = document.querySelector('[data-paper-toggle]');
   if (paperBtn) {
+    paperBtn.hidden = false;
     var syncPaper = function () { paperBtn.setAttribute('aria-pressed', String(root.classList.contains('bk-paper'))); };
     paperBtn.addEventListener('click', function () {
       root.classList.toggle('bk-paper');
@@ -131,7 +168,19 @@
       try { localStorage.setItem('bk-ann', root.classList.contains('bk-ann-off') ? '0' : '1'); } catch (e) { /* 忽略 */ }
       syncAnn();
     });
+    // 分享的批語要能直達。這次暫時展開，不改寫平常的閱讀偏好。
+    function revealNote() {
+      var note = document.getElementById(location.hash.slice(1));
+      if (!note || !note.classList.contains('bk-ann-item')) return;
+      root.classList.remove('bk-ann-off');
+      var fold = note.closest('details');
+      if (fold) fold.open = true;
+      syncAnn();
+      note.scrollIntoView({ block: 'start' });
+    }
     syncAnn();
+    window.addEventListener('hashchange', revealNote);
+    if (location.hash) window.addEventListener('load', revealNote);
   }
 
   // ── 閱讀進度條 ──

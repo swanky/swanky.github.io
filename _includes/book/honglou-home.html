@@ -1,0 +1,172 @@
+{%- comment -%}
+  沿用 book-home 的書目、導覽、版面與頁尾。三組對讀的段號與側批編號分開保存，
+  由 tests/honglou-home.test.mjs 逐句比對兩份原文、批語所附原句和人物資料。
+{%- endcomment -%}
+{%- assign full = all_chapters | where: 'edition_id', book.primary_edition | sort: 'chapter' -%}
+{%- assign early = all_chapters | where: 'edition_id', 'gengchen-78' | sort: 'chapter' -%}
+{%- assign primary = book.editions | where: 'id', book.primary_edition | first -%}
+{%- assign annotated = book.editions | where: 'id', 'gengchen-78' | first -%}
+{%- assign main_three = full | where: 'chapter', 3 | first -%}
+{%- assign early_three = early | where: 'chapter', 3 | first -%}
+{%- assign missing = full | where: 'chapter', annotated.missing_chapters.first | first -%}
+{%- assign readings = site.data.honglou_readings -%}
+{%- assign anchors = site.data.book_anchors['honglou-wikisource-120'] -%}
+{%- assign main_toc = page.url | append: 'text/' -%}
+{%- assign early_toc = main_toc | append: annotated.id | append: '/' -%}
+
+<p class="hl-resume" data-resume hidden><a href="#">接著上次讀　<b data-resume-label></b> →</a></p>
+
+<section class="hl-front" aria-labelledby="hl-title">
+  <div class="hl-title">
+    <p>{{ book.era }}代　{{ book.author }}</p>
+    <h1 id="hl-title">{{ book.title }}<small aria-label="又名{{ book.alternate_titles.first }}">{{ book.alternate_titles.first }}</small></h1>
+  </div>
+  <figure class="hl-pair">
+    <div class="hl-leaves">
+      {%- for line in readings.first.lines -%}
+        {%- assign actor = chars | where: 'slug', line.person | first -%}
+        <a class="hl-leaf" href="{{ main_three.url | relative_url }}?quote={{ line.quote | url_encode }}#p-003-{{ line.main }}" aria-label="讀第三回，{{ line.who }}的原文">
+          <img src="{{ '/assets/img/books/honglou/characters/' | append: actor.image | relative_url }}" width="{{ actor.width }}" height="{{ actor.height }}" alt="{{ actor.name }}定妝照" {% if forloop.first %}fetchpriority="high"{% endif %}>
+          <span>{{ actor.name }}</span><em>{% if forloop.first %}心下想道{% else %}因笑道{% endif %}</em>
+        </a>
+      {%- endfor -%}
+    </div>
+    <figcaption>點人像讀原文<a href="{{ portraits_url | relative_url }}">看 {{ chars.size }} 位人物定妝照 →</a></figcaption>
+  </figure>
+  <div class="hl-invite">
+    <h2>寶黛初見，誰先覺得眼熟？</h2>
+    <p>寶玉說{{ readings.first.lines.last.quote }}<br>賈母聽到這一句。你比她多讀到一句。</p>
+    <div class="hl-open">
+      <a href="#first-meeting">把兩句放在一起讀 <span aria-hidden="true">↓</span></a>
+      <a href="{{ full.first.url | relative_url }}">從第一回讀起</a>
+    </div>
+  </div>
+</section>
+
+<section class="hl-chapter" aria-label="第三回對讀">
+  <nav class="hl-selector" aria-label="第三回，選一處對讀">
+    <a class="hl-third" href="{{ main_three.url | relative_url }}">{{ main_three.label }}原文 ↗</a>
+    {%- for story in readings %}
+    <a href="#{{ story.id }}" data-pair>{{ story.label }}</a>
+    {%- endfor %}
+  </nav>
+  {%- for story in readings %}
+  <article id="{{ story.id }}" class="hl-spread" aria-labelledby="{{ story.id }}-title" tabindex="-1">
+    <div class="hl-heading">
+      <h2 id="{{ story.id }}-title">{{ story.title }}</h2>
+      <button type="button" data-share="{{ story.share | escape }}" hidden>分享這一處</button>
+    </div>
+    <div class="hl-columns">
+    {%- for line in story.lines %}
+      {%- assign person = chars | where: 'slug', line.person | first %}
+      <div class="hl-line">
+        <h3><a href="{{ portraits_url | relative_url }}#{{ person.slug }}" title="看{{ person.name }}定妝照">{{ line.who }}</a></h3>
+        <blockquote cite="{{ main_three.url | relative_url }}#p-003-{{ line.main }}">{{ line.quote }}</blockquote>
+        <div class="hl-original">
+          <a href="{{ main_three.url | relative_url }}?quote={{ line.quote | url_encode }}#p-003-{{ line.main }}" aria-label="{{ line.who }}，讀一百二十回本原段">一百二十回本 ↗</a>
+          <a href="{{ early_three.url | relative_url }}?quote={{ line.earlyQuote | default: line.quote | url_encode }}#p-003-{{ line.early }}" aria-label="{{ line.who }}，讀庚辰本原段">庚辰本 ↗</a>
+        </div>
+        <aside class="hl-note" aria-label="{{ line.who }}的脂批">
+          <a href="{{ early_three.url | relative_url }}#honglou-003-a{{ line.note }}" aria-label="在庚辰本頁看{{ line.who }}所附甲戌側批">甲戌側批 ↗</a>{% if line.at %}<small>批「{{ line.at }}」</small>{% endif %}
+          <p>{{ line.comment }}</p>
+        </aside>
+      </div>
+    {%- endfor %}
+    </div>
+    {% if story.bridge %}<p class="hl-between">兩次答話之間，{{ story.bridge }} <a href="{{ main_three.url | relative_url }}?quote={{ story.bridge | url_encode }}#p-003-{{ story.lines.first.main }}">讀原段 ↗</a></p>{% endif %}
+    <p class="hl-reading"><b>換個讀法</b>{{ story.reading }}</p>
+    <p class="hl-source">引文取自一百二十回本。脂批是寫在原文旁的評語，這兩條在本站庚辰本頁標為「甲戌側批」。{% if story.lines.last.earlyQuote %}「腳步」在庚辰本頁作「脚步」。{% endif %}</p>
+  </article>
+  {%- endfor %}
+</section>
+
+<section id="lookup" class="hl-section" aria-labelledby="lookup-title">
+  <div class="hl-heading">
+    <h2 id="lookup-title">想讀哪一段？</h2>
+    <a id="full-search" href="{{ '/books/search/' | relative_url }}?in=honglou-wikisource-120">找原文全文 ↗</a>
+  </div>
+  <div id="finder" hidden>
+    <label class="hl-find" for="query">回數、回目、人物或情節</label>
+    <input type="search" id="query" placeholder="例如「第六十七回」或「林妹妹」" aria-describedby="scope" autocomplete="off" maxlength="80">
+    <div class="hl-samples">
+      {% assign prompts = '黛玉葬花,鳳姐,劉姥姥,第六十七回' | split: ',' %}
+      {% for prompt in prompts %}<button type="button">{{ prompt }}</button>{% endfor %}
+    </div>
+    <p class="hl-source" id="scope">輸入回數可選版本。情節標題由 AI 整理，連到一百二十回本的原段。要找書裡的一句話，可查全文。</p>
+    <p id="feedback" role="status"></p>
+    <ol id="matches"></ol>
+    <button type="button" id="more" hidden>顯示更多</button>
+  </div>
+  <noscript><p>可直接從下方兩份回目列表選回，或點人物讀第三回。</p></noscript>
+  <div class="hl-trail">
+    <h3>跟黛玉走進賈府</h3>
+    <p>第三回<span>・</span>點名字讀這一段</p>
+    <ol>
+      {%- assign route = 'jia-mu,wang-xifeng,jia-baoyu,xi-ren' | split: ',' -%}
+      {%- assign stops = '7,10,20,26' | split: ',' -%}
+      {%- for slug in route -%}
+        {%- assign actor = chars | where: 'slug', slug | first -%}
+        {%- assign stop = stops[forloop.index0] | plus: 0 -%}
+        {%- assign scene = anchors.c3 | where: 'p', stop | first -%}
+        <li><a href="{{ main_three.url | relative_url }}#p-003-{{ stop | prepend: '000' | slice: -4, 4 }}"><b>{{ actor.name }}</b><span>{{ scene.t }}</span></a></li>
+      {%- endfor %}
+    </ol>
+    <a href="{{ portraits_url | relative_url }}">看全部人物、別名與定妝照 →</a>
+  </div>
+</section>
+
+<section id="editions" class="hl-section" aria-labelledby="versions-title" tabindex="-1">
+  <h2 id="versions-title">選一個版本讀</h2>
+  <div class="hl-volumes">
+    <div>
+      <h3><a href="{{ main_toc | relative_url }}">{{ primary.label }}</a></h3>
+      <p>想一路讀到結局，從這裡開始。{{ full.size }} 回齊全，前八十回用脂本系統，後四十回用程甲本系統。</p>
+      <a href="{{ full.first.url | relative_url }}">從第一回讀起 →</a><a href="{{ main_toc | relative_url }}">全部回目</a>
+    </div>
+    <div>
+      <h3><a href="{{ early_toc | relative_url }}">{{ annotated.label }}</a></h3>
+      <p>想看脂批，選這一版。本站收 {{ early.size }} 篇，至第 {{ early.last.chapter }} 回，缺{{ missing.label }}，可<a href="{{ missing.url | relative_url }}">改讀一百二十回本這一回</a>。</p>
+      <a href="{{ early.first.url | relative_url }}">從第一回讀起 →</a><a href="{{ early_toc | relative_url }}">庚辰本回目</a>
+    </div>
+  </div>
+  <details>
+    <summary>版本沿革、用字和來源</summary>
+    <p>{{ book.lineage }}</p>
+    <p>兩版合計 {{ all_chapters.size }} 篇。本站保留來源的用字，另列批語與導讀。每篇原文附有校驗碼，可用來檢查收錄後的文字是否變動。</p>
+    {%- for ed in book.editions %}
+    <h3>{{ ed.label }}</h3>
+    <p>{{ ed.note }}。</p>
+    <p class="hl-source"><a href="{{ ed.source_page }}">維基文庫原文 ↗</a>　{{ ed.license }}</p>
+    {%- endfor %}
+  </details>
+</section>
+
+<nav class="hl-shelf" aria-label="書房其他作品">
+  <a href="{{ '/books/' | relative_url }}">全部作品</a>
+  {%- for other in site.data.books %}
+    {%- if other.id != book.id and other.status == 'published' %}
+      {%- assign path = other.id | prepend: '/' | append: '/' -%}
+      <a href="{{ other.flagship_url | default: path | relative_url }}">{{ other.title }}</a>
+    {%- endif %}
+  {%- endfor %}
+</nav>
+<p role="status" class="hl-notice" id="notice"></p>
+<dialog id="share-box" aria-label="手動複製">
+  <form method="dialog"><label>複製這段話和連結<textarea readonly rows="5"></textarea></label><button>關閉</button></form>
+</dialog>
+
+<script id="people" type="application/json">[
+  {%- for person in chars -%}
+  [{{ person.name | jsonify }},{{ person.aliases | jsonify }},{{ portraits_url | append: '#' | append: person.slug | relative_url | jsonify }}]{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+]</script>
+<script id="chapters" type="application/json">[
+  {%- for c in full -%}
+    {%- assign alt = early | where: 'chapter', c.chapter | first -%}
+    {%- assign key = c.chapter | prepend: 'c' -%}
+    [{{ c.chapter }},{{ c.label | jsonify }},{{ c.couplet | jsonify }},{{ c.url | relative_url | jsonify }},{% if alt %}{{ alt.url | relative_url | jsonify }}{% else %}null{% endif %},[
+    {%- for anchor in anchors[key] -%}
+      [{{ anchor.p }},{{ anchor.t | jsonify }}]{% unless forloop.last %},{% endunless %}
+    {%- endfor %}]{% if alt and alt.couplet != c.couplet %},{{ alt.couplet | jsonify }}{% endif %}]{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+]</script>
