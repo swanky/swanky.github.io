@@ -1,0 +1,32 @@
+<link rel="stylesheet" href="{{ '/assets/css/gmf-studio.css' | relative_url }}">
+<div class="gmf gmf-quote" data-gmf-lab>
+  <div class="gmf-cap">練習一　／　把決定交給誰？</div>
+  <div data-gmf-controls hidden>
+    <label for="gmf-sku">選一項服務</label>
+    <select id="gmf-sku">
+      {% for item in site.data.gmf_studio %}<option value="{{ item.sku }}" data-price="{{ item.price }}" data-results="{{ item.results | join: ',' }}" data-sample="{{ item.sample | escape }}">{{ item.title | escape }}</option>
+      {% endfor %}
+    </select>
+    <div class="gmf-buttons" role="group" aria-label="指定這次的預算">
+      <button type="button" data-delta="-1" aria-pressed="true">少一分</button>
+      <button type="button" data-delta="0" aria-pressed="false">剛好夠</button>
+      <button type="button" data-delta="1" aria-pressed="false">多一分</button>
+    </div>
+  </div>
+  <div class="gmf-ticket" aria-live="polite" aria-atomic="true">
+    <div class="gmf-label" data-record>12 月 19 日實測　／　Agent 付款權限範本</div>
+    <div class="gmf-price"><span>給的預算 <b data-budget>1.49</b></span><span>目錄價 <b data-price>1.50</b></span></div>
+    <strong data-verdict>超出預算，停在這裡</strong>
+    <code data-decision>over_budget</code>
+    <p data-sample-text>{{ site.data.gmf_studio.first.sample | escape }}</p>
+    <div class="gmf-label" data-zero>扣款 0　／　沒有訂單</div>
+  </div>
+  <div class="gmf-actions">
+    <button type="button" data-fetch hidden>向 Studio 詢價</button>
+    <a data-original href="https://gmf-agent-studio.betterazalea.chatgpt.site/api/v1/demo?sku=policy&amp;budget=149" target="_blank" rel="noopener noreferrer">看原始回應 ↗</a>
+  </div>
+  <div role="status" data-net></div>
+  <small>切換選項只讀取本文紀錄。按詢價，本站只傳商品代號和預算，不用登入。「看原始回應」會另開 Studio 網頁。</small>
+  <noscript><p>直接比較足額時的<a href="https://gmf-agent-studio.betterazalea.chatgpt.site/api/v1/demo?sku=policy&amp;budget=150">範本</a>與<a href="https://gmf-agent-studio.betterazalea.chatgpt.site/api/v1/demo?sku=accept&amp;budget=900">驗收套件</a>。前者符合試用條件，後者要本人決定。</p></noscript>
+</div>
+<script type="module" src="{{ '/assets/js/gmf-studio.js' | relative_url }}"></script>
