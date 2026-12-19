@@ -1,36 +1,44 @@
 .rv-study {
-  display:grid;
-  grid-template-columns:minmax(0, 4fr) minmax(0, 6fr);
-  align-items:start;
-  gap:clamp(32px, 6vw, 84px);
+  --line: var(--ae-line);
+  --ink: var(--ae-ink);
+  --muted: var(--ae-muted);
+  --accent: var(--ae-accent-ink);
+  --tint: var(--ae-accent-soft);
+  --paper: var(--edu-cream);
+  --card: white;
 }
-.rv-study .rv-original {
-  margin:clamp(42px, 6vw, 80px) 0 0;
-  position:sticky;
-  top:96px;
+.rv-study [id] { scroll-margin-top: 106px }
+.rv-study a { text-decoration: underline; text-underline-offset: .18em }
+.rv-study :is(h3,h4) { font-size: 1.25rem; font-weight: 700; line-height: 1.6; margin-bottom: .8rem }
+.rv-step {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 1rem 2rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  margin: 0 0 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
 }
-.rv-study .rv-original img,.rv-small img {
-  display:block;
-  width:100%;
-  height:auto;
-  max-height:calc(100vh - 190px);
-  object-fit:contain;
-  object-position:left top;
-}
-.rv-original figcaption {margin-top:12px}
-.rv-small {display:none}
-.rv-steps {min-width:0}
-.rv-box {margin:22px 0}
+.rv-step figure { margin: 0 }
+.rv-step img { width: 100%; height: clamp(210px, 37vh, 330px); object-fit: contain }
+.rv-step figcaption { text-align: center; margin-top: .6rem; font-size: .9rem }
+.rv-step .rv-explain { grid-column: 1 / -1; margin: 0; border-top: 1px solid var(--line); padding-top: .75rem }
+.rv-step summary { font-weight: 700; cursor: pointer; color: var(--accent) }
+.rv-step details p { margin: .5rem 0 0 }
+.rv-box .rv-note { margin: 8px 0 0; overflow-wrap: anywhere }
 .rv-box fieldset {border:0;padding:0;margin:0;min-width:0}
 .rv-box :is(legend,label,.rv-head) {font:inherit;font-weight:700}
 .rv-box legend {display:block;float:none;width:auto;margin:0 0 10px;padding:0}
-.rv-options,.rv-links {display:flex;flex-wrap:wrap;gap:9px}
+.rv-options {display:flex;flex-wrap:wrap;gap:9px}
 .rv-options label {
   display:flex;
   align-items:center;
   gap:9px;
   padding:10px 14px;
   border:1px solid var(--line);
+  border-radius:10px;
   cursor:pointer;
   min-height:48px;
   margin:0;
@@ -67,7 +75,6 @@
   outline:3px solid var(--accent);
   outline-offset:3px;
 }
-.rv-study .rv-box .wr-note {margin:8px 0 0;overflow-wrap:anywhere}
 .rv-study .rv-head {margin:0}
 .rv-ranking {
   list-style:none;
@@ -95,26 +102,15 @@
 }
 .rv-ranking .rv-counted {color:var(--accent);background:var(--tint)}
 .rv-ranking .rv-answer {box-shadow:inset 0 0 0 2px var(--accent);font-weight:700}
-.rv-more {border-block:1px solid var(--line);margin:18px 0 6px}
-.rv-more summary {cursor:pointer;font-weight:700;padding:12px 0}
-.rv-ref,.rv-links a {display:inline-block;padding:12px 0}
-.rv-papers article {padding:20px 0;border-top:1px solid var(--line);scroll-margin-top:100px}
-.rv-papers article :is(h3,p) {margin:6px 0}
-.rv-papers a {overflow-wrap:anywhere}
-.rv-links {column-gap:32px}
-@media (max-width: 820px) {
-  .rv-study {display:block}
-  .rv-study .rv-original {display:none}
-  .rv-study .rv-small {display:block;margin:16px 0;text-align:center}
-  .rv-small figcaption {margin-top:8px}
-  .rv-small img {height:clamp(225px,40vh,360px);object-position:center}
-  .rv-study .rv-box {padding:16px}
-  .rv-options label {padding:10px;font-size:16px}
-  .rv-options {gap:6px}
-  .rv-ranking {gap:2px}
-  .rv-links {display:grid;gap:0}
-}
-@media print {
-  .rv-study .rv-original {display:block;position:static}
-  .rv-small {display:none!important}
+
+.rv-papers { overflow-wrap: anywhere; padding: .6rem 1rem; }
+.rv-papers article { padding: .8rem 0; border-top: 1px solid var(--line) }
+.rv-papers article :is(h4,p) { margin: .3rem 0 }
+@media (max-width: 800px) {
+  .rv-step { grid-template-columns: minmax(0,1fr); gap: .9rem; padding: .85rem }
+  .rv-step img { height: clamp(190px, 31vh, 260px) }
+  .rv-options label { padding: 8px }
+  .rv-options { gap: 6px }
+  .rv-ranking { gap: 2px }
+  .rv-papers { padding-inline: .1rem }
 }

@@ -1,18 +1,16 @@
+<link rel="stylesheet" href="{{ '/assets/css/reader-vision.css' | relative_url }}?v=20261219-1">
 {% capture vision_photo %}<img src="{{ '/assets/facebook-archive/photos/2020-03-08_10160006143465329_0.jpg' | relative_url }}" alt="綁馬尾的人穿著淡黃色上衣，背對鏡頭騎著黃色自行車，路旁兩排行道樹向遠處延伸。" width="526" height="789" loading="lazy">{% endcapture %}
-<div class="rv-study" data-vision>
-  <figure class="rv-original">
-    {{ vision_photo }}
-    <figcaption class="wr-note">攝影　史旺基　／　2020 年<br><a href="{{ '/photography/ubike-uniform-girl/' | relative_url }}">看《制服女孩騎 UBike》原作</a></figcaption>
-  </figure>
-  <div class="rv-steps">
-    <section class="wr-part" id="try" aria-labelledby="rv-label-title">
-      <p class="wr-kicker">01　ImageNet　／　選標籤</p>
-      <h2 id="rv-label-title">只能貼一張標籤，你選哪個？</h2>
-      <figure class="rv-small">{{ vision_photo }}<figcaption class="wr-note">攝影　史旺基　／　<a href="{{ '/photography/ubike-uniform-girl/' | relative_url }}">《制服女孩騎 UBike》</a></figcaption></figure>
-      <p>你在整理相簿。想讓下次找照片的人用一個詞就找到這張，你會把它放在哪一類？</p>
-      <div class="wr-paper rv-box">
+<details class="ae-reveal rv-study" data-vision>
+  <summary>換你當評審。單車排第三，算猜對嗎？</summary>
+  <div>
+    <div id="try" class="rv-step">
+      <div>
+        <h3 id="rv-label-title">只能貼一張標籤，你選哪個？</h3>
+        <figure>{{ vision_photo }}<figcaption><a href="{{ '/photography/ubike-uniform-girl/' | relative_url }}">史旺基《制服女孩騎 UBike》</a></figcaption></figure>
+      </div>
+      <div class="rv-box">
         <fieldset>
-          <legend>選一個你會用的標籤</legend>
+          <legend>下次找照片，你會搜哪個詞？</legend>
           <div class="rv-options">
             <label><input type="radio" name="rv-tag" value="人物">人物</label>
             <label><input type="radio" name="rv-tag" value="自行車">自行車</label>
@@ -22,20 +20,17 @@
         <p class="rv-response" data-tag-response aria-live="polite">三個選項都是照片裡找得到的東西。</p>
         <label for="rv-word">再補一個選單裡沒有的詞（選填）</label>
         <input id="rv-word" type="text" placeholder="例如，林蔭道" maxlength="24" autocomplete="off">
-        <p class="wr-note" data-word-response>寫給自己看，這個詞會留在這一頁。</p>
+        <p class="rv-note" data-word-response>寫給自己看，這個詞會留在這一頁。</p>
       </div>
-      <p>如果你想找的是「背影」，只靠這三類，沒辦法把背影單獨找出來。<strong>在模型開始猜以前，設計題目的人已經做了一次選擇。</strong></p>
-      <p>2009 年，Jia Deng、李飛飛等六位作者發表 ImageNet。他們沿用英文詞庫 WordNet 的概念分類，收集候選圖片，再請多人核對圖裡有沒有指定的東西。</p>
-      <p>這批分好類的圖片叫作<strong>資料集</strong>。上面的三個選項是這頁自訂的。原研究只問圖裡有沒有指定物件，沒要求每張照片只能有一個主題。</p>
-      <a class="rv-ref" href="#rv-imagenet">看六位作者與標註方法 ↓</a>
-    </section>
-    <section class="wr-part" id="rank" aria-labelledby="rv-rank-title">
-      <p class="wr-kicker">02　AlexNet　／　看排名</p>
-      <h2 id="rv-rank-title">自行車排第三，算猜對嗎？</h2>
-      <div class="rv-small">{{ vision_photo }}</div>
-      <p>換你當評審。這次題目事先標好的答案是「自行車」。以下是為這道題安排的<strong>模擬排名</strong>。本頁沒有用 AlexNet 實測這張照片。</p>
-      <div class="wr-paper rv-box">
-        <p class="rv-head">模擬排名　／　只列前五名</p>
+      <p class="rv-explain">想找「背影」就麻煩了，三個標籤都挑不出背影。<strong>題目怎麼設計，會影響你找得到什麼。</strong>這三個選項是練習用的。李飛飛等人建立 ImageNet 圖片資料集時，請多人核對圖裡有沒有指定物件，沒要求每張圖只能選一個主題。<a href="#rv-imagenet">查標註方法</a></p>
+    </div>
+    <div id="rank" class="rv-step">
+      <div>
+        <h3 id="rv-rank-title">自行車排第三，算猜對嗎？</h3>
+        <figure>{{ vision_photo }}</figure>
+      </div>
+      <div class="rv-box">
+        <p class="rv-head">模擬排名，本頁沒有用 AlexNet 實測</p>
         <ol class="rv-ranking">
           <li>樹</li><li>道路</li><li>自行車</li><li>汽車</li><li>路燈</li>
         </ol>
@@ -53,22 +48,20 @@
         </div>
         <noscript><p>只看第一名會算錯，放寬到前五名就算對。改用「人物」當答案，兩種規則都算錯。</p></noscript>
       </div>
-      <p>Alex Krizhevsky、Ilya Sutskever 和 Geoffrey E. Hinton 用 ImageNet 比賽的圖片訓練出一個分類模型。這個模型通常叫作 AlexNet。它從範例學會替各類別打分數，再按分數高低排出順序。</p>
-      <details class="rv-more">
-        <summary>往深一層　／　論文的錯誤率怎麼讀？</summary>
-        <p>2012 年的論文談到從 1,000 類裡選答案。只看第一名叫 Top-1，前五名有答案就算對叫 Top-5。把答案沒進前五名的測試圖片數除以測試圖片總數，就得到 Top-5 錯誤率。</p>
-        <p>固定同一批圖片、答案和排名，放寬到前五名，錯誤率只會下降或持平。拿兩個模型比較時，先確認它們用同一套考題和計分方式。</p>
+      <details class="rv-explain">
+        <summary>比賽怎麼算錯誤率？</summary>
+        <p>AlexNet 從範例學會替各類別打分數，再按分數排名。只看第一名的計分方式叫 Top-1，前五名有答案就算對的叫 Top-5。把答案沒進前五名的圖片數除以測試圖片總數，就得到 Top-5 錯誤率。</p>
+        <p>同一批圖片、答案和排名，放寬到前五名，錯誤率只會下降或持平。比較兩個模型前，先確認考題和計分方式相同。<a href="#rv-alexnet">查比賽的計分方式</a></p>
       </details>
-      <a class="rv-ref" href="#rv-alexnet">查論文第 2 節的計分方式 ↓</a>
-    </section>
-    <section class="wr-part" id="match" aria-labelledby="rv-match-title">
-      <p class="wr-kicker">03　CLIP　／　配圖說</p>
-      <h2 id="rv-match-title">她趕時間嗎？</h2>
-      <div class="rv-small">{{ vision_photo }}</div>
-      <p>相簿要交給下一位編輯。哪一句可以只靠照片核對？選好再讀另一句。</p>
-      <div class="wr-paper rv-box">
+    </div>
+    <div id="match" class="rv-step">
+      <div>
+        <h3 id="rv-match-title">她趕時間嗎？</h3>
+        <figure>{{ vision_photo }}</figure>
+      </div>
+      <div class="rv-box">
         <fieldset>
-          <legend>替照片挑一句紀錄用的圖說</legend>
+          <legend>哪一句能只靠照片核對？</legend>
           <div class="rv-options rv-lines">
             <label><input type="radio" name="rv-line" value="story">她就要遲到了，正趕著騎車去上課。</label>
             <label><input type="radio" name="rv-line" value="seen">她背對鏡頭，騎著黃色單車，路旁有兩排樹。</label>
@@ -77,39 +70,35 @@
         <p class="rv-response" data-line-response role="status">試著用手指在照片上指出每一句的依據。</p>
         <noscript><p>第二句能逐項核對。第一句的目的地和時間壓力都需要另外求證。</p></noscript>
       </div>
-      <p>換成 CLIP 來做圖文配對，問題就變了。它比較哪一段文字跟圖片更相配。就算某一句排第一，也不能替照片裡的人證實那天的心情。</p>
-      <details class="rv-more">
-        <summary>往深一層　／　CLIP 怎麼比圖和字？</summary>
-        <p>CLIP 的全名是 Contrastive Language–Image Pre-training。Alec Radford 等人讓模型從成對的圖片和文字學習。訓練時，假設一批只有 3 對圖文，就有 3 × 3 ＝ 9 種配法。原來搭在一起的有 3 組，另外 6 組拿來對照。</p>
-        <p>模型把圖片和文字分別轉成一串數字，再比較它們在同一個空間裡的方向有多接近。這種比法叫<strong>餘弦相似度</strong>。兩段話都可能符合照片，即使訓練資料只配了其中一句。</p>
-        <p>上面記的是你的選擇。這裡沒有跑 CLIP，也沒有替它預測兩句中文的排名。</p>
+      <details class="rv-explain">
+        <summary>CLIP 怎麼配對圖和字？</summary>
+        <p>CLIP（Contrastive Language–Image Pre-training）從成對的圖片和文字學習。假設一批只有 3 對圖文，就有 3 × 3 ＝ 9 種配法。原來搭在一起的有 3 組，另外 6 組拿來對照。</p>
+        <p>模型把圖片和文字分別轉成一串數字，再比較兩者的方向有多接近，這叫作餘弦相似度。排第一只代表比較相配，不能證明她趕時間。這裡記的是你的選擇，沒有跑 CLIP。<a href="#rv-clip">看圖文配對示意</a></p>
       </details>
-      <a class="rv-ref" href="#rv-clip">看原論文的圖文配對示意 ↓</a>
-    </section>
+    </div>
+    <div class="rv-papers" id="papers">
+      <h3 id="rv-paper-title">回到論文，看看題目怎麼問</h3>
+      <p>2026 年 12 月 19 日核對。頁數從英文論文檔案的第一頁算起。</p>
+      <article id="rv-imagenet">
+        <h4>2009　／　ImageNet</h4>
+        <a lang="en" href="https://cs.stanford.edu/groups/vision/documents/ImageNet_CVPR2009.pdf">ImageNet: A Large-Scale Hierarchical Image Database</a>
+        <p>Jia Deng、Wei Dong、Richard Socher、Li-Jia Li、Kai Li、Li Fei-Fei（李飛飛）</p>
+        <p class="wr-note">第 4、5 頁，找找看標註的人先看到哪些候選圖片，又怎麼核對同一張圖。</p>
+      </article>
+      <article id="rv-alexnet">
+        <h4>2012　／　AlexNet</h4>
+        <a lang="en" href="https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">ImageNet Classification with Deep Convolutional Neural Networks</a>
+        <p>Alex Krizhevsky、Ilya Sutskever、Geoffrey E. Hinton</p>
+        <p class="wr-note">第 2 頁第 2 節，找出前五名都沒有正確答案時，這張圖怎麼計分。</p>
+      </article>
+      <article id="rv-clip">
+        <h4>2021　／　CLIP</h4>
+        <a lang="en" href="https://proceedings.mlr.press/v139/radford21a/radford21a.pdf">Learning Transferable Visual Models From Natural Language Supervision</a>
+        <p>Alec Radford、Jong Wook Kim、Chris Hallacy、Aditya Ramesh、Gabriel Goh、Sandhini Agarwal、Girish Sastry、Amanda Askell、Pamela Mishkin、Jack Clark、Gretchen Krueger、Ilya Sutskever</p>
+        <p class="wr-note">第 2 頁圖 1 對照訓練和分類，第 3 頁解釋一批圖文如何交叉配對。</p>
+      </article>
+      <a href="{{ '/technical/ai-visual-production/' | relative_url }}">再看史旺姬的兩組視覺作品 →</a>
+    </div>
   </div>
-</div>
-<section class="wr-part rv-papers" id="papers" aria-labelledby="rv-paper-title">
-  <p class="wr-kicker">04　原作與署名</p>
-  <h2 id="rv-paper-title">回到論文，找出題目怎麼問</h2>
-  <p class="wr-note">核對於 2026 年 12 月 19 日。以下連結開啟英文論文，頁數從檔案第一頁算起。</p>
-  <article id="rv-imagenet">
-    <h3>2009　／　ImageNet</h3>
-    <a lang="en" href="https://cs.stanford.edu/groups/vision/documents/ImageNet_CVPR2009.pdf">ImageNet: A Large-Scale Hierarchical Image Database</a>
-    <p>Jia Deng、Wei Dong、Richard Socher、Li-Jia Li、Kai Li、Li Fei-Fei（李飛飛）</p>
-    <p class="wr-note">第 4、5 頁，找找看標註的人先看到哪些候選圖片，又怎麼核對同一張圖。</p>
-  </article>
-  <article id="rv-alexnet">
-    <h3>2012　／　AlexNet</h3>
-    <a lang="en" href="https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">ImageNet Classification with Deep Convolutional Neural Networks</a>
-    <p>Alex Krizhevsky、Ilya Sutskever、Geoffrey E. Hinton</p>
-    <p class="wr-note">第 2 頁第 2 節，找出前五名都沒有正確答案時，這張圖怎麼計分。</p>
-  </article>
-  <article id="rv-clip">
-    <h3>2021　／　CLIP</h3>
-    <a lang="en" href="https://proceedings.mlr.press/v139/radford21a/radford21a.pdf">Learning Transferable Visual Models From Natural Language Supervision</a>
-    <p>Alec Radford、Jong Wook Kim、Chris Hallacy、Aditya Ramesh、Gabriel Goh、Sandhini Agarwal、Girish Sastry、Amanda Askell、Pamela Mishkin、Jack Clark、Gretchen Krueger、Ilya Sutskever</p>
-    <p class="wr-note">第 2 頁圖 1 對照訓練和分類，第 3 頁解釋一批圖文如何交叉配對。</p>
-  </article>
-  <p>下次替作品寫圖說，先寫一句能在畫面上指出來的事。再寫一句你想讓觀眾感受到的事。試著只換第二句，看看你還會不會選同一張照片當封面。</p>
-  <div class="rv-links"><a href="{{ '/technical/ai-visual-production/' | relative_url }}">看史旺姬的兩組視覺作品 →</a><a href="{{ '/education/ai/learn/ai-basics/history/' | relative_url }}#cat">回到 AI 課程的認圖比賽 →</a></div>
-</section>
+</details>
+<script type="module" src="{{ '/assets/js/reader-vision.js' | relative_url }}?v=20261219-1"></script>

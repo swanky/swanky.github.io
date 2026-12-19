@@ -1,3 +1,5 @@
+import { linkPractice } from './inline-practice.js';
+
 export function matches(kinds, filter) {
   return filter === 'all' || kinds.split(' ').includes(filter);
 }
@@ -82,9 +84,10 @@ function setup(root) {
     }
   });
   for (const control of all('[data-ur-control]')) control.hidden = false;
+  linkPractice(root);
 }
 
 if (typeof document !== 'undefined') {
-  const frame = document.querySelector('.ur#try')?.parentElement;
+  const frame = document.querySelector('.wr-uniform');
   if (frame) setup(frame);
 }

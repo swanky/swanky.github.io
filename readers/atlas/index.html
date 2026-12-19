@@ -4,7 +4,7 @@ title: 人物、團體與作品圖鑑
 seo_title: 人物、團體與作品圖鑑｜古典音樂、攝影、小說、藝術、AI 與比特幣
 description: 從作曲家找到演奏家和樂團，從攝影師找到一起創作的人。按領域、角色或作品搜尋，收藏想再讀的條目，也能加入自己的名單。
 permalink: /readers/atlas/
-reader_index: true
+aliases: [作品圖鑑, 我的名單, 人物圖鑑, 團體與作品, 主題收藏]
 reader_atlas: true
 og_image: /assets/img/readers/dance-28.webp
 og_image_width: 960
@@ -13,25 +13,23 @@ og_image_alt: 《世界停下之前，再跳一次》裡的舞者在牆前伸開
 breadcrumbs:
   - name: 主頁
     url: /
-  - name: 人物與作品讀本
-    url: /readers/
   - name: 人物、團體與作品圖鑑
     url: /readers/atlas/
 areas:
-  - { id: music, title: 古典音樂, prompt: 同一首曲子，換了指揮或獨奏者，哪裡先聽出差別？柏林愛樂的節目單可直接讀，完整演出可能需登入或訂閱。, reader: goldberg }
-  - { id: photo, title: 攝影與寫真, prompt: 先找一張你喜歡的照片。畫面裡的動作，是誰想出來的？, reader: jump }
-  - { id: art, title: 藝術與設計, prompt: 看一雙眼睛，哪些線條讓你猜到人物的心情？, reader: gaze }
-  - { id: books, title: 古典小說, prompt: 同名人物在兩本小說裡，說的是同一套話嗎？人物介紹會提到後面的情節。, reader: fiction }
-  - { id: tech, title: AI 與程式, prompt: 打開一篇研究，看看作者怎麼知道自己的方法有用。, reader: coding }
-  - { id: crypto, title: 比特幣與數位收藏, prompt: 從作品、署名和持有紀錄，能分辨哪些人做了什麼嗎？, reader: bitcoin }
+  - { id: music, title: 古典音樂, prompt: 同一首曲子，換了指揮或獨奏者，哪裡先聽出差別？柏林愛樂的節目單可直接讀，完整演出可能需登入或訂閱。 }
+  - { id: photo, title: 攝影與寫真, prompt: 先找一張你喜歡的照片。畫面裡的動作，是誰想出來的？ }
+  - { id: art, title: 藝術與設計, prompt: 看一雙眼睛，哪些線條讓你猜到人物的心情？ }
+  - { id: books, title: 古典小說, prompt: 同名人物在兩本小說裡，說的是同一套話嗎？人物介紹會提到後面的情節。 }
+  - { id: tech, title: AI 與程式, prompt: 打開一篇研究，看看作者怎麼知道自己的方法有用。 }
+  - { id: crypto, title: 比特幣與數位收藏, prompt: 從作品、署名和持有紀錄，能分辨哪些人做了什麼嗎？ }
 ---
 <main class="work-reader collection-atlas" id="main">
  <div class="wr-frame">
-  <nav class="wr-nav" aria-label="圖鑑導覽"><a href="{{ '/readers/' | relative_url }}">← 人物與作品讀本</a><a href="#shelf">找條目 ↓</a></nav>
+  <nav class="wr-nav" aria-label="圖鑑導覽"><a href="{{ '/' | relative_url }}">← 首頁</a><a href="#shelf">搜尋與篩選 ↓</a></nav>
   <header class="ca-header">
-   <div><p class="wr-kicker">史旺基工作室　／　跨領域索引</p>
+   <div><p class="wr-kicker">史旺基工作室　／　主題收藏</p>
     <h1>人物、團體與作品圖鑑</h1>
-    <p>喜歡顧爾德彈的巴赫，下一首聽什麼？先查一個名字，跟著同一首曲子找別的演奏。也可以從一張照片，讀到鏡頭兩邊的人。</p>
+    <p>選一個主題，或直接搜尋名字。想聽巴赫？可以先<a href="#gould-study">聽顧爾德兩次錄下的《郭德堡變奏曲》</a>，比較兩次聽到哪裡想換氣。</p>
    </div>
    <aside hidden data-enhance>
     <h2>我的名單</h2>
@@ -55,9 +53,11 @@ areas:
    <div class="ca-statusline" data-enhance hidden><p role="status" id="ca-count"></p><a href="#main">回領域選單 ↑</a></div>
    <p hidden id="ca-empty">沒有符合的條目。可以換個字、顯示全部，或<a href="#main">回頁首新增一筆</a>。</p>
    {% for area in page.areas %}
-    {% assign r = site.data.work_readers[area.reader] %}
     <section class="ca-section" data-group="{{ area.id }}" id="{{ area.id }}" aria-labelledby="{{ area.id }}-title">
-     <div class="ca-heading"><div><h2 id="{{ area.id }}-title">{{ area.title }}</h2><p>{{ area.prompt }}</p></div><a href="{{ r.url | relative_url }}">試讀｜{{ r.title }} →</a></div>
+     <div class="ca-heading"><div><h2 id="{{ area.id }}-title">{{ area.title }}</h2><p>{{ area.prompt }}</p></div>
+      {% if area.id == 'crypto' %}<a href="{{ '/education/crypto/bitcoin-atlas/' | relative_url }}">從 30 位人物的作品讀比特幣 →</a>{% endif %}
+     </div>
+     {% if area.id == 'music' %}{% include atlas-gould.html %}{% endif %}
      <div class="ca-grid">
       {% assign catalog = site.data.atlas_picks %}{% assign cards = catalog | where: 'category', area.id %}
       {% if area.id == 'music' %}{% assign catalog = site.data.atlas_music %}{% assign cards = catalog %}{% endif %}
@@ -136,4 +136,4 @@ areas:
   </form>
  </dialog>
 </main>
-<script type="module" src="{{ '/assets/js/reader-atlas.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/reader-atlas.js' | relative_url }}?v=20261219-2"></script>

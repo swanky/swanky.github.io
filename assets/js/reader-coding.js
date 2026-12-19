@@ -1,3 +1,5 @@
+import { linkPractice } from './inline-practice.js';
+
 const labels = {10: '十月', 11: '十一月'};
 const months = [10, 11];
 const swapped = {10: 11, 11: 10};
@@ -70,4 +72,7 @@ export function initCoding(root) {
   find('.code-lab').hidden = false;
 }
 
-if (typeof document !== 'undefined') document.querySelectorAll('.wr-coding').forEach(initCoding);
+if (typeof document !== 'undefined') {
+  document.querySelectorAll('.wr-coding').forEach(initCoding);
+  document.querySelectorAll('.wr-coding').forEach(linkPractice);
+}

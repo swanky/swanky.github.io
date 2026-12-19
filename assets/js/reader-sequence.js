@@ -1,3 +1,5 @@
+import { linkPractice } from './inline-practice.js';
+
 const positions = ['開頭', '中段', '結尾'];
 
 export function readOrder(value, size) {
@@ -60,8 +62,15 @@ function mount(root) {
     get('.sq-tools a').hidden = !complete;
     get('[data-undo]').disabled = !past.length;
     const link = new URL(location.href);
-    if (complete) link.searchParams.set('order', order.map(n => n + 1).join('-'));
-    else link.searchParams.delete('order');
+    if (complete) {
+      const selection = order.map(n => n + 1).join('-');
+      link.searchParams.set('order', selection);
+      if (!link.hash) link.hash = 'compare';
+      // Share only the chosen three pages, without copying tracking parameters.
+      get('[data-share-order]').href = '?order=' + selection + '#compare';
+    } else {
+      link.searchParams.delete('order');
+    }
     if (link.href !== location.href) {
       try { history.replaceState(history.state, '', link); } catch { /* Local reading still works. */ }
     }
@@ -118,6 +127,7 @@ function mount(root) {
   get('[data-seq-tools]').hidden = false;
   get('.sq-tools').hidden = false;
   draw();
+  linkPractice(root);
 }
 
 if (typeof document !== 'undefined') {

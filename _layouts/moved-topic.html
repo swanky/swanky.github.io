@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <title>{{ page.title | escape }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="{{ page.destination | absolute_url }}">
+  <noscript><meta http-equiv="refresh" content="0; url={{ page.destination | relative_url }}"></noscript>
+</head>
+<body>
+  <main>
+    <h1>這一頁搬家了</h1>
+    <a href="{{ page.destination | relative_url }}">前往{{ page.title | escape }}</a>
+  </main>
+  <script>
+    // Old bookmarks and shared photo sequences should open the corresponding exercise.
+    const link = document.querySelector('main a');
+    const target = new URL(link.href);
+    const section = location.hash.slice(1);
+    const fragments = {{ page.fragments | jsonify }};
+    if (fragments.includes(section)) target.hash = section;
+    {% for bookmark in page.bookmarks %}
+    if (section === {{ bookmark[0] | jsonify }}) target.href = new URL({{ bookmark[1] | relative_url | jsonify }}, location.href).href;
+    {% endfor %}
+    target.search = location.search;
+    link.href = target.href;
+    location.replace(target.href);
+  </script>
+</body>
+</html>

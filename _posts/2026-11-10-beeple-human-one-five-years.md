@@ -2,6 +2,7 @@
 title: "HUMAN ONE 滿五年：你買到的是會一直被改的作品，那你到底擁有什麼？"
 seo_title: "Beeple HUMAN ONE 五年複盤：動態 NFT 的 tokenURI、授權條款與所有權"
 date: 2026-11-10
+last_modified_at: 2026-12-19
 published: true
 categories: [technical]
 tags: [nft, beeple, human-one, dynamic-nft, tokenuri, digital-art]
@@ -166,6 +167,8 @@ HUMAN ONE 就是這個結構，只是每一層都有人在管：
 **第三，改網址時，合約沒有發出任何通知。**這三次修改所在的區塊，合約都沒有事件紀錄；它也不支援 ERC-4906，這個 2022 年提出的擴充標準，就是讓合約在 metadata 改變時發出 `MetadataUpdate` 事件，通知市集重新抓取。[[17]](https://eips.ethereum.org/EIPS/eip-4906)合約部署在 2021 年，比標準早，沒支援很正常；結果就是網址換了，只有翻交易的人才知道。
 
 另外兩點我只陳述、不推論：拍賣成交後，token 經過幾次轉手才進入現在的多簽錢包；2023 年 3 月，管理者錢包設定了 10% 版稅。轉手各方是誰、為何轉移，鏈上看不出來。
+
+{% include reader-scenes/artwork.html %}
 
 ## 你看到的，是哪一版？ {#versions}
 

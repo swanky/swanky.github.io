@@ -16,12 +16,11 @@ test('蝴蝶訪談只確認翅膀設計，動作與取景不算答對或答錯',
 });
 
 test('三次取景對照同一幅舞蹈影像，分別看見兩個、一個和零個影子頭部', () => {
-  const page = read('photography/jump-reader/index.html');
   const scene = read('_includes/reader-scenes/jump.html');
   const book = JSON.parse(read('_data/swanky_ji_dance_before_stillness.json'));
   const photo = book.photos.find(p => p.order === 28);
   // The gallery preview paths are excluded from Pages. The reader ships its own identical copy.
-  const cover = page.match(/^og_image: (.+)$/m)[1];
+  const cover = scene.match(/'(\/assets\/img\/readers\/[^']+\.webp)'/)[1];
   assert.ok(cover.startsWith('/assets/img/readers/'));
   const image = path => readFileSync(new URL('..' + path, import.meta.url));
   assert.ok(image(cover).equals(image(photo.preview)));

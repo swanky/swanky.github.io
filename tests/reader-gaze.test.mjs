@@ -18,17 +18,16 @@ test('計時只取兩次按鍵間隔，以秒顯示到小數一位', () => {
 });
 
 test('第三步揭開原圖題名與圖說，第一步不洩題', () => {
-  const page = read('photography/gaze-reader/index.html');
   const scene = read('_includes/reader-scenes/gaze.html');
   const book = JSON.parse(read('_data/swanky_ji_open_worlds.json'));
   const photo = book.photos.find(p => p.order === 14);
   const [before, reveal] = scene.split('<details class="gaze-title">');
   // The gallery preview paths are excluded from Pages. The reader ships its own identical copy.
-  const cover = page.match(/^og_image: (.+)$/m)[1];
+  const cover = scene.match(/'(\/assets\/img\/readers\/[^']+\.webp)'/)[1];
   assert.ok(cover.startsWith('/assets/img/readers/'));
   const image = path => readFileSync(new URL('..' + path, import.meta.url));
   assert.ok(image(cover).equals(image(photo.preview)));
-  assert.ok(!(page + before).includes(photo.title));
+  assert.ok(!(before).includes(photo.title));
   assert.ok(reveal.includes(photo.title) && reveal.includes(photo.caption));
   assert.ok(reveal.includes('/photography/swanky-ji-open-worlds/#photo-14'));
 });

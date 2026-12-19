@@ -45,6 +45,7 @@ function init(root) {
   const form = dialog.querySelector('form');
   const status = get('#ca-status');
   let area = '', mine = false, editing = '', rows = [], state = empty();
+  let showAll = false;
   let canWrite = true;
   try {
     const saved = localStorage.getItem(KEY);
@@ -70,14 +71,15 @@ function init(root) {
     if (set.has(prev)) role.value = prev;
   }
   function filter() {
-    const needle = clean(query.value);
+    const words = query.value.trim().split(/\s+/).map(clean).filter(Boolean);
+    const choosing = !showAll && !area && !mine && !words.length && !kind.value && !role.value;
     const saved = new Set(state.stars);
     let count = 0;
     for (const row of rows) {
       const starred = saved.has(row.node.id);
-      row.node.hidden = (area && row.group !== area) || (mine && !row.own && !starred)
+      row.node.hidden = choosing || (area && row.group !== area) || (mine && !row.own && !starred)
         || (role.value && !row.roles.includes(role.value)) || (kind.value && row.kind !== kind.value)
-        || !row.search.includes(needle);
+        || !words.every(word => row.search.includes(word));
       if (!row.node.hidden) count++;
       if (!row.own) {
         const b = row.node.querySelector('[data-star]');
@@ -85,15 +87,17 @@ function init(root) {
         b.textContent = starred ? '已收藏' : '＋ 收藏';
       }
     }
-    for (const group of groups) group.hidden = !group.querySelector('article:not([hidden])');
+    for (const group of groups) group.hidden = !group.querySelector('.ca-card:not([hidden])');
     for (const tab of tabs) {
       tab.setAttribute('aria-current',String(tab.dataset.area === area));
       tab.querySelector('span').textContent = rows.filter(x => x.group === tab.dataset.area).length;
     }
     only.setAttribute('aria-pressed',String(mine));
     const label = area ? get('#'+area+'-title').textContent : '全部領域';
-    get('#ca-count').textContent = label+'　／　'+(mine?'我的名單　':'')+count+' 筆';
-    get('#ca-empty').hidden = !!count;
+    get('#ca-count').textContent = choosing
+      ? '選一個主題，或輸入名字搜尋。'
+      : label+'　／　'+(mine?'我的名單　':'')+count+' 筆';
+    get('#ca-empty').hidden = choosing || !!count;
   }
   function index() {
     all('[data-own]').forEach(node => node.remove());
@@ -137,7 +141,8 @@ function init(root) {
     refreshRoles();
     filter();
   }
-  function reset(next='',saved=false) {
+  function reset(next='',saved=false,all=false) {
+    showAll = all;
     area = next;
     mine = saved;
     query.value = kind.value = role.value = '';
@@ -148,7 +153,11 @@ function init(root) {
     const hash = location.hash.slice(1);
     if (hash === 'shelf' || hash === 'main') return;
     const target = document.getElementById(hash);
-    if (target?.matches('.ca-card')) {
+    if (target?.closest('#gould-study')) {
+      reset('music');
+      get('#gould-study').open = true;
+      target.scrollIntoView({block:'start'});
+    } else if (target?.matches('.ca-card')) {
       reset(target.closest('section').id);
       target.focus({preventScroll:true});
       target.scrollIntoView({block:'start'});
@@ -186,7 +195,7 @@ function init(root) {
       index();
     }
   });
-  for (const link of all('[data-area],.ca-related a')) link.addEventListener('click',event=>{
+  for (const link of all('[data-area],.ca-related a,a[href="#gould-study"]')) link.addEventListener('click',event=>{
     if (event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
     if (location.hash===link.hash) { event.preventDefault(); navigate(); }
   });
@@ -195,7 +204,7 @@ function init(root) {
   role.onchange = filter;
   kind.onchange = () => {role.value='';refreshRoles();filter();};
   only.onclick = () => {removeHash();reset('',!mine);};
-  get('#ca-clear').onclick = () => {removeHash();reset();query.focus();};
+  get('#ca-clear').onclick = () => {removeHash();reset('',false,true);query.focus();};
   get('[data-new]').onclick = () => edit();
   get('[data-cancel]').onclick = () => dialog.close();
   form.onsubmit = event => {

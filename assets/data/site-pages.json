@@ -42,6 +42,11 @@ sitemap: false
       {%- if item.wiki_id == 'token' -%},["代幣","Token","Web3 Token","Web3 代幣","通證"]
       {%- elsif item.aliases -%},{{ item.aliases | jsonify }}{% endif -%}]
   {%- endfor -%}
+  {%- comment -%}讀者常從曲名或演奏者找錄音。只列公開條目，私人收藏留在裝置上。{%- endcomment -%}
+  ,[{{ '/readers/atlas/' | relative_url | append: '#music' | jsonify }},"古典音樂｜作曲家、指揮家、演奏家與樂團",["古典音樂","古典樂","音樂圖鑑","古典音樂圖鑑"]]
+  {%- for card in site.data.atlas_music -%}
+    ,[{{ '/readers/atlas/' | relative_url | append: '#music-' | append: card.id | jsonify }},{{ card.name | append: '｜古典音樂' | jsonify }},[{{ card.name | jsonify }},{{ card.alias | jsonify }},{{ card.work | jsonify }},{{ card.roles | join: '、' | jsonify }}]]
+  {%- endfor -%}
   {%- for word in site.data.ai_wiki_terms -%}
     {%- capture label -%}{{ word.term }}{% if word.id == 'token' %}（AI 用量）{% endif %}｜AI 知識庫{%- endcapture -%}
     ,[{{ '/education/ai/wiki/' | relative_url | append: '#' | append: word.id | jsonify }},{{ label | jsonify }},[{{ word.term | jsonify }}

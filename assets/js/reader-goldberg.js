@@ -1,3 +1,5 @@
+import { linkPractice } from './inline-practice.js';
+
 // The linked players stay independent. Times and impressions belong to the listener.
 export function reading(raw, limit) {
   const value = raw.trim().replace('．', '.');
@@ -31,17 +33,15 @@ function setup(root) {
     seconds: root.querySelector('#rg-' + id),
     note: root.querySelector('#rg-note-' + id),
     error: root.querySelector('#rg-error-' + id),
-    slip: root.querySelector('[data-rg-slip="' + id + '"]'),
     output: root.querySelector('[data-rg-result="' + id + '"]'),
     // Durations of the two linked YouTube videos, not the Apple compilation.
     limit: i === 0 ? 113 : 186
   }));
   const update = () => {
-    const entries = columns.map(({ seconds, note, error, slip, output, limit }) => {
+    const entries = columns.map(({ seconds, note, error, output, limit }) => {
       const entry = reading(seconds.value, limit);
       seconds.setAttribute('aria-invalid', String(Boolean(entry.error)));
       error.textContent = entry.error;
-      slip.textContent = entry.ticks === undefined ? '＿＿ 秒' : entry.label;
       output.textContent = entry.label + '\n' + (note.value.trim() || '還沒寫下聽感。');
       return entry;
     });
@@ -81,6 +81,9 @@ function setup(root) {
 }
 
 if (typeof document !== 'undefined') {
-  const root = document.querySelector('.wr-goldberg');
-  if (root) setup(root);
+  const root = document.getElementById('gould-study');
+  if (root) {
+    setup(root);
+    linkPractice(root);
+  }
 }

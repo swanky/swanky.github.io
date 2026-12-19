@@ -3,47 +3,68 @@ import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 
 const read = f => readFileSync(f,'utf8');
-const index = JSON.parse(read('_data/work_readers.json'));
-const page = read('readers/index.html').replaceAll('\r\n','\n');
-test('按主題收齊人物與作品讀本，各出現一次，入口文字與網站脈絡一致', () => {
-  const keys = [...page.matchAll(/books: \[([^\]]+)\]/g)].flatMap(m => m[1].split(', '));
-  assert.deepEqual(keys.sort(), Object.keys(index).sort());
-  assert.ok(keys.every(key=>index[key].action && index[key].subject));
-  assert.ok(read('llms.txt').includes('[人物與作品讀本](https://swanky.github.io/readers/): '+page.match(/^description: (.+)$/m)[1]));
-});
-test('六個主題對應圖鑑，可以從主題找讀本，也能保留舊分組書籤', () => {
-  const atlas = read('readers/atlas/index.html');
-  const topics = [...page.matchAll(/^  - id: (\w+)\n(?:    previous: (\w+)\n)?    title: (.+)\n    example: (.+)\n    books: \[([^\]]+)\]/gm)];
-  assert.deepEqual(topics.map(m=>m[1]).sort(), ['art','books','crypto','music','photo','tech']);
-  assert.deepEqual(topics.map(m=>m[2]).filter(Boolean).sort(), ['photos','records','voices']);
-  for (const [,id,,title,,books] of topics) {
-    assert.ok(atlas.includes('id: '+id+', title: '+title+','), title);
-    const suggested = atlas.match(new RegExp('id: '+id+', title: .*reader: (\\w+)'))?.[1];
-    assert.ok(books.split(', ').includes(suggested), title);
+const moved = {
+  '/photography/uniform-reader/': '/photography/uniform-girl/#uniform-practice',
+  '/photography/jump-reader/': '/photography/learn/collaboration/ko-si-chi-fan-chieh-hsi/#jump-practice',
+  '/photography/gaze-reader/': '/photography/portrait-style/#gaze-practice',
+  '/photography/sequence-reader/': '/photography/for-your-safety/#sequence-practice',
+  '/books/readers/first-look/': '/books/#first-look',
+  '/books/readers/listening/': '/books/#listening',
+  '/music/goldberg-reader/': '/readers/atlas/#gould-study',
+  '/education/ai/vision-reader/': '/education/ai/learn/ai-basics/history/#try',
+  '/education/ai/coding-reader/': '/education/ai/learn/coding-agent-basics/handoff/#try',
+  '/education/crypto/artwork-reader/': '/technical/beeple-human-one-five-years/#switch',
+  '/readers/': '/readers/atlas/',
+};
+
+test('舊書籤連回對應主題，搜尋、網站地圖與 llms.txt 不再列出舊入口', () => {
+  const map = read('llms.txt');
+  for (const [path,destination] of Object.entries(moved)) {
+    const page = read(path.slice(1)+'index.html');
+    assert.match(page, /^layout: moved-topic$/m);
+    assert.ok(page.includes('destination: "' + destination + '"'), path);
+    assert.ok(page.includes('permalink: ' + path));
+    assert.match(page, /^sitemap: false$/m);
+    assert.match(page, /^noindex: true$/m);
+    assert.ok(!map.includes('https://swanky.github.io'+path+')'));
   }
-  assert.match(page, /<details name="topic" id="{{ topic.id }}">/);
-  assert.match(page, /<summary.*{{ topic.previous }}/);
-  assert.ok(page.includes("'/readers/atlas/' | relative_url }}#{{ topic.id }}"));
-  assert.ok(page.indexOf('/readers/atlas/') > page.indexOf('<summary'));
+  const layout = read('_layouts/moved-topic.html');
+  assert.ok(layout.includes('target.search = location.search'));
+  assert.ok(layout.includes('location.replace('));
+  assert.ok(layout.includes('<noscript>'));
 });
-test('讀本的延伸閱讀能到其他篇，從任一本出發都能走遍全套', () => {
-  for (const [key, book] of Object.entries(index)) {
-    assert.equal(new Set(book.related).size,3,key);
-    assert.ok(!book.related.includes(key));
-    const seen = new Set([key]);
-    for (const id of seen) {
-      assert.ok(index[id], id);
-      for (const candidate of index[id].related) seen.add(candidate);
+
+test('早期分類、寶黛初見、圖鑑卡及試讀連結仍有落點', () => {
+  const directory = read('readers/index.html');
+  for (const [old,area] of [['photos','photo'],['voices','books'],['records','crypto']]) {
+    assert.ok(directory.includes(old+': "/readers/atlas/#'+area+'"'));
+  }
+  assert.ok(read('books/readers/first-look/index.html').includes('/honglou/#first-meeting'));
+  for (const path of ['_data/atlas_picks.json','_data/atlas_music.json']) {
+    for (const card of JSON.parse(read(path))) {
+      assert.ok(!Object.hasOwn(moved,card.url.split('#')[0]),card.id);
     }
-    assert.equal(seen.size,Object.keys(index).length,key);
   }
 });
-test('攝影、書房和兩個學習區提供各自讀本入口', () => {
-  for (const [entry, keys] of Object.entries({
-    'photography/learn/index.html':['jump','gaze','sequence'],
-    'photography/for-your-safety.html':['sequence'],
-    'education/crypto/index.html':['artwork'],
-    'education/ai/index.html':['coding'],
-    'books/index.html':['listening','goldberg'],
-  })) for(const id of keys) assert.ok(read(entry).includes(index[id].url),entry+' / '+id);
+
+test('分段書籤保留在各自的練習，重新命名的段落要能在新頁找到', () => {
+  const scenes = {
+    uniform:'photography/uniform-reader', sequence:'photography/sequence-reader',
+    gaze:'photography/gaze-reader', jump:'photography/jump-reader',
+    vision:'education/ai/vision-reader', coding:'education/ai/coding-reader',
+    artwork:'education/crypto/artwork-reader', goldberg:'music/goldberg-reader',
+    listening:'books/readers/listening', fiction:'books/readers/first-look',
+  };
+  for (const [id, prefix] of Object.entries(scenes)) {
+    const page = read(prefix+'/index.html');
+    const body = read('_includes/reader-scenes/'+id+'.html');
+    const retained = page.match(/^fragments: \[(.*)\]$/m)[1].split(', ').filter(Boolean);
+    for (const anchor of retained) assert.ok(body.includes('id="'+anchor+'"'),id+' #'+anchor);
+    if (id === 'goldberg') {
+      for (const step of ['try','compare','again']) {
+        assert.ok(page.includes(step+': "/readers/atlas/#rg-'+step+'"'));
+        assert.ok(body.includes('id="rg-'+step+'"'));
+      }
+    }
+  }
 });

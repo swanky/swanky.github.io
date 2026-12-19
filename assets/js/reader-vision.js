@@ -1,3 +1,5 @@
+import { linkPractice } from './inline-practice.js';
+
 // The order is a teaching example in the HTML, not inference output.
 export function assessGuess(ranked, answer, cutoff) {
   const position = ranked.indexOf(answer) + 1;
@@ -63,5 +65,8 @@ export function initVision(root) {
 
 if (typeof document !== 'undefined') {
   const study = document.querySelector('[data-vision]');
-  if (study) initVision(study);
+  if (study) {
+    initVision(study);
+    linkPractice(study);
+  }
 }

@@ -1,3 +1,5 @@
+import { linkPractice } from './inline-practice.js';
+
 export function compareJobs([wings, pose, framing]) {
   const guesses = [
     wings && '翅膀設計選了「' + wings + '」',
@@ -27,4 +29,5 @@ if (page) {
   update();
   result.hidden = wall.hidden = false;
   page.addEventListener('change', update);
+  linkPractice(page);
 }

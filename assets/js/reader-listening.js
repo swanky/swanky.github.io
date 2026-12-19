@@ -1,3 +1,5 @@
+import { linkPractice } from './inline-practice.js';
+
 // Dragging and the three ordinary buttons share the same classification path.
 export function classify(answers, index, kind) {
   const updated = answers.slice();
@@ -10,7 +12,7 @@ export function totals(kinds, answers) {
 }
 
 function setup(game) {
-  const key = document.querySelector('.rl-key');
+  const key = game.closest('#listening').querySelector('.rl-key');
   const cards = [...key.querySelectorAll('li[data-kind]')];
   const buttons = [...game.querySelectorAll('[data-rl-kind]')];
   const kinds = buttons.map(button => button.dataset.rlKind);
@@ -116,6 +118,9 @@ function setup(game) {
 }
 
 if (typeof document !== 'undefined') {
-  const game = document.querySelector('[data-rl-game]');
-  if (game) setup(game);
+  const root = document.getElementById('listening');
+  if (root) {
+    setup(root.querySelector('[data-rl-game]'));
+    linkPractice(root);
+  }
 }

@@ -11,13 +11,11 @@ const sources = [
   ['_jinpingmei/chongzhen-002.html', '崇禎本', 'p-002-0016'],
   ['_books/shuihu-gutenberg-23863-023.html', '七十回本', 'p-023-0019'],
   ['_jinpingmei/002.html', '萬曆本', 'p-002-0015'],
-  ['_books/honglou-wikisource-120-003.html', '黛玉', 'p-003-0020'],
-  ['_books/honglou-wikisource-120-003.html', '寶玉', 'p-003-0023'],
 ];
 const strip = s => s.replace(/<[^>]*>/g, '');
 const quote = card => strip(card.match(/<blockquote[^>]*>([\s\S]*?)<\/blockquote>/)[1]);
 
-test('五段摘引逐字對上指定底本、回目與段落，原文入口不依賴腳本', () => {
+test('三段摘引逐字對上指定底本、回目與段落，原文入口不依賴腳本', () => {
   assert.equal(cards.length, sources.length);
   cards.forEach((card, i) => {
     const [file, edition, id] = sources[i];
@@ -29,10 +27,6 @@ test('五段摘引逐字對上指定底本、回目與段落，原文入口不�
     const original = src.match(new RegExp('<p id="' + id + '">([\\s\\S]*?)</p>'))[1];
     assert.ok(strip(original).includes(quote(card)), file + '#' + id);
     assert.doesNotMatch(card, /<(?:blockquote|a)\b[^>]*\bhidden\b/);
-    if (i === 4) {
-      const reply = '賈母笑道：「可又是胡說，你又何曾見過他？」';
-      assert.ok(original.includes(reply) && html.includes(reply));
-    }
   });
 });
 
@@ -50,16 +44,22 @@ test('三個線索分別按起風、頭巾與目光比對，選項和揭示一�
   }
 });
 
-test('分鏡、兩人聲音、完整解說與再試都留在本文', () => {
-  for (const anchor of ['try', 'shots', 'voices']) assert.ok(html.includes('id="' + anchor + '"'));
+test('三段盲讀可重試與切換分鏡，寶黛初見由原頁接續', () => {
+  assert.ok(html.includes('id="shots"'));
+  assert.ok(html.includes("'/honglou/' | relative_url }}#first-meeting"));
   for (const cut of ['man', 'woman']) {
     assert.ok(html.includes('data-cut="' + cut + '"'));
     assert.ok(html.includes('data-take="' + cut + '"'));
   }
-  assert.match(quote(cards[3]), /心下想道/);
-  assert.match(quote(cards[4]), /因笑道/);
+  const meeting = JSON.parse(read('_data/honglou_readings.json')).find(x=>x.id==='first-meeting');
+  assert.deepEqual(meeting.lines.map(x=>x.main),['0020','0023']);
+  const chapter = read('_books/honglou-wikisource-120-003.html');
+  for (const {main, quote} of meeting.lines) {
+    const passage = chapter.split('id="p-003-'+main+'"')[1].split('</p>')[0];
+    assert.ok(strip(passage).includes(quote));
+  }
   assert.match(html, /data-rf-again>再試一次/);
-  assert.match(html, /<p [^>]*data-answer>/);
+  assert.match(html, /class="rf-result" role="status"/);
   assert.equal(html.match(/data-reading=/g).length, 3);
   assert.doesNotMatch(html, /<a\s[^>]*href="(?!\{\{ '[^']+' \| relative_url \}\})/);
 });

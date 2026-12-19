@@ -1,3 +1,5 @@
+import { linkPractice } from './inline-practice.js';
+
 // The unenhanced page keeps the quotations, all readings and all sources.
 export function answerFor(choice) {
   if (choice === '乙') return '你找到了。乙寫失手，沒有寫風。';
@@ -59,16 +61,12 @@ function initScenes(root) {
   bindChoices(shots.querySelector('[data-rf-shots]'), 'cut', 'man', value => {
     shots.querySelectorAll('[data-take]').forEach(p => { p.hidden = p.dataset.take !== value; });
   });
-  const voices = root.querySelector('.rf-voices');
-  bindChoices(voices.querySelector('[data-rf-voices]'), 'mode', 'page', value => {
-    const room = value === 'room';
-    voices.querySelector('[data-inner]').hidden = room;
-    voices.querySelector('[data-silence]').hidden = !room;
-    voices.querySelector('[data-answer]').hidden = !room;
-  });
 }
 
 if (typeof document !== 'undefined') {
-  const root = document.querySelector('.work-reader');
-  if (root?.querySelector('.rf-scene')) initScenes(root);
+  const root = document.getElementById('first-look');
+  if (root) {
+    initScenes(root);
+    linkPractice(root);
+  }
 }

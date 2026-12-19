@@ -19,6 +19,10 @@ title: 古典小說書房
 {%- capture page_desc %}中國古典小說原文閱讀：{{ all_titles }}。收錄範圍、底本來源與用字狀況逐本說明，手機也好讀。{% endcapture -%}
 <head>
   {%- include book/head.html page_title=page.title description=page_desc og_type='website' -%}
+  <link rel="stylesheet" href="{{ '/assets/css/reader-fiction.css' | relative_url }}?v=20261219-3">
+  <link rel="stylesheet" href="{{ '/assets/css/reader-listening.css' | relative_url }}?v=20261219-3">
+  <script type="module" src="{{ '/assets/js/reader-fiction.js' | relative_url }}?v=20261219-3"></script>
+  <script type="module" src="{{ '/assets/js/reader-listening.js' | relative_url }}?v=20261219-3"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -76,13 +80,17 @@ title: 古典小說書房
       <p class="bk-cta"><a href="{{ '/books/search/' | relative_url }}">在原文裡找那一句 <span aria-hidden="true">↗</span></a></p>
     </aside>
 
-    {% assign novel_reader = site.data.work_readers.fiction %}
-    {% assign novel_focus = site.data.books | where: 'id', 'honglou' | first %}
-    <aside class="bk-note" aria-label="古典小說讀本">
-      <p><strong>{{ novel_reader.title }}</strong> 先遮住書名，讀三次潘金蓮和西門慶的相遇。再翻到《{{ novel_focus.title }}》，聽聽寶黛初見時誰先把話說出口。</p>
-      <p class="bk-cta"><a href="{{ novel_reader.url | relative_url }}">對讀三段原文 <span aria-hidden="true">↗</span></a></p>
-      <p><strong><a href="{{ '/books/readers/listening/' | relative_url }}">誰真的聽見了琴聲？</a></strong> 看妙玉聽琴、司馬懿退兵，分清眼見、耳聞和推斷。想親耳比較兩次演奏，可以接著<a href="{{ '/music/goldberg-reader/' | relative_url }}">聽顧爾德彈巴赫</a>。</p>
-    </aside>
+    <section class="bk-paired" aria-labelledby="bk-paired-title">
+      <h2 id="bk-paired-title">跨書對讀</h2>
+      <details id="first-look">
+        <summary>同一根叉竿，哪一段沒寫風？<small>《{{ site.data.books | where: 'id', 'shuihu' | map: 'title' | first }}》與《{{ site.data.books | where: 'id', 'jinpingmei' | map: 'title' | first }}》</small></summary>
+        {% include reader-scenes/fiction.html %}
+      </details>
+      <details id="listening">
+        <summary>誰真的聽見了琴聲？<small>《{{ site.data.books | where: 'id', 'honglou' | map: 'title' | first }}》與《{{ site.data.books | where: 'id', 'sanguo' | map: 'title' | first }}》</small></summary>
+        {% include reader-scenes/listening.html %}
+      </details>
+    </section>
 
     <div class="bk-atlas-divider"><span>館藏索引</span><span>選一部，從第一篇開始</span></div>
 

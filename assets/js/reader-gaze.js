@@ -1,3 +1,5 @@
+import { linkPractice } from './inline-practice.js';
+
 const guesses = { wait: '在等人', notice: '剛發現了什麼', unsure: '還看不出來' };
 const clues = {
   eyes: '順著她看的方向，下一步找找畫面左邊有什麼。',
@@ -45,4 +47,5 @@ if (page) {
       watch.textContent = '再計一次';
     }
   });
+  linkPractice(page);
 }

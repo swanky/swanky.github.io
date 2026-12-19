@@ -1,3 +1,5 @@
+import { linkPractice } from './inline-practice.js';
+
 // Only the simulated address changes. The illustrations are static site assets.
 export function updateExhibit({moves, edits}, action) {
   if (action === 'move') return {moves: moves + 1, edits};
@@ -36,4 +38,7 @@ export function initArtwork(root) {
   root.querySelector('.art-board').hidden = false;
 }
 
-if (typeof document !== 'undefined') document.querySelectorAll('[data-art-simulator]').forEach(initArtwork);
+if (typeof document !== 'undefined') {
+  document.querySelectorAll('[data-art-simulator]').forEach(initArtwork);
+  document.querySelectorAll('.art-practice').forEach(linkPractice);
+}
