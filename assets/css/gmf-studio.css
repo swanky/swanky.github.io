@@ -105,10 +105,42 @@
 .post-content .gmf-goal small { color: #e0e8ed; }
 .post-content a[id^="gmf-ref-"] { scroll-margin-top: 105px; }
 .post-content sup a[href^="#gmf-ref-"] { text-decoration: none; padding-inline: .1em; font-size: .85rem; }
+/* A single radio group works with the keyboard and without scripting. */
+.post-content .gmf-voices {
+  background: #fbf6ed;
+  border-top: 4px solid var(--c-gold-deep);
+}
+.gmf-voices fieldset { border: 0; min-width: 0; margin: 0; padding: 0; }
+.gmf-voices legend { float: none; font-size: 1em; line-height: 1.65; margin: 0 0 1rem; }
+.gmf-cast {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  position: relative;
+  gap: .6rem .35rem;
+}
+.gmf-cast input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.gmf-cast label {
+  grid-row: 1;
+  padding: .6rem .15rem;
+  text-align: center;
+  font-weight: 700;
+  background: white;
+  border: 1px solid #a59886;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.gmf-cast input:checked + label { background: var(--ink); border-color: var(--ink); color: white; }
+.gmf-cast input:focus-visible + label { outline: 3px solid var(--c-gold-deep); outline-offset: 2px; }
+.gmf-line { display: none; grid-column: 1 / -1; grid-row: 2; background: white; padding: 1rem; border-radius: 10px; }
+.gmf-cast input:checked + label + .gmf-line { display: block; }
+.post-content .gmf-line p { font-size: 1.12em; font-weight: 600; min-height: 3.6em; margin: 0 0 .5rem; }
+.gmf-line a { display: inline-block; margin: .25rem .6rem .15rem 0; }
+.gmf-rule { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .2em; margin: 1em 0 .45em; color: var(--sea); }
+.gmf-receipt .gmf-choices { grid-template-columns: repeat(2,minmax(0,1fr)); }
 @media (max-width: 580px) {
   .post-content .gmf button { padding-inline: .3rem; }
   .post-content .gmf button[data-fetch], .post-content .gmf button[data-gmf-copy] { padding-inline: .9rem; }
-  .gmf-pair, .gmf-choices { grid-template-columns: 1fr; gap: .55rem; }
+  .gmf-pair, .gmf-receipt .gmf-choices { grid-template-columns: 1fr; gap: .55rem; }
   .gmf-pair > div, .gmf-junction { padding: .8rem; }
   .gmf-price { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gmf-price b { width: 100%; }

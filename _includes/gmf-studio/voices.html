@@ -1,0 +1,19 @@
+<div class="gmf gmf-voices">
+  <div class="gmf-cap">同一筆詢價　／　換個角色說說看</div>
+  <fieldset>
+    <legend>上線驗收套件標價 9.00，你只准代理問價，預算也給 9.00。</legend>
+    <div class="gmf-cast">
+      {% for voice in page.gmf_voices %}
+      <input type="radio" name="gmf-actor" id="gmf-{{ voice.actor }}" aria-describedby="reply-{{ voice.actor }}"{% if forloop.first %} checked{% endif %}>
+      <label for="gmf-{{ voice.actor }}">{{ voice.name | escape }}</label>
+      <div class="gmf-line">
+        <p id="reply-{{ voice.actor }}">「{{ voice.line | escape }}」</p>
+        <a href="https://gmf-agent-studio.betterazalea.chatgpt.site/?lang=zh-TW#{{ voice.actor }}">找{{ voice.name | escape }}聊聊</a>
+        <a href="https://gmf-agent-studio.betterazalea.chatgpt.site/api/v1/persona?actor={{ voice.actor }}&amp;topic=payment">核對這句台詞</a>
+      </div>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <div class="gmf-rule"><strong>三人都回報「請本人決定」</strong><code>human_required</code></div>
+  <small>這是公開角色介面的預寫台詞。切換角色只讀取本文紀錄。<a href="https://gmf-agent-studio.betterazalea.chatgpt.site/api/v1/demo?sku=accept&amp;budget=900">核對共同的詢價結果</a>，扣款為零，沒有訂單。</small>
+</div>

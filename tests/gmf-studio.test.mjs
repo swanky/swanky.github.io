@@ -59,7 +59,7 @@ test('GMF 文內的來源編號與參考資料一一對應，入口沿用文章�
   const cited = [...new Set(Array.from(source.matchAll(/href="#gmf-ref-(\d+)"/g), m => m[1]))]
   const sources = Array.from(source.matchAll(/id="gmf-ref-(\d+)" href=/g), m => m[1])
   assert.deepEqual(cited,sources)
-  assert.equal(sources.length,23)
+  assert.equal(sources.length,26)
   for (const hub of ['education/crypto/index.html','technical/agentic-engineering/index.html']) {
     assert.ok(read(hub).includes('      - '+slug+'\n') || read(hub).includes('      - '+slug+'\r\n'))
   }
@@ -68,5 +68,41 @@ test('GMF 文內的來源編號與參考資料一一對應，入口沿用文章�
   assert.ok(read('llms.txt').includes(`- [${title}](https://swanky.github.io/technical/${slug}/): ${description}`))
   for (const name of ['gmf-studio','gmf-studio-card']) {
     assert.equal(readFileSync(new URL('../assets/img/linkedin/'+name+'.jpg',import.meta.url)).readUInt16BE(),0xffd8)
+  }
+})
+
+test('分身的台詞各自標明來源，三人比較同一筆足額試算', () => {
+  const group = read('_includes/gmf-studio/voices.html')
+  const voices = [...source.matchAll(/^  - actor: (\w+)\r?\n    name: (.+)\r?\n    line: "(.+)"$/gm)]
+  assert.deepEqual(voices.map(match => match[1]), ['swanky', 'bunny', 'hermia'])
+  assert.equal(new Set(voices.map(match => match[3])).size, voices.length)
+  assert.ok(group.includes('actor={{ voice.actor }}&amp;topic=payment'))
+  assert.ok(group.includes('voice.line | escape'))
+  const item = services.find(row => row.sku === 'accept')
+  const q = question(option(item), 0)
+  assert.equal(q.decision, 'human_required')
+  assert.ok(group.includes(q.decision))
+  assert.ok(group.includes(q.url.replaceAll('&', '&amp;')))
+  assert.ok(source.includes('{% include gmf-studio/voices.html %}'))
+  assert.ok(source.includes('{#voices}'))
+})
+
+test('查單練習沿用原帳本與單號，下載程式和示範結果一致', () => {
+  const panel = read('_includes/gmf-studio/receipt.html')
+  const replay = read('assets/technical/gmf-studio/receipt-check.mjs')
+  const script = read('assets/js/gmf-studio.js')
+  assert.ok(replay.includes("from './guest.mjs'"))
+  assert.ok(replay.includes('assert.equal(quoted.status, 404)'))
+  assert.ok(replay.includes('assert.equal(other.status, 404)'))
+  assert.ok(replay.includes('assert.equal(recovered.status, 200)'))
+  assert.ok(!replay.includes('fetch('))
+  const digests = [...panel.matchAll(/<code>([a-f0-9]{8})<\/code>/g)].map(m => m[1])
+  assert.equal(digests.length, 3)
+  assert.equal(digests[0], digests[1])
+  assert.notEqual(digests[0], digests[2])
+  for (const hash of digests) assert.ok(source.includes(hash))
+  for (const move of ['lookup', 'another', 'repeat', 'new']) {
+    assert.ok(panel.includes('data-move="' + move + '"'))
+    assert.ok(script.includes(move + ': '))
   }
 })
