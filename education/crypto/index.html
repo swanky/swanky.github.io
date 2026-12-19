@@ -21,6 +21,17 @@ breadcrumbs:
     url: /education/crypto/
 # 主題地圖：每個主題底下只列站上已發布的頁面與文章（posts 用 slug 對 site.posts，找不到就不會輸出）
 topic_map:
+  - name: 比特幣的規則與人物
+    icon: bi-person-lines-fill
+    featured: true
+    lead: 有人提案，有人寫程式，有人挖礦。要讓大家採用一條新規則，誰能拍板？
+    pages:
+      - title: 第 2 站・比特幣與密碼學
+        url: /education/crypto/learn/bitcoin-and-cryptography/
+      - title: 人物讀本《比特幣，誰說了算？》
+        url: /education/crypto/bitcoin-atlas/
+      - title: 閃電網路・試算一筆咖啡錢
+        url: /education/crypto/bitcoin-atlas/#lightning
   - name: 錢包與所有權
     icon: bi-wallet2
     lead: 幣放在哪裡、誰能動它。先弄懂私鑰在誰手上，其他名詞才有地方放。
@@ -231,13 +242,13 @@ site.posts 已是新到舊、每篇只走一次，所以不會重複。新的 We
 
   <section id="topics" class="edu-section edu-section--tint">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">Topic Map</span><h2>已經知道想看什麼？照主題找</h2><p>六個主題，每個主題底下是站上已經寫好的教學頁與文章。先看結構，再看案例。</p></header>
+      <header class="edu-section-head"><span class="edu-eyebrow">Topic Map</span><h2>已經知道想看什麼？照主題找</h2><p>從 {{ page.topic_map | size }} 個主題裡挑一個，讀教材、看案例，或動手試算。</p></header>
       <div class="edu-topic-grid">
         {% for t in page.topic_map %}
-        <article class="edu-topic">
+        <article class="edu-topic"{% if t.featured %} style="grid-column: 1 / -1"{% endif %}>
           <div class="edu-topic__head"><i class="bi {{ t.icon }}" aria-hidden="true"></i><h3>{{ t.name }}</h3></div>
           <p>{{ t.lead }}</p>
-          <ul class="edu-topic__links">
+          <ul class="edu-topic__links{% if t.featured %} row row-cols-1 row-cols-md-3{% endif %}">
             {% for p in t.pages %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}
             {% for slug in t.posts %}{% assign matches = site.posts | where_exp: "p", "p.url contains slug" %}{% for article in matches limit: 1 %}<li><a href="{{ article.url | relative_url }}">{{ article.title }}</a></li>{% endfor %}{% endfor %}
           </ul>

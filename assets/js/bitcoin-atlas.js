@@ -1,0 +1,187 @@
+// Each choice starts with the same two 1,000-sat channels. The example omits fees.
+export function simulatePayment(value) {
+  const ok = Number.isSafeInteger(value) && value > 0 && value <= 300;
+  const amount = ok ? value : 0;
+  return { ok, first: [800 - amount, 200 + amount], second: [300 - amount, 700 + amount] };
+}
+
+function initPayment(root) {
+  const answer = root.querySelector('#answer');
+  const choices = root.querySelectorAll('[data-money]');
+  function pay(value) {
+    const { ok, first, second } = simulatePayment(value);
+    root.querySelector('#left1').textContent = '你　' + first[0];
+    root.querySelector('#right1').textContent = '小林　' + first[1];
+    root.querySelector('#left2').textContent = '小林　' + second[0];
+    root.querySelector('#right2').textContent = '店家　' + second[1];
+    root.querySelector('#aBar').style.width = first[0] / 10 + '%';
+    root.querySelector('#bBar').style.width = second[0] / 10 + '%';
+    choices.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.money) === value)));
+    answer.classList.toggle('ba-bad', value > 300);
+    if (!value) {
+      answer.textContent = '選一個金額，看看哪一段會先卡住。';
+    } else if (ok) {
+      answer.textContent = '付款成功。店家多了 ' + value + ' 聰。小林一邊收、一邊付，兩條通道加起來仍有 500 聰。' +
+        (second[0] ? '同方向還能再付 ' + second[0] + ' 聰。' : '同方向連 1 聰也送不過去了。');
+    } else {
+      answer.textContent = '這條路付不過去。小林在第二條通道只能付 300 聰，少了 ' +
+        (value - 300) + ' 聰。兩條通道都維持原來的餘額。';
+    }
+  }
+  choices.forEach(button => button.addEventListener('click', () => pay(Number(button.dataset.money))));
+  const reset = root.querySelector('#restore');
+  reset.addEventListener('click', () => pay(0));
+  reset.hidden = root.querySelector('.ba-pick').hidden = false;
+  pay(0);
+}
+
+function initIndex(root, entries) {
+  const works = root.querySelector('#works');
+  const query = root.querySelector('#query');
+  const topic = root.querySelector('#topic');
+  const all = root.querySelector('#all');
+  const ranking = root.querySelector('#ranking');
+  const groups = new Map();
+  const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+  const index = entries.map(entry => ({
+    entry,
+    topics: entry.dataset.topics.split(' '),
+    text: normalize(entry.dataset.keywords + entry.querySelector('.ba-identity').textContent +
+      entry.querySelector('.ba-person > p').textContent)
+  }));
+
+  // Move the original details, keeping one stable fragment and one set of links per person.
+  function groupByTier() {
+    for (const entry of [...entries].sort((a, b) => a.dataset.idx - b.dataset.idx)) {
+      const { tier, tierLabel } = entry.dataset;
+      if (!groups.has(tier)) {
+        const band = document.createElement('section');
+        band.className = 'ba-band';
+        const heading = document.createElement('h3');
+        heading.textContent = tier === 'COMMUNITY' ? '社群' : tier;
+        const label = document.createElement('small');
+        label.textContent = tierLabel;
+        heading.append(label);
+        const deck = document.createElement('div');
+        deck.className = 'ba-deck';
+        band.append(heading, deck);
+        works.before(band);
+        groups.set(tier, deck);
+      }
+      groups.get(tier).append(entry);
+    }
+  }
+
+  function filter() {
+    const term = normalize(query.value);
+    let count = 0;
+    for (const item of index) {
+      item.entry.hidden = !item.text.includes(term) ||
+        (topic.value !== 'all' && !item.topics.includes(topic.value));
+      if (!item.entry.hidden) count++;
+    }
+    for (const deck of groups.values()) {
+      deck.parentElement.hidden = !deck.querySelector('.ba-entry:not([hidden])');
+    }
+    root.querySelector('#match').textContent = '顯示 ' + count + ' 人，共 ' + entries.length + ' 人';
+    root.querySelector('#empty').hidden = count > 0;
+  }
+
+  function arrange(ranked) {
+    if (ranked === works.hidden) return;
+    ranking.setAttribute('aria-pressed', String(ranked));
+    all.setAttribute('aria-pressed', String(!ranked));
+    works.hidden = ranked;
+    root.querySelector('#caution').hidden = !ranked;
+    if (ranked) {
+      groupByTier();
+    } else {
+      works.append(...entries);
+      for (const deck of groups.values()) deck.parentElement.remove();
+      groups.clear();
+    }
+    filter();
+  }
+
+  all.addEventListener('click', () => arrange(false));
+  ranking.addEventListener('click', () => arrange(true));
+  query.addEventListener('input', filter);
+  topic.addEventListener('change', filter);
+  root.querySelector('#clear').addEventListener('click', () => {
+    query.value = '';
+    topic.value = 'all';
+    filter();
+    query.focus();
+  });
+  filter();
+  root.querySelectorAll('[data-filter]').forEach(control => { control.hidden = false; });
+}
+
+function initProfiles(root, entries) {
+  const dialog = root.querySelector('#profile');
+  if (!dialog.showModal) return;
+  const detail = root.querySelector('#detail');
+  const copy = root.querySelector('#copy-person');
+  const byId = new Map(entries.map(entry => [entry.id, entry]));
+  const current = () => byId.get(location.hash.slice(1));
+  let prior = '';
+  function show(entry) {
+    if (!dialog.open && !current()) prior = location.hash;
+    history.replaceState(history.state, '', '#' + entry.id);
+    const article = entry.querySelector('.ba-person').cloneNode(true);
+    article.querySelector('h3').id = 'profile-name';
+    detail.replaceChildren(article);
+    root.querySelector('#position').textContent = '人物　' + entry.dataset.idx.padStart(2, '0') + ' / ' + entries.length;
+    copy.textContent = '複製連結';
+    if (!dialog.open) dialog.showModal();
+    dialog.querySelector('[autofocus]').focus({ preventScroll: true });
+    dialog.scrollTop = 0;
+  }
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    if (current()) history.replaceState(history.state, '', location.pathname + location.search + prior);
+    detail.replaceChildren();
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
+  copy.addEventListener('click', async () => {
+    const url = location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (url === location.href) copy.textContent = '已複製';
+    } catch {
+      if (url === location.href) window.prompt('請複製這個人物連結', url);
+    }
+  });
+  root.addEventListener('click', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    const entry = link ? byId.get(link.hash.slice(1)) : event.target.closest('.ba-card')?.parentElement;
+    if (entry) {
+      event.preventDefault();
+      show(entry);
+    } else if (link && dialog.open) {
+      dialog.close();
+    }
+  });
+  function followFragment() {
+    if (current()) show(current());
+    else if (dialog.open) dialog.close();
+  }
+  window.addEventListener('hashchange', followFragment);
+  followFragment();
+}
+
+if (typeof document !== 'undefined') {
+  const root = document.querySelector('.btc-atlas');
+  if (root) {
+    const entries = Array.from(root.querySelectorAll('.ba-entry'));
+    initPayment(root);
+    initIndex(root, entries);
+    initProfiles(root, entries);
+  }
+}

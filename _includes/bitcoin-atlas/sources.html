@@ -1,0 +1,9 @@
+{% if include.list %}
+  {% assign ids = include.list %}
+{% else %}
+  {% assign ids = include.ids | split: ',' %}
+{% endif %}
+{% for key in ids %}
+  {% assign src = site.data.bitcoin_atlas.refs[key] %}
+  <a href="{{ src.url | escape }}" rel="noopener noreferrer" target="_blank">{{ src.name | escape }}{% if src.kind == 'pdf' %}（原文檔案）{% endif %} <span aria-hidden="true">↗</span></a>
+{% endfor %}

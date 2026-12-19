@@ -86,6 +86,8 @@ sources:
 - 帳本防偷改，不代表帳上寫的事都符合現實，見[公開帳本能證明什麼]({{ '/education/crypto/wiki/ledger-guarantees/' | relative_url }})。
 - bitcoin.org 不是比特幣的官方網站，它的自我介紹寫明這一點。
 
+維護比特幣軟體的人能要求大家換一套規則嗎？翻開《比特幣，誰說了算？》，讀讀 [Wladimir van der Laan 怎麼談維護者的分工]({{ '/education/crypto/bitcoin-atlas/' | relative_url }}#wladimir-van-der-laan)。
+
 ## 自己查證
 
 - 動手算：一開始每個區塊 50 枚，前 21 萬個區塊一共發出幾枚？下一輪每個區塊 25 枚，又發出幾枚？把每一輪加起來，會越來越接近哪個數字？

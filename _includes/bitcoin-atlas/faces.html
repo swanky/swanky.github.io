@@ -1,0 +1,7 @@
+{% assign members = include.ids | split: ',' %}
+{% for key in members %}
+  {% assign member = site.data.bitcoin_atlas.people[key] %}
+  <a href="#{{ member.id }}" title="{{ member.name | escape }}" data-no="{{ member.idx | prepend: '0' | slice: -2, 2 }}" aria-label="讀{{ member.name | escape }}的作品">
+    {% include bitcoin-atlas/portrait.html person=member %}
+  </a>
+{% endfor %}

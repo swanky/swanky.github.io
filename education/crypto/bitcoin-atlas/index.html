@@ -1,0 +1,132 @@
+---
+layout: home
+title: 比特幣，誰說了算？
+seo_title: 史旺基 Swanky Hsiao｜比特幣，誰說了算？30 人與作品圖鑑
+description: 從 30 位比特幣人物的作品查證誰提出想法、誰維護軟體、誰決定採用。對照白皮書與開發紀錄，動手試算一筆閃電網路付款。
+permalink: /education/crypto/bitcoin-atlas/
+nav_active: education
+bitcoin_atlas: true
+og_image: /assets/img/bitcoin-atlas/cover.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: 版畫風的比特幣人物群像，中本聰以無臉的兜帽形象呈現。
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 教育訓練
+    url: /education/
+  - name: Web3 學習分享
+    url: /education/crypto/
+  - name: 比特幣，誰說了算？
+    url: /education/crypto/bitcoin-atlas/
+---
+{% assign guide = site.data.bitcoin_atlas %}
+<main id="main" class="btc-atlas">
+<nav class="ba-frame" aria-label="讀本導覽"><a class="ba-brand" href="{{ '/education/crypto/' | relative_url }}"><i aria-hidden="true">←</i>Web3 學習區</a><div class="ba-row"><a class="ba-wide" href="#questions">讀原文</a><a href="#lightning">試算付款</a><a href="#atlas">30 人圖鑑</a></div></nav>
+<section class="ba-frame ba-mast">
+<div class="ba-intro"><div class="ba-kicker"><b>比特幣讀本</b>人物與作品</div>
+<h1>比特幣，<br><em>誰說了算？</em></h1>
+<p>比特幣白皮書的署名是中本聰。後來，別人提出改進、維護程式、做出付款工具。誰能決定你明天得用哪一版？</p>
+<div class="ba-btns"><a class="ba-primary" href="#questions">從三個問題開始 ↓</a><a class="ba-minor" href="#atlas">找人物與作品</a></div></div>
+<figure class="ba-plate"><div class="ba-mosaic" id="mosaic">{% include bitcoin-atlas/faces.html ids="satoshi-nakamoto,elizabeth-stark,olaoluwa-osuntokun,hal-finney,hodlonaut,pieter-wuille,lyn-alden,joseph-poon,wladimir-van-der-laan" %}</div><figcaption>點一幅插畫讀作品。圖中形象為插畫，化名人物以象徵形象呈現。</figcaption></figure>
+</section>
+<section id="questions" class="ba-frame ba-rule"><div class="ba-kicker"><b>01</b>讀原文</div>
+<div class="ba-lead"><h2>同一張名單，<br>三種不同的工作。</h2><p>先猜，再打開原文找證據。從論文封面、軟體發布公告，到程式維護者談分工的文章，每一份資料能回答的問題都不同。</p></div>
+<div class="ba-cases">
+<article class="ba-case"><div class="ba-by">{% include bitcoin-atlas/faces.html ids="satoshi-nakamoto,wei-dai,adam-back" %}</div><h3>被引用，就算共同作者嗎？</h3>
+<p>Wei Dai 和 Adam Back 都在比特幣白皮書裡。找找看，他們的名字各在哪一頁？</p>
+<details><summary>核對封面和第 9 頁</summary>
+<p>封面只署名 Satoshi Nakamoto。第 9 頁參考文獻的第 1 筆是 Wei Dai 的 b-money，第 6 筆是 Adam Back 的 Hashcash。這能證明作者引用過兩份作品，無法證明三人一起寫作。</p><div class="ba-sources">{% include bitcoin-atlas/sources.html ids="1,11,6" %}</div></details></article>
+<article class="ba-case"><div class="ba-by">{% include bitcoin-atlas/faces.html ids="wladimir-van-der-laan,pieter-wuille,matt-corallo" %}</div><h3>合併程式，就能改規則嗎？</h3>
+<p>維護者把開發團隊同意的修改放進 Bitcoin Core。如果明天發布新版，你的電腦會跟著升級嗎？</p>
+<details><summary>拆開三個決定</summary>
+<p>提案可以先公開討論。維護者依專案流程合併程式，使用者再決定是否採用。自行完整驗證交易和區塊的程式叫完整節點。發布新版不會讓所有節點自動升級。</p><div class="ba-sources">{% include bitcoin-atlas/sources.html ids="86,88,18,96" %}</div></details></article>
+<article class="ba-case"><div class="ba-by">{% include bitcoin-atlas/faces.html ids="joseph-poon,olaoluwa-osuntokun,elizabeth-stark" %}</div><h3>閃電網路是誰做的？</h3>
+<p>論文提出把付款通道連成網路的做法，工程師把它寫成軟體。對照這份 30 人名單與論文首頁，名單漏了哪一位共同作者？</p>
+<details><summary>翻看論文的兩個署名</summary>
+<p>論文由 Joseph Poon 與 Thaddeus Dryja 共同署名。這份名單只列出 Poon。Lightning Labs 的共同創辦人包括 Elizabeth Stark 和 Olaoluwa Osuntokun，後者也署名發布了 lnd 軟體公告。</p><div class="ba-sources">{% include bitcoin-atlas/sources.html ids="34,31,33" %}</div><a class="ba-link" href="#lightning">試走一筆付款 ↓</a></details></article>
+</div></section>
+<section class="ba-navy" id="lightning"><div class="ba-frame"><div class="ba-kicker"><b>02</b>閃電網路　／　動手試算</div>
+<div class="ba-lab"><div><h2>我有 800 聰，為什麼付不出 400 聰？</h2>
+<p>一枚比特幣可以分成一億聰。你跟小林有一條付款通道，小林跟咖啡店有另一條。每條通道像一本兩人共用的帳，付款時調整兩邊各有多少。</p>
+<p>小林從你這端收錢，還得從另一條通道付給店家。猜猜看，這條路最多能付多少？</p>
+<div class="ba-by">{% include bitcoin-atlas/faces.html ids="joseph-poon,olaoluwa-osuntokun,elizabeth-stark,hodlonaut" %}</div>
+<p class="ba-note">點上面四幅畫，從論文、軟體和公司讀到社群接力。2019 年，hodlonaut 發起閃電火炬，接棒者加一點錢再傳給下一人。這是很多次獨立付款，和這筆經人轉送的付款有什麼不同？</p>
+<details><summary>看接力與轉送的差別</summary><p>接力要靠下一個人自願再付一次。這裡的兩段屬於同一筆付款，範例只顯示整筆成功或失敗後的最終餘額。</p><div class="ba-sources">{% include bitcoin-atlas/sources.html ids="34,74,92" %}</div></details>
+</div>
+<div class="ba-box"><header><strong>你　→　小林　→　咖啡店</strong><button class="ba-reset" id="restore" hidden>還原</button></header>
+<p class="ba-units">每次都從起點試算。深綠色是左方的餘額，單位為聰。</p>
+<div class="ba-channels">
+<div class="ba-pair"><span id="left1">你　800</span><span id="right1">小林　200</span></div><div class="ba-bar"><span id="aBar" style="width:80%"></span></div>
+<div class="ba-pair"><span id="left2">小林　300</span><span id="right2">店家　700</span></div><div class="ba-bar"><span id="bBar" style="width:30%"></span></div>
+</div>
+<b>你想付多少？</b>
+<div class="ba-pick" hidden aria-label="試算金額" role="group"><button data-money="400" aria-pressed="false">400 聰</button><button data-money="300" aria-pressed="false">300 聰</button><button data-money="100" aria-pressed="false">100 聰</button></div>
+<p class="ba-answer" id="answer" role="status">這條路最多只能付 300 聰。付款 400 聰時，第二段就會卡住，兩邊餘額維持原樣。</p>
+<p class="ba-units">教學假例，沒有真的轉帳。假設只走這條路，略去手續費、通道保留額、其他付款和暫時鎖住的資金。實際可付金額可能更低，也可能找到別條路。</p>
+</div></div></div></section>
+<section class="ba-frame ba-atlas" id="atlas">
+<div class="ba-kicker"><b>03</b>人物與作品</div>
+<div class="ba-lead"><h2>30 人，從作品讀起。</h2><p>找一位熟悉的人，打開卡片讀他的作品。試著回答卡上的問題，再對照原文或回到站內課程。</p></div>
+<div class="ba-tools" data-filter hidden><div class="ba-tabs" role="group" aria-label="圖鑑排列"><button id="all" aria-pressed="true">作品索引</button><button id="ranking" aria-pressed="false">原圖分級</button></div>
+<div class="ba-row"><input aria-label="搜尋姓名或作品" placeholder="找人或作品" type="search" id="query" maxlength="100"><select id="topic" aria-label="按貢獻分類">
+  {% for topic in guide.topics %}<option value="{{ topic[0] }}">{{ topic[1] }}</option>{% endfor %}
+</select></div></div>
+<div class="ba-tally" data-filter hidden><span id="match" role="status"></span><button class="ba-link" id="clear">清除篩選</button></div>
+<p hidden id="caution" class="ba-caution">分級沿用社群圖表的七組位置，只供對照。圖表沒有交代評分準則，還漏列了閃電網路論文共同作者 Thaddeus Dryja。試著回到作品索引，看看同一個人跨了哪些領域。</p>
+<div id="wall">
+  <div class="ba-deck" id="works">
+    {% for pid in guide.order %}
+      {% assign person = guide.people[pid] %}
+      <details class="ba-entry" id="{{ person.id }}" data-idx="{{ person.idx }}" data-tier="{{ person.tier }}" data-tier-label="{{ person.tierTitle }}" data-topics="{{ person.topics | join: ' ' }}" data-keywords="{{ person.keywords | escape }}">
+        <summary class="ba-card">
+          {% include bitcoin-atlas/portrait.html person=person %}
+          <span class="ba-index">{{ person.idx | prepend: '0' | slice: -2, 2 }}</span>
+          <span class="ba-what">{{ person.work | escape }}</span>
+          <small>{{ person.name | escape }}</small>
+        </summary>
+        <article class="ba-person">
+          <div class="ba-identity">
+            {% include bitcoin-atlas/portrait.html person=person %}
+            <div>
+              <h3>{{ person.name | escape }}</h3>
+              <p class="ba-subtitle">{{ person.work | escape }}</p>
+              <div class="ba-note">{% for tag in person.topics %}{{ guide.topics[tag] }}{% unless forloop.last %}、{% endunless %}{% endfor %}</div>
+            </div>
+          </div>
+          <p>{{ person.body | escape }}</p>
+          <p class="ba-think"><b>讀完想一想</b>{{ person.q | escape }}</p>
+          {% if person.lesson %}
+            <a class="ba-primary" href="{{ person.lesson | relative_url }}">延伸閱讀｜{{ person.label | escape }} →</a>
+          {% elsif person.lightning %}
+            <a class="ba-primary" href="#lightning">動手算一筆付款 ↑</a>
+          {% endif %}
+          <div class="ba-sources">
+            <h4>對照資料</h4>
+            {% include bitcoin-atlas/sources.html list=person.refs %}
+          </div>
+          {% assign next_person = guide.people[person.next] %}
+          <a class="ba-link" href="#{{ next_person.id }}">接著讀　{{ next_person.name | escape }} →</a>
+        </article>
+      </details>
+    {% endfor %}
+  </div>
+  <p class="ba-blank" hidden id="empty">沒找到符合的人物。試試「錢包」，或清除篩選。</p>
+</div>
+</section>
+<div class="ba-frame ba-foot">
+  <div class="ba-credits"><strong>關於這份名單</strong><a href="#main">回頁首 ↑</a></div>
+  <p class="ba-note">名單與七級分組參考社群流傳的《The Bitcoiners Tier List》，原作者、日期及分級依據未明。貢獻分類是本站的編輯觀點，一個人可以同時出現在幾類。插畫為重繪示意，不能拿來確認身分。書籍與訪談呈現作者的主張，請勿據此推估投資報酬。</p>
+  <p class="ba-note">資料查核日　2026 年 12 月 19 日</p>
+  <div class="ba-credits"><a href="{{ '/education/crypto/learn/bitcoin-and-cryptography/' | relative_url }}">接著讀《比特幣與密碼學》 →</a><a href="{{ '/education/crypto/' | relative_url }}">回 Web3 學習區 →</a></div>
+</div>
+<dialog id="profile" aria-labelledby="profile-name">
+  <form class="ba-close" method="dialog">
+    <span id="position" class="ba-folio"></span>
+    <button type="button" id="copy-person">複製連結</button>
+    <button autofocus>關閉 ×</button>
+  </form>
+  <div id="detail"></div>
+</dialog>
+</main>
+<script type="module" src="{{ '/assets/js/bitcoin-atlas.js' | relative_url }}"></script>
