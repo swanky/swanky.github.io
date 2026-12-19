@@ -1,10 +1,11 @@
 ---
 layout: home
 title: 人物與作品讀本
-seo_title: 史旺基的互動讀本｜從攝影、小說、音樂讀到 AI 與比特幣
+seo_title: 史旺基的互動讀本｜攝影、小說、音樂、藝術、AI 與比特幣
 description: 從一張照片、一句小說或一段音樂開始。自己排寫真集、辨別琴聲、測試 AI 寫的連結，或從 30 位比特幣人物的作品找答案。
 permalink: /readers/
 reader_index: true
+aliases: [互動讀本, 讀本總覽, 主題讀本]
 og_image: /assets/img/sec/023_Irem_2.jpg
 og_image_width: 1024
 og_image_height: 1024
@@ -14,54 +15,69 @@ breadcrumbs:
     url: /
   - name: 人物與作品讀本
     url: /readers/
-paths:
-  - id: photos
-    headline: 看一張照片
-    image: /assets/img/photography/responsive-subpages/sec-023_Irem_2-480.jpg
-    alt: 戴著安全帽的 Irem 在橋下高舉雙臂
-    books: [sequence, jump, gaze, uniform]
-  - id: voices
-    headline: 細讀，慢聽
-    image: /assets/img/readers/jpm-002-0018.webp
-    alt: 《金瓶梅》第二回，潘金蓮用叉竿撐起竹簾
-    books: [fiction, listening, goldberg]
-  - id: records
-    headline: 查一份紀錄
-    image: /assets/img/bitcoin-atlas/cover.jpg
-    alt: 比特幣人物讀本的版畫風插畫
-    books: [bitcoin, artwork, vision, coding]
+topics:
+  - id: photo
+    previous: photos
+    title: 攝影與寫真
+    example: 寫真集編排、拍攝分工與署名
+    books: [sequence, jump, uniform]
+  - id: books
+    previous: voices
+    title: 古典小說
+    example: 潘金蓮的叉竿、空城計的琴聲
+    books: [fiction, listening]
+  - id: music
+    title: 古典音樂
+    example: 顧爾德的兩次《郭德堡變奏曲》錄音
+    books: [goldberg]
+  - id: art
+    title: 藝術與設計
+    example: 看肖像裡的眼神與構圖
+    books: [gaze]
+  - id: tech
+    title: AI 與程式
+    example: 辨認照片、測試報名連結
+    books: [vision, coding]
+  - id: crypto
+    previous: records
+    title: 比特幣與數位收藏
+    example: 中本聰、會變換畫面的藝術品
+    books: [bitcoin, artwork]
 ---
 <main id="main" class="work-reader wr-index">
   <div class="wr-frame">
     <header class="wr-directory">
-      <div>
-        <p class="wr-kicker">史旺基工作室　／　{{ site.data.work_readers.size }} 本互動讀本</p>
-        <h1>人物與作品讀本</h1>
-      </div>
-      <p>一張照片該擺在哪一頁？一座空城裡，誰聽到了琴聲？先選一個問題自己試，再翻回照片、原文和訪談，看看哪個細節改變了你的答案。</p>
+      <h1>{{ page.title }}</h1>
+      <p>選個主題，挑一本動手試。</p>
     </header>
-    <a class="wr-atlas-door" href="{{ '/readers/atlas/' | relative_url }}"><strong>找人物、團體與作品 →</strong><span>六個領域可搜尋，從巴赫找到演奏家，也能加上自己的名單。</span></a>
-    <nav class="wr-contents" aria-label="選一條閱讀路線">
-      {% for route in page.paths %}<a href="#{{ route.id }}"><span aria-hidden="true">0{{ forloop.index }}</span>{{ route.headline }}</a>{% endfor %}
-    </nav>
     <div class="wr-routes">
-      {% for route in page.paths %}
-        <section id="{{ route.id }}" aria-labelledby="{{ route.id }}-name">
-          <img src="{{ route.image | relative_url }}" alt="{{ route.alt }}" width="480" height="300">
-          <h2 id="{{ route.id }}-name"><i aria-hidden="true">0{{ forloop.index }}</i>{{ route.headline }}</h2>
-          <ul>
-            {% for key in route.books %}
-              {% assign reader = site.data.work_readers[key] %}
-              <li><a href="{{ reader.url | relative_url }}">
-                <span>{{ reader.subject }}</span>
-                <strong>{{ reader.title }}</strong>
-                <small>{{ reader.action }} <span aria-hidden="true">→</span></small>
-              </a></li>
-            {% endfor %}
-          </ul>
-        </section>
+      {% for topic in page.topics %}
+        <details name="topic" id="{{ topic.id }}">
+          <summary{% if topic.previous %} id="{{ topic.previous }}"{% endif %}>
+            <span class="wr-number" aria-hidden="true">0{{ forloop.index }}</span>
+            <strong>{{ topic.title }}</strong>
+            <span class="wr-example">{{ topic.example }}</span>
+            <span class="wr-count">{{ topic.books.size }} 本</span>
+          </summary>
+          <div class="wr-titles">
+            <ul>
+              {% for key in topic.books %}
+                {% assign reader = site.data.work_readers[key] %}
+                <li><a href="{{ reader.url | relative_url }}">
+                  <strong>{{ reader.title }}</strong>
+                  <span>{{ reader.action }} <span aria-hidden="true">→</span></span>
+                </a></li>
+              {% endfor %}
+            </ul>
+            <a class="wr-related" href="{{ '/readers/atlas/' | relative_url }}#{{ topic.id }}">逛逛「{{ topic.title }}」圖鑑 <span aria-hidden="true">→</span></a>
+          </div>
+        </details>
       {% endfor %}
     </div>
-    <div class="wr-end"><span>資料查核日　2026 年 12 月 19 日</span><a href="#main">回頁首 ↑</a></div>
+    <div class="wr-after">
+      <span>{{ page.topics.size }} 個主題，共 {{ site.data.work_readers.size }} 本互動讀本</span>
+      <a href="{{ '/readers/atlas/' | relative_url }}">搜尋人物、團體與作品 <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </main>
+<script type="module" src="{{ '/assets/js/reader-directory.js' | relative_url }}"></script>

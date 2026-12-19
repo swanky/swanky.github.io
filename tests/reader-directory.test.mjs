@@ -4,12 +4,27 @@ import { readFileSync } from 'node:fs';
 
 const read = f => readFileSync(f,'utf8');
 const index = JSON.parse(read('_data/work_readers.json'));
-const page = read('readers/index.html');
-test('三條路線收齊人物與作品讀本，各出現一次，入口文字與網站脈絡一致', () => {
+const page = read('readers/index.html').replaceAll('\r\n','\n');
+test('按主題收齊人物與作品讀本，各出現一次，入口文字與網站脈絡一致', () => {
   const keys = [...page.matchAll(/books: \[([^\]]+)\]/g)].flatMap(m => m[1].split(', '));
   assert.deepEqual(keys.sort(), Object.keys(index).sort());
   assert.ok(keys.every(key=>index[key].action && index[key].subject));
   assert.ok(read('llms.txt').includes('[人物與作品讀本](https://swanky.github.io/readers/): '+page.match(/^description: (.+)$/m)[1]));
+});
+test('六個主題對應圖鑑，可以從主題找讀本，也能保留舊分組書籤', () => {
+  const atlas = read('readers/atlas/index.html');
+  const topics = [...page.matchAll(/^  - id: (\w+)\n(?:    previous: (\w+)\n)?    title: (.+)\n    example: (.+)\n    books: \[([^\]]+)\]/gm)];
+  assert.deepEqual(topics.map(m=>m[1]).sort(), ['art','books','crypto','music','photo','tech']);
+  assert.deepEqual(topics.map(m=>m[2]).filter(Boolean).sort(), ['photos','records','voices']);
+  for (const [,id,,title,,books] of topics) {
+    assert.ok(atlas.includes('id: '+id+', title: '+title+','), title);
+    const suggested = atlas.match(new RegExp('id: '+id+', title: .*reader: (\\w+)'))?.[1];
+    assert.ok(books.split(', ').includes(suggested), title);
+  }
+  assert.match(page, /<details name="topic" id="{{ topic.id }}">/);
+  assert.match(page, /<summary.*{{ topic.previous }}/);
+  assert.ok(page.includes("'/readers/atlas/' | relative_url }}#{{ topic.id }}"));
+  assert.ok(page.indexOf('/readers/atlas/') > page.indexOf('<summary'));
 });
 test('讀本的延伸閱讀能到其他篇，從任一本出發都能走遍全套', () => {
   for (const [key, book] of Object.entries(index)) {
