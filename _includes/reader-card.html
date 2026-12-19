@@ -1,0 +1,17 @@
+{% assign anchor = area.id | append: '-' | append: include.uid %}
+<article class="ca-card" id="{{ anchor | escape }}" data-role="{{ include.role | escape }}" data-kind="{{ include.kind }}" tabindex="-1">
+ <div class="ca-overline">{{ include.kind }}　／　{{ include.role | escape }}</div>
+ <h3>{{ include.name | escape }}</h3>
+ {% if include.alias and include.alias != '' and include.alias != include.name %}<small>{{ include.alias | escape }}</small>{% endif %}
+ {% if include.work and include.work != include.name %}<strong>{{ include.work | escape }}</strong>{% endif %}
+ <p>{{ include.text | escape }}</p>
+ {% if include.related.size > 0 %}
+ <div class="ca-related">一起看
+  {% for dest in include.related %}
+   {% assign companion = include.catalog | where: "id", dest | first %}
+   <a href="#{{ companion.category | default: area.id }}-{{ dest }}">{{ companion.name | escape }}</a>
+  {% endfor %}
+ </div>
+ {% endif %}
+ <div class="ca-links"><a href="{{ include.url | relative_url }}">{{ include.source | escape }} ↗</a></div>
+</article>

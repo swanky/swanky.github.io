@@ -22,7 +22,8 @@ function initPayment(root) {
       answer.textContent = '選一個金額，看看哪一段會先卡住。';
     } else if (ok) {
       answer.textContent = '付款成功。店家多了 ' + value + ' 聰。小林一邊收、一邊付，兩條通道加起來仍有 500 聰。' +
-        (second[0] ? '同方向還能再付 ' + second[0] + ' 聰。' : '同方向連 1 聰也送不過去了。');
+        (second[0] ? '沿用付款後的餘額，同方向還能再付 ' + second[0] + ' 聰。' : '沿用付款後的餘額，同方向連 1 聰也送不過去了。') +
+        '改選金額會從起點重算。';
     } else {
       answer.textContent = '這條路付不過去。小林在第二條通道只能付 300 聰，少了 ' +
         (value - 300) + ' 聰。兩條通道都維持原來的餘額。';
@@ -45,6 +46,7 @@ function initIndex(root, entries) {
   const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
   const index = entries.map(entry => ({
     entry,
+    face: normalize(entry.querySelector('.ba-card').textContent),
     topics: entry.dataset.topics.split(' '),
     text: normalize(entry.dataset.keywords + entry.querySelector('.ba-identity').textContent +
       entry.querySelector('.ba-person > p').textContent)
@@ -75,15 +77,20 @@ function initIndex(root, entries) {
   function filter() {
     const term = normalize(query.value);
     let count = 0;
+    let inside = 0;
     for (const item of index) {
       item.entry.hidden = !item.text.includes(term) ||
         (topic.value !== 'all' && !item.topics.includes(topic.value));
-      if (!item.entry.hidden) count++;
+      if (item.entry.hidden) continue;
+      count++;
+      // 卡面只印序號、作品和姓名。合著者或主題對上的，另外告訴讀者。
+      if (term && !item.face.includes(term)) inside++;
     }
     for (const deck of groups.values()) {
       deck.parentElement.hidden = !deck.querySelector('.ba-entry:not([hidden])');
     }
-    root.querySelector('#match').textContent = '顯示 ' + count + ' 人，共 ' + entries.length + ' 人';
+    root.querySelector('#match').textContent = '顯示 ' + count + ' 人，共 ' + entries.length + ' 人' +
+      (inside ? '。有 ' + inside + ' 張卡面沒寫這個字，是介紹或相關主題對上的。' : '');
     root.querySelector('#empty').hidden = count > 0;
   }
 

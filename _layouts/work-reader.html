@@ -6,7 +6,11 @@ layout: home
   <div class="wr-frame">
     <nav aria-label="讀本導覽" class="wr-nav">
       <a href="{{ r.return_url | relative_url }}">← {{ r.section }}</a>
-      <a href="#more-readers">人物與作品讀本 <span aria-hidden="true">↓</span></a>
+      {% if page.reader == 'goldberg' %}
+        <a href="{{ '/readers/atlas/' | relative_url }}#music">古典音樂圖鑑 →</a>
+      {% else %}
+        <a href="{{ '/readers/' | relative_url }}">讀本總覽 →</a>
+      {% endif %}
     </nav>
     <header class="wr-intro">
       <div>
@@ -17,6 +21,9 @@ layout: home
       </div>
       <figure>
         <div class="wr-plate">
+          {% if page.reader == 'goldberg' %}
+            {% include reader-scenes/goldberg.html mode='plate' %}
+          {% else %}
           {% if page.reader == 'uniform' %}
             <img src="{{ '/assets/img/portfolio/portfolio-1.jpeg' | relative_url }}" width="308" height="427" alt="《制服．女孩 × 史旺基》第一集封面">
           {% endif %}
@@ -26,6 +33,7 @@ layout: home
               <div><img alt="" src="{{ page.og_image | relative_url }}"></div>
               <div><img alt="" src="{{ page.og_image | relative_url }}"></div>
             </div>
+          {% endif %}
           {% endif %}
         </div>
         <figcaption>{{ r.caption }}</figcaption>
@@ -41,14 +49,12 @@ layout: home
       <p class="wr-kicker">人物與作品讀本</p>
       <h2 id="more-title">接著讀哪一本？</h2>
       <div>
-        {% for pair in site.data.work_readers %}
-          {% unless pair[0] == page.reader %}
-            {% assign other = pair[1] %}
-            <a href="{{ other.url | relative_url }}"><small>{{ other.subject }}　↗</small>{{ other.title }}</a>
-          {% endunless %}
+        {% for key in r.related %}
+          {% assign other = site.data.work_readers[key] %}
+          <a href="{{ other.url | relative_url }}"><small>{{ other.subject }}　→</small>{{ other.title }}</a>
         {% endfor %}
       </div>
-      <div class="wr-end"><span>資料查核日　2026 年 12 月 19 日</span><a href="#main">回頁首 ↑</a></div>
+      <div class="wr-end"><a href="{{ '/readers/' | relative_url }}">瀏覽全部讀本 →</a><span>資料查核日　2026 年 12 月 19 日</span><a href="#main">回頁首 ↑</a></div>
     </aside>
   </div>
 </main>

@@ -1,0 +1,139 @@
+---
+layout: home
+title: 人物、團體與作品圖鑑
+seo_title: 人物、團體與作品圖鑑｜古典音樂、攝影、小說、藝術、AI 與比特幣
+description: 從作曲家找到演奏家和樂團，從攝影師找到一起創作的人。按領域、角色或作品搜尋，收藏想再讀的條目，也能加入自己的名單。
+permalink: /readers/atlas/
+reader_index: true
+reader_atlas: true
+og_image: /assets/img/readers/dance-28.webp
+og_image_width: 960
+og_image_height: 640
+og_image_alt: 《世界停下之前，再跳一次》裡的舞者在牆前伸開雙臂，身後映著兩道影子。
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 人物與作品讀本
+    url: /readers/
+  - name: 人物、團體與作品圖鑑
+    url: /readers/atlas/
+areas:
+  - { id: music, title: 古典音樂, prompt: 同一首曲子，換了指揮或獨奏者，哪裡先聽出差別？柏林愛樂的節目單可直接讀，完整演出可能需登入或訂閱。, reader: goldberg }
+  - { id: photo, title: 攝影與寫真, prompt: 先找一張你喜歡的照片。畫面裡的動作，是誰想出來的？, reader: jump }
+  - { id: art, title: 藝術與設計, prompt: 看一雙眼睛，哪些線條讓你猜到人物的心情？, reader: gaze }
+  - { id: books, title: 古典小說, prompt: 同名人物在兩本小說裡，說的是同一套話嗎？人物介紹會提到後面的情節。, reader: fiction }
+  - { id: tech, title: AI 與程式, prompt: 打開一篇研究，看看作者怎麼知道自己的方法有用。, reader: coding }
+  - { id: crypto, title: 比特幣與數位收藏, prompt: 從作品、署名和持有紀錄，能分辨哪些人做了什麼嗎？, reader: bitcoin }
+---
+<main class="work-reader collection-atlas" id="main">
+ <div class="wr-frame">
+  <nav class="wr-nav" aria-label="圖鑑導覽"><a href="{{ '/readers/' | relative_url }}">← 人物與作品讀本</a><a href="#shelf">找條目 ↓</a></nav>
+  <header class="ca-header">
+   <div><p class="wr-kicker">史旺基工作室　／　跨領域索引</p>
+    <h1>人物、團體與作品圖鑑</h1>
+    <p>喜歡顧爾德彈的巴赫，下一首聽什麼？先查一個名字，跟著同一首曲子找別的演奏。也可以從一張照片，讀到鏡頭兩邊的人。</p>
+   </div>
+   <aside hidden data-enhance>
+    <h2>我的名單</h2>
+    <p>收藏這裡的條目，或自己加一筆。只存在這台裝置的瀏覽器，換裝置前請先下載備份。</p>
+    <div class="ca-actions"><button type="button" data-new>＋ 新增一筆</button><button type="button" data-backup>下載備份</button><button type="button" data-load>匯入備份</button></div>
+    <input type="file" accept=".json" id="ca-file" hidden>
+   </aside>
+  </header>
+  <p role="status" id="ca-status"></p>
+  <nav class="ca-areas" aria-label="按領域找">
+   {% for area in page.areas %}<a href="#{{ area.id }}" data-area="{{ area.id }}"><small>0{{ forloop.index }}</small>{{ area.title }}<span></span></a>{% endfor %}
+  </nav>
+  <div id="shelf">
+   <div class="ca-filters" data-enhance hidden>
+    <label>搜尋名單<input type="search" placeholder="姓名、別名、作品或關鍵字" id="ca-query" maxlength="128"></label>
+    <label>類型<select id="ca-kind"><option value="">全部類型</option>{% assign kinds = '人物,團體,作品,事物,小說角色' | split: ',' %}{% for kind in kinds %}<option>{{ kind }}</option>{% endfor %}</select></label>
+    <label>身分或主題<select id="ca-role"><option value="">全部</option></select></label>
+    <button type="button" id="ca-only" aria-pressed="false">只看我的名單</button>
+    <button type="button" id="ca-clear">顯示全部</button>
+   </div>
+   <div class="ca-statusline" data-enhance hidden><p role="status" id="ca-count"></p><a href="#main">回領域選單 ↑</a></div>
+   <p hidden id="ca-empty">沒有符合的條目。可以換個字、顯示全部，或<a href="#main">回頁首新增一筆</a>。</p>
+   {% for area in page.areas %}
+    {% assign r = site.data.work_readers[area.reader] %}
+    <section class="ca-section" data-group="{{ area.id }}" id="{{ area.id }}" aria-labelledby="{{ area.id }}-title">
+     <div class="ca-heading"><div><h2 id="{{ area.id }}-title">{{ area.title }}</h2><p>{{ area.prompt }}</p></div><a href="{{ r.url | relative_url }}">試讀｜{{ r.title }} →</a></div>
+     <div class="ca-grid">
+      {% assign catalog = site.data.atlas_picks %}{% assign cards = catalog | where: 'category', area.id %}
+      {% if area.id == 'music' %}{% assign catalog = site.data.atlas_music %}{% assign cards = catalog %}{% endif %}
+      {% for card in cards %}
+       {% assign roles = card.roles | join: '、' %}
+       {% include reader-card.html uid=card.id name=card.name role=roles kind=card.kind alias=card.alias work=card.work text=card.note url=card.url source=card.source related=card.related catalog=catalog %}
+      {% endfor %}
+      {% case area.id %}
+      {% when 'photo' %}
+       {% assign photographers = 'avedon,walker,ko-si-chi,hosoe,araki,penn,lindbergh,dovima,fonssagrives,moss' | split: ',' %}
+       {% assign models = 'dovima,fonssagrives,moss' | split: ',' %}
+       {% for pid in photographers %}
+        {% assign p = site.data.photo_atlas[pid] %}
+        {% if models contains pid %}
+         {% assign job = '模特兒' %}{% assign link = '/photography/learn/models/#' | append: pid %}
+        {% else %}
+         {% assign job = '攝影師' %}{% assign link = '/photography/learn/photographers/' | append: pid | append: '/' %}
+        {% endif %}
+        {% assign display = p.zh | default: p.name %}
+        {% include reader-card.html uid=pid name=display role=job kind='人物' alias=p.name text=p.theme url=link source='看作品與生平' %}
+       {% endfor %}
+       {% for unit in site.data.photo_learn.units %}
+        {% if unit.id == 'u3' or unit.id == 'u4' %}
+         {% if unit.id == 'u3' %}{% assign topic = '攝影合作' %}{% else %}{% assign topic = '寫真集' %}{% endif %}
+         {% for chapter in unit.chapters %}{% if chapter.status == 'published' %}
+          {% assign pair = chapter.title | split: '：' %}{% assign uid = unit.id | append: '-' | append: chapter.slug %}
+          {% assign question = pair.last %}{% if chapter.slug == 'in-the-american-west' %}{% assign question = '白色背景前，從哪裡讀出拍攝地點？' %}{% endif %}
+          {% include reader-card.html uid=uid name=pair.first role=topic kind='作品' text=question url=chapter.url source='讀攝影專題' %}
+         {% endif %}{% endfor %}
+        {% endif %}
+       {% endfor %}
+      {% when 'books' %}
+       {% for book in site.data.books %}
+        {% assign title = '《' | append: book.title | append: '》' %}
+        {% assign path = '/' | append: book.id | append: '/characters/' %}
+        {% assign cast = site.data.book_characters[book.id] %}
+        {% if book.id == 'jinpingmei' %}{% assign cast = site.data.jinpingmei_characters.characters %}{% endif %}
+        {% for person in cast %}
+         {% assign link = path | append: '#' | append: person.slug %}
+         {% if book.id == 'jinpingmei' %}{% assign link = path | append: person.slug | append: '/' %}{% endif %}
+         {% assign uid = book.id | append: '-' | append: person.slug %}
+         {% assign names = person.aliases | join: '、' %}
+         {% assign outline = person.one_liner | default: person.tagline %}
+         {% include reader-card.html uid=uid name=person.name role=title kind='小說角色' alias=names text=outline url=link source='看人物介紹' %}
+        {% endfor %}
+       {% endfor %}
+      {% when 'crypto' %}
+       {% assign btc = site.data.bitcoin_atlas %}
+       {% for pid in btc.order %}
+        {% assign p = btc.people[pid] %}
+        {% assign link = '/education/crypto/bitcoin-atlas/#' | append: pid %}
+        {% capture subjects %}{% for key in p.topics %}{{ btc.topics[key] }}{% unless forloop.last %}、{% endunless %}{% endfor %}{% endcapture %}
+        {% include reader-card.html uid=pid name=p.name role=subjects kind='人物' work=p.work text=p.q url=link source='看人物卡與原始資料' %}
+       {% endfor %}
+      {% endcase %}
+     </div>
+     <a class="ca-return" href="#main">回領域選單 ↑</a>
+    </section>
+   {% endfor %}
+  </div>
+  <div class="wr-end"><span>資料查核日　2026 年 12 月 19 日</span><a href="#main">回頁首 ↑</a></div>
+ </div>
+ <dialog aria-labelledby="ca-new-title" id="ca-editor">
+  <form method="dialog">
+   <h2 id="ca-new-title">新增到我的名單</h2>
+   <label>名稱<input name="title" required maxlength="90" placeholder="例如，柏林愛樂"></label>
+   <div class="ca-pair">
+    <label>領域<select name="area">{% for area in page.areas %}<option value="{{ area.id }}">{{ area.title }}</option>{% endfor %}</select></label>
+    <label>類型<select name="kind">{% for kind in kinds %}<option>{{ kind }}</option>{% endfor %}</select></label>
+   </div>
+   <label>身分或主題（選填）<input name="role" maxlength="64" placeholder="例如，作曲家、指揮家"></label>
+   <label>喜歡哪一點？（選填）<textarea name="note" rows="3" maxlength="500" placeholder="留一句下次想聽或想看的細節"></textarea></label>
+   <label>作品或資料網址（選填）<input type="url" name="url" maxlength="1200" placeholder="https://"></label>
+   <p role="alert"></p>
+   <div class="ca-actions"><button type="submit">存入名單</button><button type="button" data-cancel>取消</button></div>
+  </form>
+ </dialog>
+</main>
+<script type="module" src="{{ '/assets/js/reader-atlas.js' | relative_url }}"></script>

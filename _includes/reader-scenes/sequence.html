@@ -1,0 +1,58 @@
+{% assign photos = site.data.reader_sequence %}
+<section class="wr-part" id="try" aria-labelledby="seq-choose">
+  <p class="wr-kicker">01　編你的三頁</p>
+  <h2 id="seq-choose">翻開書，第一眼先看誰？</h2>
+  <p>先選開頭，再選中段和結尾。要是把「橋下」擺在「芒草」旁，兩隻手臂和兩枝芒草會不會擺出同一個形狀？</p>
+  <div data-seq-tools hidden>
+    <div class="sq-positions" role="group" aria-label="挑一頁換照片">
+      {% assign positions = '開頭,中段,結尾' | split: ',' %}
+      {% for place in positions %}<button type="button" data-slot="{{ forloop.index0 }}" aria-pressed="false">{{ place }}<strong>待選</strong></button>{% endfor %}
+    </div>
+    <p class="sq-status" role="status"></p>
+  </div>
+  <div class="sq-grid">
+    {% for photo in photos %}
+      {% assign asset = site.data.photography_image_manifest[photo.image] %}
+      <figure data-frame="{{ forloop.index0 }}" data-name="{{ photo.name }}" data-scale="{{ photo.scale }}" data-pose="{{ photo.pose }}" data-gaze="{{ photo.gaze }}">
+        <img src="{{ asset.src_480 | relative_url }}" alt="{{ photo.alt }}" width="480" height="480" loading="lazy">
+        <figcaption><b>0{{ forloop.index }}　{{ photo.name }}</b><span></span></figcaption>
+        <p class="wr-note" data-observation>{{ photo.note }}</p>
+      </figure>
+    {% endfor %}
+  </div>
+  <div class="sq-tools" hidden>
+    <a class="wr-btn" href="#compare">看你的三頁 ↓</a>
+    <button type="button" class="wr-quiet" data-example>試排芒草、橋下、窗邊</button>
+    <button type="button" class="wr-quiet" data-reset>重新選片</button>
+  </div>
+  <noscript><p>記下三個編號，想像它們依次出現在右頁。接著把第二個編號換掉，再讀一遍。</p></noscript>
+</section>
+<section class="wr-part" id="compare" aria-labelledby="seq-edit">
+  <p class="wr-kicker">02　試翻兩次</p>
+  <h2 id="seq-edit">只換中間那張，故事還接得起來嗎？</h2>
+  <p>試排「芒草、橋下、窗邊」。先讓芒草跟手臂連成兩個大寫的 V，再用一本打開的書把動作收小。回到選片區，按「中段」，點「用餐」。芒草的 V 沒人接了。再看下一對，舉到嘴邊的筷子和手裡的書，都把目光拉回桌前。</p>
+  <div class="sq-proof" hidden>
+    <div class="sq-strip"></div>
+    <div class="sq-tools">
+      <button type="button" data-middle class="wr-btn">換一張中段</button>
+      <button type="button" data-flip class="wr-quiet">首尾對調</button>
+      <button type="button" data-undo class="wr-quiet">還原上一步</button>
+      <a href="#try">回去選片 ↑</a>
+    </div>
+    <p class="sq-reading" role="status"></p>
+    <p class="wr-note">想留住這個順序，可以把目前這頁加入書籤。網址只記這三張的順序。</p>
+  </div>
+  <p data-incomplete hidden><a href="#try">選滿三張</a>，就能並排比較，或試試示範順序。</p>
+  <details class="wr-paper"><summary>我怎麼看這三欄？</summary>
+    <p>先看景別，也就是人物在畫面裡占多大。這裡粗分為全身和半身。再看姿勢，尤其手在忙什麼。最後看視線，人物是看向你，還是把你帶往旁邊？</p>
+    <p>這些是我給這次練習的讀圖提示。同樣的姿勢連用三次，也可能讓一點點變化更顯眼。挑好順序後，試著說出你想讓人在哪一頁多停一下。</p>
+    <a href="{{ '/technical/photobook-variety-gate/' | relative_url }}#ledger">看我做寫真集時記的九個欄位 →</a>
+  </details>
+</section>
+<section class="wr-part" id="spread" aria-labelledby="seq-spread">
+  <p class="wr-kicker">03　換一本書</p>
+  <h2 id="seq-spread">把兩張同時攤開，還會先看左邊嗎？</h2>
+  <p>試著看川內倫子《うたたね》裡洗衣槽和雲的跨頁。左邊往下看，右邊往上看。遮住其中一頁，再放開。剛才選的三張裡，哪兩張也適合讓人一眼看到？</p>
+  <p><a href="{{ '/photography/learn/photobook/utatane/' | relative_url }}#sequence">去讀跨頁</a>　<a href="https://rinkokawauchi.com/en/publications/361/">看川內倫子的書影</a></p>
+  <p class="wr-note">照片取自我的《安全起見》。<a href="{{ '/photography/for-your-safety/' | relative_url }}#curated-sequence">對照八張精選的原順序</a>，或從<a href="{{ '/photography/for-your-safety/' | relative_url }}#complete-archive">完整 43 張</a>另選三張。</p>
+</section>

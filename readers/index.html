@@ -1,0 +1,67 @@
+---
+layout: home
+title: 人物與作品讀本
+seo_title: 史旺基的互動讀本｜從攝影、小說、音樂讀到 AI 與比特幣
+description: 從一張照片、一句小說或一段音樂開始。自己排寫真集、辨別琴聲、測試 AI 寫的連結，或從 30 位比特幣人物的作品找答案。
+permalink: /readers/
+reader_index: true
+og_image: /assets/img/sec/023_Irem_2.jpg
+og_image_width: 1024
+og_image_height: 1024
+og_image_alt: 史旺基《安全起見》裡，戴白色安全帽的 Irem 在橋下舉起雙手。
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 人物與作品讀本
+    url: /readers/
+paths:
+  - id: photos
+    headline: 看一張照片
+    image: /assets/img/photography/responsive-subpages/sec-023_Irem_2-480.jpg
+    alt: 戴著安全帽的 Irem 在橋下高舉雙臂
+    books: [sequence, jump, gaze, uniform]
+  - id: voices
+    headline: 細讀，慢聽
+    image: /assets/img/readers/jpm-002-0018.webp
+    alt: 《金瓶梅》第二回，潘金蓮用叉竿撐起竹簾
+    books: [fiction, listening, goldberg]
+  - id: records
+    headline: 查一份紀錄
+    image: /assets/img/bitcoin-atlas/cover.jpg
+    alt: 比特幣人物讀本的版畫風插畫
+    books: [bitcoin, artwork, vision, coding]
+---
+<main id="main" class="work-reader wr-index">
+  <div class="wr-frame">
+    <header class="wr-directory">
+      <div>
+        <p class="wr-kicker">史旺基工作室　／　{{ site.data.work_readers.size }} 本互動讀本</p>
+        <h1>人物與作品讀本</h1>
+      </div>
+      <p>一張照片該擺在哪一頁？一座空城裡，誰聽到了琴聲？先選一個問題自己試，再翻回照片、原文和訪談，看看哪個細節改變了你的答案。</p>
+    </header>
+    <a class="wr-atlas-door" href="{{ '/readers/atlas/' | relative_url }}"><strong>找人物、團體與作品 →</strong><span>六個領域可搜尋，從巴赫找到演奏家，也能加上自己的名單。</span></a>
+    <nav class="wr-contents" aria-label="選一條閱讀路線">
+      {% for route in page.paths %}<a href="#{{ route.id }}"><span aria-hidden="true">0{{ forloop.index }}</span>{{ route.headline }}</a>{% endfor %}
+    </nav>
+    <div class="wr-routes">
+      {% for route in page.paths %}
+        <section id="{{ route.id }}" aria-labelledby="{{ route.id }}-name">
+          <img src="{{ route.image | relative_url }}" alt="{{ route.alt }}" width="480" height="300">
+          <h2 id="{{ route.id }}-name"><i aria-hidden="true">0{{ forloop.index }}</i>{{ route.headline }}</h2>
+          <ul>
+            {% for key in route.books %}
+              {% assign reader = site.data.work_readers[key] %}
+              <li><a href="{{ reader.url | relative_url }}">
+                <span>{{ reader.subject }}</span>
+                <strong>{{ reader.title }}</strong>
+                <small>{{ reader.action }} <span aria-hidden="true">→</span></small>
+              </a></li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+    </div>
+    <div class="wr-end"><span>資料查核日　2026 年 12 月 19 日</span><a href="#main">回頁首 ↑</a></div>
+  </div>
+</main>

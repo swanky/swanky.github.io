@@ -55,7 +55,7 @@ breadcrumbs:
 <details><summary>看接力與轉送的差別</summary><p>接力要靠下一個人自願再付一次。這裡的兩段屬於同一筆付款，範例只顯示整筆成功或失敗後的最終餘額。</p><div class="ba-sources">{% include bitcoin-atlas/sources.html ids="34,74,92" %}</div></details>
 </div>
 <div class="ba-box"><header><strong>你　→　小林　→　咖啡店</strong><button class="ba-reset" id="restore" hidden>還原</button></header>
-<p class="ba-units">每次都從起點試算。深綠色是左方的餘額，單位為聰。</p>
+<p class="ba-units">每次都從起點試算。橫條的深綠色，是左邊那個人的餘額，單位為聰。</p>
 <div class="ba-channels">
 <div class="ba-pair"><span id="left1">你　800</span><span id="right1">小林　200</span></div><div class="ba-bar"><span id="aBar" style="width:80%"></span></div>
 <div class="ba-pair"><span id="left2">小林　300</span><span id="right2">店家　700</span></div><div class="ba-bar"><span id="bBar" style="width:30%"></span></div>
@@ -121,11 +121,11 @@ breadcrumbs:
   <aside aria-label="其他人物與作品讀本" style="margin: 1.5rem 0; padding: 1.25rem 0; border-block: 1px solid var(--rule)">
     <p><strong>換一件作品，再問一次誰做了什麼。</strong></p>
     <div class="ba-credits">
-      {% for pair in site.data.work_readers %}
-        {% unless pair[0] == 'bitcoin' %}
-          <a href="{{ pair[1].url | relative_url }}">{{ pair[1].title }}</a>
-        {% endunless %}
+      {% for key in site.data.work_readers.bitcoin.related %}
+        {% assign reader = site.data.work_readers[key] %}
+        <a href="{{ reader.url | relative_url }}">{{ reader.title }}</a>
       {% endfor %}
+      <a href="{{ '/readers/' | relative_url }}">瀏覽全部讀本 →</a>
     </div>
   </aside>
   <div class="ba-credits"><a href="{{ '/education/crypto/learn/bitcoin-and-cryptography/' | relative_url }}">接著讀《比特幣與密碼學》 →</a><a href="{{ '/education/crypto/' | relative_url }}">回 Web3 學習區 →</a></div>
@@ -139,4 +139,4 @@ breadcrumbs:
   <div id="detail"></div>
 </dialog>
 </main>
-<script type="module" src="{{ '/assets/js/bitcoin-atlas.js' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/js/bitcoin-atlas.js' | relative_url }}?v=20261219-2"></script>
