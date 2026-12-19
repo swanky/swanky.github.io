@@ -1,0 +1,110 @@
+<section class="wr-part ur" id="try" aria-labelledby="ur-shelf">
+  <p class="wr-kicker">01　七張作品卡</p>
+  <h2 id="ur-shelf">五本封面攤開，哪幾本是史旺基的個人作品書？</h2>
+  <p>先找書名旁邊的小字。一本書有史旺基拍的照片，還得看他在書裡負責哪一部分。</p>
+  <div class="ur-options" role="group" aria-label="依史旺基的工作篩選作品" data-ur-control hidden>
+    <button type="button" data-filter="all" aria-pressed="true">全部</button>
+    <button type="button" data-filter="photo" aria-pressed="false">攝影</button>
+    <button type="button" data-filter="issue" aria-pressed="false">發行</button>
+    <button type="button" data-filter="cast" aria-pressed="false">角色創作</button>
+    <span class="wr-note" role="status" data-ur-count>共 7 張</span>
+  </div>
+  <div data-ur-group="photo">
+    <div class="ur-progress" data-ur-control hidden>
+      <span data-ur-score role="status">猜猜每一本是「個人」還是「合作」出版。</span>
+      <button type="button" class="ur-reset" data-ur-reset>重新猜</button>
+    </div>
+    <div class="ur-shelf">
+      {% for book in site.data.photography_publications %}
+        {% assign ur_number = forloop.index %}
+        <article class="ur-book" data-ur-kind="photo" data-answer="{% if book.role == '個人攝影作品書' %}solo{% else %}team{% endif %}" aria-labelledby="ur-book-{{ ur_number }}">
+          <div class="ur-cover">
+            <img src="{{ site.data.photography_image_manifest[book.image].src_480 | default: book.image | relative_url }}" width="{{ book.width }}" height="{{ book.height }}" loading="lazy" alt="{{ book.title }}封面">
+          </div>
+          <p class="ur-index">0{{ ur_number }}　{{ book.year }} 年</p>
+          <h3 id="ur-book-{{ ur_number }}">{{ book.title }}</h3>
+          <div class="ur-options ur-vote" data-ur-control hidden role="group" aria-label="猜猜{{ book.title }}的署名">
+            <button type="button" data-guess="solo" aria-pressed="false">個人</button>
+            <button type="button" data-guess="team" aria-pressed="false">合作</button>
+          </div>
+          <p role="status" class="ur-feedback"></p>
+          <details>
+            <summary>我怎麼知道</summary>
+            <p><b>{{ book.role }}</b><br>出版單位　{{ book.publisher }}</p>
+            {% case ur_number %}
+              {% when 1 %}<p>封面右上角的直排小字，標明這是史旺基的第一本攝影作品集。</p>
+              {% when 2 %}<p>書名下方印著「史旺基攝影作品集」。封面上的走廊和窗光，把人物放進日常場景。</p>
+              {% when 3 %}<p>書名下有兩個署名。劉揚銘撰文，史旺基攝影。</p>
+              {% when 4 %}<p>封面列出多所學校。要確認史旺基參與拍攝，得查出版紀錄。報導提到的拍攝規模屬於整個團隊。</p>
+              {% when 5 %}<p>右上角寫著「史旺基攝影作品集」。兩個人一起回頭，拍的是人物之間的呼應。</p>
+            {% endcase %}
+            <a href="{{ '/photography/photo-albums/#publications' | relative_url }}">核對五本書的分工</a>
+          </details>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="ur-pair" data-ur-group="photo issue cast">
+    <article class="ur-extra" data-ur-kind="photo issue" aria-labelledby="ur-issue">
+      <img src="{{ '/nft/oursong/web/tina1-cover.jpg' | relative_url }}" width="760" height="1278" alt="李婷婷在樹下比出手指愛心，制服女孩第 01 張上架卡面" loading="lazy">
+      <div>
+        <p class="ur-index">06　攝影與發行</p>
+        <h3 id="ur-issue">平台停了，卡面去哪找？</h3>
+        <p>2021 年，史旺基把制服攝影作品做成數位收藏品（NFT），在 OurSong 發行。這張是李婷婷的上架卡面。</p>
+        <details>
+          <summary>我怎麼知道</summary>
+          <p><a href="{{ '/technical/uniform-girls-nft-debut/' | relative_url }}">史旺基的發行筆記</a>記下當年的做法和平台停服後的變化。到<a href="{{ '/nft/oursong/#archive' | relative_url }}">作品存檔</a>找第 01 組，可以並排看卡面和當時持有者才能解鎖的照片。</p>
+          <p>發行紀錄能說明作品在哪裡發行，無法保證原平台一直能看圖。</p>
+        </details>
+      </div>
+    </article>
+    <article class="ur-extra" data-ur-kind="cast" aria-labelledby="ur-ucx">
+      <img src="{{ '/nft/assets/images/ucx/pfp/clonex_17474.webp' | relative_url }}" width="800" height="800" alt="CloneX #17474 收藏頭像，紅色短髮、金色光環，兩顆黑色點眉" loading="lazy">
+      <div>
+        <p class="ur-index">07　角色創作</p>
+        <h3 id="ur-ucx">光環和店員，哪個是後來加的？</h3>
+        <p>史旺基讓收藏的 CloneX 角色組成 Uniform CloneX（UCX）。在短片《REROLL》裡，#17474 是引導客人換世界的店員。</p>
+        <details>
+          <summary>我怎麼知道</summary>
+          <p>先看<a href="{{ '/nft/uniform-clonex/lore/#clonex-17474' | relative_url }}">CloneX 原頭像與 UCX 角色設定</a>。光環原本就有，店員的工作是 UCX 寫進故事的。</p>
+          <p><a href="{{ '/technical/ucx-uniform-clonex-origin/' | relative_url }}">讀 UCX 成團經過</a>，再看<a href="{{ '/nft/uniform-clonex/reroll/#beats' | relative_url }}">短片的五段故事</a>。收藏頭像、替角色寫戲和繪製原始頭像，分別要查不同的紀錄。</p>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="wr-part ur" id="compare" aria-labelledby="ur-pick">
+  <p class="wr-kicker">02　選片練習</p>
+  <h2 id="ur-pick">讓第一次見她的人認出兩顆點眉，你用哪一張？</h2>
+  <p>編輯要同時看清兩顆黑色點眉和頭頂的一個金色光環。這兩張都來自 <a href="{{ '/nft/uniform-clonex/#clonex-17474' | relative_url }}">#17474 的擬真造型</a>。</p>
+  <div class="ur-pair ur-choices">
+    <figure>
+      <img src="{{ '/nft/assets/images/ucx/members/17474/photoreal_face_profile_400.webp' | relative_url }}" alt="甲，朝左的側臉，光環下只露出近側的點眉" width="400" height="400" loading="lazy">
+      <figcaption>甲　側面</figcaption>
+      <button class="wr-quiet" type="button" data-ur-control data-pick="profile" aria-pressed="false" hidden>選甲</button>
+    </figure>
+    <figure>
+      <img src="{{ '/nft/assets/images/ucx/members/17474/photoreal_face_front_400.webp' | relative_url }}" alt="乙，正面望向鏡頭，一個金色光環和兩顆點眉都看得見" width="400" height="400" loading="lazy">
+      <figcaption>乙　正面</figcaption>
+      <button class="wr-quiet" type="button" data-ur-control data-pick="front" aria-pressed="false" hidden>選乙</button>
+    </figure>
+  </div>
+  <p class="ur-feedback" role="status" data-ur-verdict></p>
+  <details class="ur-reason">
+    <summary>看選片理由</summary>
+    <p>這次選乙。甲有光環，但另一顆點眉被角度遮住了，光憑這張也無法判定眉毛畫錯。要交代耳側剃短的髮型，反而會選甲。</p>
+  </details>
+</section>
+
+<section class="wr-part ur" id="prompt" aria-labelledby="ur-brief">
+  <p class="wr-kicker">03　帶走練習</p>
+  <h2 id="ur-brief">下一張，只換拍攝角度</h2>
+  <p>準備一張你有權使用的角色正面圖，把下面兩個特徵換成自己角色的記號。上面的兩張是既有作品，這段提示詞供你另做練習。</p>
+  <div class="wr-paper ur-brief">
+    <p id="ur-copy-text" tabindex="0">以我提供的角色正面圖為準。保留兩顆黑色點眉，頭頂只有一個金色光環。保持原有的髮型、服裝、表情、光線、背景和取景範圍。只把鏡頭移到人物側前方約三十度，讓兩顆點眉和完整光環都留在畫面裡。</p>
+    <button type="button" class="wr-btn" data-ur-control data-ur-copy hidden>複製提示詞</button>
+    <span class="wr-note" role="status" data-ur-copied></span>
+  </div>
+  <p>把新圖和正面圖擺在一起。眉毛連成線，或光環多了一圈，就先退回這張。若只看到一顆點眉，先換個角度確認。</p>
+</section>
