@@ -8,6 +8,19 @@
 </nav>
 <header class="{{ include.prefix }}-reader-head">
   <span class="{{ include.meta_class }}">{{ include.title }}・{{ include.edition }}{{ include.volume }}</span>
-  <h1>{{ page.label }}{% if page.couplet != '' %}<small>{{ page.couplet }}</small>{% endif %}</h1>
+  {%- assign before_text = '上一回' -%}
+  {%- assign after_text = '下一回' -%}
+  {%- assign before_number = page.chapter | minus: 1 -%}
+  {%- assign after_number = page.chapter | plus: 1 -%}
+  {%- if prev_c.chapter == 0 -%}
+    {%- assign before_text = prev_c.label -%}
+  {%- elsif prev_c and prev_c.chapter != before_number -%}
+    {%- capture before_text -%}第{{ prev_c.chapter }}回{%- endcapture -%}
+  {%- endif -%}
+  {%- if next_c and next_c.chapter != after_number -%}
+    {%- capture after_text -%}第{{ next_c.chapter }}回{%- endcapture -%}
+  {%- endif -%}
+  {% include book/chapter-turn.html label=page.label prev_url=prev_c.url next_url=next_c.url prev_label=prev_c.label next_label=next_c.label prev_text=before_text next_text=after_text %}
+  {% if page.couplet != '' %}<p class="reading-couplet">{{ page.couplet }}</p>{% endif %}
   {{ include.links }}
 </header>

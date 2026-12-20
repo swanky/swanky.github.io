@@ -103,12 +103,14 @@
 {% capture comic_turn %}
     {% if page.chapter > 1 %}
       {% assign prev = page.chapter | minus: 1 | prepend: '00' | slice: -3, 3 %}
-      <a rel="prev" href="{{ base | append: prev | append: '/' | relative_url }}">← 上一回</a>
+      {% assign previous_url = base | append: prev | append: '/' %}
+      <a rel="prev" href="{{ previous_url | relative_url }}">← 上一回</a>
     {% endif %}
     <a href="{{ original.url | relative_url }}">到小說頁 ↗</a>
     {% if page.chapter < total %}
       {% assign next = page.chapter | plus: 1 | prepend: '00' | slice: -3, 3 %}
-      <a rel="next" class="cta" href="{{ base | append: next | append: '/' | relative_url }}">下一回 →</a>
+      {% assign next_url = base | append: next | append: '/' %}
+      <a rel="next" class="cta" href="{{ next_url | relative_url }}">下一回 →</a>
     {% else %}
       {% if originals[total] %}<a class="cta" href="{{ originals[total].url | relative_url }}">接讀{{ originals[total].label }}原文 →</a>{% else %}<a class="cta" href="{{ base | relative_url }}">回漫畫目錄</a>{% endif %}
     {% endif %}
