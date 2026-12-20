@@ -2,12 +2,12 @@
 {%- assign total = site.data.honglou_full.size -%}
 {%- assign last_index = total | minus: 1 -%}
 {%- assign base = '/honglou/comic/' -%}
-{%- assign art = '/assets/img/books/honglou/full/' -%}
+{%- assign art = site.data.comic_gallery.honglou.image_base -%}
 {%- assign originals = site.books | where: 'book_id', book.id | where: 'edition_id', book.primary_edition | sort: 'chapter' -%}
 {%- assign title = page.title -%}
 {%- assign desc = page.description -%}
 {%- assign front = site.data.honglou_full.c003.frames | where: 'id', '49' | first -%}
-{%- assign cover = art | append: '003-49.webp' -%}
+{%- assign cover = art | append: '003/003-49.webp' -%}
 {%- if page.chapter -%}
   {%- assign idx = page.chapter | minus: 1 -%}
   {%- assign original = originals[idx] -%}
@@ -17,7 +17,7 @@
   {%- capture title %}紅樓夢漫畫・{{ episode.label }}｜{{ episode.title }}{% endcapture -%}
   {%- assign desc = page.description | default: episode.hook -%}
   {%- assign front = episode.frames.first -%}
-  {%- capture cover %}{{ art }}{{ num }}-{{ episode.frames.first.id }}.webp{% endcapture -%}
+  {%- capture cover %}{{ art }}{{ num }}/{{ num }}-{{ front.id }}.webp{% endcapture -%}
 {%- endif -%}
 <!doctype html>
 <html lang="zh-TW">
@@ -25,7 +25,7 @@
   {% include book/head.html page_title=title description=desc og_image=cover og_image_alt=front.alt og_image_width=front.width og_image_height=front.height %}
   <link rel="stylesheet" href="{{ '/assets/css/honglou-comic.css' | relative_url }}?v=2">
   {% if episode %}<link rel="stylesheet" href="{{ '/assets/css/book-parallel.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
-  <script defer src="{{ '/assets/js/honglou-comic.js' | relative_url }}?v=2"></script>
+  <script defer src="{{ '/assets/js/honglou-comic.js' | relative_url }}?v=3"></script>
 </head>
 <body class="scrollbook">
   <a class="skip" href="#story">跳到正文</a>

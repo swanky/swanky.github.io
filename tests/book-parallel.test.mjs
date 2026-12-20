@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { imageSize } from '../tools/build-image-dims.mjs';
+import { execFileSync } from 'node:child_process';
 import { parseYamlSequence } from '../tools/lib/mini-yaml.mjs';
 import { parseFrontMatter } from '../tools/validate_content.mjs';
 
@@ -78,24 +78,47 @@ function textsAvailable(edition, number) {
   return +number <= entry.chapter_count && !entry.missing_chapters?.includes(+number);
 }
 
-test('詳版每格各有一張圖，固定格號含補格，標示寬高符合 WebP 檔頭', () => {
-  const dir = 'assets/img/books/honglou/full';
+test('紅樓夢回目用完整的三比二首圖，前五回保留寬景，後續各格採用完整單幅', () => {
+  for (const { number, frames } of stories) {
+    for (const [position, { id, width, height }] of frames.entries()) {
+      const name = `${number}-${id}`;
+      if (!position || +number >= 6 || name === '003-49') {
+        assert.ok(width >= 1536 && height >= 1024 && width * 2 === height * 3, name);
+      } else {
+        assert.ok(width / height <= 2.1, `${name} 過窄，請檢查原稿是否被裁切`);
+      }
+    }
+  }
+});
+
+test('詳版每格各有一張圖，固定格號含補格，標示寬高符合圖庫驗收清單', () => {
+  const gallery = JSON.parse(read('_data/comic_gallery.json')).honglou;
+  const { base, frames: records } = JSON.parse(read('tests/fixtures/honglou-gallery.json'));
+  assert.equal(gallery.image_base, 'https://raw.githubusercontent.com/swanky/comic-gallery/books/honglou/');
+  assert.equal(base, gallery.image_base);
+  const verified = new Map(), hashes = new Set();
+  for (const [path, width, height, hash] of records) {
+    assert.match(hash, /^[a-f0-9]{64}$/, path);
+    assert.ok(!hashes.has(hash), `不同畫格重複使用同一張圖 ${path}`);
+    hashes.add(hash);
+    verified.set(path, [width, height]);
+  }
+  assert.equal(verified.size, records.length, '圖庫清單有重複路徑');
   const files = new Set();
   for (const { number, frames } of stories) {
     for (const { id, width, height, alt, line } of frames) {
-      const name = `${number}-${id}.webp`;
+      const name = `${number}/${number}-${id}.webp`;
       assert.match(id, /^\d+[a-z]?$/, name);
       assert.ok(!files.has(name), `重複格號 ${name}`);
       files.add(name);
       assert.ok(alt?.trim() && line?.trim(), `${name} 缺圖說或敘事`);
-      const bytes = readFileSync(`${dir}/${name}`);
-      assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', name);
-      assert.equal(bytes.readUInt32LE(4) + 8, bytes.length, `${name} 檔案長度不符`);
-      assert.deepEqual(imageSize(bytes, '.webp'), [width, height], name);
+      assert.deepEqual(verified.get(name), [width, height], name);
     }
   }
   assert.equal(files.size, stories.reduce((sum,s) => sum + s.frames.length, 0));
-  assert.deepEqual(readdirSync(dir).filter(f => f.endsWith('.webp')).sort(), [...files].sort());
+  assert.equal(verified.size, files.size, '圖庫數目與分鏡不符');
+  const tracked = execFileSync('git', ['ls-files', '--', 'assets/img/books/honglou/full'], { encoding: 'utf8' });
+  assert.ok(!tracked.trim(), '漫畫原圖應歸專用圖庫，主站仍追蹤 ' + tracked.split('\n')[0]);
 });
 
 test('每則初讀提示都能沿各版連結找到原句，沒有把同回段號照搬到另一版本', () => {

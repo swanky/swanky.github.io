@@ -42,7 +42,7 @@
       a.onclick = () => gallery.close();
       img.alt = alt;
       img.loading = 'lazy';
-      img.src = gallery.dataset.art + n + '-' + id + '.webp';
+      img.src = gallery.dataset.art + n + '/' + n + '-' + id + '.webp';
       label.textContent = '第 ' + Number(n) + ' 回';
       title.append(label, line.length > 26 ? line.slice(0, 26) + '…' : line);
       remove.textContent = '移除';
