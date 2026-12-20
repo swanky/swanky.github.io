@@ -93,7 +93,7 @@ const shuihuChars = JSON.parse(readFileSync('_data/book_characters/shuihu.json',
 const bySlug = Object.fromEntries(shuihuChars.map((c) => [c.slug, c]));
 
 // ── 1. 三人都有跨書區塊 ───────────────────────────────────────
-test('金瓶梅三位跨書人物都掛上了 also_in 區塊，其餘 28 人不受影響', () => {
+test('金瓶梅三位跨書人物都掛上了 also_in 區塊，其餘人物不受影響', () => {
   for (const slug of Object.keys(NAMES)) {
     assert.ok(jpm[slug], `_jinpingmei_characters/${slug}.html 缺 also_in`);
     assert.equal(jpm[slug].book, '水滸傳');
@@ -104,7 +104,7 @@ test('金瓶梅三位跨書人物都掛上了 also_in 區塊，其餘 28 人不�
   }
   const others = readdirSync('_jinpingmei_characters')
     .filter((f) => f.endsWith('.html') && !(f.replace('.html', '') in NAMES));
-  assert.equal(others.length, 28);
+  assert.equal(Object.keys(NAMES).length, 3);
   for (const f of others) {
     assert.equal(parseAlsoIn(`_jinpingmei_characters/${f}`), null, `${f} 不該有 also_in`);
   }

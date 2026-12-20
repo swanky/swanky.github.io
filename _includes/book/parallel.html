@@ -6,6 +6,9 @@
   {%- assign pair_source = pair_book.id | append: '_full' -%}
   {%- capture pair_available %}{% for story in site.data[pair_source] %}{{ story[1].number | prepend: '00' | slice: -3, 3 }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture -%}
   {%- capture pair_label -%}{% if include.comic %}全回原文{% else %}全回漫畫{% endif %}{%- endcapture -%}
+  {%- if include.comic and pair_book.id == 'honglou' -%}
+    <template id="pair-text-glyph">{% include book/honglou-glyph.html %}</template>
+  {%- endif -%}
   <aside id="book-pair" hidden aria-label="{{ pair_label }}" data-side="{% if include.comic %}comic{% else %}text{% endif %}"
     data-work="{{ pair_book.id }}" data-number="{{ pair_number | prepend: '00' | slice: -3, 3 }}" data-version="{{ pair_edition }}" data-available="{{ pair_available }}">
     <div class="pair-rail">

@@ -1,0 +1,214 @@
+/* 兩館的取景基準見 .agents/skills/novel-comic-studio/references/cast-art.md */
+.cast-hall {
+  --ink:var(--bk-paper,var(--jpm-paper));
+  --gold:var(--bk-gold-bright,var(--jpm-gold-bright));
+  --dim:var(--bk-muted,var(--jpm-muted));
+  --panel:var(--bk-panel,var(--jpm-panel));
+  --line:var(--bk-line,var(--jpm-line));
+  --serif:var(--bk-serif,var(--jpm-serif));
+  --gutter:max(1.25rem, (100vw - 1220px)/2);
+}
+.cast-hall .bk-topbar--work { padding-inline:var(--gutter); }
+.cast-hall > main { width:auto; max-width:none; padding:0; margin-inline:var(--gutter); }
+.cast-hall main [hidden] { display:none; }
+.cast-hall :is(#charlist,#profiles,#comic-cast,#relations,.cast-person,.cast-profile) { scroll-margin-top:6.5rem; }
+.cast-hall .cast-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin:1.7rem 0 1.25rem; }
+.cast-heading h1 { font:900 clamp(2rem,4vw,3rem)/1.35 var(--serif); letter-spacing:.1em; color:var(--ink); margin:0; }
+.cast-hall .cast-kicker { margin:0 0 .25rem; color:var(--gold); font:700 .85rem/1.5 var(--serif); letter-spacing:.26em; }
+.cast-heading nav,.cast-actions,.scene-sources,.cast-chapter-links { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
+.cast-heading nav { font-size:.92rem; }
+.cast-heading nav a:last-child { border:1px solid var(--line); padding:.45rem .8rem; }
+.cast-hall a:focus-visible,.map-switch:focus-visible + label { outline:2px solid var(--gold); outline-offset:3px; }
+.cast-hall .cast-caption { text-align:center; font-size:.93rem; color:var(--dim); margin:.8rem 0 1.3rem; }
+.cast-caption a { white-space:nowrap; }
+.cast-hall .cast-subhead,.cast-hall .jpm-h2,.cast-map h2 {
+  font:700 1.3rem/1.5 var(--serif); letter-spacing:.11em; color:var(--ink); margin:0 0 1rem;
+}
+
+/* 每張正面全身與圖中的人像都出自同一份定裝原圖。 */
+.cast-print,.cast-avatar { display:block; position:relative; overflow:hidden; flex:none; }
+.cast-print { width:100%; aspect-ratio: .465; }
+.cast-avatar { width:clamp(4rem,6.5vw,5.25rem); aspect-ratio:1; border-radius:50%; border:2px solid #ac9062; }
+.cast-hall :is(.cast-print,.cast-avatar) img {
+  display:block; position:absolute; left:50%; top:0; transform:translateX(calc(-1 * var(--center)));
+  width:auto; max-width:none; height:var(--scale); aspect-ratio:auto; background:transparent; filter:none;
+}
+.cast-hall .cast-avatar img { width:var(--zoom); height:auto; top:50%; transform:translate(calc(-1 * var(--x)), calc(-1 * var(--eye))); }
+.cast-hall .cast-paper { background:#ede2d2; }
+.cast-hall .cast-paper img { mix-blend-mode:multiply; }
+.cast-hall a:hover .cast-avatar { border-color:var(--gold); }
+
+/* 每條支線先讀核心人物的關係，再從該人物往外讀。 */
+.cast-map {
+  position:relative; display:flex; align-items:center; flex-wrap:wrap; column-gap:1.25rem;
+  padding:.7rem clamp(.75rem,3vw,2rem) 1.3rem; border:1px solid var(--line);
+  background:radial-gradient(ellipse at 50% 70%,#a5845113,transparent 74%),var(--panel);
+}
+.cast-map h2 { margin:0 auto 0 0; font-size:1.15rem; }
+.cast-map label { cursor:pointer; padding:.6rem 0; color:var(--dim); font-size:.93rem; border-bottom:2px solid transparent; }
+.map-switch { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.map-switch:checked + label { color:var(--gold); border-color:currentColor; }
+.map-switch:checked + label + .map-panel { display:block; }
+.map-panel { --link:#ad905a88; display:none; order:1; flex:1 0 100%; min-width:0; border-top:1px solid var(--line); }
+.cast-hall .map-note { text-align:center; color:var(--dim); font-size:.92rem; margin:1.1rem 0; }
+.map-tree {
+  --stem:clamp(1rem,2.35vw,2rem); --wire:1px solid var(--link); display:grid;
+  grid-template-columns:1fr clamp(9rem,15vw,12rem) 1fr; align-items:stretch; margin:1.5rem 0;
+}
+.map-center { grid-area:1/2; text-align:center; align-self:center; }
+.map-center .cast-print { outline:1px solid var(--link); outline-offset:4px; }
+.map-tree strong { display:block; font:700 1.1rem/1.55 var(--serif); letter-spacing:.08em; color:var(--ink); margin-top:.28rem; }
+.map-tree .map-center strong { color:var(--gold); margin-top:.65rem; letter-spacing:.2em; font-size:1.4rem; }
+.map-tree small { font-size:.8rem; color:var(--dim); line-height:1.5; }
+.map-tree a:hover strong { color:var(--gold); text-decoration:underline; }
+.map-branch { display:grid; grid-template-rows:repeat(3,1fr); position:relative; padding-left:calc(2 * var(--stem)); }
+.map-branch:first-of-type { grid-area:1/1; padding:0 calc(2 * var(--stem)) 0 0; }
+.map-row,.map-twigs,.map-node { display:flex; align-items:center; position:relative; }
+.map-row { gap:var(--stem); padding-block:.5rem; }
+.map-node { flex-direction:column; text-align:center; width:clamp(5.3rem,9vw,7rem); flex:none; }
+.map-node .cast-avatar { width:clamp(4.2rem,6.5vw,5.5rem); }
+.map-branch:first-of-type .map-row { flex-direction:row-reverse; }
+.map-twigs {
+  gap:.5rem; flex:1; padding:.65rem .35rem; background:linear-gradient(90deg,#ae8d580f,transparent);
+  border-left:var(--wire); justify-content:space-evenly;
+}
+.map-branch:first-of-type .map-twigs { border-left:0; border-right:var(--wire); background:linear-gradient(270deg,#ae8d580f,transparent); }
+.map-twigs .map-node { width:auto; flex:1; }
+.map-twigs .cast-avatar { width:clamp(3.1rem,4.25vw,3.8rem); border-width:1px; }
+.map-twigs strong { font-size:.97rem; }
+.map-twigs small { font-size:.77rem; }
+.map-branch::before,.map-row::before,.map-branch::after,.map-twigs::before { content:""; position:absolute; }
+.map-branch::before { left:var(--stem); top:16.666%; bottom:16.666%; border-left:var(--wire); }
+.map-branch::after,.map-row::before,.map-twigs::before { top:50%; width:var(--stem); border-top:var(--wire); }
+.map-branch::after { left:0; }
+.map-row::before,.map-twigs::before { right:100%; }
+.map-branch:first-of-type::before { left:auto; right:var(--stem); }
+.map-branch:first-of-type::after { left:auto; right:0; }
+.map-branch:first-of-type :is(.map-row,.map-twigs)::before { left:100%; right:auto; }
+.map-routes { display:grid; grid-auto-columns:1fr; grid-auto-flow:column; padding-top:1.1rem; border-top:1px solid var(--line); }
+.map-routes > div { text-align:center; font:600 1rem/1.7 var(--serif); }
+.map-routes > div+div { border-left:1px solid var(--line); }
+.map-routes small { display:block; margin:0 0 .25rem; color:var(--dim); font-weight:400; }
+.map-routes span { font-size:.78rem; margin:0 .45rem; }
+@media(max-width:1030px) {
+  .cast-map { padding-inline:1rem; }
+  .map-tree { --stem:1rem; grid-template-columns:1fr 8.5rem 1fr; }
+  .map-twigs { gap:.2rem; padding-inline:.15rem; }
+  .map-twigs .cast-avatar { width:2.9rem; }
+  .map-twigs strong { font-size:.86rem; }
+  .map-routes > div { font-size:.9rem; }
+}
+@media(min-width:881px) and (max-width:1030px) {
+  .map-routes:has(> :nth-child(6)) { grid-template-columns:repeat(3,1fr); grid-auto-flow:row; row-gap:.85rem; }
+  .map-routes > div:nth-child(4):not(:last-child) { border:0; }
+}
+@media(max-width:880px) {
+  .map-tree { display:block; position:relative; --stem:1.4rem; margin:.75rem 0; }
+  .map-center { position:relative; display:flex; align-items:center; justify-content:center; gap:1.2rem; margin:1rem auto; }
+  .map-center .cast-print { width:5.7rem; }
+  .map-center::after { content:""; position:absolute; height:calc(1rem - 4px); top:calc(100% + 4px); left:50%; border-left:var(--wire); }
+  .map-tree .map-center strong { writing-mode:vertical-rl; margin:0; }
+  .map-branch,.map-branch:first-of-type { display:block; padding:0 0 0 var(--stem); margin-left:.35rem; }
+  .map-branch::before,.map-branch:first-of-type::before { left:0; right:auto; top:0; bottom:0; }
+  .map-branch:first-of-type::after { left:0; right:auto; top:0; width:calc(50% - .175rem); }
+  .map-branch:last-of-type::after { display:none; }
+  .map-branch:first-of-type .map-row { flex-direction:row; }
+  .map-row { min-height:7.5rem; }
+  .map-branch:first-of-type :is(.map-row,.map-twigs)::before { right:100%; left:auto; }
+  .map-branch:first-of-type .map-twigs { border-left:var(--wire); border-right:0; background:linear-gradient(90deg,#ae8d580f,transparent); }
+  .map-twigs { padding-block:.3rem; }
+  .map-routes { grid-template-columns:1fr 1fr; grid-auto-flow:row; row-gap:1rem; }
+  .map-routes > div:nth-child(odd) { border:0; }
+  .map-routes span { margin:0 .2rem; }
+  .map-panel .map-note { font-size:.85rem; margin:.7rem 0; text-align:left; }
+}
+@media(max-width:520px) {
+  .map-tree { --stem:.65rem; }
+  .map-node { width:4.9rem; }
+  .map-node .cast-avatar { width:3.6rem; }
+  .map-node strong { font-size:.94rem; }
+  .map-node small { font-size:.75rem; }
+  .map-twigs .cast-avatar { width:2.9rem; }
+  .map-twigs strong { font-size:.85rem; }
+  .map-twigs small { font-size:.72rem; }
+  .map-routes > div { padding-inline:.15rem; font-size:.84rem; }
+  .map-routes small { font-size:.76rem; }
+}
+/* 共用人物側寫與漫畫名錄 */
+.cast-hall #charlist { display:flex; gap:.55rem; align-items:center; flex-wrap:wrap; margin-top:1.5rem; }
+.cast-hall #charlist :is(input,button,select),.cast-chapter-links button,#cast-chapter-links button {
+  color:var(--ink); background:var(--panel); border:1px solid var(--line); min-height:44px;
+  padding:.5rem .7rem; font:inherit; font-size:.93rem; min-width:0; border-radius:0;
+}
+.cast-hall #charlist input { flex:1; }
+.cast-hall :is(#charlist button,#charlist select,.cast-scenes summary,.cast-chapter-links button) { cursor:pointer; }
+.cast-hall #charlist span,.cast-hall .cast-hint { color:var(--dim); font-size:.85rem; }
+.cast-hall .cast-hint { margin:.5rem 0 1.3rem; }
+.cast-directory,#profiles .jpm-cast-grid {
+  display:grid; list-style:none; gap:1.15rem; padding:0; margin:0 0 2rem;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+.cast-directory .cast-person,.cast-hall .cast-profile { min-width:0; display:flex; flex-direction:column; border:1px solid var(--line); background:var(--panel); }
+.cast-hall .cast-profile:is(:hover,:target,:focus-within),.cast-person:target { border-color:var(--gold); }
+.cast-plate { display:grid; grid-template-columns:minmax(0,1fr) 20%; align-items:stretch; text-decoration:none; }
+.cast-hall .cast-plate h3 {
+  margin:0; justify-self:center; padding-block:.1em; padding-inline-start:1em; writing-mode:vertical-rl;
+  font:700 clamp(1.15rem,1.9vw,1.5rem)/1.25 var(--serif); letter-spacing:.25em; color:var(--ink);
+}
+.cast-plate h3::before { content:""; display:inline-block; width:.46em; height:.46em; margin-bottom:.55em; background:#9e4043; }
+.cast-copy { padding:.85rem 1rem .65rem; border-top:1px solid var(--line); }
+.cast-hall .cast-profile .cast-copy p,.cast-person p { margin:0; color:var(--ink); font-size:.92rem; line-height:1.75; }
+.cast-hall .cast-profile .alias,.cast-strip .alias { display:block; font-size:.81rem; line-height:1.65; color:var(--gold); margin-bottom:.3rem; letter-spacing:.02em; }
+.cast-actions { margin-top:auto; padding:.25rem 1rem .9rem; gap:.3rem .8rem; font-size:.87rem; }
+.cast-person .cast-scenes { padding:.7rem 1rem; border-top:1px solid var(--line); font-size:.9rem; }
+.cast-scenes summary { color:var(--gold); }
+.cast-person .cast-scenes p { color:var(--dim); margin:.4rem 0; font-size:.89rem; }
+.scene-sources { margin:.35rem 0; gap:.3rem .8rem; font-size:.85rem; }
+.cast-divider { grid-column:1/-1; margin-top:1.7rem; }
+.cast-divider .cast-subhead,.cast-divider .cast-hint { margin:0; }
+.cast-strip { display:flex; align-items:center; gap:1rem; }
+.cast-strip h3 { margin:0; font:700 1.18rem/1.6 var(--serif); }
+.cast-strip a:not(.cast-thumbnail),.cast-quote { font-size:.85rem; }
+.cast-thumbnail { flex:0 0 48%; }
+.cast-thumbnail img { width:100%; aspect-ratio:3/2; object-fit:contain; display:block; background:#120f0b; }
+.cast-directory:not(.by-chapter) .cast-profile .cast-strip,.by-chapter :is(.cast-plate,.cast-copy,.cast-actions,.cast-quote) { display:none; }
+.cast-directory.by-chapter .cast-person,.cast-directory .cast-person:not(.cast-profile) { grid-column:span 2; padding:1rem; }
+.cast-directory.by-chapter .cast-scenes,.cast-person:not(.cast-profile) .cast-scenes { border:0; padding:0; margin-top:.5rem; }
+.cast-directory.by-chapter summary,.cast-person:not(.cast-profile) summary { display:none; }
+.cast-quote { display:block; margin-top:.75rem; font-family:var(--serif); }
+.cast-directory.by-chapter { margin-top:1rem; }
+.cast-chapter-links { margin:0 0 1rem; }
+.cast-hall .cast-face { display:block; position:relative; flex:none; width:4rem; aspect-ratio:1; overflow:hidden; }
+.cast-hall .cast-face img { position:absolute; left:50%; top:50%; max-width:none; height:auto; aspect-ratio:auto; filter:none; }
+
+@media(max-width:960px) {
+  .cast-hall { --gutter:1rem; }
+  .cast-directory,#profiles .jpm-cast-grid { gap:.75rem; }
+  .cast-copy,.cast-actions,.cast-person .cast-scenes { padding-inline:.65rem; }
+}
+@media(max-width:760px) {
+  .cast-directory,#profiles .jpm-cast-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .cast-heading nav { font-size:.85rem; gap:.63rem; }
+  .cast-hall .cast-heading { gap:.5rem; margin:1rem 0 .9rem; }
+  .cast-map { column-gap:.8rem; padding:.65rem .4rem .9rem; justify-content:center; }
+  .cast-map h2 { flex-basis:100%; text-align:center; font-size:1rem; }
+  .cast-map label { font-size:.83rem; }
+  .cast-hall #charlist { gap:.32rem; }
+  .cast-hall #charlist :is(select,button) { font-size:.86rem; padding-inline:.36rem; }
+  .cast-hall #charlist span:not(:empty) { flex-basis:100%; }
+}
+@media(max-width:520px) {
+  .cast-hall { --gutter:.8rem; }
+  .cast-map label { font-size:.8rem; }
+  .cast-hall .cast-profile .cast-copy p { font-size:.87rem; }
+  .cast-person .cast-actions,.cast-person .cast-scenes,.cast-hall .cast-actions { font-size:.82rem; gap:.2rem .7rem; }
+  .cast-hall .cast-profile .alias { font-size:.76rem; }
+}
+@media(max-width:374px) {
+  .cast-map { column-gap:.48rem; }
+  .cast-heading nav { font-size:.8rem; gap:.45rem; }
+  .cast-heading nav a:last-child { padding-inline:.4rem; }
+  .map-tree small { font-size:.7rem; }
+  .map-tree { --stem:.42rem; }
+  .cast-hall .cast-plate h3 { font-size:1rem; }
+}

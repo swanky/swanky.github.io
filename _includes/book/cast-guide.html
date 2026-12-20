@@ -1,0 +1,84 @@
+{% assign chapters = cast_guide | map: 'chapter' | uniq | sort %}
+{% assign art_list = site.data.book_design[page.book_id] %}
+{% assign profiles = art_list | map: 'name' %}
+{% assign illustrated = cast_guide | map: 'name' %}
+{% assign names = profiles | concat: illustrated | uniq %}
+<header class="cast-intro">
+  <div class="cast-heading">
+    <div><p class="cast-kicker">{{ book.title }}　角色館</p><h1>{{ page.cast_heading }}</h1></div>
+    <nav aria-label="角色館導覽">
+      <a href="#charlist" class="cast-shortcut" hidden>查名字 ↓</a>
+      <a href="#profiles">人物側寫</a>
+      <a href="#comic-cast">漫畫名錄</a>
+      <a href="{{ book_url | append: 'comic/cast/' | relative_url }}">漫畫人物設定集 ↗</a>
+    </nav>
+  </div>
+</header>
+{% include book/cast-relations.html id=page.book_id people=chars art=art_list %}
+<p class="cast-caption">{{ page.cast_intro }} <a href="{{ page.portraits.first.source | relative_url }}">讀兩人初見 ↗</a></p>
+<div id="charlist" class="cast-tools" hidden>
+  <input id="cast-search" type="search" aria-label="查人物、別稱或情節" placeholder="{{ page.cast_hint }}" autocomplete="off">
+  <select id="cast-chapter" aria-label="按回目查畫格">
+    <option value="">全部人物</option>
+    {% for num in chapters %}<option value="{{ num }}">第 {{ num | plus: 0 }} 回選景</option>{% endfor %}
+  </select>
+  <button type="button">清除</button>
+  <span role="status"></span>
+</div>
+<p class="cast-hint">前 {{ chapters.size }} 回漫畫中，每人選一兩幕。選回目後，依所選畫格的先後排列。</p>
+<p class="cast-chapter-links" hidden>
+  {% for num in chapters %}
+    {% capture chapter_url %}{{ book_url }}comic/{{ num }}/{% endcapture %}
+    <a data-number="{{ num }}" href="{{ chapter_url | relative_url }}">讀第 {{ num | plus: 0 }} 回完整漫畫 ↗</a>
+  {% endfor %}
+  <button type="button">不限回目</button>
+</p>
+<h2 id="profiles" class="cast-subhead">人物側寫</h2>
+<ul class="cast-directory">
+  {% for name in names %}
+    {% assign profile = chars | where: 'name', name | first %}
+    {% assign art = art_list | where: 'name', name | first %}
+    {% assign portrait = page.portraits | where: 'name', name | first %}
+    {% assign scenes = cast_guide | where: 'name', name %}
+    {% assign first = scenes.first %}
+    {% assign aliases = profile.aliases | join: '、' | default: first.aliases | replace: '儿', '兒' | replace: '云', '雲' | split: '、' | uniq %}
+    {% if aliases.first == name %}{% assign aliases = aliases | slice: 1, aliases.size %}{% endif %}
+    {% assign aliases = aliases | join: '、' %}
+    {% if forloop.index0 == profiles.size %}
+      <li id="comic-cast" class="cast-divider"><h2 class="cast-subhead">漫畫名錄</h2><p class="cast-hint">其他登場人物按回目排列。點畫格回到漫畫，也可對讀兩版原文。</p></li>
+    {% endif %}
+    <li {% if profile %}id="{{ profile.slug }}"{% else %}id="scene-{{ name }}"{% endif %} class="cast-person{% if profile %} cast-profile{% endif %}"
+        data-person="{{ name }}" data-names="{{ name }}、{{ aliases }}、{{ first.aliases }}">
+      {% include book/cast-portraits.html %}
+      {% if portrait and profile == nil %}<a class="cast-quote" href="{{ portrait.source | relative_url }}">「{{ portrait.quote }}」↗</a>{% endif %}
+      {% if scenes.size > 0 %}
+      <details class="cast-scenes"{% unless profile %} open{% endunless %}>
+        <summary>讀這一幕{% if scenes.size > 1 %} · 共 {{ scenes.size }} 幕{% endif %}</summary>
+        {% for item in scenes %}
+          {% assign chapter_key = item.chapter | prepend: 'c' %}
+          {% assign episode = site.data[page.cast_source][chapter_key] %}
+          {% assign shot = episode.frames | where: 'id', item.frame | first %}
+          {% capture scene_url %}{{ book_url }}comic/{{ item.chapter }}/{% endcapture %}
+          <div data-chapter="{{ item.chapter }}" data-frame="{{ item.frame }}"
+               {% if scenes.size > 1 %}data-image="{{ site.data.comic_gallery[page.book_id].image_base }}{{ item.chapter }}/{{ item.chapter }}-{{ item.frame }}.webp"{% endif %}>
+            <p>{{ item.scene }}</p>
+            <div class="scene-sources">
+              <a class="scene-link" href="{{ scene_url | relative_url }}#frame-{{ item.frame }}">第 {{ item.chapter | plus: 0 }} 回漫畫 ↗</a>
+              {% for edition in book.editions %}
+                {% if edition.id == book.primary_edition %}
+                  {% assign ref = shot.main %}
+                  {% capture text_url %}{{ book_url }}text/{{ item.chapter }}/{% endcapture %}
+                {% else %}
+                  {% assign ref = shot.early %}
+                  {% capture text_url %}{{ book_url }}text/{{ edition.id }}/{{ item.chapter }}/{% endcapture %}
+                {% endif %}
+                {% if ref %}<a href="{{ text_url | relative_url }}?series=full&amp;frame={{ shot.id }}&amp;quote={{ ref[1] | url_encode }}#p-{{ item.chapter }}-{{ ref[0] }}">{{ edition.label | split: '（' | first }}</a>{% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        {% endfor %}
+      </details>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

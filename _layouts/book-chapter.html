@@ -155,6 +155,10 @@
         <dt>底本</dt><dd>{{ edition.label }}{% if edition.note %}（{{ edition.note }}）{% endif %}</dd>
         <dt>文字來源</dt><dd><a href="{{ edition.source_page }}" target="_blank" rel="noopener noreferrer">{{ edition.source_page }}</a></dd>
         <dt>授權</dt><dd>{{ edition.license }}</dd>
+        {% assign glyph_credit = site.data.book_glyphs[page.book_id] %}
+        {% if glyph_credit and glyph_credit.chapter == page.chapter %}
+        <dt>原文字圖</dt><dd>{{ glyph_credit.context }}<a href="{{ glyph_credit.source }}">原字圖</a>。{{ glyph_credit.credit }}，依 <a href="{{ glyph_credit.license_url }}">{{ glyph_credit.license }}</a> 授權，本站沿用原圖。複製文字時以「〔原圖二字〕」標示。</dd>
+        {% endif %}
         <dt>本篇校驗碼</dt><dd><code>{{ page.text_sha256 | slice: 0, 16 }}…</code>（{{ page.paragraph_count }} 段，含回目）</dd>
       </dl>
       <p>校驗碼是這篇原文的指紋：站上每次重新產生頁面都會核對它，只要有一個字被改動就會對不上、建置直接失敗。</p>

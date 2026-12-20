@@ -1,0 +1,12 @@
+{%- comment -%}同一張定裝圖。關係圖取臉，主卡取正面全身。{% endcomment -%}
+{%- assign actor = include.person -%}
+{%- if actor.turnaround -%}
+  {%- assign sheet = actor.turnaround -%}
+{%- else -%}
+  {%- assign sheet = img_base | append: actor.image -%}
+{%- endif -%}
+<span class="{% if include.face %}cast-avatar{% else %}cast-print{% endif %}{% if actor.image %} cast-paper{% endif %}"
+      style="--center:{{ include.design.center }}%;--scale:{{ include.design.scale | default: 100 }}%{% if include.face %};--x:{{ include.design.face[0] }}%;--eye:{{ include.design.face[1] }}%;--zoom:{{ include.design.face[2] }}%{% endif %}">
+  <img src="{{ sheet | relative_url }}" alt="{% unless include.face %}{{ actor.name }}正面定裝照{% endunless %}"
+       {% unless include.eager %}loading="lazy"{% endunless %} decoding="async">
+</span>

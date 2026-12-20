@@ -34,6 +34,10 @@
     .jpm-crossbook-chapters { display: flex; flex-wrap: wrap; gap: .5rem; margin: .2rem 0 0; padding: 0; list-style: none; }
     .jpm-crossbook-chapters a { display: block; padding: .3rem .7rem; border: 1px solid var(--jpm-line); font-size: .84rem; color: var(--jpm-paper); text-decoration: none; }
     .jpm-crossbook-chapters a:hover { color: var(--jpm-gold-bright); }
+    #char-main .jpm-pager-empty { visibility: hidden; }
+    @media (max-width: 720px) {
+      #char-main .jpm-pager-empty { display: none; }
+    }
   </style>
   {% include jinpingmei/gtag.html %}
 </head>
@@ -54,32 +58,37 @@
     <section class="jpm-section">
       <div class="jpm-char-head">
         <div>
-          {% assign zhnum = "一,二,三,四,五,六,七,八,九,十,十一,十二,十三,十四,十五,十六,十七,十八,十九,二十,二十一,二十二,二十三,二十四,二十五,二十六,二十七,二十八,二十九,三十,三十一" | split: "," %}
+          {% assign zhnum = "一,二,三,四,五,六,七,八,九,十,十一,十二,十三,十四,十五,十六,十七,十八,十九,二十,二十一,二十二,二十三,二十四,二十五,二十六,二十七,二十八,二十九,三十,三十一,三十二,三十三,三十四,三十五,三十六" | split: "," %}
           {% assign zhidx = page.order | minus: 1 %}
-          <p class="act-no reveal"><b>角色檔案</b><span>名冊其{{ zhnum[zhidx] }}</span></p>
+          <p class="act-no reveal"><b>角色檔案</b><span>名冊其{{ zhnum[zhidx] | default: page.order }}</span></p>
           <h1 class="reveal">{{ page.name }}</h1>
           {% if page.aliases and page.aliases != "" %}<p class="alias reveal">{{ page.aliases }}</p>{% endif %}
           <p class="tagline reveal">{{ page.tagline }}</p>
           {% assign profile = page.url | split: '/' | last %}
-          {% assign cast = site.pages | where: 'url', '/jinpingmei/comic/cast/' | first %}
-          {% assign portrait = cast.cast | where: 'profile', profile | first %}
-          {% if portrait %}
-            <p class="jpm-edition-switch"><a href="{{ '/jinpingmei/comic/cast/' | relative_url }}#{{ portrait.portrait }}">看{{ portrait.name }}的漫畫特寫 ↗</a></p>
-          {% endif %}
+          <p class="jpm-edition-switch"><a href="{{ '/jinpingmei/comic/cast/' | relative_url }}#{{ profile }}">看{{ page.name }}的造型與漫畫畫格 ↗</a></p>
           {% for r in site.data.jinpingmei_readings %}
             {% if r.people contains page.name %}
               <p class="jpm-edition-switch"><a href="{{ '/jinpingmei/reading/' | relative_url }}#{{ r.id }}">一格兩讀 · {% if r.id == 'farewell' %}百回結局（有劇透）{% else %}{{ r.title }}{% endif %} ↗</a></p>
             {% endif %}
           {% endfor %}
         </div>
-        {% if page.turnaround %}<figure>
-          <a href="{{ page.turnaround | relative_url }}" class="jpm-zoom" data-gallery="jpm-character" title="{{ page.name }}三視圖角色設定"><img src="{{ page.turnaround | relative_url }}" alt="{{ page.name }}三視圖角色設定" width="{{ page.turnaround_w | default: 1536 }}" height="{{ page.turnaround_h | default: 1024 }}" fetchpriority="high"></a>
-          <figcaption>{{ page.turnaround_caption | default: '三視圖角色設定・以原典描寫為依據' }}</figcaption>
+        {% if page.portrait %}
+        {% capture portrait %}/assets/img/photography/models/digitals/{{ page.portrait }}{% endcapture %}
+        <figure style="max-width: 26rem; margin-inline: auto">
+          <a class="jpm-zoom" data-gallery="jpm-character" href="{{ portrait | append: '.webp' | relative_url }}" title="{{ page.portrait_alt }}">
+            <img src="{{ portrait | append: '-768.webp' | relative_url }}" alt="{{ page.portrait_alt }}" width="768" height="1152" fetchpriority="high" style="display:block;height:auto;aspect-ratio:auto">
+          </a>
+          <figcaption><a href="{{ page.portrait_source | relative_url }}">「{{ page.portrait_quote }}」↗</a> · <a href="#turnaround">看三面定裝 ↓</a></figcaption>
         </figure>
         {% else %}
-        <a class="jpm-voice" href="{{ page.source_line | relative_url }}">「{{ page.excerpt_line }}」<small>讀這段原文 ↗</small></a>
+        {% include jinpingmei/turnaround.html %}
         {% endif %}
       </div>
+      {% if page.portrait %}
+      <div id="turnaround" style="max-width: 50rem; margin: 2rem auto">
+        {% include jinpingmei/turnaround.html %}
+      </div>
+      {% endif %}
     </section>
 
     {{ content }}

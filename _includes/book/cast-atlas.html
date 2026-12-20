@@ -1,0 +1,118 @@
+{% comment %}設定集按角色館的順序。每人的原圖、衣飾、原文和漫畫都用同一筆資料。{% endcomment %}
+{% if page.book_id == 'jinpingmei' %}
+  {% assign designs = site.data.jinpingmei_profile_scenes %}
+  {% assign people = site.jinpingmei_characters %}
+{% else %}
+  {% assign designs = site.data.book_design[page.book_id] %}
+  {% assign people = site.data.book_characters[page.book_id] %}
+{% endif %}
+{% capture directory %}/{{ page.book_id }}/characters/{% endcapture %}
+{% assign hall = site.pages | where: 'url', directory | first %}
+<main id="main">
+  <header class="atlas-intro">
+    <p>{{ page.book_name }}　·　{{ designs.size }} 人</p>
+    <h1>漫畫人物設定集</h1>
+    <p>{{ page.intro }}</p>
+  </header>
+  <div class="atlas">
+    <nav id="portraits" aria-label="按名字找設定">
+      {% for design in designs %}
+        {% assign c = people | where: 'name', design.name | first %}
+        <a href="#{{ c.slug }}">{{ c.name }}</a>
+      {% endfor %}
+    </nav>
+    <div>
+      {% for design in designs %}
+        {% assign c = people | where: 'name', design.name | first %}
+        {% if c.turnaround %}
+          {% assign entry = site.data.jinpingmei_characters.characters | where: 'slug', c.slug | first %}
+          {% assign quote_index = design.quote_index | default: 0 %}
+          {% assign evidence = entry.quotes[quote_index] %}
+          {% assign quote = evidence.text %}
+          {% assign source = evidence.chapters.first.permalink %}
+          {% assign bio = c.url %}
+          {% assign costume = c.turnaround %}
+          {% assign featured = page.cast | where: 'profile', c.slug | first %}
+          {% assign chapter = design.frame | slice: 4, 3 %}
+          {% capture scene_url %}/{{ page.book_id }}/comic/{{ chapter }}/{% endcapture %}
+          {% capture frame_url %}{{ scene_url | relative_url }}?frame={{ design.frame }}{% endcapture %}
+          {% assign picture = site.data.jinpingmei_comic.image_base | append: design.image %}
+          {% assign alt = design.alt %}
+        {% else %}
+          {% assign portrait = hall.portraits | where: 'name', c.name | first %}
+          {% assign scene = site.data.book_cast[page.book_id] | where: 'name', c.name | first %}
+          {% assign chapter = scene.chapter %}
+          {% assign key = chapter | prepend: 'c' %}
+          {% assign shot = site.data[hall.cast_source][key].frames | where: 'id', scene.frame | first %}
+          {% capture scene_url %}/{{ page.book_id }}/comic/{{ chapter }}/{% endcapture %}
+          {% capture frame_url %}{{ scene_url | relative_url }}#frame-{{ scene.frame }}{% endcapture %}
+          {% capture picture %}{{ site.data.comic_gallery[page.book_id].image_base }}{{ chapter }}/{{ chapter }}-{{ scene.frame }}.webp{% endcapture %}
+          {% assign alt = shot.alt %}
+          {% capture costume %}/assets/img/books/{{ page.book_id }}/characters/{{ c.image }}{% endcapture %}
+          {% capture bio %}{{ directory }}#{{ c.slug }}{% endcapture %}
+          {% capture paragraph %}/{{ page.book_id }}/text/{{ chapter }}/#p-{{ chapter }}-{{ shot.main.first }}{% endcapture %}
+          {% assign source = portrait.source | default: design.source | default: paragraph %}
+          {% assign quote = portrait.quote | default: design.quote %}
+        {% endif %}
+        <article class="atlas-page" id="{{ c.slug }}">
+          {% if featured and featured.portrait != c.slug %}<span id="{{ featured.portrait }}" class="atlas-legacy"></span>{% endif %}
+          <div class="atlas-name">
+            <h2>{{ c.name }}</h2>
+            <p>{{ design.who | default: portrait.who | default: c.identity }}{% unless design.who or portrait.who %}。{% endunless %}</p>
+          </div>
+          <div class="atlas-images">
+            <figure>
+              <a class="bk-zoom" data-gallery="costumes" data-title="{{ c.name }} · 造型設定" href="{{ costume | relative_url }}">
+                <img src="{{ costume | relative_url }}" alt="{{ c.name }}的正面、側面與背面定裝圖" width="{{ c.turnaround_w | default: c.width }}" height="{{ c.turnaround_h | default: c.height }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+              </a>
+              <figcaption>造型設定 · 點圖放大</figcaption>
+            </figure>
+            {% if chapter %}
+              <figure>
+                <a href="{{ frame_url }}">
+                  <img src="{{ picture | relative_url }}" alt="{{ alt | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+                </a>
+                <figcaption>{{ design.in_frame }}　<a href="{{ frame_url }}">讀第 {{ chapter | plus: 0 }} 回這一格 ↗</a></figcaption>
+              </figure>
+            {% endif %}
+          </div>
+          <div class="atlas-study">
+            {% if design.detail %}
+              <figure>
+                <div class="atlas-detail" style="--x:{{ design.detail[1] }}%;--y:{{ design.detail[2] }}%;--zoom:{{ design.detail[3] }}%">
+                  <img loading="lazy" src="{{ costume | relative_url }}" alt="{{ c.name }}的{{ design.detail[0] }}特寫">
+                </div>
+                <figcaption>{{ design.detail[0] }}</figcaption>
+              </figure>
+            {% endif %}
+            <p class="art-note">{{ design.design }}</p>
+          </div>
+          {% if quote %}<blockquote><a href="{{ source | relative_url }}">「{{ quote }}」</a></blockquote>{% endif %}
+          <div class="atlas-links">
+            <a href="{{ source | relative_url }}">讀這段原文 ↗</a>
+            <a href="{{ bio | relative_url }}">看人物側寫</a>
+            {% if featured %}
+              {% capture closeup %}{{ site.data.jinpingmei_comic.image_base }}cast/{{ featured.portrait }}.webp{% endcapture %}
+              <a href="{{ closeup | relative_url }}" class="bk-zoom" data-gallery="details" data-title="{{ c.name }} · 漫畫特寫" data-description="{{ featured.detail | escape }}">看漫畫特寫</a>
+              {% if featured.frame != design.frame %}
+                {% assign num = featured.chapter | prepend: '00' | slice: -3, 3 %}
+                {% capture extra %}/{{ page.book_id }}/comic/{{ num }}/{% endcapture %}
+                <a href="{{ extra | relative_url }}?frame={{ featured.frame }}">{{ featured.label }} ↗</a>
+              {% endif %}
+              {% if featured.portrait == 'jinlian' %}<a href="{{ include.hands | escape }}">扇子、竹簾與針線</a>{% endif %}
+            {% endif %}
+            {% if portrait %}
+              <a href="{{ portrait.file | append: '.webp' | relative_url }}" class="bk-zoom" data-gallery="stills" data-title="{{ c.name }}" data-description="{{ portrait.note | escape }}">看劇照</a>
+            {% endif %}
+            {% for v in c.variants %}
+              {% capture variation %}/assets/img/books/{{ page.book_id }}/characters/{{ v.image }}{% endcapture %}
+              <a href="{{ variation | relative_url }}" class="bk-zoom" data-gallery="variants" data-title="{{ v.alt | escape }}">{{ v.label }}</a>
+            {% endfor %}
+            <a href="#portraits" class="back-index">回名單 ↑</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+  <footer><a href="{{ directory | relative_url }}#relations">回角色館看人物關係圖 →</a></footer>
+</main>

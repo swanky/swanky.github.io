@@ -1,0 +1,17 @@
+{% assign chapter = item.frame | slice: 4, 3 %}
+{% capture path %}/jinpingmei/comic/{{ chapter }}/{% endcapture %}
+<article class="jpm-cast-card cast-profile" id="{{ c.slug }}" data-names="{{ c.name }}、{{ c.aliases }}{% if c.name == '孟玉樓' %}、三娘{% endif %}" data-frame="{{ item.frame }}">
+  <a class="cast-plate" href="{{ c.url | relative_url }}">
+    {% include book/cast-figure.html person=c design=item %}
+    <h3>{{ c.name }}</h3>
+  </a>
+  <div class="cast-copy">
+    {% if c.aliases != blank %}<span class="alias">{{ c.aliases }}{% if c.name == '孟玉樓' %}、三娘{% endif %}</span>{% endif %}
+    <p>{{ item.who }}</p>
+  </div>
+  <div class="cast-actions">
+    <a href="{{ c.url | relative_url }}">讀側寫</a>
+    <a href="{{ '/jinpingmei/comic/cast/' | relative_url }}#{{ c.slug }}">看設定</a>
+    <a href="{{ path | relative_url }}?frame={{ item.frame }}">第 {{ chapter | plus: 0 }} 回漫畫 ↗</a>
+  </div>
+</article>

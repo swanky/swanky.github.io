@@ -12,7 +12,16 @@
 {%- capture img_base %}/assets/img/books/{{ book.id }}/characters/{% endcapture -%}
 {%- capture page_title %}{{ book.title }}　角色定妝照{% endcapture -%}
 {%- capture page_desc %}《{{ book.title }}》{{ chars | size }} 位主要角色的選角定妝照：把書裡的人物想像成開拍前的試裝照，每張都有大頭特寫、三面全身與隨身道具細節。{% endcapture -%}
+{% assign cast_guide = site.data.book_cast[page.book_id] %}
+{% if cast_guide %}
+  {% assign page_title = page.title %}
+  {% assign page_desc = page.description %}
+{% endif %}
 <head>
+  {% if cast_guide %}
+  <link rel="stylesheet" href="{{ '/assets/css/book-cast.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script defer src="{{ '/assets/js/book-cast.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {% endif %}
   {%- include book/head.html page_title=page_title description=page_desc og_type='website' og_image=book.og_image og_image_width=1200 og_image_height=630 og_image_alt=book.og_image_alt -%}
   <link rel="stylesheet" href="{{ '/assets/css/book-navigation.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link href="{{ '/assets/vendor/glightbox/css/glightbox.min.css' | relative_url }}" rel="stylesheet">
@@ -41,12 +50,12 @@
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "古典小說書房", "item": {{ '/books/' | absolute_url | jsonify }} },
       { "@type": "ListItem", "position": 2, "name": {{ book.title | jsonify }}, "item": {{ book_url | absolute_url | jsonify }} },
-      { "@type": "ListItem", "position": 3, "name": "角色定妝照", "item": {{ page.url | absolute_url | jsonify }} }
+      { "@type": "ListItem", "position": 3, "name": "{% if cast_guide %}角色館{% else %}角色定妝照{% endif %}", "item": {{ page.url | absolute_url | jsonify }} }
     ]
   }
   </script>
 </head>
-<body class="bk" data-book="{{ book.id }}">
+<body class="bk{% if cast_guide %} cast-hall{% endif %}" data-book="{{ book.id }}">
   <a class="bk-skip" href="#charlist">跳到角色列表</a>
   {%- include book/topbar.html brand_url=book_url brand_name=book.title seal=seal work=book section='characters' -%}
 
@@ -55,10 +64,13 @@
       <ol>
         <li><a href="{{ '/books/' | relative_url }}">古典小說書房</a></li>
         <li><a href="{{ book_url | relative_url }}">{{ book.title }}</a></li>
-        <li aria-current="page">角色定妝照</li>
+        <li aria-current="page">{% if cast_guide %}角色館{% else %}角色定妝照{% endif %}</li>
       </ol>
     </nav>
 
+    {% if cast_guide %}
+      {% include book/cast-guide.html %}
+    {% else %}
     <header class="bk-hero">
       <span class="bk-kicker">如果這本書開拍</span>
       <h1>{{ book.title }}　角色定妝照</h1>
@@ -105,6 +117,7 @@
       {%- endfor %}
     </ul>
 
+    {% endif %}
     <aside class="bk-note" aria-label="這一館怎麼來的">
       <h2>這一館怎麼來的</h2>
       <p>圖像由 AI 依原文的外貌、年齡與身分描寫生成，經逐張人工檢查後收錄——它們是創作詮釋，不是史實畫像，更不是古人真容。人物介紹同樣由 AI 依原文整理，原文沒有明說、由情節推斷的細節會標「（推斷）」。這些輔助內容與原文分開存放，不混進原文。</p>

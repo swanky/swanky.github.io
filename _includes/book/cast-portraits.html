@@ -1,0 +1,30 @@
+{% if profile %}
+  <a class="bk-zoom cast-plate cast-photo" href="{{ img_base | append: profile.image | relative_url }}" data-gallery="bk-chars" data-title="{{ name }}" data-description="{{ profile.one_liner | escape }}">
+    {% include book/cast-figure.html person=profile design=art %}
+    <h3>{{ name }}</h3>
+  </a>
+  <div class="cast-copy">
+    {% if aliases != blank %}<span class="alias">{{ aliases }}</span>{% endif %}
+    <p>{{ portrait.who | default: profile.identity }}{% unless portrait.who %}。{% endunless %}</p>
+  </div>
+  <div class="cast-actions">
+    <a href="{{ book_url | append: 'comic/cast/' | relative_url }}#{{ profile.slug }}">看設定</a>
+    {% if page.scene_lookup %}<a href="{{ book_url | relative_url }}?person={{ profile.slug | url_encode }}#lookup">查情節 ↗</a>{% endif %}
+    {% if portrait %}<a href="{{ portrait.source | relative_url }}">讀原文 ↗</a>{% endif %}
+  </div>
+{% endif %}
+{% if first %}
+  {% capture picture %}{{ site.data.comic_gallery[page.book_id].image_base }}{{ first.chapter }}/{{ first.chapter }}-{{ first.frame }}.webp{% endcapture %}
+  {% capture face_url %}{{ book_url }}comic/{{ first.chapter }}/{% endcapture %}
+  <div class="cast-strip">
+    <a class="cast-thumbnail" href="{{ face_url | relative_url }}#frame-{{ first.frame }}" aria-label="看{{ name }}的漫畫">
+      <img src="{{ picture | relative_url }}" loading="lazy" alt="">
+    </a>
+    <div>
+      <h3>{{ name }}</h3>
+      {% if aliases != blank %}<span class="alias">{{ aliases }}</span>{% endif %}
+      {% if profile %}<a href="#{{ profile.slug }}" class="profile-link">看側寫</a>{% endif %}
+      {% if portrait and profile == nil %}<a href="{{ portrait.file | append: '.webp' | relative_url }}" class="bk-zoom" data-title="{{ name }}" data-gallery="cast-portraits" data-description="{{ portrait.note | escape }}">看劇照</a>{% endif %}
+    </div>
+  </div>
+{% endif %}

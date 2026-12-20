@@ -1,7 +1,7 @@
 ---
 layout: null
-title: 角色研究館｜金瓶梅主要角色 AI 選角與人物側寫
-description: 逐段查讀《金瓶梅詞話》三十一位人物的身世、關係和關鍵選擇，其中十九人附定裝三視圖。
+title: 金瓶梅角色館｜人物關係、側寫與漫畫名錄
+description: 從西門府人物關係圖查稱呼，讀三十六篇人物側寫，看全身定裝照，按別名或回目回到《金瓶梅》漫畫。
 permalink: /jinpingmei/characters/
 ---
 <!doctype html>
@@ -29,63 +29,132 @@ permalink: /jinpingmei/characters/
   <link href="{{ '/assets/css/_reading-tokens.css' | relative_url }}?v=20260901-1" rel="stylesheet">
   <link href="{{ '/assets/css/jinpingmei.css' | relative_url }}?v=20261213-cast" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/book-navigation.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-cast.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ '/assets/css/book-cast.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script defer src="{{ '/assets/js/jinpingmei-cast.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   {% include jinpingmei/gtag.html %}
 </head>
-<body class="jpm">
+<body class="jpm cast-hall">
   <a class="jpm-skip" href="#charlist">跳到角色列表</a>
 
   {% assign work = site.data.books | where: 'id', 'jinpingmei' | first %}
   {% include book/topbar.html brand_url=work.flagship_url brand_name='金瓶梅宇宙' seal='金' work=work section='characters' studio_url='/jinpingmei/studio/' %}
 
   <main id="cast-main" class="jpm-shell">
-    <section class="jpm-section" style="padding-bottom: 0">
-      <div class="jpu-hero">
-        <div class="jpu-hero-main">
-          <p class="act-no reveal"><b>角色研究館</b><span>三十一人</span></p>
-          <h1 class="act-title reveal">眾生名冊<small>CHARACTER RESEARCH</small></h1>
-          <p class="act-lead reveal">玳安怎麼成了西門小員外？秋菊親眼看見的事，月娘起初為什麼不信？從三十一位人物的故事，讀一讀西門家裡誰能作主。十九人附定裝三視圖。你可以<a href="{{ '/jinpingmei/comic/cast/' | relative_url }}">看漫畫猜人名</a>，也可以<a href="#voices">從十二段原文認人</a>。</p>
-          <p class="jpm-edition-switch"><a href="{{ '/jinpingmei/reading/' | relative_url }}#name">一格兩讀 · 同叫金蓮，誰得改名？ ↗</a></p>
-        </div>
-        <blockquote class="jpu-vquote reveal" lang="zh-Hant">
-          <span>跳不出七情六慾關頭，</span>
-          <b>打不破酒色財氣圈子。</b>
-          <footer>崇禎本・第一回</footer>
-        </blockquote>
+    {% assign count = site.jinpingmei_characters.size %}
+    {% assign tens = count | divided_by: 10 %}
+    {% assign ones = count | modulo: 10 %}
+    {% assign numbers = '零,一,二,三,四,五,六,七,八,九' | split: ',' %}
+    {% capture headcount %}{% if tens > 1 %}{{ numbers[tens] }}{% endif %}{% if tens > 0 %}十{% endif %}{% if ones > 0 %}{{ numbers[ones] }}{% endif %}{% endcapture %}
+    <header class="jpu-hero cast-mast">
+      <div class="jpu-hero-main">
+        <p class="act-no"><b>角色研究館</b><span>{{ headcount }}人</span><a href="#charlist" class="cast-shortcut" hidden>查名字 ↓</a></p>
+        <h1 class="act-title">眾生名冊<small>CHARACTER RESEARCH</small></h1>
+        <p class="act-lead">玳安怎麼成了西門小員外？秋菊親眼看見的事，月娘起初為什麼不信？從{{ headcount }}位人物的故事，讀一讀西門家裡誰能作主。每人都附定裝三視圖。你可以<a href="{{ '/jinpingmei/comic/cast/' | relative_url }}">看漫畫設定集</a>，也可以<a href="#voices">從十二段原文認人</a>。</p>
+        <p class="jpm-edition-switch"><a href="{{ '/jinpingmei/reading/' | relative_url }}#name">一格兩讀 · 同叫金蓮，誰得改名？ ↗</a></p>
       </div>
-      <figure class="jpm-banner jpm-workdoc reveal" style="margin-top: clamp(24px, 4vw, 40px)">
-        <a href="{{ '/assets/img/jinpingmei/studio/casting-contact-sheet-v2.jpg' | relative_url }}" class="jpm-zoom" data-gallery="jpm-cast" title="五位女性角色的擬真選角定裝照橫幅"><img src="{{ '/assets/img/jinpingmei/studio/casting-contact-sheet-v2.jpg' | relative_url }}" alt="五位女性角色的擬真選角定裝照橫幅" width="2200" height="1100" loading="lazy"></a>
-        <figcaption>五位核心女性角色的定裝照</figcaption>
-      </figure>
-    </section>
-
-    <section class="jpm-section" style="padding-bottom: 0" aria-label="人物關係圖">
-      <div class="reveal">
-        <h2 class="jpm-h2">西門府是怎麼組起來的<small>人物關係圖</small></h2>
-        <p class="jpm-lead" style="margin: 0 0 1.1rem; font-size: .92rem">讀金瓶梅最容易迷路的不是劇情，是稱呼——同一個人有排行、有娘家叫法、有下人叫法。先把這張圖看過一遍，再進側寫或<a href="{{ '/jinpingmei/text/' | relative_url }}">原文</a>就順了。</p>
-        {% include jinpingmei/relationship-map.html %}
+      <blockquote class="jpu-vquote" lang="zh-Hant">
+        <span>跳不出七情六慾關頭，</span>
+        <b>打不破酒色財氣圈子。</b>
+        <footer><a href="{{ '/jinpingmei/text/chongzhen/001/' | relative_url }}">崇禎本・第一回</a></footer>
+      </blockquote>
+    </header>
+    {% include book/cast-relations.html id="jinpingmei" people=site.jinpingmei_characters art=site.data.jinpingmei_profile_scenes %}
+    <p class="cast-caption">西門家先後有兩位三娘。<a href="#zhuodiuer">卓丟兒</a>在前，<a href="#mengyulou">孟玉樓</a>在後。</p>
+    <figure class="cast-ensemble">
+      <a href="{{ '/assets/img/jinpingmei/studio/casting-contact-sheet-v2.jpg' | relative_url }}" class="jpm-zoom" data-gallery="jpm-cast" title="吳月娘、李瓶兒、潘金蓮、龐春梅、宋惠蓮">
+        <img src="{{ '/assets/img/jinpingmei/studio/casting-contact-sheet-v2.jpg' | relative_url }}" width="2200" height="1100" alt="由左至右是吳月娘、李瓶兒、潘金蓮、龐春梅、宋惠蓮的全身定裝照">
+      </a>
+      <figcaption><a href="#wuyueniang">吳月娘</a><a href="#lipinger">李瓶兒</a><a href="#panjinlian">潘金蓮</a><a href="#chunmei">龐春梅</a><a href="#songhuilian">宋惠蓮</a></figcaption>
+    </figure>
+    <div class="cast-lookup">
+      <div id="charlist" hidden>
+        <input id="cast-query" type="search" aria-label="查名字、別稱或情節" placeholder="金蓮、武大、三娘" autocomplete="off">
+        <select id="cast-chapter" aria-label="按回目查畫格">
+          <option value="">全部人物</option>
+          {% for ch in site.data.jinpingmei_comic.chapters %}
+            {% assign serial = ch.number | prepend: '00' | slice: -3, 3 %}
+            <option value="{{ serial }}">第 {{ ch.number }} 回選景</option>
+          {% endfor %}
+        </select>
+        <button type="button" id="cast-clear">清除</button>
+        <span id="cast-count" role="status"></span>
       </div>
-    </section>
+      <p class="cast-hint">每人選一幕，按回目只列出該回的選景。<a href="{{ '/jinpingmei/comic/' | relative_url }}#people">沿人物讀漫畫 ↗</a></p>
+      <div id="cast-chapter-links" hidden>
+        <a href="{{ '/jinpingmei/comic/' | relative_url }}">讀本回漫畫 ↗</a>
+        <button type="button">不限回目</button>
+      </div>
+    </div>
 
-    <section class="jpm-section">
-      {% assign cast = site.jinpingmei_characters | sort: 'order' %}
-      <div id="charlist" class="jpm-cast-grid">
-        {% for c in cast %}
-        {% if c.order == 20 %}</div><h2 class="jpm-h2" id="voices">從原文認人</h2><div class="jpm-cast-grid">{% endif %}
-        <a class="jpm-cast-card reveal" href="{{ c.url | relative_url }}">
-          {% if c.turnaround %}
-          <img src="{{ c.turnaround | relative_url }}" alt="{{ c.name }}三視圖角色設定" width="{{ c.turnaround_w | default: 1536 }}" height="{{ c.turnaround_h | default: 1024 }}" loading="lazy">
-          {% else %}<span class="jpm-voice">「{{ c.excerpt_line }}」</span>{% endif %}
-          <div class="body">
-            <h3>{{ c.name }}</h3>
-            {% if c.aliases and c.aliases != "" %}<span class="alias">{{ c.aliases }}</span>{% endif %}
-            <p>{{ c.tagline }}</p>
-          </div>
-        </a>
+    <section class="jpm-section" id="profiles">
+      <h2 class="jpm-h2">人物側寫<small>{{ site.jinpingmei_characters.size }} 人</small></h2>
+      <div class="jpm-cast-grid">
+        {% for item in site.data.jinpingmei_profile_scenes %}
+          {% assign c = site.jinpingmei_characters | where: 'name', item.name | first %}
+          {% include jinpingmei/character-card.html %}
         {% endfor %}
       </div>
     </section>
 
-    <aside class="jpm-reader-note">
+    <section id="voices" data-cast-context>
+      <h2 class="jpm-h2">從原文認人<small>詞話本選讀</small></h2>
+      <div class="cast-excerpts">
+        {% assign ordered = site.jinpingmei_characters | sort: 'order' %}
+        {% for c in ordered %}
+          {% if c.order >= 20 and c.order <= 31 %}
+          <div>
+            <a href="{{ c.url | relative_url }}">{{ c.name }}</a>
+            <a href="{{ c.source_line | relative_url }}">「{{ c.excerpt_line }}」↗</a>
+          </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="comic-cast" class="jpm-section">
+      {% assign entries = site.data.jinpingmei_comic_cast %}
+      <h2 class="jpm-h2">漫畫名錄<small>{{ entries.size }} 筆人物與情節線索</small></h2>
+      <p class="jpm-lead">想查側寫以外的人物，展開一組，點名字看漫畫。每筆選一格，同名按情節分列。只在旁白或對白提到的人，未必在畫面中。</p>
+      {% assign groups = entries | group_by: 'group' %}
+      {% for group in groups %}
+      <details class="cast-group">
+        {% assign sample = group.items | where_exp: 'row', 'row.focus' | first %}
+        <summary>
+          {% if sample %}
+            {% assign sample_url = site.data.jinpingmei_comic.image_base | append: sample.image %}
+            <img src="{{ sample_url | relative_url }}" loading="lazy" alt="">
+          {% endif %}
+          {{ group.name }} <span>{{ group.items.size }}</span>
+        </summary>
+        <div class="jpm-cast-grid">
+          {% for item in group.items %}
+          {% assign chapter = item.frame | slice: 4, 3 %}
+          {% capture path %}/jinpingmei/comic/{{ chapter }}/{% endcapture %}
+          <a class="jpm-cast-card" data-names="{{ item.name }}、{{ item.aliases }}" data-frame="{{ item.frame }}" href="{{ path | relative_url }}?frame={{ item.frame }}">
+            {% if item.focus %}
+            {% assign portrait_url = site.data.jinpingmei_comic.image_base | append: item.image %}
+            {% include book/cast-face.html focus=item.focus url=portrait_url %}
+            {% endif %}
+            <div class="body">
+              <h3>{{ item.name }}</h3>
+              {% if item.aliases != '' %}<span class="alias">{{ item.aliases }}</span>{% endif %}
+              <p>{{ item.scene }}</p>
+              <small>第 {{ chapter | plus: 0 }} 回 · {% if item.in_alt %}圖說點名{% else %}旁白或對白{% endif %} ↗</small>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      </details>
+      {% endfor %}
+    </section>
+
+    <aside class="jpm-reader-note" data-cast-context>
+      <a href="{{ '/jinpingmei/guide/' | relative_url }}#household">西門府全圖與稱謂速查</a> ·
+      <a href="{{ '/jinpingmei/reading/' | relative_url }}#name">同叫金蓮，誰得改名？</a>
+    </aside>
+
+    <aside class="jpm-reader-note" data-cast-context>
       戰棋遊戲《金瓶異夢：十二花界》以五位核心女性為女主角，發展了奇幻改編版本，見<a href="{{ '/games/plum/#cast' | relative_url }}">遊戲角色頁</a>；擬真選角的製作與迭代過程，見<a href="{{ '/jinpingmei/studio/' | relative_url }}">影像工作室</a>。側寫中標註「（推斷）」者為合理推測而非原文明載。
     </aside>
   </main>

@@ -183,10 +183,24 @@
     const p = e.target.closest('.pair-p,.pair-frame,.pair-plate');
     if (p) readAlong(p,e.clientY,true);
   });
+  // Use only the local template. Fetched chapter markup stays inert.
+  const glyph = document.getElementById('pair-text-glyph')?.content;
+  const token = glyph?.textContent.trim();
+  function restoreGlyph(p) {
+    if (!token || !p.textContent.includes(token)) return;
+    for (const child of Array.from(p.childNodes)) {
+      if (child.nodeType !== Node.TEXT_NODE || !child.data.includes(token)) continue;
+      const at = child.data.indexOf(token);
+      child.replaceWith(child.data.slice(0, at), glyph.cloneNode(true), child.data.slice(at + token.length));
+    }
+  }
   function clearHits() {
     rail.querySelectorAll('.pair-hit').forEach(p => {
       p.classList.remove('pair-hit');
-      if (p.querySelector('mark')) p.textContent = p.textContent;
+      if (p.querySelector('mark')) {
+        p.textContent = p.textContent;
+        restoreGlyph(p);
+      }
     });
   }
   function nearest() {
@@ -273,6 +287,7 @@
       }
       const p = element('p', entry.text, 'pair-p');
       p.dataset.passage = entry.id;
+      restoreGlyph(p);
       fragment.append(p);
     }
     const turn = element('nav', '', 'pair-turn');
@@ -300,7 +315,7 @@
       while (n < startAt + quote.length) if (text[end++] !== '\n') n++;
       hits.push([i, text.slice(i,end)]);
     }
-    if (!hits.length) return;
+    if (!hits.length) return restoreGlyph(p);
     p.replaceChildren();
     for (const [i, q] of hits.sort((a,b) => a[0] - b[0] || b[1].length - a[1].length)) {
       if (i < start) continue;
@@ -308,6 +323,7 @@
       start = i + q.length;
     }
     p.append(text.slice(start));
+    restoreGlyph(p);
   }
   function setMode(compare) {
     comparing = compare;

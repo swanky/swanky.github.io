@@ -1,7 +1,10 @@
 ---
 layout: null
-title: 漫畫人物對照｜金瓶梅詞話
-description: 一碗酒、一枚針、一把綠扇。看《金瓶梅詞話》十位漫畫人物的特寫，隱藏名字猜一猜，再翻回人物出場的畫格。
+title: 金瓶梅｜漫畫人物設定集
+book_id: jinpingmei
+book_name: 金瓶梅
+description: 從西門慶、潘金蓮等三十六人的定裝三視圖看衣飾和道具，對照《金瓶梅》漫畫畫格與小說原文。
+intro: 金蓮手裡的叉竿怎麼打中了西門慶？從兩人的衣著和動作，對照定裝圖、原文和漫畫。
 permalink: /jinpingmei/comic/cast/
 cast:
   - name: 武松
@@ -46,6 +49,7 @@ cast:
     profile: wangpo
   - name: 餘氏
     portrait: yushi
+    profile: yushi
     chapter: 1
     alt: 盛裝婦人穿著繡花背心，側過臉，蹙眉開口。
     detail: 張宅的女主人。她穿著花紋背心，眉頭一皺，開口質問張大戶。回到漫畫裡，看看金蓮站在哪裡。
@@ -86,105 +90,21 @@ cast:
 ---
 <!doctype html>
 <html lang="zh-TW">
+{% assign book = site.data.books | where: 'id', page.book_id | first %}
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#24231d">
-  <title>{{ page.title | escape }}｜{{ site.title | escape }}</title>
-  <meta name="description" content="{{ page.description | escape }}">
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="zh_TW">
-  <meta property="og:title" content="{{ page.title | escape }}">
-  <meta property="og:description" content="{{ page.description | escape }}">
-  <meta property="og:url" content="{{ page.url | absolute_url }}">
-  {% include jinpingmei/social-image.html %}
-  <link rel="icon" href="{{ '/assets/img/Swanky_logo_icon32.png' | relative_url }}">
-  <style>
-    :root { color-scheme: light; --paper:#f5f0e6; --ink:#28241e; --dim:#655d51; --red:#862f26; --rule:#bdaf9c; --serif:"Noto Serif TC","PMingLiU",serif; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.75 "Source Sans 3","Microsoft JhengHei",sans-serif; }
-    a { color:var(--red); text-underline-offset:.22em; }
-    :focus-visible { outline:3px solid #176578; outline-offset:4px; }
-    .skip { position:absolute; left:1rem; top:-5rem; background:white; padding:.5rem 1rem; z-index:1; }
-    .skip:focus { top:.5rem; }
-    header { background:#24231d; color:#f8f3e9; }
-    nav, main { max-width:1180px; margin:auto; padding-inline:clamp(16px,4vw,56px); }
-    nav { display:flex; flex-wrap:wrap; align-items:center; gap:0 1rem; padding-block:.4rem; }
-    nav a { display:flex; align-items:center; min-height:44px; color:inherit; text-decoration:none; padding-block:.25rem; }
-    nav a:hover { text-decoration:underline; }
-    .brand { margin-right:auto; gap:.55rem; font-weight:700; }
-    .brand span { background:var(--red); padding:.05rem .42rem; font-family:var(--serif); }
-    main { padding-bottom:4rem; }
-    .intro { padding-block:clamp(2rem,5vw,4.5rem) 1.4rem; border-bottom:2px solid var(--ink); }
-    h1,h2 { margin:0; font-family:var(--serif); line-height:1.24; }
-    h1 { font-size:clamp(2.5rem,6vw,5.2rem); }
-    h2 { font-size:clamp(1.55rem,2.5vw,2.3rem); }
-    .intro p { margin:.9rem 0 .7rem; }
-    button { font:inherit; border:1px solid var(--ink); border-radius:3px; background:transparent; color:var(--ink); padding:.42rem .85rem; min-height:44px; cursor:pointer; }
-    button[aria-pressed=true] { background:var(--ink); color:var(--paper); }
-    .portraits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.5rem,4vw,3rem); margin-top:clamp(1.5rem,3vw,2.5rem); }
-    figure { margin:0; min-width:0; }
-    .portrait { aspect-ratio:1; overflow:hidden; background:#38291f; box-shadow:0 2px 8px #38291f29; }
-    .portrait img { width:100%; height:100%; object-fit:contain; display:block; }
-    figcaption a { display:inline-flex; align-items:center; min-height:44px; margin-right:1em; }
-    figure { scroll-margin-top:1rem; }
-    figcaption { padding-top:.7rem; }
-    figcaption p { margin:.4rem 0 .5rem; }
-    .guess img { filter:grayscale(1); }
-    .guess figcaption { visibility:hidden; }
-    footer { border-top:1px solid var(--rule); margin-top:2rem; padding-top:1rem; }
-    @media (max-width:790px) { .portraits { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media (max-width:480px) { .portraits { grid-template-columns:1fr; } }
-  </style>
-  {% include jinpingmei/gtag.html %}
+  {% include book/head.html page_title=page.title description=page.description og_type='website' og_image=book.og_image og_image_alt=book.og_image_alt %}
+  <link rel="stylesheet" href="{{ '/assets/vendor/glightbox/css/glightbox.min.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/book-cast-atlas.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
-<body>
-  <a class="skip" href="#main">跳到人物對照</a>
-  <header><nav aria-label="金瓶梅宇宙導覽">
-    <a class="brand" href="{{ '/jinpingmei/' | relative_url }}"><span aria-hidden="true">金</span>金瓶梅宇宙</a>
+<body class="bk atlas-book">
+  <a class="bk-skip" href="#main">跳到人物設定集</a>
+  <header><nav aria-label="書內導覽">
+    <a class="home-book" href="{{ '/jinpingmei/' | relative_url }}">金瓶梅</a>
+    <a href="{{ '/jinpingmei/characters/' | relative_url }}">查人物</a>
     <a href="{{ '/jinpingmei/comic/' | relative_url }}">回漫畫</a>
     <a href="{{ '/' | relative_url }}" aria-label="回主站，史旺基工作室首頁">回主站</a>
   </nav></header>
-  <main id="main">
-    <div class="intro">
-      <h1>漫畫人物對照</h1>
-      <p>一碗酒，一根扁擔，一枚穿了紅線的針。藏起名字，只看神情和手邊的東西，你認得幾位？衣著、髮飾和神情取自各自的漫畫場景。</p>
-      <button id="toggle" type="button" aria-pressed="false" aria-controls="portraits" hidden>隱藏名字與顏色</button>
-    </div>
-    <section class="portraits" id="portraits" aria-label="漫畫裡的十位人物">
-      {% for character in page.cast %}
-      {% capture image %}{{ site.data.jinpingmei_comic.image_base }}cast/{{ character.portrait }}.webp{% endcapture %}
-      {% assign num = character.chapter | prepend: '00' | slice: -3, 3 %}
-      {% capture chapter_url %}/jinpingmei/comic/{{ num }}/{% endcapture %}
-      <figure id="{{ character.portrait }}">
-        <div class="portrait">
-          <img src="{{ image | escape }}" width="1024" height="1024" alt="{{ character.alt | escape }}" decoding="async"{% if forloop.index > 2 %} loading="lazy"{% endif %}>
-        </div>
-        <figcaption>
-          <h2>{{ character.name }}</h2>
-          <p>{{ character.detail }}</p>
-          <a href="{{ chapter_url | relative_url }}?frame={{ character.frame }}">{{ character.label }} →</a>
-          {% if character.portrait == 'jinlian' %}<a href="{{ site.data.portrait_style.hands | escape }}">換成扇子或竹簾，她還看著同一處嗎？並排看三張</a>{% endif %}
-          {% if character.profile %}
-          {% assign profile_url = '/jinpingmei/characters/' | append: character.profile | append: '/' %}
-          <a href="{{ profile_url | relative_url }}">讀{% if character.profile == 'wuzhi' %}武植（武大）{% else %}{{ character.name }}{% endif %}的故事 →</a>
-          {% endif %}
-        </figcaption>
-      </figure>
-      {% endfor %}
-    </section>
-    <footer><a href="{{ '/jinpingmei/characters/' | relative_url }}">到角色研究館讀人物故事 →</a></footer>
-  </main>
-  <script>
-    const toggle = document.getElementById('toggle');
-    const portraits = document.getElementById('portraits');
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      const hidden = portraits.classList.toggle('guess');
-      toggle.setAttribute('aria-pressed', String(hidden));
-      toggle.textContent = hidden ? '揭曉名字與顏色' : '隱藏名字與顏色';
-    });
-  </script>
+  {% include book/cast-atlas.html hands=site.data.portrait_style.hands %}
+  {% include book/lightbox.html %}
 </body>
 </html>

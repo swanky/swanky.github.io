@@ -1,0 +1,54 @@
+<section id="relations" aria-labelledby="relations-title" class="cast-map">
+  <h2 id="relations-title">人物關係圖</h2>
+  {% for family in site.data.book_relations[include.id] %}
+    {% assign pivot = include.people | where: 'name', family.name | first %}
+    {% assign print = include.art | where: 'name', family.name | first %}
+    {% assign eager = forloop.first %}
+    <input type="radio" class="map-switch" id="map-{{ forloop.index }}" name="relations" aria-controls="family-{{ forloop.index }}"{% if eager %} checked{% endif %}>
+    <label for="map-{{ forloop.index }}">{{ family.label | default: family.name }}</label>
+    <div class="map-panel" id="family-{{ forloop.index }}" role="group" aria-label="{{ family.name }}的人物關係">
+      <p class="map-note">{{ family.note }}</p>
+      <div class="map-tree">
+        <a href="#{{ pivot.slug }}" class="map-center">
+          {% include book/cast-figure.html person=pivot design=print eager=eager %}
+          <strong>{{ family.name }}</strong>
+        </a>
+        {% for link in family.people %}
+          {% if forloop.index == 1 or forloop.index == 4 %}<div class="map-branch">{% endif %}
+          <div class="map-row">
+            {% include book/cast-node.html link=link people=include.people art=include.art eager=eager %}
+            {% if link[2].size > 0 %}
+              <div class="map-twigs">
+                {% for child in link[2] %}
+                  {% include book/cast-node.html link=child people=include.people art=include.art eager=eager %}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+          {% if forloop.index == 3 or forloop.last %}</div>{% endif %}
+        {% endfor %}
+      </div>
+      <div class="map-routes">
+        {% for route in family.routes %}
+          <div>
+            <small>{{ route[0] }}</small>
+            {% for n in (1..3) %}
+              {% if n == 2 %}
+                <span>{{ route[n] }}</span>
+              {% else %}
+                {% assign target = include.people | where: 'name', route[n] | first %}
+                {% if target %}<a href="#{{ target.slug }}">{{ route[n] }}</a>
+                {% elsif include.id == 'jinpingmei' %}
+                  {% assign extra = site.data.jinpingmei_comic_cast | where: 'name', route[n] | first %}
+                  {% assign number = extra.frame | slice: 4, 3 %}
+                  {% capture frame_url %}/{{ include.id }}/comic/{{ number }}/{% endcapture %}
+                  <a href="{{ frame_url | relative_url }}?frame={{ extra.frame }}">{{ route[n] }} ↗</a>
+                {% else %}<a href="#scene-{{ route[n] }}">{{ route[n] }}</a>{% endif %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+</section>
