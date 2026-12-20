@@ -188,7 +188,11 @@ function reader(root) {
   picker.onblur = () => {
     if (active) sync();
   };
+  const pair = document.getElementById('book-pair');
+  if (pair) new MutationObserver(() => { if (!pair.hidden) dismiss(); })
+    .observe(pair, { attributes: true, attributeFilter: ['hidden'] });
   body.addEventListener('click', event => {
+    if (pair && !pair.hidden) return dismiss();
     if (event.defaultPrevented || event.target.closest('a,button,summary') || !getSelection().isCollapsed) return;
     const p = event.target.closest('p[id^="p-"]');
     if (p && paragraphs.has(p.id)) choose(p, false);

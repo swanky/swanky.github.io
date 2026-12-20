@@ -156,7 +156,7 @@ test('每則初讀提示都能沿各版連結找到原句，沒有把同回段�
       current.clues++;
     }
   }
-  for (const key of ['honglou-1', 'honglou-2', 'honglou-3', 'honglou-4', 'honglou-5',
+  for (const key of [...stories.map(s => 'honglou-' + Number(s.number)),
     'sanguo-1', 'xiyou-1', 'shuihu-1']) assert.ok(questions.has(key), `缺少問題 ${key}`);
   for (const [key, q] of questions) assert.ok(q.question && q.hint && q.clues > 0, key);
 });

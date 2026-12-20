@@ -6,7 +6,7 @@
   const bar = document.querySelector('.bk-topbar, .jpm-topbar');
   function showLocation(description) {
     if (!hint || !bar) return;
-    bar.append(hint);
+    (bar.querySelector('#return-to-frame') || bar).append(hint);
     hint.hidden = false;
     hint.append('・' + description);
   }
