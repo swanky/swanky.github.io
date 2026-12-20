@@ -175,8 +175,19 @@
         btn.setAttribute('aria-label', '看詞解，' + word);
         btn.setAttribute('aria-haspopup', 'dialog');
         btn.textContent = word;
-        parts.push(text.slice(0, pos), btn);
-        text = text.slice(pos + word.length);
+        const rest = text.slice(pos + word.length);
+        const closing = rest.match(/^[，。！？、：；…」』）》】]+/u)?.[0] || '';
+        // 詞解按鈕會讓瀏覽器在逗號前換行。標點跟著詞走，仍留在按鈕外。
+        parts.push(text.slice(0, pos));
+        if (closing) {
+          const group = document.createElement('span');
+          group.className = 'term-group';
+          group.append(btn, closing);
+          parts.push(group);
+        } else {
+          parts.push(btn);
+        }
+        text = rest.slice(closing.length);
       }
       if (parts.length) line.replaceChildren(...parts, text);
     }
