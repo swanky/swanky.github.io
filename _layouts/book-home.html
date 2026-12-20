@@ -15,15 +15,16 @@
 {%- if page.home_feature -%}
   {%- assign page_title = page.title -%}
   {%- assign page_desc = page.description -%}
-  {%- assign cover = page.og_image -%}
-  {%- assign cover_alt = page.og_image_alt -%}
+  {%- assign cover = page.og_image | default: cover -%}
+  {%- assign cover_alt = page.og_image_alt | default: cover_alt -%}
   {%- assign jump = page.url | append: '#lookup' -%}
   {%- assign portraits_url = page.url | append: 'characters/' -%}
 {%- endif -%}
 <head>
   {%- include book/head.html page_title=page_title description=page_desc og_type='website' og_image=cover og_image_width=1200 og_image_height=630 og_image_alt=cover_alt -%}
+  <link rel="stylesheet" href="{{ '/assets/css/book-salon.css' | relative_url }}?v=20261219-2">
   {% if page.home_feature %}
-  <link rel="stylesheet" href="{{ page.home_feature | prepend: '/assets/css/' | append: '.css' | relative_url }}?v=20261218-2">
+  <link rel="stylesheet" href="{{ '/assets/css/honglou-home.css' | relative_url }}?v=20261219-1">
   {% endif %}
   <script type="application/ld+json">
   {
@@ -52,7 +53,7 @@
   <a class="bk-skip" href="#editions">跳到版本列表</a>
   {%- include book/topbar.html brand_url='/books/' brand_name='古典小說書房' brand_sub='CLASSIC NOVELS' seal=seal toc_url=jump toc_label='選回' portraits_url=portraits_url -%}
 
-  <main class="{% if page.home_feature %}bk-shell {{ page.home_feature }}{% else %}bk-shell-narrow{% endif %}">
+  <main class="{% if page.home_feature %}bk-shell honglou-home {{ page.book_id }}-collection{% else %}bk-shell-narrow{% endif %}">
     <div class="bk-home-path">
     <nav class="bk-crumb" aria-label="麵包屑">
       <ol>
@@ -100,26 +101,7 @@
       {%- endfor -%}
     </ul>
 
-    {%- comment -%}從哪讀起：books.yml 的 start_here 只記回數；文字取自 _data/book_guides 已審導讀的 brief，沒有導讀的回不列{%- endcomment -%}
-    {%- if book.start_here %}
-    {%- assign sh_guides = site.data.book_guides[book.id][book.primary_edition] -%}
-    <section class="bk-start" aria-labelledby="bk-start-h">
-      <h2 id="bk-start-h">第一次讀？從這幾回開始</h2>
-      <p class="bk-start-lead">不用從頭讀起。每回都是一段完整的故事，挑一個有興趣的點進去，回前有白話導讀。</p>
-      <ol class="bk-start-list">
-      {%- assign sh_list = book.start_here | split: ',' -%}
-      {%- for sh_n in sh_list %}
-        {%- assign n = sh_n | plus: 0 -%}
-        {%- assign sh_key = n | prepend: 'c' -%}
-        {%- assign sh_g = sh_guides[sh_key] -%}
-        {%- assign sh_c = all_chapters | where: 'edition_id', book.primary_edition | where: 'chapter', n | first -%}
-        {%- if sh_g and sh_c %}
-        <li><a href="{{ sh_c.url | relative_url }}"><span class="no">{{ sh_c.label }}</span><span class="ttl">{{ sh_c.couplet }}</span><span class="brief">{{ sh_g.brief }}</span></a></li>
-        {%- endif %}
-      {%- endfor %}
-      </ol>
-    </section>
-    {%- endif %}
+    {% include book/start.html %}
 
     {%- if chars %}
     {%- capture chars_url %}/{{ book.id }}/characters/{% endcapture %}
@@ -150,9 +132,10 @@
   </main>
 
   {%- include book/footer.html -%}
-  <script src="{{ '/assets/js/book-reader.js' | relative_url }}?v=20261218-2" defer></script>
+  <script src="{{ '/assets/js/book-reader.js' | relative_url }}?v=20261219-2" defer></script>
+  <script src="{{ '/assets/js/book-salon.js' | relative_url }}?v=20261219-2" defer></script>
   {% if page.home_feature %}
-  <script type="module" src="{{ page.home_feature | prepend: '/assets/js/' | append: '.js' | relative_url }}?v=20261218-2"></script>
+  <script type="module" src="{{ page.home_feature | prepend: '/assets/js/' | append: '.js' | relative_url }}?v=20261219-2"></script>
   {% endif %}
 </body>
 </html>

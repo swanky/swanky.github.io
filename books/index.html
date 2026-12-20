@@ -2,6 +2,7 @@
 layout: null
 permalink: /books/
 title: 古典小說書房
+description: 五部古典小說，從兩段原文對讀、人物或回目開始。可跨書搜尋、接續閱讀，收藏與下載書摘。
 ---
 <!doctype html>
 <html lang="zh-TW">
@@ -16,9 +17,11 @@ title: 古典小說書房
 {%- for b in live -%}{%- assign total_editions = total_editions | plus: b.editions.size -%}{%- for ed in b.editions -%}{%- assign total_pages = total_pages | plus: ed.imported_chapters -%}{%- endfor -%}{%- endfor -%}
 {%- comment -%}描述也從註冊表算出來——加一本書不必回頭改這頁的 meta。{%- endcomment -%}
 {%- assign all_titles = site.data.books | map: 'title' | join: '、' -%}
-{%- capture page_desc %}中國古典小說原文閱讀：{{ all_titles }}。收錄範圍、底本來源與用字狀況逐本說明，手機也好讀。{% endcapture -%}
+{%- capture page_desc %}{{ page.description }} 收錄{{ all_titles }}。{% endcapture -%}
 <head>
   {%- include book/head.html page_title=page.title description=page_desc og_type='website' -%}
+  <link rel="stylesheet" href="{{ '/assets/css/book-salon.css' | relative_url }}?v=20261219-2">
+  <script src="{{ '/assets/js/book-salon.js' | relative_url }}?v=20261219-2" defer></script>
   <link rel="stylesheet" href="{{ '/assets/css/reader-fiction.css' | relative_url }}?v=20261219-3">
   <link rel="stylesheet" href="{{ '/assets/css/reader-listening.css' | relative_url }}?v=20261219-3">
   <script type="module" src="{{ '/assets/js/reader-fiction.js' | relative_url }}?v=20261219-3"></script>
@@ -59,26 +62,7 @@ title: 古典小說書房
   {%- include book/topbar.html brand_url='/books/' brand_name='古典小說書房' brand_sub='CLASSIC NOVELS' seal='書' -%}
 
   <main class="bk-shell bk-atlas">
-    <header class="bk-atlas-hero">
-      <div class="bk-atlas-hero__title">
-        <span class="bk-kicker">原文閱讀 ／ CLASSIC NOVELS</span>
-        <h1>古典小說<br>書房</h1>
-      </div>
-      <div class="bk-atlas-hero__intro">
-        <p class="bk-atlas-hero__statement">讓一部幾百年前的長篇小說，重新成為今天可以走進去的世界。</p>
-        <p>這裡不把原文改寫成摘要。收錄範圍、底本來源與用字狀況逐本交代；有爭議的地方保留不確定性，讓你自己選一部、讀完一回。</p>
-      </div>
-      <dl class="bk-atlas-facts" aria-label="書房收錄數量">
-        <div><dt>{{ live.size }}</dt><dd>部作品</dd></div>
-        <div><dt>{{ total_editions }}</dt><dd>種底本</dd></div>
-        <div><dt>{{ total_pages }}</dt><dd>篇原文</dd></div>
-      </dl>
-    </header>
-
-    <aside class="bk-note" aria-label="在原文裡找字句">
-      <p><strong>記得某個人名、某一句話，卻不記得在第幾回？</strong>五部小說的原文可以直接找關鍵字，列出每一段對得上的原文，點一下就跳到那本書那一回的那一段。</p>
-      <p class="bk-cta"><a href="{{ '/books/search/' | relative_url }}">在原文裡找那一句 <span aria-hidden="true">↗</span></a></p>
-    </aside>
+    {% include book/library.html %}
 
     <section class="bk-paired" aria-labelledby="bk-paired-title">
       <h2 id="bk-paired-title">跨書對讀</h2>
@@ -92,7 +76,7 @@ title: 古典小說書房
       </details>
     </section>
 
-    <div class="bk-atlas-divider"><span>館藏索引</span><span>選一部，從第一篇開始</span></div>
+    <div class="bk-atlas-divider"><span>館藏索引</span><span>版本、回目與人物</span></div>
 
     <ol id="booklist" class="bk-booklist bk-atlas-list">
       {%- for b in live -%}
@@ -109,10 +93,15 @@ title: 古典小說書房
         <p class="bk-atlas-book__blurb">{{ b.blurb }}</p>
         <ul class="bk-eds">
           {%- for ed in b.editions %}
-          <li>{{ ed.label }}——全書 {{ ed.chapter_count }} 回，已收 {{ ed.imported_chapters }} 篇</li>
+          <li>{{ ed.label }}・已收 {{ ed.imported_chapters }} 篇{% if ed.missing_chapters %}，缺第 {{ ed.missing_chapters | join: "、" }} 回{% endif %}</li>
           {%- endfor %}
         </ul>
-        <p class="bk-cta"><a href="{{ go | relative_url }}">走進這部作品 <span aria-hidden="true">↗</span></a></p>
+        <nav class="sc-tools" aria-label="{{ b.title }}閱讀入口">
+          <a href="{{ go | relative_url }}">作品首頁</a>
+          <a href="{{ go | append: 'text/' | relative_url }}">回目</a>
+          <a href="{{ go | append: 'characters/' | relative_url }}">人物</a>
+          <a href="{{ go | relative_url }}#scenes">對讀</a>
+        </nav>
       </li>
       {%- endfor -%}
     </ol>
@@ -131,6 +120,6 @@ title: 古典小說書房
   </main>
 
   {%- include book/footer.html -%}
-  <script src="{{ '/assets/js/book-reader.js' | relative_url }}?v=20260811-1" defer></script>
+  <script src="{{ '/assets/js/book-reader.js' | relative_url }}?v=20261219-2" defer></script>
 </body>
 </html>

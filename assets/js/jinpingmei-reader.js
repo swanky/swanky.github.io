@@ -53,7 +53,7 @@
   }
   function savePos() {
     var meta = document.querySelector('.jpm-reader-head');
-    if (!meta || !reader) return;
+    if (!meta || !reader || reader.hasAttribute('data-peek')) return;
     var vol = meta.querySelector('.jpm-volume');
     var h1 = meta.querySelector('h1');
     var pct = currentPct();
@@ -68,7 +68,8 @@
     });
     if (!markedRead && pct >= 0.7) {
       markedRead = true;
-      var set = load(SET_KEY) || [];
+      var set = load(SET_KEY);
+      if (!Array.isArray(set)) set = [];
       if (set.indexOf(location.pathname) === -1) {
         set.push(location.pathname);
         store(SET_KEY, set);
@@ -82,12 +83,17 @@
       if (posTimer) clearTimeout(posTimer);
       posTimer = setTimeout(savePos, 300);
     }, { passive: true });
+    window.addEventListener('pagehide', function () {
+      clearTimeout(posTimer);
+      savePos();
+    });
     savePos();
     // 從目錄「續讀」進來（#continue）：等版面穩定後跳回上次位置
     if (location.hash === '#continue' && prevPos && prevPos.url === location.pathname && prevPos.pct > 0.02) {
       window.addEventListener('load', function () {
         setTimeout(function () {
           if (!resumeParagraph(prevPos.paragraph)) scrollToPct(prevPos.pct, prevPos.v);
+          reader.dispatchEvent(new Event('book-resumed'));
           savePos();
         }, 60);
       });
@@ -153,7 +159,7 @@
     document.addEventListener('keydown', function (e) {
       if (document.querySelector('dialog[open]') || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
       var t = e.target;
-      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      if (t && (t.matches('input,select,textarea') || t.isContentEditable)) return;
       var url = e.key === 'ArrowLeft' ? article.dataset.prev : (e.key === 'ArrowRight' ? article.dataset.next : '');
       if (url) window.location.href = url;
     });

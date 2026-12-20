@@ -275,8 +275,9 @@ test('頁面上的批語區塊與資料同步（重跑腳本不會有差異）',
 test('有批語的章回頁：說明文案用白話、不再宣稱沒有對位，並提供收起來的開關', () => {
   const layout = readFileSync('_layouts/book-chapter.html', 'utf8');
   const rendered = layout.replace(/\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}/g, '');
-  // 那句話必須被 has_ann 條件包住，否則有批語的頁面會說謊
-  assert.match(rendered, /\{%\s*unless has_ann\s*%\}原文與後續整理的輔助資料分開存放，本頁只呈現原文。\{%\s*endunless\s*%\}/);
+  // 有批語時另有詳細說明。其他章回也可能有導讀或漫畫。
+  assert.match(rendered, /\{%\s*unless has_ann\s*%\}閱讀提示與原文分開標示。\{%\s*endunless\s*%\}/);
+  assert.doesNotMatch(rendered, /本頁只呈現原文/);
   assert.match(rendered, /if content contains 'annotations:begin'/);
   assert.equal((rendered.match(/一字未刪改/g) || []).length, 1);
   // 已經逐段對位了，舊的「沒有標明寫在哪一句旁邊」不能再留著

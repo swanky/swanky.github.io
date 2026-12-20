@@ -1,0 +1,51 @@
+{%- assign full = all_chapters | where: 'edition_id', book.primary_edition | sort: 'chapter' -%}
+{%- assign primary = book.editions | where: 'id', book.primary_edition | first -%}
+{%- assign index_key = book.id | append: '-' | append: primary.id -%}
+{%- assign anchors = site.data.book_anchors[index_key] -%}
+{%- assign pairs = site.data.book_scenes[book.id] -%}
+{%- assign main_toc = page.url | append: 'text/' -%}
+<p class="hl-resume" data-resume hidden><a href="#">接著上次讀　<b data-resume-label></b> →</a></p>
+<section class="hl-front sc-front" aria-labelledby="book-title">
+  <div class="hl-title">
+    <p>{{ book.era }}代　{{ book.author }}</p>
+    <h1 id="book-title">{{ book.title }}<small>{{ primary.label }}</small></h1>
+  </div>
+  <figure class="hl-pair">
+    <div class="hl-leaves">
+      {%- for face in page.faces -%}
+        {%- assign actor = chars | where: 'name', face | first -%}
+        <a class="hl-leaf" href="?person={{ actor.slug }}#lookup" aria-label="找{{ actor.name }}的相關情節">
+          <img src="{{ '/assets/img/books/' | append: book.id | append: '/characters/' | append: actor.image | relative_url }}" width="{{ actor.width }}" height="{{ actor.height }}" alt="{{ actor.name }}定妝照" {% if forloop.first %}fetchpriority="high"{% endif %}>
+          <span>{{ actor.name }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+    <figcaption>點人像找相關情節<a href="{{ portraits_url | relative_url }}">看 {{ chars.size }} 位人物定妝照 →</a></figcaption>
+  </figure>
+  <div class="hl-invite">
+    <h2>{{ pairs.first.question }}</h2>
+    <p>{{ book.blurb }}</p>
+    <div class="hl-open">
+      <a href="#scenes">把兩段放在一起讀 ↓</a>
+      <a href="{{ full.first.url | relative_url }}">從{{ full.first.label }}讀起</a>
+      <a href="{{ main_toc | relative_url }}">全部回目 →</a>
+    </div>
+  </div>
+</section>
+{% include book/scenes.html work=book %}
+{% assign examples = page.examples %}
+{% include book/finder.html %}
+{% include book/start.html %}
+<section id="editions" class="hl-section" aria-labelledby="edition-title">
+  <div class="hl-heading">
+    <h2 id="edition-title">{{ primary.label }}・收錄 {{ full.size }} 篇</h2>
+    <a href="{{ main_toc | relative_url }}">全部回目 →</a>
+  </div>
+  <p id="edition-{{ primary.id }}" tabindex="-1">{{ primary.note }}。</p>
+  <details>
+    <summary>版本沿革、用字與來源</summary>
+    <p>{{ book.lineage }}</p>
+    <p class="hl-source"><a href="{{ primary.source_page }}" rel="noopener">核對底本 ↗</a>　{{ primary.license }}</p>
+  </details>
+</section>
+{% include book/shelf.html %}

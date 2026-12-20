@@ -1,0 +1,16 @@
+{%- comment -%}只將獨立成行的引語排成氣泡，保留底稿換行，不另加人物姓名。{%- endcomment -%}
+{%- capture newline %}
+{% endcapture -%}
+{%- assign lines = include.words | split: newline -%}
+{%- for line in lines -%}
+  {%- assign opening = line | slice: 0 -%}
+  {%- assign ending = line | slice: -1 -%}
+  {%- assign kind = 'voice' -%}
+  {%- if opening == '「' and ending == '」' -%}
+    {%- assign kind = 'speech' -%}
+  {%- elsif opening == '〈' and ending == '〉' -%}
+    {%- assign kind = 'tune' -%}
+  {%- endif -%}
+  {%- unless forloop.first -%}{{ newline }}{%- endunless -%}
+  <span class="{{ kind }}">{{ line | escape }}</span>
+{%- endfor -%}

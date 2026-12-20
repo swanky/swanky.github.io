@@ -257,6 +257,8 @@ export function init(doc = typeof document !== 'undefined' ? document : null) {
   async function run() {
     const terms = parseTerms(input.value);
     const key = selectedKey();
+    const token = ++running;
+    resultsEl.parentElement.hidden = true;
     if (!terms.length) {
       resultsEl.innerHTML = '';
       resultsEl.setAttribute('aria-busy', 'false');
@@ -264,12 +266,12 @@ export function init(doc = typeof document !== 'undefined' ? document : null) {
       input.focus();
       return;
     }
-    const token = ++running;
     resultsEl.innerHTML = '';
     resultsEl.setAttribute('aria-busy', 'true');
     try {
       await loadIndex();
     } catch (e) {
+      if (token !== running) return;
       resultsEl.setAttribute('aria-busy', 'false');
       say('原文一時取不回來，請重新整理頁面再試一次。');
       return;
@@ -304,13 +306,15 @@ export function init(doc = typeof document !== 'undefined' ? document : null) {
     const showWhere = metas.length > 1;
     let done = 0;
     let grandTotal = 0;
+    let failed = 0;
     for (const meta of metas) {
       let data;
       try {
         data = await loadEdition(meta);
       } catch (e) {
         if (token !== running) return;
-        resultsEl.insertAdjacentHTML('beforeend',
+        failed++;
+        if (metas.length > 1) resultsEl.insertAdjacentHTML('beforeend',
           `<section class="bks-group"><h3 class="bks-group__title">${esc(editionName(meta))}</h3>`
           + '<p class="bks-none">這一部的原文一時取不回來，請稍後再試。</p></section>');
         done += 1;
@@ -325,17 +329,21 @@ export function init(doc = typeof document !== 'undefined' ? document : null) {
       }
       done += 1;
       if (done < metas.length) {
-        say(`已經找完 ${done} 部，還在找其他的…`);
+        say(`已經找完 ${done} 個版本，還在找其他的…`);
       }
     }
     if (token !== running) return;
     resultsEl.setAttribute('aria-busy', 'false');
 
-    if (!grandTotal && !tocTotal) {
-      say('找不到這些字。換個寫法試試——不同底本的用字不一定一樣，例如《金瓶梅》崇禎本把「陳經濟」寫成「陳敬濟」。');
-      resultsEl.innerHTML = '<p class="bks-none bks-none--all">目前選的範圍裡沒有這些字。可以少打一個詞，或改選別部書再找一次。</p>';
+    resultsEl.parentElement.hidden = !resultsEl.childElementCount;
+    if (failed) {
+      say(failed === metas.length ? '原文載入失敗，請稍後再試。' : `部分版本未能搜尋，已載入的版本共找到 ${grandTotal} 段原文。`);
+    } else if (!grandTotal && !tocTotal) {
+      say('目前選的範圍裡沒有這些字。試試少打一個詞，或換個版本找。');
     } else if (metas.length > 1) {
-      say(`五部書合計找到 ${grandTotal} 段原文。`);
+      say(grandTotal
+        ? `五部書合計找到 ${grandTotal} 段原文。`
+        : `五部書的正文裡沒有，但有 ${tocTotal} 筆回目對得上。`);
     } else {
       say(grandTotal
         ? `在${editionName(metas[0])}裡找到 ${grandTotal} 段原文。`
@@ -348,7 +356,8 @@ export function init(doc = typeof document !== 'undefined' ? document : null) {
     if (!doc.defaultView || !doc.defaultView.history || !doc.defaultView.history.replaceState) return;
     const params = new URLSearchParams();
     params.set('q', terms.join(' '));
-    if (key !== ALL_EDITIONS) params.set('in', key);
+    // 沒有 in 的舊連結會選第一個版本，跨書搜尋也要明寫範圍。
+    params.set('in', key);
     try {
       doc.defaultView.history.replaceState(null, '', `?${params.toString()}`);
     } catch (e) { /* 忽略：不影響搜尋本身 */ }

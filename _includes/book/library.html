@@ -1,0 +1,57 @@
+<header class="bk-atlas-hero sc-library">
+  <div class="bk-atlas-hero__title">
+    <span class="bk-kicker">CLASSIC NOVELS　／　原文閱讀</span>
+    <h1>古典小說<br>書房</h1>
+    <div class="sc-tools">
+      <a href="#booklist">瀏覽館藏 ↓</a>
+      <a href="{{ '/books/search/' | relative_url }}">跨書找原文 ↗</a>
+      <button type="button" data-paper-toggle aria-label="米紙模式" aria-pressed="false" hidden><span>米紙</span><span>深色</span></button>
+    </div>
+  </div>
+  <nav class="sc-spines" aria-label="選書">
+    {%- for b in live %}
+      {%- assign portrait = site.data.book_spines[b.id] -%}
+      {%- assign home = b.id | prepend: '/' | append: '/' -%}
+      <a href="{{ b.flagship_url | default: home | relative_url }}">
+        {% if portrait %}<img src="{{ portrait.image | relative_url }}" alt="{{ portrait.name }}定妝照" style="object-position:{{ portrait.focus }}% center">{% endif %}
+        <b>{{ b.title }}</b>
+      </a>
+    {%- endfor %}
+  </nav>
+  <dl class="bk-atlas-facts" aria-label="書房收錄數量">
+    <div><dt>{{ live.size }}</dt><dd>部作品</dd></div>
+    <div><dt>{{ total_editions }}</dt><dd>種底本</dd></div>
+    <div><dt>{{ total_pages }}</dt><dd>篇原文</dd></div>
+  </dl>
+</header>
+
+<section class="sc-continue" data-last-read hidden>
+  <h2>上回讀到這裡</h2>
+  <div></div>
+</section>
+{% include book/clips.html shelf=true %}
+
+<section class="sc-questions" aria-labelledby="sc-invite">
+  <h2 id="sc-invite">挑一個問題，讀兩段原文</h2>
+  <p>先讀兩段，猜猜看。展開下方的解讀，再回到書裡找自己的答案。</p>
+  <ol>
+    {%- for b in live %}
+      {%- assign home = b.id | prepend: '/' | append: '/' -%}
+      {%- assign sample = site.data.book_scenes[b.id] | first -%}
+      {%- if sample %}
+      <li><a href="{{ b.flagship_url | default: home | relative_url }}#{{ sample.id }}"><b>{{ b.title }}</b><span>{{ sample.question }}</span><i aria-hidden="true">↗</i></a></li>
+      {%- endif -%}
+    {%- endfor %}
+  </ol>
+</section>
+
+<script id="library-paths" type="application/json">[
+  {%- for b in live -%}
+    {%- assign key = b.id | prepend: 'bk-pos-' -%}
+    {%- assign routes = site.books | where: 'book_id', b.id -%}
+    {%- if b.flagship_url -%}{%- assign routes = site[b.id] -%}{%- endif -%}
+    [{{ site.data.book_spines[b.id].position_key | default: key | jsonify }},{{ b.title | jsonify }},[
+    {%- for doc in routes -%}{{ doc.url | relative_url | jsonify }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+    ]]{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+]</script>

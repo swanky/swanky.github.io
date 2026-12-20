@@ -98,7 +98,19 @@
                 <li><a href="{{ '/games/plum/' | relative_url }}">遊戲：金瓶異夢</a></li>
               </ul>
             </li>
-            {% for b in site.data.books %}{% unless b.flagship_url or b.status == 'planned' %}<li><a href="{{ b.id | prepend: '/' | append: '/' | relative_url }}">{{ b.title }}</a></li>
+            {% for b in site.data.books %}{% unless b.flagship_url or b.status == 'planned' %}
+              {% assign nav_book_path = b.id | prepend: '/' | append: '/' %}
+              {% assign nav_comic_data = b.id | append: '_full' %}
+              {% if site.data[nav_comic_data].size > 0 %}
+              <li class="dropdown"><a href="{{ nav_book_path | relative_url }}"><span>{{ b.title }}</span> <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+                <ul>
+                  <li><a href="{{ nav_book_path | relative_url }}">{{ b.title }}總覽</a></li>
+                  <li><a href="{{ nav_book_path | append: 'comic/' | relative_url }}" data-skip-transition>{{ b.title }}漫畫</a></li>
+                </ul>
+              </li>
+              {% else %}
+              <li><a href="{{ nav_book_path | relative_url }}">{{ b.title }}</a></li>
+              {% endif %}
             {% endunless %}{% endfor %}
           </ul>
         </li>
@@ -214,7 +226,11 @@
       <h3><a href="{{ '/books/' | relative_url }}">古典文學</a></h3>
       <div class="site-overview__links">
         <a href="{{ '/books/' | relative_url }}">書房總覽</a>
-        {% for b in site.data.books %}{% unless b.flagship_url or b.status == 'planned' %}<a href="{{ b.id | prepend: '/' | append: '/' | relative_url }}">{{ b.title }}</a>
+        {% for b in site.data.books %}{% unless b.flagship_url or b.status == 'planned' %}
+          {% assign nav_book_path = b.id | prepend: '/' | append: '/' %}
+          {% assign nav_comic_data = b.id | append: '_full' %}
+          <a href="{{ nav_book_path | relative_url }}">{{ b.title }}</a>
+          {% if site.data[nav_comic_data].size > 0 %}<a href="{{ nav_book_path | append: 'comic/' | relative_url }}" data-skip-transition>{{ b.title }}漫畫</a>{% endif %}
         {% endunless %}{% endfor %}
         <a href="{{ '/jinpingmei/' | relative_url }}">金瓶梅宇宙</a>
         <a href="{{ '/jinpingmei/comic/' | relative_url }}">金瓶梅詞話漫畫</a>

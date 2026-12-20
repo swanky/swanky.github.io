@@ -70,6 +70,21 @@ test('底本忠實度必須誠實標示，且頁面說法要跟著不同', () =>
     '「一字未刪改」在 book-chapter.html 的渲染內容出現超過一次——非逐字底本會被誤稱');
 });
 
+test('紅樓夢一百二十回本的用字說明與逐段重數相符', () => {
+  const ed = books.find(b => b.id === 'honglou').editions.find(e => e.id === 'wikisource-120');
+  const files = readdirSync('_books').filter(name => /^honglou-wikisource-120-\d{3}\.html$/.test(name));
+  assert.equal(files.length, 120);
+  const text = files.map(name => {
+    const { body } = parseFrontMatter(readFileSync('_books/' + name, 'utf8'));
+    return [...body.matchAll(/<p id="p-[^"]+"[^>]*>([\s\S]*?)<\/p>/g)]
+      .map(m => m[1].replace(/<[^>]+>/g, '')).join('');
+  }).join('');
+  for (const c of '宁复胜') {
+    const count = text.split(c).length - 1;
+    assert.ok(count > 0 && ed.note.includes('「' + c + '」' + count + ' 處'), c + ' 出現 ' + count + ' 次');
+  }
+});
+
 test('底本自己缺的回必須先宣告，才允許章回號跳號', () => {
   const gc = books.find((b) => b.id === 'honglou').editions.find((e) => e.id === 'gengchen-78');
   assert.deepEqual(gc.missing_chapters, [67], '庚辰本缺第 67 回（維基文庫該頁並列列藏本與程高本，不屬本底本）');

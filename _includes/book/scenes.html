@@ -1,0 +1,41 @@
+{%- assign pairs = site.data.book_scenes[include.work.id] -%}
+{%- if pairs.size > 0 -%}
+<section id="scenes" class="bk-scenes" aria-labelledby="scenes-title">
+  <div class="sc-head">
+    <h2 id="scenes-title">兩段對讀</h2>
+    <nav aria-label="挑一組原文對讀">
+      {%- for item in pairs %}
+      <a href="#{{ item.id }}" data-sc-pick><span aria-hidden="true">0{{ forloop.index }}</span>{{ item.title }}</a>
+      {%- endfor %}
+    </nav>
+  </div>
+  <p class="sc-source">引句摘自本站收錄的原文。引句下的說明、提問和「讀完再看」都是本站的讀法。</p>
+  {%- for item in pairs %}
+  <article id="{{ item.id }}" tabindex="-1" aria-labelledby="{{ item.id }}-title">
+    <h3 id="{{ item.id }}-title">{{ item.question }}</h3>
+    <div class="sc-pair">
+      {%- for line in item.lines %}
+      {%- assign parts = line.url | split: '#' -%}
+      {%- capture target -%}{{ parts.first | relative_url }}?quote={{ line.quote | url_encode }}#{{ parts.last }}{%- endcapture -%}
+      <div>
+        <a href="{{ target }}">{{ line.label }}　讀原段 →</a>
+        <blockquote cite="{{ target }}">{{ line.quote }}</blockquote>
+        <p>{{ line.note }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+    <details>
+      <summary>讀完再看，兩段放在一起有什麼意思？</summary>
+      <p>{{ item.detail }}</p>
+      <p>{{ item.reading }}</p>
+    </details>
+    <div class="sc-foot">
+      <a href="#scenes">回到選段 ↑</a>
+      <button type="button" data-sc-share hidden>分享這一組</button>
+      <span role="status"></span>
+      <input type="text" aria-label="複製這組對讀的網址" readonly hidden>
+    </div>
+  </article>
+  {%- endfor %}
+</section>
+{%- endif -%}

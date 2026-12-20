@@ -25,6 +25,8 @@
   <link href="{{ '/assets/css/_reading-tokens.css' | relative_url }}?v=20260901-1" rel="stylesheet">
   <link href="{{ '/assets/css/jinpingmei.css' | relative_url }}?v=20261212-3" rel="stylesheet">
   {% if page.chapter > 0 %}<link rel="stylesheet" href="{{ '/assets/css/jinpingmei-plates.css' | relative_url }}?v=3">{% endif %}
+  <link href="{{ '/assets/css/book-reading.css' | relative_url }}?v={{ site.time | date: '%s' }}" rel="stylesheet">
+  <link href="{{ '/assets/css/book-parallel.css' | relative_url }}?v={{ site.time | date: '%s' }}" rel="stylesheet">
   <script>try{if(localStorage.getItem('jpm-paper')==='1')document.documentElement.classList.add('jpm-paper')}catch(e){}</script>
   <script type="application/ld+json">
   {
@@ -43,7 +45,7 @@
   </script>
   {% include jinpingmei/gtag.html %}
 </head>
-<body class="jpm">
+<body class="jpm" data-reading>
   <a class="jpm-skip" href="#chapter-body">跳到本回內文</a>
   <div class="jpm-progress" aria-hidden="true"><span data-progress></span></div>
 
@@ -58,16 +60,19 @@
   {% endif %}
 
   {%- assign comic = site.data.jinpingmei_comic.chapters | where: 'number', page.chapter | first -%}
-  {% include jinpingmei/home-link.html %}
   <header class="jpm-topbar">
     <a class="jpm-brand" href="{{ '/jinpingmei/' | relative_url }}"><span class="jpm-seal" aria-hidden="true">金</span><span>金瓶梅宇宙<small>JIN PING MEI UNIVERSE</small></span></a>
     <nav class="jpm-topnav" aria-label="閱讀導覽">
       <a href="{{ toc_url | relative_url }}">全書目錄</a>
+      <a href="{{ '/books/search/' | relative_url }}">找原文</a>
       <a class="hide-m" href="{{ '/jinpingmei/characters/' | relative_url }}">角色研究館</a>
+      <a href="{{ '/' | relative_url }}">回主站</a>
+    </nav>
+    <div class="reading-tools" role="group" aria-label="閱讀設定">
       {% if comic %}
         {% capture comic_path %}/jinpingmei/comic/{{ page.chapter | prepend: '00' | slice: -3, 3 }}/{% endcapture %}
         <div class="jpm-tools">
-          <button type="button" id="reader-options" aria-controls="reader-actions" aria-expanded="false">閱讀 ▾</button>
+          <button type="button" id="reader-options" aria-controls="reader-actions" aria-expanded="false">閱讀工具 ▾</button>
           <div id="reader-actions" role="group" aria-label="閱讀工具">
             <button type="button" id="illustrate" data-edition="{{ page.edition }}" data-text="{{ '/jinpingmei/text/' | relative_url }}" data-base="{{ '/jinpingmei/comic/' | relative_url }}" data-images="{{ site.data.jinpingmei_comic.image_base | escape }}" hidden>圖文逐段讀</button> <button type="button" id="jpm-notes" hidden>我的札記</button>
             <a id="comic-entry" data-edition="{{ page.edition }}" data-chapter="{{ page.chapter }}" href="{{ comic_path | relative_url }}">本回漫畫</a>  <button id="show-scenes" type="button" aria-pressed="false" aria-controls="chapter-body" hidden>顯示漫畫圖示</button>
@@ -76,12 +81,12 @@
         </div>
       {% endif %}
       <span class="jpm-sizer" role="group" aria-label="調整文字大小">
-        <button type="button" class="sz-s" data-size="s" aria-pressed="false">文</button>
-        <button type="button" class="sz-m" data-size="m" aria-pressed="true">文</button>
-        <button type="button" class="sz-l" data-size="l" aria-pressed="false">文</button>
+        <button type="button" class="sz-s" data-size="s" aria-pressed="false" aria-label="小字">文</button>
+        <button type="button" class="sz-m" data-size="m" aria-pressed="true" aria-label="中字">文</button>
+        <button type="button" class="sz-l" data-size="l" aria-pressed="false" aria-label="大字">文</button>
       </span>
-      <button type="button" class="jpm-paper-btn" data-paper-toggle aria-pressed="false" title="深色墨底／米紙色底切換">紙</button>
-    </nav>
+      <button type="button" class="jpm-paper-btn" data-paper-toggle aria-pressed="false" aria-label="米紙模式" title="深色墨底／米紙色底切換">紙</button>
+    </div>
   </header>
 
   {%- assign serial = page.chapter | prepend: '00' | slice: -3, 3 -%}
@@ -100,13 +105,14 @@
   {%- assign jpm_anchors_ch = page.chapter | prepend: 'c' -%}
   {%- assign jpm_anchors = site.data.book_anchors[jpm_anchors_key][jpm_anchors_ch] -%}
 
-  <main class="jpm-shell-narrow">
-    <header class="jpm-reader-head">
-      <span class="jpm-volume">{{ page.edition_label }}{% if page.edition == 'wanli' %}{% if page.chapter == 0 %}・卷首{% else %}・卷之{{ page.volume }}{% endif %}{% endif %}</span>
-      <h1>{{ page.label }}{% if page.couplet != '' %}<small>{{ page.couplet }}</small>{% endif %}</h1>
+  <main class="jpm-shell-narrow" data-reading-main data-reading-book="jinpingmei" data-reading-edition="{{ page.edition }}" data-reading-chapter="{{ page.chapter }}">
+    {% capture reading_volume %}{% if page.edition == 'wanli' %}{% if page.chapter == 0 %}・卷首{% else %}・卷之{{ page.volume }}{% endif %}{% endif %}{% endcapture %}
+    {% capture reading_links %}
       <p class="jpm-edition-switch"><a href="{{ other_url | relative_url }}">讀{{ other_label }}・{{ page.label }} ⇄</a></p>
       {% if comic %}<div class="jpm-origin"><a id="return-origin" hidden></a></div>{% endif %}
-    </header>
+    {% endcapture %}
+    {% include book/reading-heading.html prefix='jpm' meta_class='jpm-volume' title='金瓶梅' book_url='/jinpingmei/' edition=page.edition_label volume=reading_volume links=reading_links %}
+    {% include book/reading-entry.html %}
 
     {% for r in site.data.jinpingmei_readings %}
       {% for step in r.steps %}
@@ -130,21 +136,16 @@
     {% include chapter-anchors.html anchors=jpm_anchors prefix='jpm' id_mode='id' chapter=page.chapter %}
     {%- endif -%}
 
+    {% assign clip_book = site.data.books | where: 'id', 'jinpingmei' | first %}
+    {% assign clip_edition = clip_book.editions | where: 'id', page.edition | first %}
+    {% include book/clips.html title=clip_book.title edition=clip_edition.label %}
     <article id="chapter-body" class="jpm-reader" data-prev="{% if prev_c %}{{ prev_c.url | relative_url }}{% endif %}" data-next="{% if next_c %}{{ next_c.url | relative_url }}{% endif %}">
       {% include book/chapter-text.html %}
     </article>
 
     {% include jinpingmei/chapter-words.html %}
 
-    <nav class="jpm-pager" aria-label="回目換頁">
-      {% if prev_c %}
-      <a href="{{ prev_c.url | relative_url }}" rel="prev"><span class="dir">◀ 上一回</span><span class="ttl">{{ prev_c.label }}{% if prev_c.couplet != '' %}　{{ prev_c.couplet | truncate: 18 }}{% endif %}</span></a>
-      {% else %}<span class="jpm-pager-empty" aria-hidden="true"></span>{% endif %}
-      <a class="jpm-pager-toc" href="{{ toc_url | relative_url }}">全書目錄</a>
-      {% if next_c %}
-      <a class="jpm-pager-next" href="{{ next_c.url | relative_url }}" rel="next"><span class="dir">下一回 ▶</span><span class="ttl">{{ next_c.label }}{% if next_c.couplet != '' %}　{{ next_c.couplet | truncate: 18 }}{% endif %}</span></a>
-      {% else %}<span class="jpm-pager-empty" aria-hidden="true"></span>{% endif %}
-    </nav>
+    {% include book/reading-pager.html prefix='jpm' %}
 
     <aside class="paiji paiji--note" aria-label="收錄說明">
       <div class="paiji-frame">
@@ -170,7 +171,8 @@
   </footer>
 
   {% if jpm_woodcut %}{% include jinpingmei/lightbox.html %}{% endif %}
-  <script src="{{ '/assets/js/jinpingmei-reader.js' | relative_url }}?v=20261212-3" defer></script>
+  <script src="{{ '/assets/js/book-quote.js' | relative_url }}?v=20261219-2" defer></script>
+  <script src="{{ '/assets/js/jinpingmei-reader.js' | relative_url }}?v=20261219-2" defer></script>
   {%- if jpm_anchors and jpm_anchors.size > 0 -%}
   <script src="{{ '/assets/js/chapter-anchors.js' | relative_url }}?v=20260815-1" defer></script>
   {%- endif -%}
@@ -197,5 +199,6 @@
     <script defer src="{{ '/assets/js/jinpingmei-comic-source.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <script type="module" src="{{ '/assets/js/jinpingmei-leaves.js' | relative_url }}?v=4"></script>
   {% endif %}
+  {% include book/parallel.html %}
 </body>
 </html>

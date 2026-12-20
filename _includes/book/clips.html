@@ -1,0 +1,39 @@
+<link rel="stylesheet" href="{{ '/assets/css/book-clips.css' | relative_url }}?v=3">
+{% if include.shelf %}
+<section class="book-clips" id="book-clips" aria-labelledby="clip-heading" hidden>
+  <div class="clip-row">
+    <h2 id="clip-heading" tabindex="-1">我的書摘 <small data-clip-count></small></h2>
+    <button type="button" data-clip-export>全部存成文字檔</button>
+  </div>
+  <p>書摘只存在這個瀏覽器，換手機不會跟著過去。換機或清除網站資料前，記得先下載。</p>
+  <div class="clip-row">
+    <span role="status" data-clip-status></span>
+    <button type="button" data-clip-undo hidden>復原</button>
+  </div>
+  <ol data-clip-list></ol>
+</section>
+{% else %}
+<div class="book-clips clip-reader" data-clip-source="《{{ include.title | escape }}》{{ include.edition | escape }}・{{ page.label | escape }}" hidden>
+  <span class="reader-location" role="status" hidden>{{ include.edition | split: '（' | first }}・{{ page.label }}</span>
+  <div class="clip-row">
+    <label>收藏段落
+      <select aria-label="選一段原文加入書摘" data-clip-picker>
+        <option value="">點原文，或在這裡選一段</option>
+      </select>
+    </label>
+    <a href="{{ '/books/' | relative_url }}#book-clips" data-clip-link hidden>我的書摘 <span data-clip-count></span></a>
+  </div>
+  <div class="clip-tray" role="group" aria-label="收藏段落" hidden>
+    <div class="clip-row">
+      <span data-clip-preview aria-live="polite"></span>
+      <button type="button" data-clip-toggle></button>
+      <button type="button" data-clip-dismiss>關閉</button>
+    </div>
+    <div class="clip-row">
+      <span role="status" data-clip-status></span>
+      <a href="{{ '/books/' | relative_url }}#book-clips" data-clip-link hidden>我的書摘</a>
+    </div>
+  </div>
+</div>
+{% endif %}
+<script type="module" src="{{ '/assets/js/book-clips.js' | relative_url }}?v=2"></script>

@@ -334,6 +334,7 @@
     script.append(text('summary','','展開本頁文字稿'));
     item.entry.panels.forEach((panel,j)=>{
       const frame=text('figure','frame'),a=text('a','image'),img=document.createElement('img');
+      frame.dataset.pairId=panel.id;
       if(panel.width<400){frame.dataset.scale='inset';frame.style.setProperty('--native-width',panel.width+'px');}
       else if(panel.role==='detail')frame.dataset.scale='detail';
       else if(panel.width>=1200&&panel.width>panel.height)frame.dataset.scale='wide';
@@ -364,7 +365,12 @@
         syncControls();record();
         readingTools.openParallel();
       };
-      tools.append(feedback,compare,star,share);
+      const fullText=text('button','','讀全文');
+      fullText.type='button';
+      fullText.dataset.pairOpen='';
+      fullText.setAttribute('aria-controls','book-pair');
+      fullText.hidden=true;
+      tools.append(feedback,compare,fullText,star,share);
       const description=caption(line);
       description.append(tools);frame.append(description);
       page.append(frame);

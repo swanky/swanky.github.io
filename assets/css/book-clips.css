@@ -1,0 +1,120 @@
+/* Both readers have the same paper and ink palette, with separate theme switches. */
+.bk, .jpm {
+  --clip-gold: var(--bk-gold, var(--jpm-gold));
+  --clip-ink: var(--bk-paper, var(--jpm-paper));
+  --clip-muted: var(--bk-muted, var(--jpm-muted));
+  --clip-line: var(--bk-line, var(--jpm-line));
+  --clip-panel: var(--bk-panel, var(--jpm-panel));
+}
+.book-clips[hidden], .book-clips [hidden] { display: none !important; }
+.book-clips {
+  margin: 1.5rem auto;
+  padding-block: .65rem;
+  border-block: 1px solid var(--clip-line);
+  color: var(--clip-muted);
+  font: .875rem/1.65 var(--bk-sans, var(--jpm-sans));
+  scroll-margin-top: 8rem;
+}
+.book-clips .clip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .65rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.book-clips button, .book-clips select {
+  padding: .4rem .7rem;
+  color: var(--clip-gold);
+  background: var(--clip-panel);
+  border: 1px solid var(--clip-line);
+  border-radius: 10px;
+  min-height: 42px;
+  cursor: pointer;
+  font: inherit;
+}
+.book-clips button:not(:disabled):hover, .book-clips select:hover { border-color: currentColor; }
+.book-clips button:disabled { opacity: .6; cursor: default; }
+.book-clips :focus-visible { outline: 2px solid var(--clip-gold); outline-offset: 2px; }
+.clip-reader label { display: flex; align-items: center; gap: .65rem; max-width: 100%; white-space: nowrap; }
+.clip-reader select { width: 15rem; max-width: calc(100% - 5rem); min-width: 0; }
+.clip-reader a { display: inline-flex; align-items: center; min-height: 36px; }
+.clip-tray {
+  position: fixed;
+  z-index: 45;
+  inset-inline: 0;
+  bottom: max(.65rem, env(safe-area-inset-bottom));
+  width: min(40rem, 96vw);
+  margin-inline: auto;
+  padding: .65rem .85rem;
+  background: var(--clip-panel);
+  border-radius: 12px;
+  border: 1px solid var(--clip-gold);
+  box-shadow: 0 .5rem 2rem #0004;
+}
+.clip-tray .clip-row { flex-wrap: nowrap; }
+.clip-tray .clip-row + .clip-row { margin-top: .25rem; font-size: .82rem; }
+.clip-tray span { flex: 1; min-width: 0; }
+.clip-tray [data-clip-preview] { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--clip-ink); }
+.clip-tray [data-clip-toggle] { color: var(--bk-on-gold, var(--jpm-on-gold)); background: var(--clip-gold); }
+#chapter-body p[id^="p-"] { scroll-margin-top: 8rem; }
+.reader-location {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: .14rem .8rem;
+  background: var(--clip-panel);
+  border: 1px solid var(--clip-line);
+  border-radius: 0 0 .6rem .6rem;
+  color: var(--clip-gold);
+  font: .82rem/1.5 var(--bk-sans, var(--jpm-sans));
+  pointer-events: none;
+}
+#chapter-body p.clip-saved { box-shadow: -.48rem 0 0 -.39rem var(--clip-gold); }
+#chapter-body p.clip-active, #chapter-body p.clip-saved:target {
+  background-color: color-mix(in srgb, var(--clip-gold) 16%, transparent);
+}
+#book-clips { margin-block: 2rem; padding-block: 1.2rem; }
+#book-clips h2 { font: 700 1.35rem/1.5 var(--bk-serif); margin: 0; color: var(--clip-ink); }
+#book-clips h2 small { font: 400 .9rem/1.5 var(--bk-sans); color: var(--clip-muted); }
+#book-clips p { margin: .35rem 0; }
+#book-clips ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 60vh;
+  overflow: auto;
+}
+#book-clips li {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: .4rem .7rem;
+  align-items: center;
+  border-top: 1px solid var(--clip-line);
+  padding: .9rem .25rem;
+}
+#book-clips li a { display: block; padding-block: .5rem; text-decoration: underline; text-underline-offset: .25rem; }
+#book-clips details, #book-clips blockquote {
+  grid-column: 1 / -1;
+  font: 1.1rem/1.85 var(--bk-kai);
+  color: var(--clip-ink);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#book-clips summary { cursor: pointer; }
+#book-clips details[open] summary { font-size: 0; }
+#book-clips details[open] summary::after { content: '收起全文'; font: .88rem/2.6 var(--bk-sans); color: var(--clip-gold); }
+#book-clips blockquote { white-space: pre-wrap; }
+@media (max-width: 500px) {
+  .book-clips select { font-size: 1rem; }
+  .clip-reader label { flex: 1 0 100%; }
+  .clip-reader select { flex: 1; }
+  .clip-tray { padding: .45rem .65rem; }
+}
+@media print {
+  .clip-reader, #book-clips button { display: none; }
+  #book-clips ol { max-height: none; overflow: visible; }
+}
+
+.jpm-reader ::highlight(bk-quote) { color: var(--jpm-on-gold); background: var(--jpm-gold); }

@@ -1,0 +1,140 @@
+<article data-number="{{ num }}" data-series="full" class="episode">
+  <header class="lead">
+    <a class="kicker" href="{{ base | relative_url }}">紅樓夢漫畫　／　{{ episode.label }}</a>
+    <h1>{{ episode.title }}</h1>
+    <p class="couplet">{{ original.couplet }}</p>
+    <p class="hook">{{ episode.hook | escape }}</p>
+    <p class="edition-note">情節與對話依一百二十回本節寫。展開「看原句」，可並讀庚辰本。</p>
+    <div class="tools">
+      <a href="#scene-{{ episode.frames.first.id }}">往下讀 {{ episode.frames.size }} 格 ↓</a>
+      <button type="button" data-pair-open aria-controls="book-pair" aria-expanded="false" hidden>對照全回原文</button>
+      <button type="button" data-saved hidden>我的收藏</button>
+      <button type="button" data-send hidden>分享這回</button>
+    </div>
+  </header>
+  <div class="guide">
+    {% if page.chapter > 1 %}
+      <details class="recap">
+        <summary>前情提要</summary>
+        {% for part in episode.recap %}<p>{{ part | escape }}</p>{% endfor %}
+      </details>
+    {% endif %}
+    <details>
+      <summary>選場次</summary>
+      <nav class="scenes" aria-label="本回場次">
+        {% for frame in episode.frames %}
+          {% if frame.scene %}<a href="#scene-{{ frame.id }}"><small>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</small>{{ frame.scene | escape }}</a>{% endif %}
+        {% endfor %}
+      </nav>
+    </details>
+    <details id="glossary">
+      <summary>本回詞解</summary>
+      <dl>{% for word in episode.words %}<dt>{{ word[0] | escape }}</dt><dd>{{ word[1] | escape }}</dd>{% endfor %}</dl>
+    </details>
+  </div>
+  <div class="strip">
+    {% for frame in episode.frames %}
+      {%- assign frame_idx = forloop.index -%}
+      {%- capture frame_key %}{{ num }}-{{ frame.id }}{% endcapture -%}
+      {%- capture pic %}{{ art }}{{ frame_key }}.webp{% endcapture -%}
+      {% if frame.scene %}<h2 class="scene" id="scene-{{ frame.id }}">{{ frame.scene | escape }}</h2>{% endif %}
+      <figure class="panel" id="frame-{{ frame.id }}" data-pair-id="{{ frame.id }}">
+        <a class="art" href="{{ pic | relative_url }}" aria-label="單獨看第 {{ frame_idx }} 格，{{ frame.alt | escape }}">
+          <img src="{{ pic | relative_url }}" alt="{{ frame.alt | escape }}" width="{{ frame.width }}" height="{{ frame.height }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+        </a>
+        <figcaption>
+          <p><span class="folio">{{ frame_idx | prepend: '0' | slice: -2, 2 }}</span><span class="narration">{% include honglou-comic/lettering.html words=frame.line %}</span></p>
+          {% if frame.note %}
+            <details class="reading-note">
+              <summary>這格怎麼讀</summary>
+              <div>{{ frame.note | escape }}</div>
+            </details>
+          {% endif %}
+          <div class="under">
+            <details>
+              <summary>看原句</summary>
+              <div class="collate">
+              {% for edition in book.editions %}
+                {%- assign version = edition.label | split: '（' | first -%}
+                {%- if edition.id == book.primary_edition -%}
+                  {% assign initial = frame.main %}
+                  {% assign more = frame.mainMore %}
+                  {% assign url = original.url %}
+                {%- else -%}
+                  {% assign initial = frame.early %}
+                  {% assign more = frame.earlyMore %}
+                  {% capture url %}/honglou/text/{{ edition.id }}/{{ num }}/{% endcapture %}
+                {%- endif -%}
+                {% if initial %}
+                  <div>
+                    <h3>{{ version }}</h3>
+                    {% assign count = more | size %}
+                    {% for i in (0..count) %}
+                      {% if forloop.first %}
+                        {% assign ref = initial %}
+                      {% else %}
+                        {% assign ix = i | minus: 1 %}
+                        {% assign ref = more[ix] %}
+                      {% endif %}
+                      <blockquote>{{ ref[1] | escape }}</blockquote>
+                      <a href="{{ url | relative_url }}?series=full&amp;frame={{ frame.id }}&amp;quote={{ ref[1] | url_encode }}#p-{{ num }}-{{ ref[0] }}"{% if frame.note %} data-note="{{ frame.note | escape }}"{% endif %}>讀{{ version }}第 {{ ref[0] | plus: 0 }} 段 ↗</a>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              {% endfor %}
+              </div>
+            </details>
+            <div class="personal">
+              <button type="button" data-pair-open aria-controls="book-pair" aria-expanded="false" hidden>讀全文</button>
+              <button type="button" data-save aria-label="收藏第 {{ frame_idx }} 格" hidden>收藏</button>
+              <button type="button" data-send="{{ frame.id }}" aria-label="分享第 {{ frame_idx }} 格" hidden>分享這格</button>
+            </div>
+          </div>
+        </figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+  <div class="closing">
+    <p>《紅樓夢》{{ episode.label }}　完</p>
+    <button data-send hidden type="button">把這回傳給朋友</button>
+    <a href="{{ original.url | relative_url }}">讀這回原文 ↗</a>
+    {% if page.chapter == 1 %}
+      <details class="recap"><summary>第一回回顧</summary>{% for part in episode.recap %}<p>{{ part | escape }}</p>{% endfor %}</details>
+    {% endif %}
+  </div>
+  <nav class="turn" aria-label="上下回">
+    {% if page.chapter > 1 %}
+      {% assign prev = page.chapter | minus: 1 | prepend: '00' | slice: -3, 3 %}
+      <a rel="prev" href="{{ base | append: prev | append: '/' | relative_url }}">← 上一回</a>
+    {% endif %}
+    <a href="{{ base | relative_url }}#{{ num }}">全部回目</a>
+    {% if page.chapter < total %}
+      {% assign next = page.chapter | plus: 1 | prepend: '00' | slice: -3, 3 %}
+      <a rel="next" class="cta" href="{{ base | append: next | append: '/' | relative_url }}">下一回 →</a>
+    {% else %}
+      {% if originals[total] %}<a rel="next" class="cta" href="{{ originals[total].url | relative_url }}">接讀{{ originals[total].label }}原文 →</a>{% else %}<a class="cta" href="{{ base | relative_url }}">回漫畫目錄</a>{% endif %}
+    {% endif %}
+  </nav>
+</article>
+<dialog id="definition" aria-labelledby="term"><form method="dialog"><button>關閉 ×</button></form><h2 id="term"></h2><p></p></dialog>
+<dialog id="loupe" aria-label="逐格閱讀">
+  <form method="dialog"><button type="button" data-zoom aria-pressed="false">放大細看</button><button>關閉 ×</button></form>
+  <div class="detail"><img alt=""></div>
+  <nav aria-label="逐格閱讀"><button type="button" data-step="-1">← 上一格</button><span aria-live="polite"></span><button type="button" data-step="1">下一格 →</button></nav>
+  <p></p>
+</dialog>
+<dialog id="send" aria-labelledby="share-title">
+  <form method="dialog"><button>關閉 ×</button></form>
+  <h2 id="share-title">傳給朋友</h2>
+  <img hidden alt="">
+  <label for="note">想跟他說什麼？</label>
+  <textarea id="note" rows="4" maxlength="600"></textarea>
+  <label for="link"></label>
+  <input id="link" readonly>
+  <div class="actions">
+    <button type="button" class="cta" data-copy>複製這段話和連結</button>
+    <button type="button" data-native hidden>分享</button>
+  </div>
+  <textarea id="manual" readonly aria-label="手動複製分享內容" rows="5" hidden></textarea>
+  <p role="status"></p>
+</dialog>

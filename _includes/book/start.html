@@ -1,0 +1,20 @@
+    {%- comment -%}從哪讀起：books.yml 的 start_here 只記回數；文字取自 _data/book_guides 已審導讀的 brief，沒有導讀的回不列{%- endcomment -%}
+    {%- if book.start_here %}
+    {%- assign sh_guides = site.data.book_guides[book.id][book.primary_edition] -%}
+    <section class="bk-start" aria-labelledby="bk-start-h">
+      <h2 id="bk-start-h">第一次讀？從這幾回開始</h2>
+      <p class="bk-start-lead">不用從頭讀起。每回都是一段完整的故事，挑一個有興趣的點進去，回前有白話導讀。</p>
+      <ol class="bk-start-list">
+      {%- assign sh_list = book.start_here | split: ',' -%}
+      {%- for sh_n in sh_list %}
+        {%- assign n = sh_n | plus: 0 -%}
+        {%- assign sh_key = n | prepend: 'c' -%}
+        {%- assign sh_g = sh_guides[sh_key] -%}
+        {%- assign sh_c = all_chapters | where: 'edition_id', book.primary_edition | where: 'chapter', n | first -%}
+        {%- if sh_g and sh_c %}
+        <li><a href="{{ sh_c.url | relative_url }}"><span class="no">{{ sh_c.label }}</span><span class="ttl">{{ sh_c.couplet }}</span><span class="brief">{{ sh_g.brief }}</span></a></li>
+        {%- endif %}
+      {%- endfor %}
+      </ol>
+    </section>
+    {%- endif %}

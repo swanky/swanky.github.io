@@ -1,0 +1,22 @@
+{%- capture comic_path %}{{ book_url }}comic/{{ comic_number }}/{% endcapture -%}
+<nav class="bk-shell-narrow" aria-label="本回漫畫">
+  <a id="book-comic" href="{{ comic_path | relative_url }}" style="color:var(--bk-gold-bright)">看{{ comic_story.label }}漫畫 →</a>
+</nav>
+<script>
+  (() => {
+    const params = new URLSearchParams(location.search);
+    const key = params.get('frame');
+    if (!key || params.get('series') !== 'full') return;
+    const anchors = {
+      {% for panel in comic_story.frames %}
+        {% if edition.id == book.primary_edition %}{% assign source = panel.main %}{% assign extras = panel.mainMore %}{% else %}{% assign source = panel.early %}{% assign extras = panel.earlyMore %}{% endif %}
+        "{{ panel.id }}": [{% if source %}"#p-{{ comic_number }}-{{ source[0] }}",{% endif %}{% for ref in extras %}"#p-{{ comic_number }}-{{ ref[0] }}",{% endfor %}],
+      {% endfor %}
+    };
+    if (!Object.hasOwn(anchors, key) || !anchors[key].includes(location.hash)) return;
+    const back = document.getElementById('book-comic');
+    back.hash = 'frame-' + key;
+    back.textContent = '← 回漫畫這一格';
+    back.style.cssText = 'position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:16px;z-index:30;background:var(--bk-gold);color:var(--bk-on-gold);padding:12px 16px;border-radius:10px;font-weight:700;text-decoration:none;box-shadow:0 3px 16px #0003';
+  })();
+</script>

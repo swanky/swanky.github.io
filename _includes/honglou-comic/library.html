@@ -1,0 +1,61 @@
+<section class="jacket" aria-labelledby="title">
+  <img src="{{ cover | relative_url }}" alt="{{ front.alt | escape }}" width="{{ front.width }}" height="{{ front.height }}" fetchpriority="high">
+  <div class="jacket-copy">
+    <p class="kicker">第一回至{{ originals[last_index].label }}　／　彩色連環畫</p>
+    <h1 id="title">紅樓夢<span>漫畫</span></h1>
+    <p class="opening">黛玉到底念過書沒有？</p>
+    <p>同一晚，外祖母問過，寶玉又問。<br>黛玉怎麼給了兩個答案？</p>
+    <div class="actions">
+      <a class="cta" data-start href="{{ base | append: '001/' | relative_url }}">從第一回讀起 <span aria-hidden="true">→</span></a>
+      <a href="{{ base | append: '003/' | relative_url }}#frame-{{ front.id }}">看寶玉問黛玉</a>
+    </div>
+    <a data-restart href="{{ base | append: '001/' | relative_url }}" hidden>從第一回重讀</a>
+  </div>
+</section>
+<section class="shelf" id="contents" aria-labelledby="toc">
+  <div class="shelf-top">
+    <div>
+      {% assign frame_count = 0 %}
+      {% for item in site.data.honglou_full %}{% assign frame_count = frame_count | plus: item[1].frames.size %}{% endfor %}
+      <h2 id="toc">共 {{ total }} 回・{{ frame_count }} 格</h2>
+      <p>點開任一格看大圖，或展開整回原文，對讀一百二十回本與庚辰本。</p>
+    </div>
+    <div class="lookup" hidden>
+      <label for="find">找一回</label>
+      <input type="search" id="find" placeholder="回數、人物或情節" autocomplete="off">
+      <button type="button" data-clear hidden>清除</button>
+    </div>
+  </div>
+  <div class="ranges">
+    <nav aria-label="跳至回目">
+      {%- for n in (1..total) -%}
+        {% assign step = n | prepend: '00' | slice: -3, 3 %}
+        {% assign chapter_key = 'c' | append: step %}
+        <a href="#{{ step }}">{{ site.data.honglou_full[chapter_key].label }}</a>
+      {%- endfor -%}
+    </nav>
+    <label hidden><input type="checkbox" data-veil> 隱藏劇情</label>
+    <button type="button" data-saved hidden>我的收藏</button>
+  </div>
+  <p class="result" role="status"></p>
+  <ol class="index">
+    {% for chapter in originals limit: total %}
+      {%- assign serial = chapter.chapter | prepend: '00' | slice: -3, 3 -%}
+      {%- assign entry_key = serial | prepend: 'c' -%}
+      {%- assign entry = site.data.honglou_full[entry_key] -%}
+      {%- assign image = entry.frames.first -%}
+      {%- capture thumb %}{{ art }}{{ serial }}-{{ image.id }}.webp{% endcapture -%}
+      <li id="{{ serial }}" data-search="{{ chapter.couplet | escape }} {{ entry.hook | escape }}{% for frame in entry.frames %} {{ frame.scene | escape }} {{ frame.line | escape }} {{ frame.note | escape }}{% endfor %}">
+        <a href="{{ base | append: serial | append: '/' | relative_url }}">
+          <img src="{{ thumb | relative_url }}" alt="" width="{{ image.width }}" height="{{ image.height }}" loading="lazy">
+          <div>
+            <small>{{ entry.label }}・{{ entry.frames.size }} 格<b hidden>上次讀到</b></small>
+            <h3>{{ entry.title }}</h3>
+            <p>{{ chapter.couplet }}</p>
+          </div>
+        </a>
+      </li>
+    {% endfor %}
+  </ol>
+  {% if originals[total] %}<p class="continue"><a href="{{ originals[total].url | relative_url }}">接讀{{ originals[total].label }}原文 →</a></p>{% endif %}
+</section>

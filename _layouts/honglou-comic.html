@@ -1,0 +1,67 @@
+{%- assign book = site.data.books | where: 'id', 'honglou' | first -%}
+{%- assign total = site.data.honglou_full.size -%}
+{%- assign last_index = total | minus: 1 -%}
+{%- assign base = '/honglou/comic/' -%}
+{%- assign art = '/assets/img/books/honglou/full/' -%}
+{%- assign originals = site.books | where: 'book_id', book.id | where: 'edition_id', book.primary_edition | sort: 'chapter' -%}
+{%- assign title = page.title -%}
+{%- assign desc = page.description -%}
+{%- assign front = site.data.honglou_full.c003.frames | where: 'id', '49' | first -%}
+{%- assign cover = art | append: '003-49.webp' -%}
+{%- if page.chapter -%}
+  {%- assign idx = page.chapter | minus: 1 -%}
+  {%- assign original = originals[idx] -%}
+  {%- assign num = page.chapter | prepend: '00' | slice: -3, 3 -%}
+  {%- assign key = num | prepend: 'c' -%}
+  {%- assign episode = site.data.honglou_full[key] -%}
+  {%- capture title %}紅樓夢漫畫・{{ episode.label }}｜{{ episode.title }}{% endcapture -%}
+  {%- assign desc = page.description | default: episode.hook -%}
+  {%- assign front = episode.frames.first -%}
+  {%- capture cover %}{{ art }}{{ num }}-{{ episode.frames.first.id }}.webp{% endcapture -%}
+{%- endif -%}
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  {% include book/head.html page_title=title description=desc og_image=cover og_image_alt=front.alt og_image_width=front.width og_image_height=front.height %}
+  <link rel="stylesheet" href="{{ '/assets/css/honglou-comic.css' | relative_url }}?v=2">
+  {% if episode %}<link rel="stylesheet" href="{{ '/assets/css/book-parallel.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
+  <script defer src="{{ '/assets/js/honglou-comic.js' | relative_url }}?v=2"></script>
+</head>
+<body class="scrollbook">
+  <a class="skip" href="#story">跳到正文</a>
+  <header class="mast">
+    <nav aria-label="作品導覽">
+      <a class="wordmark" href="{{ '/honglou/' | relative_url }}"><span>紅</span>紅樓夢</a>
+      <a href="{{ base | relative_url }}#{{ num | default: 'contents' }}">{% if episode %}全部回目{% else %}選回{% endif %}</a>
+      <a href="{{ '/honglou/characters/' | relative_url }}">人物</a>
+      <a href="{% if episode %}{{ original.url | relative_url }}{% else %}{{ '/honglou/text/' | relative_url }}{% endif %}">{% if episode %}本回{% endif %}原文</a>
+      <a href="{{ '/' | relative_url }}">回主站</a>
+    </nav>
+    {% if episode %}<div class="progress" aria-hidden="true"></div>{% endif %}
+  </header>
+  <main id="story">
+    {% if episode %}
+      {% include honglou-comic/reader.html %}
+    {% else %}
+      {% include honglou-comic/library.html %}
+    {% endif %}
+  </main>
+  <dialog id="saved" aria-labelledby="saved-title" data-total="{{ total }}" data-base="{{ base | relative_url }}" data-art="{{ art | relative_url }}">
+    <form method="dialog"><button>關閉 ×</button></form>
+    <h2 id="saved-title">我的收藏</h2>
+    <p>收藏和續讀位置只存在這個瀏覽器。清除網站資料後會一併刪除。</p>
+    <ol></ol>
+  </dialog>
+  <div class="notice" role="status" hidden></div>
+  <footer>
+    <p>《紅樓夢》・{{ book.era }}　{{ book.author }}</p>
+    <p>漫畫依本站一百二十回本節寫，對話有白話改寫。每格可對讀庚辰本。畫格旁的讀解由編者撰寫，與原書批語分開。</p>
+    <nav aria-label="延伸閱讀">
+      <a href="{{ '/honglou/#editions' | relative_url }}">版本與來源</a>
+      <a href="{{ '/books/' | relative_url }}">古典小說書房</a>
+      <a href="{{ '/' | relative_url }}">史旺基工作室</a>
+    </nav>
+  </footer>
+  {% if episode %}{% include book/parallel.html book=book comic=true number=page.chapter %}{% endif %}
+</body>
+</html>

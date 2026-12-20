@@ -27,13 +27,30 @@
     return max > 0 ? Math.min(1, window.scrollY / max) : 0;
   }
 
+  // 以閱讀列下方第一個可見段落定位，改字級或開關批語之後仍能回到原句附近。
+  var paragraphs = reader ? reader.querySelectorAll('p[id^="p-"]') : [];
+  function paragraphMark() {
+    var low = 0, high = paragraphs.length;
+    while (low < high) {
+      var mid = Math.floor((low + high) / 2);
+      if (paragraphs[mid].getBoundingClientRect().bottom < 132) low = mid + 1;
+      else high = mid;
+    }
+    // 遇到段落間的批語，記住對應的上一段。回來時即使收起批語仍有落點。
+    if (low && (!paragraphs[low] || paragraphs[low].getBoundingClientRect().top > 150)) low--;
+    if (!paragraphs[low]) return null;
+    var rect = paragraphs[low].getBoundingClientRect();
+    if (rect.top > 150 || !rect.height || rect.bottom < 0 && low === paragraphs.length - 1) return null;
+    return { id: paragraphs[low].id, fraction: Math.min(1, Math.max(0, (132 - rect.top) / rect.height)) };
+  }
   function savePos() {
     var head = document.querySelector('.bk-reader-head');
-    if (!head || !reader) return;
+    if (!head || !reader || reader.hasAttribute('data-peek')) return;
     var h1 = head.querySelector('h1');
     var pct = currentPct();
     store(POS_KEY, {
       url: location.pathname,
+      paragraph: paragraphMark(),
       label: (reader.dataset.edition ? reader.dataset.edition + '・' : '') +
         (h1 ? h1.childNodes[0].textContent.trim() : ''),
       pct: Math.round(pct * 1000) / 1000,
@@ -48,29 +65,6 @@
   }
 
   if (reader) {
-    // 先用穩定的段號，再在該段內逐字定位。選取範圍與標記都不改寫底本。
-    var quote = new URLSearchParams(location.search).get('quote');
-    if (quote && quote.length <= 160) window.addEventListener('load', function () {
-      var p = document.getElementById(location.hash.slice(1));
-      if (!p || !reader.contains(p) || !p.matches('p[id^="p-"]')) return;
-      var walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
-      var node;
-      while ((node = walker.nextNode())) {
-        var start = node.data.indexOf(quote);
-        if (start === -1) continue;
-        var range = new Range();
-        range.setStart(node, start);
-        range.setEnd(node, start + quote.length);
-        if (window.CSS && CSS.highlights && window.Highlight) {
-          CSS.highlights.set('bk-quote', new Highlight(range));
-        }
-        requestAnimationFrame(function () {
-          var top = range.getBoundingClientRect().top;
-          window.scrollBy({ top: top - Math.max(132, window.innerHeight * .3), behavior: 'instant' });
-        });
-        break;
-      }
-    });
     var prevPos = load(POS_KEY); // 先取舊值，savePos 會覆寫
     window.addEventListener('scroll', function () {
       if (posTimer) clearTimeout(posTimer);
@@ -85,7 +79,15 @@
     if (location.hash === '#continue' && prevPos && prevPos.url === location.pathname && prevPos.pct > 0.02) {
       window.addEventListener('load', function () {
         setTimeout(function () {
-          window.scrollTo({ top: prevPos.pct * (root.scrollHeight - window.innerHeight), behavior: 'instant' });
+          var mark = prevPos.paragraph;
+          var p = mark && document.getElementById(mark.id);
+          if (p && reader.contains(p) && p.matches('p[id^="p-"]') && Number.isFinite(mark.fraction) && mark.fraction >= 0 && mark.fraction <= 1) {
+            var rect = p.getBoundingClientRect();
+            window.scrollBy({ top: rect.top + mark.fraction * rect.height - 132, behavior: 'instant' });
+          } else {
+            window.scrollTo({ top: prevPos.pct * (root.scrollHeight - window.innerHeight), behavior: 'instant' });
+          }
+          reader.dispatchEvent(new Event('book-resumed'));
           savePos();
         }, 60);
       });
@@ -204,7 +206,7 @@
     document.addEventListener('keydown', function (e) {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
       var t = e.target;
-      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      if (t && (t.matches('input,select,textarea') || t.isContentEditable)) return;
       var url = e.key === 'ArrowLeft' ? nav.dataset.prev : (e.key === 'ArrowRight' ? nav.dataset.next : '');
       if (url) window.location.href = url;
     });

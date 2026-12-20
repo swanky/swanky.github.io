@@ -29,6 +29,8 @@ permalink: /jinpingmei/
   <link href="{{ '/assets/css/_reading-tokens.css' | relative_url }}?v=20260901-1" rel="stylesheet">
   <link href="{{ '/assets/css/jinpingmei.css' | relative_url }}?v=20261009-1" rel="stylesheet">
   <link href="{{ '/assets/css/jinpingmei-hub.css' | relative_url }}?v=20261213-1" rel="stylesheet">
+  <link href="{{ '/assets/css/book-salon.css' | relative_url }}?v=20261219-2" rel="stylesheet">
+  <script src="{{ '/assets/js/book-salon.js' | relative_url }}?v=20261219-2" defer></script>
   {% include jinpingmei/gtag.html %}
   {%- comment -%}基本結構化資料（issue swanky/rwa#22 P3a）：本頁 layout: null，不經 home／page layout 的共用 JSON-LD。作者只寫「史旺基」，不放雇主。{%- endcomment -%}
   <script type="application/ld+json">
@@ -57,7 +59,8 @@ permalink: /jinpingmei/
       <a href="{{ '/jinpingmei/comic/' | relative_url }}">漫畫</a>
       <a href="{{ '/jinpingmei/text/' | relative_url }}">原文書房</a>
       <a href="{{ '/jinpingmei/characters/' | relative_url }}">角色<span class="hide-m">研究館</span></a>
-      <a class="hide-m" href="{{ '/books/search/' | relative_url }}">找原文</a>
+      <a class="hide-m" href="#lookup">找情節</a>
+      <a class="hide-m" href="{{ '/books/' | relative_url }}">古典小說書房</a>
       <a class="hide-m" href="{{ '/jinpingmei/studio/' | relative_url }}">影像工作室</a>
       <a href="{{ '/' | relative_url }}">回主站</a>
     </nav>
@@ -189,6 +192,21 @@ permalink: /jinpingmei/
       </div>
       <p class="mu-hint reveal jpm-shell" aria-hidden="true">◂ 按住拖曳，展開長卷</p>
 
+      {%- assign work = site.data.books | where: 'id', 'jinpingmei' | first -%}
+      <div class="jpm-shell">
+        {% include book/scenes.html work=work %}
+        {% assign primary = work.editions.first %}
+        {% assign secondary = work.editions.last %}
+        {% assign full = chs %}
+        {% assign second_chapters = site.jinpingmei | where: "edition", secondary.id %}
+        {% assign chars = site.data.jinpingmei_characters.characters %}
+        {% assign portraits_url = '/jinpingmei/characters/' %}
+        {% assign index_key = work.id | append: '-' | append: primary.id %}
+        {% assign anchors = site.data.book_anchors[index_key] %}
+        {% assign examples = '西門慶,王婆,景陽岡打虎,第五十九回' %}
+        {% include book/finder.html %}
+        <script type="module" src="{{ '/assets/js/classic-home.js' | relative_url }}?v=20261219-2"></script>
+      </div>
       <div class="editions jpm-shell">
         <a class="edition reveal" href="{{ '/jinpingmei/text/' | relative_url }}">
           <span class="ed-book" aria-hidden="true"><i class="ed-stitch"></i><span class="ed-label">金瓶梅詞話</span></span>

@@ -1,0 +1,9 @@
+<nav class="hl-shelf" aria-label="書房其他作品">
+  <a href="{{ '/books/' | relative_url }}">全部作品</a>
+  {%- for other in site.data.books %}
+    {%- if other.id != book.id and other.status == 'published' %}
+      {%- assign path = other.id | prepend: '/' | append: '/' -%}
+      <a href="{{ other.flagship_url | default: path | relative_url }}">{{ other.title }}</a>
+    {%- endif %}
+  {%- endfor %}
+</nav>

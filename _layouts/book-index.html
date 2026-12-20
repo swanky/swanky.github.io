@@ -54,6 +54,7 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="{{ '/assets/css/book-jump.css' | relative_url }}?v=20261219-1">
 </head>
 <body class="bk" data-book="{{ book.id }}">
   <a class="bk-skip" href="#chapter-list">跳到回目列表</a>
@@ -87,10 +88,12 @@
 
     <p class="bk-resume" data-resume hidden>接著上次讀：<a href="#"><b data-resume-label></b> ▶</a></p>
 
+    {% assign jump_key = book.id | append: '-' | append: edition.id %}
+    {% include book/jump.html scope=jump_key %}
     <ol id="chapter-list" class="bk-chapter-list">
       {%- for c in toc %}
       {%- if c.edition_id != edition.id %}
-      <li><a href="{{ c.url | relative_url }}"><span class="no">{{ c.label }}</span><span class="ttl">此版本缺這一回，改讀{{ primary.label }} →</span></a></li>
+      <li><a data-missing href="{{ c.url | relative_url }}"><span class="no">{{ c.label }}</span><span class="ttl">此版缺回，改讀{{ primary.label }} →</span></a></li>
       {%- continue %}
       {%- endif %}
       {%- comment -%}對句為空時不可退回 label——否則同一行印兩次回數（正式站曾出現）{%- endcomment -%}
@@ -117,6 +120,6 @@
   </main>
 
   {%- include book/footer.html -%}
-  <script src="{{ '/assets/js/book-reader.js' | relative_url }}?v=20261218-2" defer></script>
+  <script src="{{ '/assets/js/book-reader.js' | relative_url }}?v=20261219-2" defer></script>
 </body>
 </html>

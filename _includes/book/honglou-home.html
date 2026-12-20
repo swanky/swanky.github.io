@@ -38,7 +38,9 @@
     <p>寶玉說{{ readings.first.lines.last.quote }}<br>賈母聽到這一句。你比她多讀到一句。</p>
     <div class="hl-open">
       <a href="#first-meeting">把兩句放在一起讀 <span aria-hidden="true">↓</span></a>
+      <a href="{{ '/honglou/comic/' | relative_url }}">看第一至第五回漫畫</a>
       <a href="{{ full.first.url | relative_url }}">從第一回讀起</a>
+      <a href="#scenes">再讀三組對照</a>
     </div>
   </div>
 </section>
@@ -80,10 +82,12 @@
   {%- endfor %}
 </section>
 
+{% include book/scenes.html work=book %}
+
 <section id="lookup" class="hl-section" aria-labelledby="lookup-title">
   <div class="hl-heading">
     <h2 id="lookup-title">想讀哪一段？</h2>
-    <a id="full-search" href="{{ '/books/search/' | relative_url }}?in=honglou-wikisource-120">找原文全文 ↗</a>
+    <a id="full-search" href="{{ '/books/search/' | relative_url }}?in=honglou-wikisource-120">查一百二十回本全文 →</a>
   </div>
   <div id="finder" hidden>
     <label class="hl-find" for="query">回數、回目、人物或情節</label>
@@ -134,22 +138,14 @@
     <p>{{ book.lineage }}</p>
     <p>兩版合計 {{ all_chapters.size }} 篇。本站保留來源的用字，另列批語與導讀。每篇原文附有校驗碼，可用來檢查收錄後的文字是否變動。</p>
     {%- for ed in book.editions %}
-    <h3>{{ ed.label }}</h3>
+    <h3 id="edition-{{ ed.id }}" tabindex="-1">{{ ed.label }}</h3>
     <p>{{ ed.note }}。</p>
     <p class="hl-source"><a href="{{ ed.source_page }}">維基文庫原文 ↗</a>　{{ ed.license }}</p>
     {%- endfor %}
   </details>
 </section>
 
-<nav class="hl-shelf" aria-label="書房其他作品">
-  <a href="{{ '/books/' | relative_url }}">全部作品</a>
-  {%- for other in site.data.books %}
-    {%- if other.id != book.id and other.status == 'published' %}
-      {%- assign path = other.id | prepend: '/' | append: '/' -%}
-      <a href="{{ other.flagship_url | default: path | relative_url }}">{{ other.title }}</a>
-    {%- endif %}
-  {%- endfor %}
-</nav>
+{% include book/shelf.html %}
 <p role="status" class="hl-notice" id="notice"></p>
 <dialog id="share-box" aria-label="手動複製">
   <form method="dialog"><label>複製這段話和連結<textarea readonly rows="5"></textarea></label><button>關閉</button></form>
@@ -160,7 +156,7 @@
   [{{ person.name | jsonify }},{{ person.aliases | jsonify }},{{ portraits_url | append: '#' | append: person.slug | relative_url | jsonify }}]{% unless forloop.last %},{% endunless %}
   {%- endfor -%}
 ]</script>
-<script id="chapters" type="application/json">[
+<script id="chapters" data-primary="{{ primary.label | split: '（' | first }}" data-secondary="{{ annotated.label | split: '（' | first }}" data-limit="{{ early.last.chapter }}" data-missing="{{ missing.chapter }}" type="application/json">[
   {%- for c in full -%}
     {%- assign alt = early | where: 'chapter', c.chapter | first -%}
     {%- assign key = c.chapter | prepend: 'c' -%}

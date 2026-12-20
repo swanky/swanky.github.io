@@ -1,0 +1,25 @@
+{%- assign rw_id = page.book_id | default: page.collection -%}
+{%- assign rw_edition = page.edition_id | default: page.edition -%}
+{%- assign rw_key = page.chapter | prepend: 'c' -%}
+{%- assign rw_question = site.data.book_questions[rw_id][rw_key] -%}
+{%- assign rw_serial = page.chapter | prepend: '00' | slice: -3, 3 -%}
+<section class="reading-entry" aria-label="開始閱讀">
+  {% if rw_question %}
+  <p class="reading-question">{{ rw_question.question | escape }}</p>
+  <details>
+    <summary>給我一點提示</summary>
+    <p>{{ rw_question.hint | escape }}</p>
+    {% for clue in rw_question.clues %}
+      {% if clue[rw_edition] %}
+        <a href="#p-{{ rw_serial }}-{{ clue[rw_edition] | prepend: '000' | slice: -4, 4 }}">{{ clue.label | escape }} ↓</a>
+      {% endif %}
+    {% endfor %}
+  </details>
+  {% endif %}
+  <div class="reading-actions">
+    <a href="#chapter-body">從頭讀原文 ↓</a>
+    {% if comic_story.frames or comic %}
+      <button type="button" data-pair-open aria-controls="book-pair" aria-expanded="false" hidden>對照全回漫畫</button>
+    {% endif %}
+  </div>
+</section>

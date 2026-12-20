@@ -1,0 +1,40 @@
+<section id="lookup" class="hl-section" aria-labelledby="lookup-title">
+  <div class="hl-heading">
+    <h2 id="lookup-title">想讀哪一段？</h2>
+    <a id="full-search" href="{{ '/books/search/' | relative_url }}?in={{ index_key }}">查{% if secondary %}{{ primary.label | split: '（' | first }}{% else %}這本書的{% endif %}全文 →</a>
+  </div>
+  <div id="finder" hidden>
+    <label class="hl-find" for="query">回數、回目、人物或情節</label>
+    <input type="search" id="query" placeholder="例如「{{ examples | split: ',' | first }}」" aria-describedby="scope" autocomplete="off" maxlength="80">
+    <div class="hl-samples">
+      {% assign prompts = examples | split: ',' %}
+      {% for prompt in prompts %}<button type="button">{{ prompt }}</button>{% endfor %}
+    </div>
+    <p class="hl-source" id="scope">情節標題由 AI 整理，點標題可讀{{ primary.label | split: '（' | first }}的原段。想找人物說過的話，請查全文。</p>
+    <p id="feedback" role="status"></p>
+    <ol id="matches"></ol>
+    <button type="button" id="more" hidden>顯示更多</button>
+  </div>
+  {% unless secondary %}
+  <nav class="sc-cast" aria-label="從人物找情節">
+    {% for person in chars %}<a href="{{ portraits_url | relative_url }}#{{ person.slug }}" data-character="{{ person.name }}">{{ person.name }}</a>{% endfor %}
+  </nav>
+  <a href="{{ portraits_url | relative_url }}">看全部人物、別名與定妝照 →</a>
+  {% endunless %}
+</section>
+<script id="people" type="application/json">[
+  {%- for person in chars -%}
+  [{{ person.name | jsonify }},{{ person.aliases | jsonify | default: '[]' }},{% if secondary %}{{ portraits_url | append: person.slug | append: '/' | relative_url | jsonify }}{% else %}{{ portraits_url | append: '#' | append: person.slug | relative_url | jsonify }}{% endif %}]{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+]</script>
+<script id="chapters" type="application/json" data-primary="{{ primary.label | split: '（' | first }}" {% if secondary %}data-secondary="{{ secondary.label | split: '（' | first }}" data-actors="人物側寫"{% endif %}>[
+  {%- for c in full -%}
+    {%- assign key = c.chapter | prepend: 'c' -%}
+    {%- assign parallel = nil -%}
+    {%- if secondary -%}{%- assign parallel = second_chapters | where: 'chapter', c.chapter | first -%}{%- endif -%}
+    [{{ c.chapter }},{{ c.label | jsonify }},{{ c.couplet | jsonify }},{{ c.url | relative_url | jsonify }},{% if parallel %}{{ parallel.url | relative_url | jsonify }}{% else %}null{% endif %},[
+    {%- for anchor in anchors[key] -%}
+      [{{ anchor.p }},{{ anchor.t | jsonify }}]{% unless forloop.last %},{% endunless %}
+    {%- endfor %}]{% if parallel and parallel.couplet != c.couplet %},{{ parallel.couplet | jsonify }}{% endif %}]{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+]</script>

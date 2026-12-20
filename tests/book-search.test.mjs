@@ -18,7 +18,7 @@ import {
   BOOKS_YML, INDEX_FILE, buildAll, editionSources, extractChapter, fileFor, normalizeText, readNormalized, serialize,
 } from '../tools/build_search_index.mjs';
 import {
-  ALL_EDITIONS, MAX_RESULTS, chapterUrl, editionName, findRanges, highlightHtml, matchesAll,
+  ALL_EDITIONS, MAX_RESULTS, init, chapterUrl, editionName, findRanges, highlightHtml, matchesAll,
   normalizeQuery, paragraphAnchor, parseTerms, resultBlockHtml, searchEdition, searchToc, snippet, withRoot,
 } from '../assets/js/book-search.js';
 
@@ -348,6 +348,48 @@ test('resultBlockHtml：命中的原文可點、指向段落深連結', () => {
   // baseurl 不空時連結要跟著長出前綴
   const withBase = resultBlockHtml(meta, searchEdition(data, terms), [], terms, '/base/', true);
   assert.ok(withBase.includes('href="/base/jinpingmei/text/001/#p-001-0017"'), `baseurl 沒接上：${withBase}`);
+});
+
+
+test('全文搜尋保留五部一起找的範圍，並分清查無結果與載入失敗', async t => {
+  const first = index.editions[0];
+  const data = new Map([['/assets/search/index.json', index]]);
+  for (const meta of index.editions) data.set(meta.file, onDisk.get(meta.book + '-' + meta.edition));
+  t.mock.method(globalThis, 'fetch', async file => ({ ok: data.has(file), json: () => data.get(file) }));
+
+  async function search(key, term) {
+    const form = {
+      getAttribute() { return null; },
+      addEventListener() {},
+      querySelector() { return { value: key }; },
+    };
+    const results = { parentElement: {}, childElementCount: 0, setAttribute() {},
+      insertAdjacentHTML() { this.childElementCount++; } };
+    const status = {};
+    const nodes = { '[data-search-form]': form, '[data-search-input]': {},
+      '[data-search-status]': status, '[data-search-results]': results };
+    let url;
+    const history = { replaceState(_, title, href) { url = new URLSearchParams(href); } };
+    init({ querySelector: sel => nodes[sel], defaultView: { history, location: { search: '?q=' + term } } });
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(url.get('in'), key);
+    assert.equal(url.get('q'), term);
+    return [status.textContent, results.parentElement.hidden];
+  }
+  const [msg, hidden] = await search(ALL_EDITIONS, '既生瑜');
+  assert.match(msg, /五部書合計找到 [1-9]/);
+  assert.equal(hidden, false);
+  const [toc, tocHidden] = await search(ALL_EDITIONS, '第六十七回');
+  assert.match(toc, /5 筆回目對得上/);
+  assert.equal(tocHidden, false);
+  const key = first.book + '-' + first.edition;
+  const [none, empty] = await search(key, '量子電腦');
+  assert.match(none, /目前選的範圍裡沒有這些字/);
+  assert.equal(empty, true);
+  data.delete(first.file);
+  const [error, failed] = await search(key, '潘金蓮');
+  assert.match(error, /原文載入失敗/);
+  assert.equal(failed, true);
 });
 
 // ── 5. 頁面接線與站台脈絡地圖 ────────────────────────────────────

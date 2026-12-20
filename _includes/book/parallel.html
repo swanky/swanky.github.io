@@ -1,0 +1,34 @@
+{%- comment -%}兩個入口共用同一份對照欄，沒有漫畫的篇章不載入漫畫資源。{%- endcomment -%}
+{%- if include.comic or comic_story.frames or comic -%}
+  {%- assign pair_book = include.book | default: book | default: clip_book -%}
+  {%- assign pair_number = include.number | default: page.chapter -%}
+  {%- assign pair_edition = page.edition_id | default: page.edition | default: pair_book.primary_edition -%}
+  {%- assign pair_source = pair_book.id | append: '_full' -%}
+  {%- capture pair_available %}{% for story in site.data[pair_source] %}{{ story[1].number | prepend: '00' | slice: -3, 3 }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture -%}
+  {%- capture pair_label -%}{% if include.comic %}全回原文{% else %}全回漫畫{% endif %}{%- endcapture -%}
+  <aside id="book-pair" hidden aria-label="{{ pair_label }}" data-side="{% if include.comic %}comic{% else %}text{% endif %}"
+    data-work="{{ pair_book.id }}" data-number="{{ pair_number | prepend: '00' | slice: -3, 3 }}" data-version="{{ pair_edition }}" data-available="{{ pair_available }}">
+    <div class="pair-rail">
+      <strong>{{ pair_label }}</strong>
+      <button type="button" data-pair-follow aria-pressed="true" title="手動翻閱對照欄會暫停跟隨">跟隨閱讀</button>
+      <button type="button" data-pair-close>收起</button>
+    </div>
+    <div class="pair-tabs" role="group" aria-label="{% if include.comic %}切換原文版本{% else %}選擇漫畫範圍{% endif %}">
+      {% if include.comic %}
+        {% for ed in pair_book.editions %}
+          {% capture pair_base %}/{{ pair_book.id }}/text/{% unless ed.id == pair_book.primary_edition %}{{ ed.id }}/{% endunless %}{% endcapture %}
+          <button type="button" data-pair-ed="{{ ed.id }}" data-base="{{ pair_base | relative_url }}"
+            data-missing="{{ ed.missing_chapters | join: ',' }}" data-last="{{ ed.chapter_count }}">{{ ed.label | split: '（' | first | escape }}</button>
+        {% endfor %}
+      {% else %}
+        <button type="button" data-pair-scope="all" aria-pressed="true">全回</button>
+        <button type="button" data-pair-scope="paragraph" aria-pressed="false">本段</button>
+      {% endif %}
+      <button type="button" data-pair-top>回開頭 ↑</button>
+    </div>
+    <div class="pair-status" role="status"></div>
+    <div class="pair-body" tabindex="0" aria-label="{{ pair_label }}，可上下捲動"></div>
+  </aside>
+  <script defer src="{{ '/assets/js/book-comic-data.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  <script defer src="{{ '/assets/js/book-parallel.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{%- endif -%}
