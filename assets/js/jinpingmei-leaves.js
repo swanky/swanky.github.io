@@ -62,11 +62,23 @@ function uniqueChoices(id){
   return {choices,shared};
 }
 function crossReferences(p,shared){
-  const nav=make('div');
+  const multi=shared.length>1;
+  const nav=make(multi?'details':'div');
   nav.className='jpm-shared-art';
   nav.dataset.passage=p.id;
+  const summary=multi&&make('summary','回看前文配圖（'+shared.length+' 張）');
+  if(summary)nav.append(summary);
   for(const owner of shared){
-    const jump=make('button','看第 '+Number(owner.id.slice(-4))+' 段的圖 ↑');
+    const paragraph='第 '+Number(owner.id.slice(-4))+' 段';
+    const jump=make('button');
+    const label=multi?make('span'):jump;
+    if(multi)jump.append(label,make('span',owner.alt));
+    owner.update.push(position=>{
+      jump.disabled=!position;
+      label.textContent=!position?paragraph+'的圖未載入'
+        :multi?paragraph+'・圖 '+position:'看'+paragraph+'的圖 ↑';
+    });
+    owner.refresh();
     jump.type='button';
     jump.dataset.figure=owner.frame;
     jump.onclick=()=>{
@@ -74,14 +86,17 @@ function crossReferences(p,shared){
         jump.textContent='圖片暫時無法載入';
         return;
       }
-      {
-        const back=make('button','回到第 '+Number(p.id.slice(-4))+' 段 ↓');
-        back.type='button';
-        back.dataset.backToText='';
-        back.onclick=()=>{jump.focus({preventScroll:true});p.scrollIntoView({block:'start',behavior:'instant'});back.remove()};
-        owner.caption.querySelector?.('[data-back-to-text]')?.remove();
-        owner.caption.append(back);
-      }
+      if(multi)nav.open=false;
+      const back=make('button','回到第 '+Number(p.id.slice(-4))+' 段 ↓');
+      back.type='button';
+      back.dataset.backToText='';
+      back.onclick=()=>{
+        (summary||jump).focus({preventScroll:true});
+        p.scrollIntoView({block:'start',behavior:'instant'});
+        back.remove();
+      };
+      owner.caption.querySelector?.('[data-back-to-text]')?.remove();
+      owner.caption.append(back);
     };
     nav.append(jump);
   }
@@ -128,7 +143,10 @@ function addArt(p){
   let at=requested>=0 ? requested : special ? choices.length-1 : Math.max(0,preferred);
   function draw(){
     img.onerror=()=>{
-      choices.splice(at,1);
+      const [failed]=choices.splice(at,1);
+      // Keep every backlink in sync with 換圖 when a failed image drops out.
+      failed.owner?.refresh();
+      for(const item of choices)item.owner?.refresh();
       if(!choices.length){figure.remove();return}
       at%=choices.length;
       draw();
@@ -161,6 +179,12 @@ function addArt(p){
   figure.append(expand,caption);
   for(const item of choices){
     if(!item.owner)continue;
+    item.owner.update=[];
+    item.owner.refresh=()=>{
+      const position=choices.indexOf(item)+1;
+      for(const update of item.owner.update)update(position);
+    };
+    item.owner.alt=item.frame.alt;
     item.owner.caption=caption;
     item.owner.show=()=>{
       const index=choices.indexOf(item);

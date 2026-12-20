@@ -131,8 +131,8 @@ test('圖文逐段讀整回只放同一張圖一次，換圖不重複，其他�
   for (let i = 1; i <= 100; i++) {
     runInNewContext(read('assets/jinpingmei-comic/ch' + i + '/book.js'), {window:catalog});
   }
-  const element = () => ({
-    children:[], dataset:{}, style:{}, classList:{toggle(){}}, isConnected:true,
+  const element = tag => ({
+    tag, children:[], dataset:{}, style:{}, classList:{toggle(){}}, isConnected:true,
     setAttribute(){}, addEventListener(){}, remove(){}, focus(){}, scrollIntoView(){},
     append(...nodes){this.children.push(...nodes)},
     before(node){this.children.push(node)}
@@ -161,7 +161,22 @@ test('圖文逐段讀整回只放同一張圖一次，換圖不重複，其他�
     const shown = new Set(), links = new Set();
     for (const p of entries) for (const node of p.children) {
       if (node.className === 'jpm-shared-art') {
-        for (const b of node.children) {
+        const buttons = node.children.filter(b => b.tag === 'button');
+        assert.ok(buttons.length);
+        if (buttons.length > 1) {
+          assert.equal(node.tag, 'details');
+          assert.equal(node.children[0].tag, 'summary');
+          assert.equal(node.children[0].textContent, '回看前文配圖（' + buttons.length + ' 張）');
+          const labels = new Set();
+          for (const b of buttons) {
+            const [where, description] = b.children;
+            assert.match(where.textContent, /^第 \d+ 段・圖 \d+$/);
+            assert.ok(description.textContent?.trim());
+            labels.add(where.textContent);
+          }
+          assert.equal(labels.size,buttons.length);
+        } else assert.equal(node.tag, 'div');
+        for (const b of buttons) {
           links.add(p.id + '/' + b.dataset.figure);
           b.onclick();
         }
@@ -179,5 +194,20 @@ test('圖文逐段讀整回只放同一張圖一次，換圖不重複，其他�
     }
     assert.deepEqual(shown,wanted,key + ' 配圖與漫畫清單');
     assert.deepEqual(links,citations,key + ' 正文與畫格對應');
+    if (key === 'chongzhen-053') {
+      const before = entries.find(p => p.id === 'p-053-0011').children.find(n => n.tag === 'figure');
+      const menu = entries.find(p => p.id === 'p-053-0014').children.find(n => n.tag === 'details');
+      const first = menu.children.find(b => b.dataset.figure === 'jpm-053-0041');
+      const second = menu.children.find(b => b.dataset.figure === 'jpm-053-0042');
+      first.onclick();
+      assert.equal(before.dataset.frame, first.dataset.figure);
+      assert.equal(second.children[0].textContent, '第 11 段・圖 2');
+      before.children[0].children[0].onerror();
+      assert.equal(first.disabled, true);
+      assert.equal(second.children[0].textContent, '第 11 段・圖 1');
+      second.onclick();
+      assert.equal(before.dataset.frame, second.dataset.figure);
+      assert.equal(before.children[1].children[3].textContent, '換圖 1／3');
+    }
   }
 });
