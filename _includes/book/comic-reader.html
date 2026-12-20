@@ -50,14 +50,19 @@
       </nav>
       <div class="controls">
         <div class="group" role="group" aria-label="閱讀方式"><button class="mode" type="button" id="scroll-mode" aria-pressed="true">直滑條漫</button><button class="mode" type="button" id="page-mode" aria-pressed="false">逐{{ unit }}翻讀</button><label><input type="checkbox" id="breaks" checked> 回末提醒我休息</label></div>
-        <div class="pager" data-pager><button type="button" data-prev>上一{{ unit }}</button><span class="position"></span><button type="button" data-next>下一{{ unit }}</button></div>
       </div>
     </div>
   </details>
+  {% capture page_controls %}
+    <button type="button" data-prev>上一{{ unit }}</button>
+    <span class="position"></span>
+    <button type="button" data-next>下一{{ unit }}</button>
+  {% endcapture %}
   <div class="comic-stage">
     <div class="comic-column">
+      <nav class="pager" id="turn-top" aria-label="畫面上方翻{{ unit }}" data-pager hidden>{{ page_controls }}</nav>
       {{ comic_pages }}
-  <div class="pager bottom" id="bottom" data-pager hidden><button type="button" data-prev>上一{{ unit }}</button><span class="position"></span><button type="button" data-next>下一{{ unit }}</button></div>
+      <nav class="pager bottom" id="bottom" aria-label="畫面下方翻{{ unit }}" data-pager hidden>{{ page_controls }}</nav>
   <p class="readingend" id="end" hidden>{{ comic_label }}完</p>
       {{ comic_recap }}
   <p id="pause-note" hidden>讀完一回了。放下螢幕，看看遠方再繼續吧。<button type="button" id="stop-breaks">不再提醒</button></p>

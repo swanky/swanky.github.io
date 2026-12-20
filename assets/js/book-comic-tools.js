@@ -6,8 +6,21 @@ window.comicReadingLine = function () {
   return Math.min(300, Math.max(58, bottom * .38));
 };
 window.initComicTools = function ({
-  byId, preference, remember, jumpToContents, requestedChapter, resume, isPaged
+  byId, preference, remember, jumpToContents, requestedChapter, resume, isPaged, turn
 }) {
+  // Keep repeated taps on the top button in place. From the bottom, bring
+  // the new page and its controls into view without opening the settings.
+  document.querySelectorAll('[data-pager] button').forEach(button=>{
+    const previous=button.hasAttribute('data-prev');
+    const fromBottom=!!button.closest('#bottom');
+    button.onclick=()=>{
+      turn(previous?-1:1,fromBottom);
+      if(!fromBottom)return;
+      const top=byId('turn-top');
+      const target=top.querySelector(previous?'[data-prev]':'[data-next]');
+      (target.disabled?top.querySelector('button:enabled'):target)?.focus({preventScroll:true});
+    };
+  });
   const prefs=byId('preferences');
   const media=matchMedia('(prefers-color-scheme: dark)');
   const follow=byId('system-theme'), full=byId('fullscreen');

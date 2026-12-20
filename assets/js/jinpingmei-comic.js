@@ -337,7 +337,8 @@
     if(item.entry.layout==='lead-two'&&item.entry.panels.length===3)page.dataset.layout='lead-two';
     page.setAttribute('aria-label',chapterName(item.n)+'第'+item.page+'頁');
     const folioText=chapterName(item.n)+'　'+item.page+'／'+data[item.n].pages.length+' 頁';
-    const menu=text('button','to-menu',folioText+'　章目 ↑');
+    const menu=text('button','to-menu','章目 ↑');
+    menu.prepend(text('span','page-label',folioText+'　'));
     menu.type='button';
     menu.setAttribute('aria-label',folioText+'，回章目切換頁面');
     menu.addEventListener('click',()=>{if(at!==index)currentPanel=1;at=index;syncControls();record();jumpToContents();});
@@ -420,7 +421,7 @@
   refreshStars();
   const readingTools=window.initComicTools({
     byId,preference,remember,jumpToContents,requestedChapter,
-    resume:()=>{returningToPanel=false;},isPaged:()=>paged
+    resume:()=>{returningToPanel=false;},isPaged:()=>paged,turn:(delta,align)=>go(at+delta,align)
   });
   document.addEventListener('pair:select',({detail})=>{
     const pos=positions.get(detail?.id);
@@ -439,12 +440,12 @@
     }
     byId('page').value=String(page);
     const next=pages[at+1],prev=pages[at-1];
-    document.querySelectorAll('.position').forEach(node=>{node.textContent=chapterName(n)+' · '+page+'／'+data[n].pages.length;});
+    document.querySelectorAll('.position').forEach(node=>{node.textContent=page+'／'+data[n].pages.length+' 頁';});
     document.querySelectorAll('[data-prev]').forEach(node=>{
-      node.disabled=!prev&&!previous;node.textContent=!prev&&previous?'回上一回':'上一頁';
+      node.disabled=!prev&&!previous;node.textContent=!prev&&previous?'上回末頁':'上一頁';
     });
     document.querySelectorAll('[data-next]').forEach(node=>{
-      node.disabled=!next&&!following;node.textContent=!next&&following?'讀下一回':'下一頁';
+      node.disabled=!next&&!following;node.textContent=!next&&following?'下回首頁':'下一頁';
     });
     byId('end').hidden=paged&&!!next;
     if(byId('recap'))byId('recap').hidden=byId('end').hidden;
@@ -452,7 +453,6 @@
     byId('chapter-progress').max=pages.length;
     byId('chapter-progress').value=page;
     byId('chapter-progress').setAttribute('aria-valuetext','第 '+page+' 頁，共 '+pages.length+' 頁');
-    document.querySelector('.chapter-end').hidden=paged&&!!next;
   }
   function display() {
     widthPicker.parentElement.hidden=paged;
@@ -469,13 +469,13 @@
     quiet=true;
     if(scrollJob){cancelAnimationFrame(scrollJob);scrollJob=0;}
     // Inline scroll behavior keeps the saved bookmark fixed while a long chapter is being positioned.
-    const anchor=sections[at];
+    const anchor=paged?byId('turn-top'):sections[at];
     anchor.scrollIntoView({block:'start',behavior:'instant'});
     requestAnimationFrame(()=>{quiet=false;});
   }
   function go(target,align) {
     if(target<0){if(previous)location.href=chapterUrl(previous)+'#last-page';return;}
-    if(target>=pages.length){if(following)location.href=chapterUrl(following);return;}
+    if(target>=pages.length){if(following)location.href=chapterUrl(following)+'#ch'+following+'-p1';return;}
     returningToPanel=false;
     currentPanel=1;
     byId('backread').hidden=true;
@@ -491,7 +491,8 @@
     paged=on;
     returningToPanel=true;
     display();record();
-    sections[at].querySelectorAll('.frame')[currentPanel-1].scrollIntoView({block:'start',behavior:'instant'});
+    const target=paged&&currentPanel===1?byId('turn-top'):sections[at].querySelectorAll('.frame')[currentPanel-1];
+    target.scrollIntoView({block:'start',behavior:'instant'});
     requestAnimationFrame(()=>{returningToPanel=false;});
   }
   byId('scroll-mode').onclick=()=>setPaged(false);
@@ -499,12 +500,6 @@
   byId('large').onclick=()=>{
     large=!large;remember('large',large);keepPosition(display);record();
   };
-  document.querySelectorAll('[data-prev],[data-next]').forEach(button=>{
-    button.onclick=()=>{
-      go(at+(button.hasAttribute('data-prev')?-1:1),true);
-      if(button.closest('#bottom')) byId('page').focus({preventScroll:true});
-    };
-  });
   function jumpToContents(){
     quiet=true;
     byId('options').open=true;

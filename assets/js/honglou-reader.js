@@ -76,13 +76,13 @@ window.initHonglouReader = function ({panels, number, base, read, store}) {
     document.querySelectorAll('.position').forEach(el => { el.textContent = (at + 1) + '／' + panels.length + ' 格' });
     document.querySelectorAll('[data-prev]').forEach(b => {
       b.disabled = !at && !previous;
-      b.textContent = !at && previous ? '上一回' : '上一格';
+      b.textContent = !at && previous ? '上回末格' : '上一格';
     });
     document.querySelectorAll('[data-next]').forEach(b => {
       b.disabled = at === last && !next;
-      b.textContent = at === last && next ? '下一回' : '下一格';
+      b.textContent = at === last && next ? '下回首格' : '下一格';
     });
-    document.querySelectorAll('#end,.chapter-end,.closing').forEach(el => { el.hidden = !end });
+    document.querySelectorAll('#end,.closing').forEach(el => { el.hidden = !end });
     byId('pause-note').hidden = !end || !breaks.checked;
   }
   function display() {
@@ -114,14 +114,18 @@ window.initHonglouReader = function ({panels, number, base, read, store}) {
     document.dispatchEvent(new CustomEvent('comic:frame', {detail:{id}}));
   }
   function align() {
+    if (paged) {
+      byId('turn-top').scrollIntoView({block:'start',behavior:'instant'});
+      return;
+    }
     const scene = panels[at].previousElementSibling;
     const target = location.hash === '#comic' ? comic :
-      scene?.matches('.scene') && (paged || location.hash === '#' + scene.id) ? scene : panels[at];
+      scene?.matches('.scene') && location.hash === '#' + scene.id ? scene : panels[at];
     target.scrollIntoView({block:'start', behavior:'instant'});
   }
   function go(index, scroll = true, link = true) {
     if (index < 0) { if (previous) location.href = previous.href + '#last-page'; return }
-    if (index > last) { if (next) location.href = next.href; return }
+    if (index > last) { if (next) location.href = next.href + '#comic'; return }
     pinned = true;
     at = index;
     back.hidden = true;
@@ -138,9 +142,6 @@ window.initHonglouReader = function ({panels, number, base, read, store}) {
   }
   byId('scroll-mode').onclick = () => mode(false);
   byId('page-mode').onclick = () => mode(true);
-  document.querySelectorAll('[data-prev],[data-next]').forEach(b => {
-    b.onclick = () => go(at + (b.hasAttribute('data-prev') ? -1 : 1));
-  });
   function jumpToContents() {
     pinned = true;
     byId('options').open = true;
@@ -152,7 +153,8 @@ window.initHonglouReader = function ({panels, number, base, read, store}) {
   back.onclick = () => { go(at); panels[at].querySelector('.art').focus({preventScroll:true}) };
   byId('preferences').querySelector('[data-close]').onclick = () => byId('preferences').close();
   function resume() { pinned = false }
-  window.initComicTools({byId, preference, remember, jumpToContents, requestedChapter:Number(number), resume, isPaged:() => paged});
+  window.initComicTools({byId, preference, remember, jumpToContents, requestedChapter:Number(number),
+    resume, isPaged:() => paged, turn:(delta,align) => go(at + delta,align)});
   function track() {
     raf = 0;
     if (pinned || paged) return;

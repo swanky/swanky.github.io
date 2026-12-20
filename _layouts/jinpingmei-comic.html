@@ -51,9 +51,9 @@
   {% endif %}
 {% endcapture %}
 {% capture comic_turn %}
-    {% if current > 0 %}{% capture previous_url %}/jinpingmei/comic/{{ chapters[previous_index].number | prepend: '00' | slice: -3, 3 }}/{% endcapture %}<a rel="prev" href="{{ previous_url | relative_url }}">回{{ chapters[previous_index].label }}漫畫</a>{% endif %}
+    {% if current > 0 %}{% capture previous_url %}/jinpingmei/comic/{{ chapters[previous_index].number | prepend: '00' | slice: -3, 3 }}/{% endcapture %}<a rel="prev" href="{{ previous_url | relative_url }}" title="{{ chapters[previous_index].label }}">← 上一回</a>{% endif %}
     <a href="{{ source | relative_url }}">到小說頁 ↗</a>
-    {% if next_index < chapters.size %}{% capture next_url %}/jinpingmei/comic/{{ chapters[next_index].number | prepend: '00' | slice: -3, 3 }}/{% endcapture %}<a rel="next" href="{{ next_url | relative_url }}">讀{{ chapters[next_index].label }}漫畫</a>{% else %}<a href="{{ '/jinpingmei/comic/' | relative_url }}">回漫畫目錄</a>{% endif %}
+    {% if next_index < chapters.size %}{% capture next_url %}/jinpingmei/comic/{{ chapters[next_index].number | prepend: '00' | slice: -3, 3 }}/{% endcapture %}<a rel="next" href="{{ next_url | relative_url }}" title="{{ chapters[next_index].label }}">下一回 →</a>{% else %}<a href="{{ '/jinpingmei/comic/' | relative_url }}">回漫畫目錄</a>{% endif %}
 {% endcapture %}
 {% include book/comic-reader.html work=comic_work number=page.comic_number label=chapter.label title="金瓶梅詞話" intro="本回情慾細讀" source=source chapters=numbers gallery=site.data.jinpingmei_comic.image_base %}
 <dialog id="viewer" aria-labelledby="panel-label">
