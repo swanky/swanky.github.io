@@ -16,7 +16,8 @@ const all = [...panels.values()];
 test('漫畫目錄、人物頁和每回的導覽都能直接回主站，讀完本回也能從頁尾回去',()=>{
   const home = /<a\b[^>]*href="{{\s*'\/'\s*\|\s*relative_url\s*}}"[^>]*>回主站<\/a>/;
   for (const file of ['jinpingmei/comic/index.html','jinpingmei/comic/cast/index.html','_layouts/jinpingmei-comic.html']) {
-    const page = read(file);
+    const page = read(file).replace(/\{% include book\/(comic-reader|comic-navigation)\.html [^%]+%\}/g,
+      (_, name) => read('_includes/book/'+name+'.html'));
     assert.match(page.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '', home, file);
     if (file.startsWith('_layouts/')) {
       assert.match(page.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? '', home, file);

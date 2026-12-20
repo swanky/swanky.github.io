@@ -1,4 +1,4 @@
-import {verse} from './jinpingmei-verse.js?v=2';
+import {verse} from './jinpingmei-verse.js?v=3';
 const body=document.getElementById('chapter-body'), button=document.getElementById('illustrate');
 const byId=id=>document.getElementById(id);
 const entries=Array.from(body.querySelectorAll('p[id^="p-"]'));
@@ -41,6 +41,53 @@ actions.addEventListener('click',event=>{
   if(event.target.closest('a,button')&&options.offsetWidth)closeOptions(true);
 },true);
 const strips=[];
+const owners=new Map(), references=[];
+// Walk this edition in reading order. The first paragraph that cites an
+// image owns the only copy, including images behind a 換圖 button.
+function uniqueChoices(id){
+  const choices=[], shared=[];
+  const seen=new Set();
+  for(const item of panels.get(id)||[]){
+    const file=item.frame.image.replace(/\.jpg$/,'.webp');
+    if(seen.has(file))continue;
+    seen.add(file);
+    const owner=owners.get(file);
+    if(owner)shared.push(owner);
+    else {
+      item.owner={id,frame:item.frame.id};
+      owners.set(file,item.owner);
+      choices.push(item);
+    }
+  }
+  return {choices,shared};
+}
+function crossReferences(p,shared){
+  const nav=make('div');
+  nav.className='jpm-shared-art';
+  nav.dataset.passage=p.id;
+  for(const owner of shared){
+    const jump=make('button','看第 '+Number(owner.id.slice(-4))+' 段的圖 ↑');
+    jump.type='button';
+    jump.dataset.figure=owner.frame;
+    jump.onclick=()=>{
+      if(!owner.show()){
+        jump.textContent='圖片暫時無法載入';
+        return;
+      }
+      {
+        const back=make('button','回到第 '+Number(p.id.slice(-4))+' 段 ↓');
+        back.type='button';
+        back.dataset.backToText='';
+        back.onclick=()=>{jump.focus({preventScroll:true});p.scrollIntoView({block:'start',behavior:'instant'});back.remove()};
+        owner.caption.querySelector?.('[data-back-to-text]')?.remove();
+        owner.caption.append(back);
+      }
+    };
+    nav.append(jump);
+  }
+  p.before(nav);
+  references.push(nav);
+}
 const zoom=make('dialog'), enlarged=make('img'), closeZoom=make('button','關閉大圖');
 zoom.id='jpm-zoom';
 zoom.setAttribute('aria-label','段落插圖');
@@ -58,7 +105,8 @@ function showImage(img){
 }
 function addArt(p){
   const id=p.id, special=verse(ed,id);
-  const choices=[...(panels.get(id)||[])];
+  const {choices,shared}=uniqueChoices(id);
+  if(shared.length)crossReferences(p,shared);
   const related=({frame})=>Boolean(frame.sources.relation&&ed===(frame.sources.contextEdition||'chongzhen'));
   choices.sort((a,b)=>Number(related(a))-Number(related(b)));
   if(special)choices.push({special});
@@ -86,6 +134,7 @@ function addArt(p){
       draw();
     };
     const item=choices[at];
+    figure.dataset.frame=item.frame?.id||'';
     jump.hidden=!item.frame;
     if(item.frame){
       const {frame,n}=item;
@@ -110,12 +159,25 @@ function addArt(p){
   next.onclick=()=>{at=(at+1)%choices.length;draw()};
   caption.append(src,note,jump,next);
   figure.append(expand,caption);
+  for(const item of choices){
+    if(!item.owner)continue;
+    item.owner.caption=caption;
+    item.owner.show=()=>{
+      const index=choices.indexOf(item);
+      if(index<0||!figure.isConnected)return false;
+      if(index!==at){at=index;draw()}
+      expand.focus({preventScroll:true});
+      figure.scrollIntoView({block:'start',behavior:'instant'});
+      return true;
+    };
+  }
   p.before(figure);strips.push(figure);
   draw();
 }
 function illustrate(on){
   if(on&&!strips.length)entries.forEach(addArt);
   for(const f of strips)f.hidden=!on;
+  for(const nav of references)nav.hidden=!on;
   button.setAttribute('aria-pressed',String(on));
   button.textContent=on?'回純文字':'圖文逐段讀';
   body.classList.toggle('jpm-illustrated',on);
@@ -123,21 +185,46 @@ function illustrate(on){
 if(param.searchParams.has('art'))put(artKey,param.searchParams.get('art')==='1');
 illustrate(param.searchParams.has('art')?param.searchParams.get('art')==='1':pref(artKey)==='true');
 button.hidden=false;
-button.onclick=()=>{
-  const on=button.getAttribute('aria-pressed')!=='true';
+function setInline(on){
+  if(button.getAttribute('aria-pressed')===String(on))return;
   // Anchor the current paragraph even when dozens of plates above it change height.
   const top=tools.closest('header').getBoundingClientRect().bottom+12;
   const anchor=body.getBoundingClientRect().top<=top && entries.find(p=>p.getBoundingClientRect().bottom>top);
   const before=anchor&&anchor.getBoundingClientRect().top;
   const y=before>top+50?top:before;
-  illustrate(on);put(artKey,on);
+  illustrate(on);
   if(anchor)window.scrollBy({top:anchor.getBoundingClientRect().top-y,behavior:'instant'});
+}
+// Temporarily hide the existing figures, preserving their selected images.
+let paired=false, restoreInline=false;
+function pauseInline(){
+  if(paired)return;
+  paired=true;
+  restoreInline=button.getAttribute('aria-pressed')==='true';
+  if(restoreInline)setInline(false);
+}
+document.addEventListener('pair:open',pauseInline);
+document.addEventListener('pair:close',()=>{
+  if(!paired)return;
+  paired=false;
+  if(restoreInline)setInline(true);
+});
+if(document.body.classList.contains?.('pair-open'))pauseInline();
+button.onclick=()=>{
+  // Closing the pane can restore the figures synchronously. Keep the intent
+  // from before dispatch so this same click cannot toggle them off again.
+  const on=paired||button.getAttribute('aria-pressed')!=='true';
+  if(paired)document.dispatchEvent(new CustomEvent('pair:read-inline'));
+  setInline(on);
+  put(artKey,on);
   param.searchParams.set('art',on?'1':'0');param.hash=location.hash;
   history.replaceState(history.state,'',param);
 };
 if(param.searchParams.get('art')==='1'&&/^#p-\d+-\d+$/.test(location.hash)){
   const target=strips.find(f=>f.dataset.for===location.hash.slice(1));
-  if(target)window.addEventListener('load',()=>requestAnimationFrame(()=>target.scrollIntoView({behavior:'instant'})),{once:true});
+  if(target)window.addEventListener('load',()=>requestAnimationFrame(()=>{
+    if(!target.hidden&&target.isConnected&&target.dataset.for===location.hash.slice(1))target.scrollIntoView({behavior:'instant'});
+  }),{once:true});
 }
 // Reading settings are shared across both transcriptions. Notes keep their edition.
 const pad=byId('jpm-pad'),notesKey='jpm-quotations-v1';

@@ -26,19 +26,49 @@ const plates = {
 // The supplements can share a chapter, but each edition has its own paragraph.
 const supplements = [
   [12,14,12,'pin-12','散席','坐斷的椅子前放大了桂姐失去的金針。'],
-  [27,26,24,'vine-1','邀約','葡萄架下，金蓮與西門慶相視而笑。'],
-  [27,36,31,'vine-2','拒絕','金蓮皺眉抬眼。圖中把她開口與隨後披衣合在一起。'],
+  [27,26,24,'vine-1','邀約','葡萄架下，金蓮與西門慶相視而笑。',
+    {after:'jpm-027-0034',caption:'投壺時，兩人還笑得出來。'}],
+  [27,36,31,'vine-2','拒絕','金蓮皺眉抬眼。圖中把她開口與隨後披衣合在一起。',
+    {after:'jpm-027-0038',caption:'金蓮說完，西門慶連忙替她披上衣裳。'}],
   [54,null,16,'jinchuan-54','挨打之後','金釧兒揉著頭看向一旁。淚光和瘀紅是畫者的想像。'],
   [54,23,17,'garden-54','隔籬與折枝','左邊畫詞話本的籬笆和草，右邊畫崇禎本的花枝。'],
   [54,null,18,'silk-54','白絹','窗邊，金蓮回頭示意敬濟噤聲。'],
   [71,31,16,'study-71','地鋪','書房的桌旁鋪著被褥，後方大床的帳子緊閉。'],
   [97,16,14,'rain-97','催人','從書房望向花亭，雨點落在石徑上。'],
 ];
-export function verse(edition,id){
-  const [,chapter,paragraph]=id.split('-').map(Number);
-  const extra=supplements.find(row=>row[0]===chapter && row[edition==='wanli'?1:2]===paragraph);
-  if(extra)return {file:'verse/'+extra[3]+'.webp',title:extra[4],alt:extra[5],supplement:true};
-  const plate=plates[chapter];
-  if(!plate||plate[edition==='wanli'?0:1]!==paragraph)return null;
-  return {file:'verse/'+chapter+'.webp',title:plate[2],alt:plate[3]};
+
+// Paragraph order and position in the comic are independent. Only the two
+// insets already present in the comic have an explicit "after" frame.
+const byEdition = new Map();
+for (const [column, edition] of ['wanli', 'chongzhen'].entries()) {
+  const entries = [];
+  function add(chapter, paragraph, file, title, alt, supplement, inset) {
+    if (paragraph == null) return;
+    const serial = String(chapter).padStart(3, '0');
+    const id = 'p-' + serial + '-' + String(paragraph).padStart(4, '0');
+    entries.push({id, file:'verse/' + file + '.webp', title, alt, supplement, caption:alt, ...inset});
+  }
+  for (const [chapter, plate] of Object.entries(plates)) {
+    add(chapter, plate[column], chapter, plate[2], plate[3], false);
+  }
+  for (const row of supplements) {
+    const [chapter, , , file, title, alt, inset] = row;
+    add(chapter, row[column + 1], file, title, alt, true, inset);
+  }
+  entries.sort((a, b) => a.id.localeCompare(b.id));
+  byEdition.set(edition, new Map(entries.map(plate => [plate.id, plate])));
+}
+
+export function platesFor(edition, chapter) {
+  const entries = byEdition.get(edition);
+  if (!entries || !/^\d{3}$/.test(chapter)) return [];
+  const prefix = 'p-' + chapter + '-';
+  return [...entries.values()].filter(plate => plate.id.startsWith(prefix)).map(plate => ({...plate}));
+}
+
+export function verse(edition, id) {
+  const plate = byEdition.get(edition)?.get(id);
+  if (!plate) return null;
+  const {file, title, alt, supplement} = plate;
+  return supplement ? {file, title, alt, supplement} : {file, title, alt};
 }

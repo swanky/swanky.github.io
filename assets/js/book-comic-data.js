@@ -192,5 +192,17 @@
     return matches;
   }
 
-  window.BookComicData = {load, forText};
+  let reload = '';
+  async function plates(book, edition, chapter) {
+    if (book !== 'jinpingmei') return [];
+    indexScripts(document, location.href);
+    if (!gallery) throw new Error('Missing gallery');
+    const {platesFor} = await import('./jinpingmei-verse.js?v=3' + reload).catch(e => {
+      reload = '&retry=' + Date.now();
+      throw e;
+    });
+    return platesFor(edition, serial(chapter)).map(p => ({...p, src:new URL(p.file, gallery).href}));
+  }
+
+  window.BookComicData = {load, forText, plates};
 })();

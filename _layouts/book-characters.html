@@ -14,6 +14,7 @@
 {%- capture page_desc %}《{{ book.title }}》{{ chars | size }} 位主要角色的選角定妝照：把書裡的人物想像成開拍前的試裝照，每張都有大頭特寫、三面全身與隨身道具細節。{% endcapture -%}
 <head>
   {%- include book/head.html page_title=page_title description=page_desc og_type='website' og_image=book.og_image og_image_width=1200 og_image_height=630 og_image_alt=book.og_image_alt -%}
+  <link rel="stylesheet" href="{{ '/assets/css/book-navigation.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link href="{{ '/assets/vendor/glightbox/css/glightbox.min.css' | relative_url }}" rel="stylesheet">
   <style>
     /* 跨書對照小區塊（T6b）。book-reader.css 由其他工作同時在改，樣式先留在本 layout 內。 */
@@ -47,7 +48,7 @@
 </head>
 <body class="bk" data-book="{{ book.id }}">
   <a class="bk-skip" href="#charlist">跳到角色列表</a>
-  {%- include book/topbar.html brand_url=book_url brand_name=book.title brand_sub='角色定妝照' seal=seal -%}
+  {%- include book/topbar.html brand_url=book_url brand_name=book.title seal=seal work=book section='characters' -%}
 
   <main class="bk-shell">
     <nav class="bk-crumb" aria-label="麵包屑">

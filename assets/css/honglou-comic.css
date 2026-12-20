@@ -81,6 +81,27 @@ img { display:block; max-width: 100% }
 .veiled .index { grid-template-columns: repeat(auto-fit,minmax(135px,1fr)); column-gap:1rem }
 .veiled .index a { padding:.85rem .3rem }
 .veiled .index b { display:block; margin:.2em 0 0 }
+.shelf .lookup { max-width:100%; min-width:0 }
+.shelf .lookup :is(label,button) { flex-shrink:0 }
+.shelf .lookup input { width:13rem }
+.shelf-options, .shelf-options label, .shelf-options [role=group] { display:flex; align-items:center; gap:.5rem }
+.shelf-options { justify-content:space-between; gap:.35rem; flex-wrap:wrap; margin-top:.8rem; font-size:.92rem }
+.shelf-options select, .shelf-options button {
+  min-height:44px; border:1px solid var(--edge); color:var(--ink); background:var(--paper);
+  font:inherit; padding:.35rem .68rem; border-radius:4px; cursor:pointer
+}
+.shelf-options button[aria-pressed=true] { background:var(--ink); border-color:var(--ink); color:var(--paper) }
+.shelf-options select:focus-visible { outline:3px solid var(--red); outline-offset:3px }
+.index [data-finished] { display:inline-block; color:var(--wash); margin-left:.6rem; font-size:.82rem }
+.shelf:not(.veiled) .index.large-covers a { display:block }
+.shelf:not(.veiled) .index.large-covers img { display:block; width:100%; max-width:none; height:auto; margin-bottom:.7rem }
+#frame-hits { margin-top:.75rem; border-block:1px solid var(--edge) }
+#frame-hits ol { list-style:none; padding:0 }
+#frame-hits li+li { border-top:1px solid var(--edge) }
+#frame-hits a { display:flex; align-items:baseline; flex-wrap:wrap; gap:.2rem .85rem; padding:.75rem 0; overflow-wrap:anywhere }
+#frame-hits small, #frame-hits button { color:var(--red); font-weight:700 }
+#frame-hits button { display:block; margin:auto }
+.veiled #frame-hits { display:none }
 .episode { width:min(100%, 850px); margin:auto; padding: 0 1rem }
 .lead { text-align:center; padding: clamp(2.4rem,5vw,4rem) 0 1.8rem }
 .lead h1 { margin: .45em 0 .25em; font-size:clamp(2rem,4.3vw,3.35rem); font-weight:900 }
@@ -189,6 +210,8 @@ dialog [role=status] { color:var(--red); margin-top:.75rem }
   .lookup input { max-width:none }
   .ranges { padding:.4rem 0; gap:0 }
   .ranges nav { width:100% }
+  .ranges nav:not(:has(a:nth-child(7))) { gap:0; justify-content:space-between }
+  .ranges nav:not(:has(a:nth-child(7))) a { padding-inline:0; min-height:44px }
   .tools { gap:.75rem }
   .tools button { padding:.4em .65em }
   .index a { padding:1.05rem 0; gap:4% }

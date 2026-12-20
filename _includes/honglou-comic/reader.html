@@ -1,17 +1,9 @@
-<article data-number="{{ num }}" data-series="full" class="episode">
-  <header class="lead">
-    <a class="kicker" href="{{ base | relative_url }}">紅樓夢漫畫　／　{{ episode.label }}</a>
-    <h1>{{ episode.title }}</h1>
-    <p class="couplet">{{ original.couplet }}</p>
-    <p class="hook">{{ episode.hook | escape }}</p>
-    <p class="edition-note">情節與對話依一百二十回本節寫。展開「看原句」，可並讀庚辰本。</p>
-    <div class="tools">
-      <a href="#scene-{{ episode.frames.first.id }}">往下讀 {{ episode.frames.size }} 格 ↓</a>
-      <button type="button" data-pair-open aria-controls="book-pair" aria-expanded="false" hidden>對照全回原文</button>
-      <button type="button" data-saved hidden>我的收藏</button>
-      <button type="button" data-send hidden>分享這回</button>
-    </div>
-  </header>
+{% assign comic_cast = '/honglou/characters/' %}
+{% capture numbers %}{% for n in (1..total) %}{{ n }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
+{% capture comic_intro %}
+  <p>{{ episode.hook | escape }}</p>
+  <p>情節與對話依一百二十回本節寫。選「兩版摘句」，可對讀庚辰本。</p>
+  <button data-send type="button" hidden>分享這回</button>
   <div class="guide">
     {% if page.chapter > 1 %}
       <details class="recap">
@@ -23,7 +15,7 @@
       <summary>選場次</summary>
       <nav class="scenes" aria-label="本回場次">
         {% for frame in episode.frames %}
-          {% if frame.scene %}<a href="#scene-{{ frame.id }}"><small>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</small>{{ frame.scene | escape }}</a>{% endif %}
+          {% if frame.scene %}<a href="#scene-{{ frame.id }}"><small>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</small>{{ frame.scene | escape }}</a>{% endif %}
         {% endfor %}
       </nav>
     </details>
@@ -32,18 +24,22 @@
       <dl>{% for word in episode.words %}<dt>{{ word[0] | escape }}</dt><dd>{{ word[1] | escape }}</dd>{% endfor %}</dl>
     </details>
   </div>
-  <div class="strip">
+{% endcapture %}
+{% capture comic_pages %}
+<article data-number="{{ num }}" data-series="full" class="episode" id="story">
+  <div id="comic" class="strip" aria-label="漫畫正文" tabindex="-1">
+    <header class="readinghead"><h2 class="chapterbreak">{{ episode.label }}　{{ original.couplet }}</h2></header>
     {% for frame in episode.frames %}
       {%- assign frame_idx = forloop.index -%}
       {%- capture frame_key %}{{ num }}-{{ frame.id }}{% endcapture -%}
       {%- capture pic %}{{ art }}{{ num }}/{{ frame_key }}.webp{% endcapture -%}
       {% if frame.scene %}<h2 class="scene" id="scene-{{ frame.id }}">{{ frame.scene | escape }}</h2>{% endif %}
-      <figure class="panel" id="frame-{{ frame.id }}" data-pair-id="{{ frame.id }}">
-        <a class="art" href="{{ pic | relative_url }}" aria-label="單獨看第 {{ frame_idx }} 格，{{ frame.alt | escape }}">
-          <img src="{{ pic | relative_url }}" alt="{{ frame.alt | escape }}" width="{{ frame.width }}" height="{{ frame.height }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+      <figure class="panel frame" id="frame-{{ frame.id }}" data-pair-id="{{ frame.id }}">
+        <a class="art image" href="{{ pic | relative_url }}" aria-label="單獨看第 {{ frame_idx }} 格，{{ frame.alt | escape }}">
+          <img src="{{ pic | relative_url }}" alt="{{ frame.alt | escape }}" style="--ratio:{{ frame.width }} / {{ frame.height }}" width="{{ frame.width }}" height="{{ frame.height }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
         </a>
         <figcaption>
-          <p><span class="folio">{{ frame_idx | prepend: '0' | slice: -2, 2 }}</span><span class="narration">{% include honglou-comic/lettering.html words=frame.line %}</span></p>
+          <p><span class="folio">{% if frame_idx < 10 %}0{% endif %}{{ frame_idx }}</span><span class="narration">{% include honglou-comic/lettering.html words=frame.line %}</span></p>
           {% if frame.note %}
             <details class="reading-note">
               <summary>這格怎麼讀</summary>
@@ -85,7 +81,7 @@
               </div>
             </details>
             <div class="personal">
-              <button type="button" data-pair-open aria-controls="book-pair" aria-expanded="false" hidden>讀全文</button>
+              <button type="button" data-pair-open aria-controls="book-pair" aria-expanded="false" hidden>全回原文</button>
               <button type="button" data-save aria-label="收藏第 {{ frame_idx }} 格" hidden>收藏</button>
               <button type="button" data-send="{{ frame.id }}" aria-label="分享第 {{ frame_idx }} 格" hidden>分享這格</button>
             </div>
@@ -94,28 +90,39 @@
       </figure>
     {% endfor %}
   </div>
+</article>
+{% endcapture %}
+{% capture comic_recap %}
   <div class="closing">
-    <p>《紅樓夢》{{ episode.label }}　完</p>
     <button data-send hidden type="button">把這回傳給朋友</button>
-    <a href="{{ original.url | relative_url }}">讀這回原文 ↗</a>
     {% if page.chapter == 1 %}
       <details class="recap"><summary>第一回回顧</summary>{% for part in episode.recap %}<p>{{ part | escape }}</p>{% endfor %}</details>
     {% endif %}
   </div>
-  <nav class="turn" aria-label="上下回">
+{% endcapture %}
+{% capture comic_turn %}
     {% if page.chapter > 1 %}
       {% assign prev = page.chapter | minus: 1 | prepend: '00' | slice: -3, 3 %}
       <a rel="prev" href="{{ base | append: prev | append: '/' | relative_url }}">← 上一回</a>
     {% endif %}
-    <a href="{{ base | relative_url }}#{{ num }}">全部回目</a>
+    <a href="{{ original.url | relative_url }}">到小說頁 ↗</a>
     {% if page.chapter < total %}
       {% assign next = page.chapter | plus: 1 | prepend: '00' | slice: -3, 3 %}
       <a rel="next" class="cta" href="{{ base | append: next | append: '/' | relative_url }}">下一回 →</a>
     {% else %}
-      {% if originals[total] %}<a rel="next" class="cta" href="{{ originals[total].url | relative_url }}">接讀{{ originals[total].label }}原文 →</a>{% else %}<a class="cta" href="{{ base | relative_url }}">回漫畫目錄</a>{% endif %}
+      {% if originals[total] %}<a class="cta" href="{{ originals[total].url | relative_url }}">接讀{{ originals[total].label }}原文 →</a>{% else %}<a class="cta" href="{{ base | relative_url }}">回漫畫目錄</a>{% endif %}
     {% endif %}
-  </nav>
-</article>
+{% endcapture %}
+{% capture comic_credits %}
+    <p>《紅樓夢》・{{ book.era }}　{{ book.author }}</p>
+    <p>漫畫依本站一百二十回本節寫，對話有白話改寫。每格可對讀庚辰本。畫格旁的讀解由編者撰寫，與原書批語分開。</p>
+    <nav aria-label="延伸閱讀">
+      <a href="{{ '/honglou/#editions' | relative_url }}">版本與來源</a>
+      <a href="{{ '/books/' | relative_url }}">古典小說書房</a>
+      <a href="{{ '/' | relative_url }}">史旺基工作室</a>
+    </nav>
+{% endcapture %}
+{% include book/comic-reader.html work=book number=page.chapter label=episode.label title="紅樓夢" intro=episode.title source=original.url chapters=numbers gallery=art %}
 <dialog id="definition" aria-labelledby="term"><form method="dialog"><button>關閉 ×</button></form><h2 id="term"></h2><p></p></dialog>
 <dialog id="loupe" aria-label="逐格閱讀">
   <form method="dialog"><button type="button" data-zoom aria-pressed="false">放大細看</button><button>關閉 ×</button></form>

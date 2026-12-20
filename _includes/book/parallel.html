@@ -10,7 +10,8 @@
     data-work="{{ pair_book.id }}" data-number="{{ pair_number | prepend: '00' | slice: -3, 3 }}" data-version="{{ pair_edition }}" data-available="{{ pair_available }}">
     <div class="pair-rail">
       <strong>{{ pair_label }}</strong>
-      <button type="button" data-pair-follow aria-pressed="true" title="手動翻閱對照欄會暫停跟隨">跟隨閱讀</button>
+      <button type="button" data-pair-follow aria-pressed="true" title="捲動任一邊，另一邊會跟著移動。點一下暫停。">跟隨閱讀</button>
+      <button type="button" data-pair-size aria-pressed="false">放大</button>
       <button type="button" data-pair-close>收起</button>
     </div>
     <div class="pair-tabs" role="group" aria-label="{% if include.comic %}切換原文版本{% else %}選擇漫畫範圍{% endif %}">
@@ -20,11 +21,13 @@
           <button type="button" data-pair-ed="{{ ed.id }}" data-base="{{ pair_base | relative_url }}"
             data-missing="{{ ed.missing_chapters | join: ',' }}" data-last="{{ ed.chapter_count }}">{{ ed.label | split: '（' | first | escape }}</button>
         {% endfor %}
+        <button type="button" data-pair-compare aria-pressed="false">兩版摘句</button>
       {% else %}
         <button type="button" data-pair-scope="all" aria-pressed="true">全回</button>
         <button type="button" data-pair-scope="paragraph" aria-pressed="false">本段</button>
+        {% if pair_book.id == 'jinpingmei' %}<button type="button" data-pair-inline hidden>圖文逐段讀</button>{% endif %}
       {% endif %}
-      <button type="button" data-pair-top>回開頭 ↑</button>
+      <button type="button" data-pair-top>從頭讀 ↑</button>
     </div>
     <div class="pair-status" role="status"></div>
     <div class="pair-body" tabindex="0" aria-label="{{ pair_label }}，可上下捲動"></div>

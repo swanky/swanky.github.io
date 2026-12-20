@@ -172,8 +172,18 @@ test('小說章回共用閱讀版型及完整正文，漫畫與小說共用對�
     // 標籤屬性內的 Liquid 判斷也會有「>」。
     assert.match(html, /<article id="chapter-body"[^<]*?>\s*\{% include book\/chapter-text\.html %\}\s*<\/article>/);
   }
-  for (const layout of ['honglou-comic', 'jinpingmei-comic']) {
-    assert.match(read(`_layouts/${layout}.html`), /include book\/parallel\.html [^%]*comic=true/);
+  const shared = read('_includes/book/comic-reader.html');
+  assert.match(shared, /include book\/parallel\.html [^%]*comic=true/);
+  for (const id of ['chapter-progress','options','tools','reading-width','chapter','page','scroll-mode',
+    'page-mode','favorites','dark','large','more','preferences','focus-mode','fullscreen','speed','auto-next']) {
+    assert.equal(shared.split('id="' + id + '"').length, 2, id);
+  }
+  for (const layout of ['honglou-comic','jinpingmei-comic']) {
+    assert.match(read('_layouts/' + layout + '.html'), /include book\/comic-head\.html/);
+  }
+  for (const template of ['_includes/honglou-comic/reader.html', '_layouts/jinpingmei-comic.html']) {
+    assert.match(read(template), /include book\/comic-reader\.html/);
+    assert.doesNotMatch(read(template), /class="reader-links"|id="options"|id="preferences"/);
   }
 });
 

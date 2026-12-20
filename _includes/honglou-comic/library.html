@@ -21,8 +21,8 @@
       <p>點開任一格看大圖，或展開整回原文，對讀一百二十回本與庚辰本。</p>
     </div>
     <div class="lookup" hidden>
-      <label for="find">找一回</label>
-      <input type="search" id="find" placeholder="回數、人物或情節" autocomplete="off">
+      <label for="find">搜尋漫畫</label>
+      <input type="search" id="find" placeholder="回數、人物、情節或台詞" autocomplete="off">
       <button type="button" data-clear hidden>清除</button>
     </div>
   </div>
@@ -37,19 +37,37 @@
     <label hidden><input type="checkbox" data-veil> 隱藏劇情</label>
     <button type="button" data-saved hidden>我的收藏</button>
   </div>
+  <div class="shelf-options" hidden>
+    <label>閱讀進度
+      <select id="reading-state" aria-controls="chapters">
+        <option value="all">全部</option>
+        <option value="unfinished">未讀完</option>
+        <option value="finished">已讀完</option>
+      </select>
+    </label>
+    <div role="group" aria-label="回目顯示方式">
+      <button type="button" id="compact-view" aria-controls="chapters" aria-pressed="true">列表</button>
+      <button type="button" id="gallery-view" aria-controls="chapters" aria-pressed="false">大圖</button>
+    </div>
+  </div>
   <p class="result" role="status"></p>
-  <ol class="index">
+  <div id="frame-hits" hidden>
+    <ol aria-label="符合的畫格"></ol>
+    <button type="button" hidden>顯示更多畫格</button>
+  </div>
+  <ol class="index" id="chapters">
     {% for chapter in originals limit: total %}
       {%- assign serial = chapter.chapter | prepend: '00' | slice: -3, 3 -%}
       {%- assign entry_key = serial | prepend: 'c' -%}
       {%- assign entry = site.data.honglou_full[entry_key] -%}
       {%- assign image = entry.frames.first -%}
       {%- capture thumb %}{{ art }}{{ serial }}/{{ serial }}-{{ image.id }}.webp{% endcapture -%}
-      <li id="{{ serial }}" data-search="{{ chapter.couplet | escape }} {{ entry.hook | escape }}{% for frame in entry.frames %} {{ frame.scene | escape }} {{ frame.line | escape }} {{ frame.note | escape }}{% endfor %}">
+      {%- capture search_index -%}[{{ entry.hook | jsonify }},[{% for frame in entry.frames %}[{{ frame.id | jsonify }},{{ frame.line | jsonify }},{{ frame.scene | default: '' | jsonify }},{{ frame.note | default: '' | jsonify }}]{% unless forloop.last %},{% endunless %}{% endfor %}]]{%- endcapture -%}
+      <li id="{{ serial }}" data-label="{{ entry.label | escape }}" data-search="{{ search_index | escape }}">
         <a href="{{ base | append: serial | append: '/' | relative_url }}">
           <img src="{{ thumb | relative_url }}" alt="" width="{{ image.width }}" height="{{ image.height }}" loading="lazy">
           <div>
-            <small>{{ entry.label }}・{{ entry.frames.size }} 格<b hidden>上次讀到</b></small>
+            <small>{{ entry.label }}・{{ entry.frames.size }} 格<span data-finished hidden>已讀完</span><b hidden>上次讀到</b></small>
             <h3>{{ entry.title }}</h3>
             <p>{{ chapter.couplet }}</p>
           </div>
@@ -59,3 +77,4 @@
   </ol>
   {% if originals[total] %}<p class="continue"><a href="{{ originals[total].url | relative_url }}">接讀{{ originals[total].label }}原文 →</a></p>{% endif %}
 </section>
+<script defer src="{{ '/assets/js/honglou-shelf.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

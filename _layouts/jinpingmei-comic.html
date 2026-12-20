@@ -10,62 +10,23 @@
 <html lang="zh-TW">
 <head>
   {% include jinpingmei/comic-head.html cover=chapter.cover %}
-  <script>
-    try {
-      const choice = localStorage.getItem('swanky.comic.dark');
-      document.documentElement.classList.toggle('dark', choice === 'true' || (choice == null && matchMedia('(prefers-color-scheme: dark)').matches));
-    } catch {}
-  </script>
-  <link rel="stylesheet" href="{{ '/assets/css/jinpingmei-comic.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-  <link rel="stylesheet" href="{{ '/assets/css/book-parallel.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {% include book/comic-head.html %}
+  <script defer src="{{ '/assets/js/jinpingmei-comic-tools.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script defer src="{{ book_script | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script defer src="{{ '/assets/js/jinpingmei-comic-metrics.js' | relative_url }}?v=redraw-a1"></script>
+<script defer src="{{ '/assets/js/jinpingmei-comic.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </head>
 <body class="comic-reader">
-<a class="skip" href="#comic">跳到漫畫正文</a>
-<main id="reader" data-chapter="{{ page.comic_number }}" data-chapters="{{ chapters | map: 'number' | join: ',' }}" data-base="{{ '/jinpingmei/comic/' | relative_url }}" data-source="{{ source | relative_url }}" data-text-base="{{ '/jinpingmei/text/' | relative_url }}" data-image-base="{{ site.data.jinpingmei_comic.image_base | escape }}">
-  <header class="mast"><div><p class="book">金瓶梅詞話漫畫</p><h1>{{ chapter.label }}</h1></div>
-    <details class="jpm-full-reading"><summary>圖文逐段讀</summary>
-      <p>按原書次序讀完全回，詩詞也保留。遇到有對應漫畫或插圖的段落，就能對照著讀。</p>
-      <a href="{{ source | relative_url }}?art=1">詞話本</a>　<a href="{{ '/jinpingmei/text/chongzhen/' | relative_url }}{{ serial }}/?art=1">崇禎本</a>
-    </details></header>
+{% assign comic_work = site.data.books | where: 'id', 'jinpingmei' | first %}
+{% assign comic_cast = '/jinpingmei/comic/cast/' %}
+{% assign numbers = chapters | map: 'number' | join: ',' %}
+{% capture comic_intro %}
   {% assign di = page.comic_number | minus: 1 %}
   {% assign study = site.data.jpm_desire.chapters[di] %}
-  <details class="desire-note">
-    <summary>本回情慾細讀</summary>
     <p>{{ study.note | escape }}</p>
     <a href="{{ '/jinpingmei/reading/desire/' | relative_url }}#ch-{{ page.comic_number }}">逐場看兩版原文與漫畫 ↗</a>
-  </details>
-  <nav class="reader-links" aria-label="本回導覽">
-    <label class="width-picker">畫面寬度
-      <select id="reading-width">
-        <option value="compact">窄版</option>
-        <option value="standard" selected>標準</option>
-        <option value="wide">寬版</option>
-      </select>
-    </label>
-    <button type="button" id="dark" aria-pressed="false">黑底</button>
-    <button type="button" id="large" aria-pressed="false">大字</button>
-    <button type="button" id="favorites" aria-haspopup="dialog">收藏夾</button>
-    <button type="button" id="more" aria-haspopup="dialog">工具</button>
-    <button type="button" data-pair-open aria-controls="book-pair" aria-expanded="false" hidden>讀全文</button>
-    <a id="header-source" href="{{ source | relative_url }}"><span>本回</span>原文</a>
-    <a href="{{ '/jinpingmei/comic/' | relative_url }}"><span>漫畫</span>目錄</a>
-    <a href="{{ '/' | relative_url }}" aria-label="回主站，史旺基工作室首頁">回主站</a>
-    <progress id="chapter-progress" aria-label="本回閱讀進度" value="0" max="1"></progress>
-  </nav>
-  <noscript><p>請開啟瀏覽器的 JavaScript 閱讀漫畫，或<a href="{{ source | relative_url }}">閱讀本回原文</a>。</p></noscript>
-  <p id="error" role="status" hidden>這一回的畫格暫時無法載入。請重新整理，或<a href="{{ source | relative_url }}">先讀本回原文</a>。</p>
-  <details id="options" class="settings"><summary>章目與閱讀設定</summary>
-    <div id="tools" hidden>
-      <nav class="booknav" aria-label="選擇閱讀位置">
-        <label>章回 <select id="chapter"></select></label><label>頁次 <select id="page"></select></label>
-        <button type="button" id="backread" hidden>回到剛才那一頁</button><span id="resume" class="resume" role="status"></span>
-      </nav>
-      <div class="controls">
-        <div class="group" role="group" aria-label="閱讀方式"><button class="mode" type="button" id="scroll-mode" aria-pressed="true">直滑條漫</button><button class="mode" type="button" id="page-mode" aria-pressed="false">逐頁翻讀</button><label><input type="checkbox" id="breaks" checked> 回末提醒我休息</label></div>
-        <div class="pager" data-pager><button type="button" data-prev>上一頁</button><span class="position"></span><button type="button" data-next>下一頁</button></div>
-      </div>
-    </div>
-  </details>
+{% endcapture %}
+{% capture comic_pages %}
   {% for r in site.data.jinpingmei_readings %}
     {% assign linked_frames = '' | split: ',' %}
     {% for step in r.steps %}
@@ -76,25 +37,9 @@
       {% endif %}
     {% endfor %}
   {% endfor %}
-  <div class="spread">
-    <div id="comic" aria-label="漫畫正文" tabindex="-1"></div>
-    <aside id="parallel" hidden aria-label="原文對照">
-      <header>
-        <strong id="passage-label"></strong>
-        <button type="button" id="copy-sources" title="複製這格的頁碼、段號與原文連結">複製兩版出處</button>
-        <button id="close-source" type="button">收起</button>
-      </header>
-      <div id="edition" role="group" aria-label="原文顯示方式">
-        <button type="button" data-mode="both" aria-pressed="true" aria-controls="passages">兩版並讀</button>
-        <button type="button" data-mode="wanli" aria-pressed="false" aria-controls="passages">詞話本</button>
-        <button type="button" data-mode="chongzhen" aria-pressed="false" aria-controls="passages">崇禎本</button>
-      </div>
-      <span id="copy-result" role="status"></span>
-      <div id="passages" tabindex="0"></div>
-    </aside>
-  </div>
-  <div class="pager bottom" id="bottom" data-pager hidden><button type="button" data-prev>上一頁</button><span class="position"></span><button type="button" data-next>下一頁</button></div>
-  <p class="readingend" id="end" hidden>{{ chapter.label }}完</p>
+  <div id="comic" aria-label="漫畫正文" tabindex="-1"></div>
+{% endcapture %}
+{% capture comic_recap %}
   {% assign key = page.comic_number | prepend: 'c' %}
   {% assign guide = site.data.jinpingmei_guide.wanli[key] | default: site.data.jinpingmei_guide.common[key] %}
   {% if guide.highlights %}
@@ -104,42 +49,13 @@
     <a href="{{ source | relative_url }}">回原文看完整導讀</a>
   </details>
   {% endif %}
-  <p id="pause-note" hidden>讀完一回了。放下螢幕，看看遠方再繼續吧。<button type="button" id="stop-breaks">不再提醒</button></p>
-  <p id="countdown" hidden><span></span> <button type="button">留在本回</button></p>
-  <nav class="chapter-end" aria-label="章回結尾">
+{% endcapture %}
+{% capture comic_turn %}
     {% if current > 0 %}{% capture previous_url %}/jinpingmei/comic/{{ chapters[previous_index].number | prepend: '00' | slice: -3, 3 }}/{% endcapture %}<a rel="prev" href="{{ previous_url | relative_url }}">回{{ chapters[previous_index].label }}漫畫</a>{% endif %}
-    <a href="{{ source | relative_url }}">讀本回原文</a>
+    <a href="{{ source | relative_url }}">到小說頁 ↗</a>
     {% if next_index < chapters.size %}{% capture next_url %}/jinpingmei/comic/{{ chapters[next_index].number | prepend: '00' | slice: -3, 3 }}/{% endcapture %}<a rel="next" href="{{ next_url | relative_url }}">讀{{ chapters[next_index].label }}漫畫</a>{% else %}<a href="{{ '/jinpingmei/comic/' | relative_url }}">回漫畫目錄</a>{% endif %}
-  </nav>
-  <span class="sr" id="status" role="status"></span>
-  <footer>
-    <div class="footerlinks">
-      <a href="{{ '/jinpingmei/comic/' | relative_url }}">漫畫目錄</a>
-      <a href="{{ '/jinpingmei/comic/cast/' | relative_url }}">漫畫人物</a>
-      <button type="button" id="returntop">閱讀設定</button>
-      <a href="{{ '/' | relative_url }}" aria-label="回主站，史旺基工作室首頁">回主站</a>
-    </div>
-  </footer>
-</main>
-<button id="restore-bar" type="button" hidden>顯示工具列</button>
-<button id="pause-scroll" type="button" hidden>暫停捲動</button>
-<dialog id="preferences" aria-labelledby="preferences-title">
-  <header><h2 id="preferences-title">閱讀工具</h2><button type="button" data-close autofocus>關閉</button></header>
-  <div class="preference-grid">
-    <button type="button" id="parallel-toggle">對照原文</button>
-    <button type="button" id="focus-mode">隱藏工具列</button>
-    <button type="button" id="fullscreen" hidden>全螢幕</button>
-    <button type="button" id="system-theme">跟隨系統明暗</button>
-  </div>
-  <div class="scroll-controls">
-    <label>捲動速度 <select id="speed"><option value="20">慢</option><option value="42" selected>中</option><option value="76">快</option></select></label>
-    <button id="auto-scroll" type="button">自動捲動</button>
-  </div>
-  <p id="scroll-help">直滑時可自動捲動。點一下或滑動畫面就會暫停。</p>
-  <label class="auto-next"><input type="checkbox" id="auto-next"> 讀到回末，十秒後接著讀下一回</label>
-  <p>想換回次或改用逐頁翻讀？<button id="open-options" type="button">回章目與閱讀設定</button></p>
-  <details><summary>對照方式與鍵盤快速鍵</summary><p>點漫畫裡有虛線的詞，就能看到人物身分或白話解釋。漫畫旁白與對白經過改寫。按 O 開關原文對照。兩版可以並讀，也可以單看詞話本或崇禎本。並讀遇到長段，按「展開全段」看上下文。「複製兩版出處」會複製畫格位置、段號和連結，方便做筆記。段號依本站各版本分段，點回次與段號可讀前後文。按 H 切換工具列、F 切換全螢幕、A 開始或暫停捲動。按 Esc 離開。逐頁翻讀時用左右鍵換頁。</p></details>
-</dialog>
+{% endcapture %}
+{% include book/comic-reader.html work=comic_work number=page.comic_number label=chapter.label title="金瓶梅詞話" intro="本回情慾細讀" source=source chapters=numbers gallery=site.data.jinpingmei_comic.image_base %}
 <dialog id="viewer" aria-labelledby="panel-label">
   <header><h2 id="panel-label"></h2><button type="button" data-close autofocus>關閉</button></header>
   <div class="preview" tabindex="0"><img id="preview-image" alt=""></div>
@@ -184,11 +100,5 @@
   <ul id="saved-panels"></ul>
   <p id="collection-status" role="status"></p>
 </dialog>
-<script defer src="{{ book_script | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script defer src="{{ '/assets/js/jinpingmei-comic-metrics.js' | relative_url }}?v=redraw-a1"></script>
-<script defer src="{{ '/assets/js/jinpingmei-comic-tools.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script defer src="{{ '/assets/js/jinpingmei-comic.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-{% assign comic_work = site.data.books | where: 'id', 'jinpingmei' | first %}
-{% include book/parallel.html book=comic_work comic=true number=page.comic_number %}
 </body>
 </html>

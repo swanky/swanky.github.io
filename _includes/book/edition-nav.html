@@ -1,0 +1,14 @@
+{%- if include.work.editions.size > 1 -%}
+<nav class="bk-edition-nav" aria-label="選擇原文版本">
+  <span>原文版本</span>
+  {%- for variant in include.work.editions -%}
+    {%- capture variant_toc %}/{{ include.work.id }}/text/{% unless variant.id == include.work.primary_edition %}{{ variant.id }}/{% endunless %}{% endcapture -%}
+    {%- assign variant_label = variant.label | split: '（' | first -%}
+    {%- if include.current == variant.id -%}
+      <strong aria-current="page" title="{{ variant.label | escape }}">{{ variant_label | escape }}</strong>
+    {%- else -%}
+      <a href="{{ variant_toc | relative_url }}" title="{{ variant.label | escape }}">{{ variant_label | escape }}</a>
+    {%- endif -%}
+  {%- endfor -%}
+</nav>
+{%- endif -%}

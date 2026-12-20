@@ -150,14 +150,19 @@ test('插圖存在，畫格編號與回次相符，舊位置不可重複',()=>{
   }
 });
 
-test('並讀預設列出兩版，出處須由讀者主動複製',()=>{
+test('共用原文欄預設讀全文，兩版摘句保留複製出處和逐格回跳',()=>{
   const html=read('_layouts/jinpingmei-comic.html');
-  const code=read('assets/js/jinpingmei-comic-tools.js');
-  assert.match(html,/data-mode="both" aria-pressed="true"/);
-  assert.doesNotMatch(html,/<select id="edition"/);
-  assert.match(html,/id="copy-sources"/);
-  assert.doesNotMatch(code,/查看這格的兩版出處/);
+  const pair=read('_includes/book/parallel.html');
+  const code=read('assets/js/book-parallel.js');
+  assert.match(html,/include book\/comic-reader\.html/);
+  assert.doesNotMatch(html,/id="(?:parallel|edition)"/);
+  assert.match(pair,/data-pair-ed=/);
+  assert.match(pair,/data-pair-compare aria-pressed="false"/);
+  assert.match(code,/setMode\(false\)/);
+  assert.match(code,/button.id = 'copy-sources'/);
   assert.match(code,/navigator.clipboard.writeText/);
+  assert.match(code,/frame.href/);
+  assert.match(code,/relation\(r\), chapter\(r.chapter\), para\(r.id\), r.href/);
 });
 test('第十三、二十二、三十三回插格保留歷史收藏位置',()=>{
   const panels=buildPanels(load([13,22,33]).comicChapters);

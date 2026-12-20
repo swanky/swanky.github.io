@@ -1,17 +1,34 @@
 {%- comment -%}
   通用頂欄。brand_url／brand_name 必填。可傳 brand_sub、seal、toc_url／toc_label、portraits_url。
+  目錄與人物頁傳 work、section，書內導覽在窄螢幕獨立一列。
   章回頁傳 reader_tools，可另外傳 edition_links（用回號配對的連結）及 ann_toggle。
 {%- endcomment -%}
-  <header class="bk-topbar{% if include.reader_tools %} bk-topbar--reader{% endif %}">
+  <header class="bk-topbar{% if include.reader_tools %} bk-topbar--reader{% elsif include.work %} bk-topbar--work{% endif %}">
     <a class="bk-brand" href="{{ include.brand_url | relative_url }}">
       {%- if include.seal %}<span class="bk-seal" aria-hidden="true">{{ include.seal }}</span>{% endif -%}
       <span>{{ include.brand_name }}{% if include.brand_sub %}<small>{{ include.brand_sub }}</small>{% endif %}</span>
     </a>
-    <nav class="bk-topnav" aria-label="閱讀導覽">
+    {%- if include.work %}
+    {%- capture work_root %}/{{ include.work.id }}/{% endcapture -%}
+    {%- assign work_comic_url = work_root | append: 'comic/' -%}
+    {%- assign work_comic = site.pages | where: 'url', work_comic_url | first -%}
+    <nav class="bk-work-links" aria-label="書內導覽">
+      {% if include.section == 'text' %}<a href="#chapter-picker" aria-current="page">原文目錄</a>
+      {% else %}<a href="{{ work_root | append: 'text/' | relative_url }}">原文目錄</a>{% endif %}
+      {% if include.section == 'characters' %}<a href="#charlist" aria-current="page">人物</a>
+      {% else %}<a href="{{ work_root | append: 'characters/' | relative_url }}">人物</a>{% endif %}
+      {% if work_comic %}<a href="{{ work_comic_url | relative_url }}">漫畫</a>{% endif %}
+      {% if include.studio_url %}<a href="{{ include.studio_url | relative_url }}">影像工作室</a>{% endif %}
+      <a href="{{ '/books/search/' | relative_url }}">找原文</a>
+    </nav>
+    {%- endif %}
+    <nav class="bk-topnav" aria-label="{% if include.work %}站內導覽{% else %}閱讀導覽{% endif %}">
+      {%- unless include.work %}
       {%- if include.toc_url %}<a href="{{ include.toc_url | relative_url }}">{{ include.toc_label | default: '回目列表' }}</a>{% endif %}
       {%- if include.portraits_url %}<a class="hide-m" href="{{ include.portraits_url | relative_url }}">人物</a>{% endif %}
       <a href="{{ '/books/search/' | relative_url }}">找原文</a>
-      {% unless include.toc_url == '/books/' %}<a class="hide-m" href="{{ '/books/' | relative_url }}">全部作品</a>{% endunless %}
+      {%- endunless %}
+      {% unless include.toc_url == '/books/' %}<a{% unless include.work %} class="hide-m"{% endunless %} href="{{ '/books/' | relative_url }}">全部作品</a>{% endunless %}
       <a href="{{ '/' | relative_url }}">回主站</a>
     </nav>
     {%- if include.reader_tools %}

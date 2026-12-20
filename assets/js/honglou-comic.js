@@ -11,6 +11,10 @@
   const gallery = $('#saved');
   const opener = $('[data-saved]');
   const saves = [...document.querySelectorAll('[data-save]')];
+  const page = $('.episode');
+  const number = page?.dataset.number;
+  const panels = page ? [...page.querySelectorAll('.panel')] : [];
+  let reader;
   const caption = el => $('.narration', el).textContent.trim();
   function favorites() {
     try {
@@ -21,7 +25,7 @@
   }
   function sync() {
     const list = favorites();
-    opener.textContent = '我的收藏' + (list.length ? ' ' + list.length : '');
+    opener.textContent = page ? '收藏夾' : '我的收藏' + (list.length ? ' ' + list.length : '');
     for (const btn of saves) {
       const current = list.some(x => x.n === number && btn.closest('.panel').id === 'frame-' + x.id);
       btn.hidden = false;
@@ -39,7 +43,16 @@
       const label = document.createElement('small');
       const remove = document.createElement('button');
       a.href = gallery.dataset.base + n + '/#frame-' + id;
-      a.onclick = () => gallery.close();
+      a.onclick = e => {
+        if (e.metaKey || e.shiftKey || e.ctrlKey || e.altKey) return;
+        gallery.close();
+        if (n !== number) return;
+        const index = panels.findIndex(panel => panel.id === 'frame-' + id);
+        if (index < 0) return;
+        e.preventDefault();
+        reader.go(index);
+        $('.art', panels[index]).focus({preventScroll:true});
+      };
       img.alt = alt;
       img.loading = 'lazy';
       img.src = gallery.dataset.art + n + '/' + n + '-' + id + '.webp';
@@ -66,8 +79,6 @@
     clearTimeout(timer);
     timer = setTimeout(() => { notice.hidden = true }, 2400);
   }
-  const page = $('.episode');
-  const number = page?.dataset.number;
   if (gallery.showModal) {
     opener.hidden = false;
     opener.onclick = () => { sync(); gallery.showModal() };
@@ -75,7 +86,8 @@
       const panel = btn.closest('.panel');
       toggle({n:number,id:panel.id.slice(6),alt:$('img',panel).alt,line:caption(panel)});
     };
-    window.addEventListener('storage', sync);
+    sync();
+    window.addEventListener('storage', e => { if (!e.key || e.key === key + 'saved') sync() });
     window.addEventListener('pageshow', sync);
   }
   for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', e => {
@@ -90,6 +102,7 @@
     const veil = $('[data-veil]');
     const ranges = $('.ranges nav');
     const start = $('[data-start]');
+    $('[data-restart]').hash = 'comic';
     const entries = items.map(li => ({
       li, text: (li.textContent + li.dataset.search).replace(/\s+/g, '')
     }));
@@ -140,7 +153,6 @@
     return;
   }
 
-  const panels = [...page.querySelectorAll('.panel')];
   const definition = $('#definition');
   if (definition?.showModal) {
     // 只取本回已有的詞條。詞解在另一個視窗裡，不混入分享、收藏或對讀的台詞。
@@ -176,25 +188,7 @@
       definition.showModal();
     });
   }
-  const remember = el => store('last', number + '/' + el.id.slice(6));
-  const target = document.getElementById(location.hash.slice(1));
-  const progress = $('.progress');
-  let active, raf;
-  function track() {
-    raf = 0;
-    const limit = window.innerHeight * .48;
-    const visible = panels.findLast(p => p.getBoundingClientRect().top < limit) || panels[0];
-    if (visible !== active) {
-      active = visible;
-      remember(active);
-      progress.style.transform = 'scaleX(' + (panels.indexOf(active) + 1) / panels.length + ')';
-    }
-  }
-  window.addEventListener('pageshow', e => {
-    if (!e.persisted && panels.includes(target)) target.scrollIntoView();
-    track();
-    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(track) }, {passive:true});
-  }, {once:true});
+  reader = window.initHonglouReader({panels, number, base:gallery.dataset.base, read, store});
 
   const loupe = $('#loupe');
   if (!loupe.showModal) return;
@@ -225,7 +219,7 @@
     $('nav span', loupe).textContent = (i + 1) + ' ／ ' + panels.length;
     $('[data-step="-1"]').disabled = !i;
     $('[data-step="1"]').disabled = i === panels.length - 1;
-    remember(panel);
+    reader.go(i, false);
   }
   panels.forEach((panel, i) => $('.art', panel).addEventListener('click', e => {
     if (e.metaKey || e.shiftKey || e.ctrlKey || e.altKey) return;
@@ -239,7 +233,7 @@
     if (e.key === 'ArrowRight') display(index + 1);
   });
   loupe.onclose = () => {
-    panels[index].scrollIntoView({block:'start'});
+    reader.go(index);
     $('.art', panels[index]).focus({preventScroll:true});
   };
 
@@ -256,7 +250,7 @@
     button.onclick = () => {
       const panel = button.closest('.panel');
       const url = new URL(location.pathname, location.origin);
-      if (panel) url.hash = panel.id;
+      url.hash = panel ? panel.id : 'comic';
       link.value = url.href;
       $('label[for=link]').textContent = '《紅樓夢》第' + Number(number) + '回' +
         (panel ? '・第 ' + (panels.indexOf(panel) + 1) + ' 格' : '・從頭讀');
@@ -266,7 +260,7 @@
         preview.src = $('img',panel).src;
         preview.alt = $('img',panel).alt;
       }
-      note.value = panel ? caption(panel) : $('.hook').textContent;
+      note.value = panel ? caption(panel) : $('.desire-note p').textContent;
       manual.hidden = true;
       status.textContent = '';
       native.hidden = !navigator.share;

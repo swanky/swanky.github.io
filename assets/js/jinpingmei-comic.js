@@ -10,6 +10,9 @@
   const data = window.comicChapters;
   if (!data?.[requestedChapter]?.pages?.length || chapterIndex < 0) {
     byId('error').hidden = false;
+    byId('options').hidden = true;
+    document.querySelectorAll('.reader-links button,.reader-links label,#returntop,#chapter-progress').forEach(el => { el.hidden=true; });
+    byId('retry-comic').onclick=()=>location.reload();
     return;
   }
   const pages=[], sections=[];
@@ -69,6 +72,8 @@
   // An animated native fragment jump can continue past the requested panel.
   if(returningToPanel)document.documentElement.style.scrollBehavior='auto';
   let currentPanel=returningToPanel?targetPanel:1;
+  let selectedEdition = preference('parallel-mode');
+  if (!['wanli','chongzhen'].includes(selectedEdition)) selectedEdition = 'wanli';
   let paged=preference('paged',String(memory.paged===true))==='true';
   function preference(name,fallback) {
     try {return localStorage.getItem('swanky.comic.'+name)??fallback;} catch {return fallback;}
@@ -94,7 +99,7 @@
   byId('comic').dataset.width=widthPicker.value;
   function keepPosition(change){
     // Keep the same point in the visible panel under the reading line.
-    const mark=Math.min(innerHeight*.35,240);
+    const mark=window.comicReadingLine();
     const frame=sections[at].querySelectorAll('.frame')[currentPanel-1];
     const before=frame.getBoundingClientRect();
     change();
@@ -114,28 +119,38 @@
     if(content) node.textContent=content;
     return node;
   };
-  function record() {
+  function record(link=false) {
     const {n,page}=pages[at];
     const entry=pages[at].entry;
     const frame=entry.panels[currentPanel-1];
-    const mode=byId('edition').dataset.mode;
-    const edition=mode==='chongzhen'||(mode==='both'&&frame.sources.contextEdition==='wanli')?'chongzhen':'wanli';
+    const edition=selectedEdition||(frame.sources.contextEdition==='wanli'?'chongzhen':'wanli');
     byId('header-source').href=sourceUrl(edition,frame.sources[edition][0],page,currentPanel,frame.id);
     const foot=sections[at].querySelector('.folio a');
     foot.href=byId('header-source').href;
     foot.textContent='第 '+currentPanel+' 格 · '+(edition==='wanli'?'詞話本':'崇禎本')+' ↗';
-    readingTools?.sync();
     try {localStorage.setItem(key,JSON.stringify({id:frame.id,n,page,panel:currentPanel,paged,large,updatedAt:Date.now()}));localStorage.setItem('swanky.comic.last-chapter',JSON.stringify({id:frame.id,n,page,panel:currentPanel}));} catch {}
-    if(params.has('frame')||location.hash==='#last-page'||/^#ch\d+-p\d+$/i.test(location.hash)){
+    if(link||params.has('frame')||location.hash==='#last-page'||/^#ch\d+-p\d+$/i.test(location.hash)){
       const hash='#ch'+n+'-p'+page;
       try {
         const url=new URL(location.href);
         url.hash=hash;
         if(frame.id)url.searchParams.set('frame',frame.id);
-        if(currentPanel>1)url.searchParams.set('panel',currentPanel);else url.searchParams.delete('panel');
-        if(url.href!==location.href)history.replaceState(null,'',url.href);
+        url.searchParams.set('panel',currentPanel);
+        if(url.href!==location.href)history.replaceState(history.state,'',url.href);
       } catch {}
     }
+    if(reader.dataset.currentFrame!==frame.id){
+      reader.dataset.currentFrame=frame.id;
+      document.dispatchEvent(new CustomEvent('comic:frame',{detail:{id:frame.id}}));
+    }
+  }
+  // Selecting a frame is independent of scrolling it into view. Each caller
+  // controls its own scroll container, including the shared text pane.
+  function selectPanel(index,panel){
+    const reveal=paged&&at!==index;
+    at=index;currentPanel=panel;returningToPanel=true;
+    if(reveal)display();else syncControls();
+    record(true);
   }
   function sourceUrl(edition,anchor,page,panel,id) {
     const serial=anchor?.slice(2,5)??String(requestedChapter).padStart(3,'0');
@@ -294,7 +309,7 @@
         const frame=sections[index]?.querySelectorAll('.frame')[mark.panel-1];
         if(!frame)return;
         e.preventDefault();collection.close();
-        at=index;currentPanel=mark.panel;returningToPanel=true;display();record();
+        selectPanel(index,mark.panel);
         frame.scrollIntoView({block:'center',behavior:'instant'});
         frame.querySelector('a').focus({preventScroll:true});
       };
@@ -358,19 +373,13 @@
         if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!viewer.showModal)return;
         e.preventDefault();showImage(img,mark,line);
       };
-      const compare=text('button','compare','對照原文');
-      compare.setAttribute('aria-controls','parallel');
-      compare.onclick=()=>{
-        at=index;currentPanel=j+1;returningToPanel=true;
-        syncControls();record();
-        readingTools.openParallel();
-      };
-      const fullText=text('button','','讀全文');
+      const fullText=text('button','','全回原文');
       fullText.type='button';
       fullText.dataset.pairOpen='';
       fullText.setAttribute('aria-controls','book-pair');
+      fullText.setAttribute('aria-expanded','false');
       fullText.hidden=true;
-      tools.append(feedback,compare,fullText,star,share);
+      tools.append(feedback,fullText,star,share);
       const description=caption(line);
       description.append(tools);frame.append(description);
       page.append(frame);
@@ -410,14 +419,15 @@
   });
   refreshStars();
   const readingTools=window.initComicTools({
-    byId,preference,remember,keepPosition,jumpToContents,sourceUrl,record,requestedChapter,
-    resume:()=>{returningToPanel=false;},
-    current:()=>{
-      const item=pages[at],panel=item.entry.panels[currentPanel-1];
-      const frame=sections[at].querySelectorAll('.frame')[currentPanel-1];
-      return {frame,paged,page:item.page,number:currentPanel,
-        id:panel.id,sources:panel.sources,extraLabel:panel.extraLabel,caption:panel.text};
-    }
+    byId,preference,remember,jumpToContents,requestedChapter,
+    resume:()=>{returningToPanel=false;},isPaged:()=>paged
+  });
+  document.addEventListener('pair:select',({detail})=>{
+    const pos=positions.get(detail?.id);
+    if(!pos||!['wanli','chongzhen'].includes(detail.edition))return;
+    selectedEdition=detail.edition;
+    if(at===pos.index&&currentPanel===pos.panel)record(true);
+    else selectPanel(pos.index,pos.panel);
   });
   function syncControls() {
     const {n,page}=pages[at];
@@ -469,7 +479,7 @@
     returningToPanel=false;
     currentPanel=1;
     byId('backread').hidden=true;
-    at=target;display();record();
+    at=target;display();record(true);
     if(align) scrollToCurrent();
     byId('status').textContent=sections[at].getAttribute('aria-label');
   }
@@ -510,44 +520,59 @@
     if(paged)sections[at].scrollIntoView({block:'start',behavior:'instant'});else scrollToCurrent();
     sections[at].querySelector('.to-menu').focus({preventScroll:true});
   };
-  const resumeTracking=()=>{returningToPanel=false;};
+  const resumeTracking=e=>{if(!e.target.closest?.('#book-pair'))returningToPanel=false;};
   window.addEventListener('wheel',resumeTracking,{passive:true});
   window.addEventListener('touchmove',resumeTracking,{passive:true});
-  window.addEventListener('pointerdown',e=>{if(e.clientX>=document.documentElement.clientWidth)resumeTracking();});
-  window.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageUp','PageDown','Home','End',' '].includes(e.key))resumeTracking();});
+  window.addEventListener('pointerdown',e=>{if(e.clientX>=document.documentElement.clientWidth)resumeTracking(e);});
+  window.addEventListener('keydown',e=>{if(!e.target.closest?.('.pair-body')&&['ArrowDown','ArrowUp','PageUp','PageDown','Home','End',' '].includes(e.key))returningToPanel=false;});
   window.addEventListener('scroll',()=>{
     if(quiet||returningToPanel||scrollJob)return;
     scrollJob=requestAnimationFrame(()=>{
       scrollJob=0;
       if(quiet||returningToPanel)return;
-      const mark=Math.min(innerHeight*.35,240);
+      const mark=window.comicReadingLine();
       let lo=paged?at:0,hi=paged?at:sections.length-1;
       while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(sections[mid].getBoundingClientRect().top<=mark)lo=mid;else hi=mid-1;}
-      const frames=sections[lo].querySelectorAll('.frame');
+      const tops=Array.from(sections[lo].querySelectorAll('.frame'),frame=>frame.getBoundingClientRect().top);
       let panel=1;
-      for(let j=1;j<frames.length;j++){
-        const top=frames[j].getBoundingClientRect().top;
-        if(top<=mark&&top>frames[j-1].getBoundingClientRect().top+1)panel=j+1;
+      for(let j=1;j<tops.length;j++){
+        if(tops[j]<=mark&&tops[j]>tops[j-1]+1)panel=j+1;
       }
+      // Scrolling selects a row. Keep its explicitly chosen panel on the right.
+      if(lo===at&&Math.abs(tops[panel-1]-tops[currentPanel-1])<=1)panel=currentPanel;
       if(lo!==at||panel!==currentPanel){at=lo;currentPanel=panel;syncControls();record();}
     });
   },{passive:true});
-  window.addEventListener('hashchange',()=>{const n=Number(location.hash.match(/^#ch(\d+)-p\d+$/i)?.[1]);if(n&&n!==requestedChapter){location.href=chapterUrl(n)+location.hash;return}const i=fragment();if(i>=0)go(i,true);});
+  window.addEventListener('hashchange',()=>{
+    const n=Number(location.hash.match(/^#ch(\d+)-p\d+$/i)?.[1]);
+    const query=new URLSearchParams(location.search);
+    if(n&&n!==requestedChapter){
+      const same=query.get('frame')?.startsWith('jpm-'+String(n).padStart(3,'0')+'-');
+      location.href=chapterUrl(n)+(same?location.search:'')+location.hash;
+      return;
+    }
+    const index=fragment();
+    if(index<0)return;
+    const pos=positions.get(query.get('frame')||legacyId(index+1,query.get('panel')));
+    if(pos?.index!==index)return go(index,true);
+    selectPanel(index,pos.panel);
+    sections[at].querySelectorAll('.frame')[currentPanel-1].scrollIntoView({block:'center',behavior:'instant'});
+  });
   document.addEventListener('keydown',e=>{
-    if(!paged||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('dialog,select,input,textarea,summary,#parallel'))return;
+    if(!paged||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('dialog,select,input,textarea,summary,.pair-body'))return;
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(at+(e.key==='ArrowLeft'?-1:1),true);}
   });
   byId('tools').hidden=false;display();record();
   if(at>0&&direct<0) byId('resume').textContent='接續上次閱讀';
   if(returningToPanel){
-    const frame=sections[at].querySelectorAll('.frame')[targetPanel-1];
+    const frame=sections[at].querySelectorAll('.frame')[currentPanel-1];
     // Let the browser finish navigating to the page fragment before centering its panel.
     const loaded=document.readyState==='complete' ? Promise.resolve() :
       new Promise(resolve=>window.addEventListener('load',resolve,{once:true}));
     Promise.all([loaded,document.fonts.ready,frame.querySelector('img').decode().catch(()=>{})]).then(()=>{
       requestAnimationFrame(()=>{
         document.documentElement.style.removeProperty('scroll-behavior');
-        if(returningToPanel)frame.scrollIntoView({block:'center',behavior:'instant'});
+        if(returningToPanel&&reader.dataset.currentFrame===frame.dataset.pairId)frame.scrollIntoView({block:'center',behavior:'instant'});
       });
     });
   }

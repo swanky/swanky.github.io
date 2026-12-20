@@ -1,0 +1,140 @@
+/* The reader supplies the page, type scale, colour scheme and frame widths. */
+.scrollbook .guide details,
+.scrollbook .panel details { margin: 0; border: 0; padding: 0; }
+.scrollbook .guide summary,
+.scrollbook .panel summary,
+.scrollbook .closing summary {
+  color: var(--red); text-align: start; font: 500 .92rem/1.55 var(--sans);
+  min-height: 44px; padding: .65rem 0;
+}
+.scrollbook .guide details + details { border-top: 1px solid var(--rule); }
+.scrollbook .scenes {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0 1rem; padding-bottom: .5rem;
+}
+.scrollbook .scenes a { padding: .55rem 0; }
+.scrollbook .scenes small { color: var(--red); margin-right: .75rem; font-variant-numeric: tabular-nums; }
+.scrollbook #glossary dl {
+  display: grid; grid-template-columns: minmax(3em, max-content) minmax(0, 1fr);
+  gap: .7rem 1rem; margin: .4rem 0 1rem;
+}
+.scrollbook #glossary dt { font-weight: 700; max-width: 6em; }
+.scrollbook #glossary dd { margin: 0; }
+
+/* Keep the first scene close to the chapter title. */
+.scrollbook #comic .readinghead { width: min(100%, var(--panel, 100%)); }
+.scrollbook #comic .scene {
+  display: flex; align-items: center; gap: .85rem; width: min(100%, var(--panel, 100%));
+  margin: 0 auto .65rem; color: var(--red); font: 600 1rem/1.55 var(--serif);
+  letter-spacing: .06em; scroll-margin-top: 3.8rem;
+}
+.scrollbook .scene::after { content: ""; flex: 1; border-bottom: 1px solid var(--rule); }
+.scrollbook #comic .panel { margin-inline: auto; scroll-margin-top: 3.8rem; }
+.scrollbook #comic:not(.paged) .panel + :is(.panel, .scene) { margin-top: clamp(24px, 5vw, 46px); }
+/* Reserve each image's height before lazy loading, including deep links. */
+.scrollbook #comic .art img { aspect-ratio: auto var(--ratio, 2 / 1); height: auto; object-fit: contain; }
+.scrollbook #comic .art img[width="1536"][height="1024"] { aspect-ratio: auto 3 / 2; }
+@supports (aspect-ratio: auto attr(width type(<number>)) / attr(height type(<number>))) {
+  .scrollbook #comic .art img { aspect-ratio: auto attr(width type(<number>)) / attr(height type(<number>)); }
+}
+.scrollbook #comic.paged .art { background: var(--paper); }
+.scrollbook #comic.paged .art img { max-height: 73dvh; background: var(--paper); }
+.scrollbook .panel figcaption { margin: .55rem auto 0; padding: 0 3px; overflow-wrap: anywhere; }
+.scrollbook .panel figcaption > p {
+  display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); gap: .4rem;
+  font-size: var(--reading-size); text-wrap: pretty;
+}
+.scrollbook #comic .panel .folio {
+  display: block; width: auto; margin: .35em 0 0; order: 0; grid-column: 1;
+  color: var(--muted); font: 500 .82rem/1.55 var(--sans); font-variant-numeric: tabular-nums;
+}
+.scrollbook #comic .panel .narration, .scrollbook #loupe .narration {
+  display: grid; gap: .5rem; min-width: 0; max-width: none;
+  padding: 0; border: 0; background: transparent;
+}
+.scrollbook .narration .voice {
+  display: block; max-width: 33em; border-inline-start: 2px solid var(--rule);
+  padding: 4px 9px 4px 12px;
+}
+.scrollbook .narration .speech {
+  display: block; width: fit-content; max-width: 32em; background: var(--cream);
+  border: 1px solid var(--rule); border-radius: 18px; padding: .5em .85em;
+  font: 510 1em/1.64 var(--sans); letter-spacing: .025em; text-align: start;
+}
+.scrollbook .narration .tune { color: var(--red); font-weight: 700; letter-spacing: .1em; }
+.scrollbook .narration .term {
+  display: inline; color: var(--red); font: inherit; letter-spacing: inherit;
+  border: 0; padding: 0; min-height: 0; text-decoration: underline dotted;
+  text-underline-offset: .2em; vertical-align: baseline;
+}
+.scrollbook .narration .term:hover { text-decoration-style: solid; }
+.scrollbook .panel .reading-note, .scrollbook .under { margin-inline-start: 2.1rem; }
+.scrollbook .reading-note div {
+  padding: .6rem 1rem; color: var(--muted); border-inline-start: 2px solid var(--rule);
+  font: 400 1rem/1.85 var(--sans);
+}
+.scrollbook .under { border-bottom: 1px solid var(--rule); }
+.scrollbook .personal {
+  display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center;
+  font: 500 .9rem/1.5 var(--sans);
+}
+.scrollbook .personal button { min-height: 38px; border: 0; padding: 4px 9px; color: var(--muted); }
+.scrollbook .personal button:is(:hover, :focus-visible, [aria-pressed=true]) { color: var(--red); background: var(--cream); }
+.scrollbook.quiet-reading .panel:not(:focus-within) .personal { visibility: hidden; }
+.scrollbook .collate { display: flex; flex-wrap: wrap; gap: 1.5rem; padding: .5rem 0 1rem; }
+.scrollbook .collate > div { min-width: 0; flex: 1 1 210px; }
+.scrollbook .collate h3 { margin: 0; color: var(--red); font-size: 1.1rem; }
+.scrollbook .collate blockquote { margin: .6rem 0; font: 400 var(--reading-size)/1.9 var(--serif); }
+.scrollbook .collate a + blockquote { border-top: 1px solid var(--rule); margin-top: 1rem; padding-top: 1rem; }
+.scrollbook .closing { text-align: center; margin-top: 1rem; }
+.scrollbook .closing > p { font-weight: 700; color: var(--red); margin: 15px auto; }
+.scrollbook .closing button { margin-right: .65rem; }
+.scrollbook .closing .recap { max-width: 42em; margin: 12px auto; text-align: start; }
+.scrollbook .closing .recap summary { margin: auto; }
+.scrollbook .recap p { margin-bottom: .75rem; }
+
+/* Native dialogs share the same backdrop, focus ring and paper as the reader. */
+.scrollbook :is(#definition, #saved, #send) form { float: right; margin: .65rem 0 .65rem .5rem; }
+.scrollbook :is(#definition, #saved, #send) h2 { padding: 1rem 0; overflow-wrap: anywhere; }
+.scrollbook #definition { max-width: min(24rem, 90vw); }
+.scrollbook #definition p { clear: both; font-size: 1.1rem; }
+.scrollbook #saved p { clear: both; color: var(--muted); }
+.scrollbook #saved ol { list-style: none; padding: 0; margin: 12px 0; }
+.scrollbook #saved li, .scrollbook #saved li a { display: flex; gap: 12px; align-items: center; }
+.scrollbook #saved li { padding: 10px 0; border-top: 1px solid var(--rule); }
+.scrollbook #saved li a { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.scrollbook #saved img { width: 32%; height: auto; object-fit: contain; }
+.scrollbook #saved small { display: block; color: var(--muted); }
+.scrollbook #send img { display: block; clear: both; width: 100%; height: 21dvh; object-fit: contain; }
+.scrollbook #send label { display: block; clear: both; margin-top: .75rem; }
+.scrollbook #send :is(input, textarea) {
+  display: block; width: 100%; padding: .6rem; margin: .35rem 0; font: inherit;
+  color: var(--ink); background: var(--cream); border: 1px solid var(--rule); border-radius: 3px;
+}
+.scrollbook #send .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.scrollbook #send .cta { background: var(--red); color: var(--paper); border-color: var(--red); }
+.scrollbook #send [role=status] { color: var(--muted); margin-top: .75rem; }
+.scrollbook .notice {
+  position: fixed; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom));
+  transform: translateX(-50%); z-index: 61; pointer-events: none; width: max-content;
+  max-width: 90%; padding: .75rem 1rem; border-radius: 10px; color: var(--paper); background: var(--ink);
+}
+.scrollbook #loupe { width: min(96vw, 1600px); max-height: 96dvh; padding: 0 10px 10px; }
+.scrollbook #loupe :is(form, nav) {
+  display: flex; align-items: center; justify-content: space-between; gap: .4rem; padding-block: 10px;
+}
+.scrollbook #loupe form { position: sticky; top: 0; background: var(--paper); }
+.scrollbook #loupe .detail { overflow: auto; max-height: 64dvh; overscroll-behavior: contain; }
+.scrollbook #loupe img { display: block; margin: auto; max-height: 64dvh; max-width: 100%; cursor: zoom-in; }
+.scrollbook #loupe .magnified img { max-height: none; max-width: none; width: 200%; cursor: zoom-out; }
+.scrollbook #loupe p { margin: auto; max-width: 33em; font-size: clamp(18px, 2.2vw, 21px); }
+.scrollbook:has(#comic.large) #loupe p { font-size: 1.48rem; }
+@media (max-width: 959px) {
+  .scrollbook.pair-open .notice { top: calc(3.8rem + env(safe-area-inset-top)); bottom: auto; }
+}
+@media (max-width: 620px) {
+  .scrollbook .personal button { min-height: 44px; }
+  .scrollbook .panel figcaption > p { grid-template-columns: 1.35rem minmax(0, 1fr); }
+  .scrollbook .panel .reading-note, .scrollbook .under { margin-inline-start: 1.75rem; }
+  .scrollbook #loupe button { padding-inline: .55rem; }
+}
