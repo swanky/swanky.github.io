@@ -343,7 +343,7 @@ function boot() {
   on('hdc-share', 'click', onShare);
   on('hdc-view-merged', 'click', () => { state.view = 'merged'; renderGraph(); gtag('event', 'hd_relationship_view_toggle', { view: 'merged' }); });
   on('hdc-view-side', 'click', () => { state.view = 'side'; renderGraph(); gtag('event', 'hd_relationship_view_toggle', { view: 'side' }); });
-  for (const pos of ['top', 'mid', 'end']) on(`hdc-report-${pos}`, 'click', () => onReportCta(pos));
+  on('hdc-report-end', 'click', () => onReportCta('end'));
   gtag('event', 'hd_relationship_page_view', {});
 }
 

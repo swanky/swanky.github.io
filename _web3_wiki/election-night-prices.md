@@ -15,7 +15,7 @@ takeaways:
   - 每二十分鐘一筆，看不到中間的起伏
 category: prediction
 order: 12
-verified: 2026-12-10
+verified: 2026-12-19
 permalink: /education/crypto/wiki/election-night-prices/
 nav_active: education
 related: [hit-rate-scorecard, win-probability-vs-vote-share, price-and-volume, uma-optimistic-oracle, taiwan-legal-boundary]
@@ -24,6 +24,9 @@ deep:
     url: /technical/taiwan-election-polymarket-scorecard/#night
     note: 沿著開票夜的時間軸，逐格列出三個縣市每二十分鐘的價格。
 sources:
+  - name: 中選會 12 月 18 日重行審定結果
+    url: https://web.cec.gov.tw/central/article/66717
+    note: 2026-12-19 查核。依雲林與花蓮地院重新計票結果更正票數，兩縣當選人不變。
   - name: 中央選舉委員會，115 年選舉計票資訊查詢網站
     url: https://vote.cec.gov.tw/
     note: 2026-12-10 讀取。網站提供計票資料、各投票所結果下載與計票過程錄影。
@@ -45,7 +48,9 @@ sources:
 
 雲林在截止時約八成六，當晚大起大落，晚上七點四十分到十點之間三度穿過五成，十點四十分才跌到接近零。回頭看開票結果，前兩名只差 173 票。
 
-平台價格由人工智慧（AI）工具整理，[尚未用官方資料逐筆核對]({{ '/technical/taiwan-election-polymarket-scorecard/' | relative_url }}#limits)。票數以中央選舉委員會（中選會）為準。雲林與花蓮都已向法院聲請重新計票，截至 2026 年 12 月 10 日尚無最終結果。
+**開票夜之後，兩地法院重新計票。** [中央選舉委員會（中選會）12 月 18 日公布的結果](https://web.cec.gov.tw/central/article/66717)顯示，雲林的票差縮小到 150 票，花蓮從 357 票縮小到 238 票。當選人都是原先的開票第一名。讀當晚的走勢，仍要對照那時已經開出的票數，不能把幾週後才知道的結果算進去。
+
+平台價格由人工智慧（AI）工具整理，[尚未用平台資料逐筆核對]({{ '/technical/taiwan-election-polymarket-scorecard/' | relative_url }}#limits)。這次查核的是選舉結果，平台最終怎麼結案仍未查證。
 
 ## 往深一層
 
@@ -53,7 +58,7 @@ sources:
 
 **取樣間隔決定看得到多細。**這份紀錄每 20 分鐘取一筆，兩筆之間的起伏看不到，連線也無法指出第一個改變看法的人是幾點幾分得到消息。每個時間點只有一個數字，分不出它是成交價還是買方願付的最高價和賣方願收的最低價取平均，原因見[畫面上的價格與交易量]({{ '/education/crypto/wiki/price-and-volume/' | relative_url }})。
 
-**猜中的題目也會震盪。**花蓮依開票結果暫算「中」，但市場最看好的人在下午五點二十分一度掉到約 38%，九點四十分才回到九成以上。成績單上的一個勾，中間有過這一段。
+**猜中的題目也會震盪。** 花蓮這題猜中了。市場最看好的人在下午五點二十分一度掉到約 38%，晚上九點四十分才回到九成以上。成績單上的一個勾，中間有過這一段。
 
 **價格轉向不等於題目結案。**結案要另外走[提案與異議的程序]({{ '/education/crypto/wiki/uma-optimistic-oracle/' | relative_url }})。
 

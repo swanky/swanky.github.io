@@ -20,7 +20,7 @@ keywords: 銀行虛擬資產保管, 入金確認數, 提幣告警, 帳務核對,
 
 2026 年 10 月 30 日，台灣時間早上 7 點 56 分，幣安一筆未經授權的轉帳在以太坊上完成。數量是 2,961.9 ETH。這時平台已經暫停提領。讀到這裡，我想知道的是：停機之後，誰又簽了一次？幣安的初步調查給了一個容易漏看的細節：這筆交易早已送出，一直在等鏈上確認。光看完成時間，無從推定當時有人重新簽署。[〔1〕](https://www.binance.com/en/blog/community/3229153443759566763)
 
-十四分鐘後，應變團隊做了另一件事。他們讓同一個熱錢包在鏈上清除既有的程式委派。我把研究手記裡的兩筆交易查回公開區塊紀錄：建立委派的時間是凌晨 **04:20:59**，清除委派是 **08:10:35**，都換算成台灣時間。相隔的 3 小時 49 分 36 秒，是兩筆交易收錄的時間差。要算值班團隊花多久才發現、多久才採取行動，還需要內部告警和處置紀錄。[〔2〕](https://eth.blockscout.com/api/v2/transactions/0xad99264d5532ae0dd04b2004eebda05f25657e70dacb764f7ac8d4ccd051298b) [〔3〕](https://eth.blockscout.com/api/v2/transactions/0xafbf94c92a8d749988411669fa14d4f8866d9b4420b4ebd299f28e958dac7209)
+十四分鐘後，應變團隊做了另一件事。他們讓同一個熱錢包在鏈上清除既有的程式委派。我把研究手記裡的兩筆交易查回公開區塊紀錄：建立委派的時間是凌晨 **04:20:59**，清除委派是 **08:10:35**，都換算成台灣時間。相隔的 3 小時 49 分 36 秒，是兩筆交易收錄的時間差。要算值班團隊花多久才發現、多久才採取行動，還需要內部告警和處置紀錄。[〔2〕](https://etherscan.io/tx/0xad99264d5532ae0dd04b2004eebda05f25657e70dacb764f7ac8d4ccd051298b) [〔3〕](https://etherscan.io/tx/0xafbf94c92a8d749988411669fa14d4f8866d9b4420b4ebd299f28e958dac7209)
 
 <figure><picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/diagrams/bank-crypto-release-timeline-mobile.svg' | relative_url }}"><img width="800" height="260" src="{{ '/assets/img/diagrams/bank-crypto-release-timeline.svg' | relative_url }}" alt="幣安暫停提領後，先前廣播的轉帳在 07:56 完成，08:10 清除委派。" style="width:100%;height:auto"></picture><figcaption>依幣安初報整理，時間為台灣時間。清除委派的收據可在鏈上核對。</figcaption></figure>
 
@@ -53,7 +53,7 @@ keywords: 銀行虛擬資產保管, 入金確認數, 提幣告警, 帳務核對,
 
 先看一筆誰都能查的普通轉帳。2025 年 11 月 9 日，Ethereum 主網第 23,761,457 個區塊裡，有一張狀態成功的收據。打開交易頁，原生幣金額寫著 **0 ETH**，互動對象是一個合約。單看這兩欄，很容易以為沒有錢進來。[〔4〕](https://etherscan.io/tx/0xd9638e6799d58646a3716261a456e0550e9ca637bf0e629b24284d005f279fba)
 
-往下讀代幣移轉紀錄，答案就出現了。我核對了 Circle 公布的 USDC 合約地址，再讀取該筆收據的第 106 號事件（紀錄序號）。合約記下 1,000,000,000 個最小單位，按 USDC 的六位小數換算，是 **1,000 USDC**；收款地址末五碼為 `f9B01`。交易頁上的「0」說的是這筆交易附帶的 ETH，收款人收到的 USDC 要看另一欄。這幾項證據都能公開核對，至於地址屬於哪位客戶，得靠保管機構自己的紀錄。[〔5〕](https://developers.circle.com/stablecoins/usdc-contract-addresses) [〔6〕](https://eth.blockscout.com/api/v2/transactions/0xd9638e6799d58646a3716261a456e0550e9ca637bf0e629b24284d005f279fba/logs)
+往下讀代幣移轉紀錄，答案就出現了。我核對了 Circle 公布的 USDC 合約地址，再讀取該筆收據的第 106 號事件（紀錄序號）。合約記下 1,000,000,000 個最小單位，按 USDC 的六位小數換算，是 **1,000 USDC**；收款地址末五碼為 `f9B01`。交易頁上的「0」說的是這筆交易附帶的 ETH，收款人收到的 USDC 要看另一欄。這幾項證據都能公開核對，至於地址屬於哪位客戶，得靠保管機構自己的紀錄。[〔5〕](https://developers.circle.com/stablecoins/usdc-contract-addresses) [〔6〕](https://etherscan.io/tx/0xd9638e6799d58646a3716261a456e0550e9ca637bf0e629b24284d005f279fba#eventlog)
 
 現在把這張真收據放進一個**假設的銀行作業情境**。銀行已核對這個地址分配給甲客戶。第一次收到通知時，系統記下該網路、交易編號與移轉事件序號；一分鐘後同一則通知重送。甲的帳上該有多少？仍是 1,000 USDC。第二次通知可以留下收件紀錄，卻沒有第二筆資產移轉可供入帳。若客戶歸屬不明，這 1,000 應先列待查，不能猜一位客戶入帳。
 
@@ -112,11 +112,11 @@ keywords: 銀行虛擬資產保管, 入金確認數, 提幣告警, 帳務核對,
 本文查核至 2026 年 11 月 19 日，事件當夜均採台灣時間。幣安的事件順序與金額依該公司初報，兩筆委派另查公開區塊時間。1,000 USDC 的轉帳來自公開收據，客戶分戶帳與重送通知是教學示例。各段可直接開啟對應原始資料。
 
 - **[1]** [幣安 11 月 3 日初報](https://www.binance.com/en/blog/community/3229153443759566763)
-- **[2]** [建立委派的區塊紀錄](https://eth.blockscout.com/api/v2/transactions/0xad99264d5532ae0dd04b2004eebda05f25657e70dacb764f7ac8d4ccd051298b)
-- **[3]** [清除委派的區塊紀錄](https://eth.blockscout.com/api/v2/transactions/0xafbf94c92a8d749988411669fa14d4f8866d9b4420b4ebd299f28e958dac7209)
+- **[2]** [建立委派的區塊紀錄](https://etherscan.io/tx/0xad99264d5532ae0dd04b2004eebda05f25657e70dacb764f7ac8d4ccd051298b)
+- **[3]** [清除委派的區塊紀錄](https://etherscan.io/tx/0xafbf94c92a8d749988411669fa14d4f8866d9b4420b4ebd299f28e958dac7209)
 - **[4]** [Etherscan 公開交易紀錄](https://etherscan.io/tx/0xd9638e6799d58646a3716261a456e0550e9ca637bf0e629b24284d005f279fba)
 - **[5]** [Circle 公布的 USDC 合約地址](https://developers.circle.com/stablecoins/usdc-contract-addresses)
-- **[6]** [Blockscout 代幣移轉收據](https://eth.blockscout.com/api/v2/transactions/0xd9638e6799d58646a3716261a456e0550e9ca637bf0e629b24284d005f279fba/logs)
+- **[6]** [Etherscan 代幣移轉事件紀錄](https://etherscan.io/tx/0xd9638e6799d58646a3716261a456e0550e9ca637bf0e629b24284d005f279fba#eventlog)
 - **[7]** [韓國金融委員會 2 月公告](https://www.fsc.go.kr/eng/pr010101/86230)
 - **[8]** [韓國金融委員會 4 月檢查結果](https://www.fsc.go.kr/eng/pr010101/86638)
 - **[9]** [Coinbase 的 ETC 鏈重組紀錄](https://www.coinbase.com/en-ca/blog/deep-chain-reorganization-detected-on-ethereum-classic-etc)

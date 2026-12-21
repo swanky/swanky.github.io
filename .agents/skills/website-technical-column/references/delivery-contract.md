@@ -190,7 +190,7 @@ Review URL：
 
 ## 8. 社群貼文草稿格式
 
-正本：`docs/social-drafts/YYYY-MM-DD-<slug>.md`（私有 repo，commit 後 `git push dropbox`）
+正本：`docs/social-drafts/YYYY-MM-DD-<slug>.md`（主 repo 公開供自動同步，不代表授權代發）
 
 ```markdown
 # 社群貼文草稿：YYYY-MM-DD <文章短名>
@@ -255,7 +255,7 @@ Banner：<absolute path>（原比例 JPG 與尺寸、來源／生成說明；-ca
 內文視覺：<數量與 paths>
 llms.txt：<已更新／不需更新與理由>
 社群貼文草稿：
-- <docs/social-drafts/... absolute path>（docs 私有 repo commit SHA）
+- <docs/social-drafts/... absolute path>（公開主 repo 同步狀態）
 - <linkedin txt absolute path>
 - <x txt absolute path>
 

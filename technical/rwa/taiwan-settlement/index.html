@@ -1,0 +1,174 @@
+---
+layout: home
+title: 買了黃金，誰收到代幣？
+seo_title: 台灣黃金存摺代幣化｜跨行結算代幣、央行準備金與交割實作
+description: 跟著一筆黃金申購，核對兩家銀行怎麼交割、誰拿到提領憑證，再用兩份模擬紀錄找出單邊交付。
+nav_active: technical
+last_modified_at: 2026-12-19
+permalink: /technical/rwa/taiwan-settlement/
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 現實世界資產（RWA）代幣化系列
+    url: /technical/rwa/
+  - name: 買了黃金，誰收到代幣？
+    url: /technical/rwa/taiwan-settlement/
+---
+{% assign cbc = 'https://www.cbc.gov.tw/tw/cp-303-195310-482ff-1.html' %}
+{% assign backup = 'https://www.cbc.gov.tw/tw/cp-302-195309-35210-1.html' %}
+{% assign bot = 'https://wwwap.bot.com.tw/fintech/poc-gold-token.html' %}
+<link rel="stylesheet" href="{{ '/assets/css/taiwan-settlement.css' | relative_url }}?v=20261219b">
+<main id="main" class="ts-case">
+  <header class="ts-cover">
+    <div class="ts-wrap ts-split">
+      <div>
+        <a class="ts-label" href="{{ '/technical/rwa/' | relative_url }}">← 現實世界資產（RWA）代幣化系列</a>
+        <h1>買了黃金，<br>誰收到代幣？</h1>
+        <p>假設你在網銀按下買入，畫面跳出「交易完成」。如果現在請銀行出示鏈上紀錄，黃金代幣的收件人會是你嗎？</p>
+        <p class="ts-date">台灣金融聯盟鏈　／　2027 年試辦規劃<br>依央行 2026 年 12 月 10 日演講整理</p>
+      </div>
+      <figure class="ts-receipt">
+        <figcaption>黃金存摺申購<span>銀行間交割示意</span></figcaption>
+        <div class="ts-parties"><strong>銷售銀行<small>你的往來銀行</small></strong><strong>臺灣銀行<small>主辦行、保管黃金</small></strong></div>
+        <div class="ts-arrow">跨行結算代幣<span class="visually-hidden">由銷售銀行付給臺灣銀行</span></div>
+        <div class="ts-arrow ts-back">等值黃金代幣<span class="visually-hidden">由臺灣銀行發給銷售銀行</span></div>
+        <p>兩筆同步交割</p>
+        <div class="ts-stub"><span>客戶收到</span><strong>銷售銀行的成交通知</strong></div>
+      </figure>
+    </div>
+  </header>
+  <nav class="ts-wrap ts-nav" aria-label="本篇章節">
+    <a href="#gold">申購與提領</a><a href="#money">交割用什麼錢</a><a href="#balance">核算專戶餘額</a><a href="#exercise">動手對帳</a><a href="#evidence">查核與缺口</a>
+  </nav>
+
+  <div class="ts-wrap">
+    <section id="gold" class="ts-part">
+      <div><span class="ts-label">01　／　黃金的去向</span><h2>客戶買入，為什麼代幣卻進了銀行？</h2></div>
+      <div>
+        <p class="ts-lead">這筆申購牽涉兩層交易。你跟往來銀行買黃金，往來銀行再跟臺灣銀行交割。央行規劃先讓第二層上鏈。</p>
+        <p>把黃金存摺的相關權利用代幣記在數位帳本上，就是現實世界資產（Real World Assets，RWA）代幣化的一個例子。依這份銀行間交易（B2B）規劃，<strong>臺銀把黃金代幣發給銷售銀行</strong>。客戶收到的是成交通知。臺銀的驗證說明裡，客戶申請提領才會拿到另一種代幣，稱為數位提領憑證。</p>
+        <ol class="ts-steps">
+          <li><h3>買入時，銀行交換兩種代幣</h3><p>銷售銀行付給臺銀的是跨行結算代幣，用來付清款項。臺銀同時發給銷售銀行等值的黃金代幣。兩邊以預先寫好的程式，也就是智能合約，連動辦理。</p></li>
+          <li><h3>申請提領時，客戶拿到憑證</h3><p>銷售銀行把相應的黃金代幣轉回臺銀。臺銀開立提領憑證，透過銷售銀行交給你。開證時相應的代幣化黃金會被圈存，也就是先留給這張憑證。</p></li>
+          <li><h3>到指定臺銀分行，才領到實物</h3><p>這項跨行服務在臺銀網站仍列為驗證中。依規劃，你要持憑證到指定分行核對身分。按央行描述，系統銷毀原黃金代幣和提領憑證，接著交付實體黃金。若要核對最後一步，還得找分行的交付紀錄。</p></li>
+        </ol>
+        <aside class="ts-note"><strong>「三天」從哪裡來？</strong><p>央行預估實體黃金的提領等待時間可由約兩週縮短到三天。演講裡的 T＋1 則指現行銷售銀行在客戶買入的次日才付錢給臺銀、取得對帳單。即使銀行能在交割當下對帳，你仍要另外辦提領。</p></aside>
+        <p class="ts-ref">點頁碼可查原文出處。<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="slides" data-page="19">簡報第 19 頁</a>、<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="speech" data-page="9">演講詞第 9–10 頁及註 16–19</a>、<a href="{{ bot }}" target="_blank" rel="noopener noreferrer">臺銀黃金存摺驗證說明</a>。本頁頁碼都從檔案第一頁算起。簡報每頁下方印的頁碼，會比這裡寫的少 1。</p>
+        <details>
+          <summary>集保已排定 2026 年 12 月測試，為什麼這裡寫 2027 年？</summary>
+          <p><a href="https://web.tdcc.com.tw/boWeb/99/1150031027.pdf#page=1" target="_blank" rel="noopener noreferrer">集保 11 月 17 日函第 1 頁</a>排定 12 月 15–21 日進行「RWA 代幣平台」黃金現貨擬真測試，連結的是櫃買中心的黃金現貨定期定額業務。這份函說明測試排程，沒有列測試結果。</p>
+          <p><a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="speech" data-page="8">央行演講詞第 8–9 頁</a>談的是金融聯盟鏈的黃金存摺業務，規劃 2027 年先試銀行間交易。客戶直接跟銀行做鏈上交易（C2B），原文還有一道條件，要等金管會正式核准銀行開辦存款代幣後再規劃。</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="money" class="ts-part">
+      <div><span class="ts-label">02　／　錢的去向</span><h2>少了新台幣穩定幣，銀行還能交割嗎？</h2></div>
+      <div>
+        <p class="ts-lead">可以。台灣早已有跨行款券同步交割。判斷一筆交易如何交割，要查錢和資產的移轉如何彼此約束。</p>
+        <p>以債券為例，款券同步交割（Delivery versus Payment，DvP）要求交券與付款互為條件，避免一方交了券卻收不到錢，或付了錢卻收不到券。<a href="https://www.cbc.gov.tw/tw/cp-2145-101147-c3b39-1.html" target="_blank" rel="noopener noreferrer">央行的中央登錄債券制度說明第（5）點</a>記載，2008 年 4 月 14 日起，不同清算銀行間的交易轉帳就能採用這個機制。</p>
+        <p>試想你從甲銀行匯 1,000 元到乙銀行。先把手續費放一邊，你會期待對方收到整整 1,000 元，無須先查兩家銀行今天的兌換率。<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="speech" data-page="5">央行稱這個特性為「貨幣的單一性」</a>。</p>
+        <p>背後有兩層錢。你的存款是甲銀行欠你的錢。銀行存在央行的準備金，則是央行對銀行的負債。銀行間能用同一種資產清償款項，讓兩家銀行的存款能按面額互轉。換成代幣記帳，央行仍主張用準備金代幣支援銀行間的最終清算。</p>
+        <details><summary>可以按面額互轉，為什麼付款時還可能缺錢？</summary>
+          <p>假設上午 10 點一筆交易要付 100 萬元，當下只有 80 萬元可用。另一筆 30 萬元要到 11 點才入帳。兩筆都辦完會剩 10 萬元，可是上午 10 點仍差 20 萬元。若不能延後付款，就得先找到這筆錢。</p>
+          <p><a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="speech" data-page="5">演講詞第 5 頁</a>談央行可用貨幣政策工具調節整體供給。個別機構能否及時補足資金，仍得看它的調度安排。<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="speech" data-page="11">第 11 頁註 23</a>舉的是價格急跌時追加資金或擔保品的壓力。上面的金額與時間是教學假設，實測時要調出逐筆收付時間和可用餘額。</p>
+        </details>
+        <dl class="ts-history">
+          <dt>2024<small>互轉試驗</small></dt><dd>央行、財金公司和少數銀行試驗用央行準備金代幣支援不同銀行的存款代幣互轉。</dd>
+          <dt>2025<small>交割試驗</small></dt><dd>財金公司與集保公司合作，試驗存款代幣和債券代幣交割。跨機構清算由央行準備金代幣支援。</dd>
+          <dt>2026<small>同意試辦</small></dt><dd>央行與金管會促請財金公司協同銀行共組金融聯盟鏈。央行同意試辦將跨行結算擔保專戶的<strong>部分餘額</strong>轉為跨行結算代幣，供機構間清算。</dd>
+          <dt>2027<small>演講規劃</small></dt><dd>先從銀行間黃金存摺業務試作。能否開放、何時開放給哪些客戶，得看後續公告與銀行條款。</dd>
+        </dl>
+        <p class="ts-ref">核對 <a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="speech" data-page="4">演講詞第 4–5 頁</a>、<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="speech" data-page="7">第 7–9 頁</a>、<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="slides" data-page="15">簡報第 15–20 頁</a>及<a href="https://www.bis.org/committees/cpmi/glossary?selection=26" target="_blank" rel="noopener noreferrer">國際清算銀行的 DvP 定義</a>。</p>
+        <details><summary>圖上畫了五個節點，代表五家機構都上線了嗎？</summary>
+          <p>簡報第 16、20 頁畫出財金、集保、證交、櫃買、期交。<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="speech" data-page="8">演講詞第 8 頁</a>把與四大證券周邊機構的合作列為期望。第 11 頁另提到各機構試驗資產發行、交易與交割的可行性。這兩段都無法證實圖中各節點已投入正式營運。</p>
+          <p>國際清算銀行（BIS）提出的「聯合帳本」，把準備金、銀行存款及資產代幣放在能執行共同規則的平台上。<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="speech" data-page="6">演講詞第 6 頁註 15</a>特別說明，單一共享帳本或多本帳互相連接都可以。要確認實際架構，還需要平台的技術規格和營運名冊。</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="balance" class="ts-part">
+      <div><span class="ts-label">03　／　核對數字</span><h2>6,683 億元，有多少轉成了代幣？</h2></div>
+      <div>
+        <p class="ts-lead">光看這張圖，算不出來。6,683 億元指的是 2026 年 1 至 10 月跨行結算擔保專戶的日均日中餘額。</p>
+        <p>這個專戶由銀行在央行的同業資金調撥清算作業系統（同資系統）共同開立，餘額屬於央行準備金的一部分。跨行匯款、提款轉帳、繳稅等業務原本就會動用它。央行同意分流部分資金，文件沒有公布實際轉換金額或比例。</p>
+        <figure class="ts-chart">
+          <figcaption>跨行結算擔保專戶日中餘額<small>同期日均值，單位為新台幣億元</small></figcaption>
+          <div class="ts-bar"><span>2025 年 1–10 月</span><b>5,301</b><i style="--w:79.32%" aria-hidden="true"></i></div>
+          <div class="ts-bar"><span>2026 年 1–10 月</span><b>6,683</b><i style="--w:100%" aria-hidden="true"></i></div>
+          <p>用圖上總額重算，兩期相差 <strong>1,382 億元</strong>。以去年同期為基準，1,382 ÷ 5,301 ≈ <strong>26.1%</strong>。這個增幅描述專戶餘額，無法用來推估代幣發行量。</p>
+        </figure>
+        <p><strong>把原圖的兩個分項加起來，有一年差了 1 億元。</strong>2026 年同期的日終餘額 2,795 加上日中淨匯入 3,888，正好是 6,683。2025 年同期卻是 2,321 加 2,979，合計 5,300，圖頂標的是 5,301。這裡採圖頂總額，保留差異。是否來自四捨五入，還缺未取整的數字與編表規則。</p>
+        <p class="ts-ref">重畫與計算依據為<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="slides" data-page="17">簡報第 17 頁最右兩欄</a>。專戶如何分流見<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="slides" data-page="18">第 18 頁</a>及<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="speech" data-page="8">演講詞第 8 頁</a>。</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="ts-practice" id="exercise">
+    <div class="ts-wrap ts-part">
+      <div><span class="ts-label">實作　／　交割核對</span><h2>銀行已付款，黃金那筆卻查不到。能判定失敗嗎？</h2></div>
+      <div>
+        <p>先保留「待確認」。查不到紀錄，可能只是另一邊的消息還沒到。把下面的黃金代幣改成「已撤銷」，再把編號改成 B，看看每次還能下什麼結論。</p>
+        <p class="ts-ref">這是本站自製的模擬練習。A 和 B 是兩筆不同的申購，欄位與狀態由本站假設，沒有連接銀行或金融聯盟鏈。</p>
+        <div id="ts-ledger" class="ts-ledger" hidden>
+          <div class="ts-row">
+            <label for="ts-payment">跨行結算代幣<small>銷售銀行 → 臺銀</small></label>
+            <span>編號 A</span>
+            <select id="ts-payment"><option value="done">已完成</option><option value="void">已撤銷</option><option value="unknown">待確認</option></select>
+          </div>
+          <div class="ts-row">
+            <label for="ts-gold">黃金代幣<small>臺銀 → 銷售銀行</small></label>
+            <select id="ts-order" aria-label="黃金代幣交易編號"><option value="A">編號 A</option><option value="B">編號 B</option></select>
+            <select id="ts-gold"><option value="done">已完成</option><option value="void">已撤銷</option><option value="unknown" selected>待確認</option></select>
+          </div>
+          <div class="ts-outcome" role="status" aria-atomic="true"><strong></strong><p></p></div>
+          <div class="ts-actions">
+            <button type="button" data-restore>重設練習</button>
+            <button type="button" data-download>下載 18 組核對範例</button>
+          </div>
+        </div>
+        <noscript><p>先確認兩邊編號相同。有一邊還在待確認，這筆先別往下走，也別重送。若一邊完成、另一邊撤銷，就要追查單邊交付。兩邊都完成，只能確定這兩份紀錄的結果一致。</p></noscript>
+        <h3>兩邊都顯示完成，還要查什麼？</h3>
+        <p>央行談的「原子性」，是同一筆交易的必要步驟要全部完成，否則整筆不成立。兩張成功畫面只記得最後的結果。要驗這個性質，我會要求在測試環境中途切斷連線，讓同一筆請求再送一次。</p>
+        <ol class="ts-checks">
+          <li><strong>斷線。</strong>調出同一交易編號的付款、發行、撤銷與最終確認時間。檢查是否曾出現一方已不可撤回，另一方卻能撤銷的狀態。</li>
+          <li><strong>重送。</strong>比對重送前後雙方的金額與黃金數量，確認只扣款一次、只發行一次。若尚未得到最後結果，保留待查狀態。</li>
+          <li><strong>重複提領。</strong>在測試環境再次出示已用憑證，核對銷毀紀錄、櫃檯拒絕紀錄和出庫數量。再模擬憑證已銷毀卻未交貨，確認誰負責補救。</li>
+        </ol>
+        <p class="ts-ref">以上是驗收建議。<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="speech" data-page="4">演講詞第 4 頁</a>說明原子性，<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="speech" data-page="10">第 10–11 頁及註 20–23</a>列出營運中斷、外部資料錯誤和臨時補足資金的風險。這些測試無法涵蓋所有故障或證明法律上的交割效力。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ts-wrap ts-part" id="evidence">
+    <div><span class="ts-label">資料與限制　／　2026.12.19</span><h2>核對了什麼，還缺什麼？</h2></div>
+    <div>
+      <p>主要依據是楊金龍總裁在財金公司金融資訊系統年會的演講〈代幣化金融與央行貨幣的角色〉。以下分開看演講當天的規劃與後續實績。</p>
+      <aside class="ts-note" id="originals">
+        <strong>怎麼查原文？</strong>
+        <p><a href="{{ cbc }}" target="_blank" rel="noopener noreferrer">開啟央行演講頁</a>，在標題下方選「簡報」（25 頁）或「演講詞」（13 頁）下載。簡報的封面算第 1 頁，請以檢視器顯示的頁數為準。</p>
+        <p>若簡報分頁標題出現「全民共享普發現金」，請翻到封面核對。這份檔案的封面寫著「代幣化金融與央行貨幣的角色」，日期是民國 115 年 12 月 10 日。</p>
+        <p>若出現警告頁，可改從<a href="{{ backup }}" target="_blank" rel="noopener noreferrer">央行新聞稿</a>取得附件，或到央行網站搜尋「代幣化金融與央行貨幣的角色」。演講日期是 2026 年 12 月 10 日。</p>
+      </aside>
+      <dl class="ts-proof">
+        <dt>一、誰收代幣，誰能領金？</dt>
+        <dd>核過兩種代幣的方向、提領憑證與銷毀順序。<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="slides" data-page="19">簡報第 19 頁</a>把買、賣、領並列，<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="speech" data-page="9">演講詞第 9 頁</a>詳述買入與提領。要驗證三天的預估，需要銀行公布適用分行、起訖日定義、樣本數與實際等候時間分布。</dd>
+        <dt>二、哪些環節已試過？</dt>
+        <dd>核過 2024–2025 年的兩次試驗、2026 年央行同意試辦部分分流與 2027 年先導規劃，試驗進度見<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="slides" data-page="15">簡報第 15–20 頁</a>、<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="speech" data-page="7">演講詞第 7–9 頁</a>。<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="slides" data-page="22">簡報第 22–23 頁</a>、<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="speech" data-page="11">演講詞第 11–12 頁</a>把節點管理、技術協議、資安和共同作業標準列入治理規劃。還需正式開辦公告、參與機構名單、核准範圍及故障測試紀錄，才能評估實際可用性。</dd>
+        <dt>三、專戶裡有多少錢真的上鏈？</dt>
+        <dd>核過<a href="{{ cbc }}" target="_blank" rel="noopener noreferrer" data-doc="slides" data-page="17">簡報第 17–18 頁</a>的期間、單位與分項。要查某一天有多少代幣在外流通，需要同一時點的專戶分流明細、期初餘額、實際鑄造與贖回紀錄，以及期末對帳結果。</dd>
+      </dl>
+      <p class="ts-ref">延伸閱讀　<a href="{{ '/technical/rwa-gold-tokenization/' | relative_url }}">黃金的保管與兌回</a>　<a href="{{ '/technical/rwa-bond-tokenization/' | relative_url }}">債券怎麼交割</a>　<a href="{{ '/education/crypto/wiki/settlement/' | relative_url }}">結算與清算</a></p>
+    </div>
+  </section>
+  <dialog class="ts-reader" aria-labelledby="ts-guide-title">
+    <form method="dialog"><button autofocus>關閉 ×</button></form>
+    <small>代幣化金融與央行貨幣的角色　／　2026.12.10</small>
+    <h3 id="ts-guide-title"></h3>
+    <p id="ts-guide-topic"></p>
+    <p id="ts-guide-action"></p>
+    <p><a href="{{ cbc }}" target="_blank" rel="noopener noreferrer">到央行演講頁取原檔 ↗</a>　<a href="{{ backup }}" target="_blank" rel="noopener noreferrer">備用新聞稿 ↗</a></p>
+    <p class="ts-ref">若連結顯示警告，請在央行網站搜尋「代幣化金融與央行貨幣的角色」。</p>
+  </dialog>
+</main>
+<script type="module" src="{{ '/assets/js/taiwan-settlement.js' | relative_url }}?v=20261219c"></script>

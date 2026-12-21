@@ -3,6 +3,7 @@ redirect_from:
   - /articles/rwa-stablecoin-earthquake/
 title: "金融震央逼近：天才法案、新台幣穩定幣與 RWA 引爆的產業地震"
 date: 2025-08-09
+last_modified_at: 2026-12-19
 categories: [technical]
 layout: article
 cover_image: /assets/img/linkedin/rwa-stablecoin.jpg
@@ -16,6 +17,9 @@ cta_context: technical
 tags: ["RWA", "穩定幣"]
 mid_cta: false  # 小標由 ### 改 ## 後 h2 變多；不在舊文中段新增 CTA
 ---
+
+<aside class="article-tldr"><strong>2026 年 12 月 19 日補記</strong>
+<p>下文保留 2025 年在 LinkedIn 發表的原文。文中的新台幣穩定幣與台股即時交割是當時的情境推演。<a target="_blank" rel="noopener noreferrer" href="https://www.cbc.gov.tw/tw/cp-303-195310-482ff-1.html">央行後來公布的演講詞第 7–9 頁</a>記載了另一條路，2025 年已試驗用準備金代幣支援存款代幣和債券代幣的交割。<a href="{{ '/technical/rwa/taiwan-settlement/' | relative_url }}">看台灣的試驗進度與黃金存摺案例</a>。這些資料無法證實台股已開放全天候交易。</p></aside>
 
 穩定幣，曾經只是加密貨幣市場的避險工具，如今正逼近全球金融的核心。它掛鉤法幣、價格穩定、跨境秒傳，全年無休——這些特性，對傳統金融來說，不只是挑戰，而是潛在的顛覆力量。
 

@@ -44,7 +44,7 @@ description: 研究素材並製作、審稿、發布 Swanky 網站技術專欄�
 - Banner：`assets/img/linkedin/<slug>.jpg`
 - 內文圖表／圖解：`assets/img/technical/<slug>/`
 - 列表卡片縮圖：`assets/img/linkedin/<slug>-card.jpg`（`pwsh -File tools/make-cover-thumbs.ps1` 產生）
-- 社群貼文草稿（正本，私有）：`docs/social-drafts/YYYY-MM-DD-<slug>.md`，LinkedIn 與 X 各一則，連結帶 UTM
+- 社群貼文草稿（正本，公開供自動同步）：`docs/social-drafts/YYYY-MM-DD-<slug>.md`，LinkedIn 與 X 各一則，連結帶 UTM
 - 方便複製的桌面副本（同一份正文）：
   - `C:\Users\swank\Desktop\<slug>-linkedin.txt`
   - `C:\Users\swank\Desktop\<slug>-x.txt`
@@ -83,7 +83,7 @@ description: 研究素材並製作、審稿、發布 Swanky 網站技術專欄�
 2. 執行 `git status --short`、目前 branch、remote、ahead／behind；保存 dirty baseline，不碰不屬於本篇的既有變更。
 3. 讀至少兩篇同題材或最近的技術專欄，確認 front matter、長文元件、引用、CTA、圖表與圖片慣例。
 4. 搜尋 `_posts/`、系列 hub 與資產，排除同題重複、slug 衝突、失效 related posts。
-5. 建立本次 scope manifest：文章、Banner 與 `-card.jpg`、內文視覺、必要 hub／`llms.txt`／測試，以及社群草稿（`docs/social-drafts/` 走私有 repo，桌面 TXT 不進 git）。禁止 `git add .`。
+5. 建立本次 scope manifest：文章、Banner 與 `-card.jpg`、內文視覺、必要 hub／`llms.txt`／測試，以及社群草稿（`docs/social-drafts/` 走公開主 repo，桌面 TXT 不進 git）。禁止 `git add .`。
 6. 清點使用者素材：原始檔／URL、作者、日期、完整性、語言、是否有逐字稿、是否有第一手數據、是否有授權資訊。
 
 素材足夠時直接研究；只有在「缺少的資訊會改變核心結論或造成事實捏造」時才問。不要為標題、slug、圖表配色等低風險決策打斷工作。
@@ -274,7 +274,7 @@ description: 研究素材並製作、審稿、發布 Swanky 網站技術專欄�
 1. 正本寫到 `docs/social-drafts/YYYY-MM-DD-<slug>.md`：開頭列文章 URL、起草者、狀態「未發布，等站主決定」、配圖（發布平台明文規定要標 AI 時才註明）；接著 `### X`、`### LinkedIn` 兩段正文。格式參考既有檔，例如 `docs/social-drafts/2026-10-18-pstack-six-skills-workday.md`。
 2. 正文裡的文章連結一律帶 UTM：`?utm_source=linkedin|x&utm_medium=social&utm_campaign=<slug>&utm_content=<claude|gpt|grok>`，`utm_content` 填起草的 agent。
 3. 同一份正文另存兩個桌面 TXT（UTF-8 BOM），方便站主直接複製。
-4. 在 `docs/` 私有 repo commit，並 `git push dropbox`。
+4. 在主 repo 逐檔核對並提交可公開的草稿，依發布授權推送供自動同步。私有工作紀錄不得放入此目錄。是否在社群發文由站主決定。
 
 LinkedIn：
 
@@ -303,7 +303,7 @@ X：
 - Owner 已看過最終預覽並明確核准。
 - scoped commit／push、GitHub Pages deploy 與 live page marker 均已驗證。
 - 已依第 10 步分別試讀 X 和 LinkedIn 最終短稿，核對讀者能從貼文本身看出主張和依據，並記錄試讀結果。
-- 社群草稿正本已寫到 `docs/social-drafts/`、連結帶 UTM、已在私有 repo commit＋push；兩份 UTF-8 BOM 桌面 TXT 已讀回驗證。
+- 社群草稿正本已寫到 `docs/social-drafts/`、連結帶 UTM、已在公開主 repo 核對同步狀態；兩份 UTF-8 BOM 桌面 TXT 已讀回驗證。
 - 本次的 build 目錄、試稿與下載暫存已刪除，並回報釋放的空間。
 
 若任一 Gate 未過，誠實回報「已做到哪裡、哪個證據缺失、下一個可執行修正」，不得以文章檔存在或 CI 綠燈代替完整交付。

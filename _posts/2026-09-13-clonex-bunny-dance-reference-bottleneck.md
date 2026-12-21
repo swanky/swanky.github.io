@@ -2,6 +2,7 @@
 title: "我讓五隻 CloneX 跳 KPOP：參考影片可能才是瓶頸"
 seo_title: "CloneX 與 Bunny AI 舞蹈實測：Blender、Seedance 文字編舞與深度參考比較"
 date: 2026-09-13
+last_modified_at: 2026-12-19
 published: true
 categories: [technical]
 tags: [ai-video, ai-agent, clonex, seedance, blender, motion-reference]
@@ -289,7 +290,7 @@ C2 也值得留下。它加了臉圖及用途提示，Agent 在相同時間點�
 
 本文以 Bunny 單人試片呈現比較，不展示含 #17152 的五人畫面；研究曾有該角色，不等於可以拿來商用。Bunny／CloneX 身分、衍生造型、鞋款與動作的公開使用條件仍須分別確認，不能把「模型是我持有的」當作所有權利都處理好了。
 
-動作署名：Motion：[@BerserkiKun](https://youtube.com/@BerserkiKun/shorts)，aespa〈KISS N TELL〉身體 VMD；[動作作者下載頁](https://patreon.com/Berserkikun)、[作者標示的追蹤表演來源](https://www.youtube.com/shorts/SzrIERCiisU)。原檔禁止轉售與重散布，已取得的說明沒有明示成片商用許可；這仍是公開前待確認項目。本文不提供 VMD、模型、完整貼圖或 ZIP 下載，也不附 aespa 歌曲錄音。
+動作署名：Motion：[@BerserkiKun](https://youtube.com/@BerserkiKun/shorts)，aespa〈KISS N TELL〉身體 VMD。詳見[動作作者下載頁](https://patreon.com/Berserkikun)與[作者影片說明](https://www.youtube.com/watch?v=t-RQCVwRK7Y)。作者標示的動作追蹤原片在 2026 年 12 月 19 日查核時已設為私人影片。原檔禁止轉售與重散布，已取得的說明沒有明示成片商用許可，這仍是公開前待確認項目。本文不提供 VMD、模型、完整貼圖或 ZIP 下載，也不附 aespa 歌曲錄音。
 
 Bunny 的鞋款來源是 **TennisShoes（punkduck_tennis_shoes）**，作者 **punkduck**，收錄於 [MakeHuman Community shoes02](https://static.makehumancommunity.org/assets/assetpacks/shoes02.html)，採須保留署名的 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 授權。本研究重新縮放、調整鞋楦與骨架權重，也就是鞋子形狀與跟隨關節移動的設定，並移除獨立襪套；後續生成圖與影片再以此作造型參考，不能當成精確原模型。此署名不代表作者背書，也不解除角色與動作的其他權利限制。
 

@@ -2,6 +2,7 @@
 title: "AI Agent 讓「外科手術團隊」復活了：一個人帶一群 Agent，瓶頸仍是人腦"
 seo_title: "AI Agent 與外科手術團隊：一人團隊的能力、限制與組織設計"
 date: 2026-08-24
+last_modified_at: 2026-12-21
 published: true
 categories: [technical]
 tags: [ai-agent, ai-coding, software-engineering, software-architecture, conways-law, mythical-man-month, organization-design, claude-code, codex]
@@ -82,7 +83,7 @@ Melvin Conway 在 1967 年提出一個後來被稱為[康威定律](https://www.
 
 《人月神話》談過一個很有名、實務上卻沒有成為標準答案的做法：**外科手術團隊（Surgical Team）**。
 
-這個構想原本由 Harlan Mills 提出，Fred Brooks 再於書中完整描述。核心不是找十個能力一樣的人，而是把設計與核心實作集中在一位 Chief Programmer，也就是「外科醫生」身上。副手、工具維護、測試、文件與行政等角色，都圍繞他提供支援。[[1]](https://dl.acm.org/doi/10.5555/1074100.1074209)[[2]](https://www.computer.org/volunteering/awards/mills/about-mills)
+Harlan Mills 提議，團隊可以把設計與核心實作交給一位首席程式設計師（Chief Programmer）。[[1]](https://www.historicprojects.com/Harlan_Mills.html)[[2]](https://trace.tennessee.edu/handle/20.500.14382/46750) 後來 Fred Brooks 在書中用外科手術團隊來說明這種分工。這位「外科醫生」有副手，還有同事負責工具維護、測試、文件與行政。[[5]](https://www.informit.com/store/mythical-man-month-essays-on-software-engineering-9780201835953)
 
 網狀溝通因此變成以主導者為中心的星狀結構。最重要的設計決策留在同一個腦中，系統比較容易維持 Brooks 所說的 **Conceptual Integrity（概念完整性）**。
 
@@ -186,7 +187,7 @@ AI Agent 讓 Mills 與 Brooks 當年的外科手術團隊，第一次有機會�
 
 - **[1]** [Chief Programmer Teams — Harlan D. Mills 1971](https://www.historicprojects.com/Harlan_Mills.html)
 
-- **[2]** [The Harlan D. Mills Collection — University of Tennessee](https://voljournals.utk.edu/utk_harlan/)
+- **[2]** [Harlan D. Mills〈The IBM Chief Programmer Team〉（1971），田納西大學 The Harlan D. Mills Collection 館藏紀錄](https://trace.tennessee.edu/handle/20.500.14382/46750)
 
 - **[3]** [Melvin E. Conway, How Do Committees Invent?](https://www.melconway.com/Home/Committees_Paper.html)
 

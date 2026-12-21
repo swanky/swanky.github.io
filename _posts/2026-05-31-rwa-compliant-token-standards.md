@@ -1,13 +1,14 @@
 ---
 title: "合規型代幣標準：ERC-3643 與 ERC-1404 的設計哲學"
 date: 2026-05-31 00:01:00 +0800
+last_modified_at: 2026-12-19
 categories: [technical]
 layout: article
 cover_image: /assets/img/rwa/rwa-compliant-token-standards.svg
 og_image: /assets/img/rwa/rwa-compliant-token-standards-og.jpg
 hero_image: true
 seo_title: ERC-3643 vs ERC-1404 設計哲學｜合規型代幣標準與 CMTAT 解析
-description: "比較 ERC-3643 與 ERC-1404 的授權、使用成本與整合取捨，看懂 CMTAT 同時支援兩者的原因。"
+description: "比較 ERC-3643 與 ERC-1404 怎麼檢查轉帳，用 CMTAT 的不同版本看懂身分驗證、限制代碼與外接規則的差別。"
 keywords: ERC-3643,ERC-1404,CMTAT,合規型代幣,證券代幣標準,RWA,T-REX,RuleEngine,ONCHAINID,智能合約,區塊鏈,史旺基
 cover_alt: "黑底封面寫著「合規型代幣標準」，以兩欄對照 ERC-1404 與 ERC-3643。"
 cta_context: technical
@@ -17,11 +18,41 @@ mid_cta: false  # 小標由 ### 改 ## 後 h2 變多；不在舊文中段新增 
 
 這是我 RWA 系列裡技術含量最高的一篇，寫給正在評估證券代幣架構的工程師與技術主管。如果你還不熟悉 RWA 標準的整體脈絡，建議先讀 [〈RWA 代幣化標準演進史〉]({{ '/technical/rwa-standards-evolution/' | relative_url }})，再回來看這篇的設計細節。
 
-受監管的金融資產代幣化，核心只有一個技術問題：**transfer 不能總是放行。** KYC 沒過的人不能持有、凍結帳戶不能轉出、鎖定期內不能提早轉、黑名單地址要擋下來。問題是——**這個「准不准」的判斷邏輯，該放在哪裡？** 圍繞這個問題，業界演化出兩種截然不同的哲學。
+假設帳戶裡有 100 枚代幣，其中 40 枚已凍結。你想轉出 70 枚，錢包能在送出交易前告訴你，剩下能動用的只有 60 枚嗎？如果你改轉 50 枚，收款人卻還沒通過客戶身分查核（KYC），又由誰擋下這一筆？
+
+把現實世界資產（Real World Assets，RWA）做成代幣時，**誰能收、能轉多少、怎麼讓人知道被拒絕的原因**，是三個不同的問題。
+
+<div class="article-tldr"><span class="article-tldr-label">30 秒結論</span>
+<ul>
+<li>想讓錢包說明轉帳被拒絕的原因，可以用 ERC-1404 查限制代碼，再把代碼換成文字。</li>
+<li>想讓多種代幣共用投資人身分，可以評估 ERC-3643。各種代幣接受哪些資格，仍要分別確認。</li>
+<li>評估 CMTAT 時，先查版本、部署方式和外接規則。用同一筆轉帳，比對錢包預查與合約執行的結果。</li>
+</ul>
+</div>
+
+<nav class="article-toc article-toc--outline" aria-label="文章大綱">
+  <span class="article-toc-label">本文大綱</span>
+  <ol class="article-toc-parts">
+    <li class="article-toc-part"><span class="article-toc-part-title">誰能收，誰來擋？</span>
+      <ol class="article-toc-items">
+        <li><a href="#一簡化派erc-1404-的極簡主義">ERC-1404 怎麼說明拒絕原因</a></li>
+        <li><a href="#二整合派erc-3643-的完整框架">ERC-3643 怎麼檢查身分</a></li>
+        <li><a href="#三一張表看懂兩派取捨">兩套標準的比較表</a></li>
+      </ol>
+    </li>
+    <li class="article-toc-part"><span class="article-toc-part-title">拿一筆轉帳來驗收</span>
+      <ol class="article-toc-items">
+        <li><a href="#四cmtat-的解法不選邊站">CMTAT 能告訴錢包什麼</a></li>
+        <li><a href="#五所以該怎麼選">按需求選擇標準</a></li>
+        <li><a href="#結語">用兩個帳戶核對結果</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
 
 ## 一、簡化派：ERC-1404 的極簡主義
 
-ERC-1404（2018 年起草，至今仍是 draft EIP）給出的答案極簡。它的**全部介面只有兩個函數**：
+2018 年提出的 [ERC-1404 草案](https://github.com/ethereum/EIPs/issues/1404) 在 ERC-20 的基本轉帳功能上加了兩個函數。第一個用來查有沒有轉帳限制，第二個把限制代碼翻成文字。
 
 ```solidity
 interface IERC1404 {
@@ -33,74 +64,77 @@ interface IERC1404 {
 }
 ```
 
-它的主張是：**標準只規範「怎麼問」，不規範「怎麼判斷」。** 至於規則邏輯是白名單、Merkle proof、ZK proof 還是外部 oracle，全由實作者自己決定。
+草案讓發行人決定具體規則，像是查收款人是否在名單上，或檢查代幣是否還在鎖定期。**它也規定檢查的時機。** 直接轉帳（`transfer`）和代人轉帳（`transferFrom`）都須在執行時評估 `detectTransferRestriction`，若回傳非零代碼，交易應撤銷。
 
-這種設計的優點是彈性極大、相容性負擔極小——任何 ERC-20 加上這兩個函數就能接上 ERC-1404 工具鏈，連 Etherscan、MetaMask 都能自動顯示「為什麼這筆轉帳被擋」。缺點則是它**幾乎什麼都沒幫你做**：沒有身分概念、沒有 claim 撤銷、沒有跨代幣互通，甚至連「transfer 前一定要呼叫這個函數」都不強制——標準只說「這個函數存在可被呼叫」，實際的攔截要實作者自己 wire 進 `_update` 或 `_beforeTokenTransfer`。
+錢包可以事先查詢，再把被擋的原因顯示給使用者。能看到多少資訊，取決於合約提供的訊息和錢包有沒有接上這兩個函數。至於誰負責認證投資人、認證何時失效，草案留給發行人設計。
 
 ## 二、整合派：ERC-3643 的完整框架
 
-ERC-3643（前身是 Tokeny 的 T-REX，2024 年成為唯一 Final 的證券代幣標準）走的是完全相反的路。它不只規範一個介面，而是規範**身分、合規、代幣三層的完整框架**，由六個合約組成：
+[ERC-3643（T-REX）](https://eips.ethereum.org/EIPS/eip-3643) 把鏈上身分驗證納入規格。讀它的轉帳流程，可以先認識六個角色。
 
 | 合約 | 角色 |
 |---|---|
-| Token | ERC-20 相容代幣，每筆轉帳前強制檢查合規 |
+| Token | ERC-20 相容代幣，執行一般轉帳前檢查身分與合規規則 |
 | Identity Registry (IR) | 合格投資人的鏈上身分入口 |
 | IR Storage | 身分資料儲存（可跨代幣共用） |
 | Claim Topics Registry | 定義此代幣需要哪些聲明（KYC、合格投資人…） |
 | Trusted Issuers Registry | 定義哪些聲明發行者可信 |
 | Modular Compliance | 可插拔的合規模組（國別、持倉上限…） |
 
-關鍵差異在「強制程度」。ERC-3643 規範白紙黑字寫著：代幣在任何 transfer 或 mint 之前，**必須（MUST）**透過 Identity Registry 驗證接收方身分。實作者沒有選擇權。每個投資人在鏈上有一個身分合約（ONCHAINID），上面掛著由受信任第三方**簽章**的聲明，可驗真偽、可撤銷、可過期。
+回到開頭那筆 50 枚的轉帳。假設代幣要求收款人通過 KYC，身分登記合約的 `isVerified` 會檢查收款地址連到的鏈上身分，確認它具有指定的資格聲明（claim），且簽發者受信任。通過這一關，合規合約的 `canTransfer` 還要檢查這筆交易會不會讓持有人數或個人持倉超過上限。
 
-這套框架的好處是「opinionated」——開發者不必再煩惱身分系統怎麼設計、合規模組怎麼接，而且不同代幣可以共用同一套身分基礎設施。代價則是「重」：哪怕你只想發一個沒有 KYC 要求的穩定幣，也得部署五個（大多是空的）合規合約；每筆轉帳要跨多個合約做五次以上的函數呼叫，gas 成本明顯較高；加上 T-REX 實作採 GPL-3.0、合規模組採 CC-BY-NC（禁商用），對商用平台並不友善。
+兩種檢查分開，差別在[增發和強制移轉](https://eips.ethereum.org/EIPS/eip-3643#transfer)時特別清楚。規格要求 `mint` 和 `forcedTransfer` 仍要驗收款人身分，但略過一般轉帳的合規規則。不同代幣也可以[共用身分資料](https://eips.ethereum.org/EIPS/eip-3643#identity-registry-storage-interface)，各自指定接受哪些資格聲明與簽發者。
+
+如果打算直接採用現成程式碼，還得逐檔核對授權。以 Tokeny 的 T-REX 4.2.0-beta2 為例，[代幣合約](https://github.com/TokenySolutions/T-REX/blob/4.2.0-beta2/contracts/token/Token.sol#L43-L51)列出專有授權或 GPL 第三版，[國別許可模組](https://github.com/TokenySolutions/T-REX/blob/4.2.0-beta2/contracts/compliance/modular/modules/CountryAllowModule.sol#L63-L66)另有 CC BY-NC 4.0 的註記。這些條款屬於具體實作，選用 ERC-3643 規格時，仍可自行實作。
 
 ## 三、一張表看懂兩派取捨
 
 | 維度 | ERC-1404（簡化派） | ERC-3643（整合派） |
 |---|---|---|
-| 介面規模 | 2 個函數 | 6 個合約、數十個函數 |
-| 強制程度 | 弱（只規範介面） | 強（規範整合方式） |
-| 身分概念 | 無，自理 | IR + ONCHAINID 完整框架 |
-| Claim 簽章 | 無 | ✅ 內建可撤銷／過期 |
-| 跨代幣共用 | ❌ | ✅ 共用身分儲存 |
-| 每筆轉帳 gas | 1 次呼叫 | 5+ 次呼叫 |
-| 學習曲線 | 數小時 | 數天 |
+| 介面範圍 | 在 ERC-20 上加兩個函數 | 涵蓋代幣、鏈上身分與合規合約 |
+| 一般轉帳 | 執行時檢查限制代碼 | 驗證收款人身分、轉帳狀態與合規規則 |
+| 事先查詢 | 可查限制代碼及說明 | 合規合約回覆是否符合規則，身分另驗 |
+| 資格聲明與簽章 | 發行人自行設計 | 依指定的聲明類型與可信簽發者查驗 |
+| 跨代幣共用 | 未規定共用方式 | 可共用身分資料，各自訂資格 |
+| 評估執行成本 | 看限制函數要查多少資料 | 還要看身分查驗和啟用的規則模組 |
 | 適用場景 | 輕量受限代幣、特殊規則 | 機構級 RWA、跨機構 KYC |
 
-本質上，這就是軟體工程裡老掉牙的辯論——**「unopinionated library」對上「opinionated framework」**——在 RWA 領域的具體呈現。Library 給你自由與責任，framework 給你規範與約束。沒有絕對的對錯，只有適不適合。
+要比較鏈上執行成本（gas），建議兩邊用相同的轉帳條件，分別量一次放行、一次拒絕。光數函數呼叫次數，無法算出各自實際讀寫多少資料。
 
-## 四、CMTAT 的解法：不選邊站
+<h2 id="四cmtat-的解法不選邊站">四、同樣叫 CMTAT，能查到的資訊卻不同</h2>
 
-最有意思的，是瑞士 CMTA 推出的 **CMTAT** 給出的第三條路。它的策略是：**所有介面我都實作，讓外部生態自己選用哪個。**
+資本市場與技術協會（Capital Markets and Technology Association，CMTA）推出的 CMTA Token（CMTAT），可以拿來看「支援標準」這句話有多容易誤讀。光問版本號還不夠，得再問一句，**鏈上部署的是哪一款合約？**
 
-CMTAT v3.0.0 同時實作了 ERC-1404、ERC-3643（部分介面）、以及最新的 ERC-7943（uRWA）。所以對外部觀察者，同一個 CMTAT 代幣會同時暴露：
+以 [CMTAT v3.0.0 的支援表](https://github.com/CMTA/CMTAT/blob/v3.0.0/README.md#cmtat-version-support)為例。一般獨立部署版（Standalone）提供 ERC-1404 的查詢函數和部分 ERC-3643 功能，沒有內建 ERC-3643 要求的鏈上身分系統。同版的[許可名單款（Allowlist）](https://github.com/CMTA/CMTAT/blob/v3.0.0/README.md#allowlist)由代幣合約自己管理名單，沒有 ERC-1404 介面，也不能外接規則引擎（RuleEngine）。
 
-- `detectTransferRestriction(from, to, value) → uint8`{:.text-wrap}（ERC-1404 介面）
-- `canTransfer(from, to, value) → bool`（ERC-3643 介面）
+### 轉 70 枚，兩種問法各會得到什麼？
 
-這兩個函數內部其實呼叫**同一條檢查鏈**（部分凍結餘額 → 暫停／凍結狀態 → RuleEngine 自訂規則），只是回傳格式不同。也就是說，不論對接方支援哪個介面，CMTAT 都能溝通。
+用 v3.0.0 一般獨立部署版，照原始碼推算開頭的例子。轉出方有 100 枚，其中 40 枚凍結，能用的只剩 60 枚。
 
-但 CMTAT 有一個刻意的留白：它實作 ERC-3643 的合規介面，卻**不實作 ERC-3643 的鏈上身分部分**（IdentityRegistry、ONCHAINID 那一套）。官方文件明寫「without on-chain identity」。這個取捨很關鍵：
+- 問「能不能轉」時，[`canTransfer`](https://github.com/CMTA/CMTAT/blob/v3.0.0/contracts/modules/1_CMTATBaseRuleEngine.sol#L99-L109) 會先[檢查可用餘額](https://github.com/CMTA/CMTAT/blob/v3.0.0/contracts/modules/internal/ERC20EnforcementModuleInternal.sol#L99-L108)。70 大於 60，回傳 `false`。
+- 問「哪一條限制擋下來」時，[`detectTransferRestriction`](https://github.com/CMTA/CMTAT/blob/v3.0.0/contracts/modules/2_CMTATBaseERC1404.sol#L76-L89) 會回傳[可用餘額不足的代碼](https://github.com/CMTA/CMTAT/blob/v3.0.0/contracts/interfaces/tokenization/draft-IERC1404.sol#L47-L55)。錢包可以[查到原因](https://github.com/CMTA/CMTAT/blob/v3.0.0/contracts/modules/2_CMTATBaseERC1404.sol#L32-L39)，但要顯示還能轉幾枚，得另查餘額與凍結數量。
 
-- **不綁定特定身分系統**——你可以接 ERC-3643 的 IR、自寫一套、或完全不用，透過 RuleEngine 外掛規則即可；
-- **授權乾淨**——CMTAT 採 MPL-2.0（弱 copyleft、允許商用），不必 fork T-REX 的 GPL-3.0 程式碼；
-- **解耦**——代幣核心與合規規則分離，規則可插拔升級，不必動到代幣本身。
+改轉 50 枚，通過內部檢查後，如果有外接規則引擎，前者會呼叫引擎的 [`canTransfer`](https://github.com/CMTA/CMTAT/blob/v3.0.0/contracts/modules/wrapper/extensions/ValidationModule/ValidationModuleRuleEngine.sol#L114-L125)，後者則呼叫 [`detectTransferRestriction`](https://github.com/CMTA/CMTAT/blob/v3.0.0/contracts/modules/wrapper/extensions/ValidationModule/ValidationModuleERC1404.sol#L95-L109)。兩者走不同的程式路徑。真正[執行轉帳](https://github.com/CMTA/CMTAT/blob/v3.0.0/contracts/modules/0_CMTATBaseCommon.sol#L91-L113)時，合約還會經由 [`_checkTransferred`](https://github.com/CMTA/CMTAT/blob/v3.0.0/contracts/modules/1_CMTATBaseRuleEngine.sol#L137-L140) 呼叫引擎的 [`transferred`](https://github.com/CMTA/CMTAT/blob/v3.0.0/contracts/modules/wrapper/extensions/ValidationModule/ValidationModuleRuleEngine.sol#L128-L142)。如果你要求收款人通過 KYC，驗收時要看這三條路徑能否一致擋下不合格的收款人。
 
-這正是為什麼 UBS、Taurus、21Shares 等機構在生產環境裡選擇 CMTAT 當代幣核心、再視需求外接 ERC-3643 風格的身分層。它取了整合派的架構優勢，又保留了簡化派的彈性與乾淨授權。
+### ERC-7943 從哪一版開始？
+
+依 [CMTA 公告](https://cmta.ch/news-articles/cmtat-solidity-implementation-adds-support-for-erc-7943-standard)和 [v3.2.0 發行紀錄](https://github.com/CMTA/CMTAT/releases/tag/v3.2.0)，CMTAT 的 Solidity 實作到 **v3.2.0** 才加入 ERC-7943（Universal RWA，簡稱 uRWA）支援。這套[共用介面](https://eips.ethereum.org/EIPS/eip-7943)涵蓋轉帳資格、凍結和強制移轉。[v3.3.0 的變更紀錄](https://github.com/CMTA/CMTAT/blob/v3.3.0/CHANGELOG.md#330---2026-11-04)又把查詢帳戶能否交易的 `canTransact` 拆成 `canSend` 和 `canReceive`。錢包若還沿用舊問法，升版時得一起改。
+
+機構案例也要分清楚能證明什麼。[瑞銀（UBS）公告](https://www.ubs.com/global/en/media/display-page-ndp/en-20241101-first-tokenized-investment-fund.html)證實它在 2024 年推出代幣化基金 uMINT。[CMTA 的案例說明](https://github.com/CMTA/CMTAT/blob/v3.0.0/README.md#tokenized-market-funds)補充，這項基金的合約用了 CMTAT 程式碼。這兩份資料沒有交代它採用哪一版、是否外接 ERC-3643 身分系統，也無法據此推算整個市場的採用率。
 
 ## 五、所以該怎麼選？
 
-如果要我給一個務實的建議，會是這樣：
+我的建議是從你要驗收的功能開始。
 
-- **發輕量、規則單純的代幣**（例如內部積分、簡單受限代幣）：ERC-1404 足矣，別過度工程。
-- **發機構級、需要跨機構 KYC 互認的證券代幣**：直接採用 ERC-3643 框架，享受它成熟的生態與工具。
-- **想要長期彈性、又在意授權與 gas**：CMTAT 作為代幣核心 + RuleEngine 外接規則，是目前國際機構最常見、也最平衡的組合。
-
-值得一提的是，標準還在演進。ERC-7943（uRWA）試圖統一所有 RWA 代幣的最小介面（涵蓋 ERC-20／721／1155），CMTAT 已率先實作。整合派的下一代，可能會比 ERC-3643 更輕、更通用。
+- **既有系統已能判斷資格，錢包需要顯示拒絕原因**，可先評估 ERC-1404，確認代人轉帳也會執行限制。
+- **多種代幣需要共用投資人的鏈上身分**，可評估 ERC-3643。先列出各自接受的簽發者與資格，看看能共用到哪一層。
+- **想獨立調整轉帳規則**，可評估支援 RuleEngine 的 CMTAT 合約。記下版本、部署款式和引擎地址，連同實際採用的模組一起核對授權。
 
 ## 結語
 
-合規型代幣標準的演進，其實是一部「如何讓區塊鏈聽法律的話」的工程史。ERC-1404 與 ERC-3643 不是對立，而是光譜的兩端；CMTAT 則證明了——**好的架構不必選邊站，而是把選擇權留給使用者。** 這對任何在設計受監管系統的工程師，都是一個值得記住的設計哲學。
+拿同一對測試帳戶，把條件一次改一項。先轉 70 枚看餘額限制，再轉 50 枚看收款資格，最後讓收款人取得資格再試一次。**每次都比對錢包預先顯示的結果和合約實際執行的結果。** 兩邊答得一樣，你才知道使用者看到的理由，能不能解釋這一筆交易。
+
+> 2026 年 12 月 19 日核對原始碼與官方文件，修正 ERC-1404 的檢查時機、CMTAT 支援 ERC-7943 的版本及機構案例。文中數字是推算範例，未在鏈上送出交易。
 
 延伸閱讀本系列：[〈RWA 是什麼〉]({{ '/technical/rwa-tokenization-overview/' | relative_url }})、[〈標準演進史〉]({{ '/technical/rwa-standards-evolution/' | relative_url }})、[〈債券代幣化〉]({{ '/technical/rwa-bond-tokenization/' | relative_url }})。
 

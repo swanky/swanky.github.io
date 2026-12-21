@@ -99,7 +99,7 @@ Blur 自己的首頁就很直接：定位是專業交易者的市場，主打批
 
 但這裡要說精確一點：**NFT 並沒有因此在技術上變成同質化代幣，也不是全部強制按地板價成交。**地板價通常指一個系列目前最低的掛售價格；有人想賣這個價，不等於有人願意立刻買。
 
-Blur 的系列頁面把「最低掛售價」與「最高買方出價」分開顯示，也列出每件作品的售價、上次成交與買方報價。光是這個排列，就提醒我們它們不是同一個數字。[[5]](https://blur.io/collection/vv-checks)
+Blur 當時的系列頁面把「最低掛售價」與「最高買方出價」分開顯示，也列出每件作品的售價、上次成交與買方報價。光是這個排列，就提醒我們它們不是同一個數字。[[5]](#blur-checks)
 
 <figure>
   <a href="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/three-prices.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="blur-liquidity" data-type="image">
@@ -232,7 +232,7 @@ Blur 留下的問題是：我們把 NFT 做得越來越適合交易之後，有�
 - **[2]** [Blur Foundation：Governance](https://web.archive.org/web/20261013194034/https://docs.blur.foundation/governance.md)（治理權限，不是未來收入承諾）。
 - **[3]** [CoinDesk：Once-largest Ethereum NFT marketplace Blur is shutting down after volumes collapse 99%](https://www.coindesk.com/tech/2026/10/13/once-largest-ethereum-nft-marketplace-blur-is-shutting-down-after-volumes-collapse-99)（2026-10-13；本次可讀到搜尋索引中的報導內容，全文頁面未能直接開啟，用於交叉比對）。
 - **[4]** [Blur：官方市場首頁](https://blur.io/)（2026-10-13 查閱；產品宣傳與獎勵說明）。
-- **[5]** [Blur：Checks 系列交易頁](https://blur.io/collection/vv-checks)（原連結已失效）（只引用欄位區別，不引用即時價格）。
+- **[5]** <span id="blur-checks">Blur 的 Checks 系列交易頁已失效。這裡保留當時的欄位說明，不引用即時價格。</span>
 - **[6]** [OpenSea：Creator earnings — ERC721-C Compatibility on OpenSea](https://opensea.io/blog/articles/creator-earnings-erc721-c-compatibility-on-opensea)（2024-04-02）。
 - **[7]** [Paradigm：Blend — Perpetual Lending With NFT Collateral](https://www.paradigm.xyz/writing/blend)（2023-05-01；原始協議設計，不能取代個別貸款條件）。
 - **[8]** [OpenSea：OS2 正式版、跨 19 條鏈代幣交易與獎勵機制公告](https://opensea.io/blog/articles/opensea-announces-os2-is-now-out-of-beta-token-trading-fully-live-across-19-chains-new-rewards-program-launches-and-community-hub-revamped)（2025-05-29）。

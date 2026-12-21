@@ -76,7 +76,7 @@ keywords: Y2K,千禧蟲,後量子密碼學,PQC,Crypto Agility,密碼敏捷性,CB
   <figcaption>圖 1：de Jager 1993 年文章裡的例子。同一行減法，換一個年份就算出負的年齡。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
 </figure>
 
-我讀到的是作者授權的全文轉載，不是原刊紙本，刊登日採轉載所記的 9 月 6 日。[[6]](http://www0.cs.ucl.ac.uk/research/renoir/newsletter/backissues/renl22)
+我讀到的全文轉載註明已取得《Computerworld》同意，刊登日採轉載所記的 9 月 6 日。[[6]](https://groups.google.com/g/comp.infosystems.gis/c/CrVJnlyGILQ)
 
 所以千禧蟲（Year 2000 Problem，簡稱 Y2K）不是哪個駭客寫出來的惡意程式。它是幾十年累積的技術債，在同一天到期。麻煩的地方在盤點：寫程式的人可能早就離職，公司自己也說不清楚哪些系統、哪些設備裡藏著兩位數年份。
 
@@ -362,7 +362,7 @@ Y2K 留下最實用的東西是演練。我會辦一次桌上推演：假設某�
 - **[3]** [Anthropic：Discovering cryptographic weaknesses with Claude（2026-07-28）](https://www.anthropic.com/research/discovering-cryptographic-weaknesses)
 - **[4]** [NIST：Nine Candidates Advance to the Third Round of the Additional Digital Signatures for the PQC Standardization Process（2026-05-14，含 HAWK 撤回附註）](https://www.nist.gov/news-events/news/2026/05/nine-candidates-advance-third-round-additional-digital-signatures-pqc)
 - **[5]** [集保電子雙月刊第 285 期：集保因應金融業的量子挑戰及後量子密碼遷移策略（115 年 4 月）](https://www.tdcc.com.tw/portal/zh/publication/special/285)
-- **[6]** [Peter de Jager〈Doomsday 2000〉，《Computerworld》1993-09-06（RENOIR 通訊轉載全文）](http://www0.cs.ucl.ac.uk/research/renoir/newsletter/backissues/renl22)
+- **[6]** Peter de Jager〈Doomsday 2000〉，《Computerworld》1993-09-06。[轉載全文](https://groups.google.com/g/comp.infosystems.gis/c/CrVJnlyGILQ)另見[倫敦大學學院保存的通訊第 6 篇（網頁存檔）](https://web.archive.org/web/20060521172459/http://www0.cs.ucl.ac.uk/research/renoir/newsletter/backissues/renl22)。
 - **[7]** [美國參議院 Y2K 特別委員會最終報告：Y2K Aftermath – Crisis Averted（2000-02-29）](https://www.govinfo.gov/content/pkg/GOVPUB-Y1_3-PURL-LPS90964/pdf/GOVPUB-Y1_3-PURL-LPS90964.pdf)
 - **[8]** [美國 GAO：Year 2000 Computing Challenge: Lessons Learned Can Be Applied to Other Management Challenges（GAO/AIMD-00-290，2000-09-12）](https://www.govinfo.gov/content/pkg/GAOREPORTS-AIMD-00-290/html/GAOREPORTS-AIMD-00-290.htm)
 - **[9]** [NIST：NIST Releases First 3 Finalized Post-Quantum Encryption Standards（2024-08-13）](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards)

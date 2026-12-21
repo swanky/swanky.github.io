@@ -265,7 +265,7 @@ ERC-6551 規格舉了個例子。買家看到帳戶裡有 10 枚以太幣，出�
 
 回到我那個假想的 CloneX。今天我把角色和接案服務一起賣給另一間工作室。新的攝影師也想保留九十分鐘的準備時間，雙方同意交接這條規則，客戶資料各自保管。
 
-我會故意讓兩份測試行事曆不一樣。舊工作室下午一點就收工，新工作室要拍到兩點。客人想約三點。先只換行事曆，再把九十分鐘的規則加回去。
+接下來有三個交接測試，依序試預約、訂金和退款。先從預約開始。我會故意讓兩份測試行事曆不一樣。舊工作室下午一點就收工，新工作室要拍到兩點。客人想約三點。先只換行事曆，再把九十分鐘的規則加回去。
 
 <div class="agent-lab" id="agent-calendar" role="group" aria-label="交接行事曆與接案規則模擬">
   <div class="agent-heading"><span>交接測試 01　預約</span><b>客人想約下午三點</b></div>
@@ -279,7 +279,7 @@ ERC-6551 規格舉了個例子。買家看到帳戶裡有 10 枚以太幣，出�
       </select></label>
     </div>
     <div class="agent-line"><span>讀到的上一場結束時間</span><b id="calendar-end">舊工作室 13:00</b></div>
-    <div class="agent-line"><span>照目前設定，最快可約</span><b id="calendar-next">13:00</b></div>
+    <div class="agent-line"><span>照目前設定，幾點起能約</span><b id="calendar-next">13:00</b></div>
     <div class="agent-result" role="status" aria-atomic="true" data-match="no"><b>AI 會答應三點。交接還沒完成。</b><span>它還在看舊工作室的行事曆，也沒留準備時間。</span></div>
   </div>
 </div>
@@ -371,7 +371,7 @@ if (BigInt(auth.value) !== BigInt(quote.amount))
 
 2026 年 8 月 30 日，美國國家氣象局的[丹佛日報](https://mesonet.agron.iastate.edu/wx/afos/p.php?e=202608310730&pil=CLIDEN)在降水量那一欄記了 **T**，代表微量。預測市場 Polymarket 有一題問丹佛這天會不會下雨，最後判 **No**。[[25]](https://mesonet.agron.iastate.edu/wx/afos/p.php?e=202608310730&pil=CLIDEN)[[26]](https://polymarket.com/event/where-will-it-rain-on-august-30-2026)
 
-在預測市場，參與者可以買賣「會」或「不會」的份額。事前價格反映參與者的估計，事後則按事先公布的規則結算。丹佛那題指定看 KDEN 測站一整天的降水量，各種降水換算成液態水，至少要有 **0.01 英吋**才算。微量不算。這個 No 回答的是測站有沒有達標。[[26]](https://polymarket.com/event/where-will-it-rain-on-august-30-2026)[[27]](https://docs.polymarket.com/concepts/resolution)[[28]](https://docs.polymarket.com/concepts/prices-orderbook)
+在預測市場，參與者可以買賣「會」或「不會」的份額。事前價格反映參與者的估計，事後則按事先公布的規則結算。丹佛那題指定看 KDEN 測站一整天的降水量，各種降水換算成液態水，至少要有 **0.01 英吋**才算。微量不算。這個 No 回答的是測站有沒有達標。[[26]](https://polymarket.com/event/where-will-it-rain-on-august-30-2026)[[27]](https://web.archive.org/web/20261103220443/https://docs.polymarket.com/concepts/resolution)[[28]](https://web.archive.org/web/20261108184908/https://docs.polymarket.com/concepts/prices-orderbook)
 
 把同一筆觀測拿來試兩份假想的外拍合約。甲約看測站，乙約看現場。試著把降水量調到剛好達標，再讓現場照常拍完。
 
@@ -400,7 +400,7 @@ if (BigInt(auth.value) !== BigInt(quote.amount))
 
 這兩份合約都假設資料不足或有爭議時，相關條款交由人複核。**我接外拍會選乙約。** 測站有可能在我收工以後才下大雨。若把整天的雨量當條件，客人拿到全部照片，我還是得退訂金。乙約的代價是，雙方意見不同時，得事先講好由誰看停拍紀錄、多久內答覆。
 
-如果退款由鏈上的合約執行，它得有辦法取得鏈外的結果。把外部資料或判定送進區塊鏈、供合約採用的機制，叫做**預言機（Oracle）**。以 Polymarket 採用 UMA 預言機的市場為例，有人先按規則提出結果，其他人有時間提出異議。預言機在這裡處理的是事後認定。事前估計明天下雨的機率，是另一個問題。[[27]](https://docs.polymarket.com/concepts/resolution)[[28]](https://docs.polymarket.com/concepts/prices-orderbook)
+如果退款由鏈上的合約執行，它得有辦法取得鏈外的結果。把外部資料或判定送進區塊鏈、供合約採用的機制，叫做**預言機（Oracle）**。以 Polymarket 採用 UMA 預言機的市場為例，有人先按規則提出結果，其他人有時間提出異議。預言機在這裡處理的是事後認定。事前估計明天下雨的機率，是另一個問題。[[27]](https://web.archive.org/web/20261103220443/https://docs.polymarket.com/concepts/resolution)[[28]](https://web.archive.org/web/20261108184908/https://docs.polymarket.com/concepts/prices-orderbook)
 
 自己的工作室未必要用預言機。假如訂單和退款本來就由工作室處理，我會讓 AI 找出當初簽的條款、列出兩邊提供的證據，交給有退款權限的人核准。客人要查得到退款進度，我還得把實際退回的金額和交易紀錄記在原訂單上。
 
@@ -411,14 +411,14 @@ if (BigInt(auth.value) !== BigInt(quote.amount))
 
 [市場規則](https://polymarket.com/event/where-will-it-rain-on-august-30-2026)採 KDEN 當地標準時間午夜到下一個午夜。隔天美東時間下午兩點前若有多版日報，取截止前最後一版。截止時仍沒數值，市場判 No。上面的甲約刻意把缺資料改成「人工複核」，避免測站缺報就直接拒退。我找到的日報跟市場結果一致，無法只靠結果認定結算用的就是這一版。[[26]](https://polymarket.com/event/where-will-it-rain-on-august-30-2026)
 
-依 Polymarket 公布的 UMA 流程，第一次提案後有兩小時可以提出異議。有人挑戰，就再提一次。第二次也被挑戰，才交給 UMA 代幣持有人投票。這是流程說明，我沒有證據顯示丹佛這題曾進入投票。[[27]](https://docs.polymarket.com/concepts/resolution)
+依 Polymarket 公布的 UMA 流程，第一次提案後有兩小時可以提出異議。有人挑戰，就再提一次。第二次也被挑戰，才交給 UMA 代幣持有人投票。這是流程說明，我沒有證據顯示丹佛這題曾進入投票。[[27]](https://web.archive.org/web/20261103220443/https://docs.polymarket.com/concepts/resolution)
 
 </details>
 
 <details class="agent-check" markdown="1">
 <summary>如果原先有八成把握，最後判 No，預測誤差怎麼算？</summary>
 
-假設「會」的畫面報價是 0.80 美元，對應八成的隱含機率。Polymarket 一般顯示最高買價和最低賣價的中點，價差超過 0.10 美元才改用最近成交價。八成是教學假設，沒有用到丹佛當天的行情。[[28]](https://docs.polymarket.com/concepts/prices-orderbook)
+假設「會」的畫面報價是 0.80 美元，對應八成的隱含機率。Polymarket 一般顯示最高買價和最低賣價的中點，價差超過 0.10 美元才改用最近成交價。八成是教學假設，沒有用到丹佛當天的行情。[[28]](https://web.archive.org/web/20261108184908/https://docs.polymarket.com/concepts/prices-orderbook)
 
 採二元預測常用的布萊爾分數（Brier score），把「會」記作 1、「不會」記作 0。這一題的誤差是（0.8 − 0）² ＝ 0.64。改猜五成，誤差降為 0.25。分數越低，預測越接近結果。要看長期表現，得累積多題再算平均。可以到[我的預測市場計分工具]({% post_url 2026-11-29-taiwan-election-polymarket-scorecard %}#pm-calc)自己試。[[29]](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html)
 
@@ -471,6 +471,6 @@ if (BigInt(auth.value) !== BigInt(quote.amount))
 - **[24]** [x402，重試時辨認同一筆付款的選用功能](https://docs.x402.org/extensions/payment-identifier)
 - **[25]** [美國國家氣象局，丹佛 2026 年 8 月 30 日氣候日報（愛荷華州立大學存檔）](https://mesonet.agron.iastate.edu/wx/afos/p.php?e=202608310730&pil=CLIDEN)
 - **[26]** [Polymarket，2026 年 8 月 30 日各城市降水判定規則與結果](https://polymarket.com/event/where-will-it-rain-on-august-30-2026)
-- **[27]** [Polymarket，結算、提出異議與 UMA 投票](https://docs.polymarket.com/concepts/resolution)
-- **[28]** [Polymarket，畫面報價與隱含機率](https://docs.polymarket.com/concepts/prices-orderbook)
+- **[27]** [Polymarket，結算、提出異議與 UMA 投票（2026 年 11 月 3 日存檔）](https://web.archive.org/web/20261103220443/https://docs.polymarket.com/concepts/resolution)
+- **[28]** [Polymarket，畫面報價與隱含機率（2026 年 11 月 8 日存檔）](https://web.archive.org/web/20261108184908/https://docs.polymarket.com/concepts/prices-orderbook)
 - **[29]** [scikit-learn，二元預測的布萊爾分數與公式](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html)

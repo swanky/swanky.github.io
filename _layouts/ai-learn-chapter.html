@@ -41,7 +41,7 @@ layout: home
       <div class="ae-prose"><p>{% if mod.further_intro %}{{ mod.further_intro }}{% else %}先把這一幕讀完、小測驗做完，再挑一兩個來看。「官方」是 AI 公司自己出的入門資料；「史旺基專欄」是站上的進階文章，用到比較多工程術語。{% endif %}</p></div>
       <div class="ae-further__list">
         {% for f in cur.further %}{% assign head = f.url | slice: 0, 4 %}
-        <a class="ae-further__item" data-kind="{{ f.kind }}" href="{% if head == 'http' %}{{ f.url }}{% else %}{{ f.url | relative_url }}{% endif %}"{% if head == 'http' %} target="_blank" rel="noopener"{% endif %}>
+        <a class="ae-further__item" data-kind="{{ f.kind }}" href="{% if head == 'http' %}{{ f.url }}{% else %}{{ f.url | relative_url }}{% endif %}"{% if head == 'http' %} target="_blank" rel="noopener{% if f.url contains '://www.cbc.gov.tw/' %} noreferrer{% endif %}"{% endif %}>
           <span class="ae-further__badge">{% case f.kind %}{% when 'official' %}官方{% when 'column' %}史旺基專欄{% when 'module' %}進階單元{% else %}精選{% endcase %}</span>
           <b class="ae-further__title">{{ f.title }}</b>
           <small class="ae-further__meta">{{ f.by }}・{{ f.meta }}</small>

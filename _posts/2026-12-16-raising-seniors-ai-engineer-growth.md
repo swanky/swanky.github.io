@@ -2,6 +2,7 @@
 title: "AI 幫新人把程式寫完了，下一代資深工程師要從哪裡長出來？讀《Raising Seniors》並逐條查證"
 seo_title: "Raising Seniors 解讀：AI 時代怎麼培養資深工程師？Kent Beck 等七人論文重點與證據查核（2026）"
 date: 2026-12-16
+last_modified_at: 2026-12-21
 published: true
 categories: [technical]
 tags: [工程師培養, 初階工程師, 資深工程師, AI 輔助開發, 刻意練習, Kent Beck, 技術管理]
@@ -173,7 +174,7 @@ Anthropic 研究員計畫的 Judy Hanwen Shen 和 Anthropic 的 Alex Tamkin 找�
 | 論文的說法 | 出處實際寫了什麼 | 我的判定 |
 |---|---|---|
 | 「76% 的產品主管期望工程師把 AI 能力轉成可規模化的商業成果」（第 163 頁） | 查核日在 Deloitte《2026 Global Software Industry Outlook》頁面全文找不到這個數字，也找不到「產品主管」的調查。頁面標的日期（2026-02-12）和論文腳註（06-23）不同，可能改版過。[[6]](https://www.deloitte.com/us/en/insights/industry/technology/technology-media-telecom-outlooks/software-industry-outlook.html) | 查不到，先別引用 |
-| 「65% 的開發者預期 2026 年角色會被重新定義」（第 164 頁） | 世界經濟論壇網站上確實有這句，但那是外包公司 BairesDev 共同創辦人的署名文章，網站註明觀點屬作者個人；文中沒說清楚 65% 出自哪份調查。頁面日期是 1 月 19 日，論文腳註寫 1 月 5 日。[[7]](https://www.weforum.org/stories/2026/01/software-developers-ai-work/) | 數字有，但論文寫成「世界經濟論壇指出」，把個人觀點掛到了機構名下 |
+| 「65% 的開發者預期 2026 年角色會被重新定義」（第 164 頁） | 2026-12-21 複查，世界經濟論壇網站上這篇文章由 BairesDev 共同創辦人署名。文中的 65% 連到該公司[第四季開發者調查](https://www.bairesdev.com/blog/dev-barometer-q4-the-ai-native-workforce/)。文章日期是 1 月 19 日，論文腳註寫 1 月 5 日。[[7]](https://www.weforum.org/stories/artificial-intelligence/software-developers-ai-work) | 數字有出處。論文寫成「世界經濟論壇指出」，容易讓人誤以為是論壇做的調查 |
 | 「神經科學研究了數十年，證明我們犯錯時形成最強的神經連結」（第 166 頁） | 腳註掛在「研究了數十年」後面，引的是 2019 年一篇談研究大腦可塑性的評論文。[[8]](https://doi.org/10.3389/fncel.2019.00066) 我在全文裡沒找到關於犯錯的段落，「犯錯時最強」這半句沒有出處。 | 說法可能有道理，但這個腳註撐不住 |
 | 「積極帶新人的資深主管，升遷率明顯較高」（第 175 頁） | 引的是 Sun Microsystems 1996–2009 年的導師計畫報告。我在這份 107 頁報告裡找到的升遷數字，講的都是**被帶的人**，例如 Gartner 個案裡，參加導師計畫的 95 人三年升遷 25%，同部門對照組 5.3%。另一個計畫（SEED）的成績，報告也自承可能因為挑的是高潛力人選。報告提到一份談「帶人者」的研究，但只引了投資報酬率，沒有升遷率。[[10]](http://web.archive.org/web/20250608060757/http://www.mentoringstandard.com/wp-content/uploads/2020/06/2009-Sun-Mentoring-1996-2000-Dickinson.pdf) | 對象不同：有升遷數字的是被帶的人；帶人者升遷較快，這份報告沒給數字 |
 | 「AI 能在五秒內解出 99% 的 LeetCode 題目」（第 171 頁） | 沒有腳註。 | 無出處 |
@@ -300,7 +301,7 @@ AI 會讓兩個人的程式都寫得更快。誰該練哪一步、誰來追問�
 - **[4]** [arXiv：Shen &amp; Tamkin，How AI Impacts Skill Formation（2601.20245，v3 2026-11-23）](https://arxiv.org/abs/2601.20245)
 - **[5]** [DORA：State of AI-assisted Software Development 2025（PDF，第 88 頁 Matt Beane〈AI: A skill development threat—and opportunity〉）](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf)
 - **[6]** [Deloitte Insights：2026 Global Software Industry Outlook](https://www.deloitte.com/us/en/insights/industry/technology/technology-media-telecom-outlooks/software-industry-outlook.html)
-- **[7]** [World Economic Forum：Software developers are the vanguard of how AI is redefining work（2026-01-19）](https://www.weforum.org/stories/2026/01/software-developers-ai-work/)
+- **[7]** [Nacho De Marco，Software developers are the vanguard of how AI is redefining work（World Economic Forum，2026-01-19）](https://www.weforum.org/stories/artificial-intelligence/software-developers-ai-work)。調查原文見 [BairesDev，Dev Barometer Q4（2025-11-26）](https://www.bairesdev.com/blog/dev-barometer-q4-the-ai-native-workforce/)。
 - **[8]** [Frontiers in Cellular Neuroscience：Mateos-Aparicio &amp; Rodríguez-Moreno，The Impact of Studying Brain Plasticity（2019）](https://doi.org/10.3389/fncel.2019.00066)
 - **[9]** [Journal of Science Education and Technology：Chase 等，Teachable Agents and the Protégé Effect（2009）](https://doi.org/10.1007/s10956-009-9180-4)
 - **[10]** [Sun Microsystems Laboratories：Dickinson 等，Sun Mentoring: 1996–2009（TR-2009-185，Internet Archive 存檔）](http://web.archive.org/web/20250608060757/http://www.mentoringstandard.com/wp-content/uploads/2020/06/2009-Sun-Mentoring-1996-2000-Dickinson.pdf)

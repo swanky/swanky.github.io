@@ -91,7 +91,7 @@ keywords: 比特幣,量子電腦,SHA-256,數位簽章,Taproot,後量子密碼學
 
 <figure>
   <a class="portfolio-lightbox" data-type="image" data-gallery="satoshi-posts" href="{{ '/assets/img/technical/bitcoin-quantum-signatures/satoshi-june.jpg' | relative_url }}"><img class="img-fluid" src="{{ '/assets/img/technical/bitcoin-quantum-signatures/satoshi-june.jpg' | relative_url }}" alt="BitcoinTalk 第 6 樓的論壇截圖，左欄是 satoshi，貼文日期是 2010 年 6 月 14 日。節錄句說明雜湊若逐漸失效，可以有序地更換。"></a>
-  <figcaption>圖中原句譯意：「如果雜湊是逐漸失效的，我們就可以有秩序地轉換到新的雜湊函數。」圖取自 <a href="https://x.com/cryptorover/status/2128393032466923759/photo/1">Crypto Rover 分享的 BitcoinTalk 第 6 樓截圖</a>，節錄作者欄、日期與原句。<a href="https://bitcointalk.org/index.php?topic=191.msg1585#msg1585">閱讀完整討論串</a></figcaption>
+  <figcaption>圖中原句譯意：「如果雜湊是逐漸失效的，我們就可以有秩序地轉換到新的雜湊函數。」圖取自 <a href="https://x.com/cryptorover/status/2128393032466923759">Crypto Rover 分享的 BitcoinTalk 第 6 樓截圖</a>，節錄作者欄、日期與原句。<a href="https://bitcointalk.org/index.php?topic=191.msg1585#msg1585">閱讀完整討論串</a></figcaption>
 </figure>
 
 連「雜湊被破解」都得多問一句。找出**任意兩份**摘要相同的資料，叫碰撞；給定**某個摘要**，要求找出符合它的輸入，叫找原像。挖礦的題目又不同：礦工嘗試不同區塊標頭，只要算出的數值不高於當時的門檻就合格。假設你要偷換昨天那一頁，卻想保留後面所有頁指向它的摘要。原來的頁面已經固定，你得另外找一頁內容不同、摘要卻與它一模一樣。這叫找「第二原像」，比任選兩頁來湊成一對碰撞多了一個限制。[[22]](https://csrc.nist.gov/glossary/term/second_preimage_resistance)[[21]](https://developer.bitcoin.org/devguide/block_chain.html)
