@@ -1,5 +1,7 @@
 // Keep the dated results usable offline. A fresh GET is a comparison, never an order.
-const studio = 'https://gmf-agent-studio.betterazalea.chatgpt.site'
+const studio = 'https://gmf.betterazalea.chatgpt.site'
+// 2026-12-23 換址。回應裡的商品連結可能還寫舊網址，只認這兩個。
+const origins = [studio, 'https://gmf-agent-studio.betterazalea.chatgpt.site']
 const labels = new Map([
   ['over_budget', '超出預算，停在這裡'],
   ['human_required', '請本人看過條件再決定'],
@@ -23,7 +25,7 @@ export function compare(data, q) {
       data.chargedCents !== 0 || data.sku !== q.sku || data.budgetCents !== q.budget ||
       !labels.has(data.decision) || !Number.isSafeInteger(data.priceCents) || data.priceCents < 0 ||
       typeof data.preview !== 'string' || !data.preview.trim() || data.preview.length > 800 ||
-      data.url !== studio + '/#' + q.sku) {
+      !origins.some(origin => data.url === origin + '/#' + q.sku)) {
     throw new Error('無法核對這份回答，請停止並檢查原始資料。')
   }
   const same = data.priceCents === q.price && data.decision === q.decision &&

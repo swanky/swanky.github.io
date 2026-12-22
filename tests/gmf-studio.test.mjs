@@ -7,7 +7,8 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 const services = JSON.parse(read('_data/gmf_studio.json'))
 const slug = 'gmf-studio'
 const source = read('_posts/2026-12-19-gmf-studio.md')
-const url = 'https://gmf-agent-studio.betterazalea.chatgpt.site'
+const url = 'https://gmf.betterazalea.chatgpt.site'
+const oldUrl = 'https://gmf-agent-studio.betterazalea.chatgpt.site'
 const option = row => ({
   value: row.sku, textContent: row.title,
   dataset: { sample: row.sample, price: String(row.price), results: row.results.join(',') }
@@ -26,7 +27,7 @@ test('GMF 調查本文與 27 筆匿名詢價的下載資料逐筆相符', () => 
         ['instant','policy','brief'].includes(q.sku) ? 'eligible_for_sandbox' : 'human_required'
       assert.equal(q.decision, decision)
       assert.equal(q.url, url + '/api/v1/demo?sku=' + item.sku + '&budget=' + (item.price+delta))
-      assert.ok(rows.includes([q.sku,q.budget,q.price,q.decision,0,'False',200,q.url].join(',')))
+      assert.ok(rows.includes([q.sku,q.budget,q.price,q.decision,0,'False',200,q.url.replace(url, oldUrl)].join(',')))
       counts[q.decision] = (counts[q.decision] || 0) + 1
     }
   }
@@ -43,6 +44,17 @@ test('GMF 正確答案與舊紀錄比對，改價、改判斷或換樣本會提�
   assert.equal(compare(ok,q).same,true)
   for (const fields of [{priceCents:155},{decision:'over_budget'},{preview:'新內容'},{title:'其他版本'}]) {
     assert.equal(compare({...ok,...fields},q).same,false)
+  }
+})
+
+test('GMF 換址後，新舊網址的商品連結都認得，其他網址不收', () => {
+  for (const origin of [url, oldUrl]) assert.equal(compare({...ok, url: origin+'/#policy'},q).same,true)
+  for (const bad of [oldUrl+'/#accept', oldUrl+'.example.org/#policy', 'http://gmf.betterazalea.chatgpt.site/#policy']) {
+    assert.throws(() => compare({...ok, url: bad},q))
+  }
+  for (const path of ['_posts/2026-12-19-gmf-studio.md','_includes/gmf-studio/quote.html',
+    '_includes/gmf-studio/voices.html','_data/atlas_picks.json']) {
+    assert.ok(!read(path).includes(oldUrl), path + ' 還有舊網址')
   }
 })
 

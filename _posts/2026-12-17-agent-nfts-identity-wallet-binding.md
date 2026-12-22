@@ -361,6 +361,8 @@ if (BigInt(auth.value) !== BigInt(quote.amount))
 
 我會用訂單編號串起報價、授權、入帳和訂位。雙方若支援 x402 的付款識別碼，重試時要沿用原編號，請求內容也要一致。伺服器還留著上次的結果，才有辦法直接回傳。保存期限一過，伺服器可能重新處理付款。查不清楚就交給人對帳。[[24]](https://docs.x402.org/extensions/payment-identifier)
 
+我後來在本機的模擬訂單上試過漏掉回應、拿錯帳本和重送，結果寫在[〈我開了 GMF Studio〉的收據實驗]({{ '/technical/gmf-studio/#receipt' | relative_url }})。
+
 </details>
 
 ## AI 怎麼知道什麼時候該退款？ {#rain}
