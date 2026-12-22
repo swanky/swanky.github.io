@@ -1,0 +1,179 @@
+---
+layout: home
+title: 人類圖深度報告示範
+seo_title: 人類圖報告範例｜一份完整示範：做得來卻越做越悶，新職務要不要接？
+description: 付費前先看清楚買到什麼。用虛構人物林小美的人類圖，完整公開報告裡的「主題深讀」：工作動力、職涯定位、能量盲點、容易被誤解的地方，到五個判斷畫面與 7 天自我觀察清單，並附報告原頁。
+keywords: 人類圖報告範例,人類圖報告,人類圖深度報告,人類圖解讀範例,人類圖 職涯,顯示生產者 工作,薦骨型權威
+nav_active: human-design
+breadcrumbs:
+  - name: 主頁
+    url: /
+  - name: 人類圖生成器
+    url: /human-design/
+  - name: 深度報告示範
+    url: /human-design/sample-report/
+use_tools_css: true
+og_image: /assets/img/human-design/og-sample-report.jpg
+extra_head: |
+  <link href="/assets/css/hd-sample.css?v=20261223-1" rel="stylesheet">
+  <script src="/assets/js/human-design/hd-sample.js?v=20261223-1" defer></script>
+---
+{% assign s = site.data.hd_sample_report %}
+{% assign d = s.deep %}
+{% assign img = '/assets/img/human-design/sample-report/' %}
+<main id="main" class="hs">
+
+  <section class="hs-hero">
+    <div class="container hs-hero-grid">
+      <div class="hs-hero-copy">
+        <nav aria-label="breadcrumb" class="hs-crumb"><a href="{{ '/human-design/' | relative_url }}">人類圖生成器</a>　›　深度報告示範</nav>
+        <h1>一張人類圖，怎麼幫你想清楚<span>「新職務要不要接」？</span></h1>
+        <p class="hs-lead">付費前，先讀一份完整的示範。{{ s.name }}是虛構人物，圖由本站的免費排盤工具算出，報告用正式的流程產生。下面是報告第 12 章「主題深讀」的全文，和附在後面的原頁一字不差。</p>
+        <div class="hs-actions">
+          <a class="hs-btn" href="#hs-answer">從小美的問題讀起</a>
+          <a class="hs-btn is-line" href="#hs-pages">翻報告原頁</a>
+        </div>
+        <dl class="hs-facts">
+          <div><dt>類型</dt><dd>{{ s.type }}<small>等事情出現，再快速動手</small></dd></div>
+          <div><dt>內在權威</dt><dd>薦骨權威<small>做決定先看身體反應</small></dd></div>
+          <div><dt>人生角色</dt><dd>{{ s.profile }}<small>先親自試，再整理給別人</small></dd></div>
+          <div><dt>這份示範</dt><dd>共 {{ s.page_count }} 頁<small>{{ s.deep_pages }} 頁專門回答她的問題</small></dd></div>
+        </dl>
+      </div>
+      <a class="hs-fan" href="#hs-pages" aria-label="翻看報告原頁">
+        <img src="{{ img | append: 'p30.webp' | relative_url }}" width="1240" height="1754" alt="報告原頁：7 天自我觀察清單">
+        <img src="{{ img | append: 'p04.webp' | relative_url }}" width="1240" height="1754" alt="報告原頁：林小美的人類圖">
+        <img src="{{ img | append: 'p01.webp' | relative_url }}" width="1240" height="1754" alt="報告封面：人類圖深度分析報告，林小美" fetchpriority="high">
+      </a>
+    </div>
+  </section>
+
+  <section class="hs-answer" id="hs-answer">
+    <div class="container hs-narrow">
+      <p class="hs-asked"><b>小美申請時寫的一句話</b>{{ s.question | escape }}</p>
+      <h2>{{ d.answer.lead | escape }}</h2>
+      {% for p in d.answer.paras %}<p>{{ p | escape }}</p>{% endfor %}
+    </div>
+  </section>
+
+  <section class="hs-read" id="hs-read" aria-label="逐段解讀">
+    <div class="container hs-read-grid">
+      <div class="hs-stage">
+        <div class="hs-chart" id="hs-chart" data-active="0">{% include human-design/sample-chart.svg %}</div>
+        <p class="hs-now" id="hs-now" aria-hidden="true"><b>怎麼看這張圖</b><span>五個有顏色的中心，由四條通道連成一線</span></p>
+      </div>
+      <div class="hs-steps">
+        <article class="hs-step is-intro" data-step="0" data-now="怎麼看這張圖" data-basis="五個有顏色的中心，由四條通道連成一線">
+          <p class="hs-tag">先花 20 秒看圖</p>
+          <h2>五個有顏色的中心，剛好連成一條線</h2>
+          <p>人類圖有九個「中心」，各自代表一種能力或感受。<strong>有顏色</strong>的，運作方式比較固定；<strong>白色</strong>的，比較容易受身邊的人和環境影響。連接兩個中心的線叫「通道」，線兩端的數字叫「閘門」。</p>
+          <p>小美的五個有顏色中心，從下方的薦骨一路接到最上面的頭腦。往下讀，圖會跟著亮出每一段話的依據。</p>
+        </article>
+        {% for x in d.sections %}
+        <article class="hs-step" data-step="{{ forloop.index }}" data-now="{{ x.tag | escape }}" data-basis="{{ x.basis | escape }}">
+          <p class="hs-tag"><i>{{ forloop.index }}</i>{{ x.tag | escape }}</p>
+          <h3>{{ x.title | escape }}</h3>
+          <p class="hs-basis"><b>圖上依據</b>{{ x.basis | escape }}</p>
+          {% for p in x.paras %}<p>{{ p | escape }}</p>{% endfor %}
+          {% if x.points %}<dl class="hs-points">{% for p in x.points %}<div><dt>{{ p.name | escape }}</dt><dd><small>可能的情況</small>{{ p.trap | escape }}<b>先問：{{ p.ask | escape }}</b></dd></div>{% endfor %}</dl>{% endif %}
+          <p class="hs-do"><b>可以這樣做</b>{{ x.do | escape }}</p>
+          <p class="hs-check"><b>對照你的經驗</b>{{ x.check | escape }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="hs-mis">
+    <div class="container">
+      <h2>容易被誤解的地方</h2>
+      <div class="hs-mis-list">
+        {% for m in d.misread %}
+        <div class="hs-mis-row">
+          <h3>「{{ m.say | escape }}」</h3>
+          <div><p>{{ m.why | escape }}<small>{{ m.basis | escape }}</small></p><p class="hs-line"><b>可以先說</b>「{{ m.line | escape }}」</p></div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="hs-five" id="hs-five">
+    <div class="container hs-narrow">
+      <h2>新職務要不要接：五個畫面</h2>
+      <p>{{ d.decide.intro | escape }}</p>
+      <p class="hs-try">手上剛好也有一個在考慮的位置？直接在這裡答答看，答案不會送出，也不會留下來。</p>
+      <ol class="hs-qs">
+        {% for q in d.decide.questions %}
+        <li><fieldset><legend>{{ q | escape }}</legend><span class="hs-yn"><label><input type="radio" name="hs-q{{ forloop.index }}" value="y"><span>要</span></label><label><input type="radio" name="hs-q{{ forloop.index }}" value="n"><span>不要</span></label></span></fieldset></li>
+        {% endfor %}
+      </ol>
+      <p class="hs-count" id="hs-count" role="status"></p>
+      <dl class="hs-results">{% for r in d.decide.results %}<div><dt>{{ r.when | escape }}</dt><dd>{{ r.then | escape }}</dd></div>{% endfor %}</dl>
+      <p class="hs-limit">{{ d.decide.limit | escape }}</p>
+    </div>
+  </section>
+
+  <section class="hs-week">
+    <div class="container">
+      <h2>7 天自我觀察清單</h2>
+      <ol>
+        {% for x in d.days %}<li><span>第 {{ forloop.index }} 天</span><h3>{{ x.title | escape }}</h3><p>{{ x.do | escape }}</p></li>{% endfor %}
+        <li class="hs-week-note"><p>{{ d.days_note | escape }}</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="hs-pages" id="hs-pages">
+    <div class="container">
+      <h2>翻開報告原頁</h2>
+      <p>整份示範共 {{ s.page_count }} 頁，這裡放了 {{ s.pages | size }} 頁，包含「主題深讀」全部 {{ s.deep_pages }} 頁。點一頁就能放大讀。</p>
+    </div>
+    <div class="hs-strip" tabindex="0" role="group" aria-label="報告原頁，可左右捲動">
+      {% for p in s.pages %}
+      <button type="button" class="hs-page" data-page="{{ forloop.index0 }}" data-full="{{ img | append: p.file | append: '.webp' | relative_url }}" data-title="{{ p.title | escape }}" data-no="{{ p.no }}">
+        <img src="{{ img | append: p.file | append: '-s.webp' | relative_url }}" width="440" height="622" alt="" loading="lazy"><span>{{ p.title | escape }}<small>第 {{ p.no }} 頁</small></span>
+      </button>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="hs-diff">
+    <div class="container hs-narrow">
+      <h2>同一個問題，換一張圖，答案就不同</h2>
+      <p>小美是薦骨權威，所以報告請她三秒內回答。同樣問「新職務要不要接」，如果你是情緒權威，這個做法就不適合，建議會改成這樣：</p>
+      <table class="hs-swap">
+        <thead><tr><th scope="col"><span class="visually-hidden">比較項目</span></th><th scope="col">小美：薦骨權威</th><th scope="col">換成：情緒權威</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">什麼時候回答</th><td>當場，三秒內</td><td>至少隔一晚，興奮和低落時各記一次</td></tr>
+          <tr><th scope="row">看什麼當答案</th><td>身體想靠近，還是想躲開</td><td>心情平穩之後，還要不要</td></tr>
+          <tr><th scope="row">被催的時候</th><td>先問真正的期限</td><td>先說「我想一下，過幾天回你」</td></tr>
+        </tbody>
+      </table>
+      <h2>哪些為你寫，哪些依圖整理</h2>
+      <dl>
+        <div><dt>第 12 章「主題深讀」</dt><dd>依你選的主題和你寫的那一句問題，配合你的圖來寫。這份示範裡占 {{ s.deep_pages }} 頁。</dd></div>
+        <div><dt>第 1～11 章</dt><dd>依你的類型、中心、通道和閘門，逐項組成你的版本。適合當查閱資料。設計相同的部分，兩個人會讀到相近的說明。</dd></div>
+        <div><dt>製作方式</dt><dd>AI 輔助生成、人工校稿。</dd></div>
+      </dl>
+<p>想驗證圖有沒有畫錯？<a href="{{ '/human-design/' | relative_url }}#d={{ s.birth.date }}&amp;t={{ s.birth.time }}&amp;tz=Asia/Taipei">用免費排盤工具打開小美的圖</a>，或自己輸入 1992 年 8 月 20 日 09:15、台中市。兩張圖會一樣。</p>
+      <p class="hs-limit">人類圖是整理自己的一套語言，不是科學或醫學工具，也不能預測結果。讀起來不像你的地方，以你的實際經驗為準。</p>
+    </div>
+  </section>
+
+  <section class="tool-cta-dark hs-cta" id="hs-cta">
+    <div class="container">
+      <h2>換你的圖，回答你的問題</h2>
+      <p>先免費排出你的圖。想申請時，在結果頁選主題，再到申請信裡寫一句最想釐清的事。主題式深度報告早鳥價 NT$680，限前 10 位願意提供使用回饋的人；確認主題與付款後 3 個工作天內交付。</p>
+      <a class="hs-btn" href="{{ '/human-design/' | relative_url }}#hd-form" onclick="if(window.gtag)gtag('event','hd_sample_cta',{source:'sample_page'})">免費排我的人類圖</a>
+      <p class="hs-back">已經排好圖了？回到剛才的結果頁，就能直接申請。</p>
+    </div>
+  </section>
+
+  <dialog class="hs-viewer" id="hs-viewer" aria-label="報告原頁">
+    <div class="hs-viewer-bar"><p id="hs-viewer-title" role="status"></p><button type="button" data-act="close" aria-label="關閉"><i class="bi bi-x" aria-hidden="true"></i></button></div>
+    <div class="hs-viewer-body"><img id="hs-viewer-img" width="1240" height="1754" alt=""></div>
+    <button type="button" class="hs-nav is-prev" data-act="prev" aria-label="上一頁"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+    <button type="button" class="hs-nav is-next" data-act="next" aria-label="下一頁"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+  </dialog>
+</main>

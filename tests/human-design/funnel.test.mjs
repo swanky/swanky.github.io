@@ -12,6 +12,7 @@ const ui = read('assets/js/human-design/hd-ui.js');
 const form = read('assets/js/human-design/hd-form.js');
 const explore = read('explore/index.html');
 const exploreCard = read('_includes/explore-card.html');
+const sample = read('human-design/sample-report/index.html') + read('assets/js/human-design/hd-sample.js');
 const services = read('_data/divination_services.yml');
 const mbtiArticle = read('_posts/2025-08-31-mbti-software-management.md');
 
@@ -38,7 +39,7 @@ test('跨頁入口都回到免費排盤，再由結果頁承接報告方案', ()
 });
 
 test('後半段漏斗事件可分辨入口、表單、結果提案、預覽、付費與更新通知', () => {
-  const sources = [page, ui, form, explore, exploreCard, mbtiArticle].join('\n');
+  const sources = [page, sample, ui, form, explore, exploreCard, mbtiArticle].join('\n');
   for (const eventName of [
     'hd_funnel_entry_click',
     'hd_form_started',
@@ -50,6 +51,10 @@ test('後半段漏斗事件可分辨入口、表單、結果提案、預覽、�
     'hd_report_cta',
     'hd_report_copy',
     'hd_goto_ziwei',
+    'hd_sample_open',
+    'hd_sample_pages_opened',
+    'hd_sample_finished',
+    'hd_sample_cta',
     'hd_interest_contact',
   ]) {
     assert.match(sources, new RegExp(`['"]${eventName}['"]`), `缺少事件：${eventName}`);
