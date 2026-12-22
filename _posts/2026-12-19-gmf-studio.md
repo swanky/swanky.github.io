@@ -3,7 +3,7 @@ layout: article
 title: "我開了 GMF Studio，讓 AI Agent 練習「不買」"
 seo_title: "GMF Studio 技術實作｜AI Agent 如何詢價、停手與查單，從 RSS 到 x402 沙盒"
 date: 2026-12-19
-last_modified_at: 2026-12-23 06:25:00 +0800
+last_modified_at: 2026-12-23 06:43:00 +0800
 published: true
 categories: [technical]
 tags: [web3, ai-agent, agentic-engineering, agentic-commerce, agentic-payment, x402, rss, mcp]
@@ -199,6 +199,7 @@ RSS 是一種讓閱讀器定期取得更新的格式。我的個人網站也有[
     <li>下載目錄，保留原始位元組，用 SHA-256 算指紋，和 <code>contentHash</code> 比對。先把內容美化排版再存回去，空白也會算進去。工具包還比對了隨附的目錄版本。</li>
   </ol>
   <p>這次的指紋是 <code>793e39452a06966063d15f1d7e31318ec8bf0cddac2cf1d2231b2c6a0b4eb1b8</code>。往後改版要拿同一版的簽章重算。就算舊版簽章仍然有效，也得再確認時效與當下報價。</p>
+  <p>12 月 23 日換址時就遇到了。標題和網址都在簽章範圍內，得重簽。原本的一次性私鑰沒有保留，所以連發布金鑰也換了。新地址是 <code>0xe1E430839177c3117165f928f033f31E5579F807</code>。我用新的工具包重驗，簽章通過，目錄內容和上面的指紋都沒變。如果你存過舊地址，先看驗章頁的換鑰說明再更新。代理入口也改為第 6.1 版。</p>
 </details>
 
 還有一個很容易漏掉的範圍。目錄寫著你會拿到哪些檔案，沒有把每一份完整檔案都放進去。**我驗過目錄，還沒驗過交到手上的東西。** 先記住這一點。
@@ -275,7 +276,7 @@ x402 是一套把付款條件和回應放進網頁請求的協定。這裡借用
     <li>把<a href="{{ '/assets/technical/gmf-studio/receipt-check.mjs' | relative_url }}" download="receipt-check.mjs">這份收據與版本測試</a>放在 <code>start.mjs</code> 旁邊，執行 <code>node receipt-check.mjs</code>。</li>
     <li>先看只有報價時的 404，再找付款後的「另一份訪客帳本 404 原帳本 200」，再比對訂單數、支出和三行檔案指紋。編號隨機產生，程式比的是同一輪的收據。原版和重送相同，換樣本後不同。程式最後一行會印出更新後是否相同，請看實際結果。</li>
   </ol>
-  <p>加測直接呼叫新版工具包的訪客處理函式 <code>guestRoute</code>，用測試程式丟棄回應，沒有拔掉網路線。它不需要帳號或錢包，結束後不保留訂單。本次使用的工具包內含 <code>guest.mjs</code>。如果手邊的舊版沒有這個檔案，請重新下載。12 月 19 日的壓縮檔 SHA-256 為 <code>1e8f6ca76d302a8d8e863b318c613069ea07dc97e73bb7fbc5ffa775cd37c6c8</code>。12 月 23 日下載到的是新檔，SHA-256 為 <code>aa28d65bab7fe6d13a44576611e07b16878b365c96b77113bae881f09909699d</code>，兩支程式重跑，結果相同。之後若再換檔，請以實際輸出為準。</p>
+  <p>加測直接呼叫新版工具包的訪客處理函式 <code>guestRoute</code>，用測試程式丟棄回應，沒有拔掉網路線。它不需要帳號或錢包，結束後不保留訂單。本次使用的工具包內含 <code>guest.mjs</code>。如果手邊的舊版沒有這個檔案，請重新下載。12 月 19 日的壓縮檔 SHA-256 為 <code>1e8f6ca76d302a8d8e863b318c613069ea07dc97e73bb7fbc5ffa775cd37c6c8</code>。12 月 23 日下載到的是新檔，SHA-256 為 <code>8682e8aa4421de1f54092a224762c3456e8c2b24ab3c134a00db7afe87716770</code>，兩支程式重跑，結果相同。之後若再換檔，請以實際輸出為準。</p>
 </details>
 
 這算不算交錯貨？看我當初賣了什麼。
