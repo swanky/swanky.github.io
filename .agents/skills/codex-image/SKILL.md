@@ -10,6 +10,8 @@ description: 委派本機 codex CLI(內建 image_gen)生成或微調點陣圖(�
 prompt(主題、風格、色盤、構圖、尺寸、禁止項、輸出路徑)並驗收成品;codex 只當生圖執行器,
 不做任何風格判斷。這樣簡報作者與圖片驗收者是同一個 context,才能確保風格一致。
 
+> **環境設定與踩坑的共用正本在 rwa，Claude Code 和 Codex 都適用。** 生圖前先讀 `C:\Users\swank\Desktop\rwa\.claude\skills\codex-image\references\codex-cli-windows.md`；本檔的技術段和它不一致時以它為準，讀不到就照本檔做。畫風、參考圖、輸出位置與驗收仍照本檔。踩到別的 repo 也會遇到的坑，寫進那一份。
+
 ## 環境需求(2026-08-08 於本 repo 驗證,codex-cli 0.147.0-alpha.1.2)
 
 - 內建 `image_gen` 已啟用,不需 `OPENAI_API_KEY`。
