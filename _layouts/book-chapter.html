@@ -21,8 +21,16 @@
   {%- capture page_title %}{{ page_title }}（{{ edition_short }}）{% endcapture -%}
 {%- endif -%}
 {%- assign seal = book.title | slice: 0, 1 -%}
+{%- comment -%}有導讀的回，搜尋描述用那一回的一句摘要；沒有就用匯入時寫的書目描述。{%- endcomment -%}
+{%- assign page_desc = page.description -%}
+{%- assign guide_key = page.chapter | prepend: 'c' -%}
+{%- assign guide = site.data.book_guides[page.book_id][page.edition_id][guide_key] -%}
+{%- if guide.brief -%}
+  {%- assign brief_end = guide.brief | slice: -1, 1 -%}
+  {%- capture page_desc %}《{{ book.title }}》{{ page.label }}：{{ guide.brief }}{% unless brief_end == "。" or brief_end == "！" or brief_end == "？" %}。{% endunless %}附白話導讀與{{ edition.label }}原文全文。{% endcapture -%}
+{%- endif -%}
 <head>
-  {%- include book/head.html page_title=page_title description=page.description og_image=book.og_image og_image_width=1200 og_image_height=630 og_image_alt=book.og_image_alt -%}
+  {%- include book/head.html page_title=page_title description=page_desc og_image=book.og_image og_image_width=1200 og_image_height=630 og_image_alt=book.og_image_alt -%}
   <link href="{{ '/assets/css/book-reading.css' | relative_url }}?v={{ site.time | date: '%s' }}" rel="stylesheet">
   <link href="{{ '/assets/css/book-parallel.css' | relative_url }}?v={{ site.time | date: '%s' }}" rel="stylesheet">
   <script type="application/ld+json">
@@ -167,6 +175,7 @@
 
   {%- include book/footer.html -%}
   <script src="{{ '/assets/js/book-quote.js' | relative_url }}?v=20261220-1" defer></script>
+  <script src="{{ '/assets/js/book-metrics.js' | relative_url }}?v=20261223-1" defer></script>
   <script src="{{ '/assets/js/book-reader.js' | relative_url }}?v=20261219-2" defer></script>
   {%- if bk_anchors and bk_anchors.size > 0 -%}
   <script src="{{ '/assets/js/chapter-anchors.js' | relative_url }}?v=20260815-1" defer></script>
