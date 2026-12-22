@@ -1,7 +1,7 @@
 ---
 layout: home
 title: 免費人類圖生成器
-seo_title: 人類圖免費線上生成｜免註冊，輸入生日立即看你的類型｜史旺基
+seo_title: 免費人類圖生成器｜線上排盤・類型・內在權威・人生角色｜史旺基
 description: 免費、免註冊，出生資料不會上傳。輸入出生年月日時與地點，立即生成你的人類圖：類型、內在權威、人生角色、定義、36 條通道與九大能量中心，並可加購職涯／團隊主題的深度解讀。
 keywords: 人類圖,人類圖生成器,人類圖排盤,免費人類圖,Human Design,生產者,投射者,顯示者,反映者,內在權威,人生角色,職涯
 nav_active: human-design
@@ -264,11 +264,17 @@ extra_css: |
   .hd-interest-strip a { flex: 0 0 auto; padding: 9px 14px; border: 1px solid #E5A300; border-radius: 10px; color: #8B5E00; font-size: .8rem; font-weight: 700; text-decoration: none; transition: .2s; }
   .hd-interest-strip a:hover { background: #E5A300; color: #111; }
 
-  /* 免費結果結束後的下一步（三張卡＝合盤／工具館／更新通知）。與付費區刻意分開：
+  .hd-report-copy { display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 8px 14px; border: 1px solid #8a7440; border-radius: 10px; background: transparent; color: #f3e3b8; font-size: .88rem; font-weight: 700; cursor: pointer; }
+  .hd-report-copy:hover, .hd-report-copy:focus-visible { border-color: #E5A300; background: rgba(229,163,0,.12); }
+  .hd-report-copy-status { margin: 6px 0 0; font-size: .82rem; line-height: 1.6; color: #f3e3b8; overflow-wrap: anywhere; }
+  .hd-report-copy-status:empty { display: none; }
+  .hd-report-copy-text { width: 100%; margin-top: 6px; font-size: .82rem; }
+
+  /* 免費結果結束後的下一步（四張卡＝合盤／紫微／工具館／更新通知）。與付費區刻意分開：
      付費區是白底金框的商品卡，這裡是米底、無金框的輕量卡，讓「免費的下一步」不被讀成推銷。 */
   .hd-next-steps { max-width: 1000px; margin: 30px auto 6px; }
   .hd-next-steps h3 { margin: 0 0 14px; font-size: 1.12rem; font-weight: 800; color: #2c2924; text-align: center; }
-  .hd-next-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .hd-next-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .hd-next-card { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border: 1px solid #e7ddc6; border-radius: 14px; background: #fffdf7; color: #2c2924; text-align: left; text-decoration: none; font: inherit; cursor: pointer; transition: border-color .2s, box-shadow .2s, transform .2s; }
   .hd-next-card:hover, .hd-next-card:focus-visible { border-color: #E5A300; box-shadow: 0 10px 26px rgba(70,54,18,.10); transform: translateY(-2px); color: #2c2924; }
   .hd-next-title { font-size: .95rem; font-weight: 700; line-height: 1.45; }
@@ -446,7 +452,7 @@ extra_css: |
   .hd-download-v2 { display: none; }
   #hd-result.is-v2 .hd-download-v2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 22px 0 2px; }
   #hd-result.is-v2 #hd-download-png { display: none; }
-  .hd-download-v2 .hd-dl-label { font-size: 0.9rem; font-weight: 700; color: #6b6659; margin-right: 2px; }
+  .hd-download-v2 .hd-dl-note { flex-basis: 100%; margin: 2px 0 0; text-align: center; font-size: 0.82rem; line-height: 1.6; color: #675f52; }
   .hd-download-v2 button { padding: 11px 20px; font-size: 0.9rem; }
 
   /* 選取解讀面板（JS 移至 body；預設手機 bottom sheet） */
@@ -671,11 +677,11 @@ extra_css: |
 
       <!-- v2 匯出四式（v1 模式由 CSS 隱藏，改用下方單鈕） -->
       <div class="hd-download-v2" id="hd-download-v2" role="group" aria-label="下載你的人類圖">
-        <span class="hd-dl-label">下載</span>
-        <button type="button" id="hd-dl-card" class="is-primary">品牌卡 PNG</button>
-        <button type="button" id="hd-dl-social">社群卡 PNG（1200×1500）</button>
-        <button type="button" id="hd-dl-transparent">透明去背 PNG</button>
-        <button type="button" id="hd-dl-svg">向量原檔 SVG</button>
+        <button type="button" id="hd-dl-social" class="is-primary">存成分享圖</button>
+        <button type="button" id="hd-dl-card">存成高解析大圖</button>
+        <button type="button" id="hd-dl-transparent">存成透明背景圖</button>
+        <button type="button" id="hd-dl-svg">存成可放大的原圖</button>
+        <p class="hd-dl-note">分享圖和高解析大圖會顯示出生日期、時間與地點，透明背景圖的檔案裡也有這些資料，公開分享前請先確認。想申請深度報告，把圖附在信裡就行。</p>
       </div>
 
       <div class="hd-result-actions">
@@ -695,7 +701,7 @@ extra_css: |
 
       <!-- 免費結果結束後的下一步。合盤原本混在「下載／複製連結／重新輸入」那排工具按鈕裡，
            讀起來像工具列不像下一步；工具館入口在 hero（結果之前），排完盤往下捲不會經過。
-           這裡不新增任何機制，只把三個既有入口收攏到使用者剛拿到結果的那一屏。 -->
+           把既有入口收攏到使用者剛拿到結果的那一屏；紫微卡會用 core-birth-handoff 帶入剛填的生日。 -->
       <section class="hd-next-steps" aria-labelledby="hd-next-steps-title">
         <h3 id="hd-next-steps-title">拿到圖之後，還可以這樣用</h3>
         <div class="hd-next-grid">
@@ -703,6 +709,10 @@ extra_css: |
             <span class="hd-next-title">加入另一個人，看你們的合盤 →</span>
             <span class="hd-next-desc">用你剛才輸入的資料，直接看你和伴侶或同事之間怎麼互相影響。</span>
           </button>
+          <a class="hd-next-card" id="hd-goto-ziwei" href="{{ '/ziwei/' | relative_url }}">
+            <span class="hd-next-title">用同一個生日，再看紫微命盤 →</span>
+            <span class="hd-next-desc">生日會自動帶過去，選好性別就能排出十二宮。一樣免費，資料不上傳。</span>
+          </a>
           <a class="hd-next-card" href="{{ '/explore/' | relative_url }}" onclick="if(window.gtag){gtag('event','hd_goto_explore',{source:'result'});}">
             <span class="hd-next-title">試試其他自我探索工具 →</span>
             <span class="hd-next-desc">星盤、八字、易經、塔羅牌都在同一個地方，一樣免費。</span>
@@ -754,6 +764,9 @@ extra_css: |
               </div>
             </fieldset>
             <a class="hd-result-report-cta" id="hd-result-report-cta" href="mailto:swanky.hsiao@gmail.com?subject={{ '人類圖深度報告申請' | url_encode }}">申請我的深度報告 →</a>
+            <button type="button" class="hd-report-copy" id="hd-report-copy">沒有跳出郵件？複製申請內容</button>
+            <p class="hd-report-copy-status" id="hd-report-copy-status" role="status"></p>
+            <textarea class="hd-report-copy-text" id="hd-report-copy-text" rows="6" readonly hidden aria-label="申請內容"></textarea>
             <ol class="hd-offer-steps" aria-label="按下申請之後">
               <li>開啟已附上排盤摘要的郵件草稿，送出前可修改；不會自動付款。</li>
               <li>回信和你確認主題、出生資料與付款方式。</li>

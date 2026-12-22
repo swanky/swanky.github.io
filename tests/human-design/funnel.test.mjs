@@ -48,6 +48,8 @@ test('後半段漏斗事件可分辨入口、表單、結果提案、預覽、�
     'hd_report_offer_viewed',
     'hd_report_preview_opened',
     'hd_report_cta',
+    'hd_report_copy',
+    'hd_goto_ziwei',
     'hd_interest_contact',
   ]) {
     assert.match(sources, new RegExp(`['"]${eventName}['"]`), `缺少事件：${eventName}`);

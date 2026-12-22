@@ -14,6 +14,7 @@ import { TYPES, AUTHORITIES, PROFILES, DEFINITIONS, CROSS_ANGLES, PLANETS, TYPE_
 import { GATES } from './hd-data-gates.js';
 import { exportBodygraphSvg, exportTransparentPng, exportBrandCard, exportSocialCard } from './hd-export-v2.js';
 import { $, setHTML, setText, on, gtag } from '../core/core-dom.js';
+import { saveBirth } from '../core/core-birth-handoff.js';
 import { mountAiBrief } from '../core/core-ai-brief.js';
 import { hdBriefData } from './hd-brief.js';
 
@@ -269,9 +270,12 @@ function selectedReportTopic() {
   return document.querySelector('input[name="hd-report-topic"]:checked')?.value || 'career';
 }
 
-function buildReportMailto() {
+const REPORT_EMAIL = 'swanky.hsiao@gmail.com';
+
+// 申請信內容：郵件草稿與「複製申請內容」共用同一份，避免兩邊寫的不一樣。
+function buildReportMail() {
   const c = state.lastChart;
-  if (!c) return 'mailto:swanky.hsiao@gmail.com?subject=' + encodeURIComponent('人類圖深度報告申請');
+  if (!c) return null;
   const pad = (n) => String(n).padStart(2, '0');
   const topicKey = selectedReportTopic();
   const topicLabel = REPORT_TOPICS[topicKey] || REPORT_TOPICS.career;
@@ -293,7 +297,28 @@ function buildReportMailto() {
     '',
     '我了解報告為 AI 輔助生成、人工校稿，預計 3 個工作天交付。',
   ].filter((line, index, arr) => line !== '' || arr[index - 1] !== '');
-  return `mailto:swanky.hsiao@gmail.com?subject=${encodeURIComponent(`[人類圖深度報告] ${topicLabel}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
+  return { subject: `[人類圖深度報告] ${topicLabel}`, body: lines.join('\n') };
+}
+
+function buildReportMailto() {
+  const mail = buildReportMail();
+  if (!mail) return `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent('人類圖深度報告申請')}`;
+  return `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(mail.body)}`;
+}
+
+// 備援：電腦沒有設定郵件程式時，mailto 按了不會有反應。改讓訪客複製內容，貼到自己的信箱寄出。
+async function copyReportRequest() {
+  const mail = buildReportMail();
+  if (!mail) return;
+  const text = `收件人：${REPORT_EMAIL}\n主旨：${mail.subject}\n\n${mail.body}`;
+  let ok = true;
+  try { await navigator.clipboard.writeText(text); } catch (_) { ok = false; }
+  const box = $('hd-report-copy-text');
+  if (box) { box.hidden = ok; box.value = ok ? '' : text; if (!ok) box.select(); }
+  setText('hd-report-copy-status', ok
+    ? `✓ 已複製。貼到你的信箱，寄到 ${REPORT_EMAIL} 就完成申請。`
+    : `請複製下方文字，寄到 ${REPORT_EMAIL}。`);
+  gtag('event', 'hd_report_copy', { type: state.lastChart.type, topic: selectedReportTopic(), copied: ok });
 }
 
 function updateReportOffer() {
@@ -327,6 +352,9 @@ let offerObserver = null;
 let previewEntry = 'summary';
 
 function resetReportOfferTracking() {
+  setText('hd-report-copy-status', '');
+  const copyBox = $('hd-report-copy-text');
+  if (copyBox) { copyBox.hidden = true; copyBox.value = ''; }
   state.reportOfferViewed = false;
   state.reportPreviewTracked = false;
   // 換一張圖＝新的一次排盤：收起上一張圖展開過的示意，重新觀察區塊（觀察器重新掛上會立即回報目前可見狀態）
@@ -376,6 +404,7 @@ function initReportOfferTracking() {
     input.addEventListener('change', updateReportOffer);
   });
   on('hd-result-report-cta', 'click', () => trackReportCta('result'));
+  on('hd-report-copy', 'click', copyReportRequest);
   on('hd-cta-report', 'click', () => trackReportCta('details'));
 }
 
@@ -780,6 +809,17 @@ function init() {
     try { sessionStorage.setItem('hd:composite:a', JSON.stringify(payload)); } catch (_) { /* 隱私模式失敗照樣導頁 */ }
     gtag('event', 'hd_goto_composite', {});
     location.href = new URL('relationship/', location.href).href;
+  });
+  // 單人→紫微帶入：只存表單輸入、同分頁有效，紫微頁讀過即清；連結本身照常導頁
+  on('hd-goto-ziwei', 'click', () => {
+    const c = state.lastChart;
+    if (!c) return;
+    saveBirth({
+      year: c.input.year, month: c.input.month, day: c.input.day,
+      hour: c.input.hour, minute: c.input.minute, unknownTime: form.isUnknownTime(),
+      place: form.cityLabel || null, name: ($('hd-name')?.value || '').trim(),
+    });
+    gtag('event', 'hd_goto_ziwei', { source: 'result' });
   });
   applyHash();
 }

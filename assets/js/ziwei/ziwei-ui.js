@@ -14,6 +14,7 @@ import { downloadPngFromSvg } from '../core/core-export.js';
 import { zonedToUtc, isDstWallTime } from '../core/core-timezone.js';
 import { CITIES } from '../core/core-cities.js';
 import { fillBirthSelects } from '../core/core-form.js';
+import { takeBirth, handoffNote } from '../core/core-birth-handoff.js';
 import { $, setHTML, setText, show, on, gtag, esc } from '../core/core-dom.js';
 
 let state = { chart: null, inp: null, selected: null, trueSolar: null };
@@ -179,10 +180,26 @@ function watchBoardForFloatingButton() {
   }, { threshold: 0, rootMargin: '-15% 0px -15% 0px' }).observe(board); // 盤面任何一部分進入畫面中段就算在看
 }
 
+// 從人類圖帶入：只預填、不自動排盤（性別必填，且要讓使用者看過帶入的值）
+function applyHandoff() {
+  const b = takeBirth();
+  if (!b) return;
+  $('ziwei-y').value = b.year; $('ziwei-mo').value = b.month; $('ziwei-d').value = b.day;
+  const hasTime = b.hour != null;
+  if (hasTime) { $('ziwei-h').value = b.hour; $('ziwei-mi').value = b.minute; }
+  const ci = CITIES.findIndex((c) => c.zh === b.place);
+  if (ci >= 0) $('ziwei-city').value = ci;
+  if (b.name && $('ziwei-name')) $('ziwei-name').value = b.name;
+  setText('ziwei-prefill-note', handoffNote({ hasTime, hasCity: ci >= 0 }));
+  show('ziwei-prefill-note', true);
+  gtag('event', 'ziwei_prefilled', { source: 'human_design' });
+}
+
 function init() {
   watchBoardForFloatingButton();
   fillBirthSelects('ziwei', { requireLatLon: false });
   if ($('ziwei-y')) $('ziwei-y').value = 1990;
+  applyHandoff();
   on('ziwei-compute', 'click', doCompute);
   on('ziwei-board', 'click', onBoardClick);
   on('ziwei-share', 'click', saveShare);
