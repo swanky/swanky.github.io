@@ -275,6 +275,7 @@ description: 研究素材並製作、審稿、發布 Swanky 網站技術專欄�
 2. 正文裡的文章連結一律帶 UTM：`?utm_source=linkedin|x&utm_medium=social&utm_campaign=<slug>&utm_content=<claude|gpt|grok>`，`utm_content` 填起草的 agent。
 3. 同一份正文另存兩個桌面 TXT（UTF-8 BOM），方便站主直接複製。
 4. 在主 repo 逐檔核對並提交可公開的草稿，依發布授權，在文章上線後推送，供 Grok bot 讀取。私有工作紀錄不得放入此目錄。
+5. 推送新草稿前，照 `AGENTS.md`「貼文草稿發過就刪」清一次舊草稿：拿每份草稿的 `utm_campaign` 和 `utm_content` 對照週報的網站連結欄。要刪的先搜尋檔名，把連到它的文件改好，再逐檔 `git rm`。沒有就跳過。
 
 LinkedIn：
 
@@ -303,7 +304,7 @@ X：
 - Owner 已看過最終預覽並明確核准。
 - scoped commit／push、GitHub Pages deploy 與 live page marker 均已驗證。
 - 已依第 10 步分別試讀 X 和 LinkedIn 最終短稿，核對讀者能從貼文本身看出主張和依據，並記錄試讀結果。
-- 社群草稿正本已寫到 `docs/social-drafts/`、連結帶 UTM、已在公開主 repo 核對同步狀態；兩份 UTF-8 BOM 桌面 TXT 已讀回驗證。
+- 社群草稿正本已寫到 `docs/social-drafts/`、連結帶 UTM、已在公開主 repo 核對同步狀態；兩份 UTF-8 BOM 桌面 TXT 已讀回驗證；發過的舊草稿已清掉。
 - 本次的 build 目錄、試稿與下載暫存已刪除，並回報釋放的空間。
 
 若任一 Gate 未過，誠實回報「已做到哪裡、哪個證據缺失、下一個可執行修正」，不得以文章檔存在或 CI 綠燈代替完整交付。

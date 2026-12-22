@@ -258,6 +258,7 @@ llms.txt：<已更新／不需更新與理由>
 - <docs/social-drafts/... absolute path>（公開主 repo 同步狀態）
 - <linkedin txt absolute path>
 - <x txt absolute path>
+- 這次清掉的舊草稿：<檔名；沒有就寫「無」>
 
 驗證：
 - citation／tests／fresh build／desktop／mobile／live marker 摘要
