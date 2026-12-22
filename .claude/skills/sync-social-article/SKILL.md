@@ -179,9 +179,12 @@ keywords: <逗號分隔，含技術術語、史旺基、Swanky Hsiao、Swanky St
 
 ```bash
 pwsh -File tools/make-cover-thumbs.ps1          # 產生 assets/img/linkedin/<slug>-card.jpg（可重跑、只補缺的）
-npm test 2>&1 | tail -8
-bundle exec jekyll build -d <本次工作目錄>/build 2>&1 | tail -3   # 確認無錯；輸出到本次新建的目錄
+mkdir -p <本次工作目錄>                          # 本次新建的目錄，放 log 與建置結果
+npm test > <本次工作目錄>/test.log 2>&1; echo "test exit $?"; tail -8 <本次工作目錄>/test.log
+bundle exec jekyll build -d <本次工作目錄>/build > <本次工作目錄>/build.log 2>&1; echo "build exit $?"; tail -3 <本次工作目錄>/build.log
 ```
+
+兩個 exit 都要是 0；不是 0 就到 log 找第一個錯誤。不要直接接 `tail`：失敗也會顯示 0。
 
 `bundle` 找不到或 wrapper 報錯時的替代路徑見 `AGENTS.md`「環境事實」。
 

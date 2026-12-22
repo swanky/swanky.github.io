@@ -10,8 +10,8 @@ description: 用真的瀏覽器驗證 swanky.github.io 的頁面：本機建置�
 ## 1. Launch：建置並起伺服器
 
 ```bash
-# 完整建置到 _site/（約 7–9 分鐘；輸出落檔再看尾巴）
-bundle exec jekyll build > <工作目錄>/build.log 2>&1; tail -3 <工作目錄>/build.log
+# 完整建置到 _site/（約 7–9 分鐘；輸出先存檔，exit 必須是 0）
+bundle exec jekyll build > <工作目錄>/build.log 2>&1; echo "exit $?"; tail -3 <工作目錄>/build.log
 ```
 
 - `bundle` 找不到或報錯時的替代路徑見 `AGENTS.md`「環境事實」。
@@ -37,7 +37,7 @@ python -m http.server <port> --bind 127.0.0.1 --directory _site
 ### 全站靜態檢查（建置後、開瀏覽器前跑一次）
 
 ```bash
-python -X utf8 tools/check-bare-urls.py _site | tail -20
+python -X utf8 tools/check-bare-urls.py _site > <工作目錄>/bare-urls.log 2>&1; echo "exit $?"; tail -20 <工作目錄>/bare-urls.log
 ```
 
 - 找出「畫面上看得到、卻不能點」的網址：讀者得自己複製才能開。截圖、HTTP 狀態、溢出檢查都抓不到這種錯，因為頁面看起來是正常的。
@@ -47,7 +47,7 @@ python -X utf8 tools/check-bare-urls.py _site | tail -20
 
 ```bash
 node .agents/skills/site-verify/scripts/verify-page.mjs \
-  --base http://127.0.0.1:<port> --out <工作目錄>/evidence /technical/ /tarot/ > <工作目錄>/verify.log 2>&1
+  --base http://127.0.0.1:<port> --out <工作目錄>/evidence /technical/ /tarot/ > <工作目錄>/verify.log 2>&1; echo "exit $?"
 cat <工作目錄>/verify.log
 ```
 
