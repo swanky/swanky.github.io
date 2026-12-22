@@ -52,4 +52,4 @@ Precedence when rules conflict: **user's live instruction > CLAUDE.md（適配�
 
 - `/sync-social-article` — sync a LinkedIn Pulse / X post (or fuse both) verbatim into `_posts/`. **Always use it when given LinkedIn/X links to sync**（要改寫研究成專欄用 `/website-technical-column`） — it encodes the working extraction paths; WebFetch only returns paraphrases (unusable) and naive scraping hits login walls.
 - `/codex-image` — 委派本機 codex CLI 生圖（文章 banner、插畫）。**預設的生圖管道**；有人物出鏡一律照 `AGENTS.md`「品牌角色形象」附參考圖。
-- gstack skills: after a visual / Human-Design-engine / perf change, *offer* the matching skill (don't run unprompted) — see `docs/gstack-skills.md`.
+- `.gstack/`（repo 根目錄，不進 git）是漫畫與書籍的工作檔，不是 gstack 的殘留，**不可刪除**。gstack 已於 2026-12-22 移除，替代做法見 `docs/gstack-skills.md`。
