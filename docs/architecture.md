@@ -39,7 +39,7 @@ default.html  →  head.html + header.html + {{ content }} + footer.html + scrip
 易經問卦      /iching/       ← client-side 起卦（六爻+梅花，本卦/動爻/之卦，非 beta）
 奇門策略      /qimen/        ← 奇門策略地圖內容頁 + tool/ 教育示意工具（示意九宮格，非正式排盤）
 媒體報導      /press/
-NFT策展       /nft/          ← separate mini-site, excluded from Jekyll; index.html includes client-side wallet-connect CloneX gallery (publicnode RPC + Arweave, local-first images with on-chain fallback)
+NFT策展       /nft/          ← separate mini-site, copied as-is (no layouts or front matter; files added here go live); index.html includes client-side wallet-connect CloneX gallery (publicnode RPC + Arweave, local-first images with on-chain fallback)
 ```
 
 ## nav_active Values

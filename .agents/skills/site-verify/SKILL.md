@@ -72,11 +72,11 @@ cat <工作目錄>/verify.log
 
 - 證據放在本次工作目錄的 `evidence/`（不放 repo；`.playwright-mcp/`、`.gstack` 會觸發重建）。
 - `report.json` 是機器可讀的完整結果，回報時貼 `verify.log` 的 PASS／FAIL 行。
-- **截圖要有人看**：文字檢查會漏掉構圖問題。看圖工作交給 subagent（描述內容用小模型，版面 QA 用中型模型），只回結論；不要把整張圖讀進主線程。收到對齊類的回報，先自己量數字再改 CSS。
+- **截圖要有人看**：文字檢查會漏掉構圖問題。幾張截圖直接開圖看；要看大量截圖時才派一個 subagent（版面 QA 用中型以上模型），只回結論。收到對齊類的回報，先自己量數字再改 CSS。
 
 ## 5. 上線後驗證（push 之後）
 
-1. `gh run list --limit 5` 找到這次 commit 的 run，build 與 deploy 都要成功。deploy 在 `syncing_files` 失敗且訊息是「Deployment failed, try again later」，是 Pages 暫時性問題，`gh run rerun <id> --failed`。
+1. `gh run list --limit 5` 找到這次 commit 的 run，build 與 deploy 都要成功。deploy 在 `syncing_files` 失敗且訊息是「Deployment failed, try again later」，是 Pages 暫時性問題：`pages-deploy-retry.yml` 會自動重跑到第 3 次，等它跑完再判斷；第 3 次仍失敗才手動 `gh run rerun <id> --failed`。run 顯示 cancelled 通常是被較新的 push 取代，改看最新那次。
 2. 用 `git ls-remote origin master` 確認遠端真的是這個 SHA，不要只信本地輸出。
 3. 正式站 https://swanky.github.io 的頁面用 curl 確認 200 與本次的新字串。
 4. **CSS／JS 改動不能只信 curl**：CDN 對 gzip／br 變體分開快取（最多 10 分鐘）。用瀏覽器讀 `document.styleSheets` 的實際規則確認生效，或輪詢 `curl -s -H 'Accept-Encoding: gzip' <url> | gunzip | grep -q <新內容>`。

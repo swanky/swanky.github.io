@@ -1,6 +1,6 @@
 ---
 name: sync-social-article
-description: 將 LinkedIn Pulse 文章或 X（Twitter）貼文／長文同步到網站的技術專欄（/technical/articles/）。支援單一來源，或兩個連結同時提供時融合成一篇（front matter 同時記錄兩個來源網址）。擷取逐字全文、下載封面圖片，建立符合專案格式的 Jekyll 文章檔案。當使用者提供 LinkedIn 或 X 文章連結，或說「同步文章」、「把這篇加到網站」、「sync linkedin」、「sync x」時觸發。只做逐字原文同步；若要把貼文改寫、研究成新的專欄長文，改用 website-technical-column。
+description: 將 LinkedIn Pulse 文章或 X（Twitter）貼文／長文同步到網站的技術專欄（/technical/articles/）。支援單一來源，或兩個連結同時提供時融合成一篇（front matter 同時記錄兩個來源網址）。擷取逐字全文、下載封面圖片，建立符合專案格式的 Jekyll 文章檔案。當使用者提供 LinkedIn 或 X 文章連結，或要求把已發表的貼文、長文搬上網站時使用。只做逐字原文同步；若要把貼文改寫、研究成新的專欄長文，改用 website-technical-column。
 ---
 
 # LinkedIn / X 文章同步到技術專欄
@@ -169,13 +169,11 @@ keywords: <逗號分隔，含技術術語、史旺基、Swanky Hsiao、Swanky St
    - `technical/rwa/index.html` — front matter `rwa_groups`（只用於 hub 頁本身）
 2. 讀取並檢查這些 hub 的 front matter，理解每個系列與各分組的 heading／intro／現有文章清單。
 3. 依新文章的 title、description、keywords、內文主題，判斷它是否明確屬於某個系列的某個分組。
-4. **若判斷相關 →（不要直接改）先向使用者提出建議並等待確認**：
-   - 建議：歸入「哪個系列 → 哪個分組」，插在「哪個 slug 之後」，附一句理由。
-   - 等使用者確認或調整後，才在該 hub 頁面對應分組的 `posts:` 清單指定位置編輯插入新文章 slug。slug = 文章檔名去掉日期前綴與 `.md`，且須與其他 slug 互不為子字串（避免 `url contains slug` 誤匹配）。
+4. **若判斷相關 → 直接歸入**：在該 hub 頁面對應分組的 `posts:` 清單插入新文章 slug，位置依該系列現有的順序判斷；最後報告寫明歸入哪個系列 → 哪個分組、插在哪個 slug 之後、理由一句。slug = 文章檔名去掉日期前綴與 `.md`，且須與其他 slug 互不為子字串（避免 `url contains slug` 誤匹配）。
 5. **若判斷不屬於任何現有系列** → 跳過，不修改任何 hub，於最後報告註明「已評估，暫不歸入任何系列」。
 6. 不擅自新增系列或新分組；如新文章自成新主題，於報告中向使用者提議，由使用者決定。
 
-## 第八步：本地驗證 + Git commit，push 前問站主
+## 第八步：本地驗證 + Git commit + push
 
 先產生列表卡片縮圖並驗證：
 
@@ -197,7 +195,7 @@ git add _posts/<date>-<slug>.md assets/img/linkedin/<slug>.jpg assets/img/linked
 git commit -m "feat(technical): add <slug> article"
 ```
 
-push 到 `master` 會自動部署，屬於對外動作：回報 commit 與驗證結果，**等站主說可以再 `git push origin master`**。站主在本次呼叫時已明說「直接上線」就照做。
+上面的驗證全部通過，也用真瀏覽器看過這篇的建置結果（桌機與 390px，做法見 `site-verify`），就直接 `git push origin master`，不必先問站主；push 會自動部署。有一項沒過就不 push，回報卡在哪。push 前先 `git fetch`，看 `git log origin/master..HEAD`，裡面只能有這次自己驗過的 commit。部署成功後打開正式站的文章頁確認，再回報。
 
 commit message 規則：
 - 第一行：`feat(technical): add <slug> article`
@@ -213,8 +211,8 @@ commit message 規則：
 - ✅ 來源模式（LinkedIn-only / X-only / 雙來源融合）與各來源 URL
 - ✅ 融合模式時：說明融合取捨（主體版、短版融入了什麼）
 - ✅ 下載的封面圖片路徑（用了哪邊的封面）
-- 📚 系列評估結果（建議歸入哪個系列／分組待確認，或「已評估、未歸入」）
-- ✅ Git commit hash，以及是否已 push（未 push 就寫「等站主確認」）
+- 📚 系列評估結果（歸入哪個系列／分組與位置，或「已評估、未歸入」）
+- ✅ Git commit hash、部署結果與正式站網址（沒 push 就寫原因）
 - ⚠️ 任何需要手動確認的問題（圖片下載失敗、日期不確定、X 全文擷取失敗等）
 
 ## 注意事項

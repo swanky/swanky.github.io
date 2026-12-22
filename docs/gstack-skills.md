@@ -16,9 +16,9 @@
 
 | skill | 行為 | 怎麼處理 |
 |---|---|---|
-| `/design-review`（開啟中） | 每修一處就自動 commit 一次，並要求工作樹乾淨；安裝失敗時會 `git checkout -- package.json package-lock.json` | 跑之前先確認 `git status` 乾淨；跑完檢查它產生的 commit，不 push，push 照 R3 問站主 |
+| `/design-review`（開啟中） | 每修一處就自動 commit 一次，並要求工作樹乾淨；安裝失敗時會 `git checkout -- package.json package-lock.json` | 跑之前先確認 `git status` 乾淨；跑完逐一檢查它產生的 commit，照一般改動驗證過才 push（見 `CLAUDE.md`「Push」） |
 | gstack 共用開頭段 | 第一次跑 browse／benchmark／design-review 時，會問要不要開 proactive 模式；下一次會問要不要把 `## Skill routing` 寫進本 repo 的 CLAUDE.md 並 commit | 一律回答不要。CLAUDE.md 是適配層，不另訂路由規則；路由表會把人導向會 push 的 `/ship`、`/land-and-deploy` |
-| `/ship`、`/document-generate`、`/land-and-deploy`（關閉中） | 自動 `git push`、合併 PR、固定加 `Co-Authored-By: Claude Opus 4.7` | **保持關閉**。違反 R3（push 前要問站主）與「署名由執行器層決定」 |
+| `/ship`、`/document-generate`、`/land-and-deploy`（關閉中） | 自動 `git push`、合併 PR、固定加 `Co-Authored-By: Claude Opus 4.7` | **保持關閉**。沒經過本 repo 的驗證就自動 push、合併，署名也寫死，違反「署名由執行器層決定」 |
 | `/review`（關閉中） | 會直接修改並 commit | 要只看報告時用 mattpocock `code-review` 或 Claude Code 內建 `/review` |
 
 ## 為什麼要分組

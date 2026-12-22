@@ -1,13 +1,11 @@
 ---
 name: site-diagram
-description: 替 swanky.github.io 畫簡單明瞭又好看的教學圖解與技術圖表（目標風格：ByteByteGo 式「卡片＋圖示＋箭頭，一眼看懂」）——比較圖、步驟圖、流程圖、四象限、分層圖、架構圖、循序圖、時間軸等，輸出可直接嵌進網頁的 inline SVG（桌機橫式＋手機直式兩版）。底層用 vendored 的 diagram-design（MIT，50 種圖型），套本站品牌金配色、中文字級與「只畫出處寫到的事實」規則。當使用者說「畫圖」「畫圖表」「做示意圖」「教材圖解」「這張圖重畫」「圖畫好看一點」「像 bytebytego 那樣」「Mermaid 重繪」「/site-diagram」，或文章、教學頁、課程頁需要示意圖時使用。插畫、人物、Banner 不用本 skill（改用 codex-image）。也負責檢查 upstream 更新：使用者說「檢查 diagram-design 更新」「更新畫圖工具」時使用。
+description: 替 swanky.github.io 畫簡單明瞭又好看的教學圖解與技術圖表（目標風格：ByteByteGo 式「卡片＋圖示＋箭頭，一眼看懂」）——比較圖、步驟圖、流程圖、四象限、分層圖、架構圖、循序圖、時間軸等，輸出可直接嵌進網頁的 inline SVG（桌機橫式＋手機直式兩版）。底層用 vendored 的 diagram-design（MIT，50 種圖型），套本站品牌金配色、中文字級與「只畫出處寫到的事實」規則。當使用者要新畫、重畫或美化示意圖與圖表（包括把 Mermaid 圖換成好看的版本），或文章、教學頁、課程頁需要示意圖時使用；也負責檢查與更新 vendored 的 diagram-design。插畫、人物、Banner 不用本 skill（改用 codex-image）。
 ---
 
 # site-diagram
 
 本站畫圖表的入口。圖型知識與檢查腳本來自 vendored 的 **diagram-design**（`vendor/diagram-design/`，原封不動）；本站的規定寫在本檔與 `references/site-zh.md`，兩者衝突時以本站為準。
-
-移植自站主另一個 repo 的同類 skill（2026-11-14）。內部專案樣本沒有帶過來；配色、名稱全部換成本站的。
 
 ## 何時用、何時不用
 

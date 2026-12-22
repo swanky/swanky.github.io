@@ -1,6 +1,6 @@
 ---
 name: s2m
-description: 將 PPTX 或 PDF 簡報逐頁轉為 Markdown 文件，每頁含原始頁面截圖與 AI 解讀內容；圖形/流程圖以 Mermaid 格式呈現。當使用者提到「簡報轉 markdown」、「pptx 轉文字」、「pdf 簡報解讀」、「slides to markdown」、「把簡報整理成文件」時觸發。
+description: 將 PPTX 或 PDF 簡報逐頁轉為 Markdown 文件，每頁含原始頁面截圖與 AI 解讀內容；圖形/流程圖以 Mermaid 格式呈現。當使用者要把 PPTX 或 PDF 簡報變成可讀、可搜尋的文字文件時使用，不論是逐頁轉寫還是整份解讀。
 ---
 
 # 簡報轉 Markdown（slides-to-markdown）
@@ -40,7 +40,7 @@ print(safe or 'slides')
 
 ### 第二步：將簡報轉為逐頁 PNG 並提取文字
 
-使用目前環境的原生 shell 執行 Python 腳本。根據檔案類型選擇對應策略。**統一使用 `python -` 搭配 heredoc 執行**。
+使用目前環境的原生 shell 執行 Python 腳本。根據檔案類型選擇對應策略。**統一使用 `python -X utf8 -` 搭配 heredoc 執行**（Windows 預設 cp950，印中文會 UnicodeEncodeError）。
 
 #### 情況 A：PDF 檔案
 
@@ -157,7 +157,7 @@ print(f"OK:{len(prs.slides)}")
 |------|------|
 | ≤ 10 | **循序處理**：依序讀取每頁圖片，當場解讀 |
 | 11–50 | **平行處理**：若 agent 支援 delegation 且任務可獨立切分，分批同時解讀；否則依序處理 |
-| > 50 | 先詢問使用者是否分批或指定頁碼範圍 |
+| > 50 | 分批方式同上；使用者沒指定頁碼範圍就全部處理，開工時先說總頁數與批次數 |
 
 #### 平行處理細節（頁數 > 10 且 agent 支援 delegation 時啟用）
 
@@ -295,9 +295,9 @@ print(f"OK:{len(prs.slides)}")
 | 檔案不存在 | 報錯並請使用者確認路徑 |
 | 無法安裝 pymupdf | 提示 `pip install pymupdf` 後重試 |
 | PPTX 三種方法皆失敗 | 以 B3 純文字模式告知使用者 |
-| 圖片數與預期頁數不符 | 列出差異，詢問是否繼續 |
+| 圖片數與預期頁數不符 | 列出差異，用實際轉出的頁面繼續，回報標明缺哪幾頁 |
 | 單頁讀取失敗 | 跳過，標記 `⚠️ 此頁圖片無法讀取` |
-| 頁數超過 50 | 詢問使用者分批或指定範圍 |
+| 頁數超過 50 | 照「策略選擇」分批處理 |
 | 委派的子任務回傳缺漏頁面 | 對缺漏頁面 fallback 循序處理 |
 
 ---

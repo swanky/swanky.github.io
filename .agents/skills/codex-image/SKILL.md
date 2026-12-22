@@ -10,21 +10,13 @@ description: 委派本機 codex CLI(內建 image_gen)生成或微調點陣圖(�
 prompt(主題、風格、色盤、構圖、尺寸、禁止項、輸出路徑)並驗收成品;codex 只當生圖執行器,
 不做任何風格判斷。這樣簡報作者與圖片驗收者是同一個 context,才能確保風格一致。
 
-> 本 skill 2026-08-08 自 `rwa/.claude/skills/codex-image/` **複製**進本 repo(rwa 端保留原檔,
-> 那個專案在別台電腦也在用,不可搬走)。本 repo 的正本在 `.agents/skills/`,
-> `.claude/skills/` 是 `node tools/sync-agent-skills.mjs` 產生的鏡像——勿手動編輯鏡像。
+## 環境需求(2026-08-08 於本 repo 驗證,codex-cli 0.147.0-alpha.1.2)
 
-## 已驗證環境(2026-08-08 於本 repo 複驗)
-
-- **本 repo 實測成功**:`-C "C:\Users\swank\Desktop\swanky.github.io"` 未跳信任提示,
-  帶參考圖的 image edit 也通(見下方 sandbox 陷阱的兩個 exclude 旗標),
-  1536x1024 一張約 1–2 分鐘。實例:兩篇金瓶梅文章的 banner(`assets/img/jinpingmei/covers/*-banner.jpg`)。
-
-## 原始驗證環境(2026-08-06 於 rwa)
-
-- codex-cli **0.147.0-alpha.1.2**,`image_generation` feature = stable 且已啟用(內建工具,不需 `OPENAI_API_KEY`)。
+- 內建 `image_gen` 已啟用,不需 `OPENAI_API_KEY`。
 - `~/.codex/config.toml` 已設 `sandbox_workspace_write.network_access = true` 且保留 corporate proxy 環境變數,生圖網路可通。
-- 一張 1024x1024 約 1–2 分鐘;PowerShell 呼叫一律設 `timeout: 600000`。
+- 以本 repo 根目錄為 `-C` 不會跳信任提示;帶參考圖的 image edit 要加下方 sandbox 陷阱的兩個 exclude 旗標。
+- 一張約 1–2 分鐘(1024x1024、1536x1024 都是);PowerShell 呼叫一律設 `timeout: 600000`。
+- rwa repo 另有一份同源 skill,那個專案在別台電腦也在用,不可搬走。
 
 ### codex 不在 PATH:走 `codex.cmd` shim(2026-08-06)
 
@@ -88,8 +80,7 @@ codex exec --skip-git-repo-check -C "<非 temp 的工作目錄>" -s workspace-wr
 ```
 
 啟動 log 的 `sandbox:` 那行要顯示 `workspace-write [workdir]`(而不是
-`[workdir, /tmp, $TMPDIR]`)才算收斂成功。**2026-08-06 於 0.147.0-alpha.1.2 複驗:
-不帶旗標是 `[workdir, /tmp, $TMPDIR]`,帶兩個 exclude 後確實收斂成 `[workdir]`。**
+`[workdir, /tmp, $TMPDIR]`)才算收斂成功。
 輸入圖與輸出圖都放這個 workdir,prompt 內用檔名相對引用。
 用 `-c` 而不是改 `config.toml`,避免影響其他專案。
 

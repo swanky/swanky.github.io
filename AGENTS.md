@@ -10,10 +10,10 @@ Jekyll 靜態網站：史旺基工作室（Swanky Studio）的作品集與服務
 
 - `bundle install` — 安裝相依。
 - `bundle exec jekyll build` — 建置到 `_site/`。
-- `bundle exec jekyll serve` — 本機開發（http://127.0.0.1:4000）。**agent 執行時避免使用**：殘留的 `--watch` 程序會在操作間隙回復／清空工作目錄檔案（單次操作內穩定、操作間隙回復——這才是「寫入不穩」的真相，不是機器壞了）；檔案神秘回復時先終止殘留的 ruby 程序（PowerShell：`Get-Process ruby | Stop-Process -Force`）。
+- `bundle exec jekyll serve` — 本機開發（http://127.0.0.1:4000）。**agent 執行時避免使用**：殘留的 `--watch` 程序會在操作間隙回復／清空工作目錄檔案（單次操作內穩定、操作間隙回復）；檔案神秘回復時先終止殘留的 ruby 程序（PowerShell：`Get-Process ruby | Stop-Process -Force`）。
 - `npm test` — engine 測試（`node --test` 跑 `tests/**/*.test.mjs`，免 npm install）。便宜可靠，開發期的主要驗證手段。
 - Push 到 `master` 即自動部署。正式站 **https://swanky.github.io**（Flickr 帳號 `swanky-hsiao` 不是網域的一部分）。
-- 部署狀態用 GitHub Actions 查詢（`gh run list --limit 5`）。**build** job 失敗→回 repo 除錯；build 綠但 **deploy** 在 `syncing_files` 失敗且訊息為「Deployment failed, try again later」→ GitHub Pages 瞬態問題，`gh run rerun <id> --failed` 重跑即可。
+- 部署狀態用 GitHub Actions 查詢（`gh run list --limit 5`）。**build** job 失敗→回 repo 除錯；build 綠但 **deploy** 在 `syncing_files` 失敗且訊息為「Deployment failed, try again later」→ GitHub Pages 瞬態問題，`.github/workflows/pages-deploy-retry.yml` 會等一分鐘自動重跑失敗的 job，最多跑到第 3 次；第 3 次仍失敗才手動 `gh run rerun <id> --failed`。run 顯示 cancelled 通常是被較新的 push 取代，改看最新那次。
 
 ## 完成的定義（可驗證）
 
@@ -62,7 +62,7 @@ Jekyll 靜態網站：史旺基工作室（Swanky Studio）的作品集與服務
 - **小說配圖與漫畫補戲**：沒有對應漫畫或專繪插圖的段落保留純文字，禁止用程式繪製的 SVG、關鍵字套圖或裝飾圖填補。檢查漫畫是否漏戲時，逐版對照原文、前後畫格與人物動作。缺少重要情節就補敘事畫格並核對回跳，不能以段落有圖當作劇情完整的證據。
 - **版本學事實是資料，不是文案**：古典小說的底本、作者署名、成書年代、版本關係、來源與授權等書目事實，一律以 repo 內 metadata（`_data/books.yml`）與可驗證來源為準，**不得憑模型知識補寫或推斷**；metadata 沒有的標「待考」，有爭議的用「（傳）」等寫法保留不確定性；用字／忠實度陳述必須出自實測統計。細則見 `docs/novel-platform/architecture.md` §4。
 - **新增內容區塊時同步更新 `llms.txt`**：`llms.txt` 是寫給 AI 檢索器的站台脈絡地圖（這站有什麼、為什麼重要、從哪讀起），與 `sitemap.xml` 分工不同——sitemap 由外掛自動生成、管「爬得到」；`llms.txt` 是**手寫**的、管「知道那是什麼」，沒有任何機制會提醒它落後。因此新增內容區塊（新工具、新書、新課程頁、新專案子站）時，**同一筆改動裡一併更新 `llms.txt`**，否則 AI 爬得到頁面卻拿不到脈絡（2026-08-26 曾累積到只涵蓋 sitemap 876 條 URL 中的 118 條）。條目描述沿用該頁既有 `description` front matter 與 `_data/books.yml`，不自行改寫或補寫。
-- `nft/` 是獨立 mini-site（已排除於 Jekyll 之外），**不要**加 Jekyll front matter。
+- `nft/` 是獨立 mini-site（Jekyll 不套版型、原樣輸出，放進去的檔案會跟著上線），**不要**加 Jekyll front matter。
 - `assets/vendor/` 的第三方函式庫**不要**手動修改。
 
 ## 內容慣例（文章與圖片）
@@ -86,7 +86,7 @@ Jekyll 靜態網站：史旺基工作室（Swanky Studio）的作品集與服務
 - **文字描述正本**：`tools/tarot-ai-style-universal.md` §1.2 的 `{{CHARACTER}}` 段（栗棕直髮、齊瀏海、兩條細紅髮帶、藏青水手領白上衣、紅領巾、藏青百褶裙、白過膝襪、棕樂福鞋）。
 - **她是成年人**（2026-10-09 站主裁定）：生圖提示詞寫 adult／clearly over 18，不得用 high-school、teen、約 17 歲等字眼；全站文字也不得寫成未成年。
 - **不得自行創作或改動角色外觀**（髮色、紅髮帶、水手服配色都是識別特徵）；模型不跨對話記憶臉孔，每次開新對話生圖都要重新附參考圖。
-- 構圖慣例：少女位於畫面一側（多為右側）與主題場景互動，其餘畫面留給該篇的主題視覺；16:9、無文字浮水印。
+- 構圖慣例：少女位於畫面一側（多為右側）與主題場景互動，其餘畫面留給該篇的主題視覺；主體都放在中央 16:9 範圍內（列表卡片會裁成 16:9），成品維持生圖原比例、不裁切；無文字浮水印。
 
 ## 環境事實（Windows）
 
@@ -105,7 +105,7 @@ Jekyll 靜態網站：史旺基工作室（Swanky Studio）的作品集與服務
 
 ## 共用 skills
 
-- 可重用的多步驟程序正本放 `.agents/skills/<name>/SKILL.md`（目前：`s2m` 簡報轉 Markdown、`sync-social-article` LinkedIn／X 文章逐字同步、`website-technical-column` 專欄全流程、`codex-image` 委派 codex 生圖、`human-design-reader` 人類圖解讀、`site-verify` 瀏覽器驗證、`blast-radius` 波及分析、`interrogate` 雙模型審查、`ketchup` 補進度與待決定事項、`site-diagram` 教學圖解與技術圖表、`retro` 事後檢討並把教訓落成改動）。
+- 可重用的多步驟程序正本放 `.agents/skills/<name>/SKILL.md`；有哪些 skill、何時用，以該目錄與各檔 frontmatter 的 `description` 為準，這裡不另外列清單。
 - `.claude/skills/` 是由 `node tools/sync-agent-skills.mjs` 從正本產生的 Claude 相容鏡像——**兩邊都不要手動編輯鏡像**；改正本後重跑同步。drift 檢查：`node tools/sync-agent-skills.mjs --check`（已納入 `npm test`）。
 - Hermes 經使用者層設定的 `skills.external_dirs` 掃描 `.agents/skills/`。
 
