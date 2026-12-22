@@ -190,7 +190,7 @@ Review URL：
 
 ## 8. 社群貼文草稿格式
 
-正本：`docs/social-drafts/YYYY-MM-DD-<slug>.md`（主 repo 公開供自動同步，不代表授權代發）
+正本：`docs/social-drafts/YYYY-MM-DD-<slug>.md`（主 repo 公開，由 Grok bot 讀取來發；文章上線後才推，agent 不自行代發）
 
 ```markdown
 # 社群貼文草稿：YYYY-MM-DD <文章短名>

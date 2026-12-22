@@ -72,7 +72,7 @@ Jekyll 靜態網站：史旺基工作室（Swanky Studio）的作品集與服務
 - `cover_image` 一律 `.jpg`（PNG 來源先轉 JPEG）；列表卡片會把封面裁成 16:9，選圖／裁圖要預留。
 - 新增文章後跑一次 `pwsh -File tools/make-cover-thumbs.ps1`：為每張 .jpg／.jpeg 封面產生同名 `-card.jpg`（640px 寬）給列表卡片用；可重跑、只補缺的。卡片模板「有縮圖就用、沒有就退回原圖」，忘了跑不會壞，只是列表頁變重（2026-09-11 實測 63 張原圖一頁 4MB）。
 - **頁面／內文照片原圖 >500KB**（活動照、截圖等）：把路徑加進 `tools/build-oversized-images.py` 的 `SOURCES` 清單後執行 `python -X utf8 tools/build-oversized-images.py`（需 Pillow），會產生 webp／小 jpg 並寫入 `_data/oversized_images.json`；經 `_includes/flickr/source.html` 輸出的圖自動改用小圖。**banner 例外**（文章 `cover_image`、`assets/img/linkedin/`、檔名含 banner、`web3/*-anime`）：2026-10-10 站主決定一律原圖原畫質，腳本內建跳過規則。
-- **新文章上線後附社群貼文草稿**（2026-10-18 站主決定）：負責產出並上線文章的 agent，在同一個工作裡一併起草 LinkedIn 與 X 貼文各一則，存到 `docs/social-drafts/YYYY-MM-DD-<slug 或批次名>.md`。為了自動同步，站主於 2026-12-19 確認此目錄刻意在 GitHub 公開。只放可公開的內容，在主 repo 逐檔納入版本控制。Jekyll 仍排除 `docs/`。草稿公開不代表授權代發，是否在 LinkedIn／X 發文由站主決定。草稿裡的網站連結一律帶 `?utm_source=linkedin|x&utm_medium=social&utm_campaign=<文章 slug>&utm_content=<claude|gpt|grok>`，讓 GA4 能比較各平台、各 agent 草稿的成效。文案照品牌手冊與上方 TA 規則；只寫原文有的內容；貼文不標示 AI 創作，只在發布平台明文規定時才標（2026-10-18 站主立場，與站上作品頁不放 AI 揭露一致）。同步自 LinkedIn／X 的文章不用再起草。
+- **新文章上線後附社群貼文草稿**（2026-10-18 站主決定）：負責產出並上線文章的 agent，在同一個工作裡一併起草 LinkedIn 與 X 貼文各一則，存到 `docs/social-drafts/YYYY-MM-DD-<slug 或批次名>.md`。為了自動同步，站主於 2026-12-19 確認此目錄刻意在 GitHub 公開。只放可公開的內容，在主 repo 逐檔納入版本控制。Jekyll 仍排除 `docs/`。站主不手動發文，由 Grok bot 讀取這個目錄來發（2026-12-22 站主說明），所以放進來的每一則都當成會被發出去：文章上線後才推草稿，還不能發的不要放進來。撰稿的 agent 只負責寫，不自行代發。草稿裡的網站連結一律帶 `?utm_source=linkedin|x&utm_medium=social&utm_campaign=<文章 slug>&utm_content=<claude|gpt|grok>`，讓 GA4 能比較各平台、各 agent 草稿的成效。文案照品牌手冊與上方 TA 規則；只寫原文有的內容；貼文不標示 AI 創作，只在發布平台明文規定時才標（2026-10-18 站主立場，與站上作品頁不放 AI 揭露一致）。同步自 LinkedIn／X 的文章不用再起草。
 - 同步自 LinkedIn／X 的文章：設 `hero_image: true`；`source_url` 填 LinkedIn（一律 `www.` 子網域）、`source_url_x` 填 X。layout 會自動渲染單／雙來源連結。
 - Bootstrap Icons：使用前先確認 glyph class 存在於 vendored CSS（缺字渲染成空方塊——曾是正式站 bug）。
 - `hero_image: true` 只在封面是「設計過的 banner」時加；隨手圖或無封面就省略（單篇頁 banner 預設不顯示）。
@@ -82,7 +82,7 @@ Jekyll 靜態網站：史旺基工作室（Swanky Studio）的作品集與服務
 站上技術與 AI 學習文章的 banner，固定由**同一位水手服少女**出鏡（她同時是 78 張塔羅牌組的主角）——這是品牌識別，不是裝飾。
 
 - **參考圖正本（生圖時一律附上）**：`assets/img/brand/swanky-mascot-live-ref.jpg`（擬真版，2026-08-08 站主指定為之後一律使用的形象）、`assets/img/brand/swanky-mascot-anime-ref.jpg`（插畫版，塔羅牌組沿用）。
-- **專欄封面參考圖授權**（2026-12-18 站主核定）：製作本站專欄封面時，站主已同意將上述兩張參考圖傳給 OpenAI 的 Codex `image_gen` 作為生圖輸入，日後無須逐篇再問。授權僅限這兩張圖、這項服務與此用途，不含文章發布。
+- **參考圖與素材的上傳授權**（2026-12-22 站主核定，取代 12-18 只限封面兩張圖的版本）：製作本站內容時，對內容有幫助的參考圖與素材都可以傳給 OpenAI 的生圖服務（Codex `image_gen`、OpenAI Platform）當輸入，不必逐張問。這項授權不含發布，也不改變其他規則：`.env` 與任何 secrets 不上傳；人類圖的出生資料留在本機；用 OpenAI Platform 要花 API 額度，仍等站主當次指定。
 - **文字描述正本**：`tools/tarot-ai-style-universal.md` §1.2 的 `{{CHARACTER}}` 段（栗棕直髮、齊瀏海、兩條細紅髮帶、藏青水手領白上衣、紅領巾、藏青百褶裙、白過膝襪、棕樂福鞋）。
 - **她是成年人**（2026-10-09 站主裁定）：生圖提示詞寫 adult／clearly over 18，不得用 high-school、teen、約 17 歲等字眼；全站文字也不得寫成未成年。
 - **不得自行創作或改動角色外觀**（髮色、紅髮帶、水手服配色都是識別特徵）；模型不跨對話記憶臉孔，每次開新對話生圖都要重新附參考圖。

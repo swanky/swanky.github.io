@@ -47,7 +47,7 @@
 ## Tier 3：要用得先開啟（內容產出／改版）
 
 - `/make-pdf`：markdown → PDF／DOCX（與 document-skills `pdf` 重疊）。
-- `/diagram`：架構圖（站上文章流程圖慣例是手繪白底 SVG，見 memory `reference_article_inline_svg`）。
+- `/diagram`：架構圖（站上文章的流程圖用 `site-diagram` skill 畫，見 memory `reference_article_inline_svg`）。
 - `/design-shotgun`、`/design-html`、`/design-consultation`：大改版時產多版視覺。重大改版先出原型給站主裁決。
 
 ## 可略過（對此專案不對症）
