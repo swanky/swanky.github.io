@@ -10,7 +10,7 @@
  * 冪等：重跑輸出相同。輸出檔一律整批覆寫——**_books/ 底下的檔案不可手改**。
  */
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, readdirSync, writeFileSync, unlinkSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseYamlSequence } from './lib/mini-yaml.mjs';
 import { splitHeading, normalizeHeading } from './lib/heading.mjs';
@@ -64,6 +64,11 @@ const JOIN_NEXT = {
     'p-064-0020', // 「對王定六」｜「道：『賢弟恩義…』」（pg23863.txt 第 15551–15553 行）
   ]),
 }[`${bookId}/${editionId}`] || new Set();
+
+// 有本站自寫導讀的回才進 sitemap：其他回是公有領域原文，與他站重複，由 _config.yml 的 collection
+// 預設排除。標記寫在每一回自己的 front matter，不在 _config.yml 用「*」路徑樣式放行（建置會變很慢）。
+const guideFile = join('_data', 'book_guides', `${bookId}.json`);
+const guides = (existsSync(guideFile) && JSON.parse(readFileSync(guideFile, 'utf8'))[editionId]) || {};
 
 mkdirSync('_books', { recursive: true });
 // 先清掉本 (book, edition) 的舊輸出，避免縮小匯入範圍時留下孤兒檔
@@ -119,6 +124,7 @@ for (const entry of index) {
     `paragraph_count: ${entry.paragraph_count}`,
     `text_sha256: ${entry.text_sha256}`,
     `source_url: ${yq(edition.source_page)}`,
+    ...(guides[`c${entry.chapter}`] ? ['sitemap: true'] : []),
     '---',
   ].join('\n');
 

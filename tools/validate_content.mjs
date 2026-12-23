@@ -32,6 +32,7 @@ export function parseFrontMatter(raw) {
     if (v.startsWith('"') && v.endsWith('"') && v.length >= 2) v = v.slice(1, -1).replace(/\\"/g, '"').replace(/\\\\/g, '\\');
     else if (v.startsWith("'") && v.endsWith("'") && v.length >= 2) v = v.slice(1, -1).replace(/''/g, "'");
     else if (/^-?\d+$/.test(v)) v = Number(v);
+    else if (v === 'true' || v === 'false') v = v === 'true';
     data[kv[1]] = v;
   }
   return { data, body: m[2] };
