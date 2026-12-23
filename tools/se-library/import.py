@@ -54,7 +54,9 @@ LONG = {"what", "why", "lesson", "myth", "teach", "ans", "use", "problem", "did"
 
 
 def split_long(t, limit=95):
-    """一段超過約 95 字就在句尾分段。只切開，不改字。"""
+    """已經分好的段照舊；一段超過約 95 字就在句尾分段。只切開，不改字。"""
+    if "\n" in t:
+        return [y for x in paras(t) for y in split_long(x, limit)]
     out, now = [], ""
     for s in re.findall(r"[^。？！]*[。？！][」』）]*|[^。？！]+$", t):
         if now and len(now) + len(s) > limit:
@@ -77,7 +79,7 @@ def first_year(y):
 
 def cut(text, limit):
     """在斷句處截短，給 description 用。整句放得下就停在句號；太短就停在逗號、補刪節號。"""
-    text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s+", " ", text.replace("\n", "")).strip()
     if len(text) <= limit:
         return text
     best = ""

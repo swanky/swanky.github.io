@@ -2,7 +2,7 @@
 kind: "person"
 key: "person-karpathy"
 title: "Andrej Karpathy"
-seo_title: "Andrej Karpathy：想到什麼就叫 AI 改，連看都不看。他當時說"
+seo_title: "Andrej Karpathy：想到什麼就叫 AI 改，連看都不看"
 description: "2025 年 2 月，他在網路上說自己這樣寫程式：想到什麼就叫 AI 改，連「側邊的留白減半」這種小事都懶得自己找；AI 改了什麼一律按同意，連看都不看…"
 year: "2017、2025、2026"
 group: "AI 時代的人"
