@@ -367,3 +367,19 @@ test('批語多的段落要預設收合、少的直接顯示（否則批語牆�
   assert.ok(folded > 0 && folded < plain / 4,
     `收合 ${folded} 個、直接顯示 ${plain} 個——收合比例偏離預期（應約 11%）`);
 });
+
+test('靖藏本的批語都加了說明，其他批語沒有', () => {
+  // 2026-10-27 維基文庫以「靖本已被证伪」移除這批批語；本站保留原文，逐條註明
+  let warned = 0;
+  for (const f of chapterFiles) {
+    const rows = loadAnnotations(BOOK, EDITION, chapterOf(f)) || [];
+    const text = read(f);
+    for (const r of rows) {
+      const li = new RegExp(`<li class="bk-ann-item[^"]*" id="${r.id}">.*?</li>`).exec(text)?.[0] || '';
+      const has = li.includes('class="bk-ann-warn"');
+      assert.equal(has, r.note.includes('靖'), `${r.id} 的靖藏本說明不對`);
+      if (has) warned += 1;
+    }
+  }
+  assert.equal(warned, 21);
+});

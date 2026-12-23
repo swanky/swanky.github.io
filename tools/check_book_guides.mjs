@@ -21,8 +21,14 @@ const BOOK_RULES = {
   shuihu: { banned: ['征遼', '方臘', '征田虎', '征王慶', '田虎', '王慶'], gated: ['招安'] },
   xiyou: { gated: ['白骨精'] },
   honglou: { banned: ['獄神廟', '脂硯齋', '探佚'] },
-  rulin: { generic: ['女婿', '老六'], also: { 婁三公子: ['三公子'] } },
-  fengshen: { also: { 燃燈道人: ['燃燈'], 周武王: ['武王'] } },
+  rulin: {
+    generic: ['女婿', '老六', '母親', '小廝', '二先生', '知縣'],
+    also: {
+      婁三公子: ['三公子'], 張靜齋: ['張師陸'], 嚴監生: ['嚴大育', '嚴致和'], 嚴貢生: ['嚴大位'], 馬二先生: ['馬純上'],
+      范進: ['張、范二位'], 蘧公孫: ['蘧駪夫'], 莊紹光: ['莊徵君', '莊尚志'], 余大先生: ['余有達'], 余二先生: ['余有重', '余持'],
+    },
+  },
+  fengshen: { generic: ['千年狐狸'], also: { 燃燈道人: ['燃燈'], 周武王: ['武王'] } },
 };
 export const guideEdition = (book) => BOOKS.find((b) => b.id === book).primary_edition;
 
@@ -90,7 +96,7 @@ export function checkGuides(book, entries, { requireAll = false } = {}) {
     for (const c of e.cast ?? []) {
       if (!c.note) err(k, `cast「${c.name}」沒有說明`);
       if (!at(c.p)) err(k, `cast「${c.name}」段落 ${c.p} 不存在`);
-      else if (!plain(at(c.p)).includes(plain(c.name))) err(k, `cast「${c.name}」不在所附段落 ${c.p}`);
+      else if (![c.name, ...(also[c.name] ?? [])].some((n) => plain(at(c.p)).includes(plain(n)))) err(k, `cast「${c.name}」不在所附段落 ${c.p}`);
     }
     const seen = new Set();
     for (const w of e.words ?? []) {

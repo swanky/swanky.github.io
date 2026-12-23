@@ -99,6 +99,13 @@ export function loadAnnotations(bookId, editionId, chapter) {
 }
 
 /**
+ * 靖藏本的批語：來源在 2026-10-27 以「靖本已被证伪」為由移除，學者高樹偉（《光明日報》2026-07-31）
+ * 也認為是當代人偽造。本站的檔案抓得更早（2026-09-08），原文照留，另外註明，免得被當成脂批引用。
+ */
+export const JING_RE = /靖(?:眉|側|本|藏|：)/;
+export const JING_NOTE = '靖藏本的批語，近年學者認為是後人偽造，請別當脂批引用。';
+
+/**
  * 一條批語的 `<li>`。
  * 錨點引文（`bk-ann-at`）＝批語插入點前面那一句正文，機械切取；空的就不渲染那個 span
  * （批在段首、或前一條批語就緊貼在旁邊的情形，實測 184 條）。
@@ -108,7 +115,8 @@ function itemHtml(row) {
   const at = row.anchor ? `<span class="bk-ann-at">${esc(row.anchor)}</span>` : '';
   const src = tag === null ? '' : `<span class="bk-ann-src">${esc(tag)}</span>`;
   const cls = tag === null ? 'bk-ann-item bk-ann-item--plain' : 'bk-ann-item';
-  return `<li class="${cls}" id="${row.id}">${at}${src}<span class="bk-ann-text">${escNote(text)}</span></li>`;
+  const warn = JING_RE.test(row.note) ? `<span class="bk-ann-warn">本站註：標「靖」的是${JING_NOTE}</span>` : '';
+  return `<li class="${cls}" id="${row.id}">${at}${src}<span class="bk-ann-text">${escNote(text)}</span>${warn}</li>`;
 }
 
 /**
