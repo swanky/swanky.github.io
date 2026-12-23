@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-TW">
+{%- comment -%}
+  單一人物頁。front matter：layout / book_id / person（人物 slug）/ permalink / title / description。
+  文字在 _data/book_people/{book_id}.json（每句附段落編號）；回數紀錄取自 _data/book_guides 的 cast，
+  關係取自 _data/book_relations，漫畫格取自 _data/book_cast，沒有資料的區塊不顯示。
+  硬規則同其他 book layout：本檔不得出現書名字串或單一作品專屬路徑。
+{%- endcomment -%}
+{%- assign book = site.data.books | where: 'id', page.book_id | first -%}
+{%- assign people = site.data.book_people[book.id] -%}
+{%- assign me = people[page.person] -%}
+{%- assign chars = site.data.book_characters[book.id] -%}
+{%- assign c = chars | where: 'slug', page.person | first -%}
+{%- assign seal = book.title | slice: 0, 1 -%}
+{%- capture book_url %}/{{ book.id }}/{% endcapture -%}
+{%- capture hall_url %}/{{ book.id }}/characters/{% endcapture -%}
+{%- capture img_base %}/assets/img/books/{{ book.id }}/characters/{% endcapture -%}
+{%- capture og_img %}{{ img_base }}{{ c.image }}{% endcapture -%}
+{%- capture og_alt %}{{ book.title }}{{ c.name }}：{{ c.alt }}{% endcapture -%}
+{%- assign full = site.books | where: 'book_id', book.id | where: 'edition_id', book.primary_edition | sort: 'chapter' -%}
+{%- assign ed = book.editions | where: 'id', book.primary_edition | first -%}
+{%- assign guides = site.data.book_guides[book.id][book.primary_edition] -%}
+{%- assign names = c.aliases | push: c.name -%}
+{%- if c.gender == '女' -%}{%- assign ta = '她' -%}{%- else -%}{%- assign ta = '他' -%}{%- endif -%}
+<head>
+  {%- include book/head.html page_title=page.title description=page.description og_type='article' og_image=og_img og_image_width=c.width og_image_height=c.height og_image_alt=og_alt -%}
+  <link rel="stylesheet" href="{{ '/assets/css/book-navigation.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ '/assets/css/book-person.css' | relative_url }}?v=20261223-1">
+  <link href="{{ '/assets/vendor/glightbox/css/glightbox.min.css' | relative_url }}" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": {{ page.title | jsonify }},
+    "description": {{ page.description | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }},
+    "inLanguage": "zh-TW",
+    "about": { "@type": "Person", "name": {{ c.name | jsonify }}{% if c.aliases.size > 0 %}, "alternateName": {{ c.aliases | jsonify }}{% endif %} }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "古典小說書房", "item": {{ '/books/' | absolute_url | jsonify }} },
+      { "@type": "ListItem", "position": 2, "name": {{ book.title | jsonify }}, "item": {{ book_url | absolute_url | jsonify }} },
+      { "@type": "ListItem", "position": 3, "name": "角色館", "item": {{ hall_url | absolute_url | jsonify }} },
+      { "@type": "ListItem", "position": 4, "name": {{ c.name | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+    ]
+  }
+  </script>
+</head>
+<body class="bk" data-book="{{ book.id }}">
+  <a class="bk-skip" href="#person">跳到人物介紹</a>
+  {%- include book/topbar.html brand_url=book_url brand_name=book.title seal=seal work=book section='person' -%}
+
+  <main class="bk-shell pp" id="person">
+    <nav class="bk-crumb" aria-label="麵包屑">
+      <ol>
+        <li><a href="{{ '/books/' | relative_url }}">古典小說書房</a></li>
+        <li><a href="{{ book_url | relative_url }}">{{ book.title }}</a></li>
+        <li><a href="{{ hall_url | relative_url }}">角色館</a></li>
+        <li aria-current="page">{{ c.name }}</li>
+      </ol>
+    </nav>
+
+    <header class="pp-head">
+      <a class="bk-zoom pp-face" href="{{ og_img | relative_url }}" data-gallery="bk-chars" data-title="{{ c.name }}" data-description="{{ c.one_liner | escape }}">
+        <img src="{{ og_img | relative_url }}" alt="{{ c.alt }}" width="{{ c.width }}" height="{{ c.height }}" fetchpriority="high">
+        <span>放大看整張定妝照</span>
+      </a>
+      <div>
+        <h1>{{ c.name }}</h1>
+        <p class="pp-id">{{ c.identity }}</p>
+        {%- if c.aliases.size > 0 %}
+        <p class="pp-alias">書裡也叫{% for a in c.aliases %}{% unless forloop.first %}、{% endunless %}{{ a }}{% endfor %}</p>
+        {%- endif %}
+        <p class="pp-q">{{ me.question }}</p>
+        {%- for i in me.intro %}
+        {%- assign n = i.p | slice: 2, 3 | plus: 0 %}
+        {%- assign ch = full | where: 'chapter', n | first %}
+        <p>{{ i.text }} <a href="{{ ch.url | relative_url }}#{{ i.p }}">{{ ch.label }}</a></p>
+        {%- endfor %}
+      </div>
+    </header>
+
+    <section aria-labelledby="pp-lines">
+      <h2 id="pp-lines">三句原文，認識{{ ta }}</h2>
+      <div class="pp-lines">
+        {%- for l in me.lines %}
+        {%- assign n = l.p | slice: 2, 3 | plus: 0 %}
+        {%- assign ch = full | where: 'chapter', n | first %}
+        <figure>
+          <blockquote cite="{{ ch.url | relative_url }}#{{ l.p }}">{{ l.quote }}</blockquote>
+          <figcaption>{{ l.note }} <a href="{{ ch.url | relative_url }}?quote={{ l.quote | url_encode }}#{{ l.p }}" aria-label="讀{{ ch.label }}這一段原文">{{ ch.label }} ↗</a></figcaption>
+        </figure>
+        {%- endfor %}
+      </div>
+    </section>
+
+    {%- capture track -%}
+    {%- for g in guides -%}
+      {%- for x in g[1].cast -%}
+        {%- if names contains x.name -%}
+          {%- assign n = g[0] | remove: 'c' | plus: 0 -%}
+          {%- assign ch = full | where: 'chapter', n | first %}
+        <li><a href="{{ ch.url | relative_url }}#{{ x.p }}"><b>{{ ch.label }}</b><span>{{ x.note }}</span></a></li>
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+    {%- endcapture -%}
+    {%- if track contains '<li>' %}
+    <section aria-labelledby="pp-track">
+      <h2 id="pp-track">順著回數，看{{ ta }}做了什麼</h2>
+      <p class="pp-note">站上有 {{ guides.size }} 回寫好了白話導讀，這裡列出其中有{{ ta }}的回。點進去就到那一段原文。</p>
+      <ol class="pp-track">{{ track }}
+      </ol>
+    </section>
+    {%- endif %}
+
+    {%- assign rel = site.data.book_relations[book.id] | where: 'name', c.name | first %}
+    {%- if rel %}
+    <section aria-labelledby="pp-rel">
+      <h2 id="pp-rel">{{ ta }}身邊的人</h2>
+      <p class="pp-note">{{ rel.note }}</p>
+      <ul class="pp-rel">
+        {%- for r in rel.people %}
+        {%- assign o = chars | where: 'name', r[0] | first %}
+        {%- if people[o.slug] %}{% capture o_url %}{{ hall_url }}{{ o.slug }}/{% endcapture %}{% else %}{% capture o_url %}{{ hall_url }}#{{ o.slug }}{% endcapture %}{% endif %}
+        <li><a href="{{ o_url | relative_url }}">{{ r[0] }}</a><span>{{ r[1] }}</span></li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+
+    {%- assign shots = site.data.book_cast[book.id] | where: 'name', c.name %}
+    {%- if shots.size > 0 %}
+    <section aria-labelledby="pp-comic">
+      <h2 id="pp-comic">漫畫裡的{{ ta }}</h2>
+      <ul class="pp-shots">
+        {%- for s in shots %}
+        {%- assign n = s.chapter | plus: 0 %}
+        {%- assign ch = full | where: 'chapter', n | first %}
+        <li><a href="{{ book_url | append: 'comic/' | append: s.chapter | append: '/' | relative_url }}#frame-{{ s.frame }}">{{ ch.label }}</a><span>{{ s.scene }}</span></li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+
+    <nav class="pp-more" aria-label="其他人物">
+      <h2>再看一個人</h2>
+      <ul>
+        {%- for p in people %}
+        {%- unless p[0] == page.person %}
+        {%- assign o = chars | where: 'slug', p[0] | first %}
+        <li><a href="{{ hall_url | append: p[0] | append: '/' | relative_url }}">{{ o.name }}<span>{{ p[1].question }}</span></a></li>
+        {%- endunless %}
+        {%- endfor %}
+      </ul>
+      <p><a href="{{ hall_url | relative_url }}">看全部人物 →</a></p>
+    </nav>
+
+    <aside class="bk-note" aria-label="這一頁怎麼來的">
+      <h2>這一頁怎麼來的</h2>
+      <p>引句逐字取自本站收錄的{{ ed.label | split: '（' | first }}，介紹和說明是 AI 依原文整理的，每句後面附回數，可以點回去對。定妝照是想像圖，不是史實畫像。</p>
+    </aside>
+  </main>
+
+  {%- include book/footer.html -%}
+  {%- include book/lightbox.html -%}
+</body>
+</html>

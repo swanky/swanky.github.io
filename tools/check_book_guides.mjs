@@ -16,10 +16,13 @@ const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '
 const BOOKS = parseYamlSequence(readFileSync(join(ROOT, '_data/books.yml'), 'utf8'));
 
 // 各書的特別規則。沒列的書只套通用規則，版本用 books.yml 的 primary_edition。
+// generic：某回拿來當人名的泛稱，不列入全書人名字典；also：原文換了稱呼的同一人。
 const BOOK_RULES = {
   shuihu: { banned: ['征遼', '方臘', '征田虎', '征王慶', '田虎', '王慶'], gated: ['招安'] },
   xiyou: { gated: ['白骨精'] },
   honglou: { banned: ['獄神廟', '脂硯齋', '探佚'] },
+  rulin: { generic: ['女婿', '老六'], also: { 婁三公子: ['三公子'] } },
+  fengshen: { also: { 燃燈道人: ['燃燈'], 周武王: ['武王'] } },
 };
 export const guideEdition = (book) => BOOKS.find((b) => b.id === book).primary_edition;
 
@@ -48,7 +51,7 @@ const len = (s) => [...(s ?? '')].length;
 const between = (s, a, b) => len(s) >= a && len(s) <= b;
 
 export function checkGuides(book, entries, { requireAll = false } = {}) {
-  const { banned = [], gated = [] } = BOOK_RULES[book] ?? {};
+  const { banned = [], gated = [], generic = [], also = {} } = BOOK_RULES[book] ?? {};
   const story = BOOKS.find((b) => b.id === book).unit === '篇';
   const chapters = loadChapters(book, guideEdition(book));
   const errors = [];
@@ -64,7 +67,10 @@ export function checkGuides(book, entries, { requireAll = false } = {}) {
       for (const a of all) dict.set(a, all);
     }
   }
-  for (const n of [...dict.keys()]) if (len(n) < 2) dict.delete(n);
+  for (const [n, more] of Object.entries(also)) dict.set(n, [n, ...more]);
+  for (const n of [...dict.keys()]) if (len(n) < 2 || generic.includes(n)) dict.delete(n);
+  // 謄本裡少數人名夾著簡體字（香怜）。導讀寫正體，比對人名時當成同一個字
+  const plain = (s) => s.replaceAll('怜', '憐');
 
   if (requireAll) for (const n of chapters.keys()) if (!entries[`c${n}`]) err(`c${n}`, '缺導讀');
 
@@ -84,7 +90,7 @@ export function checkGuides(book, entries, { requireAll = false } = {}) {
     for (const c of e.cast ?? []) {
       if (!c.note) err(k, `cast「${c.name}」沒有說明`);
       if (!at(c.p)) err(k, `cast「${c.name}」段落 ${c.p} 不存在`);
-      else if (!at(c.p).includes(c.name)) err(k, `cast「${c.name}」不在所附段落 ${c.p}`);
+      else if (!plain(at(c.p)).includes(plain(c.name))) err(k, `cast「${c.name}」不在所附段落 ${c.p}`);
     }
     const seen = new Set();
     for (const w of e.words ?? []) {
@@ -115,7 +121,7 @@ export function checkGuides(book, entries, { requireAll = false } = {}) {
     }
     const prose = [e.brief, e.intro, ...(e.highlights ?? []).map((h) => h.text)].join('\n');
     for (const [name, all] of dict) {
-      if (prose.includes(name) && !all.some((x) => ch.text.includes(x))) err(k, `導讀提到「${name}」，本回原文沒有這個人`);
+      if (prose.includes(name) && !all.some((x) => plain(ch.text).includes(plain(x)))) err(k, `導讀提到「${name}」，本回原文沒有這個人`);
     }
     for (const w of banned) if (prose.includes(w)) err(k, `禁詞「${w}」（底本沒有的情節）`);
     for (const w of gated) if (prose.includes(w) && !ch.text.includes(w)) err(k, `「${w}」不在本回原文`);

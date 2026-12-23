@@ -1,0 +1,4 @@
+{%- comment -%} 從收錄的原文取出一整段，避免手抄出錯。參數 p：段落編號；要先有 page.chapter_url。{%- endcomment -%}
+{%- assign qp_ch = site.books | where: 'url', page.chapter_url | first -%}
+{%- capture qp_open %}<p id="{{ include.p }}">{% endcapture -%}
+{{- qp_ch.content | split: qp_open | last | split: '</p>' | first -}}

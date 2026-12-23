@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-TW">
+{%- comment -%}
+  課堂學習單（可列印）。front matter：layout / book_id / chapter_url（對應那一篇的網址）/ permalink / title / description。
+  頁面內容自己寫兩個 <section class="ws-sheet">：第一頁給學生、第二頁給老師。
+  原文選段用 {% raw %}{% include book/quote-paragraph.html p='p-NNN-NNNN' %}{% endraw %} 從收錄的原文直接取，不手抄。
+{%- endcomment -%}
+{%- assign book = site.data.books | where: 'id', page.book_id | first -%}
+{%- assign seal = book.title | slice: 0, 1 -%}
+{%- capture book_url %}/{{ book.id }}/{% endcapture -%}
+{%- assign ch = site.books | where: 'url', page.chapter_url | first -%}
+<head>
+  {%- include book/head.html page_title=page.title description=page.description og_type='article' og_image=book.og_image og_image_width=1200 og_image_height=630 og_image_alt=book.og_image_alt -%}
+  <link rel="stylesheet" href="{{ '/assets/css/book-worksheet.css' | relative_url }}?v=20261223-1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "name": {{ page.title | jsonify }},
+    "description": {{ page.description | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }},
+    "inLanguage": "zh-TW",
+    "learningResourceType": "學習單",
+    "isBasedOn": {{ ch.url | absolute_url | jsonify }},
+    "isAccessibleForFree": true
+  }
+  </script>
+</head>
+<body class="bk ws" data-book="{{ book.id }}">
+  <a class="bk-skip" href="#worksheet">跳到學習單</a>
+  {%- include book/topbar.html brand_url=book_url brand_name=book.title seal=seal work=book section='chapters' -%}
+  <main class="bk-shell-narrow" id="worksheet">
+    <nav class="bk-crumb" aria-label="麵包屑">
+      <ol>
+        <li><a href="{{ '/books/' | relative_url }}">古典小說書房</a></li>
+        <li><a href="{{ book_url | relative_url }}">{{ book.title }}</a></li>
+        <li><a href="{{ ch.url | relative_url }}">{{ ch.label }}</a></li>
+        <li aria-current="page">學習單</li>
+      </ol>
+    </nav>
+    <header class="ws-intro">
+      <h1>{{ page.title | split: '｜' | first }}</h1>
+      <p>{{ page.intro }}</p>
+      <p class="ws-actions"><button type="button" onclick="window.print()">列印這兩頁</button> <a href="{{ ch.url | relative_url }}">讀全文與白話導讀 →</a></p>
+    </header>
+    {{ content }}
+  </main>
+  {%- include book/footer.html -%}
+</body>
+</html>

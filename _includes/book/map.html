@@ -1,0 +1,21 @@
+{%- comment -%}全書圖解：文字與回數在 _data/book_maps.json，圖在 _includes/book/map/<書>.html，沒有資料的書不顯示{%- endcomment -%}
+{%- assign map = site.data.book_maps[book.id] -%}
+{%- if map %}
+{%- assign map_art = 'book/map/' | append: book.id | append: '.html' %}
+<section class="bk-map" aria-labelledby="bk-map-h">
+  <h2 id="bk-map-h">{{ map.title }}</h2>
+  <p class="bk-map-lead">{{ map.lead }}</p>
+  <figure class="bk-map-figure">
+    {% include {{ map_art }} %}
+    <figcaption>{{ map.caption }}</figcaption>
+  </figure>
+  {%- for g in map.groups %}
+  <p class="bk-map-links"><b>{{ g.label }}</b>
+    {%- for i in g.items -%}
+      {%- assign map_c = full | where: 'chapter', i.c | first %}
+    <a href="{{ map_c.url | relative_url }}">{{ i.t }}<span>{{ map_c.label }}</span></a>
+    {%- endfor %}
+  </p>
+  {%- endfor %}
+</section>
+{%- endif -%}
