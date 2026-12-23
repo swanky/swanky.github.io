@@ -98,7 +98,7 @@
   var resume = document.querySelector('[data-resume]');
   function syncResume() {
     var pos = load(POS_KEY);
-    if (pos && typeof pos.url === 'string' && pos.url.startsWith('/' + bookId + '/text/') &&
+    if (pos && typeof pos.url === 'string' && pos.url.startsWith('/' + bookId + '/') &&
         !/[?#\\]|\.\./.test(pos.url)) {
       var a = resume.querySelector('a');
       a.setAttribute('href', pos.url + '#continue');

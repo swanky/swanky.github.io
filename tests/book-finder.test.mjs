@@ -12,7 +12,7 @@ test('每個版本的每篇原文，照底本輸入回次和回目都能取回�
   for (const dir of ['_books', '_jinpingmei']) {
     for (const file of readdirSync(dir).filter(name => name.endsWith('.html'))) {
       const { data } = parseFrontMatter(read(dir + '/' + file));
-      const key = data.permalink.replace(/\d{3}\/$/, '');
+      const key = data.permalink.replace(/[^/]+\/$/, '');
       if (!byEdition.has(key)) byEdition.set(key, []);
       byEdition.get(key).push([data.chapter, data.label, data.couplet, data.permalink, null, []]);
     }

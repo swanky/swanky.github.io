@@ -21,14 +21,16 @@
   {%- endfor -%}
   {%- assign toc = toc | sort: 'chapter' -%}
 {%- endif -%}
-{%- capture page_title %}{{ book.title }}{{ edition.label }}回目｜原文全文{% endcapture -%}
+{%- assign unit = book.unit | default: '回' -%}
+{%- assign list_name = '回目' -%}{%- if unit == '篇' -%}{%- assign list_name = '篇目' -%}{%- endif -%}
+{%- capture page_title %}{{ book.title }}{{ edition.label }}{{ list_name }}｜原文全文{% endcapture -%}
 {%- comment -%}忠實度說法跟著 text_fidelity 走，不把「一字未刪改」寫死（同 book-chapter.html 的分岔）{%- endcomment -%}
 {%- if edition.text_fidelity == 'verbatim' -%}
 {%- assign fidelity_claim = '一字未刪改' -%}
 {%- else -%}
-{%- assign fidelity_claim = '站上不做任何改動，用字狀況見頁面說明' -%}
+{%- assign fidelity_claim = '站上不改動文字，用字狀況見頁面說明' -%}
 {%- endif -%}
-{%- capture page_desc %}《{{ book.title }}》{{ edition.label }}原文回目列表，共收錄 {{ chapters.size }} 篇，{{ fidelity_claim }}。{% endcapture -%}
+{%- capture page_desc %}《{{ book.title }}》{{ edition.label }}原文{{ list_name }}，共收錄 {{ chapters.size }} 篇，{{ fidelity_claim }}。{% endcapture -%}
 <head>
   {%- include book/head.html page_title=page_title description=page_desc og_type='website' og_image=book.og_image og_image_width=1200 og_image_height=630 og_image_alt=book.og_image_alt -%}
   <link rel="stylesheet" href="{{ '/assets/css/book-navigation.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -37,7 +39,7 @@
     "@context": "https://schema.org",
     "@type": "Book",
     "name": {{ book.title | jsonify }},
-    "author": { "@type": "Person", "name": {{ book.author | jsonify }} },
+    {% unless book.authors_vary %}"author": { "@type": "Person", "name": {{ book.author | jsonify }} },{% endunless %}
     "bookEdition": {{ edition.label | jsonify }},
     "inLanguage": "zh-TW",
     "url": {{ page.url | absolute_url | jsonify }},
@@ -58,7 +60,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/book-jump.css' | relative_url }}?v=20261219-1">
 </head>
 <body class="bk" data-book="{{ book.id }}">
-  <a class="bk-skip" href="#chapter-list">跳到回目列表</a>
+  <a class="bk-skip" href="#chapter-list">跳到{{ list_name }}</a>
   {%- include book/topbar.html brand_url=book_url brand_name=book.title seal=seal work=book section='text' -%}
 
   <main class="bk-shell-narrow">
@@ -76,7 +78,7 @@
       {% else %}
         <span class="bk-kicker">{{ edition.label }}</span>
       {% endif %}
-      <h1>{{ book.title }}　原文回目</h1>
+      <h1>{{ book.title }}　原文{{ list_name }}</h1>
       <p>{{ book.blurb }}</p>
       <ul class="bk-facts">
         <li>{{ book.author }}</li>
@@ -84,7 +86,7 @@
         {% if missing_count > 0 %}
         <li>收至第 {{ chapters.last.chapter }} 回</li>
         <li>底本缺第 {{ edition.missing_chapters | join: '、' }} 回</li>
-        {% else %}
+        {% elsif unit != '篇' %}
         <li>全書 {{ edition.chapter_count }} 回</li>
         {% endif %}
         <li>目前收錄 {{ chapters.size }} 篇</li>
@@ -102,7 +104,7 @@
       {%- continue %}
       {%- endif %}
       {%- comment -%}對句為空時不可退回 label——否則同一行印兩次回數（正式站曾出現）{%- endcomment -%}
-      <li><a href="{{ c.url | relative_url }}"><span class="no">{{ c.label }}</span>{% if c.couplet != '' %}<span class="ttl">{{ c.couplet }}</span>{% endif %}</a>{% assign c_key = c.chapter | prepend: 'c' %}{% assign c_brief = site.data.book_guides[book.id][edition.id][c_key].brief %}{% if c_brief %}<p class="bk-brief">{{ c_brief }}</p>{% endif %}</li>
+      <li><a href="{{ c.url | relative_url }}" data-number="{{ c.chapter }}">{% if unit == '篇' %}<span class="no">{{ c.chapter | prepend: '0' | slice: -2, 2 }}</span><span class="ttl">{{ c.label }}{% if c.author %}<small>{{ c.author }}</small>{% endif %}</span>{% else %}<span class="no">{{ c.label }}</span>{% if c.couplet != '' %}<span class="ttl">{{ c.couplet }}</span>{% endif %}{% endif %}</a>{% assign c_key = c.chapter | prepend: 'c' %}{% assign c_brief = site.data.book_guides[book.id][edition.id][c_key].brief %}{% if c_brief %}<p class="bk-brief">{{ c_brief }}</p>{% endif %}</li>
       {%- endfor %}
     </ol>
 
@@ -125,6 +127,6 @@
   </main>
 
   {%- include book/footer.html -%}
-  <script src="{{ '/assets/js/book-reader.js' | relative_url }}?v=20261219-2" defer></script>
+  <script src="{{ '/assets/js/book-reader.js' | relative_url }}?v=20261223-1" defer></script>
 </body>
 </html>

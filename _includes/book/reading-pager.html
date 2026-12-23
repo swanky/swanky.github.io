@@ -1,15 +1,15 @@
 {%- assign pager_class = include.prefix | append: '-pager' -%}
-<nav class="{{ pager_class }}{% unless prev_c %} {{ pager_class }}--noprev{% endunless %}{% unless next_c %} {{ pager_class }}--nonext{% endunless %}" aria-label="回目換頁">
+<nav class="{{ pager_class }}{% unless prev_c %} {{ pager_class }}--noprev{% endunless %}{% unless next_c %} {{ pager_class }}--nonext{% endunless %}" aria-label="換{{ unit | default: '回' }}">
   {% if prev_c %}
   <a href="{{ prev_c.url | relative_url }}" rel="prev">
-    <span class="dir">← 上一{% if prev_c.chapter == 0 %}篇{% else %}回{% endif %}</span>
+    <span class="dir">← 上一{% if prev_c.chapter == 0 %}篇{% else %}{{ unit | default: '回' }}{% endif %}</span>
     <span class="ttl">{{ prev_c.label }}{% if prev_c.couplet != '' %}<span>　{{ prev_c.couplet | truncate: 18 }}</span>{% endif %}</span>
   </a>
   {% endif %}
-  <a class="{{ pager_class }}-toc" href="{{ toc_url | relative_url }}">全書目錄</a>
+  <a class="{{ pager_class }}-toc" href="{{ toc_url | relative_url }}">{% if unit == '篇' %}全部篇目{% else %}全書目錄{% endif %}</a>
   {% if next_c %}
   <a class="{{ pager_class }}-next" href="{{ next_c.url | relative_url }}" rel="next">
-    <span class="dir">下一回 →</span>
+    <span class="dir">下一{{ unit | default: '回' }} →</span>
     <span class="ttl">{{ next_c.label }}{% if next_c.couplet != '' %}<span>　{{ next_c.couplet | truncate: 18 }}</span>{% endif %}</span>
   </a>
   {% endif %}

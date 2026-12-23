@@ -14,6 +14,7 @@
   {%- capture toc_url %}/{{ book.id }}/text/{{ edition.id }}/{% endcapture -%}
 {%- endif -%}
 {%- capture book_url %}/{{ book.id }}/{% endcapture -%}
+{%- assign unit = book.unit | default: '回' -%}
 {%- capture page_title %}{{ page.title }}｜{{ book.title }}原文{% endcapture -%}
 {%- comment -%}非主底本：標題補上底本簡稱（label 全形括號前段，如「庚辰本」），免得與主底本同回的 <title> 重複。{%- endcomment -%}
 {%- if page.edition_id != book.primary_edition -%}
@@ -28,6 +29,10 @@
 {%- if guide.brief -%}
   {%- assign brief_end = guide.brief | slice: -1, 1 -%}
   {%- capture page_desc %}《{{ book.title }}》{{ page.label }}：{{ guide.brief }}{% unless brief_end == "。" or brief_end == "！" or brief_end == "？" %}。{% endunless %}附白話導讀與{{ edition.label }}原文全文。{% endcapture -%}
+  {%- comment -%}短篇的篇名常被單獨搜尋，標題直接說這一頁有什麼{%- endcomment -%}
+  {%- if unit == '篇' -%}
+    {%- capture page_title %}{{ page.title }}原文與白話導讀｜{{ book.title }}{% endcapture -%}
+  {%- endif -%}
 {%- endif -%}
 <head>
   {%- include book/head.html page_title=page_title description=page_desc og_image=book.og_image og_image_width=1200 og_image_height=630 og_image_alt=book.og_image_alt -%}
@@ -36,15 +41,16 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Chapter",
+    "@type": "{% if unit == '篇' %}ShortStory{% else %}Chapter{% endif %}",
     "name": {{ page.title | jsonify }},
+    {% if page.author %}"author": { "@type": "Person", "name": {{ page.author | jsonify }} },{% endif %}
     "position": {{ page.chapter }},
     "url": {{ page.url | absolute_url | jsonify }},
     "inLanguage": "zh-TW",
     "isPartOf": {
       "@type": "Book",
       "name": {{ book.title | jsonify }},
-      "author": { "@type": "Person", "name": {{ book.author | jsonify }} },
+      {% unless book.authors_vary %}"author": { "@type": "Person", "name": {{ book.author | jsonify }} },{% endunless %}
       "bookEdition": {{ edition.label | jsonify }},
       "inLanguage": "zh-TW",
       "url": {{ toc_url | absolute_url | jsonify }}
@@ -65,7 +71,7 @@
   </script>
 </head>
 <body class="bk" data-book="{{ book.id }}" data-reading>
-  <a class="bk-skip" href="#chapter-body">跳到本回內文</a>
+  <a class="bk-skip" href="#chapter-body">跳到本{{ unit }}內文</a>
   <div class="bk-progress" aria-hidden="true"><span data-progress></span></div>
 
   {%- comment -%}
@@ -84,14 +90,15 @@
         {%- assign alt = same_chapter | where: 'edition_id', other.id | first -%}
         {%- assign short_name = other.label | split: '（' | first -%}
         {%- if alt -%}
-          <a class="bk-alternate" href="{{ alt.url | relative_url }}" aria-label="換讀{{ short_name }}{{ alt.label }}，從回首開始">換讀{{ short_name }}</a>
+          <a class="bk-alternate" href="{{ alt.url | relative_url }}" aria-label="換讀{{ short_name }}{{ alt.label }}，從頭開始">換讀{{ short_name }}</a>
         {%- elsif other.missing_chapters contains page.chapter -%}
-          <span class="bk-gap">{{ short_name }}缺此回</span>
+          <span class="bk-gap">{{ short_name }}缺此{{ unit }}</span>
         {%- endif -%}
       {%- endfor -%}
     {%- endif -%}
   {%- endcapture -%}
-  {%- include book/topbar.html brand_url=book_url brand_name=book.title brand_sub=edition.label seal=seal toc_url=toc_url toc_label="全書目錄" reader_tools=true ann_toggle=has_ann edition_links=edition_links -%}
+  {%- assign toc_label = '全書目錄' -%}{%- if unit == '篇' -%}{%- assign toc_label = '全部篇目' -%}{%- endif -%}
+  {%- include book/topbar.html brand_url=book_url brand_name=book.title brand_sub=edition.label seal=seal toc_url=toc_url toc_label=toc_label reader_tools=true ann_toggle=has_ann edition_links=edition_links -%}
   {%- assign comic_source = book.id | append: '_full' -%}
   {%- assign comic_number = page.chapter | prepend: '00' | slice: -3, 3 -%}
   {%- assign comic_key = comic_number | prepend: 'c' -%}
@@ -118,7 +125,7 @@
     {% include book/reading-heading.html prefix='bk' meta_class='bk-meta' title=book.title book_url=book_url edition=edition.label links=reading_links %}
     {% include book/reading-entry.html %}
 
-    {% include book/chapter-guide.html book_id=book.id edition_id=edition.id chapter=page.chapter %}
+    {% include book/chapter-guide.html book_id=book.id edition_id=edition.id chapter=page.chapter fidelity=edition.text_fidelity %}
 
     {%- if bk_anchors and bk_anchors.size > 0 -%}
     {% include chapter-anchors.html anchors=bk_anchors prefix='bk' id_mode='id' chapter=page.chapter fidelity=edition.text_fidelity %}
@@ -152,7 +159,7 @@
       {%- when 'verbatim' -%}
       <p>本頁是《{{ book.title }}》{{ edition.label }}的原文，<b>一字未刪改</b>。{% unless has_ann %}閱讀提示與原文分開標示。{% endunless %}</p>
       {%- when 'transcribed' -%}
-      <p>本頁是《{{ book.title }}》{{ edition.label }}的原文，站上<b>不做任何改動</b>。這是根據抄本謄錄的版本，用字與原抄本可能有少量出入。{% unless has_ann %}閱讀提示與原文分開標示。{% endunless %}</p>
+      <p>本頁是《{{ book.title }}》{{ edition.label }}的原文，站上<b>不改動文字</b>。這是照底本謄錄的版本，用字和底本可能有少量出入。{% unless has_ann %}閱讀提示與原文分開標示。{% endunless %}</p>
       {%- when 'converted' -%}
       <p>本站保留《{{ book.title }}》{{ edition.label }}這份謄本的用字。謄本有些字經過轉換，核對原句時，可參考下方的用字紀錄。</p>
       {%- endcase -%}
@@ -160,14 +167,16 @@
       <p>本站將批語與正文分開。能對到原句的批語，開頭用引號標出那句話。回前總評等批語未必有對應的原句。想只讀原文，按上方工具列的「批」即可收起。</p>
       {%- endif -%}
       <dl>
+        {% if page.author %}<dt>作者</dt><dd>{{ page.author }}</dd>{% endif %}
         <dt>底本</dt><dd>{{ edition.label }}{% if edition.note %}（{{ edition.note }}）{% endif %}</dd>
-        <dt>文字來源</dt><dd><a href="{{ edition.source_page }}" target="_blank" rel="noopener noreferrer">{{ edition.source_page }}</a></dd>
+        {% assign text_source = page.source_url | default: edition.source_page %}
+        <dt>文字來源</dt><dd><a href="{{ text_source }}" target="_blank" rel="noopener noreferrer">{{ text_source }}</a>{% if page.source_note %}（{{ page.source_note }}）{% endif %}</dd>
         <dt>授權</dt><dd>{{ edition.license }}</dd>
         {% assign glyph_credit = site.data.book_glyphs[page.book_id] %}
         {% if glyph_credit and glyph_credit.chapter == page.chapter %}
         <dt>原文字圖</dt><dd>{{ glyph_credit.context }}<a href="{{ glyph_credit.source }}">原字圖</a>。{{ glyph_credit.credit }}，依 <a href="{{ glyph_credit.license_url }}">{{ glyph_credit.license }}</a> 授權，本站沿用原圖。複製文字時以「〔原圖二字〕」標示。</dd>
         {% endif %}
-        <dt>本篇校驗碼</dt><dd><code>{{ page.text_sha256 | slice: 0, 16 }}…</code>（{{ page.paragraph_count }} 段，含回目）</dd>
+        <dt>本篇校驗碼</dt><dd><code>{{ page.text_sha256 | slice: 0, 16 }}…</code>（{{ page.paragraph_count }} 段，含{% if unit == '篇' %}篇名{% else %}回目{% endif %}）</dd>
       </dl>
       <p>校驗碼是這篇原文的指紋：站上每次重新產生頁面都會核對它，只要有一個字被改動就會對不上、建置直接失敗。</p>
     </aside>
@@ -176,7 +185,7 @@
   {%- include book/footer.html -%}
   <script src="{{ '/assets/js/book-quote.js' | relative_url }}?v=20261220-1" defer></script>
   <script src="{{ '/assets/js/book-metrics.js' | relative_url }}?v=20261223-1" defer></script>
-  <script src="{{ '/assets/js/book-reader.js' | relative_url }}?v=20261219-2" defer></script>
+  <script src="{{ '/assets/js/book-reader.js' | relative_url }}?v=20261223-1" defer></script>
   {%- if bk_anchors and bk_anchors.size > 0 -%}
   <script src="{{ '/assets/js/chapter-anchors.js' | relative_url }}?v=20260815-1" defer></script>
   {%- endif -%}

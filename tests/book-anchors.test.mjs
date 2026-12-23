@@ -22,14 +22,16 @@ test('本回節點：資料檔的檔名必須是 BOOKS 表裡的合法 key', { s
   }
 });
 
-test('本回節點：每回 3–8 條、p 嚴格遞增', { skip }, () => {
+test('本回節點：每回 3–8 條（段落不到三段的短篇每段一條）、p 嚴格遞增', { skip }, () => {
   for (const f of files) {
     const key = f.replace(/\.json$/, '');
     if (!BOOKS[key]) continue; // 上一個測試已經報過，這裡不重複炸
     const data = JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8'));
     for (const [ch, anchors] of Object.entries(data)) {
-      assert.ok(Array.isArray(anchors) && anchors.length >= 3 && anchors.length <= 8,
-        `${key}/${ch} 有 ${anchors.length} 條，應為 3–8 條`);
+      const paragraphs = extractParagraphs(loadChapterFile(key, Number(ch.slice(1))), BOOKS[key].idMode).length;
+      const least = Math.min(3, paragraphs);
+      assert.ok(Array.isArray(anchors) && anchors.length >= least && anchors.length <= 8,
+        `${key}/${ch} 有 ${anchors.length} 條，應為 ${least}–8 條`);
       for (let i = 1; i < anchors.length; i += 1) {
         assert.ok(anchors[i].p > anchors[i - 1].p,
           `${key}/${ch} 的 p 未嚴格遞增：${anchors[i - 1].p} → ${anchors[i].p}`);

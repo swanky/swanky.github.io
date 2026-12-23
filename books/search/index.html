@@ -2,7 +2,7 @@
 layout: null
 permalink: /books/search/
 title: 古典小說原文搜尋
-description: 在五部古典小說的原文裡找句子：輸入人名或記得的一句話，列出每一段對得上的原文，點一下就跳到那本書那一回的那一段；也可以一次打兩個詞，只列同時出現的段落。
+description: 在站上收錄的古典小說原文裡找句子：輸入人名或記得的一句話，列出每一段對得上的原文，點一下就跳到那本書那一回的那一段；也可以一次打兩個詞，只列同時出現的段落。
 ---
 <!doctype html>
 <html lang="zh-TW">
@@ -12,6 +12,8 @@ description: 在五部古典小說的原文裡找句子：輸入人名或記得�
   把站台根目錄（relative_url）交給 JS，網址規則一律照資料裡的 base 欄位。
 {%- endcomment -%}
 {%- assign live = site.data.books | where_exp: 'b', "b.status != 'planned'" -%}
+{%- assign cn_numbers = '零,一,二,三,四,五,六,七,八,九,十,十一,十二,十三,十四,十五' | split: ',' -%}
+{%- assign live_cn = cn_numbers[live.size] -%}
 {%- assign total_chapters = 0 -%}
 {%- for b in live -%}{%- for ed in b.editions -%}{%- assign total_chapters = total_chapters | plus: ed.imported_chapters -%}{%- endfor -%}{%- endfor -%}
 <head>
@@ -47,7 +49,7 @@ description: 在五部古典小說的原文裡找句子：輸入人名或記得�
     <header class="bks-hero">
       <span class="bk-kicker">原文搜尋 ／ FULL TEXT</span>
       <h1>在原文裡<br>找那一句</h1>
-      <p class="bks-hero__lead">搜尋五部書、{{ total_chapters }} 篇原文。點一筆結果，就能回到書裡讀那一段。</p>
+      <p class="bks-hero__lead">搜尋{{ live_cn }}部書、{{ total_chapters }} 篇原文。點一筆結果，就能回到書裡讀那一段。</p>
     </header>
 
     <form class="bks-form" data-search-form data-root="{{ '/' | relative_url }}" data-index="/assets/search/index.json">
@@ -76,7 +78,7 @@ description: 在五部古典小說的原文裡找句子：輸入人名或記得�
           {%- endif -%}{%- endfor -%}{%- endfor -%}
           <label class="bks-choice bks-choice--all">
             <input type="radio" name="bks-edition" value="__all__">
-            <span class="bks-choice__book">五部一起找</span>
+            <span class="bks-choice__book">全部一起找</span>
             <span class="bks-choice__ed">全部底本<small>要取回全部原文，網路慢的話會等久一點</small></span>
           </label>
         </div>
@@ -93,11 +95,11 @@ description: 在五部古典小說的原文裡找句子：輸入人名或記得�
     <aside class="bks-foot" aria-label="關於這個搜尋">
       <h2>關於這裡找到的東西</h2>
       <p>搜尋依照本站收錄的版本逐字比對。不同版本的用字可能有出入，例如《紅樓夢》一百二十回本裡有「宁國府」。想核對用字，可從<a href="{{ '/books/' | relative_url }}">書房</a>進入各書查看版本說明。</p>
-      <p>結果按原文的先後順序排（第幾回、第幾段），不做「哪一段最相關」的排序：找出處的時候，照情節順序讀下來通常才對。</p>
+      <p>結果按原文的先後順序排（第幾回或哪一篇、第幾段），不做「哪一段最相關」的排序：找出處的時候，照情節順序讀下來通常才對。</p>
     </aside>
   </main>
 
   {%- include book/footer.html -%}
-  <script type="module" src="{{ '/assets/js/book-search.js' | relative_url }}?v=20261219-2"></script>
+  <script type="module" src="{{ '/assets/js/book-search.js' | relative_url }}?v=20261223-1"></script>
 </body>
 </html>

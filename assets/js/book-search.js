@@ -15,7 +15,7 @@ export const MAX_RESULTS = 100;
 export const SNIPPET_RADIUS = 42;
 /** 段落短於這個長度就整段顯示，不切片段。 */
 export const SNIPPET_WHOLE_BELOW = 120;
-/** 「五部一起找」的選項值。 */
+/** 「全部一起找」的選項值。 */
 export const ALL_EDITIONS = '__all__';
 
 /**
@@ -121,13 +121,13 @@ export function searchEdition(data, terms, options = {}) {
       if (!matchesAll(p[1], terms)) continue;
       total += 1;
       chapters.add(ch.c);
-      if (hits.length < limit) hits.push({ c: ch.c, l: ch.l, t: ch.t, seq: p[0], text: p[1] });
+      if (hits.length < limit) hits.push({ c: ch.c, l: ch.l, t: ch.t, ...(ch.u ? { u: ch.u } : {}), seq: p[0], text: p[1] });
     }
   }
   return { hits, total, chapters: chapters.size, capped: total > hits.length };
 }
 
-/** 回目命中（輕索引的 toc 三元陣列 [章回號, 回次, 回目]）。 */
+/** 回目命中（輕索引的 toc 陣列 [章回號, 回次, 回目]；短篇集多第四格：網址代號）。 */
 export function searchToc(toc, terms) {
   const out = [];
   if (!terms.length) return out;
@@ -135,19 +135,19 @@ export function searchToc(toc, terms) {
     const label = row[1] || '';
     const couplet = row[2] || '';
     if (!matchesAll(normalizeQuery(`${label} ${couplet}`), terms)) continue;
-    out.push({ c: row[0], l: label, t: couplet });
+    out.push({ c: row[0], l: label, t: couplet, ...(row[3] ? { u: row[3] } : {}) });
   }
   return out;
 }
 
-/** 章回頁網址。base 已含「主版本省略版本段」的規則，這裡不重算。 */
-export function chapterUrl(base, c) {
-  return `${base}${c}/`;
+/** 章回頁網址。base 已含「主版本省略版本段」的規則，這裡不重算。短篇集用網址代號 slug 取代回號。 */
+export function chapterUrl(base, c, slug) {
+  return `${base}${slug || c}/`;
 }
 
 /** 段落深連結：base + 章回號 + 段落錨點（段序補回四位零填）。 */
-export function paragraphAnchor(base, c, seq) {
-  return `${chapterUrl(base, c)}#p-${c}-${String(seq).padStart(4, '0')}`;
+export function paragraphAnchor(base, c, seq, slug) {
+  return `${chapterUrl(base, c, slug)}#p-${c}-${String(seq).padStart(4, '0')}`;
 }
 
 /** 把站台根目錄接到索引裡的根相對路徑前面（baseurl 由頁面用 relative_url 給）。 */
@@ -167,7 +167,7 @@ export function editionName(meta) {
 // ── 以下為 DOM 層 ──────────────────────────────────────────────
 
 function hitHtml(hit, meta, terms, root, showWhere) {
-  const href = withRoot(root, paragraphAnchor(meta.base, hit.c, hit.seq));
+  const href = withRoot(root, paragraphAnchor(meta.base, hit.c, hit.seq, hit.u));
   const piece = snippet(hit.text, terms);
   const where = showWhere ? `${esc(editionName(meta))}・` : '';
   const couplet = hit.t ? `<em>${highlightHtml(hit.t, terms)}</em>` : '';
@@ -182,11 +182,11 @@ function hitHtml(hit, meta, terms, root, showWhere) {
 function tocHtml(rows, meta, terms, root) {
   if (!rows.length) return '';
   const items = rows.map((row) => {
-    const href = withRoot(root, chapterUrl(meta.base, row.c));
+    const href = withRoot(root, chapterUrl(meta.base, row.c, row.u));
     const couplet = row.t ? `<em>${highlightHtml(row.t, terms)}</em>` : '';
     return `<li><a href="${esc(href)}">${highlightHtml(row.l, terms)}${couplet}</a></li>`;
   }).join('');
-  return `<div class="bks-toc-hits"><h4>回目就有這幾回</h4><ul>${items}</ul></div>`;
+  return `<div class="bks-toc-hits"><h4>${meta.unit === '篇' ? '篇名就有這幾篇' : '回目就有這幾回'}</h4><ul>${items}</ul></div>`;
 }
 
 /** 一個版本的結果區塊（含回目命中與段落命中）。 */
@@ -197,9 +197,10 @@ export function resultBlockHtml(meta, result, tocRows, terms, root, showWhere) {
   if (!result.total) {
     parts.push('<p class="bks-none">這一版的原文裡沒有這些字。</p>');
   } else {
+    const spread = `分佈在 ${result.chapters} ${meta.unit || '回'}`;
     const counted = terms.length > 1
-      ? `這一版有 ${result.total} 段同時出現這 ${terms.length} 個詞，分佈在 ${result.chapters} 回`
-      : `這一版有 ${result.total} 段，分佈在 ${result.chapters} 回`;
+      ? `這一版有 ${result.total} 段同時出現這 ${terms.length} 個詞，${spread}`
+      : `這一版有 ${result.total} 段，${spread}`;
     parts.push(`<p class="bks-count">${esc(counted)}</p>`);
     parts.push(`<ol class="bks-hits">${result.hits.map((h) => hitHtml(h, meta, terms, root, showWhere)).join('')}</ol>`);
     if (result.capped) {
@@ -293,15 +294,10 @@ export function init(doc = typeof document !== 'undefined' ? document : null) {
       tocByKey.set(`${meta.book}-${meta.edition}`, rows);
       tocTotal += rows.length;
     }
-    if (tocTotal) {
-      say(metas.length > 1
-        ? `回目裡先找到 ${tocTotal} 回。正在取五部書的原文，第一次會等一下…`
-        : `回目裡先找到 ${tocTotal} 回。正在取${editionName(metas[0])}的原文，第一次會等一下…`);
-    } else {
-      say(metas.length > 1
-        ? '正在取五部書的原文，第一次會等一下…'
-        : `正在取${editionName(metas[0])}的原文，第一次會等一下…`);
-    }
+    const scope = metas.length > 1 ? `全部 ${new Set(metas.map((m) => m.book)).size} 部書` : editionName(metas[0]);
+    const unit = (metas.length === 1 && metas[0].unit) || '回';
+    const heads = unit === '篇' ? '篇名' : '回目';
+    say(`${tocTotal ? `${heads}裡先找到 ${tocTotal} ${unit}。` : ''}正在取${scope}的原文，第一次會等一下…`);
 
     const showWhere = metas.length > 1;
     let done = 0;
@@ -340,14 +336,10 @@ export function init(doc = typeof document !== 'undefined' ? document : null) {
       say(failed === metas.length ? '原文載入失敗，請稍後再試。' : `部分版本未能搜尋，已載入的版本共找到 ${grandTotal} 段原文。`);
     } else if (!grandTotal && !tocTotal) {
       say('目前選的範圍裡沒有這些字。試試少打一個詞，或換個版本找。');
-    } else if (metas.length > 1) {
-      say(grandTotal
-        ? `五部書合計找到 ${grandTotal} 段原文。`
-        : `五部書的正文裡沒有，但有 ${tocTotal} 筆回目對得上。`);
     } else {
       say(grandTotal
-        ? `在${editionName(metas[0])}裡找到 ${grandTotal} 段原文。`
-        : `${editionName(metas[0])}的正文裡沒有，但回目有${tocTotal}回對得上。`);
+        ? `在${scope}裡找到 ${grandTotal} 段原文。`
+        : `${scope}的正文裡沒有，但${heads}有 ${tocTotal} ${unit}對得上。`);
     }
     syncUrl(terms, key);
   }

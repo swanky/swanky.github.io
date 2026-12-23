@@ -2,7 +2,7 @@
  * 古典小說原文搜尋（T8 Phase 7）的契約測試。
  *
  * 分四層：
- *   1. 覆蓋率與形狀——五本書七個版本都要有索引檔，欄位照抄 _data/books.yml
+ *   1. 覆蓋率與形狀——登錄檔裡每個收錄的版本都要有索引檔，欄位照抄 _data/books.yml
  *   2. 原文忠實度——索引沒有漂移、段落數獨立可核、抽樣文字逐字相符、批語不進索引
  *   3. 深連結——格式正確、目標章回檔存在且真的有那個段落錨點
  *   4. 搜尋純邏輯——關鍵字交集、高亮轉義、片段裁切（DOM 無關，可在 node 直接跑）
@@ -11,7 +11,7 @@
  * 不是 front matter 的 paragraph_count——後者把回目也算一段（_books 每檔多 1）。
  */
 import { strict as assert } from 'node:assert';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { test } from 'node:test';
 import { parseYamlSequence } from '../tools/lib/mini-yaml.mjs';
 import {
@@ -39,13 +39,15 @@ function bare(text) {
 
 // ── 1. 覆蓋率與形狀 ──────────────────────────────────────────────
 
-test('五本書、七個版本全部有索引檔', () => {
-  assert.equal(sources.length, 7, `預期 7 個版本，實際 ${sources.length}`);
-  assert.deepEqual([...new Set(sources.map((s) => s.book))], ['jinpingmei', 'shuihu', 'sanguo', 'xiyou', 'honglou']);
+test('每部書收錄的每個版本都有索引檔，沒有多出來的', () => {
+  const expected = books.flatMap((b) => b.editions.filter((e) => e.imported_chapters > 0).map((e) => `${b.id}-${e.id}`));
+  assert.deepEqual(sources.map((s) => s.key), expected);
+  assert.ok(expected.length >= 8 && expected.includes('jinpingmei-chongzhen') && expected.includes('honglou-gengchen-78'));
+  assert.deepEqual(readdirSync('assets/search').sort(), [...expected.map((k) => `${k}.json`), 'index.json'].sort());
   for (const src of sources) {
     assert.ok(existsSync(fileFor(src.key)), `缺索引檔：${fileFor(src.key)}`);
   }
-  assert.equal(index.editions.length, 7);
+  assert.equal(index.editions.length, expected.length);
 });
 
 test('索引欄位照抄 books.yml，不自行改寫書名或版本標籤', () => {
@@ -60,21 +62,22 @@ test('索引欄位照抄 books.yml，不自行改寫書名或版本標籤', () =
   }
 });
 
-test('base 一律依 primary_edition 規則產生（主版本省略版本段）', () => {
+test('base 一律依 primary_edition 規則產生（主版本省略版本段；短篇集直接掛在書名底下）', () => {
   for (const src of sources) {
     const book = books.find((b) => b.id === src.book);
-    const expected = src.edition === book.primary_edition
+    const expected = book.unit === '篇' ? `/${book.id}/` : src.edition === book.primary_edition
       ? `/${book.id}/text/`
       : `/${book.id}/text/${src.edition}/`;
     assert.equal(onDisk.get(src.key).base, expected, `${src.key}: base 不符規則`);
     assert.equal(index.editions.find((e) => `${e.book}-${e.edition}` === src.key).base, expected);
   }
-  // 實測值（T8 第一階段對全 690 檔逐檔驗證 0 例外）
+  // 實測值（T8 第一階段逐檔驗證 0 例外）
   const byKey = (k) => index.editions.find((e) => `${e.book}-${e.edition}` === k).base;
   assert.equal(byKey('jinpingmei-wanli'), '/jinpingmei/text/');
   assert.equal(byKey('jinpingmei-chongzhen'), '/jinpingmei/text/chongzhen/');
   assert.equal(byKey('honglou-wikisource-120'), '/honglou/text/');
   assert.equal(byKey('honglou-gengchen-78'), '/honglou/text/gengchen-78/');
+  assert.equal(byKey('liaozhai-wikisource'), '/liaozhai/');
 });
 
 test('輕索引的 file／章回數／段落數與各版索引檔一致', () => {
@@ -89,8 +92,11 @@ test('輕索引的 file／章回數／段落數與各版索引檔一致', () => 
     assert.equal(meta.toc.length, data.chapters.length);
     assert.deepEqual(meta.toc.map((row) => row[0]), data.chapters.map((ch) => ch.c));
   }
-  assert.equal(index.editions.reduce((n, e) => n + e.chapters, 0), 690, '全站章回數應為 690');
-  assert.equal(index.editions.reduce((n, e) => n + e.paragraphs, 0), 19332, '全站段落數應為 19332');
+  // 章回數和登錄檔宣告的收錄量對得上，不必每加一本書就改數字
+  for (const meta of index.editions) {
+    const ed = books.find((b) => b.id === meta.book).editions.find((e) => e.id === meta.edition);
+    assert.equal(meta.chapters, ed.imported_chapters, `${meta.book}/${meta.edition} 章回數`);
+  }
 });
 
 test('章回號三位零填、依號碼遞增；段序遞增且為正整數', () => {
@@ -137,14 +143,14 @@ test('每回的段落數等於章回檔裡 <p id="p-…"> 的實際數量（獨�
       checked += 1;
     }
   }
-  assert.equal(checked, 690);
+  assert.equal(checked, books.flatMap((b) => b.editions).reduce((n, e) => n + e.imported_chapters, 0));
 });
 
 test('抽樣段落：索引文字去掉空白後與章回檔原文逐字相符（沒有被改寫或截斷）', () => {
   let sampled = 0;
   for (const src of sources) {
     const chapters = onDisk.get(src.key).chapters;
-    // 每版取頭、中、尾三回，每回取頭中尾三段——共 63 個樣本
+    // 每版取頭、中、尾三回，每回取頭中尾三段——每版 9 個樣本
     for (const ch of [chapters[0], chapters[Math.floor(chapters.length / 2)], chapters[chapters.length - 1]]) {
       const raw = readFileSync(chapterFile(src, ch.c), 'utf8');
       const picks = [ch.ps[0], ch.ps[Math.floor(ch.ps.length / 2)], ch.ps[ch.ps.length - 1]];
@@ -158,7 +164,7 @@ test('抽樣段落：索引文字去掉空白後與章回檔原文逐字相符�
       }
     }
   }
-  assert.equal(sampled, 63);
+  assert.equal(sampled, sources.length * 9);
 });
 
 test('只收正文段落：章回檔裡的回末批語區塊不進索引', () => {
@@ -206,28 +212,30 @@ test('抽樣深連結：格式正確，目標章回檔存在且真的有那個�
     const data = onDisk.get(src.key);
     for (const ch of [data.chapters[0], data.chapters[data.chapters.length - 1]]) {
       for (const [seq] of [ch.ps[0], ch.ps[ch.ps.length - 1]]) {
-        const url = paragraphAnchor(data.base, ch.c, seq);
-        assert.match(url, /^\/[a-z]+\/text\/(?:[a-z0-9-]+\/)?\d{3}\/#p-\d{3}-\d{4}$/, `深連結格式錯：${url}`);
-        assert.equal(url.split('#')[0], chapterUrl(data.base, ch.c));
+        const url = paragraphAnchor(data.base, ch.c, seq, ch.u);
+        assert.match(url, src.unit === '篇' ? /^\/[a-z-]+\/[a-z][a-z-]*\/#p-\d{3}-\d{4}$/
+          : /^\/[a-z]+\/text\/(?:[a-z0-9-]+\/)?\d{3}\/#p-\d{3}-\d{4}$/, `深連結格式錯：${url}`);
+        assert.equal(url.split('#')[0], chapterUrl(data.base, ch.c, ch.u));
         const file = chapterFile(src, ch.c);
         assert.ok(existsSync(file), `深連結 ${url} 的章回檔不存在：${file}`);
         const id = url.split('#')[1];
         assert.ok(readFileSync(file, 'utf8').includes(`<p id="${id}"`), `${file} 裡沒有錨點 ${id}`);
-        // 章回檔的 permalink 必須等於 base + 章回號
+        // 章回檔的 permalink 必須等於 base + 章回號（短篇集是網址代號）
         const permalink = readFileSync(file, 'utf8').match(/^permalink:\s*"?([^"\r\n]+)"?\s*$/m);
         assert.ok(permalink, `${file} 沒有 permalink`);
-        assert.equal(permalink[1].trim(), chapterUrl(data.base, ch.c), `${file}: permalink 與深連結前綴不符`);
+        assert.equal(permalink[1].trim(), chapterUrl(data.base, ch.c, ch.u), `${file}: permalink 與深連結前綴不符`);
         checked += 1;
       }
     }
   }
-  assert.equal(checked, 28);
+  assert.equal(checked, sources.length * 4);
 });
 
 test('paragraphAnchor 把段序補回四位零填；withRoot 尊重 baseurl', () => {
   assert.equal(paragraphAnchor('/jinpingmei/text/', '001', 17), '/jinpingmei/text/001/#p-001-0017');
   assert.equal(paragraphAnchor('/honglou/text/gengchen-78/', '001', 2), '/honglou/text/gengchen-78/001/#p-001-0002');
   assert.equal(paragraphAnchor('/jinpingmei/text/chongzhen/', '001', 1), '/jinpingmei/text/chongzhen/001/#p-001-0001');
+  assert.equal(paragraphAnchor('/liaozhai/', '006', 18, 'nie-xiaoqian'), '/liaozhai/nie-xiaoqian/#p-006-0018');
   assert.equal(withRoot('/', '/assets/search/index.json'), '/assets/search/index.json');
   assert.equal(withRoot('/base/', '/assets/search/index.json'), '/base/assets/search/index.json');
   assert.equal(withRoot('/base', '/assets/search/index.json'), '/base/assets/search/index.json');
@@ -351,7 +359,18 @@ test('resultBlockHtml：命中的原文可點、指向段落深連結', () => {
 });
 
 
-test('全文搜尋保留五部一起找的範圍，並分清查無結果與載入失敗', async t => {
+test('短篇集的結果用網址代號連到該篇，單位寫「篇」', () => {
+  const meta = index.editions.find((e) => e.unit === '篇');
+  const data = onDisk.get(`${meta.book}-${meta.edition}`);
+  const [c, title, , slug] = meta.toc[1];
+  const terms = parseTerms(title);
+  const html = resultBlockHtml(meta, searchEdition(data, parseTerms(data.chapters[1].ps[0][1].slice(0, 4))), searchToc(meta.toc, terms), terms, '/', false);
+  assert.ok(html.includes(`href="/${meta.book}/${slug}/"`), html.slice(0, 400));
+  assert.ok(html.includes(`href="/${meta.book}/${slug}/#p-${c}-0002"`));
+  assert.ok(html.includes('篇名就有這幾篇') && /分佈在 \d+ 篇/.test(html) && !html.includes('回目'));
+});
+
+test('全文搜尋保留全部一起找的範圍，並分清查無結果與載入失敗', async t => {
   const first = index.editions[0];
   const data = new Map([['/assets/search/index.json', index]]);
   for (const meta of index.editions) data.set(meta.file, onDisk.get(meta.book + '-' + meta.edition));
@@ -377,10 +396,12 @@ test('全文搜尋保留五部一起找的範圍，並分清查無結果與載�
     return [status.textContent, results.parentElement.hidden];
   }
   const [msg, hidden] = await search(ALL_EDITIONS, '既生瑜');
-  assert.match(msg, /五部書合計找到 [1-9]/);
+  assert.match(msg, new RegExp(`在全部 ${books.length} 部書裡找到 [1-9]`));
   assert.equal(hidden, false);
   const [toc, tocHidden] = await search(ALL_EDITIONS, '第六十七回');
-  assert.match(toc, /5 筆回目對得上/);
+  const with67 = index.editions.filter((e) => e.toc.some((row) => row[1] === '第六十七回')).length;
+  assert.ok(with67 >= 5);
+  assert.ok(toc.includes(`回目有 ${with67} 回對得上`), toc);
   assert.equal(tocHidden, false);
   const key = first.book + '-' + first.edition;
   const [none, empty] = await search(key, '量子電腦');
@@ -413,7 +434,7 @@ test('搜尋頁：路徑、資源連結、可及性掛鉤齊備', () => {
   assert.ok(page.includes('role="status"') && page.includes('aria-live="polite"'), '狀態區缺 aria-live');
   assert.ok(page.includes('<legend>'), '選書區缺 legend');
   assert.ok(page.includes('aria-labelledby="bks-results-h"'), '結果區缺標題關聯');
-  assert.ok(page.includes(`value="${ALL_EDITIONS}"`), '缺「五部一起找」選項');
+  assert.ok(page.includes(`value="${ALL_EDITIONS}"`), '缺「全部一起找」選項');
   assert.ok(page.includes('bk-skip'), '缺跳過導覽連結');
   // 可選範圍一律由 _data/books.yml 產生（加一本書不必改這頁）
   assert.ok(page.includes('{{ b.title }}') && page.includes('{{ ed.label }}'), '選書清單沒有從註冊表產生');

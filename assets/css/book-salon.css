@@ -64,14 +64,22 @@
 .sc-library .bk-atlas-hero__title { padding-top: 0; }
 .sc-library h1 { font-size: clamp(4rem,8.5vw,7.8rem); line-height: 1.16; }
 .sc-library .sc-tools { gap: .2rem 1.4rem; }
-.sc-spines { grid-area: spines; display: grid; grid-template-columns: repeat(5,1fr); gap: 1.8%; align-self: center; }
+/* 欄數由模板依館藏數量給：六本以內排一列，再多排兩列；手機五本以內一列，再多每列三本 */
+.sc-spines { grid-area: spines; display: grid; grid-template-columns: repeat(var(--cols,5),1fr); gap: 1.8%; align-self: center; }
 .sc-spines a { position: relative; isolation: isolate; overflow: hidden; height: clamp(22rem,37vw,34rem); background: #eddac1; box-shadow: 0 .7rem 1.7rem #120b042e; }
-.sc-spines a[href$="/jinpingmei/"] img { transform: scale(2.65); transform-origin: 67% top; }
+/* 兩列時每格比較矮，書名改橫排放在底下，才不會壓到臉 */
+.sc-spines--rows { gap: 1rem 1.8%; }
+.sc-spines--rows a { height: clamp(13rem,20vw,18.5rem); }
+/* 金瓶梅的定妝照是全身照，放大後頭部要對準格子正中（頭在圖寬 19% 處） */
+.sc-spines a[href$="/jinpingmei/"] img { object-position: var(--f) center; transform: scale(2.65); transform-origin: left top; }
 .sc-spines a:nth-child(even) { margin-top: 2rem; background: #c7cdc0; }
 .sc-spines img, .sc-spines a::before { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; mix-blend-mode: multiply; }
 .sc-spines a::before { content: ""; background: linear-gradient(transparent 40%,#1b1009e8); z-index: 1; }
+.sc-spines img { object-position: var(--f,15%) center; }
+.sc-spines--rows img { object-position: calc(var(--f,15%) - 8%) center; }
 .sc-spines a::after { content: ""; position: absolute; inset: 5px; border: 1px solid #7744196b; border-bottom-color: #fff6d966; }
 .sc-spines b { position: absolute; z-index: 2; color: #fff7df; bottom: 1.25rem; left: 50%; transform: translateX(-50%); font: 700 clamp(1.15rem,2.2vw,2rem)/1 var(--bk-serif); letter-spacing: .18em; writing-mode: vertical-rl; text-shadow: 0 1px 4px #2b1809; }
+.sc-spines--rows b { writing-mode: horizontal-tb; left: 0; width: 100%; bottom: 1rem; transform: none; text-align: center; font-size: clamp(1.05rem,1.55vw,1.45rem); letter-spacing: .06em; }
 .sc-spines a:is(:hover,:focus-visible)::after { border: 2px solid var(--rt-seal-2); }
 .sc-continue, .sc-questions { border-top: 1px solid var(--bk-gold); padding: clamp(1.2rem,3vw,2.5rem) 0; scroll-margin-top: 6rem; }
 .sc-continue h2, .sc-questions h2 { margin: 0; font: 700 clamp(1.4rem,3vw,2.3rem)/1.5 var(--bk-serif); }
@@ -86,7 +94,12 @@
   .sc-library h1 { font-size: clamp(2.4rem,12.3vw,5rem); }
   .sc-library br { display: none; }
   .sc-library .sc-tools { padding-top: .65rem; }
+  .sc-spines { grid-template-columns: repeat(var(--cols-s,5),1fr); }
   .sc-spines a { height: clamp(15rem,59vw,25rem); }
+  .sc-spines--grid { gap: .8rem 2.4%; }
+  .sc-spines--grid a { height: clamp(10.5rem,44vw,20rem); }
+  .sc-spines--grid img { object-position: calc(var(--f,15%) - 14%) center; }
+  .sc-spines--grid b { writing-mode: horizontal-tb; left: 0; width: 100%; bottom: .8rem; transform: none; text-align: center; letter-spacing: .06em; }
   .sc-spines a:nth-child(even) { margin-top: .9rem; }
   .sc-head nav { gap: .2rem 1rem; }
 }

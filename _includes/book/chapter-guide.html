@@ -1,13 +1,14 @@
 {%- comment -%}
-  通用「本回導讀」：資料在 _data/book_guides/<book_id>.yml，依 edition_id → c<回數> 查表；
+  通用「本回導讀」與「難詞」：資料在 _data/book_guides/<book_id>.json，依 edition_id → c<回數> 查表；
   沒有資料的書或回不輸出（金瓶梅另有自己的 jinpingmei/chapter-guide.html，不走這裡）。
-  參數：book_id、edition_id、chapter
+  參數：book_id、edition_id、chapter、fidelity（edition.text_fidelity，決定怎麼說明原文有沒有動過）
 {%- endcomment -%}
+{%- assign bg_unit = unit | default: '回' -%}
 {%- assign bg_key = include.chapter | prepend: 'c' -%}
 {%- assign bg = site.data.book_guides[include.book_id][include.edition_id][bg_key] -%}
 {%- if bg and bg.intro -%}
 <details class="bk-guide">
-  <summary><b>本回導讀</b><span>看不懂古文？先讀這段白話說明</span></summary>
+  <summary><b>本{{ bg_unit }}導讀</b><span>看不懂古文？先讀這段白話說明{% if bg_unit == '篇' %}，會透露結局{% endif %}</span></summary>
   <div class="bk-guide-body">
     <p class="bk-guide-intro">{{ bg.intro }}</p>
     {%- if bg.highlights %}
@@ -16,12 +17,25 @@
     </ul>
     {%- endif %}
     {%- if bg.cast %}
-    <p class="bk-guide-subhead">本回主要人物</p>
+    <p class="bk-guide-subhead">本{{ bg_unit }}主要人物</p>
     <dl class="bk-guide-cast">
       {%- for p in bg.cast %}<dt>{{ p.name }}</dt><dd>{{ p.note }}</dd>{% endfor %}
     </dl>
     {%- endif %}
-    <p class="bk-guide-ai">白話導讀由 AI 依本回原文整理、抽樣人工核對，只是入門的梯子，並非原文；下方原文一字未刪改。</p>
+    <p class="bk-guide-ai">白話導讀由 AI 依本{{ bg_unit }}原文整理、抽樣人工核對，只是入門的梯子，並非原文；{% if include.fidelity == 'verbatim' %}下方原文一字未刪改{% else %}下方原文照來源收錄，本站沒有改字{% endif %}。</p>
+  </div>
+</details>
+{%- endif -%}
+{%- if bg.words -%}
+<details class="bk-guide bk-words">
+  <summary><b>難詞小註</b><span>{{ bg.words.size }} 個詞，點了跳到原句</span></summary>
+  <div class="bk-guide-body">
+    <dl>
+      {%- for w in bg.words %}
+      <div><dt><a href="#{{ w.p }}">{{ w.w }}</a></dt><dd>{{ w.note }}</dd></div>
+      {%- endfor %}
+    </dl>
+    <p class="bk-guide-ai">只解釋這個詞在這裡的意思。由 AI 整理，並經另一輪對照原文審讀。</p>
   </div>
 </details>
 {%- endif -%}

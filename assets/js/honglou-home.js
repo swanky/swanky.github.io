@@ -1,5 +1,5 @@
-import { initFinder } from './book-finder.js?v=20261219-2';
-export { findEntries } from './book-finder.js?v=20261219-2';
+import { initFinder } from './book-finder.js?v=20261223-1';
+export { findEntries } from './book-finder.js?v=20261223-1';
 
 function initReadings() {
   const links = [...document.querySelectorAll('[data-pair]')];

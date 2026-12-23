@@ -70,7 +70,8 @@ export function initFinder() {
   const query = id('query');
   const chapters = JSON.parse(id('chapters').textContent);
   const people = JSON.parse(id('people').textContent);
-  const { primary, secondary, limit, missing, actors } = id('chapters').dataset;
+  const { primary, secondary, limit, missing, actors, unit } = id('chapters').dataset;
+  const stories = unit === '篇';
   const first = chapters[0][1];
   const last = chapters[chapters.length - 1][1];
   const full = id('full-search');
@@ -99,7 +100,7 @@ export function initFinder() {
       row.append(link(url + anchor, label + '　' + scene[1] + ' →'));
     } else {
       const caption = document.createElement('span');
-      caption.textContent = label + '　' + title;
+      caption.textContent = title ? label + '　' + title : label;
       if (otherTitle) {
         const variant = document.createElement('small');
         variant.textContent = secondary + '回目　' + otherTitle;
@@ -135,9 +136,9 @@ export function initFinder() {
     entries = findEntries(chapters, people, value, document.body.dataset.book);
     if (entries.length) showNext(false, count);
     else if (/^第?[0-9零〇一二三四五六七八九十百兩]+回?$/.test(normalize(value))) {
-      feedback.textContent = '本站收錄' + first + '到' + last + '，請換個回數。';
+      feedback.textContent = stories ? '本站收錄 ' + chapters.length + ' 篇，請改打篇名。' : '本站收錄' + first + '到' + last + '，請換個回數。';
     } else {
-      feedback.append('回目與情節裡找不到。', link(url, '改查' + primary + '全文 →'));
+      feedback.append(stories ? '篇名與情節裡找不到。' : '回目與情節裡找不到。', link(url, '改查' + primary + '全文 →'));
     }
   }
   function update() {

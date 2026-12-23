@@ -27,8 +27,8 @@
     <p>{{ book.blurb }}</p>
     <div class="hl-open">
       <a href="#scenes">把兩段放在一起讀 ↓</a>
-      <a href="{{ full.first.url | relative_url }}">從{{ full.first.label }}讀起</a>
-      <a href="{{ main_toc | relative_url }}">全部回目 →</a>
+      <a href="{{ full.first.url | relative_url }}">從{% if unit == '篇' %}〈{{ full.first.label }}〉{% else %}{{ full.first.label }}{% endif %}讀起</a>
+      <a href="{{ main_toc | relative_url }}">全部{% if unit == '篇' %}篇目{% else %}回目{% endif %} →</a>
     </div>
   </div>
 </section>
@@ -39,7 +39,7 @@
 <section id="editions" class="hl-section" aria-labelledby="edition-title">
   <div class="hl-heading">
     <h2 id="edition-title">{{ primary.label }}・收錄 {{ full.size }} 篇</h2>
-    <a href="{{ main_toc | relative_url }}">全部回目 →</a>
+    <a href="{{ main_toc | relative_url }}">全部{% if unit == '篇' %}篇目{% else %}回目{% endif %} →</a>
   </div>
   <p id="edition-{{ primary.id }}" tabindex="-1">{{ primary.note }}。</p>
   <details>

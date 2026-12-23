@@ -17,8 +17,8 @@
 {%- if include.anchors and include.anchors.size > 0 -%}
 {%- assign ch3 = include.chapter | prepend: '00' | slice: -3, 3 -%}
 {%- assign fid = include.fidelity | default: 'verbatim' -%}
-<nav class="{{ include.prefix }}-anchors" data-anchors data-mode="{{ include.id_mode }}" data-chapter="{{ include.chapter }}" aria-label="本回節點"{% if include.id_mode == 'nth' %} hidden{% endif %}>
-  <p class="{{ include.prefix }}-anchors-head"><b>本回節點</b></p>
+<nav class="{{ include.prefix }}-anchors" data-anchors data-mode="{{ include.id_mode }}" data-chapter="{{ include.chapter }}" aria-label="本{{ unit | default: '回' }}節點"{% if include.id_mode == 'nth' %} hidden{% endif %}>
+  <p class="{{ include.prefix }}-anchors-head"><b>本{{ unit | default: '回' }}節點</b></p>
   <ul class="{{ include.prefix }}-anchors-list">
     {%- for a in include.anchors -%}
     {%- if include.id_mode == 'id' -%}
@@ -30,9 +30,9 @@
     {%- endfor -%}
   </ul>
   {%- if fid == 'verbatim' -%}
-  <p class="{{ include.prefix }}-anchors-note">本回節點由 AI 整理，只是找位置的路標；原文一字未刪改。</p>
+  <p class="{{ include.prefix }}-anchors-note">本{{ unit | default: '回' }}節點由 AI 整理，只是找位置的路標；原文一字未刪改。</p>
   {%- else -%}
-  <p class="{{ include.prefix }}-anchors-note">本回節點由 AI 整理，只是找位置的路標；原文本身站上不做任何改動。</p>
+  <p class="{{ include.prefix }}-anchors-note">本{{ unit | default: '回' }}節點由 AI 整理，只是找位置的路標；原文的文字站上不改動。</p>
   {%- endif -%}
 </nav>
 {%- endif -%}

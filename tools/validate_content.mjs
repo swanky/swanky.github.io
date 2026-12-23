@@ -105,6 +105,8 @@ export function validateContent() {
   const files = existsSync('_books') ? readdirSync('_books').filter((f) => f.endsWith('.html')).sort() : [];
   /** @type {Map<string, number[]>} `${book}/${edition}` → 章回號 */
   const groups = new Map();
+  /** `${book}/${edition}` → 章回號 → chapter_index.json 的那一筆 */
+  const indexes = new Map();
 
   for (const f of files) {
     const path = join('_books', f);
@@ -129,7 +131,19 @@ export function validateContent() {
     const expectFile = `${data.book_id}-${data.edition_id}-${pad}.html`;
     if (f !== expectFile) bad(`${path}: 檔名應為 ${expectFile}`);
     const isPrimary = data.edition_id === book.primary_edition;
-    const expectLink = `/${data.book_id}/text/${isPrimary ? '' : `${data.edition_id}/`}${pad}/`;
+    if (!indexes.has(key)) {
+      const rows = JSON.parse(readFileSync(join('content', data.book_id, 'editions', data.edition_id, 'chapter_index.json'), 'utf8'));
+      indexes.set(key, new Map(rows.map((r) => [r.chapter, r])));
+      // 短篇集的網址代號：每篇都要有、不重複，也不能佔掉這本書自己的目錄頁
+      const slugs = rows.map((r) => r.slug).filter(Boolean);
+      if (slugs.length !== (book.unit === '篇' ? rows.length : 0)) bad(`${key}: unit=篇 的書每一篇都要有 slug，其他書不該有`);
+      if (new Set(slugs).size !== slugs.length) bad(`${key}: slug 重複`);
+      for (const s of slugs) if (['text', 'characters', 'comic'].includes(s)) bad(`${key}: slug "${s}" 是書內固定頁面的網址`);
+    }
+    const slug = indexes.get(key).get(data.chapter)?.slug;
+    const expectLink = slug
+      ? `/${data.book_id}/${slug}/`
+      : `/${data.book_id}/text/${isPrimary ? '' : `${data.edition_id}/`}${pad}/`;
     if (data.permalink !== expectLink) bad(`${path}: permalink 應為 ${expectLink}，實際 ${data.permalink}`);
 
     // ── 原文完整性 ──

@@ -9,7 +9,11 @@
  *   node tools/fetch_wikisource.mjs --book honglou --edition wikisource-120 \
  *     --page "紅樓夢/第{NNN}回" --from 1 --to 120 [--dry 3]
  *
- *   --page   維基文庫頁名樣板。{NNN}＝補零三位（第001回）；{CN}＝中文數字（第一回）
+ *   --page   維基文庫頁名樣板。{NNN}＝補零三位（第001回）；{NN}＝補零兩位；{CN}＝中文數字（第一回）
+ *   --stories <json>  短篇集：改讀清單 {"entries":[{chapter,slug,title,page,section?,author?,source_note?,breaks?}]}，
+ *            每篇一個檔，第一段是篇名。清單放在 content/<book>/editions/<edition>/sources.json。
+ *            breaks 是「從這幾個字開始另起一段」的清單，給整篇不分段的來源用，只加分段、不動文字
+ *   --cache <json>    已抓好的頁面（{頁名:{text}}），有就不再連線
  *   --dry N  只抓前 N 回並印出結果，不寫檔（用來確認轉換規則）
  *
  * 輸出：content/<book>/editions/<edition>/
@@ -22,7 +26,7 @@
  * 另存 annotations/ 供日後當輔助層用（PLAN.md §6：原文與輔助資訊分層）。
  */
 import { createHash } from 'node:crypto';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const argv = process.argv.slice(2);
@@ -33,15 +37,17 @@ const PAGE_TPL = arg('page');
 const FROM = Number(arg('from', 1));
 const TO = Number(arg('to', 1));
 const DRY = argv.includes('--dry') ? Number(arg('dry', 3)) : 0;
+const STORIES = arg('stories') ? JSON.parse(readFileSync(arg('stories'), 'utf8')).entries : null;
+const CACHE = arg('cache') ? JSON.parse(readFileSync(arg('cache'), 'utf8')) : {};
 // 這個檢查與底下的抓取流程只在「直接用 node 跑這支檔案」時才執行——測試要 import
 // wikitextToPlain／extractMarks／anchorFor 這些純函式來驗對位，不能一 import 就 exit。
 const RUN_AS_CLI = (process.argv[1] || '').replace(/\\/g, '/').endsWith('tools/fetch_wikisource.mjs');
-if (RUN_AS_CLI && (!BOOK || !EDITION || !PAGE_TPL)) {
+if (RUN_AS_CLI && (!BOOK || !EDITION || !(PAGE_TPL || STORIES))) {
   console.error('用法：node tools/fetch_wikisource.mjs --book <id> --edition <id> --page "書名/第{NNN}回" --from 1 --to 120 [--dry 3]');
   process.exit(1);
 }
 
-const UA = 'swanky.github.io/1.0 (classic novel reader; contact via https://swanky.github.io)';
+const UA = 'classic-novel-reader/1.0 (non-commercial reading page)';
 const pad3 = (n) => String(n).padStart(3, '0');
 const sha256 = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -59,9 +65,39 @@ export function toChineseNumeral(n) {
   return `${d[h]}百${toChineseNumeral(rest)}`;
 }
 
-const pageNameFor = (n) => PAGE_TPL.replace('{NNN}', pad3(n)).replace('{CN}', toChineseNumeral(n));
+const pageNameFor = (n) => PAGE_TPL.replace('{NNN}', pad3(n)).replace('{NN}', String(n).padStart(2, '0')).replace('{CN}', toChineseNumeral(n));
+
+/** 標題行的純文字：去掉連結與模板。廣記的標題寫成 ===[[謝小娥傳]]　{{*|（李公佐撰）}}=== */
+const headingText = (line) => replaceTemplates(line.replace(/^=+|=+\s*$/g, ''), () => '')
+  .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/^[\s　]+|[\s　]+$/g, '');
+
+/** 短篇集的一頁常收很多篇：切出「== 篇名 ==」到下一個標題為止。沒指定 section 就是整頁一篇。 */
+export function sectionOf(wikitext, title) {
+  if (!title) return wikitext;
+  const s = wikitext.replace(/\r\n/g, '\n');
+  for (const m of s.matchAll(/^==+[^\n]*==+[ \t]*$/gm)) {
+    if (headingText(m[0]) !== title) continue;
+    const rest = s.slice(m.index + m[0].length);
+    const end = rest.search(/^==/m);
+    return end < 0 ? rest : rest.slice(0, end);
+  }
+  throw new Error(`找不到標題「${title}」`);
+}
+
+/** 在指定的字串前面另起一段。每個字串必須剛好出現一次；除了分段，文字一個字都不能變。 */
+export function addBreaks(text, breaks = []) {
+  let out = text;
+  for (const b of breaks) {
+    if (out.split(b).length !== 2) throw new Error(`分段點「${b}」出現 ${out.split(b).length - 1} 次，必須剛好 1 次`);
+    out = out.replace(b, () => `\n\n${b}`);
+  }
+  const bare = (x) => x.replace(/\s/g, '');
+  if (bare(out) !== bare(text)) throw new Error('分段後文字有變動');
+  return out.replace(/\n{3,}/g, '\n\n');
+}
 
 async function fetchRaw(pageName) {
+  if (CACHE[pageName]) return CACHE[pageName].text;
   const url = `https://zh.wikisource.org/w/index.php?title=${encodeURIComponent(pageName)}&action=raw`;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     const res = await fetch(url, { headers: { 'User-Agent': UA } });
@@ -185,7 +221,8 @@ export function replaceTemplates(s, handler) {
  * 順序重要：先拆掉會包住正文的結構（header、ref、夾註、模板、連結），最後才處理空白。
  */
 export function wikitextToPlain(wt) {
-  let s = wt.replace(/\r\n/g, '\n');
+  // 零寬字元看不見，留著會讓全文搜尋對不到那個詞（聊齋〈種梨〉來源夾了四個）
+  let s = wt.replace(/\r\n/g, '\n').replace(/[\u200B-\u200F\uFEFF]/g, '');
   const annotations = [];
   const headingAnnIdx = new Set();
   let headerHeading = '';
@@ -221,13 +258,13 @@ export function wikitextToPlain(wt) {
         return '';
       });
       // section 的值可能跨行：庚辰本第 39 回把回目下聯寫在下一行的 '''…''' 裡，
-      // 用 [^\n|]* 會斷在換行，只留「第三十九回」半截標題。參數以「行首的 |」為界，
-      // 所以吃到下一個行首 | 或字串結尾為止，再把換行收斂成全形空白。
-      const m = /\|\s*section\s*=\s*([\s\S]*?)(?=\n[ \t]*\||$)/i.exec(`|${flat.slice(flat.indexOf('|') + 1)}`);
+      // 用 [^\n|]* 會斷在換行，只留「第三十九回」半截標題。巢狀模板上面已攤平、
+      // 連結這裡先拿掉，剩下的 | 就一定是參數分隔；有的頁把整個表頭寫在同一行
+      // （〈離魂記〉），以行首的 | 為界會把 |times=唐 一起當成回目。
+      const m = /\|\s*section\s*=([^|]*)/i.exec(`|${flat.replace(/\[\[[^\]]*\]\]/g, '')}`);
       if (m) {
         headerHeading = m[1]
           .replace(/'''/g, '')
-          .replace(/\[\[[^\]]*\]\]/g, '')
           .replace(/-\{([^{}]*)\}-/g, '$1')     // 回目裡也有 -{广}-（第 50 回）
           .replace(/【[^】]*】/g, '')
           // 只把跨行接回來（換行前後的空白一起吃掉，換成單一全形空白）。
@@ -238,6 +275,16 @@ export function wikitextToPlain(wt) {
       }
       return null;
     }
+    // {{Novel|書名|第一回　回目|上一頁|下一頁|}}：回目在第二個參數
+    if (name === 'novel' || name === 'novel-f') {
+      if (name === 'novel') headerHeading = (inner.split('|')[2] || '').replace(/'''|<br\s*\/?>/g, '').trim();
+      return null;
+    }
+    // {{另|甲|乙}} 並列異文、{{僻字|字|組字式}}、{{!|字|字形說明}}、{{YL|年號|西元}}：取第一個。
+    // {{?|字形說明}} 是打不出來的字，來源頁顯示成 □，照樣用 □。{{*|…}} 是評語或注音，不收。
+    if (['另', '僻字', '!', 'yl', 'propernoun'].includes(name)) return replaceTemplates(inner.split('|')[1] || '', handleTemplate);
+    if (name === '?') return '□';
+    if (['*', 'footer', 'further', 'wikipedia', '檢索', 'textquality'].includes(name)) return null;
     const bar = inner.indexOf('|');
     if (bar === -1) return null;                               // 無參數模板：丟掉
     const body = inner.slice(bar + 1);
@@ -394,14 +441,19 @@ const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileS
 const index = [];
 const problems = [];
 let annTotal = 0;
-const limit = DRY ? Math.min(DRY, TO - FROM + 1) : TO - FROM + 1;
+const total = STORIES ? STORIES.length : TO - FROM + 1;
+const limit = DRY ? Math.min(DRY, total) : total;
+const wikiUrl = (page, section) => `https://zh.wikisource.org/wiki/${page}${section ? `#${section}` : ''}`;
 
 for (let i = 0; i < limit; i += 1) {
-  const n = FROM + i;
-  const pageName = pageNameFor(n);
+  const story = STORIES?.[i];
+  const n = story ? story.chapter : FROM + i;
+  const pageName = story ? story.page : pageNameFor(n);
   let conv;
   try {
-    conv = wikitextToPlain(await fetchRaw(pageName));
+    conv = wikitextToPlain(sectionOf(await fetchRaw(pageName), story?.section));
+    // 篇名當第一段（下游規則：第一段是標題，不進正文）
+    if (story) conv.text = `${story.title}\n\n${addBreaks(conv.text, story.breaks)}`;
   } catch (e) {
     problems.push(`第 ${n} 回：${e.message}`);
     continue;
@@ -419,7 +471,7 @@ for (let i = 0; i < limit; i += 1) {
   // 殘留檢查：轉換規則沒涵蓋到的維基標記會被這裡擋下來，不必靠肉眼看
   const residue = [
     [/^==+/m, '章節標題 =='], [/\{\{/, '模板 {{'], [/\[\[/, '連結 [['],
-    [/<ref/i, '註腳 <ref'], [/<\/?[a-z]+[^>]*>/i, 'HTML 標籤'], [/-\{/, '轉換標記 -{'],
+    [/<ref/i, '註腳 <ref'], [/<\/?[a-z]+[^>]*>/i, 'HTML 標籤'], [/-\{/, '轉換標記 -{'], [/[|=]/, '模板參數 | 或 ='],
     [/【[^】]{0,8}[側眉夾雙批]/, '未抽出的抄本夾註'],
     [MARK_RE, '批語位置標記（應在對位後全部移除）'],
   ].filter(([re]) => re.test(plain)).map(([, name]) => name);
@@ -429,10 +481,10 @@ for (let i = 0; i < limit; i += 1) {
   const heading = (paras[0] || '').trim();
 
   // 品質閘門：第一段必須是回目，且整回要有足夠內容
-  if (!/^(第[一二三四五六七八九十百零〇\d]+回|楔子|引子|卷首|凡例)/.test(heading)) {
+  if (!story && !/^(第[一二三四五六七八九十百零〇\d]+回|楔子|引子|卷首|凡例)/.test(heading)) {
     problems.push(`第 ${n} 回：第一段不像回目 →「${heading.slice(0, 30)}」`);
   }
-  if (paras.length < 5) problems.push(`第 ${n} 回：只切出 ${paras.length} 段，疑似抓到空頁或轉換失敗`);
+  if (paras.length < (story ? 2 : 5)) problems.push(`第 ${n} 回：只切出 ${paras.length} 段，疑似抓到空頁或轉換失敗`);
 
   const text = `${paras.join('\n\n')}\n`;
   annTotal += conv.annotations.length;
@@ -442,6 +494,9 @@ for (let i = 0; i < limit; i += 1) {
     paragraph_count: paras.length,
     text_sha256: sha256(text),
     path: `chapters/${pad3(n)}.txt`,
+    ...(story ? { slug: story.slug, source_url: wikiUrl(story.page, story.section) } : {}),
+    ...(story?.author ? { author: story.author } : {}),
+    ...(story?.source_note ? { source_note: story.source_note } : {}),
     ...(conv.annotations.length ? { annotation_count: conv.annotations.length, annotation_path: `annotations/${pad3(n)}.jsonl` } : {}),
   });
   if (!DRY) {
@@ -468,7 +523,7 @@ for (let i = 0; i < limit; i += 1) {
       console.log(`      #${k2 + 1} 第${pos.para}段 ${where} 引文「${pos.anchor}」${ok ? '' : '  ✗ 引文與正文對不上'} → ${a.slice(0, 36)}`);
     }
   }
-  await sleep(350);   // 對維基文庫客氣一點
+  if (!CACHE[pageName]) await sleep(350);   // 對維基文庫客氣一點
 }
 
 if (!DRY) {
@@ -477,8 +532,7 @@ if (!DRY) {
     book_id: BOOK,
     edition_id: EDITION,
     source_type: '中文維基文庫（Wikisource）',
-    source_page: `https://zh.wikisource.org/wiki/${PAGE_TPL.split('/')[0]}`,
-    page_template: `https://zh.wikisource.org/wiki/${PAGE_TPL}`,
+    ...(STORIES ? { sources: 'sources.json' } : { source_page: wikiUrl(PAGE_TPL.split('/')[0]), page_template: wikiUrl(PAGE_TPL) }),
     retrieved_at: new Date().toISOString().slice(0, 10),
     chapter_count: index.length,
     annotation_count: annTotal,
@@ -487,8 +541,11 @@ if (!DRY) {
       '移除 <ref> 編者註腳與註釋段（現代附加物，非小說內容）',
       '抄本夾註（【甲側：…】等脂批）抽出到 annotations/，不混進正文',
       '移除導覽連結、header／樣式／授權模板、分隔線',
+      '{{另|甲|乙}} 並列異文與 {{僻字}} 取第一個寫法；來源打不出來的字照來源顯示成 □；{{*|…}} 後人評語與注音不收',
       '保留 -{...}- 繁簡轉換抑制標記的內文',
+      '移除看不見的零寬字元',
       '<poem> 與 <br> 的換行保留為語意行（縮排標記）',
+      ...(STORIES?.some((x) => x.breaks) ? ['來源整篇不分段或段落太長的，在情節轉換處另外分段（sources.json 的 breaks），文字與標點不變'] : []),
     ],
     text_changes: '未做繁簡轉換、未改字、未改標點、未經 AI 改寫。',
     license: '原文屬公共領域；維基文庫的校對與排版層為 CC BY-SA 4.0／GFDL',

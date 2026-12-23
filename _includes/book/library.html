@@ -8,12 +8,14 @@
       <button type="button" data-paper-toggle aria-label="米紙模式" aria-pressed="false" hidden><span>米紙</span><span>深色</span></button>
     </div>
   </div>
-  <nav class="sc-spines" aria-label="選書">
+  {%- assign cols = live.size -%}
+  {%- if live.size > 6 -%}{%- assign cols = live.size | plus: 1 | divided_by: 2 -%}{%- endif -%}
+  <nav class="sc-spines{% if live.size > 6 %} sc-spines--rows{% endif %}{% if live.size > 5 %} sc-spines--grid{% endif %}" style="--cols:{{ cols }};--cols-s:{% if live.size > 5 %}3{% else %}{{ live.size }}{% endif %}" aria-label="選書">
     {%- for b in live %}
       {%- assign portrait = site.data.book_spines[b.id] -%}
       {%- assign home = b.id | prepend: '/' | append: '/' -%}
       <a href="{{ b.flagship_url | default: home | relative_url }}">
-        {% if portrait %}<img src="{{ portrait.image | relative_url }}" alt="{{ portrait.name }}定妝照" style="object-position:{{ portrait.focus }}% center">{% endif %}
+        {% if portrait %}<img src="{{ portrait.image | relative_url }}" alt="{{ portrait.name }}定妝照" style="--f:{{ portrait.focus }}%">{% endif %}
         <b>{{ b.title }}</b>
       </a>
     {%- endfor %}

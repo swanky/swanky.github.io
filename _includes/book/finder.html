@@ -4,7 +4,7 @@
     <a id="full-search" href="{{ '/books/search/' | relative_url }}?in={{ index_key }}">查{% if secondary %}{{ primary.label | split: '（' | first }}{% else %}這本書的{% endif %}全文 →</a>
   </div>
   <div id="finder" hidden>
-    <label class="hl-find" for="query">回數、回目、人物或情節</label>
+    <label class="hl-find" for="query">{% if unit == '篇' %}篇名{% else %}回數、回目{% endif %}、人物或情節</label>
     <input type="search" id="query" placeholder="例如「{{ examples | split: ',' | first }}」" aria-describedby="scope" autocomplete="off" maxlength="80">
     <div class="hl-samples">
       {% assign prompts = examples | split: ',' %}
@@ -27,7 +27,7 @@
   [{{ person.name | jsonify }},{{ person.aliases | jsonify | default: '[]' }},{% if secondary %}{{ portraits_url | append: person.slug | append: '/' | relative_url | jsonify }}{% else %}{{ portraits_url | append: '#' | append: person.slug | relative_url | jsonify }}{% endif %}]{% unless forloop.last %},{% endunless %}
   {%- endfor -%}
 ]</script>
-<script id="chapters" type="application/json" data-primary="{{ primary.label | split: '（' | first }}" {% if secondary %}data-secondary="{{ secondary.label | split: '（' | first }}" data-actors="人物側寫"{% endif %}>[
+<script id="chapters" type="application/json" data-unit="{{ unit | default: '回' }}" data-primary="{{ primary.label | split: '（' | first }}" {% if secondary %}data-secondary="{{ secondary.label | split: '（' | first }}" data-actors="人物側寫"{% endif %}>[
   {%- for c in full -%}
     {%- assign key = c.chapter | prepend: 'c' -%}
     {%- assign parallel = nil -%}

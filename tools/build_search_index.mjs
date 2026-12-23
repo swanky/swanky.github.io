@@ -55,7 +55,9 @@ export function editionSources(books) {
         edition: ed.id,
         edition_label: ed.label,
         primary: isPrimary,
-        base: isPrimary ? `/${b.id}/text/` : `/${b.id}/text/${ed.id}/`,
+        // 短篇集（unit: 篇）每篇用自己的網址代號，直接掛在書名底下
+        unit: b.unit || '回',
+        base: b.unit === '篇' ? `/${b.id}/` : isPrimary ? `/${b.id}/text/` : `/${b.id}/text/${ed.id}/`,
         key: `${b.id}-${ed.id}`,
         dir,
         prefix,
@@ -113,6 +115,7 @@ export function extractChapter(raw) {
   }
   return {
     chapter: fm.chapter === undefined ? null : parseInt(fm.chapter, 10),
+    permalink: fm.permalink || '',
     label: fm.label || '',
     couplet: fm.couplet || '',
     paragraphs,
@@ -138,10 +141,12 @@ export function buildEdition(src) {
     if (info.chapter !== null && info.chapter !== ch) {
       throw new Error(`${src.dir}/${f}：front matter chapter=${info.chapter} 與檔名 ${c} 不符`);
     }
+    const slug = src.unit === '篇' ? info.permalink.split('/').at(-2) : '';
     chapters.push({
       c,
       l: info.label,
       t: info.couplet,
+      ...(slug ? { u: slug } : {}),
       ps: info.paragraphs.map(([seq, text]) => [seq, text]).sort((a, b) => a[0] - b[0]),
     });
   }
@@ -168,10 +173,11 @@ export function buildAll() {
       edition_label: data.edition_label,
       primary: src.primary,
       base: data.base,
+      ...(src.unit === '回' ? {} : { unit: src.unit }),
       file: `/${OUT_DIR}/${src.key}.json`,
       chapters: data.chapters.length,
       paragraphs: data.chapters.reduce((n, ch) => n + ch.ps.length, 0),
-      toc: data.chapters.map((ch) => [ch.c, ch.l, ch.t]),
+      toc: data.chapters.map((ch) => [ch.c, ch.l, ch.t, ...(ch.u ? [ch.u] : [])]),
     })),
   };
   return { editions, index };

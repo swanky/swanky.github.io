@@ -9,15 +9,15 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseYamlSequence } from './lib/mini-yaml.mjs';
 
+// 走通用版型的書由 _data/books.yml 自動列入，加書不必改這裡。《金瓶梅》的章檔沒有段落 id，另外寫。
 export const BOOKS = {
-  'jinpingmei-wanli':        { dir: '_jinpingmei', match: /^(\d{3})\.html$/,                          idMode: 'nth', guide: '_data/jinpingmei_guide.yml' },
-  'jinpingmei-chongzhen':    { dir: '_jinpingmei', match: /^chongzhen-(\d{3})\.html$/,                idMode: 'nth', guide: '_data/jinpingmei_guide.yml' },
-  'shuihu-gutenberg-23863':  { dir: '_books',      match: /^shuihu-gutenberg-23863-(\d{3})\.html$/,   idMode: 'id' },
-  'sanguo-gutenberg-23950':  { dir: '_books',      match: /^sanguo-gutenberg-23950-(\d{3})\.html$/,   idMode: 'id' },
-  'xiyou-gutenberg-23962':   { dir: '_books',      match: /^xiyou-gutenberg-23962-(\d{3})\.html$/,    idMode: 'id' },
-  'honglou-wikisource-120':  { dir: '_books',      match: /^honglou-wikisource-120-(\d{3})\.html$/,   idMode: 'id' },
-  'honglou-gengchen-78':     { dir: '_books',      match: /^honglou-gengchen-78-(\d{3})\.html$/,      idMode: 'id' },
+  'jinpingmei-wanli':     { dir: '_jinpingmei', match: /^(\d{3})\.html$/,           idMode: 'nth', guide: '_data/jinpingmei_guide.yml' },
+  'jinpingmei-chongzhen': { dir: '_jinpingmei', match: /^chongzhen-(\d{3})\.html$/, idMode: 'nth', guide: '_data/jinpingmei_guide.yml' },
+  ...Object.fromEntries(parseYamlSequence(fs.readFileSync('_data/books.yml', 'utf8')).filter((b) => b.id !== 'jinpingmei')
+    .flatMap((b) => b.editions.filter((e) => e.imported_chapters > 0).map((e) => `${b.id}-${e.id}`))
+    .map((key) => [key, { dir: '_books', match: new RegExp(`^${key}-(\\d{3})\\.html$`), idMode: 'id' }])),
 };
 
 function parseFrontMatter(raw) {

@@ -36,10 +36,10 @@ function memory() {
 
 const sample = { href: '/shuihu/text/000/#p-000-0002', text: '甲\n乙', source: '《水滸傳》七十回本・楔子', time: 1 };
 
-test('五部七底本保留各自的回目、段落和版本路徑，同段不重複', () => {
+test('各書各底本保留各自的回目、段落和版本路徑，同段不重複', () => {
   const storage = memory();
   const pages = ['shuihu', 'sanguo', 'xiyou', 'honglou', 'honglou/text/gengchen-78', 'jinpingmei', 'jinpingmei/text/chongzhen'];
-  const refs = pages.map(page => '/' + (page.includes('/') ? page : page + '/text') + '/001/#p-001-0002');
+  const refs = [...pages.map(page => '/' + (page.includes('/') ? page : page + '/text') + '/001/#p-001-0002'), '/liaozhai/nie-xiaoqian/#p-006-0002'];
   refs.forEach((href, time) => assert.ok(writeClip(storage, { ...sample, href, time })));
   assert.ok(writeClip(storage, { ...sample, href: refs[0], time: 0 }));
   assert.deepEqual(readClips(storage).rows.map(row => row.href), refs.reverse());
@@ -55,7 +55,8 @@ test('文字檔附出處與可直達楔子的網址，保留詩行', () => {
 test('損壞的書摘、站外連結與回段不符的網址都不影響其他書摘', () => {
   const storage = memory();
   storage().setItem('bk-clip-v1:bad', '{');
-  for (const href of ['//elsewhere.example' + sample.href, 'javascript:alert(0)', '/shuihu/text/007/#p-000-0002', '/../../' + sample.href]) {
+  for (const href of ['//elsewhere.example' + sample.href, 'javascript:alert(0)', '/shuihu/text/007/#p-000-0002', '/../../' + sample.href,
+    '/liaozhai/006/#p-006-0002', '/liaozhai/nie-xiaoqian/', '/liaozhai/text/#p-006-0002']) {
     assert.equal(writeClip(storage, { ...sample, href }), false);
     storage().setItem('bk-clip-v1:' + href, JSON.stringify({ ...sample, href }));
   }

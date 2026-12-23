@@ -2,15 +2,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, globSync, readFileSync, readdirSync } from 'node:fs';
-import { checkGuides } from '../tools/check_book_guides.mjs';
+import { checkGuides, guideEdition } from '../tools/check_book_guides.mjs';
+import { parseYamlSequence } from '../tools/lib/mini-yaml.mjs';
 
-const file = new URL('../_data/book_guides/shuihu.json', import.meta.url);
+const books = parseYamlSequence(readFileSync('_data/books.yml', 'utf8'));
+for (const book of books.filter((b) => existsSync(`_data/book_guides/${b.id}.json`))) {
+  test(`《${book.title}》導讀通過機械檢查（段落編號、人名在原文、禁詞、原文雜湊）`, () => {
+    const data = JSON.parse(readFileSync(`_data/book_guides/${book.id}.json`, 'utf8'));
+    assert.deepEqual(Object.keys(data), [guideEdition(book.id)]);
+    const entries = data[guideEdition(book.id)];
+    // 短篇集與《水滸傳》的導讀要涵蓋每一篇，不能漏
+    assert.deepEqual(checkGuides(book.id, entries, { requireAll: book.unit === '篇' || book.id === 'shuihu' }), []);
+  });
+}
 
-test('水滸傳每回導讀通過機械檢查（段落編號、人名在原文、禁詞、原文雜湊）', { skip: !existsSync(file) }, () => {
-  const data = JSON.parse(readFileSync(file, 'utf8'));
-  const entries = data['gutenberg-23863'];
-  assert.ok(entries && Object.keys(entries).length > 0, '資料檔沒有 gutenberg-23863 版本');
-  assert.deepEqual(checkGuides('shuihu', entries), []);
+test('首頁「從哪讀起」只推薦有導讀的回', () => {
+  const picked = books.filter((b) => b.start_here);
+  assert.ok(picked.length >= 2);
+  for (const book of picked) {
+    const entries = JSON.parse(readFileSync(`_data/book_guides/${book.id}.json`, 'utf8'))[book.primary_edition];
+    for (const n of String(book.start_here).split(',')) assert.ok(entries[`c${n}`]?.brief, `${book.id} 第 ${n} 回沒有導讀摘要`);
+  }
 });
 
 test('有導讀的回才標 sitemap: true，兩邊必須一一對應（補了導讀要重跑 import_book_chapters）', () => {

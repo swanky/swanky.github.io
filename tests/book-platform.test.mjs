@@ -23,9 +23,9 @@ test('內容驗證：schema、註冊表一致性、原文完整性全數通過',
   assert.deepEqual(problems, [], `發現 ${problems.length} 項問題：\n${problems.join('\n')}`);
 });
 
-test('註冊表收錄五部作品，id 與狀態符合預期', () => {
-  assert.equal(books.length, 5);
-  assert.deepEqual(books.map((b) => b.id), ['jinpingmei', 'shuihu', 'sanguo', 'xiyou', 'honglou']);
+test('註冊表的前五部順序固定，後加的書接在後面，id 不重複', () => {
+  assert.deepEqual(books.slice(0, 5).map((b) => b.id), ['jinpingmei', 'shuihu', 'sanguo', 'xiyou', 'honglou']);
+  assert.equal(new Set(books.map((b) => b.id)).size, books.length);
   assert.equal(books.find((b) => b.id === 'jinpingmei').status, 'published');
 });
 
@@ -45,6 +45,16 @@ test('status 必須與實際收錄量一致，不能自稱全書上線卻只收�
       assert.ok(primary.imported_chapters > 0 && !complete, `${b.id} 標 pilot，收錄量卻不是「部分」`);
     }
   }
+});
+
+test('短篇集要說清楚是選篇，館藏卡不能寫成全書上線', () => {
+  // 短篇集的 chapter_count 是站上選了幾篇，光看收錄量會永遠是「齊」的
+  for (const b of books.filter((x) => x.unit === '篇')) {
+    assert.equal(typeof b.selection, 'boolean', `${b.id} 要在 selection 寫明是不是只選了一部分`);
+    if (b.selection) assert.match(`${b.blurb}${b.lineage}`, /選/, `${b.id} 的介紹沒有提到只選了幾篇`);
+  }
+  const library = readFileSync('books/index.html', 'utf8');
+  assert.ok(library.indexOf('b.selection') < library.indexOf('全書上線') && library.includes('選篇上線'), '館藏卡要先判斷選篇');
 });
 
 test('底本忠實度必須誠實標示，且頁面說法要跟著不同', () => {
@@ -262,9 +272,12 @@ test('回目一律拆成回數＋對句，不得整條塞進 label（回目列�
     { label: '第一○回', couplet: '老龍王拙計犯天條　魏丞相遺書託冥吏' });
   assert.deepEqual(splitHeading('第三十九回'), { label: '第三十九回', couplet: '' });
 
-  // 實際產物：只有回數、沒有對句的篇章不該存在（有的話代表底本或轉換又漏了下聯）
-  const noCouplet = readdirSync('_books').filter((f) => f.endsWith('.html'))
-    .filter((f) => parseFrontMatter(readFileSync(`_books/${f}`, 'utf8')).data.couplet === '');
+  // 實際產物：只有回數、沒有對句的篇章不該存在（有的話代表底本或轉換又漏了下聯）。短篇集只有篇名，不在此限。
+  const stories = new Set(books.filter((b) => b.unit === '篇').map((b) => b.id));
+  const noCouplet = readdirSync('_books').filter((f) => f.endsWith('.html')).filter((f) => {
+    const { data } = parseFrontMatter(readFileSync(`_books/${f}`, 'utf8'));
+    return data.couplet === '' && !stories.has(data.book_id);
+  });
   assert.deepEqual(noCouplet, [], `這些篇章沒有對句：${noCouplet.join('、')}`);
 });
 

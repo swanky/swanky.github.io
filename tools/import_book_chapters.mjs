@@ -106,8 +106,9 @@ for (const entry of index) {
   }
   const body = lines.join('\n');
 
+  // 短篇集每篇有自己的網址代號（chapter_index.json 的 slug），不用回號
   const urlEd = isPrimary ? '' : `${editionId}/`;
-  const permalink = `/${bookId}/text/${urlEd}${pad}/`;
+  const permalink = entry.slug ? `/${bookId}/${entry.slug}/` : `/${bookId}/text/${urlEd}${pad}/`;
   const desc = `《${book.title}》${label}原文全文（${edition.label}）${couplet ? `：${couplet}` : ''}。`;
 
   const fm = [
@@ -123,7 +124,9 @@ for (const entry of index) {
     `description: ${yq(desc)}`,
     `paragraph_count: ${entry.paragraph_count}`,
     `text_sha256: ${entry.text_sha256}`,
-    `source_url: ${yq(edition.source_page)}`,
+    `source_url: ${yq(entry.source_url || edition.source_page)}`,
+    ...(entry.author ? [`author: ${yq(entry.author)}`] : []),
+    ...(entry.source_note ? [`source_note: ${yq(entry.source_note)}`] : []),
     ...(guides[`c${entry.chapter}`] ? ['sitemap: true'] : []),
     '---',
   ].join('\n');

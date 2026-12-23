@@ -7,9 +7,10 @@
   </ol>
 </nav>
 <header class="{{ include.prefix }}-reader-head">
-  <span class="{{ include.meta_class }}">{{ include.title }}・{{ include.edition }}{{ include.volume }}</span>
-  {%- assign before_text = '上一回' -%}
-  {%- assign after_text = '下一回' -%}
+  <span class="{{ include.meta_class }}">{{ include.title }}・{{ include.edition }}{{ include.volume }}{% if page.author %}・{{ page.author }}{% endif %}</span>
+  {%- assign head_unit = unit | default: '回' -%}
+  {%- assign before_text = '上一' | append: head_unit -%}
+  {%- assign after_text = '下一' | append: head_unit -%}
   {%- assign before_number = page.chapter | minus: 1 -%}
   {%- assign after_number = page.chapter | plus: 1 -%}
   {%- if prev_c.chapter == 0 -%}

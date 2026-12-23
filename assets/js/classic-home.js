@@ -1,4 +1,4 @@
-import { initFinder } from './book-finder.js?v=20261219-2';
+import { initFinder } from './book-finder.js?v=20261223-1';
 
 initFinder();
 const query = document.getElementById('query');

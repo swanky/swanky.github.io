@@ -1,7 +1,8 @@
 // Each paragraph is independent. Two editions can reuse a paragraph number,
 // and saving in another tab must not replace this tab's other clippings.
 const prefix = 'bk-clip-v1:';
-const address = /^\/(?:[\w-]+\/)*[a-z][a-z0-9-]*\/text\/(?:[a-z0-9-]+\/)?(\d{3})\/#p-\1-\d{4}$/;
+// 長篇是 /書/text/007/，回數要和段落編號一致；短篇集是 /書/篇名/，篇名以字母開頭
+const address = /^\/(?:[\w-]+\/)*[a-z][a-z0-9-]*\/(?:text\/(?:[a-z0-9-]+\/)?(\d{3})\/#p-\1-\d{4}|(?!text\/)[a-z][a-z0-9-]*\/#p-\d{3}-\d{4})$/;
 
 function valid(row) {
   return row && typeof row.href === 'string' && address.test(row.href) &&

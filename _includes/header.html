@@ -101,16 +101,14 @@
             {% for b in site.data.books %}{% unless b.flagship_url or b.status == 'planned' %}
               {% assign nav_book_path = b.id | prepend: '/' | append: '/' %}
               {% assign nav_comic_data = b.id | append: '_full' %}
-              {% if site.data[nav_comic_data].size > 0 %}
               <li class="dropdown"><a href="{{ nav_book_path | relative_url }}"><span>{{ b.title }}</span> <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
                 <ul>
                   <li><a href="{{ nav_book_path | relative_url }}">{{ b.title }}總覽</a></li>
-                  <li><a href="{{ nav_book_path | append: 'comic/' | relative_url }}" data-skip-transition>{{ b.title }}漫畫</a></li>
+                  <li><a href="{{ nav_book_path | append: 'text/' | relative_url }}">讀原文</a></li>
+                  <li><a href="{{ nav_book_path | append: 'characters/' | relative_url }}">查人物</a></li>
+                  {% if site.data[nav_comic_data].size > 0 %}<li><a href="{{ nav_book_path | append: 'comic/' | relative_url }}" data-skip-transition>{{ b.title }}漫畫</a></li>{% endif %}
                 </ul>
               </li>
-              {% else %}
-              <li><a href="{{ nav_book_path | relative_url }}">{{ b.title }}</a></li>
-              {% endif %}
             {% endunless %}{% endfor %}
           </ul>
         </li>
