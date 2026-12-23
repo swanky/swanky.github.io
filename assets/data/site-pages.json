@@ -11,7 +11,7 @@ sitemap: false
   [{{ '/nft/uniform-clonex/bunny-awakens/' | relative_url | jsonify }}, "BUNNY AWAKENS 幕後｜Uniform CloneX"],
   [{{ '/nft/uniform-clonex/lore/' | relative_url | jsonify }}, "CloneX 世界觀與五位成員｜Uniform CloneX"],
   [{{ '/nft/uniform-clonex/reroll/' | relative_url | jsonify }}, "REROLL 幕後｜Uniform CloneX"]
-  {%- assign entries = site.pages | concat: site.posts | concat: site.web3_wiki | concat: site.jinpingmei_characters | concat: site.jinpingmei | concat: site.books -%}
+  {%- assign entries = site.pages | concat: site.posts | concat: site.web3_wiki | concat: site.jinpingmei_characters | concat: site.jinpingmei | concat: site.books | concat: site.se_library -%}
   {%- for item in entries -%}
     {%- assign suffix = item.url | slice: -1, 1 -%}
     {%- if suffix != '/' or item.redirect_to or item.noindex -%}{%- continue -%}{%- endif -%}
@@ -22,6 +22,15 @@ sitemap: false
       {%- capture label -%}{{ work.title }}（{{ edition.label }}）｜{{ label }}{%- endcapture -%}
     {%- elsif item.collection == 'jinpingmei' -%}
       {%- capture label -%}{{ item.book }}｜{{ label }}{%- endcapture -%}
+    {%- elsif item.collection == 'se_library' -%}
+      {%- case item.kind -%}
+        {%- when 'event' -%}{%- assign shelf = '事故與故事' -%}
+        {%- when 'person' -%}{%- assign shelf = '人物' -%}
+        {%- when 'tech' -%}{%- assign shelf = '做法' -%}
+        {%- when 'play' -%}{%- assign shelf = '動手玩' -%}
+        {%- else -%}{%- assign shelf = '書與文章' -%}
+      {%- endcase -%}
+      {%- capture label -%}{{ label }}｜軟體工程{{ shelf }}{%- endcapture -%}
     {%- elsif item.sitemap == false -%}
       {%- continue -%}
     {%- elsif item.book_id -%}

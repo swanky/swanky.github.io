@@ -1,0 +1,213 @@
+/* 「動手玩」互動區。入口頁和各題頁面共用，所以自己帶顏色變數，不依賴外層樣式。
+   藍＝操作與結果，珊瑚＝出事或遲到，綠＝沒事。小安藍、小貝珊瑚、小晨綠。 */
+.sew {
+  --ink: #17203a; --blue: #264b9d; --sky: #dfe8fb; --mist: #f3f6fd; --edge: #c3cfe8;
+  --bad: #c8452b; --ok: #1c7a55; --soft: #55607c;
+  position: relative; padding: clamp(18px, 3.2vw, 40px); background: #fff; color: var(--ink);
+  border-radius: 18px; box-shadow: 0 26px 60px -34px rgba(18, 27, 54, .55);
+  font-size: 1.06rem; line-height: 1.8; text-align: left;
+}
+.sew :where(p, ol, ul, dl, dd, dt, li) { margin: 0; padding: 0; }
+.sew :where(ol, ul) { list-style: none; }
+.sew [hidden] { display: none !important; }
+.sew :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+.sew-q__r:focus-visible { outline: none; }
+.sew__no { color: var(--soft); }
+
+/* 先猜 */
+.sew-q__t { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.3rem, 2.3vw, 1.75rem); line-height: 1.55; text-wrap: balance; }
+.sew-q .sew-row { margin-top: 20px; }
+.sew-q .sew-b { flex: 1 1 200px; min-height: 60px; font-size: 1.08rem; }
+.sew-q__r { padding-bottom: 14px; border-bottom: 1px solid var(--edge); font-size: 1.1rem; }
+.sew-q__r b { color: var(--blue); }
+.sew-board { margin-top: 20px; }
+.sew-board > * + * { margin-top: 20px; }
+
+.sew-pair { display: grid; grid-template-columns: minmax(0, 15fr) minmax(0, 10fr); gap: clamp(20px, 3.4vw, 48px); align-items: start; }
+.sew-see > * + *, .sew-act > * + * { margin-top: 18px; }
+.sew-clock { max-width: 760px; margin-inline: auto; } .sew-clock > * + * { margin-top: 18px; }
+
+.sew-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.sew-b { min-height: 48px; padding: .5em 1.15em; border: 2px solid var(--blue); border-radius: 10px; background: #fff; color: var(--blue); font: inherit; font-weight: 700; line-height: 1.4; cursor: pointer; transition: background .16s, color .16s; }
+.sew-b:hover { background: var(--sky); }
+.sew-b.is-main, .sew-b[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.sew-b.is-main:hover { background: var(--ink); border-color: var(--ink); }
+.sew-b:disabled { opacity: .5; cursor: default; }
+.sew-seg { display: flex; flex-wrap: wrap; gap: 10px; }
+.sew-seg.is-tabs { gap: 0; border-bottom: 2px solid var(--blue); }
+.sew-seg.is-tabs .sew-b { flex: 1 1 auto; border-color: transparent; border-radius: 10px 10px 0 0; }
+.sew-out { font-size: 1.12rem; line-height: 1.85; }
+.sew-out b { font-weight: 700; color: var(--blue); font-variant-numeric: lining-nums; }
+.sew-fine, .sew small { font-size: .92rem; line-height: 1.7; color: var(--soft); }
+.sew-task { font-weight: 700; }
+.sew-ck { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; font-weight: 600; }
+.sew-ck input { flex: none; width: 24px; height: 24px; accent-color: var(--blue); }
+
+/* 滑桿 */
+.sew-sl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: baseline; }
+.sew-sl__t { font-weight: 600; }
+.sew-sl__v { font-family: var(--font-display); font-weight: 600; font-size: 1.4rem; color: var(--blue); font-variant-numeric: lining-nums; }
+.sew-sl input { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; }
+.sew-sl input::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--blue) var(--p, 0%), var(--sky) var(--p, 0%)); }
+.sew-sl input::-moz-range-track { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--blue) var(--p, 0%), var(--sky) var(--p, 0%)); }
+.sew-sl input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -10px; border: 4px solid #fff; border-radius: 50%; background: var(--blue); box-shadow: 0 2px 10px rgba(18, 27, 54, .4); }
+.sew-sl input::-moz-range-thumb { width: 24px; height: 24px; border: 4px solid #fff; border-radius: 50%; background: var(--blue); box-shadow: 0 2px 10px rgba(18, 27, 54, .4); }
+
+/* 圖表共用 */
+.sew svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-sans); }
+.sew-grid { stroke: var(--edge); stroke-width: 1; }
+.sew-tick { fill: var(--soft); font-size: 14px; }
+.sew-tag { fill: var(--ink); font-size: 18px; font-weight: 700; }
+.sew-line { fill: none; stroke: var(--blue); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.sew-dot { fill: var(--bad); stroke: #fff; stroke-width: 3; }
+.sew-drop { stroke: var(--bad); stroke-width: 2; stroke-dasharray: 3 6; stroke-linecap: round; }
+
+/* 最後一個名額 */
+.sew-last { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(16px, 3vw, 34px); align-items: stretch; }
+.sew-sheet { padding: 20px 24px 22px; background: #fffdf4; border: 2px solid var(--ink); border-radius: 6px; box-shadow: 7px 7px 0 var(--sky); transition: box-shadow .3s; }
+.sew-sheet.is-over { box-shadow: 7px 7px 0 #f6cabd; }
+.sew-sheet__h { padding-bottom: 8px; border-bottom: 2px solid var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; }
+.sew-sheet__n { margin-top: 10px !important; }
+.sew-sheet__n b { font-family: var(--font-display); font-size: 2.3rem; line-height: 1.2; color: var(--blue); font-variant-numeric: lining-nums; }
+.sew-sheet ol { counter-reset: n; margin-top: 6px !important; }
+.sew-sheet li { counter-increment: n; min-height: 44px; display: flex; align-items: center; border-bottom: 1px dashed var(--edge); font-weight: 700; font-size: 1.16rem; }
+.sew-sheet li::before { content: counter(n) "."; width: 1.6em; font-weight: 400; color: var(--soft); }
+.sew .is-0 { --who: #264b9d; --whob: #e2eafb; } .sew .is-1 { --who: #b8432a; --whob: #fbe6e0; } .sew .is-2 { --who: #1c7a55; --whob: #def1e8; }
+.sew-sheet li[class] { color: var(--who); }
+.sew-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sew-p { display: flex; flex-direction: column; gap: 10px; padding: 18px; background: var(--whob); border-radius: 14px; }
+.sew-p > b { font-size: 1.2rem; color: var(--who); }
+.sew-say { position: relative; min-height: 48px; padding: 10px 14px !important; background: #fff; border-radius: 10px; line-height: 1.5; font-weight: 600; }
+.sew-say::before { content: ""; position: absolute; left: 18px; top: -7px; border: 8px solid transparent; border-top: 0; border-bottom-color: #fff; }
+.sew-p .sew-b { border-color: var(--who); background: var(--who); }
+.sew-p .sew-b:hover { background: var(--ink); border-color: var(--ink); }
+.sew-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; min-height: 76px; }
+.sew-track li { padding: 8px 12px; background: var(--whob); border-top: 4px solid var(--who); border-radius: 0 0 8px 8px; font-size: .98rem; line-height: 1.5; animation: sew-in .35s ease-out; }
+.sew-track li b { display: block; color: var(--who); }
+.sew-free { display: grid; gap: 18px; padding-top: 18px; border-top: 1px solid var(--edge); }
+.sew-gotbox p { font-size: .98rem; color: var(--soft); }
+.sew-got { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 8px !important; }
+.sew-got li { display: grid; justify-items: center; gap: 4px; padding: 10px 4px 8px; border: 2px dashed var(--edge); border-radius: 10px; }
+.sew-got li > span { display: flex; gap: 4px; height: 14px; opacity: .35; }
+.sew-got li i { width: 13px; height: 13px; border-radius: 50%; background: var(--who); }
+.sew-got .is-bad, .sew-got .is-ok { border-style: solid; } .sew-got .is-bad > span, .sew-got .is-ok > span { opacity: 1; }
+.sew-got .is-bad { border-color: var(--bad); } .sew-got .is-ok { border-color: var(--ok); }
+.sew-got .is-bad small { color: var(--bad); font-weight: 700; } .sew-got .is-ok small { color: var(--ok); font-weight: 700; }
+
+/* 排隊 */
+.sew-queue { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 7px; min-height: 104px; padding: 14px 16px; background: var(--mist); border-radius: 12px; }
+.sew-shop { align-self: center; margin-right: 8px; padding: 10px 14px; background: var(--ink); color: #fff; border-radius: 8px; font-weight: 700; line-height: 1.2; }
+.sew-queue i { width: 20px; height: 32px; background: radial-gradient(circle at 50% 7px, var(--blue) 6.5px, transparent 7px), linear-gradient(var(--blue), var(--blue)) 50% 100% / 20px 16px no-repeat; border-radius: 0 0 5px 5px; }
+.sew-queue i:nth-of-type(n+11) { --blue: #c8452b; }
+.sew-queue small { align-self: center; margin-left: 8px; }
+
+/* 下一個字 */
+.sew-chat { justify-self: start; width: fit-content; max-width: 100%; padding: 14px 22px !important; background: var(--sky); border-radius: 18px 18px 18px 4px; font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; }
+.sew-chat b { color: var(--blue); }
+.sew .is-w0 { --w0: #264b9d; } .sew .is-w1 { --w0: #b8432a; } .sew .is-w2 { --w0: #1c7a55; } .sew .is-w3 { --w0: #6d4394; } .sew .is-w4 { --w0: #7b5b12; }
+.sew-bars { display: grid; gap: 10px; }
+.sew-bars > div { display: grid; grid-template-columns: 8.2em minmax(0, 1fr) 4.4em; gap: 12px; align-items: center; }
+.sew-bars span { font-weight: 700; } .sew-bars span small { margin-left: .5em; font-weight: 400; }
+.sew-bars i { display: block; height: 26px; border-radius: 6px; background: linear-gradient(90deg, var(--w0) var(--w), var(--mist) var(--w)); transition: background .2s; }
+.sew-bars b { font-family: var(--font-display); font-variant-numeric: lining-nums; }
+.sew-draws { display: grid; gap: 16px; }
+.sew-draws ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 !important; }
+.sew-draws li { padding: 5px 12px; border-radius: 8px; background: var(--w0); color: #fff; font-weight: 700; animation: sew-in .3s ease-out; }
+.sew-draws > div + div { opacity: .72; }
+
+/* 0.1 ＋ 0.2 */
+.sew-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.4rem, 3vw, 2.1rem); }
+.sew input[type="text"], .sew input[type="number"] { width: 4.6em; min-height: 56px; padding: .2em .5em; border: 2px solid var(--blue); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; text-align: center; }
+.sew-row input[type="number"] { width: 7.4em; min-height: 48px; font-weight: 700; }
+.sew-sum b { color: var(--bad); overflow-wrap: anywhere; font-variant-numeric: lining-nums; }
+.sew-store { display: grid; gap: 12px; }
+.sew-store > div { padding: 14px 18px; background: var(--mist); border-radius: 12px; }
+.sew-store dt { font-weight: 700; }
+.sew-store dd { display: grid; }
+.sew-store code { padding: 0; background: none; color: var(--ink); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 1.02rem; overflow-wrap: anywhere; }
+.sew .is-ok { color: var(--ok); } .sew .is-bad { color: var(--bad); }
+.sew-store .is-ok, .sew-store .is-bad { font-weight: 700; }
+.sew-axis { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.sew-hit { fill: var(--bad); stroke: #fff; stroke-width: 3; }
+.sew-mark line { stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; } .sew-mark text { font-size: 17px; font-weight: 700; }
+.sew-mark.is-mind line { stroke: var(--ok); } .sew-mark.is-mind text, .sew-mark.is-mind circle { fill: var(--ok); }
+.sew-mark.is-true line { stroke: var(--blue); } .sew-mark.is-true text, .sew-mark.is-true circle { fill: var(--blue); }
+
+/* 準時 */
+.sew-seats { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 7px; }
+.sew-seats i { height: 24px; border-radius: 7px 7px 3px 3px; background: #8fb0ea; border-bottom: 4px solid var(--blue); }
+.sew-seats .is-late { background: #f3a08c; border-color: var(--bad); animation: sew-pop .4s ease-out; }
+.sew-trips { display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 5px; max-width: 500px; }
+.sew-trips i { aspect-ratio: 1; border-radius: 50%; background: var(--ok); }
+.sew-trips .is-late { background: var(--bad); }
+
+/* 一千次 */
+.sew-k { display: grid; grid-template-columns: repeat(40, minmax(0, 1fr)); gap: clamp(2px, .35vw, 5px); }
+.sew-k i { aspect-ratio: 1; border-radius: 50%; background: #c9d7f3; }
+.sew-k .is-late { background: var(--bad); transform: scale(1.35); }
+
+/* 時鐘 */
+.sew-lane { stroke: var(--edge); stroke-width: 3; }
+.sew-node circle { fill: var(--blue); } .sew-node.is-send circle { fill: #6d4394; } .sew-node.is-take circle { fill: var(--bad); }
+.sew-node text { fill: #fff; font-size: 17px; font-weight: 700; }
+.sew-msg line, .sew-msg path { fill: none; stroke: #6d4394; stroke-width: 3; stroke-linecap: round; }
+.sew-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.sew-trio > div { display: grid; gap: 8px; align-content: start; }
+.sew-trio > div > b { text-align: center; font-size: 1.12rem; }
+.sew-trio.is-busy .sew-b { visibility: hidden; }
+
+/* 投票 */
+.sew-vote > * + * { margin-top: 18px; }
+.sew-ms { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 12px; }
+.sew-m { display: grid; place-items: center; gap: 2px; min-height: 104px; padding: 12px 6px; border: 3px solid var(--edge); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; text-align: center; }
+button.sew-m { cursor: pointer; transition: transform .15s; } button.sew-m:hover { transform: translateY(-3px); }
+.sew-m b { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.2; } .sew-m small { font-weight: 700; color: inherit; }
+.sew-m.is-live, .sew-m.is-a { border-color: var(--blue); background: var(--sky); color: var(--blue); }
+.sew-m.is-dead { border-style: dashed; color: var(--soft); background: var(--mist); }
+.sew-m.is-b { border-color: var(--bad); background: #fbe6e0; color: #a5371f; }
+.sew-m.is-liar { border-color: #6d4394; background: linear-gradient(100deg, var(--sky) 50%, #fbe6e0 50%); color: #56307a; }
+.sew-need { display: grid; grid-template-columns: 3.6em minmax(0, 1fr) 3.4em; gap: 14px; align-items: center; padding-top: 24px; font-weight: 700; }
+.sew-need > div { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 5px; }
+.sew-need i { height: 28px; border-radius: 6px; background: var(--mist); border: 1px solid var(--edge); }
+.sew-need.is-a i.is-on { background: var(--blue); border-color: var(--blue); } .sew-need.is-b i.is-on { background: var(--bad); border-color: var(--bad); }
+.sew-need em { position: absolute; top: -26px; bottom: -6px; left: var(--at); padding-right: 8px; border-right: 3px solid var(--ink); transform: translateX(-100%); font-style: normal; font-size: .88rem; line-height: 1.3; white-space: nowrap; pointer-events: none; }
+.sew-need.is-pass > b { color: var(--ok); }
+
+/* 籠子 */
+.sew-cagebox { fill: var(--mist); stroke: var(--ink); stroke-width: 6; }
+.sew-bar { stroke: var(--ink); stroke-width: 5; opacity: .82; } .sew-base { stroke: var(--ink); stroke-width: 12; stroke-linecap: round; }
+.sew-cat path { fill: #f0a95c; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; } .sew-dog path { fill: #c9a27c; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; } .sew-dog path.is-ear { fill: #8a6242; }
+.sew-cat path.is-ink, .sew-dog path.is-ink { fill: none; stroke-width: 3; stroke-linecap: round; }
+.sew-sign rect { fill: #fffdf4; stroke: var(--ink); stroke-width: 4; } .sew-sign text { fill: var(--ink); font-size: 24px; font-weight: 700; }
+.sew-sign.is-new rect { fill: #dff3e8; stroke: var(--ok); } .sew-sign.is-new text { fill: var(--ok); }
+.sew-move { fill: none; stroke: var(--blue); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.sew-stop line { stroke: var(--bad); stroke-width: 8; stroke-dasharray: 18 12; } .sew-stop text { fill: var(--bad); font-size: 20px; font-weight: 700; } .sew-stop .is-bolt { fill: var(--bad); stroke: #fff; stroke-width: 3; stroke-linejoin: round; }
+.sew-fineok { fill: var(--ok); font-size: 20px; font-weight: 700; }
+.sew .is-dim { opacity: .3; }
+.sew-gate { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; counter-reset: g; }
+.sew-gate li { counter-increment: g; display: grid; gap: 2px; padding: 12px 18px; background: var(--mist); border-left: 6px solid var(--edge); border-radius: 4px 12px 12px 4px; color: var(--ink); }
+.sew-gate li span::before { content: "第 " counter(g) " 步　"; color: var(--soft); }
+.sew-gate .is-ok { border-color: var(--ok); } .sew-gate .is-ok b { color: var(--ok); } .sew-gate .is-bad { border-color: var(--bad); } .sew-gate .is-bad b { color: var(--bad); }
+.sew-code { font-size: .96rem; color: var(--soft); overflow-wrap: anywhere; }
+
+@keyframes sew-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes sew-pop { from { transform: scale(.4); } }
+
+@media (max-width: 960px) { .sew-pair { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .sew { border-radius: 14px; }
+  .sew-last { grid-template-columns: minmax(0, 1fr); }
+  .sew-duo { gap: 10px; } .sew-p { padding: 14px; }
+  .sew-track { grid-template-columns: 1fr 1fr; min-height: 160px; align-content: start; }
+  .sew-got { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sew-tick { font-size: 23px; } .sew-tag { font-size: 25px; } .sew-mark text, .sew-stop text, .sew-fineok { font-size: 25px; } .sew-lanes text { font-size: 24px; }
+  .sew-bars > div { grid-template-columns: 6.2em minmax(0, 1fr) 4.6em; gap: 8px; }
+  .sew-bars span small { display: block; margin: 0; line-height: 1.3; }
+  .sew-gate { grid-template-columns: minmax(0, 1fr); }
+  .sew-seats { grid-template-columns: repeat(10, minmax(0, 1fr)); max-width: 300px; margin-inline: auto; }
+  .sew-ms { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .sew-m { min-height: 84px; padding: 8px 2px; } .sew-m b { font-size: 1.3rem; } .sew-m small { font-size: .8rem; }
+  .sew-need { grid-template-columns: 2.9em minmax(0, 1fr) 2.6em; gap: 8px; }
+  .sew-trio { gap: 8px; } .sew-trio .sew-b { padding: .5em .3em; font-size: .96rem; }
+  .sew-seg.is-tabs .sew-b { padding-inline: .4em; }
+}
+@media (prefers-reduced-motion: reduce) { .sew *, .sew *::before { animation: none !important; transition: none !important; } }

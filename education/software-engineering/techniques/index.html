@@ -1,0 +1,53 @@
+---
+layout: default
+title: 做法
+seo_title: 軟體工程的重要做法：每一個都先用生活裡的東西打比方
+description: 冪等像電梯按鈕，容器像便當盒。每個做法先打比方，再講在解決什麼、怎麼做、什麼時候用，附原始出處。
+permalink: /education/software-engineering/techniques/
+og_image: /assets/img/se-library/og/techniques.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: 軟體工程的重要做法：電梯按鈕、便當盒、開關等六張真實照片
+nav_active: education
+breadcrumbs:
+  - {name: 主頁, url: /}
+  - {name: 教育訓練, url: /education/}
+  - {name: 軟體工程學習分享, url: /education/software-engineering/}
+  - {name: 做法, url: /education/software-engineering/techniques/}
+quiz:
+  - {id: idempotency, q: 按一下和連按十下，電梯會多來幾台嗎？}
+  - {id: containers-iac, q: 便當帶到別的地方打開，裡面的菜會變嗎？}
+  - {id: harness-eng, q: 旁邊升起護欄，球打歪了會怎樣？}
+---
+{% assign L = site.data.se_library.index.techniques %}
+{% include se-lib/index-assets.html list=L %}
+<main id="main" class="education-page sel sel--tech sei">
+  <header class="sei-hero">
+    <div class="sel-wrap">
+      {% include se-lib/crumb.html %}
+      <h1><span class="kt">看照片，</span><span class="kt">猜做法</span></h1>
+      <p class="sei-lead">工程師的行話聽起來很遠，其實多半有一件你每天都見到的東西可以比。{{ L | size }} 個做法，每一個都先打比方，再講它在解決什麼、怎麼做、什麼時候用。</p>
+      <ul class="sei-quiz">{% for q in page.quiz %}{% assign r = L | where: "id", q.id | first %}{% if r %}
+        <li>{% if r.img %}<img src="{{ r.img.s | relative_url }}" width="{{ r.img.sw }}" height="{{ r.img.sh }}" alt="{{ r.img.alt | escape }}" decoding="async">{% endif %}<details><summary>{{ q.q }}</summary><p><small>工程師把這件事叫做</small><b>{{ r.t }}</b>{{ r.like }}<a href="{{ r.u | relative_url }}">看怎麼做 →</a></p></details></li>{% endif %}{% endfor %}</ul>
+      {% assign gs = L | map: "g" | uniq %}
+      <ol class="sei-axis" aria-label="一件工作，從頭到尾五格">{% for c in site.data.se_timeline.axis.cells %}{% assign P = L | where: "g", gs[forloop.index0] %}<li><a href="#g{{ c.n }}"><i>{{ c.n }}</i><b>{{ c.name | remove: "｜" }}</b><small>{{ P | size }} 個做法</small></a></li>{% endfor %}</ol>
+    </div>
+  </header>
+  {% include se-lib/nav.html now="techniques" %}
+  <div class="sel-wrap sei-body" data-list>
+    <div class="sel-tools" hidden>
+      <label class="sei-find"><span class="visually-hidden">搜尋做法</span><i class="bi bi-search" aria-hidden="true"></i><input type="search" placeholder="找做法，或打 測試、上線、AI" autocomplete="off"></label>
+      <p data-count data-unit="個" aria-live="polite"></p>
+    </div>
+    {% for g in gs %}{% assign P = L | where: "g", g %}{% assign cell = P[0].cell %}
+    <section class="sei-grp" data-group aria-labelledby="g{{ forloop.index }}">
+      <h2 id="g{{ forloop.index }}">{{ g }}{% if cell %}<small>五格裡的第 {{ cell }} 格</small>{% endif %}</h2>
+      <ul class="sei-te">{% for r in P %}
+        <li data-g="{{ g }}" data-s="{{ r.t | escape }} {{ r.en | escape }} {{ r.as | escape }} {{ r.l | escape }} {{ r.like | escape }}"><a href="{{ r.u | relative_url }}">{% if r.img %}<img src="{{ r.img.s | relative_url }}" width="{{ r.img.sw }}" height="{{ r.img.sh }}" alt="{{ r.img.alt | escape }}" loading="lazy" decoding="async">{% endif %}<em>像{{ r.as }}</em><b>{{ r.t | escape }}</b><i>{{ r.l | escape }}</i></a></li>
+      {% endfor %}</ul>
+    </section>
+    {% endfor %}
+  </div>
+  {% include se-lib/more.html now="techniques" note="照片是拿來打比方的真實照片，不是文中的系統。作者與授權寫在每個做法的頁面。" %}
+</main>
+<script src="{{ '/assets/js/se-library.js' | relative_url }}?v=20261223-1" defer></script>

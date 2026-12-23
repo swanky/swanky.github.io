@@ -19,6 +19,7 @@ default.html  →  head.html + header.html + {{ content }} + footer.html + scrip
 - **`_posts/`** — Two types:
   - Photo gallery posts (`.html`): front matter includes `model_name`, `model_social`, `flickr_album`, `photo_count`, `cover_image`.
   - Article posts (`.md`): front matter includes `layout: article`, `categories`, `cover_image`, `hero_image`, `source_url` (LinkedIn, `www.` subdomain), `source_url_x` (X), `description`, `keywords`. Use `categories: [technical]` for 技術顧問 articles, `categories: [claude-code]` for AI學習分享 articles. `article.html` renders single- or dual-source「本文同步發佈於…」links from whichever `source_url*` fields exist.
+- **`_se_library/`** — 軟體工程學習分享的單則頁（事故、人物、做法、書、文章、互動題，共 233 頁）。和 `_data/se_library/*.json` 一起由 `tools/se-library/import.py` 產生，**不要手改**：網站版的改字、補出處、台灣中文版書名、補充名詞寫在 `tools/se-library/overrides.json`，照片與圖說寫在 `tools/se-library/photos_src.json`（先跑 `photos.py` 再跑 `import.py`）。版型 `_layouts/se-item.html`＋`_includes/se-lib/`；相關條目、上一則／下一則在匯入時就算好，版型不掃整個 collection。檢查在 `tests/se-library.test.mjs`、`tests/se-play.test.mjs`。
 - **Subdirectory pages** — nested HTML pages organised by section (see Site Structure below). (There is no `_articles/` collection — articles are regular posts with `layout: article`.)
 
 ## Site Structure
@@ -29,6 +30,7 @@ default.html  →  head.html + header.html + {{ content }} + footer.html + scrip
 技術顧問      /technical/    → articles/ ai-agent-consulting/ (AI Agent 導入顧問 offer page, homepage-funnel CTA target) web3-consulting/ ai-visual-production/ agentic-engineering/ (Agentic 系列策展頁) rwa/
 教育訓練      /education/    → agentic-engineering/ (AI 企業培訓正式商品頁，含 #ai-research 應用情境模組) ai/ (免費 AI 學習入口) → learn/ai-basics/ (AI 入門自學教材：總覽＋history/ llm/ prompt/ mcp/ skill/ agent/ 六幕)
                              modeling/ crypto/ (enterprise soochow trading defi nft web3-essentials/)
+                             software-engineering/ (軟體工程學習分享：時間軸入口＋九區總覽 events people techniques books play ai-views industry generations glossary、單則頁、五張圖解、learn/from-zero/ 六幕)
                              claude-code/ → 轉址 agentic-engineering/（ADR 0003）；ai-crypto-research/ → 轉址 agentic-engineering/#ai-research（ADR 0005）
 洽詢          /contact/      ← 全站單一洽詢表單；?service=<topic>&from=<page> 預選主題並帶 GA4 來源（option value 是 GA4 連續性鍵，改名只改顯示文字）
 人類圖        /human-design/ ← client-side tool (see Human Design Generator below)

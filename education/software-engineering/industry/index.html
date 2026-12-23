@@ -1,0 +1,68 @@
+---
+layout: default
+title: 業界怎麼做
+seo_title: 技術雷達怎麼讀、怎麼做一張自己的，還有值得翻的工程手冊
+description: 技術雷達怎麼讀、怎麼開一場自己的雷達會議，加上公開的工程手冊、年度調查和安全底線，每份都寫適合什麼時候翻。
+permalink: /education/software-engineering/industry/
+og_image: /assets/img/se-library/og/industry.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: 飛機上的雷達螢幕
+nav_active: education
+breadcrumbs:
+  - {name: 主頁, url: /}
+  - {name: 教育訓練, url: /education/}
+  - {name: 軟體工程學習分享, url: /education/software-engineering/}
+  - {name: 業界怎麼做, url: /education/software-engineering/industry/}
+---
+{% assign D = site.data.se_library.industry %}{% assign R = D.radar %}
+{% include se-lib/index-assets.html %}
+<main id="main" class="education-page sel sel--art sei">
+  {% assign ph = site.data.se_library.doors.door-industry %}
+  <header class="sei-hero">
+    <div class="sel-wrap sei-hero__grid">
+      <div>
+      {% include se-lib/crumb.html %}
+      <h1><span class="kt">別家公司怎麼做，</span><span class="kt">很多都公開了</span></h1>
+      <p class="sei-lead">有一家顧問公司，每半年把各地專案學到的事收成一張圖；有公司把整本員工手冊放上網。這裡挑出值得翻的，寫清楚那是誰的經驗、適合什麼時候看。</p>
+      <p class="sei-jump"><a href="#radar">技術雷達怎麼讀</a><a href="#own">做一張自己的</a><a href="#firms">把經驗公開的公司</a>{% for g in D.groups %}<a href="#{{ g.id }}">{{ g.title }}</a>{% endfor %}</p>
+      </div>
+      <figure class="sei-hero__ph"><img src="{{ ph.l | relative_url }}" srcset="{{ ph.s | relative_url }} {{ ph.sw }}w, {{ ph.l | relative_url }} {{ ph.lw }}w" sizes="(max-width: 860px) 92vw, 470px" width="{{ ph.lw }}" height="{{ ph.lh }}" alt="{{ ph.alt | escape }}" fetchpriority="high" decoding="async"><figcaption>{{ ph.cap }}<small>照片：<a href="{{ ph.page }}" target="_blank" rel="noopener">{{ ph.by }}</a>，{{ ph.lic }}</small></figcaption></figure>
+    </div>
+  </header>
+  {% include se-lib/nav.html now="industry" %}
+  <div class="sel-wrap sei-body">
+    <section class="sei-grp" id="radar" aria-labelledby="radar-h">
+      <h2 id="radar-h">技術雷達怎麼讀<small>Thoughtworks，{{ R.vol }}</small></h2>
+      <div class="sei-radar__row"><div><p class="sei-long">技術雷達是一張圖：把工具、做法和程式語言，照「現在該不該用」排進四圈。飛機上的雷達告訴你前面有什麼，這張圖告訴你接下來要注意什麼。</p>
+      <dl class="sei-facts">{% for f in R.facts %}<div><dt>{{ f.k }}</dt><dd>{{ f.v }}</dd></div>{% endfor %}</dl></div>
+      {% include se-lib/radar.html %}</div>
+      <ol class="sei-rings">{% for r in R.rings %}<li><b>{{ r.zh }}</b><i lang="en">{{ r.en }}</i><p>{{ r.d }}</p><span><small>你可以</small>{{ r.act }}</span></li>{% endfor %}</ol>
+      <ol class="sei-how">{% for h in R.how %}<li><b>{{ h.h }}</b><p>{{ h.p }}</p></li>{% endfor %}</ol>
+    </section>
+    <section class="sei-grp" aria-labelledby="picks-h">
+      <h2 id="picks-h">{{ R.picks_title }}</h2>
+      {% assign n = 0 %}{% for ring in R.rings %}{% assign K = R.picks | where: "ring", ring.zh %}{% if K.size > 0 %}
+      <div class="sei-picks"><h3>{{ ring.zh }}</h3><ul>{% for p in K %}{% assign n = n | plus: 1 %}<li><i>{{ n }}</i><b>{{ p.t }}</b><p>{{ p.d }}</p></li>{% endfor %}</ul></div>{% endif %}{% endfor %}
+    </section>
+    <section class="sei-grp" id="own" aria-labelledby="own-h">
+      <h2 id="own-h">花一個下午，做一張自己的</h2>
+      <ol class="sei-steps">{% for o in R.own %}<li><b>{{ o.h }}</b><p>{{ o.p }}</p></li>{% endfor %}</ol>
+      <p class="sel-note">{{ R.own_note }}</p>
+      <ul class="sei-links">{% for t in R.own_tools %}<li><a href="{{ t.u }}" target="_blank" rel="noopener">{{ t.t }}</a></li>{% endfor %}{% for t in R.src %}<li><a href="{{ t.u }}" target="_blank" rel="noopener">Thoughtworks：{{ t.t }}</a></li>{% endfor %}</ul>
+    </section>
+    <section class="sei-grp" id="firms" aria-labelledby="firms-h">
+      <h2 id="firms-h">把經驗公開的公司</h2>
+      <p class="sei-grp__lead">{{ D.firms_intro }}</p>
+      <ul class="sei-firms">{% for f in D.firms %}<li><header><h3>{{ f.name }}</h3><small>{{ f.where }}</small></header><div><p class="sei-firms__line">{{ f.line }}</p><p>{{ f.p }}</p><p class="sei-firms__take"><b>帶得走的</b>{{ f.take }}</p><small>公開的東西：{{ f.pub }}。{% for s in f.src %}<a href="{{ s.u }}" target="_blank" rel="noopener">{{ s.t }}</a>{% unless forloop.last %}、{% endunless %}{% endfor %}</small></div></li>{% endfor %}</ul>
+    </section>
+    {% for g in D.groups %}
+    <section class="sei-grp" id="{{ g.id }}" aria-labelledby="{{ g.id }}-h">
+      <h2 id="{{ g.id }}-h">{{ g.title }}</h2>
+      <p class="sei-grp__lead">{{ g.lead }}</p>
+      <ul class="sei-res">{% for i in g.items %}<li><a href="{{ i.u }}" target="_blank" rel="noopener"><b>{{ i.n }}</b><i>{{ i.d }}</i><small>適合：{{ i.best }}</small></a></li>{% endfor %}</ul>
+    </section>
+    {% endfor %}
+  </div>
+  {% include se-lib/more.html now="industry" note="這一頁只用自己的話摘要並附連結，四圈的圖是本站重畫的，沒有轉載任何一張雷達圖。查閱日 2026 年 12 月 23 日，各家內容會更新，以原網站為準。" %}
+</main>

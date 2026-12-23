@@ -1,0 +1,13 @@
+{%- comment -%} 年份旁邊的真實故事。st＝_data/se_entry.yml 的 stories 一筆，all＝所有條目，lead＝主要那一則 {%- endcomment -%}
+{%- assign st = include.st -%}{%- assign r = include.lead -%}{%- assign kd = r.key | split: "-" | first -%}
+{%- assign fig = r.img.l | default: r.img.s -%}
+<aside class="tl-true is-{{ kd }}{% if r.img.lh > r.img.lw %} is-tall{% endif %}" aria-label="{{ st.k | escape }}">
+  <figure class="tl-true__fig"><a class="tl-true__pic" href="{{ r.u | relative_url }}" tabindex="-1"{% unless r.img %} aria-hidden="true"{% endunless %}>{% if r.img %}<img src="{{ fig | relative_url }}" alt="{{ r.img.alt | escape }}" width="{{ r.img.lw | default: r.img.sw }}" height="{{ r.img.lh | default: r.img.sh }}" loading="lazy" decoding="async"{% assign op = r.img.lp | default: r.img.pos %}{% if op %} style="object-position:{{ op }}"{% endif %}>{% elsif r.w %}{% include se-lib/play-art.html w=r.w %}{% endif %}</a>{% if r.img %}{% if kd == "person" %}{% assign fcap = r.img.alt %}{% else %}{% assign fcap = r.img.cap %}{% endif %}{% if fcap %}<figcaption>{{ fcap | escape }}</figcaption>{% endif %}{% endif %}</figure>
+  <div class="tl-true__txt">
+    <p class="tl-true__k">{{ st.k }}</p>
+    <h4><a href="{{ r.u | relative_url }}">{{ r.t }}</a></h4>
+    {% if r.fact %}<p class="tl-true__n"><b>{{ r.fact.n }}</b><span>{{ r.fact.t }}</span></p>{% endif %}
+    <p>{{ st.p }}</p>
+    <ul>{% for m in st.more %}{% assign x = include.all | where: "key", m | first %}{% if x %}{% assign xk = m | split: "-" | first %}<li><a href="{{ x.u | relative_url }}">{% assign xw = nil %}{% assign xkk = "" %}{% if xk == "play" %}{% assign xw = x.w %}{% elsif xk == "book" %}{% assign xkk = "書" %}{% elsif xk == "art" %}{% assign xkk = "文章" %}{% endif %}{% include se-lib/thumb.html i=x.img t=x.t k=xkk m=x.m w=xw %}<span><small>{% case xk %}{% when "event" %}事故與故事{% when "person" %}人物{% when "tech" %}做法{% when "book" %}書{% when "art" %}文章{% else %}動手玩{% endcase %}</small><b>{{ x.t }}</b><i>{{ x.l }}</i></span></a></li>{% endif %}{% endfor %}</ul>
+  </div>
+</aside>

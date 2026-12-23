@@ -1,0 +1,51 @@
+---
+layout: default
+title: 事故與故事
+seo_title: 軟體史上真實的事故與故事：從 1947 年的飛蛾到 AI 刪掉資料庫
+description: 從 1947 年繼電器裡的飛蛾，到 2025 年的雲端大當機。每件都附照片、發生原因、留下的教訓和原始出處。
+permalink: /education/software-engineering/events/
+og_image: /assets/img/se-library/og/events.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: 軟體工程的事故與故事：飛蛾、阿波羅、火箭等六張真實照片
+nav_active: education
+breadcrumbs:
+  - {name: 主頁, url: /}
+  - {name: 教育訓練, url: /education/}
+  - {name: 軟體工程學習分享, url: /education/software-engineering/}
+  - {name: 事故與故事, url: /education/software-engineering/events/}
+---
+{% assign L = site.data.se_library.index.events %}{% assign first = L | first %}
+{% include se-lib/index-assets.html list=L %}
+<main id="main" class="education-page sel sel--event sei sei--dark">
+  <header class="sei-hero">
+    <div class="sel-wrap sei-hero__grid">
+      <div>
+        {% include se-lib/crumb.html %}
+        <h1><span class="kt">從一隻飛蛾</span><span class="kt">開始</span></h1>
+        <p class="sei-lead">一條漏抄的橫線，讓飛往金星的探測器升空不到五分鐘就被引爆。一個 11 行的小套件下架，好幾千個專案做不出成品。這裡有 {{ L | size }} 件真的發生過的事。</p>
+        <p class="sei-lead sei-lead--s">先看照片下面的大字，猜猜出了什麼事，再點進去。</p>
+      </div>
+      <figure class="sei-hero__fig"><a href="{{ first.u | relative_url }}"><img src="{{ first.img.l | relative_url }}" srcset="{{ first.img.s | relative_url }} {{ first.img.sw }}w, {{ first.img.l | relative_url }} {{ first.img.lw }}w" sizes="(max-width: 860px) 92vw, 560px" width="{{ first.img.lw }}" height="{{ first.img.lh }}" alt="{{ first.img.alt | escape }}" fetchpriority="high" decoding="async"></a><figcaption>1947 年 9 月 9 日的工作日誌。膠帶底下那隻飛蛾，真的卡在電腦裡。<a href="{{ first.u | relative_url }}">看這件事 →</a></figcaption></figure>
+    </div>
+  </header>
+  {% include se-lib/nav.html now="events" %}
+  <div class="sel-wrap sei-body" data-list>
+    <div class="sel-tools" hidden>
+      <div class="sei-chips" role="group" aria-label="只看某一類"><button type="button" data-f="" aria-pressed="true">全部</button>{% assign gs = L | map: "g" | uniq %}{% for g in gs %}<button type="button" data-f="{{ g }}" aria-pressed="false">{{ g }}</button>{% endfor %}</div>
+      <p data-count data-unit="件" aria-live="polite"></p>
+    </div>
+    {% assign dec = "" %}
+    {% for r in L %}{% assign d = r.y | slice: 0, 3 %}
+    {% if d != dec %}{% unless forloop.first %}</ol></section>{% endunless %}{% assign dec = d %}
+    <section class="sei-dec{% if forloop.first %} sei-dec--first{% endif %}" data-group aria-label="{{ d }}0 年代"><h2>{{ d }}0<small>年代</small></h2><ol class="sei-ev">{% endif %}
+      <li data-g="{{ r.g }}"{% if r.lead %} class="is-lead"{% endif %}><a href="{{ r.u | relative_url }}">
+        <span class="sei-ev__img">{% if r.img %}<img src="{{ r.img.s | relative_url }}" srcset="{{ r.img.s | relative_url }} {{ r.img.sw }}w{% unless r.img.fit %}, {{ r.img.l | relative_url }} {{ r.img.lw }}w{% endunless %}" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 44vw, 460px"{% if r.img.lp %} style="object-position:{{ r.img.lp }}"{% endif %} width="{{ r.img.sw }}" height="{{ r.img.sh }}" alt="{{ r.img.alt | escape }}" loading="lazy" decoding="async">{% endif %}</span>
+        <span class="sei-ev__n">{{ r.fact.n | escape }}</span>
+        <span class="sei-ev__f">{{ r.fact.t | escape }}</span>
+        <b>{{ r.t | escape }}</b><small>{{ r.y }}<i>{{ r.g }}</i></small></a></li>
+    {% endfor %}</ol></section>
+  </div>
+  {% include se-lib/more.html now="events" note="圖片大多是真實照片，少數是標誌、網頁畫面、流量圖或示意圖，作者、授權和內容寫在每一頁。有些照片拍的是相關的地點或物件，不是事發現場，圖說會註明。" %}
+</main>
+<script src="{{ '/assets/js/se-library.js' | relative_url }}?v=20261223-1" defer></script>

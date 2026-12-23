@@ -1,0 +1,13 @@
+{%- comment -%}
+  技術雷達的四圈。R＝_data/se_library/industry.json 的 radar。本站依四圈的定義重畫，點是「從這一期挑八項」那八項，不是 Thoughtworks 的原圖。
+  xy＝八個點的位置，順序和 R.picks 相同（採用四項、試用一項、警示三項）；換一批項目時要一起改。
+{%- endcomment -%}
+{%- assign xy = "-72,24|-32,68|32,68|72,24|-98,112|-244,136|176,218|252,118" | split: "|" -%}
+<figure class="sei-radar" data-dg>
+  <svg viewBox="0 0 640 336" role="img" aria-label="技術雷達的四圈，從中心往外是{% for r in R.rings %}{{ r.zh }}{% unless forloop.last %}、{% endunless %}{% endfor %}。越靠中心，越可以放心用。下面挑的八項裡，四項在採用、一項在試用、三項在警示。">
+    <path d="M6 326A314 314 0 0 1 634 326Z" class="is-r4"/><path d="M70 326A250 250 0 0 1 570 326Z" class="is-r3"/><path d="M134 326A186 186 0 0 1 506 326Z" class="is-r2"/><path d="M206 326A114 114 0 0 1 434 326Z" class="is-r1"/>
+    <g class="sei-radar__t">{% assign ys = "310,176,109,46" | split: "," %}{% for r in R.rings %}<text x="320" y="{{ ys[forloop.index0] }}">{{ r.zh }}</text>{% endfor %}</g>
+    <g class="sei-radar__n">{% for p in R.picks %}{% assign c = xy[forloop.index0] | split: "," %}{% assign cx = c[0] | plus: 320 %}{% assign cy = 326 | minus: c[1] %}<circle cx="{{ cx }}" cy="{{ cy }}" r="19"/><text x="{{ cx }}" y="{{ cy | plus: 9 }}">{{ forloop.index }}</text>{% endfor %}</g>
+  </svg>
+  <figcaption>越靠中心，越可以放心用。1 到 8 是下面挑的八項，看它們各落在哪一圈。</figcaption>
+</figure>

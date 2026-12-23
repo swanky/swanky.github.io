@@ -1,0 +1,5 @@
+{%- comment -%} 清單小圖：有照片用照片，互動題用小圖，其他用書名。m＝兩個字的縮寫（tools/se-library/import.py 的 mono），書單頁封面夠大才排全名 {%- endcomment -%}
+{%- if include.i -%}<img class="sel-th" src="{{ include.i.s | relative_url }}" width="{{ include.i.sw }}" height="{{ include.i.sh }}" alt="" loading="lazy" decoding="async"{% if include.i.pos %} style="object-position:{{ include.i.pos }}"{% endif %}>
+{%- elsif include.w -%}<span class="sel-th sel-th--play" aria-hidden="true">{% include se-lib/play-art.html w=include.w %}</span>
+{%- else -%}
+{%- assign thc = include.t | size | modulo: 6 -%}<span class="sel-th sel-th--txt is-c{{ thc }}{% if include.k == '書' %} is-book{% elsif include.k == '文章' %} is-art{% endif %}" aria-hidden="true">{% if include.m %}<b class="is-m" lang="en" style="--n:{{ include.m | size }}">{{ include.m | escape }}</b>{% else %}<b lang="en">{{ include.t | escape }}</b>{% endif %}</span>{%- endif -%}

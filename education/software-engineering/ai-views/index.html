@@ -1,0 +1,47 @@
+---
+layout: default
+title: 他們怎麼看 AI
+seo_title: 寫過語言和經典書的人，現在怎麼看 AI：Torvalds、Knuth、Beck 等人的說法
+description: Linus Torvalds、Donald Knuth、Kent Beck 等人各自拿 AI 做什麼、擔心什麼。每則標明時間、是本人寫的還是媒體報導，並附出處。
+permalink: /education/software-engineering/ai-views/
+og_image: /assets/img/se-library/og/ai-views.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: 十六位軟體工程人物的頭像排成一面牆
+nav_active: education
+breadcrumbs:
+  - {name: 主頁, url: /}
+  - {name: 教育訓練, url: /education/}
+  - {name: 軟體工程學習分享, url: /education/software-engineering/}
+  - {name: 他們怎麼看 AI, url: /education/software-engineering/ai-views/}
+---
+{% assign V = site.data.se_library.ai_views %}
+{% include se-lib/index-assets.html %}
+<main id="main" class="education-page sel sel--person sei">
+  <header class="sei-hero">
+    <div class="sel-wrap">
+      {% include se-lib/crumb.html %}
+      <h1><span class="kt">同一批人，</span><span class="kt">現在怎麼看 AI</span></h1>
+      <p class="sei-lead">{{ V.intro }}{{ V.lead }}</p>
+      <ol class="sei-spec">{% for g in V.groups %}
+        <li><a href="#v{{ forloop.index }}"><b>{{ g.t }}</b><span>{% for v in g.items %}{% if v.img %}<img src="{{ v.img.s | relative_url }}" width="{{ v.img.sw }}" height="{{ v.img.sh }}" alt="" decoding="async"{% if v.img.pos %} style="object-position:{{ v.img.pos }}"{% endif %}>{% else %}<i aria-hidden="true">{{ v.name | slice: 0 }}</i>{% endif %}{% endfor %}</span><small>{{ g.items | size }} 位</small></a></li>
+      {% endfor %}</ol>
+    </div>
+  </header>
+  {% include se-lib/nav.html now="ai-views" %}
+  <div class="sel-wrap sei-body">
+    {% for g in V.groups %}
+    <section class="sei-grp" id="v{{ forloop.index }}" aria-labelledby="vh{{ forloop.index }}">
+      <h2 id="vh{{ forloop.index }}">{{ g.t }}</h2>
+      <ul class="sei-vo">{% for v in g.items %}
+        <li>{% if v.img %}<img src="{{ v.img.s | relative_url }}" width="{{ v.img.sw }}" height="{{ v.img.sh }}" alt="{{ v.img.alt | escape }}" loading="lazy" decoding="async"{% if v.img.pos %} style="object-position:{{ v.img.pos }}"{% endif %}>{% else %}<span class="sei-pp__no" aria-hidden="true">{{ v.name | slice: 0 }}</span>{% endif %}
+          <div><h3>{% if v.u0 %}<a href="{{ v.u0 | relative_url }}">{{ v.name | escape }}</a>{% else %}{{ v.name | escape }}{% endif %}</h3><p>{{ v.say | escape }}</p>
+          <small>{{ v.when }}，{% if v.kind == "本人" %}本人的文章或談話{% else %}{{ v.kind }}{% endif %}：<a href="{{ v.u }}" target="_blank" rel="noopener">{{ v.t | escape }}</a>{% if v.u2 %}、<a href="{{ v.u2 }}" target="_blank" rel="noopener">{{ v.t2 | escape }}</a>{% endif %}</small></div></li>
+      {% endfor %}</ul>
+    </section>
+    {% endfor %}
+    <section class="sel-think sei-ask"><h2>換你想想</h2><p>{{ V.ask }}</p></section>
+    <p class="sel-note">{{ V.note }}</p>
+  </div>
+  {% include se-lib/more.html now="ai-views" %}
+</main>

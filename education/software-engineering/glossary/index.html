@@ -1,0 +1,43 @@
+---
+layout: default
+title: 名詞
+seo_title: 軟體工程名詞白話解釋：重構、快取、競態條件、幻覺是什麼
+description: 演算法、快取、競態條件、技術債、幻覺……每個詞用一兩句白話講清楚，再告訴你它出現在哪個故事裡。可以直接搜尋。
+permalink: /education/software-engineering/glossary/
+og_image: /assets/img/se-library/og/glossary.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: 圖書館的木製卡片目錄抽屜
+nav_active: education
+breadcrumbs:
+  - {name: 主頁, url: /}
+  - {name: 教育訓練, url: /education/}
+  - {name: 軟體工程學習分享, url: /education/software-engineering/}
+  - {name: 名詞, url: /education/software-engineering/glossary/}
+---
+{% assign L = site.data.se_library.glossary %}
+{% include se-lib/index-assets.html %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"DefinedTermSet","name":"軟體工程名詞白話解釋","url":"{{ page.url | absolute_url }}","inLanguage":"zh-TW","hasDefinedTerm":[{% for r in L %}{"@type":"DefinedTerm","name":{{ r.t | jsonify }},"description":{{ r.d | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+</script>
+<main id="main" class="education-page sel sel--tech sei" data-list>
+  <header class="sei-hero sei-hero--find">
+    <div class="sel-wrap">
+      {% include se-lib/crumb.html %}
+      <h1><span class="kt">看不懂的詞，</span><span class="kt">先查這裡</span></h1>
+      <p class="sei-lead">{{ L | size }} 個詞，每個用一兩句白話講清楚，再告訴你它出現在哪個故事裡。最常遇到的排在前面。</p>
+      <div class="sel-tools" hidden>
+        <label class="sei-find sei-find--big"><span class="visually-hidden">搜尋名詞</span><i class="bi bi-search" aria-hidden="true"></i><input type="search" placeholder="例如 快取、API、幻覺" autocomplete="off"></label>
+        <p data-count data-unit="個詞" aria-live="polite"></p>
+      </div>
+    </div>
+  </header>
+  {% include se-lib/nav.html now="glossary" %}
+  <div class="sel-wrap sei-body">
+    <dl class="sei-gl" data-short="60">{% for r in L %}
+      <div{% if forloop.index > 60 %} class="is-rest"{% endif %} data-g="詞" data-s="{{ r.t | escape }} {{ r.d | escape }}" id="t{{ forloop.index }}"><dt>{{ r.t | escape }}</dt><dd>{{ r.d | escape }}</dd>{% if r.at.size > 0 %}<dd class="sei-gl__at">{% for x in r.at %}<a href="{{ x.u | relative_url }}">{{ x.t | escape }}</a>{% endfor %}</dd>{% endif %}</div>
+    {% endfor %}</dl>
+  </div>
+  {% include se-lib/more.html now="glossary" %}
+</main>
+<script src="{{ '/assets/js/se-library.js' | relative_url }}?v=20261223-1" defer></script>

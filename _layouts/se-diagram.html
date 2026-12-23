@@ -36,6 +36,23 @@ layout: home
 .se-nav a { flex: 1 1 220px; padding: .9rem 1.1rem; border: 1px solid #e7e2d8; border-radius: 14px; background: #fff; text-decoration: none; color: #10253d; font-weight: 700; line-height: 1.6; min-height: 44px; }
 .se-nav a small { display: block; font-weight: 500; color: #6b6459; }
 .se-nav a:hover { border-color: #E5A300; }
+.se-next { max-width: 760px; margin: 2.8rem auto 0; }
+.se-next h2 { font-size: 1.15rem; margin: 0 0 .9rem; color: #10253d; font-weight: 800; }
+.se-next ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 1.1rem; margin: 0; padding: 0; list-style: none; }
+.se-diagram .se-next__a { display: grid; align-content: start; gap: .7rem; color: #10253d; font-weight: 400; text-decoration: none; }
+.se-next img, .se-next__no { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; }
+.se-next .se-next__no { display: flex; align-items: flex-end; padding: 14px; overflow: hidden; background: #10253d; color: #f5d58a; font-family: var(--font-display); font-weight: 600; font-size: 1.22rem; line-height: 1.35; }
+.se-next small, .se-next b, .se-next i { display: block; }
+.se-next small { font-size: .82rem; color: #6b6459; }
+.se-next b { margin: .1rem 0 .2rem; font-weight: 700; line-height: 1.5; }
+.se-next i { font-style: normal; font-size: .92rem; line-height: 1.7; color: #3b4654; }
+.se-diagram .se-next__a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 720px) {
+  .se-next ul { grid-template-columns: 1fr; gap: 1rem; }
+  .se-diagram .se-next__a { grid-template-columns: 104px minmax(0, 1fr); gap: .9rem; align-items: start; }
+  .se-next img, .se-next__no { aspect-ratio: 1; }
+  .se-next .se-next__no { padding: 9px; font-size: .86rem; }
+}
 .se-hero-illus { max-width: 720px; }
 .education-page .edu-hero.se-hero { min-height: 0; padding: 56px 0 48px; }
 .education-page .se-hero h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.25; }
@@ -137,6 +154,13 @@ layout: home
         <div class="se-box">
           <h2>出處</h2>
           <ul>{% for s in page.sources %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a>{% if s.by %}，{{ s.by }}{% endif %}{% if s.note %}<br><small>{{ s.note }}</small>{% endif %}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+        {% assign cur = published | where: "slug", page.se_slug | first %}
+        {% if cur.more %}{% assign lib = site.data.se_library.index %}{% assign all = lib.events | concat: lib.people | concat: lib.techniques | concat: lib.books | concat: lib.articles | concat: lib.play %}
+        <div class="se-next">
+          <h2>接著看</h2>
+          <ul>{% for m in cur.more %}{% assign x = all | where: "key", m | first %}{% if x %}{% assign xk = m | split: "-" | first %}{% capture xn %}{% case xk %}{% when "event" %}事故與故事{% when "person" %}人物{% when "tech" %}做法{% when "book" %}書{% when "art" %}文章{% else %}動手玩{% endcase %}{% endcapture %}<li><a class="se-next__a" href="{{ x.u | relative_url }}">{% if x.img %}<img src="{{ x.img.s | relative_url }}" width="{{ x.img.sw }}" height="{{ x.img.sh }}" alt="" loading="lazy" decoding="async"{% if x.img.pos %} style="object-position:{{ x.img.pos }}"{% endif %}>{% else %}<span class="se-next__no" aria-hidden="true">{{ x.t | escape }}</span>{% endif %}<span><small>{{ xn }}</small><b>{{ x.t | escape }}</b><i>{{ x.l | escape }}</i></span></a></li>{% endif %}{% endfor %}</ul>
         </div>
         {% endif %}
         <nav class="se-nav" aria-label="其他圖解">

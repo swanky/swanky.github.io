@@ -1,0 +1,212 @@
+---
+layout: default
+---
+{%- comment -%}
+軟體工程學習區的單則頁：事故、人物、做法、書、文章、動手玩共用一個版型。
+內容全部來自 _se_library/<區>/<代號>.md 的 front matter，由 tools/se-library/import.py 產生；欄位說明見該檔開頭。
+相關條目、上一則／下一則、這一頁用到的名詞都在匯入時算好，這裡不掃整個 collection。
+{%- endcomment -%}
+{%- assign k = page.kind -%}
+{%- assign base = "/education/software-engineering/" -%}
+{%- case k -%}
+  {%- when "event" -%}{%- assign sec = "事故與故事" -%}{%- assign secu = "events/" -%}
+  {%- when "person" -%}{%- assign sec = "人物" -%}{%- assign secu = "people/" -%}
+  {%- when "tech" -%}{%- assign sec = "做法" -%}{%- assign secu = "techniques/" -%}
+  {%- when "book" -%}{%- assign sec = "書" -%}{%- assign secu = "books/" -%}
+  {%- when "art" -%}{%- assign sec = "文章與論文" -%}{%- assign secu = "books/#articles" -%}
+  {%- else -%}{%- assign sec = "動手玩" -%}{%- assign secu = "play/" -%}
+{%- endcase -%}
+{%- assign ph = page.photo -%}
+{%- assign side = page.gl | default: page.glp | default: page.plays -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "主頁", "item": "{{ '/' | absolute_url }}"},
+    {"@type": "ListItem", "position": 2, "name": "教育訓練", "item": "{{ '/education/' | absolute_url }}"},
+    {"@type": "ListItem", "position": 3, "name": "軟體工程學習分享", "item": "{{ base | absolute_url }}"},
+    {"@type": "ListItem", "position": 4, "name": {{ sec | jsonify }}, "item": "{{ base | append: secu | absolute_url }}"},
+    {"@type": "ListItem", "position": 5, "name": {{ page.title | jsonify }}, "item": "{{ page.url | absolute_url }}"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "url": "{{ page.url | absolute_url }}",
+  "inLanguage": "zh-TW",
+  "isAccessibleForFree": true,
+  "dateModified": "{{ page.updated }}",
+  {% if ph.og %}"image": "{{ ph.og | absolute_url }}",{% endif %}
+  "isPartOf": {"@type": "CreativeWorkSeries", "name": "軟體工程學習分享", "url": "{{ base | absolute_url }}"},
+  "author": {"@type": "Person", "name": "史旺基", "url": "{{ '/' | absolute_url }}"}
+}
+</script>
+<link rel="stylesheet" href="{{ '/assets/css/se-library.css' | relative_url }}?v=20261223-1">
+{% if k == "play" %}<link rel="stylesheet" href="{{ '/assets/css/se-play.css' | relative_url }}?v=20261223-1">{% endif %}
+<main id="main" class="education-page sel sel--{{ k }}">
+<article>
+
+  <header class="sel-hero{% if k == 'play' %} sel-hero--play{% endif %}">
+    <div class="sel-wrap">
+      <nav class="sel-crumb" aria-label="所在位置"><a href="{{ base | relative_url }}">軟體工程學習分享</a><span aria-hidden="true">›</span><a href="{{ base | append: secu | relative_url }}">{{ sec }}</a></nav>
+      <div class="sel-hero__grid">
+        <div class="sel-hero__txt">
+          {% if k != "play" %}<p class="sel-meta"><b>{{ page.year | escape }}</b><span>{{ page.group | escape }}</span></p>{% endif %}
+          {%- assign tl = page.title | size -%}
+          <h1{% if tl > 30 %} class="is-long"{% elsif tl > 15 %} class="is-mid"{% endif %}>{% if page.kt %}{% assign kts = page.kt | split: "｜" %}{% for s in kts %}<span class="kt">{{ s | strip | escape }}</span>{% assign sl = s | slice: -1 %}{% if sl == " " %} {% endif %}{% endfor %}{% else %}{{ page.title | escape }}{% endif %}</h1>
+          {% if k == "tech" and page.en %}<p class="sel-en" lang="en">{{ page.en | escape }}</p>{% elsif page.orig %}<p class="sel-en" lang="en">{{ page.orig | escape }}</p>{% endif %}
+          {% if k == "book" or k == "art" %}<p class="sel-by">{{ page.by | escape }}</p>{% endif %}
+          {% if page.zh %}<p class="sel-zh"><b>台灣中文版</b>《{{ page.zh.t | escape }}》{% if page.zh.n %}，{{ page.zh.n }}{% endif %}{% if page.zh.p %}，{{ page.zh.p }}{% endif %}{% if page.zh.y %}，{{ page.zh.y }} 年{% endif %}{% if page.zh.x %}（{{ page.zh.x }}，可以找圖書館）{% endif %}。<a href="{{ page.zh.u }}" target="_blank" rel="noopener">看書目</a></p>{% endif %}
+          {% if k == "person" and page.tag %}<p class="sel-by">{{ page.tag | escape }}</p>{% endif %}
+          {% if page.line %}<p class="sel-line">{{ page.line | escape }}</p>{% endif %}
+          {% for p in page.hook %}<p class="sel-hook">{{ p | escape }}</p>{% endfor %}
+          {% if page.fact %}<p class="sel-fact"><b>{{ page.fact.n | escape }}</b><span>{{ page.fact.t | escape }}</span></p>{% endif %}
+          {% if page.free %}<p class="sel-act"><a class="sel-btn" href="{{ page.free.u }}" target="_blank" rel="noopener">{{ page.free.t | escape }}<i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></p>{% endif %}
+        </div>
+        {% if k == "play" %}
+        <div class="sel-hero__art" aria-hidden="true">{% include se-lib/play-art.html w=page.widget %}</div>
+        {% elsif ph %}
+        <figure class="sel-fig{% if ph.lw < 520 %} is-small{% endif %}{% if ph.lh > ph.lw %} is-tall{% endif %}" style="--w:{{ ph.lw }}">
+          <img src="{{ ph.l | relative_url }}" srcset="{{ ph.s | relative_url }} {{ ph.sw }}w, {{ ph.l | relative_url }} {{ ph.lw }}w" sizes="(max-width: 860px) 92vw, 520px" width="{{ ph.lw }}" height="{{ ph.lh }}" alt="{{ ph.alt | escape }}" fetchpriority="high" decoding="async">
+          <figcaption>{% if ph.cap %}<span>{{ ph.cap | escape }}</span>{% endif %}{% if ph.lic %}<small>{{ ph.noun | default: "照片" }}：{% if ph.page %}<a href="{{ ph.page }}" target="_blank" rel="noopener">{{ ph.by | escape }}</a>{% else %}{{ ph.by | escape }}{% endif %}，{% if ph.lic_url %}<a href="{{ ph.lic_url }}" target="_blank" rel="noopener license">{{ ph.lic | escape }}</a>{% else %}{{ ph.lic | escape }}{% endif %}{% if ph.mod %}，{{ ph.mod }}{% endif %}</small>{% endif %}</figcaption>
+        </figure>
+        {% else %}
+        <div class="sel-hero__art">{% include se-lib/cover.html kind=k title=page.title by=page.by year=page.year group=page.group %}</div>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% if page.cell %}{% include se-lib/axis.html cell=page.cell %}{% endif %}
+
+  {% if k == "play" %}
+  <section class="sel-stage" aria-labelledby="play-h">
+    <div class="sel-stage__top"><div class="sel-wrap">
+      <h2 id="play-h">你來試</h2>
+      {% for p in page.play %}<p class="sel-stage__how">{{ p | escape }}</p>{% endfor %}
+    </div></div>
+    <div class="sel-wrap">
+      <div class="sew" data-sew="{{ page.widget }}"><p class="sew__no">這一題要打開瀏覽器的 JavaScript 才能操作，下面的說明不受影響。</p></div>
+    </div>
+  </section>
+  {% endif %}
+
+  <div class="sel-wrap sel-cols">
+    <div class="sel-body" data-gloss>
+      {% case k %}
+      {% when "event" %}
+        {% include se-lib/sec.html h="發生什麼事" t=page.what c="is-lead" %}
+        {% include se-lib/sec.html h="為什麼會這樣" t=page.why %}
+        {% include se-lib/sec.html h="留下來的教訓" t=page.lesson c="is-key" %}
+        {% include se-lib/think.html %}
+        {% include se-lib/sec.html h="今天就用得上" t=page.use c="is-use" %}
+        {% include se-lib/sec.html h="常被說錯的地方" t=page.myth c="is-myth" %}
+      {% when "person" %}
+        {% include se-lib/sec.html h="當時卡在哪" t=page.problem c="is-lead" %}
+        {% include se-lib/sec.html h="做了什麼" t=page.did %}
+        {% include se-lib/sec.html h="再想一步" t=page.deep c="is-key" %}
+        {% include se-lib/sec.html h="今天怎麼用" t=page.today c="is-use" %}
+        {% include se-lib/sec.html h="常被說錯的地方" t=page.myth c="is-myth" %}
+        {% if page.ai_view %}{% assign v = page.ai_view %}
+        <section class="sel-sec sel-voice"><h2>最近怎麼看 AI</h2>
+          <blockquote><p>{{ v.say | escape }}</p></blockquote>
+          <p class="sel-voice__src">{{ v.when }}，{% if v.kind == "本人" %}出自本人的文章或談話{% else %}依{{ v.kind }}{% endif %}：<a href="{{ v.u }}" target="_blank" rel="noopener">{{ v.t | escape }}</a>{% if v.u2 %}、<a href="{{ v.u2 }}" target="_blank" rel="noopener">{{ v.t2 | escape }}</a>{% endif %}。<a href="{{ base | append: 'ai-views/' | relative_url }}">看其他人怎麼說</a></p>
+        </section>{% endif %}
+      {% when "tech" %}
+        {% include se-lib/sec.html h="先打個比方" t=page.like c="is-like" %}
+        {% include se-lib/sec.html h="在解決什麼" t=page.problem c="is-lead" %}
+        {% include se-lib/sec.html h="怎麼做" t=page.did %}
+        {% include se-lib/sec.html h="再想一步" t=page.deep c="is-key" %}
+        {% include se-lib/sec.html h="什麼時候用" t=page.when c="is-use" %}
+        {% include se-lib/sec.html h="今天怎麼用" t=page.today c="is-use" %}
+        {% include se-lib/sec.html h="常被說錯的地方" t=page.myth c="is-myth" %}
+      {% when "book" %}
+        {% include se-lib/sec.html h="這本書在回答什麼" t=page.problem c="is-lead" %}
+        {% include se-lib/sec.html h="書的主張" t=page.did %}
+        {% include se-lib/sec.html h="裡面的例子" t=page.eg c="is-like" %}
+        {% include se-lib/sec.html h="最值得帶走的" t=page.deep c="is-key" %}
+        {% include se-lib/sec.html h="怎麼讀" t=page.today c="is-use" %}
+        {% include se-lib/sec.html h="怎麼用" t=page.use c="is-use" %}
+        {% include se-lib/sec.html h="讀的時候注意" t=page.myth c="is-myth" %}
+      {% when "art" %}
+        {% include se-lib/sec.html h="在講什麼" t=page.did c="is-lead" %}
+        {% include se-lib/sec.html h="裡面的例子" t=page.eg c="is-like" %}
+        {% include se-lib/sec.html h="最值得帶走的" t=page.deep c="is-key" %}
+        {% include se-lib/sec.html h="可以怎麼用" t=page.use c="is-use" %}
+      {% else %}
+        {% include se-lib/sec.html h="玩完再看" t=page.after c="is-lead" %}
+        {% include se-lib/sec.html h="這是怎麼回事" t=page.idea c="is-lead" %}
+        {% include se-lib/sec.html h="平常用得上" t=page.use c="is-use" %}
+        {% include se-lib/sec.html h="到今天還沒有答案" t=page.yet c="is-key" %}
+      {% endcase %}
+
+      {% if page.note %}<p class="sel-note">補充：{{ page.note | escape }}</p>{% endif %}
+
+      {% if k == "play" and page.core %}
+      <details class="sel-pro" id="math">
+        <summary><span>往深一層</span><b>{{ page.dig | escape }}</b></summary>
+        <div class="sel-pro__in">
+          <h3>先用白話說一次</h3>{% for p in page.say %}<p>{{ p | escape }}</p>{% endfor %}
+          <h3>換成精確的說法</h3>{% for p in page.core %}<p class="sel-core">{{ p | escape }}</p>{% endfor %}
+          <h3>一步一步證明</h3><ol>{% for p in page.proof %}<li>{{ p | escape }}</li>{% endfor %}</ol>
+          <h3>再深一點</h3>{% for p in page.more %}<p>{{ p | escape }}</p>{% endfor %}
+          <h3>研究的人還在想什麼</h3><ul class="sel-open">{% for o in page.open %}<li>{% if o.s %}<b>{{ o.s | escape }}</b>{% endif %}<span>{{ o.d | escape }}</span></li>{% endfor %}</ul>
+        </div>
+      </details>
+      {% elsif page.pro %}
+      <details class="sel-pro">
+        <summary><span>往深一層</span><b>給想看公式、論文和反例的人</b></summary>
+        <div class="sel-pro__in">{% for p in page.pro %}<p>{{ p | escape }}</p>{% endfor %}</div>
+      </details>
+      {% endif %}
+    </div>
+
+    <aside class="sel-side">
+      {% for p in page.plays %}
+      <a class="sel-playcard" href="{{ p.u | relative_url }}">
+        <span class="sel-playcard__art" aria-hidden="true">{% include se-lib/play-art.html w=p.w %}</span>
+        <span class="sel-playcard__k">動手玩</span><b>{{ p.t | escape }}</b><small>{{ p.d | escape }}</small>
+      </a>
+      {% endfor %}
+      {% if page.gl or page.glp %}
+      <section class="sel-words" aria-labelledby="words-h">
+        <h2 id="words-h">這一頁會遇到的詞</h2>
+        {% if page.gl %}<dl>{% for g in page.gl %}<div><dt>{{ g.t | escape }}</dt><dd>{{ g.d | escape }}</dd></div>{% endfor %}</dl>{% endif %}
+        {% if page.glp %}<details{% unless page.gl %} open{% endunless %}><summary>「往深一層」裡的詞</summary><dl>{% for g in page.glp %}<div><dt>{{ g.t | escape }}</dt><dd>{{ g.d | escape }}</dd></div>{% endfor %}</dl></details>{% endif %}
+      </section>
+      {% endif %}
+      {% unless side %}{% include se-lib/src.html %}{% endunless %}
+    </aside>
+  </div>
+
+  {% if page.related %}
+  <section class="sel-next" aria-labelledby="rel-h">
+    <div class="sel-wrap">
+      <h2 id="rel-h">接著看</h2>
+      <ul class="sel-rel">
+        {% for r in page.related %}
+        <li><a href="{{ r.u | relative_url }}">{% include se-lib/thumb.html i=r.img k=r.k t=r.t m=r.m %}<span><small>{{ r.k }}</small><b>{{ r.t | escape }}</b><i>{{ r.d | escape }}</i></span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+
+  <footer class="sel-foot">
+    <div class="sel-wrap">
+      {% if side %}{% include se-lib/src.html %}{% endif %}
+      <nav class="sel-pn" aria-label="上一則與下一則">
+        {% if page.prev_item %}<a rel="prev" href="{{ page.prev_item.u | relative_url }}"><small>上一則</small><b>{{ page.prev_item.t | escape }}</b></a>{% else %}<span></span>{% endif %}
+        {% if page.next_item %}<a rel="next" href="{{ page.next_item.u | relative_url }}"><small>下一則</small><b>{{ page.next_item.t | escape }}</b></a>{% endif %}
+      </nav>
+    </div>
+  </footer>
+</article>
+</main>
+<script src="{{ '/assets/js/se-library.js' | relative_url }}?v=20261223-1" defer></script>
+{% if k == "play" %}<script type="module" src="{{ '/assets/js/se-play.js' | relative_url }}?v=20261223-1"></script>{% endif %}

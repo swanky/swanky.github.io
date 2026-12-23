@@ -1,0 +1,56 @@
+---
+layout: default
+title: 書與文章
+seo_title: 軟體工程書單：每一本在回答什麼、最值得帶走什麼、怎麼讀
+description: 《人月神話》《重構》到《AI Engineering》，加上經典文章與論文。每一本都寫清楚在回答什麼、帶走什麼、怎麼讀。
+permalink: /education/software-engineering/books/
+og_image: /assets/img/se-library/og/books.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: 路邊三座木書架，擺滿舊書
+nav_active: education
+breadcrumbs:
+  - {name: 主頁, url: /}
+  - {name: 教育訓練, url: /education/}
+  - {name: 軟體工程學習分享, url: /education/software-engineering/}
+  - {name: 書與文章, url: /education/software-engineering/books/}
+---
+{% assign L = site.data.se_library.index.books %}{% assign A = site.data.se_library.index.articles %}{% assign F = L | where: "free", true %}
+{% include se-lib/index-assets.html list=L %}
+<main id="main" class="education-page sel sel--book sei">
+  <header class="sei-hero sei-hero--shelf">
+    <div class="sel-wrap">
+      {% include se-lib/crumb.html %}
+      <h1><span class="kt">抽一本，</span><span class="kt">看它在回答什麼</span></h1>
+      <p class="sei-lead">{{ L | size }} 本書，{{ A | size }} 篇文章和論文。點書背，先看它在回答什麼問題、最值得帶走什麼，再決定要不要花時間讀完。</p>
+    </div>
+    <div class="sei-shelf" data-scroll><ul>{% for r in L %}{% assign n = r.t | size %}{% assign c = forloop.index0 | modulo: 6 %}{% assign h = n | modulo: 5 | times: 14 | plus: 252 %}{% assign short = r.t | split: "（" | first %}{% assign m = short | size %}
+      <li><a class="is-c{{ c }}{% if m > 26 %} is-2{% endif %}" style="--h:{% if m > 26 %}308{% elsif m > 19 %}{{ h | plus: 24 | at_most: 308 }}{% else %}{{ h }}{% endif %}px" href="{{ r.u | relative_url }}"><b>{{ short | escape }}</b></a></li>{% endfor %}</ul></div>
+  </header>
+  {% include se-lib/nav.html now="books" %}
+  <div class="sel-wrap sei-body" data-list>
+    <div class="sel-tools" hidden>
+      <div class="sei-chips" role="group" aria-label="篩選書"><button type="button" data-f="" aria-pressed="true">全部</button><button type="button" data-f="零基礎" aria-pressed="false">沒寫過程式也讀得下去</button><button type="button" data-f="入門" aria-pressed="false">適合剛入行</button><button type="button" data-f="進階" aria-pressed="false">想做得更穩</button><button type="button" data-f="主管" aria-pressed="false">開始帶人</button><button type="button" data-f="免費" aria-pressed="false">有免費內容</button></div>
+      <p data-count data-unit="本" aria-live="polite"></p>
+    </div>
+    {% assign gs = L | map: "g" | uniq %}
+    {% for g in gs %}{% assign P = L | where: "g", g %}
+    <section class="sei-grp" data-group aria-labelledby="g{{ forloop.index }}">
+      <h2 id="g{{ forloop.index }}">{{ g }}</h2>
+      <ul class="sei-bk">{% for r in P %}
+        <li data-g="{{ r.level }}{% if r.free %}|免費{% endif %}"><a href="{{ r.u | relative_url }}">{% include se-lib/thumb.html i=nil k="書" t=r.t %}<span><b>{{ r.t | escape }}</b>{% if r.orig %}<small class="is-zh" lang="en">{{ r.orig | escape }}</small>{% elsif r.zh %}<small class="is-zh">{{ r.zh | escape }}</small>{% endif %}<small>{{ r.by | escape }}</small><i>{{ r.l | escape }}</i>{% if r.free or r.level %}<em>{% if r.level == "零基礎" %}<u>沒寫過程式也讀得下去</u>{% elsif r.level == "入門" %}<u>適合剛入行</u>{% elsif r.level == "進階" %}<u>想做得更穩</u>{% elsif r.level == "主管" %}<u>開始帶人</u>{% endif %}{% if r.free %}<u class="is-free">有免費內容</u>{% endif %}</em>{% endif %}</span></a></li>
+      {% endfor %}</ul>
+    </section>
+    {% endfor %}
+  </div>
+  <div class="sei-arts" id="articles"><div class="sel-wrap">
+    <header><h2>不想讀整本？<br>先讀一篇</h2><p>{{ A | size }} 篇文章和論文。短的幾分鐘，長的是論文；每一篇都先用白話講它在說什麼。</p></header>
+    {% assign gs = A | map: "g" | uniq %}
+    {% for g in gs %}{% assign P = A | where: "g", g %}
+    <section aria-labelledby="a{{ forloop.index }}"><h3 id="a{{ forloop.index }}">{{ g }}</h3>
+      <ol class="sei-ar">{% for r in P %}<li><a href="{{ r.u | relative_url }}"><time>{{ r.y | slice: 0, 4 }}</time><span><b>{{ r.l | escape }}</b><small>〈{{ r.t | escape }}〉{{ r.by | escape }}</small></span></a></li>{% endfor %}</ol></section>
+    {% endfor %}
+  </div></div>
+  {% include se-lib/more.html now="books" note="書封是用書名排的示意，不是出版社的封面。英文書名下面那一行是台灣中文版的書名，中文書名下面是英文原名。中文版查到書店書目才列，沒列的，表示這次沒查到。版次與年份寫在每一本的頁面。" %}
+</main>
+<script src="{{ '/assets/js/se-library.js' | relative_url }}?v=20261223-1" defer></script>

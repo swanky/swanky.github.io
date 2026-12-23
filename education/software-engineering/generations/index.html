@@ -1,0 +1,58 @@
+---
+layout: default
+title: 你是哪一代
+seo_title: X、Y、Z 世代學軟體：你開始用電腦時手上有什麼，接下來補什麼
+description: 選出生那一年，看你開始用電腦時遇到什麼、手上有什麼、接下來可以補什麼。附資料來源與世代分法的限制。
+permalink: /education/software-engineering/generations/
+og_image: /assets/img/se-library/og/generations.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: 磚地上攤開幾片磁片
+nav_active: education
+breadcrumbs:
+  - {name: 主頁, url: /}
+  - {name: 教育訓練, url: /education/}
+  - {name: 軟體工程學習分享, url: /education/software-engineering/}
+  - {name: 你是哪一代, url: /education/software-engineering/generations/}
+---
+{% assign G = site.data.se_library.generations %}
+{% include se-lib/index-assets.html %}
+<main id="main" class="education-page sel sel--play sei">
+  <header class="sei-hero">
+    <div class="sel-wrap sei-hero__grid">
+      <div>
+        {% include se-lib/crumb.html %}
+        <h1><span class="kt">你開始用電腦時，</span><span class="kt">手上有什麼？</span></h1>
+        <p class="sei-lead">有人從軟碟開始，有人從手機開始，有人一開口電腦就會回話。每一代手上有的東西不一樣，該補的也不一樣。</p>
+      </div>
+      <div class="sei-year" data-year hidden>
+        <label for="born">你是哪一年出生的？</label>
+        <output for="born"><b>1995</b></output>
+        <input id="born" type="range" min="1950" max="2024" value="1995" step="1">
+        <p aria-live="polite"></p>
+      </div>
+    </div>
+  </header>
+  {% include se-lib/nav.html now="generations" %}
+  <div class="sel-wrap sei-body">
+    {% for g in G.items %}
+    <section class="sei-gen" id="gen-{{ g.id }}" data-gen="{{ g.born }}" data-met="{{ g.met | escape }}" aria-labelledby="gen-{{ g.id }}-h">
+      <header><h2 id="gen-{{ g.id }}-h">{{ g.name }}</h2><p>{{ g.born }}{% if g.id != "next" %} 年出生{% endif %}</p><small>{{ g.age }}</small></header>
+      <div>
+        <p class="sei-gen__line">{{ g.line }}</p>
+        <dl><div><dt>剛開始用電腦時遇到</dt><dd>{{ g.met }}</dd></div><div><dt>你手上有的</dt><dd>{{ g.have }}</dd></div><div><dt>要留意的</dt><dd>{{ g.risk }}</dd></div></dl>
+        <h3>可以這樣開始</h3>
+        <ol>{% for d in g.do %}<li>{{ d }}</li>{% endfor %}</ol>
+        <h3>先看這幾則</h3>
+        <ul class="sel-rel">{% for r in g.read %}<li><a href="{{ r.u | relative_url }}">{% include se-lib/thumb.html i=r.img k=r.k t=r.t m=r.m w=r.w %}<span><small>{{ r.k }}</small><b>{{ r.t | escape }}</b><i>{{ r.d | escape }}</i></span></a></li>{% endfor %}</ul>
+      </div>
+    </section>
+    {% endfor %}
+    <section class="sel-think sei-ask" aria-labelledby="same-h"><h2 id="same-h">不管哪一代，都可以問的三題</h2>
+      <ol>{% for p in G.patterns %}<li><b>{{ p.t }}</b><span>{{ p.d }}</span></li>{% endfor %}</ol></section>
+    <section class="sei-grp" aria-labelledby="cut-h"><h2 id="cut-h">這樣分世代，可信嗎？</h2><p class="sei-long">{{ G.intro }}</p><p class="sei-long">{{ G.cuts }}</p>
+      <ul class="sei-links">{% for s in G.sources %}<li><a href="{{ s.u }}" target="_blank" rel="noopener">{{ s.t }}</a></li>{% endfor %}</ul></section>
+  </div>
+  {% include se-lib/more.html now="generations" %}
+</main>
+<script src="{{ '/assets/js/se-library.js' | relative_url }}?v=20261223-1" defer></script>
