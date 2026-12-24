@@ -1,0 +1,11 @@
+{%- comment -%} 需求與成效的縮圖：兩岸、橋面、五個橋拱、水，見 pic.html {%- endcomment -%}
+<svg class="pic" viewBox="0 0 316 138" aria-hidden="true">
+{%- assign fc = '#cfddf9,#fdf0c9,#f9dc88,#eeb427,#264b9d' | split: ',' -%}{%- assign bc = '#264b9d,#a87400,#a87400,#1c1a17,#264b9d' | split: ',' -%}
+{%- unless lit -%}<path d="M0 12h12v126H0zM304 12h12v126h-12z" fill="#e5a300"/>{%- endunless -%}
+{%- for a in t.map -%}{%- assign s = forloop.index0 -%}{%- assign rx = s | times: 58.4 | plus: 12 -%}
+{%- if lit -%}<path d="M{{ rx }} 14h58.4v116M{{ rx | plus: 5 }} 130V44a24.2 13 0 0 1 48.4 0v86" fill="none" stroke="var(--ln)" stroke-width="2.4"/>
+{%- else -%}<path d="M{{ rx }} 12h58.4v120h-58.4z" fill="{{ fc[s] }}"/><path d="M{{ rx | plus: 4 }} 132V42a25.2 15 0 0 1 50.4 0v90z" fill="#fffdf9"/>{%- endif -%}
+{%- for i in a.items -%}<rect x="{{ rx | plus: 10 }}" y="{{ forloop.index0 | times: 10.6 | plus: 41 }}" width="38.4" height="6.6" rx="3.3" fill="{% if lit %}{% if lit contains i %}var(--hl){% else %}var(--dim){% endif %}{% else %}{{ bc[s] }}{% endif %}"/>{%- endfor -%}{%- endfor -%}
+{%- if lit -%}<path d="M0 12h316M0 132q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="var(--ln)" stroke-width="4"/>
+{%- else -%}<path d="M0 4h316v9H0z" fill="#e5a300"/><path d="M0 131q8-6 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0v7H0z" fill="#264b9d"/>{%- endif -%}
+</svg>

@@ -1,0 +1,372 @@
+# 主題頁「需求與成效」：/education/software-engineering/discovery/，版型 _layouts/se-topic.html。共用欄位說明見 testing.yml 開頭。
+# tries 是全貌圖上半部的八個真實案例，都有原始論文或當事人的文章。a、b＝左右兩版，n＝畫面上的大數字；原始人數寫在 assets/js/se-topic-discovery.js 的 RAW，
+# tests/se-topic-discovery.test.mjs 會核對兩邊一致。kind：people＝每 1,000 人有幾個，index＝左邊算 100。low: true＝數字越小越好。
+# how 怎麼做的、calc 數字怎麼來、limit 要注意的地方，展開才看得到。第一題一打開就有答案，當示範。
+id: discovery
+name: 需求與成效
+own: true
+h: 聽起來都有用，｜試過才知道
+lead: 點子多半聽起來都有用。這裡有八個真實案例，先猜哪一邊比較好，再看結果。下面是一座橋，一頭是「我們以為」，另一頭是「真的發生」，橋上有 36 種便宜又快的確認方法，點任何一項看它怎麼開始。
+hint: 先試最沒把握的，再把東西做完整
+note: 八個案例的數字，都來自原始論文或當事人的文章，再換算成「每 1,000 人有幾個」，或拿其中一版當 100 來比。有的是把人分成幾組同時比，有的是換上新版以後才發現不對。做法、限制和出處，寫在每一題的「當時是怎麼做的」。八題是挑過的，特別出人意料，不能代表平常的樣子。畫面是本站重新畫的示意，不是當時的原稿。橋的分法是本站整理。
+views:
+- id: map
+  t: 一座橋
+- id: lv
+  t: 三個程度
+- id: sit
+  t: 手上的事
+- id: who
+  t: 誰能開始
+tries:
+- id: obama
+  t: 競選網站的首頁
+  d: 2007，美國
+  q: 放影片還是放照片，留下信箱的人比較多？
+  kind: people
+  u: 人留下信箱
+  per: 每 1,000 個看到的人
+  a: {t: 放影片, d: 幕僚最看好的那一支, n: 63}
+  b: {t: 放照片, d: 歐巴馬一家人, n: 97}
+  win: b
+  say: 幕僚最看好的影片輸了。一共試了三支影片、三張照片，每一支影片都輸給每一張照片。
+  how: 歐巴馬競選團隊的實驗。31 萬多人打開同一個網址，隨機看到 4 種按鈕配 6 種影片或照片，一共 24 種，每一種大約 13,000 人看過。最好的那一種，比原本的首頁多出四成。
+  calc: 影片 3,261 ÷ 51,864＝6.29%，照片 4,996 ÷ 51,696＝9.66%。
+  limit: 文章是主持實驗的人自己寫的，登在他後來創辦的測試工具公司網站。標題的六千萬美元是推估，假設差距一路維持到選舉結束。
+  src:
+  - t: "Dan Siroker：Obama’s $60 million dollar experiment（2010）"
+    u: https://www.optimizely.com/insights/blog/how-obama-raised-60-million-by-running-a-simple-experiment/
+- id: organ
+  t: 器官捐贈的登記頁
+  d: 2013，英國
+  q: 同一句話，要不要再配一張合照？哪一版登記的人比較多？
+  kind: people
+  u: 人登記
+  per: 每 1,000 個看到的人
+  a: {t: 只放一句話, d: 每天有好幾千人決定登記, n: 28}
+  b: {t: 同一句話，加照片, d: 一群人的合照, n: 21}
+  win: a
+  say: 加了照片，登記的人反而變少，比兩樣都沒放的那一版還少。研究的人也沒料到，猜是大家看到這種照片，會覺得像廣告。
+  how: 在英國政府網站辦完車輛稅或駕照，會跳出這一頁。四個星期裡，大約 108 萬人依序輪流看到 8 種版本的一種，每一種大約 13 萬人。表現最好的是一句反問：「如果你需要移植，你會接受嗎？會的話，請幫助別人。」
+  calc: 只放一句話 3,858 ÷ 135,537＝2.8%，加照片 2,879 ÷ 133,990＝2.1%。兩樣都沒放、只邀請登記的那一版是 2.3%。
+  limit: 照片只試了一張，不能說照片都沒有用。上一題，贏的就是照片。
+  src:
+  - t: "Sallis 等人：Effect of persuasive messages on NHS Organ Donor Registrations（Trials，2018，PDF）"
+    u: https://link.springer.com/content/pdf/10.1186/s13063-018-2855-5.pdf
+  - t: 英國內閣辦公室行為洞察團隊：Applying Behavioural Insights to Organ Donation（2013，PDF）
+    u: https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/267100/Applying_Behavioural_Insights_to_Organ_Donation.pdf
+- id: sms
+  t: 看診前的提醒簡訊
+  d: 2013，倫敦
+  q: 哪一封簡訊，讓約好卻沒來的人比較少？
+  kind: people
+  low: true
+  u: 人沒有來
+  per: 每 1,000 次預約
+  a: {t: 提醒時間和地點, d: 要取消，得翻預約信找電話, n: 111}
+  b: {t: 多寫沒來的代價, d: 也直接附上電話, n: 84}
+  win: b
+  say: 多寫一句「沒來，公家醫療大約要花掉 160 英鎊」，原本沒來的人，大約每四個就少了一個。同一次試驗也試了「十個人有九個會來」，看不出明顯的差別。
+  how: 一萬多次門診預約，看診前五天隨機寄出四種簡訊的一種。隔年春天再試一次，這一封的結果差不多，8.2% 沒來。
+  calc: 原本 284 ÷ 2,566＝11.1%，寫明代價 206 ÷ 2,445＝8.4%。
+  limit: 只在一個醫療體系試過，收得到簡訊的病人也只是一部分。兩封不只差一句話，寫了代價的那一封，還直接附上電話；只附電話的那一封，沒有明顯變好。
+  src:
+  - t: "PLOS ONE：Stating Appointment Costs in SMS Reminders Reduces Missed Hospital Appointments（2015）"
+    u: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0137306
+- id: title
+  t: 搜尋廣告的標題
+  d: 2012，微軟 Bing
+  q: 哪一種標題，帶來的營收比較多？
+  kind: index
+  u: 營收
+  per: 短標題算 100
+  a: {t: 標題短短的, d: 說明另起一行, n: 100}
+  b: {t: 標題接上說明, d: 字一樣，只是換位置, n: 112}
+  win: b
+  say: 這個點子排在很後面，在清單上躺了六個多月。一位工程師看它好寫，就做了。營收多了 12%，換算起來，光在美國一年就超過一億美元。
+  how: 一部分的人隨機看到新標題，其他人照舊。才過幾個小時，系統就發出警報：賺得太多，怕是算錯了。查過沒有錯，後來又重做了好幾次。
+  calc: 原文給的是營收增加 12%，主要的使用體驗數字沒有明顯變差。
+  limit: 這麼大的效果很少見。書裡說，Bing 一年做一萬多個實驗，這種結果好幾年才碰到一次。
+  src:
+  - t: Kohavi、Tang、Xu：Trustworthy Online Controlled Experiments 第 1 章（2020，PDF）
+    u: https://experimentguide.com/wp-content/uploads/TrustworthyOnlineControlledExperiments_PracticalGuideToABTesting_Chapter1.pdf
+- id: coupon
+  t: 購物網站的結帳頁
+  d: 2003 年的案例
+  q: 哪一個結帳頁，帶來的營收比較多？
+  kind: index
+  u: 營收
+  per: 舊版算 100
+  a: {t: 舊的結帳頁, d: 沒有折扣碼那一格, n: 100}
+  b: {t: 新的結帳頁, d: 多了一格折扣碼, n: 10}
+  win: a
+  say: 換成新版，營收掉了九成。看到折扣碼那一格，有人開始想：別人是不是買得比較便宜？把那一格拿掉以後，新版的成交率反而比舊版高 6.5%。
+  how: Doctor FootCare 這個購物網站換上新的結帳頁，一共改了九個地方，多數是變好的。不是分兩邊同時比，是整個網站換過去，營收才掉下來。
+  calc: 原文寫營收少了 90%，所以新版算 10。
+  limit: 案例引自 Bryan Eisenberg 2003 年的文章，論文沒有寫人數和期間。
+  src:
+  - t: "Kohavi 等人：Controlled experiments on the web: survey and practical guide（2009，PDF），2.1 節"
+    u: https://ai.stanford.edu/~ronnyk/2009controlledExperimentsOnTheWebSurvey.pdf
+- id: stars
+  t: 說明文章的評分
+  d: 微軟 Office
+  q: 哪一種問法，收到的評分比較多？
+  kind: index
+  u: 筆評分
+  per: 二選一算 100
+  a: {t: 有幫助嗎？, d: 有、沒有，二選一, n: 100}
+  b: {t: 給幾顆星？, d: 一顆到五顆, n: 10}
+  win: a
+  say: 五顆星看起來更仔細，願意評的人卻少了大約九成，而且多數人只給一顆或五顆。最後定案的是「有、沒有、我不知道」。
+  how: 看完 Office 的說明文章，可以替它評分。團隊原本以為五顆星更好用，答案也會更細，沒有先分兩邊試，直接換上去。兩件都落空。
+  calc: 原文寫評分的數量少了大約 90%，所以五顆星算 10。
+  limit: 不能全怪星星，評分的步驟也一起改了：原本先選有沒有，再問為什麼，新的一格問完。後來的實驗裡，同樣是五顆星，分成兩步、又寫清楚一顆和五顆代表什麼的那一種，收到的評分是另一種的 2.2 倍。原文沒有寫人數；微軟另一份文件寫的是少了超過八成，花了八個月才發現、分析、換掉。
+  src:
+  - t: "Kohavi 等人：Controlled experiments on the web: survey and practical guide（2009，PDF），2.2 節"
+    u: https://ai.stanford.edu/~ronnyk/2009controlledExperimentsOnTheWebSurvey.pdf
+  - t: Microsoft：Online Experimentation at Microsoft（2009，PDF）
+    u: https://ai.stanford.edu/~ronnyk/ExPThinkWeek2009Public.pdf
+- id: bug
+  t: 出錯的搜尋結果
+  d: 微軟 Bing
+  q: 有一次程式出錯，搜尋結果變得很差。哪一邊帶來的營收比較多？
+  kind: index
+  u: 營收
+  per: 正常時算 100
+  a: {t: 正常的搜尋結果, d: 找得到想要的, n: 100}
+  b: {t: 出錯的搜尋結果, d: 找不到想要的, n: 130}
+  win: b
+  say: 找不到想要的，大家只好多搜幾次，也多按了廣告。每個人的營收多了三成以上，產品卻是壞的。選錯了數字，壞掉也會看起來像成功。
+  how: 程式錯誤讓一部分的人看到很差的結果。每個人的搜尋次數多了 10% 以上，營收多了 30% 以上，兩個都是公司很在意的數字。
+  calc: 原文只寫「超過 30%」，圖上用 130 來畫。
+  limit: 這一題問的是營收，不是哪一邊比較好。團隊認為該看的，是每個人會回來搜尋幾次：滿意的人會常常回來。
+  src:
+  - t: "Microsoft：Trustworthy Online Controlled Experiments: Five Puzzling Outcomes Explained（2012，PDF），3.1 節"
+    u: https://www.exp-platform.com/Documents/puzzlingOutcomesInControlledExperiments.pdf
+- id: metr
+  t: 老手用 AI 寫程式
+  d: 2025，METR
+  q: 2025 年初，老手做差不多的工作，哪一邊花的時間比較少？
+  kind: index
+  low: true
+  u: 時間
+  per: 不用 AI 算 100
+  a: {t: 不用 AI, d: 自己寫, n: 100}
+  b: {t: 可以用 AI, d: 2025 年初的工具, n: 119}
+  win: a
+  say: 做之前，他們猜會快 24%；做完，還是覺得快了 20%。量出來，慢了 19%。感覺會騙人，要量才知道。那是 2025 年初的工具，研究的人已經標明，結果過時了。
+  how: 16 位開發者，在自己維護了好幾年的專案裡做 246 件真的工作。每一件隨機決定能不能用 AI。
+  calc: 原文寫多花 19% 的時間，誤差範圍是 2% 到 39%。
+  limit: 別拿這一題證明「AI 沒有用」。2026 年 2 月的更新裡，新資料偏向變快；研究的人說那批資料不太可靠，但認為到了 2026 年初，很可能已經比一年前快。
+  src:
+  - t: "METR：Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity"
+    u: https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
+  - t: "METR：We are Changing our Developer Productivity Experiment Design（2026）"
+    u: https://metr.org/blog/2026-02-24-uplift-update/
+map:
+- name: 誰的麻煩
+  sub: 他現在怎麼過的
+  items: ['d:last', 'd:watch', 'd:workaround', 'd:why', 'd:complaints', 'd:problem', 'd:who']
+- name: 我們賭什麼
+  sub: 哪一件最沒把握
+  items: ['d:bet', 'd:risky', 'd:premortem', 'd:backward', 'd:size', 'd:nothing']
+- name: 先便宜試
+  sub: 還沒做完就先問
+  items: ['16', 'd:paper', 'd:door', 'd:byhand', 'd:mvp', 'd:pilot', 'd:replay', 't:evals']
+- name: 怎樣算有用
+  sub: 動手以前先講好
+  items: ['d:one', 'd:ratio', 'd:baseline', 'd:guard', 'd:goodhart', 'd:stop', 'd:survey']
+- name: 真的有用嗎
+  sub: 看數字，不騙自己
+  items: ['37', 'd:enough', 'd:peek', 'd:control', 'd:split', 'd:novelty', 'd:drop', 'd:log']
+levels:
+- who: 不寫程式，但常常有點子，或常有人來跟你許願。
+  goal: 先會 12 項：聽懂真正的麻煩，再用一個下午就試得完的方法去問。
+  read:
+  - k: 零基礎課
+    t: 想清楚要做什麼：額滿到底怎麼算
+    u: learn/from-zero/requirements/
+  - k: 人物
+    t: Don Norman：一直犯同一個錯，要改的是設計
+    u: people/norman/
+  - k: 故事
+    t: Java 公開：為家電做的，趕上了網頁
+    u: events/java95/
+  do: 找一位上個月真的碰過這個麻煩的人，聊 20 分鐘，只問他上一次怎麼處理。回來把你的點子重寫成一句沒有功能名稱的問題。
+  out: 一張紙：誰、碰到什麼、現在怎麼處理、我們賭什麼
+  items: ['d:last', 'd:watch', 'd:why', 'd:problem', 'd:bet', 'd:nothing', 'd:paper', 'd:byhand', 'd:one', 'd:baseline', 'd:survey', 'd:complaints']
+- who: 手上有產品、有數字可以看，每一輪都要決定先做哪一個。
+  goal: 再會 12 項：挑得出該先試哪一件，也看得懂每一個百分比。
+  read:
+  - k: 書
+    t: Inspired
+    u: books/inspired/
+  - k: 人物
+    t: Barry Boehm：下一步由最大的風險決定
+    u: people/boehm/
+  - k: 做法
+    t: AI 評測
+    u: techniques/evals/
+  do: 從待辦清單挑一個最沒把握的，先寫下「看到多少才做」，這個星期用假的入口或人工試一次。
+  out: 一次便宜的試驗，和試之前就寫好的門檻
+  items: ['d:workaround', 'd:who', 'd:risky', 'd:size', '16', 'd:door', 'd:mvp', 'd:pilot', 'd:ratio', 'd:guard', 'd:replay', 't:evals']
+- who: 替整個產品決定做或不做，結果也由你說明。
+  goal: 最後 12 項講怎麼比才公平，和什麼時候該停。
+  read:
+  - k: 文章
+    t: METR：AI 讓老手變快了嗎
+    u: articles/metr/
+  - k: 故事
+    t: HealthCare.gov 上線
+    u: events/hcgov/
+  - k: 人物
+    t: Nicole Forsgren：生產力不能只看一個數字
+    u: people/forsgren/
+  do: 找一個上線半年的功能，補寫當初要解決什麼，再量一次現在。沒有用的，提一份「拿掉它」的建議。
+  out: 一頁判斷：為誰做、怎樣算有用、看到什麼就停手
+  items: ['d:premortem', 'd:backward', 'd:goodhart', 'd:stop', '37', 'd:enough', 'd:peek', 'd:control', 'd:split', 'd:novelty', 'd:drop', 'd:log']
+jobs:
+- group: 有人來許願
+  list:
+  - t: 老闆說：別家都有，我們也要
+    why: 先問別家的客人拿它來做什麼，再看我們的客人有沒有同一個麻煩。有，才談怎麼做；沒有，你也說得出為什麼先不做。
+    items: ['d:why', 'd:nothing', 'd:size']
+    add:
+    - w: 他說一定要做
+      i: ['d:bet', 'd:stop']
+    stop: 老闆說得出這是為誰做的，也看過「照現在這樣」那一欄。
+  - t: 客戶說：我要一個匯出按鈕
+    why: 按鈕是他想到的辦法。先問匯出以後要拿去做什麼，說不定他要的是每週一早上收到一封信。
+    items: ['d:last', 'd:problem', 'd:workaround']
+    add:
+    - w: 好幾個客戶都來要
+      i: ['d:complaints', 'd:who']
+    stop: 寫得出一句沒有「匯出」兩個字的問題，客戶看了說對。
+  - t: 點子有二十個，只做得了三個
+    why: 不要一個一個吵。先用同樣四個數字估一遍，差十倍的自然分得開。剩下差不多的，挑最快能試的。
+    items: ['d:backward', 'd:size', 'd:risky']
+    stop: 前三個各有一句賭注。其他十七個，寫了為什麼現在不做。
+  - t: 要寫提案，說明值不值得做
+    why: 看提案的人想知道三件事：現在有多糟、做了會差多少、猜錯了怎麼收。功能寫在最後面。
+    items: ['d:baseline', 'd:size', 'd:nothing', 'd:stop']
+    stop: 一頁寫得完，而且有一行寫著「看到什麼就停」。
+- group: 還沒做，或做到一半
+  list:
+  - t: 意見不合，吵不出結果
+    why: 兩邊都在猜，最後贏的常常是職位最高的那個人。改成先講好看什麼數字，再花最少的力氣試一次。
+    items: ['d:bet', 'd:one', 'd:paper']
+    add:
+    - w: 兩版都做得出來，用的人也夠多
+      i: ['37', 'd:enough']
+    stop: 開始試以前，兩邊都說得出看到什麼就會改變主意。
+  - t: 做到一半，越做越懷疑
+    why: 先別問要不要放棄。問的是：再做兩個星期，會多知道什麼？答不出來，就該停下來想。
+    items: ['d:risky', 'd:premortem', 'd:stop']
+    stop: 有一句寫好日期的停止條件，主管也看過。
+  - t: 想加一個 AI 功能，不知道有沒有用
+    why: 示範時很漂亮，不代表天天用得上。先找幾位願意幫忙試的人，由同事在後面回答一個星期，看大家會問什麼；再拿那些真的問題當考題，看 AI 答得對不對。
+    items: ['d:byhand', 't:evals', 'd:guard']
+    add:
+    - w: 答得夠好了，要決定先給誰用
+      i: ['d:pilot']
+    stop: 手上有一份它答錯的清單，也知道它答錯的時候誰會發現。
+  - t: 第一次要去訪談使用者
+    why: 別帶著功能去問好不好。帶一張白紙，聽他講上一次的經過。他自己想的土辦法，比他給的意見有用。
+    items: ['d:last', 'd:watch', 'd:workaround']
+    add:
+    - w: 約不到人
+      i: ['d:complaints']
+    stop: 聽了五個人，開始聽到一樣的事。
+- group: 已經上線
+  list:
+  - t: 上線了，老闆問有沒有效
+    why: 先回答「跟什麼比」。只有上線前和上線後兩個數字，只能說它變了，說不出是不是這個功能的功勞。
+    items: ['d:one', 'd:baseline', 'd:control']
+    add:
+    - w: 上線以前沒有量過
+      i: ['d:complaints']
+    stop: 說得出從幾變幾、跟誰比，也寫了還有哪些別的原因沒排除。
+  - t: 數字變好，客訴也變多
+    why: 先別慶祝。可能是有人為了那個數字走了捷徑，也可能是一群人變好、另一群人變差。
+    items: ['d:guard', 'd:split', 'd:goodhart']
+    stop: 知道是哪一群人變差，也訂了一條不能越過的線。
+  - t: 數字沒有動，要不要收掉
+    why: 沒有動，不等於沒有用。先看人夠不夠、有沒有分錯邊或漏記。都沒問題，還是看不出差別，再來談值不值得繼續顧它。
+    items: ['d:enough', 'd:split', 'd:drop']
+    add:
+    - w: 才上線一個星期
+      i: ['d:novelty']
+    stop: 要留要收，都寫了理由。收掉的，跟還在用的人說過。
+- group: 手上資料很少
+  list:
+  - t: 只有 30 個人用，做不了 A/B 測試
+    why: 人少，就不要比百分比。一個一個看：五個人裡有四個卡在同一格，不必算統計也知道要改。
+    items: ['16', 'd:watch', 'd:replay']
+    add:
+    - w: 還是想比個高下
+      i: ['d:enough']
+    stop: 看過五個人真的做一次，最多人卡住的那一格改好了。
+  - t: 問卷都說滿意，卻沒有人用
+    why: 說的和做的常常不一樣。先問他上一次用是什麼時候，再回頭看題目是不是在等他說好。
+    items: ['d:last', 'd:survey', 'd:ratio']
+    stop: 說得出有幾成的人真的回來用第二次，報告裡不再只有滿意度。
+end: 三個月後回來看：這件事當初賭的是什麼，猜對了嗎？猜錯的也記下來，下次會估得比較準。
+stories_note: 真的發生過的事，和它最能說明的那一項。按鈕上的，是可以接著看的那一項。
+stories:
+- key: person-weizenbaum
+  'on':
+  - item: d:watch
+    text: 他做了一個只會換句話說的對話程式。秘書試用的時候，請他先離開房間。人會這樣對待一支程式，在場才碰得到；不過有人看著，對方的做法也會不一樣。
+- key: person-royce
+  'on':
+  - item: d:mvp
+    text: 他畫了那張瀑布圖，接著就寫，照圖上那樣做有風險，會招來失敗。補救的步驟裡有一步叫「做兩次」：先用小規模走完一遍，第二次才交給客戶。
+- key: person-lamport
+  y: 1978
+  'on':
+  - item: d:problem
+    text: 他寫過一頁短文，題目就叫〈先說問題，再說解法〉。後來補了一句：把「說解法」換成「寫程式」，就是改善軟體的實用配方。
+- key: person-norman
+  y: 1979
+  'on':
+  - item: '16'
+    text: 三哩島核電廠出事後，他到現場去看。就算有人存心要讓操作員出錯，大概也設計不出比那裡更容易出錯的。
+- key: person-boehm
+  'on':
+  - item: d:risky
+    text: 每一圈先找出最大的風險，用試驗把它降下來，再決定要不要走下一圈。少了這一步，多做幾輪也只是重複。
+- key: person-brooks
+  y: 1986
+  'on':
+  - item: d:paper
+    text: 他說寫軟體最難的，是決定到底要做什麼。〈沒有銀彈〉的後半建議先做原型，把需求問清楚。
+- key: person-berners-lee
+  y: 1989
+  'on':
+  - item: d:problem
+    text: CERN 的研究資料散在不同的電腦和格式裡，人一離開就找不到了。他的提案先把這個麻煩講清楚，才接著提出用連結把文件串起來。
+- key: person-lerdorf
+  'on':
+  - item: d:workaround
+    text: 他只想知道誰看了他的履歷，自己寫了一組小工具。後來加上存取資料庫的功能，別人拿去做留言板，一路長成了 PHP。
+- key: event-java95
+  'on':
+  - item: d:why
+    text: 本來是替會連網的家電做的，家電市場沒有起來。網頁正要流行，什麼牌子的電腦都要能跑，那才是需要它的地方。
+- key: event-hcgov
+  'on':
+  - item: d:premortem
+    text: 上線前就有徵兆，專案還是照原來的路走；監察單位說，最關鍵的是沒有明確的領導。想像完它怎麼失敗，也要當場講好誰去處理。
+- key: event-copilot-preview
+  'on':
+  - item: d:pilot
+    text: 一開始名額有限，要先報名。試用了一年，才開放給所有的個人開發者。
+- key: person-forsgren
+  y: 2021
+  'on':
+  - item: d:goodhart
+    text: 只看「做了多少」，就會有人為了那個數字犧牲別的。她和同事把生產力拆成五個面向，建議至少挑三個一起看。
+books:
+- book-inspired
+- book-design-things
+- art-metr
