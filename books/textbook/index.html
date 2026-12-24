@@ -1,0 +1,111 @@
+---
+layout: null
+permalink: /books/textbook/
+title: 課本裡的古典小說｜范進中舉、虯髯客傳、空城計原文與白話導讀
+description: 國中、高中國文課會讀到的七篇古典小說：虯髯客傳、勞山道士、范進中舉、劉姥姥進大觀園、空城計、王冕的少年時代、種梨。附整回原文、白話導讀、難詞解釋和可以列印的學習單。
+og_image: /assets/img/books/textbook/og.jpg
+og_image_alt: 課本裡的小說：虯髯客、勞山道士、范進、劉姥姥、諸葛亮、王冕六位角色定妝照
+---
+<!doctype html>
+<html lang="zh-TW">
+{%- comment -%}
+  課本篇目。內容全部來自 _data/book_textbook.json：加一篇只改那個檔。
+  只列查得到出處的篇目，出處寫在 seen，頁尾會逐條列出來。
+{%- endcomment -%}
+{%- assign items = site.data.book_textbook -%}
+{%- assign stages = '高中,國中' | split: ',' -%}
+<head>
+  {%- include book/head.html page_title=page.title description=page.description og_type='website' og_image=page.og_image og_image_width=1200 og_image_height=630 og_image_alt=page.og_image_alt -%}
+  <link rel="stylesheet" href="{{ '/assets/css/book-textbook.css' | relative_url }}?v=20261224-1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "課本裡的古典小說",
+    "description": {{ page.description | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }},
+    "inLanguage": "zh-TW",
+    "isAccessibleForFree": true,
+    "hasPart": [
+      {%- for x in items %}
+      { "@type": "CreativeWork", "name": {{ x.name | jsonify }}, "url": {{ x.url | absolute_url | jsonify }}, "educationalLevel": {{ x.stage | jsonify }} }{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "古典小說書房", "item": {{ '/books/' | absolute_url | jsonify }} },
+      { "@type": "ListItem", "position": 2, "name": "課本裡的古典小說", "item": {{ page.url | absolute_url | jsonify }} }
+    ]
+  }
+  </script>
+</head>
+<body class="bk">
+  <a class="bk-skip" href="#textbook">跳到篇目</a>
+  {%- include book/topbar.html brand_url='/books/' brand_name='古典小說書房' brand_sub='CLASSIC NOVELS' seal='書' -%}
+
+  <main class="bk-shell-narrow tb" id="textbook">
+    <nav class="bk-crumb" aria-label="麵包屑">
+      <ol>
+        <li><a href="{{ '/books/' | relative_url }}">古典小說書房</a></li>
+        <li aria-current="page">課本裡的古典小說</li>
+      </ol>
+    </nav>
+    <header class="tb-intro">
+      <h1>課本裡的古典小說</h1>
+      <p>國中、高中國文課會讀到的七篇，這裡都收了整回或整篇原文，附白話導讀和難詞解釋。課文停在哪裡，你可以從那裡接著往下讀。</p>
+    </header>
+
+    {%- for stage in stages %}
+    <section class="tb-group" aria-labelledby="tb-{{ forloop.index }}">
+      <h2 id="tb-{{ forloop.index }}">{{ stage }}</h2>
+      <ol>
+        {%- assign rows = items | where: 'stage', stage -%}
+        {%- for x in rows %}
+        {%- capture go %}{{ x.url | relative_url }}{% if x.start %}#{{ x.start }}{% endif %}{% endcapture %}
+        <li>
+          <img src="{{ '/assets/img/books/textbook/' | append: x.slug | append: '.jpg' | relative_url }}" width="360" height="450" alt="{{ x.who }}定妝照"{% if forloop.index > 2 or stage != '高中' %} loading="lazy"{% endif %}>
+          <div>
+            <p class="tb-from">{{ x.source }}</p>
+            <h3><a href="{{ x.url | relative_url }}">{{ x.name }}</a></h3>
+            <p>{{ x.hook }}</p>
+            <p class="tb-more">{{ x.more }}</p>
+            <p class="tb-links">
+              <a class="tb-go" href="{{ go }}">{% if x.start %}從課文那一段讀起{% else %}讀全文與導讀{% endif %} →</a>
+              {%- if x.worksheet %}<a href="{{ x.worksheet | relative_url }}">列印學習單 →</a>{% endif %}
+              {%- for n in x.next %}<a href="{{ n.url | relative_url }}">{{ n.label }} →</a>{% endfor %}
+            </p>
+          </div>
+        </li>
+        {%- endfor %}
+      </ol>
+    </section>
+    {%- endfor %}
+
+    <section class="tb-seen" aria-labelledby="tb-seen">
+      <h2 id="tb-seen">這七篇是怎麼查到的</h2>
+      <p>依教育部課綱，以及學校公開的教學進度、課程計畫和考試範圍整理。課本每年可能換選文，各版本也不一樣；選到哪些篇、節錄到哪裡，都請以手邊的課本為準。</p>
+      <ul>
+        {%- for x in items %}
+        <li>
+          <b>{{ x.name }}</b>
+          <div>
+            {%- for s in x.seen %}
+            <p>{{ s.text }}（{{ s.year }}）<a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.label }} ↗</a></p>
+            {%- endfor %}
+          </div>
+        </li>
+        {%- endfor %}
+      </ul>
+      <p>最後查核：2026 年 12 月 24 日。</p>
+    </section>
+  </main>
+
+  {%- include book/footer.html -%}
+  <script src="{{ '/assets/js/book-reader.js' | relative_url }}?v=20261223-1" defer></script>
+</body>
+</html>

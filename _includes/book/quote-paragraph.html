@@ -1,4 +1,16 @@
-{%- comment -%} 從收錄的原文取出一整段，避免手抄出錯。參數 p：段落編號；要先有 page.chapter_url。{%- endcomment -%}
+{%- comment -%}
+  從收錄的原文取出一整段，避免手抄出錯。參數 p：段落編號；要先有 page.chapter_url。
+  一段太長、只取其中幾句時加 from／to：那幾句的開頭與結尾，照抄原文；前後省略的地方會標「……」。
+{%- endcomment -%}
 {%- assign qp_ch = site.books | where: 'url', page.chapter_url | first -%}
 {%- capture qp_open %}<p id="{{ include.p }}">{% endcapture -%}
-{{- qp_ch.content | split: qp_open | last | split: '</p>' | first -}}
+{%- assign qp_text = qp_ch.content | split: qp_open | last | split: '</p>' | first -%}
+{%- if include.from -%}
+  {%- assign qp_before = qp_text | split: include.from | first -%}
+  {%- assign qp_rest = qp_text | remove_first: qp_before -%}
+  {%- assign qp_keep = qp_rest | split: include.to | first -%}
+  {%- assign qp_after = qp_rest | remove_first: qp_keep | remove_first: include.to -%}
+  {%- if qp_before != '' -%}……{%- endif -%}{{- qp_keep -}}{{- include.to -}}{%- if qp_after != '' -%}……{%- endif -%}
+{%- else -%}
+  {{- qp_text -}}
+{%- endif -%}

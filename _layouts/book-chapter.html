@@ -34,6 +34,11 @@
     {%- capture page_title %}{{ page.title }}原文與白話導讀｜{{ book.title }}{% endcapture -%}
   {%- endif -%}
 {%- endif -%}
+{%- comment -%}課本選過的那一段有自己的名字（范進中舉、空城計），大家搜的是那個名字，不是回目{%- endcomment -%}
+{%- assign textbook = site.data.book_textbook | where: 'url', page.url | first -%}
+{%- if textbook and unit != '篇' -%}
+  {%- capture page_title %}{{ textbook.name }}原文與白話導讀｜{{ book.title }}{{ page.label }}{% endcapture -%}
+{%- endif -%}
 <head>
   {%- include book/head.html page_title=page_title description=page_desc og_image=book.og_image og_image_width=1200 og_image_height=630 og_image_alt=book.og_image_alt -%}
   <link href="{{ '/assets/css/book-reading.css' | relative_url }}?v={{ site.time | date: '%s' }}" rel="stylesheet">
@@ -124,6 +129,7 @@
     {% capture reading_links %}<p class="bk-edition-switch"><a href="{{ book_url | relative_url }}#edition-{{ edition.id }}">版本與用字說明</a></p>{% endcapture %}
     {% include book/reading-heading.html prefix='bk' meta_class='bk-meta' title=book.title book_url=book_url edition=edition.label links=reading_links %}
     {% include book/reading-entry.html %}
+    {% include book/textbook-note.html %}
 
     {% include book/chapter-guide.html book_id=book.id edition_id=edition.id chapter=page.chapter fidelity=edition.text_fidelity %}
 
