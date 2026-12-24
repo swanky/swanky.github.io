@@ -1,0 +1,59 @@
+/* 主題頁「資料一致性」：每一種先後的小圖、中間那條帳、一本攤開的帳本、保護練習。共用樣式在 se-topic.css */
+.tpc--consistency [data-seg="0"], .tpc--consistency[data-seg="0"] { --c: #cfddf9; --ct: #14234d; }
+.tpc--consistency [data-seg="1"], .tpc--consistency[data-seg="1"] { --c: #fdf0c9; --ct: #1c1a17; }
+.tpc--consistency [data-seg="2"], .tpc--consistency[data-seg="2"] { --c: #f9dc88; --ct: #1c1a17; }
+.tpc--consistency [data-seg="3"], .tpc--consistency[data-seg="3"] { --c: #eeb427; --ct: #1c1a17; }
+.tpc--consistency [data-seg="4"], .tpc--consistency[data-seg="4"] { --c: #264b9d; --ct: #fff; }
+
+/* ── 上半部：每一種先後 ── */
+.tpc--consistency .duo { background: repeating-linear-gradient(transparent 0 27px, rgba(143, 176, 245, .1) 27px 28px) var(--navy); }
+.tpc--consistency .duo__x { grid-template-rows: auto auto 1fr; } html:not(.tpjs) .tpc--consistency .duo__q > p { display: none; }
+.tpc--consistency .duo__l button { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+/* 一格是一種先後，一個點是一步，靠左靠右是兩個角色；出錯的最後一步畫叉 */
+.runs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; } .runs:empty { display: none; }
+.runs button { height: 60px; padding: 3px 0; border: 2px solid transparent; border-radius: 8px; background: rgba(143, 176, 245, .15); animation: pop .3s calc(var(--i) * 28ms) both; } .runs button:hover:not(:disabled) { border-color: #8fb0f5; } .runs button:disabled { cursor: default; }
+.runs svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; } .runs circle { fill: currentColor; stroke: none; } .runs .x2 { stroke-width: 2.6; stroke-linecap: round; }
+.runs .ok { color: #cfddf9; } .runs .bad { color: #f59a80; }
+.runs [aria-pressed="true"] { border-color: var(--gold); background: #fffdf9; } .runs .ok[aria-pressed="true"] { color: var(--blue); } .runs .bad[aria-pressed="true"] { color: #b23a22; }
+/* 中間一條是資料，兩邊是動手的人 */
+.lan { --w: 8.4rem; display: grid; grid-template-rows: auto 1fr auto; } .lan__h, .lan li { display: grid; grid-template-columns: minmax(0, 1fr) var(--w) minmax(0, 1fr); gap: 0 12px; }
+.lan.one { --w: 9.6rem; } .lan.one :is(.lan__h, li) { grid-template-columns: minmax(0, 1fr) var(--w); }
+.lan__h { align-items: end; font-size: .98rem; line-height: 1.35; } .lan__h b { padding: 0 4px 5px; } .lan__h b.c0 { color: #cfddf9; } .lan__h b.c1 { color: #f9dc88; } .lan__h span { padding: 4px 6px; border-radius: 8px 8px 0 0; background: #f6efe0; color: var(--ink); font-weight: 700; text-align: center; }
+.lan ol { min-height: 15.6rem; background: repeating-linear-gradient(#fffdf9 0 39px, #cfddf9 39px 40px) center / var(--w) 100% no-repeat; } .lan.one ol { background-position: right; }
+.lan li { min-height: 40px; padding-block: 3px; align-items: center; animation: step .32s calc(var(--i) * .15s) both; }
+.lan li p { position: relative; padding: 5px 10px; border-radius: 9px; font-size: .95rem; font-weight: 700; line-height: 1.36; } .lan .c0 p { background: #cfddf9; color: #14234d; } .lan .c1 p { grid-column: 3; grid-row: 1; background: #f9dc88; color: var(--ink); } .lan .boom p { background: #f0866a; color: #24100a; }
+.lan li p::after { content: ""; position: absolute; top: calc(50% - 7px); left: calc(100% - 1px); border: 7px solid transparent; border-left: 10px solid #cfddf9; border-right: 0; } .lan .c1 p::after { left: auto; right: calc(100% - 1px); border-left: 0; border-right: 10px solid #f9dc88; } .lan .boom p::after { border-right-color: #f0866a; }
+.lan li em { grid-column: 2; grid-row: 1; align-self: stretch; margin-block: -3px; padding-block: 4px; background: #fffdf9; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid #cfddf9; color: var(--ink); font-size: .95rem; font-style: normal; font-weight: 700; line-height: 1.32; text-align: center; } .lan li em.same { color: #6a6355; font-weight: 400; }
+.lan__n { margin-right: 1px; } .lan__w { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.lan__e { padding: 8px 14px; border-radius: 9px; font-weight: 700; line-height: 1.45; text-align: center; } .lan__e::before { margin-right: 7px; } .lan__e.bad { background: #f0866a; color: #24100a; } .lan__e.bad::before { content: "✗"; } .lan__e.ok { background: #f6c343; color: var(--ink); } .lan__e.ok::before { content: "✓"; }
+.duo__d section p { font-size: .98rem; line-height: 1.7; color: rgba(255, 255, 255, .9); } .duo__d .duo__r { margin-top: 6px; } .duo__r a { display: block; width: fit-content; padding: 3px 0; color: #cfddf9; font-size: .92rem; line-height: 1.45; } .duo__r a:hover { color: #fff; }
+@keyframes pop { from { opacity: 0; transform: scale(.7); } } @keyframes step { from { opacity: 0; transform: translateY(-8px); } }
+
+/* ── 下半部：一本攤開的帳 ── */
+.ledw { padding: 30px 0 44px; }
+.led { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.led__c { display: grid; grid-template-rows: auto auto 1fr; border: solid var(--ink); border-width: 0 0 0 3px; border-radius: 14px 14px 0 0; background: #fffdf9; } .led__c:nth-of-type(5) { border-right-width: 3px; } .led__c + .led__c { border-left: 3px double #d9826c; }
+.led__c header { margin-inline: -3px 0; padding: 10px 14px 9px; border: 3px solid var(--ink); border-radius: 14px 14px 0 0; background: var(--c); color: var(--ct); } .led__c + .led__c header { margin-left: -5px; } .led__c:nth-of-type(5) header { margin-right: -3px; }
+.led__c h2 { font-size: 1.62rem; line-height: 1.15; } .led__c header p { margin-top: 2px; font-size: .95rem; line-height: 1.4; }
+.led__p { padding: 10px 12px 6px; border-bottom: 1px solid #cfddf9; } .led__p svg { display: block; width: 100%; height: 84px; fill: none; stroke: #1c1a17; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; } .led__p text { fill: #1c1a17; stroke: none; font: 600 22px var(--font-display); text-anchor: middle; }
+.led__i { padding: 0 7px 10px; } .led .it { --tile: var(--c); --tc: var(--ct); min-height: 47px; border-radius: 0; border-bottom: 1px solid #cfddf9; } .led .it:hover { background: #f6efe0; }
+.led__t { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 38px; padding: 13px 20px 15px; border: 3px solid var(--ink); border-radius: 0 0 14px 14px; background: linear-gradient(transparent calc(100% - 8px), var(--ink) 0 calc(100% - 6.500px), transparent 0 calc(100% - 4.500px), var(--ink) 0 calc(100% - 3px), transparent 0) #f6efe0; font-size: 1.08rem; } .led__t b { font: 600 1.4rem/1.2 var(--font-display); } .led__t em { font: 600 1.4rem/1 var(--font-display); font-style: normal; font-variant-numeric: lining-nums; }
+.led__t strong { margin: -2px 14px 2px auto; padding: 6px 18px; border: 4px solid #b23a22; border-radius: 8px; background: #fffdf9; color: #b23a22; font: 600 1.5rem/1.2 var(--font-display); transform: rotate(-4deg); }
+@media (hover: hover) { .led__c .mv { transition: transform .4s; } .led__c:hover .mv { transform: translateY(-4px); } }
+
+/* ── 練習：五道保護 ── */
+.grd { margin-top: 8px; } .grd li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 14px 0; border-top: 1px solid #b9c8e8; } .grd p { font-size: .96rem; line-height: 1.5; color: #3c4767; } .grd p b { display: block; font-size: 1.1rem; color: #17203a; }
+.grd strong { display: flex; align-items: center; gap: 8px; font: 600 2.9rem/1 var(--font-display); font-variant-numeric: lining-nums; } .grd strong small { width: 5em; font: 700 .92rem/1.35 var(--font-sans); } .grd .bad strong { color: var(--bad); } .grd .ok strong { color: var(--ok); }
+.grd .runs { grid-column: 1 / -1; grid-template-columns: repeat(auto-fill, minmax(32px, 1fr)); margin: 0; } .grd .runs button { height: 56px; background: #fff; } .grd .runs .bad { color: var(--bad); } .grd .runs .ok { color: var(--blue); }
+
+@media (max-width: 1239px) {
+  .led { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 20px; } .led__c { grid-column: span 2; border-width: 0 3px 3px !important; border-style: solid !important; border-color: var(--ink) !important; scroll-margin-top: 66px; } .led__c:nth-of-type(n + 4) { grid-column: span 3; } .led__c header { margin: 0 -3px !important; } .led__c + .led__c { margin-left: -3px; }
+  .led__t { margin-top: 6px; border-radius: 14px; }
+}
+@media (max-width: 960px) { .led { grid-template-columns: minmax(0, 1fr); } .led__c, .led__c:nth-of-type(n + 4) { grid-column: auto; margin-left: 0 !important; } .led__i { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); column-gap: 14px; } }
+@media (max-width: 759px) {
+  .tpc--consistency .duo__l button { flex-direction: column; justify-content: center; gap: 0; }
+  .runs { grid-template-columns: repeat(6, minmax(0, 1fr)); } .lan { --w: 6.7rem; } .lan.one { --w: 7.4rem; } .lan__h, .lan li { gap: 0 11px; } .lan ol { min-height: 0; padding-bottom: 8px; background-image: linear-gradient(#fffdf9, #fffdf9); } .lan li { min-height: 46px; } .lan li p { padding: 5px 8px; font-size: .92rem; } .lan li em { font-size: .92rem; }
+  .led__t { gap: 6px 22px; padding-right: 20px; } .led__t strong { margin: 4px 0 6px; }
+  .grd li { grid-template-columns: minmax(0, 1fr); }
+}

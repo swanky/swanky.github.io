@@ -1,0 +1,11 @@
+{%- comment -%} 資料一致性的縮圖：五個索引標籤、一張帳、最下面的雙線，見 pic.html {%- endcomment -%}
+<svg class="pic" viewBox="0 0 316 138" aria-hidden="true">
+{%- assign fc = '#cfddf9,#fdf0c9,#f9dc88,#eeb427,#264b9d' | split: ',' -%}{%- assign bc = '#264b9d,#a87400,#a87400,#1c1a17,#264b9d' | split: ',' -%}
+{%- if lit -%}<path d="M2 18h312v118H2z" fill="none" stroke="var(--ln)" stroke-width="2.4"/>{%- else -%}<path d="M2 18h312v118H2z" fill="#fffdf9" stroke="#1c1a17" stroke-width="3"/>{%- endif -%}
+{%- for a in t.map -%}{%- assign s = forloop.index0 -%}{%- assign rx = s | times: 62.4 | plus: 2 -%}
+{%- if lit -%}<path d="M{{ rx }} 18V8q0-6 6-6h50.4q6 0 6 6v10M{{ rx | plus: 62.4 }} 18v100" fill="none" stroke="var(--ln)" stroke-width="1.8"/>
+{%- else -%}<path d="M{{ rx }} 18V8q0-6 6-6h50.4q6 0 6 6v10z" fill="{{ fc[s] }}" stroke="#1c1a17" stroke-width="2.4"/>{%- unless forloop.last -%}<path d="M{{ rx | plus: 62.4 }} 20v98" stroke="#e8b9ac" stroke-width="1.6"/>{%- endunless -%}{%- endif -%}
+{%- for i in a.items -%}<rect x="{{ rx | plus: 9 }}" y="{{ forloop.index0 | times: 11 | plus: 27 }}" width="44" height="6.6" rx="3.3" fill="{% if lit %}{% if lit contains i %}var(--hl){% else %}var(--dim){% endif %}{% else %}{{ bc[s] }}{% endif %}"/>{%- endfor -%}{%- endfor -%}
+<path d="M8 121h300M8 129h246M8 132.500h246" fill="none" stroke="{% if lit %}var(--ln){% else %}#1c1a17{% endif %}" stroke-width="1.8"/>
+{%- unless lit -%}<circle cx="284" cy="120" r="13" fill="#fffdf9" stroke="#b23a22" stroke-width="3"/><path d="m278 120 5 5 8-10" fill="none" stroke="#b23a22" stroke-width="3"/>{%- endunless -%}
+</svg>

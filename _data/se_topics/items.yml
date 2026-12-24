@@ -1,6 +1,7 @@
 # 主題頁用到、但不在 42 種檢查裡的項目。
 # t: 開頭＝做法條目（_se_library/techniques/），說明文字直接讀條目，這裡只補圖示、「從哪裡開始」「做完要有」；
-# g: 開頭＝圖解頁；其他開頭的說明都在這裡：a: 敏捷、r: 架構。同一項可以放在好幾個主題頁。
+# g: 開頭＝圖解頁；其他開頭的說明都在這裡：a: 敏捷、r: 架構、s: 資安、d: 需求與成效、c: 資料一致性。
+# 同一項可以放在好幾個主題頁。
 # org＝0 Scrum、1 極限程式設計、2 看板、3 更早或別的地方；who＝誰能開始，0 自己、1 要和別組談好、2 要主管一起決定（分法是本站建議）。
 # 網址錨點＝去掉前兩個字：t:ci → #ci、a:backlog → #backlog。
 t:version-control:
@@ -1857,3 +1858,493 @@ d:log:
   sources:
   - t: "Farnam Street：How a Decision Journal Changed the Way I Make Decisions"
     u: https://fs.blog/decision-journal/
+# ---- 資料一致性（c:）與這一頁用到的技巧條目 ----
+t:transactions:
+  icon: package-check
+  who: 0
+  what: 把幾個動作綁成一包：全部成功才算數，中間出錯就整包退回。做到一半的樣子別人看不看得到，要看「隔離等級」怎麼設。
+  start: 在測試環境，挑一段會連續改兩張表的程式，中間故意丟一個錯，看第一張表有沒有退回去。再執行這一行，看你的資料庫預設是哪一種隔離等級（寫法是 PostgreSQL 的）。
+  cmd: SHOW transaction_isolation;
+  proof: 一個測試：做到一半失敗，兩張表都和原來一樣。旁邊寫著用的是哪一種隔離等級
+  more: ['t:transactions', 'p:gray', 'p:codd']
+t:idempotency:
+  icon: repeat-1
+  who: 1
+  what: 同一個要求送來一次、兩次、十次，結果都和做一次一樣。做得到，才敢在沒有回音的時候再送。
+  start: 把系統裡會自動重試的地方列出來，一個一個問：「真的做了兩次，會怎樣？」答案是「多一筆」或「多扣錢」的，先改。
+  proof: 一張表：哪些動作重做沒關係、哪些會多一筆、各用什麼擋住
+  more: ['t:idempotency']
+t:saga:
+  icon: undo-2
+  who: 1
+  what: 一件事要跨好幾套系統，沒辦法一起鎖住。就拆成一步一步，每一步先想好怎麼退；後面失敗，就從最近做完的那一步，倒著一步一步退回去。
+  start: 把那件事的每一步寫成兩欄：做什麼、怎麼退。退不掉的，像是信寄出去了、貨出門了，排到最後面。
+  proof: 一張兩欄的表，和一次真的退回去的紀錄
+  more: ['t:saga', 't:microservices']
+t:cap:
+  icon: cloud-off
+  who: 2
+  what: 網路斷成兩邊時，湊不到過半的那一邊只能選一個：先停下來，等連得上再收；或照樣收，之後再想辦法併回來。平常沒斷，不必二選一。
+  start: 挑三個動作，例如看名單、報名、扣款，各問一句：「兩邊斷線的時候，寧可不給用，還是寧可之後再修？」請管業務的人一起答。
+  proof: 一張表：每個動作選了哪一邊，是誰決定的
+  more: ['t:cap', 'p:brewer', 'y:vote']
+t:end-to-end:
+  icon: badge-check
+  who: 0
+  what: 中間每一段都說「成功」，不代表最後真的到了。要由頭尾兩端，自己再核對一次。
+  start: 挑一件會經過好幾手的事，例如報名、付款、寄信。先不看中間的紀錄，直接問一位客人：「你收到信了嗎？金額對嗎？」
+  proof: 一次從頭對到尾的紀錄：送出幾筆、最後真的收到幾筆
+  more: ['t:end-to-end', 'w:e2e']
+t:formal-methods:
+  icon: sigma
+  who: 1
+  what: 把規則寫成一份很短的模型，請工具把每一種先後都走一遍，找出會出錯的那一種。這一頁最上面那張圖，就是它的縮小版。
+  start: 挑一個最怕出錯、又說不清楚的流程，先寫兩句話：哪些步驟可能同時發生、什麼事永遠不可以發生。再照 TLA+ 的入門教材，把它寫成模型。
+  proof: 一份小模型，和工具找到的一條「照這個順序就會出錯」
+  more: ['t:formal-methods', 'w:aws-tla', 'p:lamport']
+
+c:atomic:
+  t: 看和改，一步做完
+  en: Atomic conditional update
+  icon: combine
+  who: 0
+  what: 不要先問「還有嗎」，再回來改。把條件寫進修改的那一句，讓資料庫一次做完，中間沒有空檔讓別人插進來。
+  eg: 「剩下大於 0，才減 1」寫成同一句。兩個人同時按，資料庫讓一個人先改；輪到第二個人，條件重新算一次，已經不成立，就改到 0 筆。這是 PostgreSQL 的預設；設得更嚴格，它會直接報錯，要整包重來。
+  when: 名額、庫存、餘額、點數，任何「夠才扣」的地方。
+  start: 在程式裡找「先查、判斷、再改」的三段式，挑一個改成一句。改完一定要看「改到幾筆」：0 筆，就是沒搶到。
+  cmd: "UPDATE 場次 SET 剩下 = 剩下 - 1\n WHERE 編號 = 7 AND 剩下 > 0;"
+  proof: 兩個人同時按的測試，名單剛好 30 人
+  myth: 「寫之前再查一次」擋不住，只是把空檔縮小。查完到寫下去，中間還是插得進別人。
+  sources:
+  - t: "PostgreSQL：Transaction Isolation，Read Committed 一節"
+    u: https://www.postgresql.org/docs/current/transaction-iso.html
+c:unique:
+  t: 規定不准重複
+  en: Unique constraint
+  icon: fingerprint
+  who: 0
+  what: 請資料庫守住一條規定：這一欄，或這幾欄合起來，不可以有兩筆一樣。程式忘了檢查，它還是擋得住。
+  eg: 「場次加座位」不准重複。兩個人同時選 B12，後到的那一筆存不進去，程式接住以後，請他換一個位子。
+  when: 座位、單號，或規定一個人只能報一次的地方。
+  start: 挑一張表，先執行第一段，看有沒有已經重複的。有的話原樣留一份，一筆一筆問清楚，換位子或退款，不要直接刪。處理完，再用第二段加上規定；還有重複，會加不上去。
+  cmd: "SELECT 場次, 座位, count(*) FROM 名單\n GROUP BY 場次, 座位 HAVING count(*) > 1;\n\nALTER TABLE 名單 ADD UNIQUE (場次, 座位);"
+  proof: 一次被擋下來的紀錄，和使用者看到的那句話
+  myth: 只在程式裡檢查不夠，兩筆同時進來會一起通過。Rails 的說明就寫明：它內建的「不可重複」檢查，要另外在資料庫加規定才擋得住。
+  sources:
+  - t: "Rails Guides：Active Record Validations，uniqueness 一節"
+    u: https://guides.rubyonrails.org/active_record_validations.html
+  - t: "PostgreSQL：Constraints"
+    u: https://www.postgresql.org/docs/current/ddl-constraints.html
+c:lock:
+  t: 先鎖住，再動手
+  en: Pessimistic locking
+  icon: lock-keyhole
+  who: 0
+  what: 要改之前先拿到鎖，別人得等你放開，才能改同一筆。適合要先看好幾個數字、算一算才能決定的事。
+  eg: 退票要看是哪一場、剩幾天、能退幾成。先鎖住這一張票，看退過了沒有；還沒，才記一筆「待退款」，再放開。兩邊同時按，第二個看到已經有了，就不會退兩次。
+  when: 條件太多，寫不進一句修改；而且同一筆不會有很多人搶。
+  start: 挑一段「讀、算、寫」的程式，讀的那一句加上鎖。再量一下鎖了多久：中間不要等人，也不要呼叫別家的服務。
+  cmd: "BEGIN;\nSELECT * FROM 票 WHERE 編號 = 7 FOR UPDATE;\n-- 在這裡算、在這裡改\nCOMMIT;"
+  proof: 兩邊同時退同一張票的測試，和「最久鎖了幾秒」的數字
+  myth: 加了鎖不一定就沒事。跨機器的鎖會過期：拿到鎖的那一台卡住太久，醒來以為鎖還是自己的，其實已經給了別人。要再配一個越來越大的號碼，由收資料的那一邊檢查，比較舊的就不收。
+  sources:
+  - t: "PostgreSQL：Explicit Locking"
+    u: https://www.postgresql.org/docs/current/explicit-locking.html
+  - t: "Martin Kleppmann：How to do distributed locking（2016）"
+    u: https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html
+c:version:
+  t: 帶著版本號存檔
+  en: Optimistic locking
+  icon: file-clock
+  who: 0
+  what: 打開時記下這是第幾版。存的時候如果已經不是那一版，就先不存，讓他看看別人改了什麼。
+  eg: 兩個人同時改活動頁。阿明存檔時，畫面說「小美五分鐘前改了地點」。他看完再存，兩個改動都在。
+  when: 一頁會有好幾個人改，但剛好撞在一起的機會不高。
+  start: 挑最常有人說「我的修改不見了」的那一頁，加一欄版本號，存檔時比對。被擋的時候，畫面要說得出是誰、改了什麼。
+  cmd: "UPDATE 活動 SET 地點 = '新地點', 版本 = 4\n WHERE 編號 = 7 AND 版本 = 3;"
+  proof: 兩個視窗同時改、後存的那一個被擋下來的畫面
+  myth: 只跳一句「儲存失敗」，他打了半小時的字就不見了。擋下來的時候，他打的內容要留著。兩個人改到同一欄，就擺在一起讓人挑。
+  sources:
+  - t: "Martin Fowler：Optimistic Offline Lock"
+    u: https://martinfowler.com/eaaCatalog/optimisticOfflineLock.html
+  - t: "MDN：If-Match（網頁上的同一招）"
+    u: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/If-Match
+c:line:
+  t: 排成一排，一個一個來
+  en: Single writer, queue
+  icon: list-ordered
+  who: 1
+  what: 會搶的事，不要讓大家一起做。先全部收進一條隊伍，由同一支程式照順序處理，就沒有「同時」了。
+  eg: 開賣那一分鐘有 5,000 人按。先發號碼牌，後面照順序一張一張給，畫面上寫「你前面還有 320 人」。
+  when: 很多人搶同一樣東西，大家都在等同一把鎖，結果一起變慢的時候。
+  start: 找出最熱門的那一筆資料，看忙的時候有幾個人在等它、最久等幾秒。超過你能接受的，再談排隊。
+  proof: 一張圖：一分鐘進來多少、處理掉多少、最久等了幾秒
+  myth: 只有一個人處理，他停了，整排就停。要先想好誰來接手，也要決定隊伍多長就不再收。
+  sources:
+  - t: "Martin Thompson：Single Writer Principle（2011）"
+    u: https://mechanical-sympathy.blogspot.com/2011/09/single-writer-principle.html
+  - t: "AWS：Leader election in distributed systems（誰來接手）"
+    u: https://aws.amazon.com/builders-library/leader-election-in-distributed-systems/
+  more: ['y:queue']
+c:hold:
+  t: 先保留幾分鐘
+  en: Reservation with expiry
+  icon: hourglass
+  who: 2
+  what: 選好以後，給他一段時間慢慢填、慢慢付。時間到了沒有完成，位子自動放回去，給下一個人。
+  eg: 選好座位以後保留 30 分鐘，畫面上有倒數。時間到了沒付款就放掉，候補的人收得到通知。
+  when: 從選好到付款要好幾分鐘，中間又一直有人來問「還有沒有」。
+  start: 先和管業務的人決定三件事：保留幾分鐘、一個人最多保留幾個、剛好時間到才付成功的怎麼辦。再寫程式。
+  proof: 三個答案寫在同一頁，和一次「時間到自動放掉」的測試
+  myth: 最容易漏的就是第三件：錢付成功了，位子剛剛放掉。補一個位子給他，還是退錢，要先說好。
+  sources:
+  - t: "Stripe：Manage limited inventory（保留 30 分鐘到 24 小時）"
+    u: https://docs.stripe.com/payments/checkout/managing-limited-inventory
+c:same:
+  t: 大家照同一個順序鎖
+  en: Lock ordering, deadlock
+  icon: arrow-down-up
+  who: 1
+  what: 一次要鎖兩筆以上，就先說好順序，例如編號小的先。大家都照同一個順序，就不會互相等。
+  eg: 小美要從早場換到晚場，阿明剛好相反。兩個人都先鎖編號小的那一場，後到的等一下就好，不會兩邊都卡住。
+  when: 轉帳、換場、合併訂單這種，一次要改好幾筆的事。
+  start: 搜尋程式裡「一次鎖兩筆」的地方，看順序是不是都一樣。再確認被資料庫取消的那一次，程式會自己重做。
+  proof: 一份清單：哪些地方會鎖兩筆以上、照什麼順序；和一次卡住以後自動重做的紀錄
+  myth: 資料庫發現互相等，會挑一個取消，所以多半不會永遠卡住。可是沒有人接住那個錯，使用者看到的就是「失敗」。
+  sources:
+  - t: "PostgreSQL：Explicit Locking，Deadlocks 一節"
+    u: https://www.postgresql.org/docs/current/explicit-locking.html
+c:number:
+  t: 每張單一個號碼
+  en: Idempotency key
+  icon: hash
+  who: 1
+  what: 打開表單的時候，就先給這一次一個號碼。同一個號碼再送來，回上一次的結果，不再做一遍。
+  eg: 小美按了兩次「付款」，兩次帶著同一個號碼。第二次送到，系統把第一次的結果再回她一遍，錢只扣一次。
+  when: 付款、下單、寄信、發點數，任何多做一次就要道歉的事。
+  start: 挑一個付款或送出的動作，打開表單就產生號碼，重新整理也拿回同一個。收的那一邊先登記號碼，登記成功的那一次才往下做；做到一半又收到，就回「處理中」。對方明確說失敗了，例如卡片被拒，才換新的號碼。
+  proof: 同一個號碼連送兩次，兩次拿到一樣的回覆，資料只有一筆
+  myth: 比對內容一不一樣，分不出來：同一個人真的可能想買兩張一樣的票。號碼也不能等到重送時才產生，那樣每一次都是新的。
+  sources:
+  - t: "Stripe：Idempotent requests"
+    u: https://docs.stripe.com/api/idempotent_requests
+  - t: "AWS：Making retries safe with idempotent APIs"
+    u: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
+c:grey:
+  t: 按下去就先變灰
+  en: Disable on submit
+  icon: mouse-pointer-click
+  who: 0
+  what: 按過的按鈕先停用，寫上「處理中，請不要關掉」。手太快、連按兩下的，這樣就擋得住。
+  eg: 英國政府的通知服務發現，有人收到兩次邀請。原因是寄的人習慣把「寄出」按兩下。他們的按鈕可以設成「第二下不算」，不一定要變灰。
+  when: 每一顆送出按鈕，尤其是手機上、網路慢的時候會用到的。
+  start: 在測試用的網站上，把送出按鈕一顆一顆快按兩下，看資料變成幾筆。再把網路關掉按一次，看畫面會不會一直轉、沒有出路。
+  proof: 一張清單：哪幾顆連按會變兩筆，改好了沒有
+  myth: 這是體貼，不是保護。重新整理、程式自動重送，都不會經過那顆按鈕，後面還是要認號碼。換一支手機重填，號碼是新的，要另外規定「一人一場只能報一次」。灰掉的按鈕也有人看不清楚、搞不懂，旁邊要有字說明。
+  sources:
+  - t: "GOV.UK Design System：Button，避免重複送出一節"
+    u: https://design-system.service.gov.uk/components/button/
+c:seen:
+  t: 收過的，不再做
+  en: Idempotent consumer
+  icon: mail-check
+  who: 0
+  what: 同一則通知可能送來兩次。把處理過的編號記下來，再看到同一個，就回一聲「收到」，不再做一遍。
+  eg: 金流公司的「付款成功」送來兩次。第一次開了發票；第二次查到編號已經在表裡，就不再開一張。
+  when: 接別家的通知，或從隊伍裡拿工作出來做的程式。
+  start: 找到接通知的那支程式，在測試環境把同一則通知再送一次，看會不會多一張發票、多一封信。會，就加一張「收過的編號」表。
+  proof: 同一則通知送兩次的測試，結果只有一份
+  myth: 記下編號和「要開發票」這件事，要包在同一筆交易裡，不然中間當掉一次，就會漏開或重開。對方偶爾也會把同一件事發成兩則、編號不同，所以再用「哪一筆付款、哪一種通知」合起來擋一次。只看哪一筆付款，之後的退款通知也會被擋掉。
+  sources:
+  - t: "microservices.io：Idempotent Consumer"
+    u: https://microservices.io/patterns/communication-style/idempotent-consumer.html
+  - t: "AWS：SQS at-least-once delivery"
+    u: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html
+c:upsert:
+  t: 有就改，沒有才加
+  en: Upsert
+  icon: replace
+  who: 0
+  what: 不要先查有沒有，再決定新增還是修改。寫成一句，讓資料庫自己選，同時送來也只會有一筆。
+  eg: 每天同步會員名單，同一個人來了兩次。第一次新增，第二次只更新電話，不會多出一個他。
+  when: 匯入名單、同步資料、儲存設定，這種重跑一次也該一樣的工作。
+  start: 在測試環境，挑一支匯入程式，同一個檔案連跑兩次，看筆數會不會變多。會變多，就改成這一種寫法。
+  cmd: "INSERT INTO 會員 (編號, 電話) VALUES (7, '0900-000-000')\nON CONFLICT (編號) DO UPDATE SET 電話 = EXCLUDED.電話;"
+  proof: 同一個檔案匯入兩次，筆數一樣
+  myth: 要先有「不准重複」的規定，資料庫才知道哪兩筆算同一筆。舊檔案晚到，也會把新的蓋掉，要再配上序號。
+  sources:
+  - t: "PostgreSQL：INSERT，ON CONFLICT 一節"
+    u: https://www.postgresql.org/docs/current/sql-insert.html
+c:backoff:
+  t: 重試要有分寸
+  en: Backoff and jitter
+  icon: timer-reset
+  who: 1
+  what: 失敗了，不要馬上再試，也不要一直試。每次等久一點、把時間錯開，試幾次就停。
+  eg: 程式疊了五層，每一層都試三次，最底下的資料庫會收到 243 倍的要求。本來只是慢，這下真的倒了。
+  when: 呼叫別家的服務、連到別台機器的時候。前提是做兩次也沒關係。
+  start: 找出所有會自動重試的地方，寫下各試幾次、隔多久。盡量只留一層重試，其他的拿掉。
+  proof: 一張表：哪一層會重試、幾次、隔多久，放棄的時候誰會知道
+  myth: 重試是自私的：用對方更多的力氣，換自己成功。對方已經忙不過來了，越試越糟。
+  sources:
+  - t: "AWS：Timeouts, retries and backoff with jitter"
+    u: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+c:pending:
+  t: 先寫「處理中」
+  en: Pending state
+  icon: loader
+  who: 1
+  what: 動手以前先記一筆「處理中」，做完再改成「好了」。中途當掉，至少留得下線索，知道哪一筆要去查。
+  eg: 付款前先存「處理中」。機器重新開機以後，把超過十分鐘還在處理中的找出來，一筆一筆去問金流公司。
+  when: 一件事要呼叫別家、要等人，或要分好幾步的時候。
+  start: 看你的訂單有幾種狀態。只有「成功」和「失敗」，就加上「處理中」和「還在確認」，再寫每一種由誰去看。
+  proof: 一張狀態圖：每一種狀態接下來會變成什麼、停太久誰會知道
+  myth: 多一種狀態，就多一個會卡住的地方。沒有人每天去看「處理中」有幾筆，它只是換一種方式弄丟。
+  sources:
+  - t: "Stripe：How PaymentIntents work（付款會經過的狀態）"
+    u: https://docs.stripe.com/payments/paymentintents/lifecycle
+c:outbox:
+  t: 信和名單一起存
+  en: Transactional outbox
+  icon: mails
+  who: 0
+  what: 不要存完名單才去寄信，中間可能當掉。先把「要寄的信」和名單存在同一包，再由另一支程式慢慢寄。
+  eg: 小美的名單和她的確認信一起存進去。寄信的程式停了半小時，回來照著清單寄，一封也沒漏。
+  when: 存了自己的資料以後，還要通知別人：寄信、推播、告訴另一套系統。
+  start: 找一段「先存、再通知」的程式，在測試環境從兩行中間把它停掉，看會少什麼。再加一張「待寄」的表。
+  proof: 中途停掉再打開，該寄的都寄了，「待寄」的表也清空了
+  myth: 它保證不漏，沒有保證不重複。寄出去了、還沒劃掉就當機，會再寄一次，所以收的那一邊也要認得出來。
+  sources:
+  - t: "microservices.io：Transactional outbox"
+    u: https://microservices.io/patterns/data/transactional-outbox.html
+c:unknown:
+  t: 「不知道」也是一種結果
+  en: Unknown outcome
+  icon: message-circle-question-mark
+  who: 1
+  what: 送出去沒有回音，不等於失敗。先告訴客人「還在確認，先不要重刷」，再拿原本的號碼去查，查到了才說成功還是失敗。
+  eg: 付款等了 30 秒沒有回音。畫面寫「還在確認，請先不要重刷」，五分鐘後查到已經成功，確認信才寄出去。
+  when: 付款、轉帳、送件，任何「別家做了沒有，我這裡看不到」的事。
+  start: 找出畫面上寫「失敗」的地方，問一句：「是對方說失敗，還是我們沒等到？」沒等到的，改寫成「確認中」。
+  proof: 一份說明：多久去查一次、查幾次還不知道，就交給誰打電話問
+  myth: 換一張新的單重刷最快，也最容易扣兩次。要重送，就用原來的號碼，而且要趁早：Stripe 只保證把號碼留 24 小時，過了可能當成新的一筆。那時還不知道結果，就別再送，去對帳。
+  sources:
+  - t: "Stripe：Advanced error handling"
+    u: https://docs.stripe.com/error-low-level
+  - t: "Unmesh Joshi：Idempotent Receiver（為什麼分不出來）"
+    u: https://martinfowler.com/articles/patterns-of-distributed-systems/idempotent-receiver.html
+c:fix:
+  t: 補一筆，不要塗改
+  en: Compensating entry
+  icon: receipt-text
+  who: 1
+  what: 做錯了，不要回去改那一筆。另外做一筆相反的，寫上原因，兩筆都留著。
+  eg: 多扣了小美 500 元。帳上不是把 1,000 改成 500，是多一筆「退 500，重複扣款，阿明處理」。
+  when: 錢、庫存、點數，或任何別人已經看過、已經送出去的東西。
+  start: 找出最近一次「直接進資料庫改數字」，在紙上把它寫成一筆更正：原本是哪一筆、差多少、為什麼、誰改的。下次就照這張做，已經改好的不要再改一次。
+  proof: 一筆更正紀錄，看得出原本是多少、為什麼改
+  myth: 補回去，不等於沒有發生過。信已經寄了、客人也看到扣款了，還是要跟他說一聲。
+  sources:
+  - t: "Jim Gray：The Transaction Concept（1981，PDF）"
+    u: https://jimgray.azurewebsites.net/papers/theTransactionConcept.pdf
+c:mine:
+  t: 自己剛改的，要看得到
+  en: Read your own writes
+  icon: user-check
+  who: 0
+  what: 資料抄到別台要一點時間。別人晚幾秒看到沒關係，改的那個人要馬上看到，不然他會再改一次。
+  eg: 小美按了取消，回到名單還看到自己，就又按了一次。讓剛改過的人先看主要的那一份，就不會這樣。
+  when: 資料有副本、有暫存，或改完會跳回列表的地方。
+  start: 挑三個會改資料的畫面，改完立刻重新整理十次，看有沒有哪一次看到舊的。
+  proof: 一張紀錄：改完多久看得到新的，十次裡有幾次是舊的
+  myth: 「等一下再重新整理就好」，你知道，他不知道。他只會想：到底有沒有成功？至少寫一句「已經收到，名單稍後更新」。
+  sources:
+  - t: "Werner Vogels：Eventually Consistent（2008）"
+    u: https://www.allthingsdistributed.com/2008/12/eventually_consistent.html
+  - t: "Terry 等人：Session Guarantees for Weakly Consistent Replicated Data（PDF）"
+    u: https://www.cs.utexas.edu/~dahlin/Classes/GradOS/papers/SessionGuaranteesPDIS.pdf
+c:asof:
+  t: 寫上是幾點的資料
+  en: As-of time
+  icon: clock-3
+  who: 0
+  what: 數字旁邊寫上「截至幾點幾分」。兩張報表不一樣，先比時間，再比數字。
+  eg: 開會時一張寫 28 人，一張寫 30 人。一張是早上九點的，一張是十一點的，兩張都對。
+  when: 報表、大螢幕、貼進簡報的截圖，任何會被拿來比的數字。
+  start: 從這個星期要交的那一份報表開始，在標題下面加一行：資料截至幾點、算不算候補和取消。
+  proof: 每一張報表都看得到資料時間和算法
+  myth: 要寫的是資料的時間，不是印報表的時間。十點印的報表，裡面可能是昨天半夜的資料。
+  sources:
+  - t: "Pat Helland：Data on the Outside versus Data on the Inside（2005，PDF）"
+    u: http://cidrdb.org/cidr2005/papers/P12.pdf
+c:cache:
+  t: 改了，舊的也要換掉
+  en: Cache invalidation
+  icon: refresh-ccw
+  who: 0
+  what: 為了快，常把算好的結果先存一份。原本的改了，那一份也要跟著丟掉或更新，不然大家一直看到舊的。
+  eg: 活動換了地點，首頁還是舊地址。原來首頁先存好的那一份，要到明天早上才會換。
+  when: 有人說「我明明改了，怎麼別人看到的還是舊的」。
+  start: 列出你的系統在哪些地方存了第二份：瀏覽器、網站、報表。每一個都寫上，最久會舊多久。
+  proof: 一張表：哪裡存了第二份、最久舊多久、急的時候怎麼清掉
+  myth: 全部設成很短，等於白存。先問這個數字晚多久會出事：地址不能晚，瀏覽人數晚一小時沒有關係。
+  sources:
+  - t: "AWS：Caching challenges and strategies"
+    u: https://aws.amazon.com/builders-library/caching-challenges-and-strategies/
+c:seq:
+  t: 每則編號，舊的不理
+  en: Sequence number
+  icon: arrow-down-0-1
+  who: 1
+  what: 每改一次，號碼加一，跟著通知一起送。收到的號碼比手上的小，就是遲到的舊消息，不理它。
+  eg: 「取消」是第 3 則，先到了；「改成晚場」是第 2 則，晚了十分鐘才到。報到處看到 2 比 3 小，就不改。
+  when: 兩套系統靠通知同步，而且同一筆會連續改好幾次。
+  start: 看你收到的通知裡有沒有序號或版本。有，就存下來比。沒有，就請對方加；加不了，收到通知以後，回頭去問最新的樣子。
+  proof: 把三則通知倒著送的測試，最後的結果和照順序送一樣
+  myth: 不要拿「收到的時間」來排，遲到的那一則，收到的時間反而最晚。通知裡也要寫「現在是什麼樣子」；只寫「加 1、減 1」的，丟掉一則就永遠差一筆。
+  sources:
+  - t: "Stripe：Webhooks，Event ordering 一節"
+    u: https://docs.stripe.com/webhooks
+c:clock:
+  t: 別靠時鐘排先後
+  en: Clock skew
+  icon: clock-alert
+  who: 1
+  what: 每台電腦的時鐘都差一點。兩件事差不到幾秒，看時間排先後，就可能排反。
+  eg: 兩支手機差 3 秒。阿明回答小美的留言，時間反而比她的問題早，畫面上就跑到問題的上面去了。
+  when: 用「最後改的算數」決定留哪一份，而兩份是在不同機器上改的。
+  start: 找出程式裡拿時間比大小、決定誰贏的地方，改成由同一個地方發號碼。改不了的，寫明差幾秒以內不算數。
+  proof: 一份清單：哪些地方還在靠時間決定誰贏，輸的那一份有沒有留下來
+  myth: 對過時也還是會差，只是差得少一點。電腦對時的那一刻，時間還可能往回跳。
+  sources:
+  - t: "Unmesh Joshi：Lamport Clock"
+    u: https://martinfowler.com/articles/patterns-of-distributed-systems/lamport-clock.html
+  more: ['y:clock', 'p:lamport']
+c:quorum:
+  t: 過半數才算數
+  en: Majority quorum
+  icon: vote
+  who: 2
+  what: 資料放好幾台，超過一半說「寫好了」才算數。網路斷成兩邊，最多只有一邊湊得到過半，就不會各做各的。
+  eg: 五台壞兩台，剩下三台還是過半，照常收。斷成三台和兩台，兩台的那一邊就先停下來。
+  when: 要決定誰是主要的那一台，或這份資料絕對不能有兩種版本。
+  start: 不要自己寫。先查你用的資料庫或雲端服務：資料有幾份、壞幾台還能寫、會不會自動換一台當主要的。
+  proof: 一行字：我們有幾台，壞到第幾台就不能寫
+  myth: 六台沒有比五台耐壞：過半要四台，一樣只能壞兩台。所以多半用單數。
+  sources:
+  - t: "Unmesh Joshi：Majority Quorum"
+    u: https://martinfowler.com/articles/patterns-of-distributed-systems/majority-quorum.html
+  - t: "etcd：FAQ，Why an odd number of cluster members?"
+    u: https://etcd.io/docs/v3.5/faq/
+  more: ['y:vote', 'w:raft', 'w:paxos']
+c:merge:
+  t: 兩邊都改了，怎麼併
+  en: Conflict resolution
+  icon: git-merge
+  who: 2
+  what: 斷線時兩邊都照收，連上以後就會有兩份。哪些能自動併、哪些要請人選，要先決定。
+  eg: 亞馬遜的購物車會把兩份併成一份：加過的不會漏，刪掉的卻可能又跑出來。這個代價，是他們自己選的。
+  when: 要讓人離線也能改，或兩個地方都要能寫。
+  start: 把兩邊都會改的資料分成三種：併起來就好的、留最新就好的、一定要問人的。一種一種寫規則。
+  proof: 一張規則表，和一次「兩邊都改、再連上」的試做
+  myth: 「留最後改的那一份」最省事，也會悄悄丟掉另一份。至少把丟掉的留著，讓人找得回來。
+  sources:
+  - t: "DeCandia 等人：Dynamo: Amazon’s Highly Available Key-value Store（2007，PDF）"
+    u: https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf
+  - t: "Ink & Switch：Local-first software（2019）"
+    u: https://www.inkandswitch.com/essay/local-first/
+  more: ['w:dynamo', 'p:vogels']
+c:owner:
+  t: 一筆資料，一個主人
+  en: Single source of truth
+  icon: house
+  who: 2
+  what: 同一個數字好幾個地方都有，就先說好哪一個說了算。其他地方只能抄，不能改。
+  eg: 「剩幾個名額」報名系統有、官網有、主辦人的表格也有。說好聽報名系統的，其他兩個每小時抄一次。
+  when: 開會在吵「你的數字不對」；或兩套系統要接在一起以前。
+  start: 挑一個最常吵的數字，找出它出現在哪些地方，每一個都問：「你這個是從哪裡來的？」畫成一張圖。
+  proof: 一張表：這個數字的主人是誰、誰抄它、多久抄一次
+  myth: 指定主人，不是把別人的表格都收走。他會另外做一張，多半是因為少了一欄，先把那一欄補上。
+  sources:
+  - t: "microservices.io：Database per service"
+    u: https://microservices.io/patterns/data/database-per-service.html
+c:rule:
+  t: 先寫什麼絕不能錯
+  en: Invariant
+  icon: scale
+  who: 2
+  what: 寫下不管怎樣都要對的那幾句，例如名單不超過椅子、每一筆錢都找得到人。前面的保護和最後的對帳，都是為了守住它。
+  eg: 三十張椅子的活動，主辦人說：「名單可以收到 32 個，因為總有人不來。」這句話，工程師自己猜不到。
+  when: 開工以前；或出了事，卻吵不出到底算不算錯的時候。
+  start: 找管業務的人問三題：哪個數字不能超過？哪兩個數字一定要一樣？真的不對了，先保住哪一個？
+  proof: 三句以內的規定，寫在大家看得到的地方，測試也照著它寫
+  myth: 不要每一件都寫成「絕對不能錯」。越嚴格，就有越多人要等。瀏覽次數差幾次沒有關係，就寫明它可以差。
+  sources:
+  - t: "PostgreSQL：Constraints（把規定寫進資料庫）"
+    u: https://www.postgresql.org/docs/current/ddl-constraints.html
+c:recon:
+  t: 每天自動對一次
+  en: Reconciliation
+  icon: git-compare-arrows
+  who: 1
+  what: 兩邊的資料每天自動比一次，把不一樣的列出來。前面哪一道漏掉，最晚明天就有人知道。兩邊一起多一筆的，這樣比不出來，要另外數：同一個人、同一場，有沒有兩筆。
+  eg: 每天早上拿「付款成功」和「名單」來比。多出來兩筆：一筆錢收了，沒有人；一筆有人，沒有錢。
+  when: 錢、庫存、名單這種，兩套系統都有的資料。
+  start: 先別寫程式。這個星期用試算表手動對一次，看差幾筆、差在哪裡。真的對得出東西，再寫成每天自動跑。
+  proof: 每天一封信：兩邊各幾筆、差幾筆、是哪幾筆。零筆也要寄
+  myth: 「零筆就不用通知」最危險。沒收到信，分不出是沒有問題，還是對帳的程式早就停了。
+  sources:
+  - t: "Google SRE：Data Integrity（第三層：早一點發現）"
+    u: https://sre.google/sre-book/data-integrity/
+  - t: "GitHub：October 21 post-incident analysis（2018，斷線 43 秒，之後要人工對帳）"
+    u: https://github.blog/news-insights/company-news/oct21-post-incident-analysis/
+c:append:
+  t: 帳只加不改
+  en: Append-only ledger
+  icon: book-lock
+  who: 1
+  what: 每一次變動都加一行：幾點、誰、為什麼、加減多少。現在的數字，是把每一行加起來得到的。
+  eg: 有人問：「小美的點數怎麼少了 200？」翻得到那一行：上個月五號，換了一張票。只存一個總數，就說不出來。
+  when: 會有人來問「為什麼是這個數字」的東西：錢、點數、庫存、權限。
+  start: 挑一個現在只存總數的欄位，旁邊加一張明細表。兩個一起寫，每天比一次，看加起來對不對。
+  proof: 任挑一個人，說得出他的數字是哪幾行加起來的
+  myth: 只加不改，不代表什麼都要留一輩子。個人資料該刪還是要刪，所以姓名和電話不要寫進明細。
+  sources:
+  - t: "Square：Books, an immutable double-entry accounting database service（2019）"
+    u: https://developer.squareup.com/blog/books-an-immutable-double-entry-accounting-database-service/
+  - t: "Martin Fowler：Event Sourcing"
+    u: https://martinfowler.com/eaaDev/EventSourcing.html
+c:cents:
+  t: 錢不要用小數算
+  en: Money as integers
+  icon: coins
+  who: 1
+  what: 電腦算小數會有一點點誤差，加多了就差一塊。錢用最小單位的整數，或資料庫專門的數字型別來存；除不盡的，要說好給誰。
+  eg: 1,000 元三個人分，一個人 333 元，剩下的 1 元給誰？沒有寫清楚，每個月就差那一塊。
+  when: 拆帳、打折、算稅、換匯。
+  start: 請工程師查存錢的欄位是哪一種格式。是 float 或 double（會有一點誤差的小數），就排時間改：先備份，改完比一次總數。再找一個會除不盡的地方，寫清楚餘數給誰。
+  proof: 一個測試：1,000 元分三份，加回去還是 1,000 元
+  myth: 四捨五入不能解決。每一筆各自捨入再加起來，和先加起來再捨入，答案可能不一樣，要先說好用哪一種。
+  sources:
+  - t: "PostgreSQL：Numeric Types"
+    u: https://www.postgresql.org/docs/current/datatype-numeric.html
+  - t: "Martin Fowler：Money"
+    u: https://martinfowler.com/eaaCatalog/money.html
+  more: ['y:float']
+c:race:
+  t: 故意讓很多人同時按
+  en: Concurrency test
+  icon: users-round
+  who: 0
+  what: 平常試，都是一個人做完才換下一個，碰不到問題。寫一個測試，讓一百個人同時送出，再數結果對不對。
+  eg: 30 個名額，100 個人同時送。跑完名單有 33 個人，就知道還有空檔。加了保護再跑，剛好 30 個。
+  when: 有名額、有餘額、有「只能一次」的功能，上線以前。
+  start: 在測試環境，先對沒有保護的版本跑，親眼看它失敗，再加保護。一次沒事不算過，重複跑個幾十次。
+  proof: 一個測試：拿掉保護就失敗，加回去就通過
+  myth: 這種問題不少見。2017 年有研究者檢查 12 套電商程式，找到 22 個嚴重的漏洞，可以重複用禮券、把庫存弄亂。只測一個人按，一個也碰不到。
+  sources:
+  - t: "Warszawski、Bailis：ACIDRain（SIGMOD 2017，PDF）"
+    u: http://www.bailis.org/papers/acidrain-sigmod2017.pdf
+  - t: "PortSwigger：Race conditions"
+    u: https://portswigger.net/web-security/race-conditions
+  more: ['y:last-seat', 'y:tests']

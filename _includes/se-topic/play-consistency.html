@@ -1,0 +1,9 @@
+{%- comment -%} 練習：最後一個位子，要加哪幾道保護。計算在 assets/js/se-topic-consistency.js 的 tryOut() {%- endcomment -%}
+{%- assign grds = 'again|寫進去以前，再看一次|多問一次還剩幾位,grey|按下去，按鈕就變灰|改畫面就好,atomic|看和扣，一步做完|有位子才扣，沒有就不動,key|每張單一個號碼|同一個號碼只收一次,lock|先拿到鎖，才能動|別人先在旁邊等' | split: ',' -%}
+<div class="play"><h3>最後一個位子，你要加哪幾道保護？</h3>
+<p>同一支報名程式，會遇到兩種麻煩：兩個人搶最後一個位子，和同一個人來了兩次。下面五種常見的保護，挑幾道加上去，讓電腦把每一種先後都跑一遍，看哪一種麻煩擋得住。</p>
+<p class="play__a">種數是當場跑出來的，不是機率。「來了兩次」假設還有 5 個位子，兩次送來的是同一張單：號碼在打開表單時就給了，重新整理也拿回同一個。</p>
+<p class="nojs">這一題要打開瀏覽器的 JavaScript 才能玩。</p>
+<div class="pan"><div><h3>五道保護<small id="grdCnt"></small></h3><div class="pick">{% for g in grds %}{% assign v = g | split: '|' %}<button type="button" data-grd="{{ v[0] }}" aria-pressed="false"><b>{{ v[1] }}</b><span>{{ v[2] }}</span></button>{% endfor %}</div><button class="go" id="grdGo" type="button">把每一種先後都跑一遍</button></div><div id="grdRes" aria-live="polite"></div></div>
+<p class="home"><b>帶回去做</b><span>挑一件絕對不能錯的事，把例外情況表填完：同時按、按兩次、做到一半、沒有回音、兩邊不一樣。空著的格子，就是還沒有人想過的地方。</span></p>
+<p class="also">算出這些種數的程式：<a href="https://github.com/swanky/swanky.github.io/blob/master/assets/js/se-topic-consistency.js" target="_blank" rel="noopener">九件事和五道保護</a><a href="https://github.com/swanky/swanky.github.io/blob/master/tests/se-topic-consistency.test.mjs" target="_blank" rel="noopener">核對這些種數的測試</a></p></div>

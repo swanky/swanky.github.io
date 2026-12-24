@@ -1,0 +1,29 @@
+{%- comment -%}
+資料一致性的全貌圖。上面是九件會發生的事：兩種寫法，各把每一種先後跑一遍；一張小圖是一種先後，點了就看它一步一步怎麼走（計算在 assets/js/se-topic-consistency.js 的 explore()）；
+下面一本帳：五個索引標籤、每一欄一張說明圖，最下面一列合計，共 36 項。沒有 JavaScript 時停在第一件事，其他幾件的結果直接寫在按鈕下面。
+{%- endcomment -%}
+{%- assign c0 = t.cases[0] -%}{%- assign sides = 'a,b' | split: ',' -%}
+<div class="duo"><div class="wide duo__g">
+  <div class="duo__q"><h2>九件會發生的事</h2><p>每張小圖是一種先後，按了看它怎麼走。</p>
+    <ol class="duo__l">{% for c in t.cases %}<li><button type="button" data-try="{{ c.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ c.t }}<small>{{ c.d }}</small></button><p>「{{ c.a.t }}」有 {{ c.a.of }} 種先後，{{ c.a.n }} 種出錯。「{{ c.b.t }}」有 {{ c.b.of }} 種，都不會錯。{{ c.say }}</p></li>{% endfor %}</ol></div>
+  {% for s in sides %}{% assign v = c0[s] %}<section class="duo__x" data-side="{{ s }}" aria-label="{% if s == 'a' %}照一般的寫法{% else %}加了保護{% endif %}"><header><h3><span data-h>{{ v.t }}</span><small>{% if s == 'a' %}照一般的寫法{% else %}加了保護{% endif %}</small></h3><p class="duo__n{% if s == 'b' %} win{% endif %}"><b>{{ v.n }}</b><span>種會出錯<small data-p>一共 {{ v.of }} 種先後</small></span></p></header>
+    <div class="runs" role="group" aria-label="每一種先後"></div>
+    <div class="lan"><p class="lan__h" aria-hidden="true"><b class="c0">小美</b><span>{{ c0.c }}</span><b class="c1">阿明</b></p>
+      <ol>{% for r in t.trace[s] %}<li class="{% if r[0] == '小美' %}l c0{% else %}r c1{% endif %}"><p><span class="lan__w">{{ r[0] }}：</span>{{ r[1] }}</p><em>{{ r[2] }}</em></li>{% endfor %}</ol>
+      <p class="lan__e {% if s == 'a' %}bad{% else %}ok{% endif %}">{{ t.trace[s].last[3] }}</p></div></section>
+  {% endfor %}<div class="duo__s"><p class="duo__t" id="say" aria-live="polite">{{ c0.say }}</p><p class="duo__m" id="cost">代價：{{ c0.cost }}</p>
+    <details class="duo__d" id="diff"><summary>看保護怎麼寫，還有真的例子</summary><div></div></details></div>
+</div></div>
+<script type="application/json" id="cases">{{ t.cases | jsonify | replace: '</', '<\/' }}</script>
+<div class="ledw"><div class="led wide">
+{% for a in t.map %}{% assign s = forloop.index0 %}<section class="led__c" id="tp-s{{ s }}" data-seg="{{ s }}" aria-label="{{ a.name }}"><header><h2>{{ a.name }}</h2><p>{{ a.sub }}</p></header><div class="led__p" aria-hidden="true">
+{%- case s -%}
+{%- when 0 %}<svg viewBox="0 0 210 84"><g class="mv"><path d="M89 40h32v18H89z" fill="#e5a300"/><path d="M91 58v20M119 58v20M89 40V14h7v26M114 40V14h7v26M96 20h18" /></g><circle cx="38" cy="30" r="9" fill="#fffdf9"/><path d="M22 78V56a16 16 0 0 1 29-9l27 5v9l-26-2v19" fill="#264b9d"/><circle cx="172" cy="30" r="9" fill="#fffdf9"/><path d="M188 78V56a16 16 0 0 0-29-9l-27 5v9l26-2v19" fill="#f6c343"/></svg>
+{%- when 1 %}<svg viewBox="0 0 210 84"><rect x="16" y="26" width="76" height="32" rx="9" fill="#264b9d"/><path d="M34 42h40" stroke="#fffdf9" stroke-width="3.6"/><g class="mv"><path d="M68 48v26l7-6 5 11 7-3-5-11h10z" fill="#fffdf9"/></g><path d="M54 18V8M34 19l-5-8M74 19l5-8" /><g fill="#fffdf9"><path d="M124 10h34v26h-34zM124 48h34v26h-34z"/></g><path d="M131 19h20M131 27h12M131 57h20M131 65h12" stroke-width="1.8"/><path d="m166 23 5 6 11-13" stroke="#1c7a55" stroke-width="3.6"/><path d="m167 54 14 14m0-14-14 14" stroke="#b23a22" stroke-width="3.6"/></svg>
+{%- when 2 %}<svg viewBox="0 0 210 84"><path d="M12 26h46v34H12z" fill="#fffdf9"/><circle cx="35" cy="43" r="9" fill="#e5a300"/><path d="M94 26h46v34H94z" stroke-dasharray="5 5"/><path d="M103 37h28M103 44h28M103 51h17" stroke-dasharray="4 4" stroke-width="1.8"/><path d="M156 26h46v34h-46z" stroke-dasharray="5 5"/><path d="m156 28 23 17 23-17" stroke-dasharray="5 5" stroke-width="1.8"/><g class="mv"><path d="m79 8-14 30h12l-6 24 20-32h-12l8-22z" fill="#b23a22" stroke-width="1.8"/></g><path d="M12 74h46" stroke="#1c7a55" stroke-width="4"/></svg>
+{%- when 3 %}<svg viewBox="0 0 210 84"><path d="M18 8h62v68H18z" fill="#fffdf9"/><path d="M27 20h26M27 30h44M27 40h44" stroke-width="1.8"/><path d="M130 8h62v68h-62z" fill="#fffdf9"/><path d="M139 20h26M139 30h44M139 40h44" stroke-width="1.8"/><text x="49" y="67">30</text><text x="161" y="67">28</text><g class="mv"><path d="M94 36h22M94 48h22" stroke-width="3.4"/><path d="m112 26-14 32" stroke="#b23a22" stroke-width="3.4"/></g></svg>
+{%- when 4 %}<svg viewBox="0 0 210 84"><path d="M105 14v60M84 76h42" stroke-width="3.4"/><g class="mv"><path d="M42 24h126" stroke-width="3.4"/><path d="M42 24 24 54h36zM168 24l-18 30h36z" fill="#fffdf9" stroke-width="1.8"/><path d="M21 54h42a21 13 0 0 1-42 0zM147 54h42a21 13 0 0 1-42 0z" fill="#e5a300"/></g><circle cx="105" cy="13" r="5.5" fill="#fffdf9"/></svg>
+{%- endcase -%}
+</div><div class="led__i">{% for i in a.items %}{% include se-topic/it.html ref=i %}{% endfor %}</div></section>{% endfor %}
+<p class="led__t"><b>合計</b><span>椅子 <em>30</em> 張</span><span>名單 <em>30</em> 人</span><span>付款 <em>30</em> 筆</span><span>確認信 <em>30</em> 封</span><strong>對得起來</strong></p>
+</div></div>

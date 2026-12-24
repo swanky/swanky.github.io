@@ -1,0 +1,384 @@
+# 主題頁「資料一致性」：/education/software-engineering/consistency/，版型 _layouts/se-topic.html。共用欄位說明見 testing.yml 開頭。
+# cases 是全貌圖上半部的九件事。a＝照一般的寫法，b＝加了保護；of＝一共有幾種先後，n＝其中幾種會出錯。
+# 這些種數由 assets/js/se-topic-consistency.js 的 explore() 真的跑出來，tests/se-topic-consistency.test.mjs 會核對兩邊一致；trace 是沒有 JavaScript 時顯示的那一次，也會核對。
+# say 一句話、cost 代價、rt／real 真的發生過或文件怎麼寫、code 保護寫起來像什麼、src 出處。
+id: consistency
+name: 資料一致性
+own: true
+h: 平常都對，｜兩個人同時按就錯
+lead: 系統自己試都對，一上線、人一多，就有人被扣兩次錢，或同一個位子賣給兩個人。差別在誰先誰後，也在同一件事來了幾次。選一件會發生的事，程式把每一種先後都跑一遍：一邊照一般的寫法，一邊加了保護。下面的帳本，是 36 種讓數字對得起來的做法。
+hint: 先挑一筆絕對不能錯的來想
+note: 每一種先後，都是瀏覽器當場把兩邊的程式跑完算出來的，不是事先寫好的答案。種數不是機率：平常多半是一個人做完才換下一個，所以自己試都對；人一多，其他幾種就會碰到。步驟簡化過，真的系統會更多種。帳本的分法是本站整理。
+views:
+- id: map
+  t: 一本帳
+- id: lv
+  t: 三個程度
+- id: sit
+  t: 手上的事
+- id: who
+  t: 誰能開始
+cases:
+- id: last
+  t: 最後一個名額
+  c: 還剩幾位
+  d: 兩個人同時按
+  a: {t: 先看，再寫, n: 4, of: 6}
+  b: {t: 看和寫，一步做完, n: 0, of: 2}
+  say: 兩個人都看到「還剩 1 位」，也都寫了進去。看和寫中間的那一點空檔，別人插得進來。
+  cost: 慢一步的人會看到「剛剛額滿了」，畫面要接得住。工作人員從後台加人，也要走同一句。
+  rt: 真的發生過
+  real: 2015 年，一位資安研究員用兩個瀏覽器同時送出轉帳。試到第六次，一張只有 5 美元的星巴克禮物卡轉了兩次，原本 15 美元的三張卡變成 20 美元。他買了 16.7 美元的東西，再把漏洞回報給公司。
+  code: "UPDATE 場次 SET 剩下 = 剩下 - 1\n WHERE 編號 = 7 AND 剩下 > 0;\n-- 改到一筆，才寫進名單；兩句包成一筆交易"
+  src:
+  - t: "Egor Homakov：Hacking Starbucks for unlimited coffee（2015）"
+    u: http://sakurity.com/blog/2015/05/21/starbucks.html
+- id: twice
+  t: 按了兩次
+  c: 名單和帳
+  d: 沒反應，又按一下
+  a: {t: 來一次，做一次, n: 6, of: 6}
+  b: {t: 每張單一個號碼, n: 0, of: 4}
+  say: 不管哪一次先跑，都報了兩次、扣了兩次。兩次按都帶著同一個單號，第二次才認得出來。
+  cost: 單號要在按下去以前就產生，也要說好記多久。
+  rt: 真的發生過
+  real: 2015 年，英國一間郵局把 8,000 英鎊現金轉到另一個服務點。畫面沒有換頁，Enter 還按得下去，一連按了四次，系統就記了四次，帳上差了 24,000 英鎊。法院說這是系統的缺陷，不能說成人為疏失。同樣的事，廠商查出五年裡有 112 次、影響 88 間分局，法院認定至少 114 次。
+  code: "INSERT INTO 報名 (單號, 姓名)\nVALUES ('A1', '小美')\nON CONFLICT (單號) DO NOTHING;\n-- 真的新增到一筆，才往下扣款"
+  src:
+  - t: "英國高等法院：Bates v Post Office，446 至 448 段（2019，PDF）"
+    u: https://www.judiciary.uk/wp-content/uploads/2019/12/bates-v-post-office-judgment.pdf
+  - t: 郵局內部說明：按了四次 Enter 的經過
+    u: https://postofficeinquiry.dracos.co.uk/projects/evidence/POL00322166/
+- id: crash
+  t: 做到一半當掉
+  c: 三樣東西
+  d: 錢扣了，名單還沒寫
+  a: {t: 一路做下去, n: 2, of: 4}
+  b: {t: 先記下來，再動手, n: 0, of: 5}
+  say: 當在中間，錢收了，人卻不在名單上，而且沒有人知道。先記一筆「處理中」，重新開機以後，才知道要補哪一筆。
+  cost: 多一支補做的程式，要有人看它有沒有卡住。補扣以前，先看她有沒有另外重報；信偶爾會寄兩封。
+  rt: 文件上怎麼寫
+  real: 信和名單要一起存，再由另一支程式去寄。寄信的程式也可能寄完才當掉，重新開機又寄一次，所以收的那一邊要認得出重複的。
+  code: "INSERT INTO 付款單 VALUES ('A1', '處理中');\n-- 先存好，才去扣款。扣到了，再存這一包\nBEGIN;\n INSERT INTO 名單 …;\n INSERT INTO 待寄的信 …;\nCOMMIT;"
+  src:
+  - t: "microservices.io：Transactional outbox"
+    u: https://microservices.io/patterns/data/transactional-outbox.html
+- id: silent
+  t: 付款沒有回音
+  c: 銀行那一邊
+  d: 不知道扣了沒有
+  a: {t: 等不到，就再扣一次, n: 1, of: 3}
+  b: {t: 同一個單號，再送一次, n: 0, of: 3}
+  say: 沒有回音有兩種：沒有送到，或送到了、只是回音不見。從你這一邊看，兩種長得一模一樣。
+  cost: 對方也要認得單號，才擋得住第二次。
+  rt: 文件上怎麼寫
+  real: 金流公司 Stripe 請大家把「500 錯誤」當成不知道：錢可能已經扣了。這時用同一個單號再送，只會拿到同一個答案，要直接去查那一筆；還沒弄清楚以前，也不要換新的單號。
+  code: "POST /付款\nIdempotency-Key: A1\n-- 24 小時內重送，單號和內容都不能換"
+  src:
+  - t: "Stripe：Advanced error handling"
+    u: https://docs.stripe.com/error-low-level
+- id: edit
+  t: 兩個人改同一頁
+  c: 活動頁
+  d: 後存的蓋掉先存的
+  a: {t: 整張存回去, n: 4, of: 6}
+  b: {t: 帶著版本號存, n: 0, of: 6}
+  say: 後存的人把整張寫回去，先存的那一筆就不見了，而且兩個人都看到「已儲存」。
+  cost: 後存的人要重看一次，再存一次。匯入、從後台直接改，也要跟著加版本號。
+  rt: 真的發生過
+  real: 2025 年 10 月亞馬遜雲端大當機，起因是兩支自動程式同時在改同一筆網址紀錄。慢的那一支先檢查過、耽擱了很久才寫，檢查的結果早就過期，舊的蓋掉新的，最後整筆被清空。
+  code: "UPDATE 活動 SET 地點 = '新地點', 版本 = 4\n WHERE 編號 = 7 AND 版本 = 3;\n-- 改到零筆：有人先改了，或這一筆已經刪了"
+  src:
+  - t: "AWS：DynamoDB 服務中斷說明（2025 年 10 月）"
+    u: https://aws.amazon.com/message/101925/
+- id: stale
+  t: 剛取消，又看到自己
+  c: 三份名單
+  d: 名單有三份
+  a: {t: 問到哪一份，算哪一份, n: 6, of: 12}
+  b: {t: 剛改過，就問主要的那份, n: 0, of: 6}
+  say: 改的是主要的那一份，副本晚一點才抄到。中間這段時間去問副本，看到的還是舊的。
+  cost: 主要的那一份比較忙，所以只讓剛改過的人去問它。
+  rt: 文件上怎麼寫
+  real: 亞馬遜的資料庫 DynamoDB，平常讀到的就可能不是剛寫好的，隔一下再讀才會是新的。一定要最新的，要另外指定。
+  code: "剛改過的 60 秒內 → 讀主要的那份\n其他時候 → 讀副本\n-- 副本落後超過 60 秒，還是會看到舊的"
+  src:
+  - t: "AWS：DynamoDB read consistency"
+    u: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html
+- id: late
+  t: 後到的先到
+  c: 報到處看到的
+  d: 三則通知，順序亂了
+  a: {t: 收到什麼，照著改, n: 4, of: 6}
+  b: {t: 每則編號，舊的不理, n: 0, of: 6}
+  say: 送出去的順序，不等於收到的順序。最後才到的那一則，不一定是最新的。
+  cost: 編號要由同一個地方發，不能看各台電腦的時鐘。
+  rt: 文件上怎麼寫
+  real: Stripe 寫明：不保證照發生的順序送通知，同一則也可能送來兩次。通知上的時間也不能拿來排先後。
+  code: "INSERT INTO 報到名單 (報名, 狀態, 序號)\nVALUES ('A1', '取消', 3)\nON CONFLICT (報名) DO UPDATE\n SET 狀態 = '取消', 序號 = 3\n WHERE 報到名單.序號 < 3;"
+  src:
+  - t: "Stripe：Webhooks"
+    u: https://docs.stripe.com/webhooks
+- id: move
+  t: 報表少算一個人
+  c: 兩場的名單
+  d: 有人中途換場
+  a: {t: 一場一場數, n: 2, of: 6}
+  b: {t: 先拍一張照片再數, n: 0, of: 3}
+  say: 她從早場換到晚場，報表剛好數到一半，就算成 0 次或 2 次。程式沒有寫錯，只是看到一半的樣子。
+  cost: 看到的是拍照那一刻的數字，要寫上是幾點的資料。
+  rt: 文件上怎麼寫
+  real: PostgreSQL 的預設設定，同一筆交易裡查兩次，可能看到不一樣的資料。改用「可重複讀」，整筆交易看到的都是第一次查詢那一刻的樣子。換場的「拿掉」和「加入」也要包成一筆，照片才不會剛好拍到一半。
+  code: "BEGIN ISOLATION LEVEL REPEATABLE READ;\n 數早場；數晚場；\nCOMMIT;"
+  src:
+  - t: "PostgreSQL：Transaction Isolation"
+    u: https://www.postgresql.org/docs/current/transaction-iso.html
+- id: stuck
+  t: 互相等，卡住了
+  c: 兩場的鎖
+  d: 兩個人互換場次
+  a: {t: 各鎖各的, n: 2, of: 4}
+  b: {t: 都照同一個順序鎖, n: 0, of: 2}
+  say: 小美鎖著早場等晚場，阿明鎖著晚場等早場，誰也不放手。保護加得不對，也會出事。
+  cost: 每一個會上鎖的地方，都要守同一個順序。
+  rt: 文件上怎麼寫
+  real: PostgreSQL 的建議是：所有程式都照同一個順序去鎖，就不會互相等。真的卡住了，資料庫會挑一個取消，所以程式要準備好再做一次。
+  code: "SELECT * FROM 場次\n WHERE 編號 IN (3, 7)\n ORDER BY 編號 FOR UPDATE;"
+  src:
+  - t: "PostgreSQL：Explicit Locking"
+    u: https://www.postgresql.org/docs/current/explicit-locking.html
+trace:
+  a:
+  - [小美, 看：還剩 1 位, 剩 1 位, ""]
+  - [阿明, 看：還剩 1 位, 剩 1 位, ""]
+  - [小美, 寫進名單, 剩 0 位, ""]
+  - [阿明, 寫進名單, 剩 -1 位, "名單 31 人，椅子只有 30 張"]
+  b:
+  - [小美, 有位子才扣，搶到了, 剩 0 位, ""]
+  - [阿明, 沒有位子，說額滿了, 剩 0 位, "名單 30 人，剛好坐滿"]
+map:
+- name: 同時按
+  sub: 兩個人搶同一個
+  items: ['t:transactions', 'c:atomic', 'c:unique', 'c:lock', 'c:version', 'c:line', 'c:hold', 'c:same']
+- name: 按兩次
+  sub: 同一件事又來一次
+  items: ['t:idempotency', 'c:number', 'c:grey', 'c:seen', 'c:upsert', 'c:backoff']
+- name: 做到一半
+  sub: 錢扣了，名單沒寫
+  items: ['c:pending', 'c:outbox', 'c:unknown', 't:saga', 'c:fix', 't:fallacies']
+- name: 兩邊不一樣
+  sub: 副本慢了一步
+  items: ['c:mine', 'c:asof', 'c:cache', 'c:seq', 'c:clock', 't:cap', 'c:quorum', 'c:merge']
+- name: 最後對帳
+  sub: 錯了，要有人發現
+  items: ['c:owner', 'c:rule', 'c:recon', 'c:append', 'c:cents', 't:end-to-end', 'c:race', 't:formal-methods']
+levels:
+- who: 不寫程式，但名單、庫存或帳對不起來時，要找得出原因。
+  goal: 先會 12 項：講得清楚哪一筆不能錯、錯了誰會先發現。
+  read:
+  - k: 動手玩
+    t: 最後一個名額，誰搶到？
+    u: play/last-seat/
+  - k: 故事
+    t: 英國郵局 Horizon 冤案
+    u: events/horizon/
+  - k: 零基礎課
+    t: 想清楚要做什麼：額滿到底怎麼算
+    u: learn/from-zero/requirements/
+  do: 挑一張你每個月都在對的表，找出上個月對不起來的三筆，一筆一筆問：是按了兩次、做到一半，還是兩邊的資料時間不同。
+  out: 一張例外表：同時按、按兩次、做到一半、沒有回音，各會怎樣、誰會發現
+  items: ['c:number', 'c:grey', 'c:hold', 'c:pending', 'c:unknown', 'c:asof', 'c:owner', 'c:rule', 'c:recon', 'c:append', 'c:cents', 't:end-to-end']
+- who: 會寫程式或開規格，做過報名、訂單或付款。
+  goal: 再會 12 項：看得出哪一段中間插得進別人，也知道保護要加在哪裡。
+  read:
+  - k: 做法
+    t: 交易與隔離等級
+    u: techniques/transactions/
+  - k: 做法
+    t: 冪等
+    u: techniques/idempotency/
+  - k: 人物
+    t: Jim Gray：交易這件事是他想清楚的
+    u: people/gray/
+  do: 在你的系統裡找一個「先查、再寫」的地方，寫一個兩個人同時做的測試。先看它失敗，再加保護。
+  out: 一個會先失敗、後通過的「同時按」測試
+  items: ['t:transactions', 'c:atomic', 'c:unique', 'c:lock', 'c:version', 't:idempotency', 'c:seen', 'c:upsert', 'c:outbox', 'c:mine', 'c:cache', 'c:race']
+- who: 資料分在好幾套系統、好幾台機器，或好幾家公司。
+  goal: 最後 12 項講斷線時誰說了算，和怎麼接回來。
+  read:
+  - k: 文章
+    t: Dynamo：Amazon 的高可用鍵值儲存
+    u: articles/dynamo/
+  - k: 人物
+    t: Leslie Lamport：沒有共同的時鐘，怎麼排先後
+    u: people/lamport/
+  - k: 書
+    t: 資料密集型應用系統設計
+    u: books/ddia/
+  do: 畫出一筆訂單會經過的每一套系統，在每一段線上寫：斷在這裡，兩邊各會是什麼樣子，誰去補。
+  out: 一張斷線圖：每一段斷了，誰知道、誰去查、多久補好
+  items: ['c:line', 'c:same', 'c:backoff', 't:saga', 'c:fix', 't:fallacies', 't:cap', 'c:seq', 'c:clock', 'c:quorum', 'c:merge', 't:formal-methods']
+jobs:
+- group: 有人來抱怨
+  list:
+  - t: 客戶說：我被扣了兩次錢
+    why: 用扣款時間、金額和卡號末四碼去問金流公司：一共成功了幾筆、各是哪一張單，再決定退哪一筆。只拿一個單號去問，會漏掉另一張單。沒查清楚就退，可能又多錯一次。
+    items: ['c:unknown', 'c:number', 'c:fix']
+    add:
+    - w: 同一天有好幾個人說
+      i: ['c:recon', 'c:seen']
+    stop: 查到實際扣了幾次，多扣的退了款，重複的來源也堵住了。
+  - t: 同一個位子，賣給了兩個人
+    why: 還在賣，就先暫停這一場，查一次有沒有別的位子也重複。兩位都拿得出確認信，都沒有錯：訂單留著，誰換位子、怎麼補償，由你們出面談。最後才修程式。
+    items: ['c:rule', 'c:atomic', 'c:race']
+    add:
+    - w: 位子有編號
+      i: ['c:unique']
+    stop: 兩位都安排好了，別的位子也查過沒有重複。修好的版本上線了，「兩個人同時按」的測試會過。
+  - t: 我明明改了，怎麼又變回來
+    why: 問一下還有誰在改這一頁。多半是兩個人前後打開，後存的蓋掉先存的；也可能是一則舊通知晚到。
+    items: ['c:version', 'c:seq', 'c:mine']
+    add:
+    - w: 只有一個人看到舊的
+      i: ['c:cache']
+    stop: 改掉的內容補回去了，也說得出是被誰、在什麼時候蓋掉的。同樣再做一次，會被擋下來。
+  - t: 兩張報表，人數不一樣
+    why: 不急著找誰算錯，對兩件事就好：各是幾點的資料，還有「報名人數」算不算候補和取消。
+    items: ['c:asof', 'c:owner', 'c:rule']
+    add:
+    - w: 時間和算法都一樣，還是不同
+      i: ['c:recon']
+    stop: 兩張報表都寫著資料時間和算法，差的是哪幾筆，指得出來。
+- group: 還沒做
+  list:
+  - t: 要做搶名額、搶優惠券
+    why: 最後一個給誰、能不能先保留、幾分鐘沒付款就放掉，都是人要決定的。規則寫定了，才知道要用哪一道保護。
+    items: ['c:rule', 'c:atomic', 'c:hold']
+    add:
+    - w: 開賣那一刻人很多
+      i: ['c:line']
+    stop: 在測試環境，一百個人同時搶三十個位子，剛好三十個人搶到，其他人看到的是「額滿」，不是錯誤畫面。
+  - t: 第一次要接線上付款
+    why: 順利的那一條，照金流公司的範例接就好。會出事的是「不知道有沒有成功」，要從這一種開始想。
+    items: ['c:unknown', 'c:number', 'c:pending']
+    add:
+    - w: 怕有人連按
+      i: ['c:grey']
+    - w: 對方會主動通知結果
+      i: ['c:seen', 'c:seq']
+    stop: 用測試用的卡，拔掉網路、按兩次、付完就關視窗，三種都試過，錢和名單對得起來。
+  - t: 兩套系統要同步名單
+    why: 總要有一邊說了算。兩邊都能改，總有一天會同時改。
+    items: ['c:owner', 'c:seq', 'c:recon']
+    add:
+    - w: 兩邊都一定要能改
+      i: ['c:merge']
+    stop: 寫得出「不一樣的時候聽誰的」，每天也有一份差異清單。
+  - t: 一件事要跨三家公司才做得完
+    why: 沒有辦法三家一起鎖住。每一步先寫好怎麼退，最難退的放在最後。
+    items: ['t:saga', 'c:pending', 'c:fix']
+    add:
+    - w: 有一家常常沒有回音
+      i: ['c:unknown', 'c:backoff']
+    stop: 每一步都寫了「失敗時誰去退、怎麼退」，也在測試環境真的退過一次。
+  - t: 斷線的時候，也要讓人繼續用
+    why: 挑出斷線也能收下的事，像留言、加進購物車。會賣超過的那幾件，斷線時就先停，畫面上講清楚。
+    items: ['t:cap', 'c:merge', 'c:clock']
+    add:
+    - w: 資料存在好幾台機器
+      i: ['c:quorum']
+    stop: 拔掉網路試過一次，接回來以後，兩邊收到的單一筆都沒有少，也沒有重複。
+- group: 已經上線
+  list:
+  - t: 付款顯示失敗，銀行卻扣了款
+    why: 畫面上的「失敗」，可能只是等太久。查到結果以前，不要請客戶再刷一次。
+    items: ['c:unknown', 'c:pending', 'c:number']
+    stop: 那一位補到了位子，或錢退了；也查過還有誰被扣了款、卻看到「失敗」。畫面改成「還在確認，先不要重刷」。
+  - t: 每個月都有幾筆對不起來，用手改掉
+    why: 一改掉，原因就跟著不見了。先留下每一筆差額和當時的紀錄，再看它們有沒有共同點。
+    items: ['c:append', 'c:recon', 'c:fix']
+    add:
+    - w: 差的都是一兩塊錢
+      i: ['c:cents']
+    stop: 這個月每一筆差額都寫得出原因，也查得到是誰、為什麼改的帳。
+  - t: 只有忙的時候才出錯，平常試不出來
+    why: 平常試，都是一個人做完才換下一個。要故意讓兩個人擠在一起，它才會出來。
+    items: ['c:race', 't:transactions', 'c:atomic']
+    add:
+    - w: 忙的時候是整個卡住
+      i: ['c:same']
+    stop: 有一個測試，沒有保護的時候會失敗，加了就通過。修好的版本上線了，已經錯的那幾筆也補好了。
+- group: 交給 AI 做
+  list:
+  - t: AI 寫好了搶名額的程式，怎麼驗收
+    why: 自己試一次，先看再寫的程式也會過。請它交出一個「同時按」的測試，先讓你看到舊寫法失敗。
+    items: ['c:race', 'c:atomic', 'c:unique']
+    add:
+    - w: 錯了要賠錢
+      i: ['t:formal-methods']
+    stop: 看過一次失敗、一次通過的紀錄，也看過保護寫在資料庫那一層。
+  - t: 讓 AI 代辦訂位、付款、寄信
+    why: AI 等不到回音，也會再試一次。它用的每一個工具，都先回答「做兩次會怎樣」。
+    items: ['t:idempotency', 'c:unknown', 'c:append']
+    add:
+    - w: 一次要做好幾步
+      i: ['t:saga']
+    stop: 在測試環境，同一件事叫它做兩次，結果和做一次一樣，也查得到它做過什麼。
+end: 把這一次對不起來的原因，寫進例外表。下次有人說「數字怪怪的」，先翻表，再翻程式。
+stories_note: 真的發生過的事，和它最能說明的那一項。按鈕上的，是可以接著看的那一項。
+stories:
+- key: event-awsoct
+  'on':
+  - item: c:version
+    text: 兩支自動程式同時在改同一筆網址紀錄。慢的那一支拿著過期的檢查結果，把舊的蓋到新的上面。這一項說的，就是寫的那一刻再對一次版本。
+- key: event-horizon
+  'on':
+  - item: c:recon
+    text: 系統會讓帳面憑空短少，郵局卻對外說系統可靠，數百名分局經理被起訴或定罪。對不起來的時候，要先查得到每一筆是怎麼來的。
+- key: event-therac
+  'on':
+  - item: c:race
+    text: 操作員打錯設定，馬上改回來。機器正忙著擺零件，那八秒裡改的它沒發現，就照一半新、一半舊的設定放射。「同時」不一定要兩個人，也可能是一個人，和還在忙的機器。
+- key: event-gitlab
+  'on':
+  - item: c:mine
+    text: 副本跟不上主要的那一份，工程師半夜搶修，在錯的機器上刪掉了資料。兩份資料，要一眼看得出哪一份才是主要的。
+- key: event-patriot
+  'on':
+  - item: c:clock
+    text: 時鐘每十分之一秒少算一點點，開機越久差越多，程式裡兩種時間對不起來。累積到 0.34 秒，飛彈已經飛出雷達盯著的範圍。
+- key: person-gray
+  'on':
+  - item: c:fix
+    text: 他在論文裡寫，做壞的一筆不能塗掉，只能再做一筆去補，就像合約和帳本。
+- key: person-codd
+  'on':
+  - item: c:rule
+    text: 1970 年，他把資料放進一張張表。論文裡就定義了「主鍵」：用哪幾欄合起來，才認得出唯一的一筆。規則要寫得清楚，從這裡開始。
+  src:
+  - t: "Codd：A Relational Model of Data for Large Shared Data Banks（1970，PDF）"
+    u: https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf
+- key: person-lamport
+  'on':
+  - item: c:seq
+    text: 沒有共同的時鐘，也排得出先後：送出一則訊息，一定早於收到它。排不出來的那幾件，要自己訂規則。
+- key: person-brewer
+  'on':
+  - item: t:cap
+    text: 他後來寫文章修正大家的理解：線沒有斷的時候，不必二選一；同一套系統裡，不同的事也可以有不同的選法。
+- key: person-vogels
+  'on':
+  - item: c:merge
+    text: 亞馬遜的購物車，不能因為一台機器連不上就不讓人加東西。先都收下，之後再併。
+- key: person-lea
+  'on':
+  - item: c:lock
+    text: 自己寫鎖很容易卡死或算錯，又很難測出來。他主持的工作把這些工具放進 Java，一般人只要會用。
+- key: event-pentium
+  'on':
+  - item: c:cents
+    text: 晶片做除法要查一張表，表裡漏了幾格，只有特定的數字會算錯。這和小數存不準是兩回事，一樣的是平常看不出來，要有人另外算一次、對得回去。
+books:
+- book-ddia
+- book-jcip
+- art-dynamo

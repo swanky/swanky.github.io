@@ -15,7 +15,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 
 ## Lucide icons
 
-`assets/img/se-topic/icons.svg` 收錄 174 個 Lucide 圖示，由 `tools/se-topic-icons.py` 從 https://lucide.dev 取得，用在
+`assets/img/se-topic/icons.svg` 收錄 196 個 Lucide 圖示，由 `tools/se-topic-icons.py` 從 https://lucide.dev 取得，用在
 軟體工程學習分享的主題頁（`_data/se_topics/index.yml` 列的每一頁）與入口。
 
 ISC License
