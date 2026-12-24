@@ -1,0 +1,28 @@
+<figure class="fx fx-gold b12-gates" id="fig-gates" data-dur="4000">
+  <div class="fx-head">
+    <span class="fx-no">圖 5</span>
+    <p class="fx-title">Claude 想做一件事，會依序經過三關</p>
+  </div>
+  <div class="fx-stage gt">
+    <div class="gt-head" aria-hidden="true">
+      <span>它想做的事</span>
+      <b><i class="bi bi-slash-circle"></i>第 1 關<small>你寫的規則</small></b>
+      <b><i class="bi bi-folder2-open"></i>第 2 關<small>讀檔、<span class="b12-nb">改程式檔案</span></small></b>
+      <b><i class="bi bi-shield-check"></i>第 3 關<small>第二個 <span class="b12-nb">Claude 判斷</span></small></b>
+      <span>結果</span>
+    </div>
+    <div class="gt-row no at1" data-on="1" data-hot="1"><span class="gt-cmd"><code>cat .env</code><small>打開放金鑰的檔案</small></span><span class="gt-line" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><b class="gt-ball"></b></span><span class="gt-out"><b>擋下</b><small>你寫過「不准讀」，後面不用再看</small></span></div>
+    <div class="gt-row ok at2" data-on="2" data-hot="2"><span class="gt-cmd"><code>改 checkout.ts</code><small>修改一支程式</small></span><span class="gt-line" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><b class="gt-ball"></b></span><span class="gt-out"><b>放行</b><small>改壞了看得到，能復原</small></span></div>
+    <div class="gt-row ok at3" data-on="3" data-hot="3"><span class="gt-cmd"><code>npm test</code><small>跑一次測試</small></span><span class="gt-line" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><b class="gt-ball"></b></span><span class="gt-out"><b>放行</b><small>判斷是安全的日常動作</small></span></div>
+    <div class="gt-row no at3" data-on="4" data-hot="4"><span class="gt-cmd"><code>git push --force</code><small>強制蓋掉遠端的紀錄</small></span><span class="gt-line" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><b class="gt-ball"></b></span><span class="gt-out"><b>擋下</b><small>你沒有開口要它這樣做</small></span></div>
+    <p class="gt-back" data-on="5" data-in="up"><i class="bi bi-person-fill" aria-hidden="true"></i><span><b>連續擋下 3 次，或累計 20 次</b>，自動模式就暫停，改回來問你。</span></p>
+  </div>
+  <ol class="fx-notes">
+    <li>你自己寫的規則最先看。寫了「不准讀 .env」，第一關就停，不必問任何模型。</li>
+    <li>讀檔、改程式庫裡的檔案，第二關通常就放行，理由是改壞了看得到。獨立研究指出這裡有盲點，內文會講。</li>
+    <li>其他的指令，全部交給第二個 Claude 判斷。跑測試這種日常動作會放行。</li>
+    <li>強制推送會蓋掉別人的紀錄，你沒要求，它就擋，並把原因告訴正在工作的 Claude。</li>
+    <li>一直被擋，代表它缺了什麼背景。這時候才需要你出面。</li>
+  </ol>
+  <figcaption>順序依<a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener noreferrer">官方文件</a>（2026-12-24 查），畫面已簡化。檢查改在 Anthropic 的伺服器上做時，第二關也會先等結果。四個指令是舉例，實際會不會擋，還看你的規則和對話。</figcaption>
+</figure>
