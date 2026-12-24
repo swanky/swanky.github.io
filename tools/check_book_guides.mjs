@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { parseYamlSequence } from './lib/mini-yaml.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
-const BOOKS = parseYamlSequence(readFileSync(join(ROOT, '_data/books.yml'), 'utf8'));
+export const BOOKS = parseYamlSequence(readFileSync(join(ROOT, '_data/books.yml'), 'utf8'));
 
 // 各書的特別規則。沒列的書只套通用規則，版本用 books.yml 的 primary_edition。
 // generic：某回拿來當人名的泛稱，不列入全書人名字典；also：原文換了稱呼的同一人。

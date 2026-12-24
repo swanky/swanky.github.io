@@ -2,10 +2,11 @@
 // 用法：node tools/merge_book_guides.mjs <book> <staging-dir>
 //   brief／intro／highlights／cast／words → _data/book_guides/<book>.json
 //   anchors（有才寫）→ _data/book_anchors/<book>-<edition>.json，k 由本工具從原文算
-//   question（有才寫）→ _data/book_questions.yml，只換這本書這幾回的條目
+//   question（有才寫）→ _data/book_questions.yml，只換這本書這幾回的條目。
+//     有第二個版本的書，引句在那個版本的段落編號由本工具找；找不到或不只一處就不寫檔
 // 整批通過 check_book_guides 才寫檔。合併後要重跑 import_book_chapters（有導讀的回才進 sitemap）。
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
-import { checkGuides, guideEdition, loadChapters, readStaging } from './check_book_guides.mjs';
+import { BOOKS, checkGuides, guideEdition, loadChapters, readStaging } from './check_book_guides.mjs';
 import { prefix10 } from './merge_book_anchors.mjs';
 
 const [book, dir] = process.argv.slice(2);
@@ -25,6 +26,20 @@ const incoming = Object.fromEntries(Object.entries(staging).map(([k, e]) => [k, 
 }]));
 const merged = { ...guides[edition], ...incoming };
 const errors = [...checkGuides(book, staging), ...checkGuides(book, merged)];
+const others = BOOKS.find((b) => b.id === book).editions.map((e) => e.id).filter((id) => id !== edition)
+  .map((id) => [id, loadChapters(book, id)]);
+const clueRefs = {};
+for (const [k, e] of Object.entries(staging)) for (const c of e.question?.clues ?? []) {
+  const refs = [`${edition}: ${Number(c.p.slice(-4))}`];
+  for (const [id, chapters] of others) {
+    const chapter = chapters.get(Number(k.slice(1)));
+    if (!chapter) continue; // 那個版本沒有這一回
+    const hits = [...chapter.paras].filter(([, text]) => text.includes(c.quote));
+    if (hits.length === 1) refs.push(`${id}: ${Number(hits[0][0].slice(-4))}`);
+    else errors.push(`${k}: 提問線索「${c.quote}」在 ${id} 找到 ${hits.length} 段（需剛好 1 段）`);
+  }
+  clueRefs[`${k}/${c.p}/${c.quote}`] = refs.join(', ');
+}
 if (errors.length) { console.error([...new Set(errors)].join('\n')); process.exit(1); }
 guides[edition] = byChapter(merged);
 mkdirSync('_data/book_guides', { recursive: true });
@@ -55,7 +70,7 @@ if (withQuestion.length) {
   for (const part of blocks[i].split(/^(?= {2}c\d+:\n)/m).slice(1)) rows[/c\d+/.exec(part)[0]] = part.replace(/\n*$/, '\n');
   for (const [k, { question: q }] of withQuestion) {
     rows[k] = `  ${k}:\n    question: ${q.question}\n    hint: ${q.hint}\n    clues:\n${q.clues
-      .map((c) => `      - { label: ${c.label}, quote: ${c.quote}, ${edition}: ${Number(c.p.slice(-4))} }\n`).join('')}`;
+      .map((c) => `      - { label: ${c.label}, quote: ${c.quote}, ${clueRefs[`${k}/${c.p}/${c.quote}`]} }\n`).join('')}`;
   }
   blocks[i] = `${book}:\n${Object.values(byChapter(rows)).join('')}`;
   writeFileSync(file, blocks.join(''));
