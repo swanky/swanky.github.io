@@ -2,7 +2,10 @@
 # 來源：本機 novel-characters-lab 專案整理的 Wikisource 逐回 markdown（機器特定路徑，一次性匯入工具）
 # 版本 A：《金瓶梅詞話》（萬曆本）→ /jinpingmei/text/NNN/（十卷結構）
 # 版本 B：《新刻繡像批評金瓶梅》（崇禎本）→ /jinpingmei/text/chongzhen/NNN/（無卷，十回一組顯示）
-# 原則：原文一字不改——只做結構轉換（段落→<p>、wikitext ==X== → <h2>），不動任何內文字元。
+# 原則：只做結構轉換（段落→<p>、wikitext ==X== → <h2>），不動任何內文字元。
+# ⚠ 不要直接重跑覆蓋 _jinpingmei/：來源 markdown 抓的是維基文庫的繁體顯示，會把「丑時」換成「醜時」。
+#   2026-12-24 已對照整理稿原稿與明代刻本改回一萬多處用字（紀錄在 _data/jinpingmei_collation.yml，
+#   說明頁 /jinpingmei/text/collation/）。重跑會把錯字帶回來，tests/jinpingmei-collation.test.mjs 會擋。
 # 段落 id：p-{回數三位}-{段落四位}，只對正文 <p> 編號、<h2> 不佔序號——命名與編號規則跟
 # tools/import_book_chapters.mjs（_books/ 五書）一致，並與 assets/js/chapter-anchors.js 的
 # nth 計數（chapterBody.querySelectorAll('p') 的 1-based 序）完全對齊。
@@ -107,7 +110,7 @@ def convert(ed) -> int:
             f"《{ed['book'].split('（')[0]}》（{ed['book'].split('（')[1]}"
             + f"{label}"
             + (f"〈{couplet}〉" if couplet else "")
-            + "原文全文，依 Wikisource 整理本收錄，未刪改。"
+            + "原文全文，依 Wikisource 整理本收錄，全文未刪。"
         )
         fm = [
             "---",

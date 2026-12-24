@@ -234,7 +234,7 @@ window.comicChapters[96] = {
         },
         {
           "image": "ch96/12.jpg",
-          "text": "說到守備府的兩個孩子，「他二孃養的叫玉姐，今年交生四歲。俺這個叫金哥。」",
+          "text": "說到守備府的兩個孩子，「他二娘養的叫玉姐，今年交生四歲。俺這個叫金哥。」",
           "alt": "春梅和月娘對坐，小玉進來添茶。",
           "id": "jpm-096-0012",
           "sources": {
@@ -246,8 +246,8 @@ window.comicChapters[96] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "他二孃養的叫玉姐，今年交生四歲。俺這個叫金哥。",
-              "chongzhen": "他二孃養的叫玉姐，今年交生四歲。俺這個叫金哥。"
+              "wanli": "他二娘養的叫玉姐，今年交生四歲。俺這個叫金哥。",
+              "chongzhen": "他二娘養的叫玉姐，今年交生四歲。俺這個叫金哥。"
             }
           },
           "width": 756,
@@ -362,7 +362,7 @@ window.comicChapters[96] = {
         },
         {
           "image": "ch96/18.jpg",
-          "text": "「俺娘那張牀往那去了，怎的不見？」",
+          "text": "「俺娘那張床往那去了，怎的不見？」",
           "alt": "到了金蓮房裡，只見兩座櫃子。",
           "id": "jpm-096-0018",
           "sources": {
@@ -374,7 +374,7 @@ window.comicChapters[96] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "俺娘那張牀往那去了，怎的不見？"
+              "wanli": "俺娘那張床往那去了，怎的不見？"
             }
           },
           "width": 756,
@@ -467,7 +467,7 @@ window.comicChapters[96] = {
       "panels": [
         {
           "image": "ch96/23.jpg",
-          "text": "「俺六娘那張螺甸牀，怎的不見？」也賣了。當初聽說值六十多兩，只賣了三十五兩。",
+          "text": "「俺六娘那張螺甸床，怎的不見？」也賣了。當初聽說值六十多兩，只賣了三十五兩。",
           "alt": "園裡隔著荒草，望得見瓶兒緊鎖的門。",
           "id": "jpm-096-0023",
           "sources": {
@@ -479,7 +479,7 @@ window.comicChapters[96] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "俺六娘那張螺甸牀，怎的不見？"
+              "wanli": "俺六娘那張螺甸床，怎的不見？"
             }
           },
           "width": 756,
@@ -616,7 +616,7 @@ window.comicChapters[96] = {
         },
         {
           "image": "ch96/30.jpg",
-          "text": "「姥姥，你也教大妗子喫盃兒。」",
+          "text": "「姥姥，你也教大妗子吃盃兒。」",
           "alt": "小玉換了小杯，替大妗子斟酒。",
           "id": "jpm-096-0030",
           "sources": {
@@ -628,7 +628,7 @@ window.comicChapters[96] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "姥姥，你也教大妗子喫盃兒。"
+              "wanli": "姥姥，你也教大妗子吃盃兒。"
             }
           },
           "width": 756,
@@ -640,7 +640,7 @@ window.comicChapters[96] = {
       "panels": [
         {
           "image": "ch96/31.jpg",
-          "text": "月娘說小玉喝不得。春梅笑她，「我那咱在家裡，沒和他喫？」",
+          "text": "月娘說小玉喝不得。春梅笑她，「我那咱在家裡，沒和他吃？」",
           "alt": "席上，春梅給小玉也斟了一大杯。",
           "id": "jpm-096-0031",
           "sources": {
@@ -652,7 +652,7 @@ window.comicChapters[96] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "我那咱在家裡，沒和他喫？"
+              "wanli": "我那咱在家裡，沒和他吃？"
             }
           },
           "width": 756,

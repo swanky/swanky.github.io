@@ -1,6 +1,6 @@
 window.comicChapters = window.comicChapters || {};
 window.comicChapters[71] = {
-  "title": "李瓶兒何千戶家託夢　提刑官引奏朝儀",
+  "title": "李瓶兒何千戶家托夢　提刑官引奏朝儀",
   "pages": [
     {
       "panels": [
@@ -273,7 +273,7 @@ window.comicChapters[71] = {
         },
         {
           "image": "ch71/14.jpg",
-          "text": "「常言同僚三世親。學生亦託賴老公公餘光，豈不同力相助。」",
+          "text": "「常言同僚三世親。學生亦托賴老公公餘光，豈不同力相助。」",
           "alt": "西門慶接盃還禮。",
           "id": "jpm-071-0014",
           "sources": {
@@ -285,7 +285,7 @@ window.comicChapters[71] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "常言同僚三世親。學生亦託賴老公公餘光，豈不同力相助。"
+              "wanli": "常言同僚三世親。學生亦托賴老公公餘光，豈不同力相助。"
             }
           },
           "width": 756,
@@ -314,7 +314,7 @@ window.comicChapters[71] = {
         },
         {
           "image": "ch71/16.jpg",
-          "text": "「夜深沉，睡不穩龍牀」的天子，冒雪出了門。",
+          "text": "「夜深沉，睡不穩龍床」的天子，冒雪出了門。",
           "alt": "曲中宮門露出一線燈火，雪落長街。",
           "id": "jpm-071-0016",
           "sources": {
@@ -328,7 +328,7 @@ window.comicChapters[71] = {
             "note": "崇禎本點出《端正好》和「雪夜訪趙普」，隨即寫唱畢下去。格中曲詞見詞話本。",
             "relation": "abridged",
             "quotes": {
-              "wanli": "夜深沉，睡不穩龍牀",
+              "wanli": "夜深沉，睡不穩龍床",
               "chongzhen": "雪夜訪趙普"
             }
           },
@@ -391,7 +391,7 @@ window.comicChapters[71] = {
       "panels": [
         {
           "image": "ch71/19.jpg",
-          "text": "「憂則憂駕車的恁時分萬裏行商，憂則憂行船的一江風浪」。",
+          "text": "「憂則憂駕車的恁時分萬里行商，憂則憂行船的一江風浪」。",
           "alt": "曲中江上風急，一艘孤舟浮沉。",
           "id": "jpm-071-0019",
           "sources": {
@@ -405,7 +405,7 @@ window.comicChapters[71] = {
             "note": "崇禎本點出《端正好》和「雪夜訪趙普」，隨即寫唱畢下去。格中曲詞見詞話本。",
             "relation": "abridged",
             "quotes": {
-              "wanli": "憂則憂駕車的恁時分萬裏行商，憂則憂行船的一江風浪",
+              "wanli": "憂則憂駕車的恁時分萬里行商，憂則憂行船的一江風浪",
               "chongzhen": "雪夜訪趙普"
             }
           },
@@ -1358,7 +1358,7 @@ window.comicChapters[71] = {
         },
         {
           "image": "ch71/66.jpg",
-          "text": "「颳得那大樹連聲吼，驚得那孤鴈落深濠。」",
+          "text": "「刮得那大樹連聲吼，驚得那孤鴈落深濠。」",
           "alt": "漫天砂石，屋瓦飛了出去。",
           "id": "jpm-071-0066",
           "sources": {
@@ -1370,7 +1370,7 @@ window.comicChapters[71] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "颳得那大樹連聲吼，驚得那孤鴈落深濠。"
+              "wanli": "刮得那大樹連聲吼，驚得那孤鴈落深濠。"
             }
           },
           "width": 756,

@@ -156,7 +156,7 @@ window.comicChapters[36] = {
             "wanli": ["p-036-0010"],
             "chongzhen": ["p-036-0007"],
             "review": "checked",
-            "note": "詞話本作「祕書省正字」，崇禎本作「正事」。"
+            "note": "詞話本作「秘書省正字」，崇禎本作「正事」。"
           }
         }
       ]

@@ -625,7 +625,7 @@ window.comicChapters[89] = {
         },
         {
           "image": "ch89/30.jpg",
-          "text": "「我聽見爹說，春梅孃家姓龐，叫龐大姐，莫不是他？」",
+          "text": "「我聽見爹說，春梅娘家姓龐，叫龐大姐，莫不是他？」",
           "alt": "玉樓挨近月娘，低聲說話。",
           "id": "jpm-089-0030",
           "sources": {
@@ -637,7 +637,7 @@ window.comicChapters[89] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "我聽見爹說，春梅孃家姓龐，叫龐大姐，莫不是他？"
+              "wanli": "我聽見爹說，春梅娘家姓龐，叫龐大姐，莫不是他？"
             }
           },
           "width": 756,

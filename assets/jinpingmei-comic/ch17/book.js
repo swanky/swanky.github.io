@@ -63,8 +63,8 @@ window.comicChapters[17] = {
             "chongzhen": ["p-017-0005"],
             "review": "checked",
             "quotes": {
-              "wanli": "出月初四日準娶",
-              "chongzhen": "出月初四日準娶"
+              "wanli": "出月初四日准娶",
+              "chongzhen": "出月初四日准娶"
             }
           }
         },
@@ -385,7 +385,7 @@ window.comicChapters[17] = {
         },
         {
           "image": "ch17/24.jpg",
-          "text": "馮媽媽在對過屋簷下碰見玳安飲馬。他叫她先把匣子帶回去，她偏不走。\n馮媽媽：「你二孃那裏好不惱我哩。」",
+          "text": "馮媽媽在對過屋簷下碰見玳安飲馬。他叫她先把匣子帶回去，她偏不走。\n馮媽媽：「你二娘那裏好不惱我哩。」",
           "alt": "玳安牽馬，馮媽媽緊護匣子。",
           "width": 760,
           "height": 504,

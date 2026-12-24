@@ -520,7 +520,7 @@ window.comicChapters[90] = {
         },
         {
           "image": "ch90/26.jpg",
-          "text": "「有東西出來，休要獨喫，須把些汁水教我呷一呷」。",
+          "text": "「有東西出來，休要獨吃，須把些汁水教我呷一呷」。",
           "alt": "一丈青接酒，來旺躬身作揖。",
           "id": "jpm-090-0026",
           "sources": {
@@ -532,8 +532,8 @@ window.comicChapters[90] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "有東西出來，休要獨喫，須把些汁水教我呷一呷",
-              "chongzhen": "有東西出來，休要獨喫，須把些汁水教我呷一呷"
+              "wanli": "有東西出來，休要獨吃，須把些汁水教我呷一呷",
+              "chongzhen": "有東西出來，休要獨吃，須把些汁水教我呷一呷"
             }
           },
           "width": 756,
@@ -742,7 +742,7 @@ window.comicChapters[90] = {
       "panels": [
         {
           "image": "ch90/37.jpg",
-          "text": "「喫了好走，路上壯膽些！」",
+          "text": "「吃了好走，路上壯膽些！」",
           "alt": "來昭夫婦又篩了兩大鍾熱酒。",
           "id": "jpm-090-0037",
           "sources": {
@@ -754,7 +754,7 @@ window.comicChapters[90] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "喫了好走，路上壯膽些！"
+              "wanli": "吃了好走，路上壯膽些！"
             }
           },
           "width": 756,
@@ -783,7 +783,7 @@ window.comicChapters[90] = {
       "panels": [
         {
           "image": "ch90/39.jpg",
-          "text": "巡夜的人攔下來盤問。他說「俺是夫婦二人，前往城外嶽廟裡燒香，起的早了些，長官勿怪。」",
+          "text": "巡夜的人攔下來盤問。他說「俺是夫婦二人，前往城外岳廟裡燒香，起的早了些，長官勿怪。」",
           "alt": "十字路口，來旺彈了彈手中的香。",
           "id": "jpm-090-0039",
           "sources": {
@@ -795,8 +795,8 @@ window.comicChapters[90] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "俺是夫婦二人，前往城外嶽廟裡燒香，起的早了些，長官勿怪。",
-              "chongzhen": "俺是夫婦二人，前往城外嶽廟裡燒香，起的早了些，長官勿怪。"
+              "wanli": "俺是夫婦二人，前往城外岳廟裡燒香，起的早了些，長官勿怪。",
+              "chongzhen": "俺是夫婦二人，前往城外岳廟裡燒香，起的早了些，長官勿怪。"
             }
           },
           "width": 756,
@@ -958,10 +958,10 @@ window.comicChapters[90] = {
               "p-090-0019"
             ],
             "review": "checked",
-            "note": "讀判詞時別停在「死罪」。後面還有「準徒五年」，才知道最後怎麼發落。",
+            "note": "讀判詞時別停在「死罪」。後面還有「准徒五年」，才知道最後怎麼發落。",
             "quotes": {
-              "wanli": "準徒五年",
-              "chongzhen": "準徒五年"
+              "wanli": "准徒五年",
+              "chongzhen": "准徒五年"
             }
           },
           "width": 756,

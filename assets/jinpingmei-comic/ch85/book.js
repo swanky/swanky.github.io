@@ -220,7 +220,7 @@ window.comicChapters[85] = {
         },
         {
           "image": "ch85/12.jpg",
-          "text": "講到岱嶽廟和山寨裡的遭遇，她大哭了一場。",
+          "text": "講到岱岳廟和山寨裡的遭遇，她大哭了一場。",
           "alt": "西門慶靈前，月娘拜了下去。",
           "id": "jpm-085-0012",
           "sources": {
@@ -232,7 +232,7 @@ window.comicChapters[85] = {
             ],
             "review": "checked",
             "relation": "abridged",
-            "note": "月娘回家哭訴，詞話本還提到山寨。崇禎本上回未寫清風山遇險，這裡只講岱嶽廟。"
+            "note": "月娘回家哭訴，詞話本還提到山寨。崇禎本上回未寫清風山遇險，這裡只講岱岳廟。"
           },
           "width": 756,
           "height": 500
@@ -720,7 +720,7 @@ window.comicChapters[85] = {
         },
         {
           "image": "ch85/36.jpg",
-          "text": "「娘，且喫一盃兒暖酒，解解愁悶！」",
+          "text": "「娘，且吃一盃兒暖酒，解解愁悶！」",
           "alt": "金蓮面前擺著粥，春梅卻給她斟了一盃酒。",
           "id": "jpm-085-0036",
           "sources": {
@@ -732,7 +732,7 @@ window.comicChapters[85] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "娘，且喫一盃兒暖酒，解解愁悶！"
+              "wanli": "娘，且吃一盃兒暖酒，解解愁悶！"
             }
           },
           "width": 756,

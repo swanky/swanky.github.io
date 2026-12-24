@@ -1,0 +1,199 @@
+---
+layout: null
+title: 原文用字怎麼校的｜金瓶梅兩個版本對照明代刻本
+description: 站上《金瓶梅》兩個版本改正了一萬多處用字。這一頁放出明代刻本的字樣、改了哪些字、憑什麼判斷，也寫明還沒校完的部分。
+permalink: /jinpingmei/text/collation/
+---
+{%- assign co = site.data.jinpingmei_collation -%}
+{%- assign co_total = co.changed.wanli | plus: co.changed.chongzhen -%}
+{%- assign commons = 'https://commons.wikimedia.org/w/index.php?title=File:' -%}
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0d0b">
+  <title>{{ page.title }} | {{ site.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="Swanky Studio 史旺基工作室">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {% include jinpingmei/social-image.html %}
+  <link href="{{ '/assets/img/Swanky_logo_icon32.png' | relative_url }}" rel="icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+  <link href="{{ '/assets/css/_reading-tokens.css' | relative_url }}?v=20260901-1" rel="stylesheet">
+  <link href="{{ '/assets/css/jinpingmei.css' | relative_url }}?v=20261009-1" rel="stylesheet">
+  <style>
+    .co-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 1.4rem; }
+    .co-card { display: flex; gap: 16px; padding: 14px; border: 1px solid var(--jpm-line); background: var(--jpm-panel); }
+    .co-card img { flex: 0 0 auto; width: auto; height: 190px; max-width: 78px; object-fit: contain; object-position: top; background: #eceae4; }
+    .co-card div { min-width: 0; }
+    .co-glyph { margin: 0; font-family: var(--jpm-serif); font-size: 2.1rem; font-weight: 900; line-height: 1.2; color: var(--jpm-gold-bright); }
+    .co-glyph del { margin-right: .3em; font-size: .62em; font-weight: 700; color: var(--jpm-muted); text-decoration-color: var(--jpm-red); }
+    .co-card p { margin: .35rem 0 0; font-size: .9rem; line-height: 1.75; color: var(--jpm-muted); }
+    .co-card .co-quote { color: var(--jpm-paper); font-family: var(--jpm-serif); font-size: 1rem; }
+    .co-text { max-width: 46em; }
+    .co-text p, .co-text li { font-size: 1rem; line-height: 2; color: var(--jpm-paper); }
+    .co-text ol, .co-text ul { padding-left: 1.4em; margin: .8rem 0 0; }
+    .co-text li { margin: 0 0 .6rem; }
+    .co-table { width: 100%; max-width: 760px; margin-top: 1.2rem; border-collapse: collapse; }
+    .co-table th, .co-table td { padding: .6rem .7rem; border-bottom: 1px solid var(--jpm-line); text-align: left; vertical-align: top; font-size: .95rem; line-height: 1.75; }
+    .co-table th { font-size: .82rem; font-weight: 700; color: var(--jpm-muted); }
+    .co-table td:first-child { white-space: nowrap; font-family: var(--jpm-serif); font-size: 1.05rem; font-weight: 700; color: var(--jpm-gold-bright); }
+    .co-table td:nth-child(2) { white-space: nowrap; color: var(--jpm-muted); }
+    .co-pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px 16px; margin: 0; padding: 0; list-style: none; }
+    .co-pairs li { display: flex; justify-content: space-between; gap: .6em; padding: .3rem 0; border-bottom: 1px dashed var(--jpm-line); font-size: .92rem; }
+    .co-pairs b { font-family: var(--jpm-serif); color: var(--jpm-paper); }
+    .co-pairs span { color: var(--jpm-muted); font-variant-numeric: tabular-nums; }
+    .co-main a:not(.act-cta) { color: var(--jpm-gold-bright); }
+    @media (max-width: 560px) {
+      .co-grid { grid-template-columns: 1fr; }
+      .co-table th:nth-child(2), .co-table td:nth-child(2) { white-space: nowrap; }
+      .co-table th, .co-table td { padding: .55rem .4rem; }
+    }
+  </style>
+  {% include jinpingmei/gtag.html %}
+</head>
+<body class="jpm">
+  <a class="jpm-skip" href="#collation-main">跳到內容</a>
+
+  {% include jinpingmei/home-link.html %}
+  <header class="jpm-topbar">
+    <a class="jpm-brand" href="{{ '/jinpingmei/' | relative_url }}"><span class="jpm-seal" aria-hidden="true">金</span><span>金瓶梅宇宙<small>JIN PING MEI UNIVERSE</small></span></a>
+    <nav class="jpm-topnav" aria-label="宇宙導覽">
+      <a href="{{ '/jinpingmei/text/' | relative_url }}">原文書房</a>
+      <a href="{{ '/jinpingmei/characters/' | relative_url }}">角色研究館</a>
+      <a class="hide-m" href="{{ '/jinpingmei/studio/' | relative_url }}">影像工作室</a>
+    </nav>
+  </header>
+
+  <main id="collation-main" class="jpm-shell co-main">
+    <section class="jpm-section" style="padding-bottom: 0">
+      <p class="act-no"><b>原文書房</b><span>用字說明</span></p>
+      <h1 class="act-title">這些字，明代刻本這樣印<small>兩個版本一共改正 {{ co_total }} 處用字</small></h1>
+      <p class="act-lead">書房裡的原文來自維基文庫的整理稿。當初收錄的是網站的繁體顯示，程式會自動換字：<b>丑時變成「醜時」，范千戶變成「範千戶」，种師道變成「種師道」</b>。2026 年 12 月，兩個版本都逐字比過整理稿的原稿，再拿明代刻本的影像核對，改回原來的字。</p>
+      <p class="act-lead" style="margin-top: .8rem">這次只改字，文句沒有刪。崇禎本有幾處現代人寫的校註混進正文，也一併拿掉了。</p>
+    </section>
+
+    <section class="jpm-section" style="padding-top: clamp(32px, 5vw, 52px); padding-bottom: 0" aria-labelledby="co-evidence">
+      <h2 class="jpm-h2" id="co-evidence">刻本上的字</h2>
+      <p class="act-lead" style="margin-top: .8rem">每一條字樣都截自刻本影像。點「看刻本這一頁」，可以打開整頁自己對。</p>
+      <div class="co-grid">
+        {%- for ev in co.evidence -%}
+        {%- assign n3 = ev.chapter | prepend: '00' | slice: -3, 3 -%}
+        {%- if ev.edition == 'wanli' -%}{%- assign ed_name = '詞話本' -%}{%- assign ed_path = '/jinpingmei/text/' -%}{%- else -%}{%- assign ed_name = '崇禎本' -%}{%- assign ed_path = '/jinpingmei/text/chongzhen/' -%}{%- endif %}
+        <article class="co-card">
+          <img src="{{ '/assets/img/jinpingmei/collation/' | append: ev.img | append: '.webp' | relative_url }}" width="{{ ev.size[0] }}" height="{{ ev.size[1] }}" alt="{{ ed_name }}第 {{ ev.chapter }} 回刻本影像：{{ ev.quote }}" loading="lazy" decoding="async">
+          <div>
+            <p class="co-glyph">{% if ev.was %}<del>{{ ev.was }}</del>{% endif %}{{ ev.now }}</p>
+            <p class="co-quote">「<a href="{{ ed_path | append: n3 | append: '/#' | append: ev.anchor | relative_url }}">{{ ev.quote }}</a>」</p>
+            <p>{{ ed_name }}第 {{ ev.chapter }} 回{% if ev.why %}<br>{{ ev.why }}{% endif %}</p>
+            <p><a href="{{ commons }}{{ ev.file | replace: ' ', '_' | url_encode }}&amp;page={{ ev.page }}" target="_blank" rel="noopener noreferrer">看刻本這一頁 ↗</a></p>
+          </div>
+        </article>
+        {%- endfor %}
+      </div>
+    </section>
+
+    <section class="jpm-section" style="padding-top: clamp(40px, 6vw, 64px); padding-bottom: 0" aria-labelledby="co-meaning">
+      <h2 class="jpm-h2" id="co-meaning">換錯一個字，意思就跑掉</h2>
+      <table class="co-table">
+        <thead><tr><th scope="col">改回</th><th scope="col">原本錯成</th><th scope="col">意思</th></tr></thead>
+        <tbody>
+          {%- for m in co.meanings -%}
+          {%- assign n3 = m.chapter | prepend: '00' | slice: -3, 3 -%}
+          {%- if m.edition == 'wanli' -%}{%- assign ed_name = '詞話本' -%}{%- assign ed_path = '/jinpingmei/text/' -%}{%- else -%}{%- assign ed_name = '崇禎本' -%}{%- assign ed_path = '/jinpingmei/text/chongzhen/' -%}{%- endif %}
+          <tr><td>{{ m.now }}</td><td>{{ m.was }}</td><td>{{ m.why }}（<a href="{{ ed_path | append: n3 | append: '/#' | append: m.anchor | relative_url }}">{{ ed_name }}第 {{ m.chapter }} 回</a>）</td></tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="jpm-section" style="padding-top: clamp(40px, 6vw, 64px); padding-bottom: 0" aria-labelledby="co-how">
+      <h2 class="jpm-h2" id="co-how">怎麼判斷哪個字才對</h2>
+      <div class="co-text">
+        <ol>
+          <li><b>先看整理稿的原稿。</b>原稿沒有被換過字，站上多數錯字在原稿裡都是對的，照原稿改回。</li>
+          <li><b>再看刻本。</b>整理稿和刻本不一樣，照刻本。第 35 回「沒稍幹的人」，整理稿寫「乾」，刻本印「幹」，站上就用「幹」。</li>
+          <li><b>兩個版本互相對。</b>詞話本和崇禎本有大量相同的句子，同一句兩邊寫法不同，就挑出來查。崇禎本兩千多處「喫」改回「吃」，靠的就是這一步：同樣的句子，詞話本整理稿有 1,518 處寫「吃」，只有 41 處寫「喫」；看過的刻本頁也都印「吃」。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="jpm-section" style="padding-top: clamp(40px, 6vw, 64px); padding-bottom: 0" aria-labelledby="co-keep">
+      <h2 class="jpm-h2" id="co-keep">看起來像錯字，刻本就這樣印</h2>
+      <div class="co-text">
+        <ul>
+          <li><b>夥計、傅夥計</b>：今天多寫「伙計」，刻本印「夥」。</li>
+          <li><b>剛纔、方纔</b>：今天寫「才」。刻本把「纔」和「奴才」的「才」分開用。</li>
+          <li><b>我每、咱每</b>：就是我們、咱們。</li>
+          <li><b>裡、裏、里</b>：刻本三種混著印。站上照兩份整理稿，詞話本多作「裏」，崇禎本多作「裡」。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="jpm-section" style="padding-top: clamp(40px, 6vw, 64px); padding-bottom: 0" aria-labelledby="co-todo">
+      <h2 class="jpm-h2" id="co-todo">還沒做到的</h2>
+      <div class="co-text">
+        <ul>
+          <li>兩份刻本影像合計 2,681 頁，這次抽看約八十頁，挑的是有疑問的句子。其餘的字以整理稿為準，還沒有逐頁校完。</li>
+          <li>刻本裡的俗字和簡筆（例如「礼」「过」）沒有照搬，站上用整理稿的寫法。</li>
+          <li>崇禎本整理稿把「陞官」寫成「升官」，刻本第 30 回印「陞」。這一組還沒改。</li>
+          <li>「收了傢伙」的「傢伙」，刻本第 46 回印「家火」，暫時照整理稿。</li>
+          <li>逐字比對用程式做，刻本影像由 AI 讀圖辨認，還沒有請學者審過。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="jpm-section" style="padding-top: clamp(40px, 6vw, 64px); padding-bottom: 0" aria-labelledby="co-all">
+      <h2 class="jpm-h2" id="co-all">改了哪些字</h2>
+      <p class="act-lead" style="margin: .8rem 0 1.1rem">詞話本 {{ co.changed.wanli }} 處，崇禎本 {{ co.changed.chongzhen }} 處，共 {{ co.changed.pairs }} 組。數字依序是詞話本、崇禎本改了幾處。</p>
+      <details class="jpm-guide">
+        <summary><b>全部 {{ co.changed.pairs }} 組</b><span>由多到少排列</span></summary>
+        <div class="jpm-guide-body">
+          <ul class="co-pairs">
+            {%- for p in co.pairs %}
+            <li><b>{{ p.from }} → {{ p.to }}</b><span>{{ p.wanli }}／{{ p.chongzhen }}</span></li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section class="jpm-section" style="padding-top: clamp(28px, 4vw, 44px)">
+      <aside class="paiji paiji--note" aria-label="來源">
+        <div class="paiji-frame">
+          <p class="paiji-head"><b>來源</b><small>{{ co.date | date: '%Y-%m-%d' }} 查閱</small></p>
+          <p>整理稿：維基文庫〈<a href="https://zh.wikisource.org/wiki/金瓶梅詞話（萬曆本）" target="_blank" rel="noopener noreferrer">金瓶梅詞話（萬曆本）</a>〉、〈<a href="https://zh.wikisource.org/wiki/金瓶梅" target="_blank" rel="noopener noreferrer">金瓶梅</a>〉。</p>
+          <p>刻本影像：維基共享資源收錄，標示為公有領域。詞話本<a href="{{ commons }}{{ '金瓶梅詞話_第一至六十回_萬曆本.djvu' | url_encode }}" target="_blank" rel="noopener noreferrer">第一至六十回</a>、<a href="{{ commons }}{{ '金瓶梅詞話_第六十至一百回_萬曆本.djvu' | url_encode }}" target="_blank" rel="noopener noreferrer">第六十至一百回</a>；崇禎本<a href="{{ commons }}{{ '新刻繡像批評金瓶梅_明刊本_上.djvu' | url_encode }}" target="_blank" rel="noopener noreferrer">上冊</a>、<a href="{{ commons }}{{ '新刻繡像批評金瓶梅_明刊本_下.djvu' | url_encode }}" target="_blank" rel="noopener noreferrer">下冊</a>，原書藏東京大學東洋文化研究所。</p>
+        </div>
+      </aside>
+      <div class="act-cta-row" style="margin-top: 1.6rem">
+        <a class="act-cta" href="{{ '/jinpingmei/text/' | relative_url }}">回原文書房<i>→</i></a>
+        <span class="act-cta-side">想看兩個版本怎麼寫同一幕？<a href="{{ '/jinpingmei/reading/' | relative_url }}">一格兩讀</a>。</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="jpm-footer">
+    <div class="jpm-shell">
+      <span>金瓶梅宇宙 · Swanky Studio 史旺基工作室</span>
+      <nav aria-label="宇宙導覽">
+        <a href="{{ '/jinpingmei/' | relative_url }}">宇宙總覽</a>
+        <a href="{{ '/jinpingmei/text/' | relative_url }}">原文書房</a>
+        <a href="{{ '/jinpingmei/characters/' | relative_url }}">角色研究館</a>
+        <a href="{{ '/jinpingmei/studio/' | relative_url }}">影像工作室</a>
+        <a href="{{ '/games/plum/' | relative_url }}">戰棋遊戲</a>
+        <a href="{{ '/' | relative_url }}">回主站</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="{{ '/assets/js/jinpingmei-universe.js' | relative_url }}?v=20260808-3" defer></script>
+</body>
+</html>

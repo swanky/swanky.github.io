@@ -1,6 +1,6 @@
 window.comicChapters = window.comicChapters || {};
 window.comicChapters[88] = {
-  "title": "潘金蓮託夢守禦府　吳月娘佈施募緣僧",
+  "title": "潘金蓮托夢守禦府　吳月娘佈施募緣僧",
   "pages": [
     {
       "panels": [

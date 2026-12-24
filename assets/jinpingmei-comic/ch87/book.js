@@ -680,7 +680,7 @@ window.comicChapters[87] = {
         },
         {
           "image": "ch87/34.jpg",
-          "text": "聽說嫁給了小叔，月娘急道，「那漢子殺人不斬眼，豈肯幹休？」",
+          "text": "聽說嫁給了小叔，月娘急道，「那漢子殺人不斬眼，豈肯干休？」",
           "alt": "月娘轉身向玉樓跺腳。",
           "id": "jpm-087-0034",
           "sources": {
@@ -692,7 +692,7 @@ window.comicChapters[87] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "那漢子殺人不斬眼，豈肯幹休？"
+              "wanli": "那漢子殺人不斬眼，豈肯干休？"
             }
           },
           "width": 756,

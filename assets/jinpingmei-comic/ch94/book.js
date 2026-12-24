@@ -1,6 +1,6 @@
 window.comicChapters = window.comicChapters || {};
 window.comicChapters[94] = {
-  "title": "劉二醉毆陳經濟　灑家店雪娥為娼",
+  "title": "劉二醉毆陳經濟　洒家店雪娥為娼",
   "pages": [
     {
       "panels": [
@@ -70,7 +70,7 @@ window.comicChapters[94] = {
         },
         {
           "image": "ch94/04.jpg",
-          "text": "灑家店的坐地虎來找金寶。「劉二叔，他在樓上第二個閣兒裡便是。」",
+          "text": "洒家店的坐地虎來找金寶。「劉二叔，他在樓上第二個閣兒裡便是。」",
           "alt": "劉二醉醺醺走上謝家酒樓。",
           "id": "jpm-094-0004",
           "sources": {
@@ -590,7 +590,7 @@ window.comicChapters[94] = {
       "panels": [
         {
           "image": "ch94/29.jpg",
-          "text": "「我自心中不好，幹他們甚事？」張勝和李安這才免了責罵。",
+          "text": "「我自心中不好，干他們甚事？」張勝和李安這才免了責罵。",
           "alt": "春梅朝床前擺了擺手。",
           "id": "jpm-094-0029",
           "sources": {
@@ -602,8 +602,8 @@ window.comicChapters[94] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "我自心中不好，幹他們甚事？",
-              "chongzhen": "我自心中不好，幹他們甚事？"
+              "wanli": "我自心中不好，干他們甚事？",
+              "chongzhen": "我自心中不好，干他們甚事？"
             }
           },
           "width": 756,
@@ -649,7 +649,7 @@ window.comicChapters[94] = {
         },
         {
           "image": "ch94/32.jpg",
-          "text": "「你心下想喫的，就是藥。」",
+          "text": "「你心下想吃的，就是藥。」",
           "alt": "孫二娘俯身對春梅說話。",
           "id": "jpm-094-0032",
           "sources": {
@@ -661,7 +661,7 @@ window.comicChapters[94] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "你心下想喫的，就是藥。"
+              "wanli": "你心下想吃的，就是藥。"
             }
           },
           "width": 756,
@@ -892,7 +892,7 @@ window.comicChapters[94] = {
         {
           "image": "ch94/44.jpg",
           "text": "雪娥這才明白自己被騙。潘五逼她賣身，改叫玉兒。",
-          "alt": "六月日落，車子停在灑家店。",
+          "alt": "六月日落，車子停在洒家店。",
           "id": "jpm-094-0044",
           "sources": {
             "wanli": [

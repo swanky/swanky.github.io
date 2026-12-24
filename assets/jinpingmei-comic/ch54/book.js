@@ -24,7 +24,7 @@ window.comicChapters[54] = {
             "review": "checked",
             "quotes": {
               "wanli": "吩咐琴童玳安",
-              "chongzhen": "留我店裏照管"
+              "chongzhen": "留我店裡照管"
             },
             "relation": "context",
             "contextEdition": "wanli",
@@ -271,7 +271,7 @@ window.comicChapters[54] = {
       "panels": [
         {
           "image": "ch54/14.jpg",
-          "text": "常時節收回汗巾，刷地把贏來的扇子展開，當眾品起詩畫。謝希大指著吳典恩。\n「記你一盃酒，停會一準要喫還我。」",
+          "text": "常時節收回汗巾，刷地把贏來的扇子展開，當眾品起詩畫。謝希大指著吳典恩。\n「記你一盃酒，停會一准要吃還我。」",
           "alt": "常時節展開白竹金扇，白來創在旁看著。",
           "width": 760,
           "height": 504,
@@ -489,7 +489,7 @@ window.comicChapters[54] = {
         },
         {
           "image": "ch54/26.jpg",
-          "text": "回到池邊，眾人笑作一團，正午已過了。西門慶滿捧一碗，拿他剛才自己的話堵他。\n「方纔說的，不喫不是人了。」",
+          "text": "回到池邊，眾人笑作一團，正午已過了。西門慶滿捧一碗，拿他剛才自己的話堵他。\n「方纔說的，不吃不是人了。」",
           "alt": "西門慶笑著捧起一大碗酒，伯爵愣住了。",
           "width": 760,
           "height": 504,

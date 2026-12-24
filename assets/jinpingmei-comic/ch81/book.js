@@ -492,7 +492,7 @@ window.comicChapters[81] = {
       "panels": [
         {
           "image": "ch81/25.jpg",
-          "text": "「自古有天理倒沒飯喫哩！」",
+          "text": "「自古有天理倒沒飯吃哩！」",
           "alt": "王六兒一口回絕。",
           "id": "jpm-081-0025",
           "sources": {
@@ -504,7 +504,7 @@ window.comicChapters[81] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "自古有天理倒沒飯喫哩！"
+              "wanli": "自古有天理倒沒飯吃哩！"
             }
           },
           "width": 756,

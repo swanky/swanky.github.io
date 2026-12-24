@@ -503,7 +503,7 @@ window.comicChapters[97] = {
       "panels": [
         {
           "image": "ch97/25.jpg",
-          "text": "「拏與誰喫？」「是與舅喫的。」「你舅姓甚麼？」「姓陳。」",
+          "text": "「拏與誰吃？」「是與舅吃的。」「你舅姓甚麼？」「姓陳。」",
           "alt": "玳安半路叫住送飯的人，畫面前端露出托盤。",
           "id": "jpm-097-0025",
           "sources": {
@@ -515,8 +515,8 @@ window.comicChapters[97] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "是與舅喫的。",
-              "chongzhen": "是與舅喫的。"
+              "wanli": "是與舅吃的。",
+              "chongzhen": "是與舅吃的。"
             }
           },
           "width": 756,
@@ -689,8 +689,8 @@ window.comicChapters[97] = {
         },
         {
           "image": "ch97/34.jpg",
-          "text": "孫二孃喝不下了，席上只剩春梅和經濟。",
-          "alt": "日頭西沉，細雨飄進欄邊，孫二孃起身。",
+          "text": "孫二娘喝不下了，席上只剩春梅和經濟。",
+          "alt": "日頭西沉，細雨飄進欄邊，孫二娘起身。",
           "id": "jpm-097-0034",
           "sources": {
             "wanli": [

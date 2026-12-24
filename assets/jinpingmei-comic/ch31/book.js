@@ -1,6 +1,6 @@
 window.comicChapters = window.comicChapters || {};
 window.comicChapters[31] = {
-  "title": "琴童藏壺覷玉簫　西門慶開宴喫喜酒",
+  "title": "琴童藏壺覷玉簫　西門慶開宴吃喜酒",
   "pages": [
     {
       "panels": [

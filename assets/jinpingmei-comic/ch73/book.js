@@ -1,6 +1,6 @@
 window.comicChapters = window.comicChapters || {};
 window.comicChapters[73] = {
-  "title": "潘金蓮不憤憶吹簫　鬱大姐夜唱鬧五更",
+  "title": "潘金蓮不憤憶吹簫　郁大姐夜唱鬧五更",
   "pages": [
     {
       "panels": [
@@ -1321,7 +1321,7 @@ window.comicChapters[73] = {
         {
           "image": "ch73/64.jpg",
           "text": "「你唱個《鬧五更》俺們聽。」",
-          "alt": "鬱大姐調弦，月娘又點了曲子。",
+          "alt": "郁大姐調弦，月娘又點了曲子。",
           "id": "jpm-073-0064",
           "sources": {
             "wanli": [
@@ -1495,7 +1495,7 @@ window.comicChapters[73] = {
         {
           "image": "ch73/71.jpg",
           "text": "曲裡的人終於能當面問了。「一去了半年來怎生無個信息？」",
-          "alt": "鬱大姐迎著聽眾，手按琴弦。",
+          "alt": "郁大姐迎著聽眾，手按琴弦。",
           "id": "jpm-073-0071",
           "sources": {
             "wanli": [

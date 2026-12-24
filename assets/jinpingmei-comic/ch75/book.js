@@ -110,7 +110,7 @@ window.comicChapters[75] = {
         },
         {
           "image": "ch75/06.jpg",
-          "text": "「茶在火上，等爹喫，你自家倒倒罷！」她要去廚房跟綉春擠一炕。",
+          "text": "「茶在火上，等爹吃，你自家倒倒罷！」她要去廚房跟綉春擠一炕。",
           "alt": "迎春抱起一捆鋪蓋。",
           "id": "jpm-075-0006",
           "sources": {
@@ -124,7 +124,7 @@ window.comicChapters[75] = {
             "note": "崇禎本寫迎春抱鋪蓋去廚房睡，未錄她交代茶水的話。",
             "relation": "abridged",
             "quotes": {
-              "wanli": "茶在火上，等爹喫，你自家倒倒罷！"
+              "wanli": "茶在火上，等爹吃，你自家倒倒罷！"
             }
           },
           "width": 756,
@@ -427,7 +427,7 @@ window.comicChapters[75] = {
       "panels": [
         {
           "image": "ch75/21.jpg",
-          "text": "「有鬱大姐在那裡也是一般。這裡唱與大妗奶奶聽哩。」",
+          "text": "「有郁大姐在那裡也是一般。這裡唱與大妗奶奶聽哩。」",
           "alt": "席上的女眷轉過頭來，聽傳話的人怎麼說。",
           "id": "jpm-075-0021",
           "sources": {
@@ -439,7 +439,7 @@ window.comicChapters[75] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "有鬱大姐在那裡也是一般。這裡唱與大妗奶奶聽哩。"
+              "wanli": "有郁大姐在那裡也是一般。這裡唱與大妗奶奶聽哩。"
             }
           },
           "width": 756,
@@ -593,7 +593,7 @@ window.comicChapters[75] = {
         {
           "image": "ch75/29.jpg",
           "text": "「你唱個〔江兒水〕俺們聽罷！」",
-          "alt": "鬱大姐抱著琵琶，春梅又來點曲。",
+          "alt": "郁大姐抱著琵琶，春梅又來點曲。",
           "id": "jpm-075-0029",
           "sources": {
             "wanli": [
@@ -650,7 +650,7 @@ window.comicChapters[75] = {
         },
         {
           "image": "ch75/32.jpg",
-          "text": "「爹來家了，還喫酒哩！」一桌人照喝。",
+          "text": "「爹來家了，還吃酒哩！」一桌人照喝。",
           "alt": "春鴻匆匆進去報信，春梅坐著沒動。",
           "id": "jpm-075-0032",
           "sources": {
@@ -662,7 +662,7 @@ window.comicChapters[75] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "爹來家了，還喫酒哩！"
+              "wanli": "爹來家了，還吃酒哩！"
             }
           },
           "width": 756,
@@ -1321,7 +1321,7 @@ window.comicChapters[75] = {
       "panels": [
         {
           "image": "ch75/63.jpg",
-          "text": "西門慶想叫鬱大姐來唱曲解悶。玉簫說，鬱大姐早走了。",
+          "text": "西門慶想叫郁大姐來唱曲解悶。玉簫說，郁大姐早走了。",
           "alt": "玉簫在一旁等吩咐。",
           "id": "jpm-075-0063",
           "sources": {
