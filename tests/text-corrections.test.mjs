@@ -46,7 +46,7 @@ test('每一份更正清單都已套用，且每一條都寫了原因', () => {
 });
 
 // 來源頁本來就空著的字：封神第 20 回是電腦沒有的字（左典右頁）；庚辰本三處照來源留空；〈任氏傳〉是《太平廣記》原書缺字
-const GAPS = new Set(['fengshen/wikisource 020', 'honglou/gengchen-78 058', 'honglou/gengchen-78 062', 'honglou/gengchen-78 063', 'tang-chuanqi/wikisource 003']);
+const GAPS = new Set(['fengshen/wikisource 020', 'honglou/gengchen-78 058', 'honglou/gengchen-78 062', 'honglou/gengchen-78 063', 'liaozhai/wikisource 332', 'tang-chuanqi/wikisource 003']);
 
 test('正文沒有排版代碼、缺字說明、亂碼與現代整理者的話', () => {
   const bad = [

@@ -51,7 +51,10 @@ test('短篇集的清單、原文檔與索引對得上，分段點就是段落�
   for (const dir of dirs) {
     const { entries } = JSON.parse(readFileSync(`${dir}/sources.json`, 'utf8'));
     const index = JSON.parse(readFileSync(`${dir}/chapter_index.json`, 'utf8'));
-    assert.deepEqual(index.map((e) => [e.chapter, e.slug, e.heading]), entries.map((e) => [e.chapter, e.slug, e.title]), dir);
+    const list = existsSync(`${dir}/corrections.json`) ? JSON.parse(readFileSync(`${dir}/corrections.json`, 'utf8')).chapters : {};
+    // 篇名更正過的（例如「鐘生」→「鍾生」），把更正套到來源的篇名上再比
+    const titled = (e) => (list[String(e.chapter).padStart(3, '0')]?.fixes || []).filter(([p]) => p === 1).reduce((t, [, from, to]) => t.replace(from, () => to), e.title);
+    assert.deepEqual(index.map((e) => [e.chapter, e.slug, e.heading]), entries.map((e) => [e.chapter, e.slug, titled(e)]), dir);
     assert.equal(new Set(entries.map((e) => e.slug)).size, entries.length);
     for (const [i, e] of entries.entries()) {
       const text = readFileSync(`${dir}/${index[i].path}`, 'utf8').replace(/\r\n/g, '\n');
