@@ -4,7 +4,7 @@
  * 與 tools/build_jinpingmei_chapters.py 的差別（刻意改掉的三件事）：
  *   1. 來源在 repo 內（content/），不是本機外部路徑——可重建、可版本控制
  *   2. 寫入段落 ID（PLAN.md §10／TASK-005），金瓶梅目前沒有
- *   3. front matter 帶 text_sha256，讓 npm test 能驗「原文一字未改」（PLAN.md §56）
+ *   3. front matter 帶 text_sha256，讓 npm test 能驗「頁面和 content/ 的原文逐字相同」（PLAN.md §56）
  *
  * 用法：node tools/import_book_chapters.mjs <book_id> [edition_id]
  * 冪等：重跑輸出相同。輸出檔一律整批覆寫——**_books/ 底下的檔案不可手改**。
@@ -65,10 +65,40 @@ const JOIN_NEXT = {
   ]),
 }[`${bookId}/${editionId}`] || new Set();
 
+// 來源把批語或整理者的按語排成獨立一段、混在正文裡的地方。段落編號不能動，
+// 所以留在原位，外面包一層 .bk-source-note，標明這一段不是小說正文。
+const SOURCE_NOTES = {
+  'honglou/gengchen-78': {
+    'p-013-0002': '整理者按語', 'p-017-0002': '整理者按語', 'p-019-0002': '整理者按語',
+    'p-041-0008': '整理者按語', 'p-041-0009': '整理者按語', 'p-022-0043': '回末批語', 'p-022-0044': '整理者按語',
+    ...Object.fromEntries([15, 16].flatMap((c) => [2, 3, 4, 5, 6].map((p) => [`p-${pad3(c)}-${String(p).padStart(4, '0')}`, '回前批語']))),
+  },
+  // 原檔把回目切成兩截，下半句排在正文開頭；標題已接回完整的回目
+  'xiyou/gutenberg-23962': { 'p-047-0002': '回目下半句' },
+}[`${bookId}/${editionId}`] || {};
+
 // 有本站自寫導讀的回才進 sitemap：其他回是公有領域原文，與他站重複，由 _config.yml 的 collection
 // 預設排除。標記寫在每一回自己的 front matter，不在 _config.yml 用「*」路徑樣式放行（建置會變很慢）。
 const guideFile = join('_data', 'book_guides', `${bookId}.json`);
 const guides = (existsSync(guideFile) && JSON.parse(readFileSync(guideFile, 'utf8'))[editionId]) || {};
+
+// 站上更正過的謄錄錯字：頁尾逐條列出「原本寫成／改成／原因」，標點只記處數。
+// 清單正本在 content/<book>/editions/<edition>/corrections.json（tools/apply_text_corrections.mjs）
+const listFile = join(srcDir, 'corrections.json');
+const fixes = existsSync(listFile) ? JSON.parse(readFileSync(listFile, 'utf8')).chapters : {};
+const brief = (s) => {
+  const t = Array.from(s.replace(/\s+/g, ' ').trim());
+  return t.length > 24 ? `${t.slice(0, 12).join('')}……${t.slice(-8).join('')}` : t.join('');
+};
+const fixLines = (pad) => {
+  const all = fixes[pad]?.fixes || [];
+  const words = all.filter((f) => f[3] !== '標點').map(([, from, to, kind]) => [brief(from), brief(to), kind]);
+  const marks = all.length - words.length;
+  return [
+    ...(words.length ? [`corrections: ${JSON.stringify(words)}`] : []),
+    ...(marks ? [`punctuation_fixes: ${marks}`] : []),
+  ];
+};
 
 mkdirSync('_books', { recursive: true });
 // 先清掉本 (book, edition) 的舊輸出，避免縮小匯入範圍時留下孤兒檔
@@ -102,7 +132,8 @@ for (const entry of index) {
       if (!tags[i + 1]) throw new Error(`${tags[i].id} 是本回最後一段，沒有下一段可接`);
       lines.push(`<div class="bk-joined">${tags[i].html}${tags[i + 1].html}</div>`);
       i++;
-    } else lines.push(tags[i].html);
+    } else if (SOURCE_NOTES[tags[i].id]) lines.push(`<div class="bk-source-note" data-note="${SOURCE_NOTES[tags[i].id]}">\n${tags[i].html}\n</div>`);
+    else lines.push(tags[i].html);
   }
   const body = lines.join('\n');
 
@@ -127,6 +158,7 @@ for (const entry of index) {
     `source_url: ${yq(entry.source_url || edition.source_page)}`,
     ...(entry.author ? [`author: ${yq(entry.author)}`] : []),
     ...(entry.source_note ? [`source_note: ${yq(entry.source_note)}`] : []),
+    ...fixLines(pad),
     ...(guides[`c${entry.chapter}`] ? ['sitemap: true'] : []),
     '---',
   ].join('\n');

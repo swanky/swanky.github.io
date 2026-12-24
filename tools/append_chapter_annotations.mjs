@@ -192,7 +192,10 @@ export function applyBlocks(fileText, blocks) {
   if (!head) return out;
   // 回首區插在第一個正文段之前（第一段的 id 在 strip 後的字串裡找，位置沒有偏移問題
   // ——head 是最後才插的）
-  const i = out.indexOf('<p id="p-');
+  const p = out.indexOf('<p id="p-');
+  // 第一段若是整理者按語（import_book_chapters.mjs 的 .bk-source-note），批語放在外框前面
+  const wrap = out.lastIndexOf('<div class="bk-source-note"', p);
+  const i = wrap !== -1 && !out.slice(wrap, p).includes('</div>') ? wrap : p;
   if (i === -1) return `${head}\n${out}`;
   return `${out.slice(0, i)}${head}\n${out.slice(i)}`;
 }

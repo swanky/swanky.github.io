@@ -130,6 +130,10 @@ html.bk-paper {
 /* 原檔句中多空行而被切開的兩段（tools/import_book_chapters.mjs JOIN_NEXT），畫面上接回同一段；段落編號照舊 */
 .bk-reader .bk-joined { margin: 0 0 1.5em; text-align: justify; text-indent: 2em; }
 .bk-reader .bk-joined > p { display: inline; margin: 0; text-indent: 0; }
+/* 來源混在正文裡的批語、整理者按語（tools/import_book_chapters.mjs SOURCE_NOTES）：標明不是小說正文 */
+.bk-source-note { margin: 0 0 1.5em; padding: .2em 0 .2em 1em; border-left: 3px solid var(--bk-line); color: var(--bk-muted); font-size: .82em; line-height: 1.95; }
+.bk-source-note::before { content: attr(data-note); display: block; font-family: var(--bk-serif); font-size: .82em; letter-spacing: .14em; }
+.bk-reader .bk-source-note p { margin: 0; text-indent: 0; }
 .bk-reader p:target { background: color-mix(in srgb, var(--bk-gold) 18%, transparent); outline: 1px solid var(--bk-line); outline-offset: .3em; }
 .bk-reader ::highlight(bk-quote) { color: var(--bk-on-gold); background: var(--bk-gold); }
 
@@ -154,6 +158,13 @@ html.bk-paper {
 .bk-note h2 { margin: 0 0 .7rem; font-family: var(--bk-serif); font-size: 1.08rem; letter-spacing: .18em; }
 .bk-note p { margin: 0 0 .6rem; color: color-mix(in srgb, var(--bk-paper) 82%, var(--bk-muted)); font-size: .86rem; line-height: 1.95; }
 .bk-note p:last-child { margin-bottom: 0; }
+/* 頁尾「更正了哪些字」：原本寫成／改成／原因 */
+.bk-fixes { margin: .9rem 0; font-size: .86rem; line-height: 1.8; }
+.bk-fixes summary { cursor: pointer; color: var(--bk-gold); }
+.bk-fixes table { width: 100%; margin: .6rem 0; border-collapse: collapse; }
+.bk-fixes th, .bk-fixes td { padding: .35rem .5rem .35rem 0; border-bottom: 1px solid var(--bk-line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.bk-fixes th { color: var(--bk-muted); font-weight: 400; white-space: nowrap; }
+.bk-fixes td:last-child { white-space: nowrap; }
 .bk-note dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .35rem .9rem; font-size: .82rem; }
 .bk-note dt { color: var(--bk-muted); letter-spacing: .1em; }
 .bk-note dd { margin: 0; color: color-mix(in srgb, var(--bk-paper) 82%, var(--bk-muted)); word-break: break-word; }

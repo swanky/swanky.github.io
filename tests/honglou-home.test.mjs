@@ -61,12 +61,12 @@ test('三組引文與所附側批逐字屬於各自的第三回段落', () => {
   for (const id of ['0021', '0022']) assert.ok(paragraph(original, id));
 });
 
-test('回號逐回配對，67、79 起不串版，兩版完整回目都能查到', () => {
+test('回號逐回配對，81 起不串版，兩版完整回目都能查到', () => {
   assert.match(home, /early\s*\|\s*where: 'chapter', c.chapter/);
   assert.match(home, /alt\.couplet/);
   for (const row of chapters) {
     const [n, label, title, , alt, scenes, other] = row;
-    assert.equal(!!alt, n <= 78 && n !== 67, label);
+    assert.equal(!!alt, n <= 80, label);
     assert.ok(scenes.length);
     for (const term of [String(n), label, title, other].filter(Boolean))
       assert.ok(find(term).some(e => e.chapter === row && !e.scene), term);

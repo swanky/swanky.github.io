@@ -194,7 +194,7 @@ export function validateContent() {
     const sorted = [...chapters].sort((a, b) => a - b);
     if (new Set(sorted).size !== sorted.length) bad(`${key}: 章回號有重複 ${sorted.join(',')}`);
     const edition = byId.get(bookId)?.editions.find((e) => e.id === editionId);
-    // 底本自己缺的回（庚辰本缺第 67 回）要先在 books.yml 宣告，才放行這個缺口；
+    // 底本自己缺、站上也沒有補的回，要先在 books.yml 宣告，才放行這個缺口；
     // 沒宣告的跳號一律視為匯入漏掉。
     const declaredMissing = new Set(edition?.missing_chapters || []);
     for (let i = 1; i < sorted.length; i += 1) {

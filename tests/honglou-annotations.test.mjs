@@ -2,13 +2,13 @@
  * 抄本批語逐段對位的契約測試（庚辰本脂批）。
  *
  * 守六件事：
- *   1. 條數對得上資料——全書 4008 條、逐回筆數與 annotations/*.jsonl 一致
+ *   1. 條數對得上資料——全書 4061 條、逐回筆數與 annotations/*.jsonl 一致
  *   2. **對位是真的**——每條批語的錨點引文都必須是它所指段落、所指位置之前的
- *      實際子字串（全 4008 條逐條核對正文檔）。這是「位置沒有算錯」的硬證據：
+ *      實際子字串（全 4061 條逐條核對正文檔）。這是「位置沒有算錯」的硬證據：
  *      引文不是改寫、不是模型湊的，是從正文機械切下來的那幾個字
  *   3. 批語文字一字未改——把頁面上渲染出來的每一條還原回字串，與 jsonl 全量逐字比對
- *   4. 缺資料的回不留空殼——第 67 回底本本來就沒有（books.yml 已宣告），
- *      第 59 回有正文但沒抽到批語，兩者都不該出現批語區塊
+ *   4. 沒有批語的回不留空殼——第 59 回沒抽到批語，第 67 回是用列藏本補的正文，
+ *      兩者都不該出現批語區塊
  *   5. 正文沒被波及——段落 id 仍連號、批語區塊裡不得出現任何 <p id="p-…">、
  *      每個區塊都緊接在它自己宣告的那一段之後
  *   6. 對外文案不說謊——已經對位了，就不能再說「沒有標明寫在哪一句旁邊」；
@@ -26,11 +26,9 @@ const BOOK = 'honglou';
 const EDITION = 'gengchen-78';
 const ANN_DIR = `content/${BOOK}/editions/${EDITION}/annotations`;
 const TXT_DIR = `content/${BOOK}/editions/${EDITION}/chapters`;
-const TOTAL_NOTES = 4008;
-/** 底本自己就缺這回（books.yml 的 missing_chapters 已宣告），連正文都沒有 */
-const MISSING_CHAPTER = 67;
+const TOTAL_NOTES = 4061;
 /** 有正文但抽取器沒抽到任何批語的回——頁面上不該出現空的批語區塊 */
-const NO_ANNOTATION_CHAPTERS = [59];
+const NO_ANNOTATION_CHAPTERS = [59, 67];
 
 const chapterFiles = readdirSync('_books')
   .filter((f) => f.startsWith(`${BOOK}-${EDITION}-`) && f.endsWith('.html'))
@@ -78,9 +76,9 @@ function itemsOf(html) {
     });
 }
 
-test('資料檔本身：76 回、合計 4008 條批語，每條都帶對位欄位', () => {
+test('資料檔本身：78 回、合計 4061 條批語，每條都帶對位欄位', () => {
   const files = readdirSync(ANN_DIR).filter((f) => f.endsWith('.jsonl')).sort();
-  assert.equal(files.length, 76);
+  assert.equal(files.length, 78);
   let total = 0;
   for (const f of files) {
     const rows = loadAnnotations(BOOK, EDITION, Number(f.slice(0, 3)));
@@ -95,7 +93,7 @@ test('資料檔本身：76 回、合計 4008 條批語，每條都帶對位欄�
   assert.equal(total, TOTAL_NOTES, `批語總數應為 ${TOTAL_NOTES}`);
 });
 
-test('對位是真的：每條錨點引文都是正文該位置之前的實際字串（全 4008 條）', () => {
+test('對位是真的：每條錨點引文都是正文該位置之前的實際字串（全 4061 條）', () => {
   let checked = 0;
   let inPara = 0;
   let withAnchor = 0;
@@ -135,7 +133,7 @@ test('對位是真的：每條錨點引文都是正文該位置之前的實際�
   assert.ok(withAnchor < inPara && inPara < checked, '須區分有引文、只有段內位置與獨立批語');
 });
 
-test('每一回頁面的批語條數與該回資料檔筆數相符，全書合計 4008', () => {
+test('每一回頁面的批語條數與該回資料檔筆數相符，全書合計 4061', () => {
   let rendered = 0;
   let chaptersWithBlock = 0;
   for (const f of chapterFiles) {
@@ -167,11 +165,11 @@ test('每一回頁面的批語條數與該回資料檔筆數相符，全書合�
     rendered += items.length;
     chaptersWithBlock += 1;
   }
-  assert.equal(chaptersWithBlock, 76);
+  assert.equal(chaptersWithBlock, 78);
   assert.equal(rendered, TOTAL_NOTES);
 });
 
-test('批語文字與錨點引文都一字未改——全部 4008 條逐字還原回資料檔', () => {
+test('批語文字與錨點引文都一字未改——全部 4061 條逐字還原回資料檔', () => {
   let checked = 0;
   let plain = 0;
   for (const f of chapterFiles) {
@@ -206,10 +204,6 @@ test('拆出來的出處記號一定拼得回原字串（不落下、不新增�
 });
 
 test('沒有批語資料的回不留空殼區塊；底本自己缺的回也不憑空生出頁面', () => {
-  assert.ok(!existsSync(`_books/${BOOK}-${EDITION}-0${MISSING_CHAPTER}.html`),
-    `第 ${MISSING_CHAPTER} 回底本本來就沒有，不該有章回頁`);
-  assert.ok(!existsSync(`${ANN_DIR}/0${MISSING_CHAPTER}.jsonl`),
-    `第 ${MISSING_CHAPTER} 回不該有批語資料檔`);
   for (const n of NO_ANNOTATION_CHAPTERS) {
     const f = `${BOOK}-${EDITION}-0${n}.html`;
     assert.ok(chapterFiles.includes(f), `第 ${n} 回應該有正文頁`);
@@ -279,7 +273,6 @@ test('有批語的章回頁：說明文案用白話、不再宣稱沒有對位�
   assert.match(rendered, /\{%\s*unless has_ann\s*%\}閱讀提示與原文分開標示。\{%\s*endunless\s*%\}/);
   assert.doesNotMatch(rendered, /本頁只呈現原文/);
   assert.match(rendered, /if content contains 'annotations:begin'/);
-  assert.equal((rendered.match(/一字未刪改/g) || []).length, 1);
   // 已經逐段對位了，舊的「沒有標明寫在哪一句旁邊」不能再留著
   assert.equal(rendered.includes('抄本本身沒有標明'), false, '文案還在說抄本沒有標明位置，但現在已經對位了');
   // 資料能證明謄本的段內位置與引文，不能證明與原抄本版面相同。
@@ -362,8 +355,8 @@ test('批語多的段落要預設收合、少的直接顯示（否則批語牆�
       }
     }
   }
-  // 實測分布：全書 1159 個區塊，8 條以上的 130 個（11.2%）
-  assert.equal(folded + plain, 1159, `區塊總數 ${folded + plain} 與實測的 1159 不符`);
+  // 實測分布：全書 1174 個區塊，8 條以上的 131 個（11.2%）
+  assert.equal(folded + plain, 1174, `區塊總數 ${folded + plain} 與實測的 1174 不符`);
   assert.ok(folded > 0 && folded < plain / 4,
     `收合 ${folded} 個、直接顯示 ${plain} 個——收合比例偏離預期（應約 11%）`);
 });

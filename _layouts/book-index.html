@@ -24,12 +24,8 @@
 {%- assign unit = book.unit | default: '回' -%}
 {%- assign list_name = '回目' -%}{%- if unit == '篇' -%}{%- assign list_name = '篇目' -%}{%- endif -%}
 {%- capture page_title %}{{ book.title }}{{ edition.label }}{{ list_name }}｜原文全文{% endcapture -%}
-{%- comment -%}忠實度說法跟著 text_fidelity 走，不把「一字未刪改」寫死（同 book-chapter.html 的分岔）{%- endcomment -%}
-{%- if edition.text_fidelity == 'verbatim' -%}
-{%- assign fidelity_claim = '一字未刪改' -%}
-{%- else -%}
-{%- assign fidelity_claim = '站上不改動文字，用字狀況見頁面說明' -%}
-{%- endif -%}
+{%- comment -%}謄錄錯字有更正，所以只說「一字未刪」；改了哪些列在各篇頁尾（同 book-chapter.html）{%- endcomment -%}
+{%- assign fidelity_claim = '一字未刪，更正過的謄錄錯字逐條列在頁尾' -%}
 {%- capture page_desc %}《{{ book.title }}》{{ edition.label }}原文{{ list_name }}，共收錄 {{ chapters.size }} 篇，{{ fidelity_claim }}。{% endcapture -%}
 <head>
   {%- include book/head.html page_title=page_title description=page_desc og_type='website' og_image=book.og_image og_image_width=1200 og_image_height=630 og_image_alt=book.og_image_alt -%}

@@ -1,0 +1,143 @@
+/**
+ * 把「謄錄錯誤的更正清單」套進 content/ 的原文檔。
+ *
+ * 為什麼要有清單、不直接改檔：來源（維基文庫、Project Gutenberg）的謄錄有轉字錯誤、
+ * 打不出來的字、殘留的排版代碼和後人按語。站上改了哪些、改成什麼、為什麼，要一條一條查得到；
+ * 日後重新抓來源，也能照同一份清單再套一次。
+ *
+ * 清單：content/<book>/editions/<edition>/corrections.json
+ *   chapters.<NNN>.source_sha256  更正前整回的校驗碼
+ *   chapters.<NNN>.text_sha256    更正後的校驗碼（本工具寫入）
+ *   chapters.<NNN>.fixes          [段號, 原文片段, 更正後片段, 類別]，依序套用，片段在該段剛好出現一次
+ *   annotations.<id>              批語的更正，同樣是 [原文片段, 更正後片段, 類別]
+ *
+ * 用法：node tools/apply_text_corrections.mjs <book_id> <edition_id> [--check]
+ *   可重跑：已經套過的回目會跳過。--check 只檢查，不寫檔。
+ *   套用後要再跑 import_book_chapters.mjs（庚辰本還要補跑 append_chapter_annotations.mjs）。
+ */
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { anchorFor } from './fetch_wikisource.mjs';
+
+const sha256 = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
+const paragraphs = (t) => t.replace(/\r\n/g, '\n').split(/\n\s*\n/).map((p) => p.replace(/\s+$/, '')).filter((p) => p.trim());
+
+/** 換掉一個片段；片段必須剛好出現一次，否則代表清單和原文對不上。 */
+export function replaceOnce(text, from, to, where = '') {
+  const parts = text.split(from);
+  if (parts.length !== 2) throw new Error(`${where}「${from}」出現 ${parts.length - 1} 次，必須剛好 1 次`);
+  return { text: parts.join(to), at: parts[0].length };
+}
+
+/**
+ * 套用一回的更正。段落只能整段清掉最後一段，中間的段落不能消失——段落編號是公開網址的一部分。
+ * @returns {{ text: string, moved: {para: number, at: number, cut: number, delta: number}[] }}
+ */
+export function correctChapter(text, fixes, where = '') {
+  const paras = paragraphs(text);
+  const moved = [];
+  for (const [para, from, to] of fixes) {
+    const p = paras[para - 1];
+    if (p === undefined) throw new Error(`${where}沒有第 ${para} 段`);
+    const lead = p.length - p.trimStart().length;
+    const r = replaceOnce(p, from, to, `${where}第 ${para} 段 `);
+    paras[para - 1] = r.text;
+    // 前後文相同的部分不算變動，只記真正換掉的那一小段，批語位置才移得準
+    let a = 0; while (a < from.length && a < to.length && from[a] === to[a]) a += 1;
+    let b = 0; while (b < from.length - a && b < to.length - a && from.at(-1 - b) === to.at(-1 - b)) b += 1;
+    moved.push({ para, at: r.at + a, cut: from.length - a - b, delta: to.length - from.length, lead });
+  }
+  const last = paras.length - 1;
+  const kept = paras.filter((p, i) => p.trim() || i !== last);
+  const blank = kept.findIndex((p) => !p.trim());
+  if (blank !== -1) throw new Error(`${where}第 ${blank + 1} 段會變成空的，段落編號會跟著跑掉`);
+  return { text: `${kept.join('\n\n')}\n`, moved };
+}
+
+/** 正文改過字之後，把批語的段內位置與引文跟著移。 */
+export function shiftNote(note, moved, fixes) {
+  const out = { ...note };
+  moved.forEach((m, i) => {
+    if (m.para !== out.para || out.offset < 0) return;
+    if (out.offset >= m.at + m.cut) out.offset += m.delta;
+    else if (out.offset > m.at) out.offset = m.at + Math.max(0, m.cut + m.delta);
+    const [, from, to] = fixes[i];
+    if (out.anchor?.includes(from)) out.anchor = out.anchor.replace(from, to);
+  });
+  return out;
+}
+
+export function applyEdition(bookId, editionId, { check = false } = {}) {
+  const dir = join('content', bookId, 'editions', editionId);
+  const listPath = join(dir, 'corrections.json');
+  const list = JSON.parse(readFileSync(listPath, 'utf8'));
+  const indexPath = join(dir, 'chapter_index.json');
+  const index = JSON.parse(readFileSync(indexPath, 'utf8'));
+  let changed = 0;
+  let count = 0;
+  const pending = [];
+  for (const [pad, entry] of Object.entries(list.chapters)) {
+    const row = index.find((e) => e.chapter === Number(pad));
+    if (!row) throw new Error(`${bookId}/${editionId} 沒有第 ${pad} 回`);
+    const file = join(dir, row.path);
+    const text = readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+    const hash = sha256(text);
+    count += entry.fixes.length;
+    if (entry.text_sha256 && hash === entry.text_sha256) continue;
+    if (hash !== entry.source_sha256) throw new Error(`第 ${pad} 回的校驗碼和清單對不上，先確認來源有沒有更新`);
+    const { text: next, moved } = correctChapter(text, entry.fixes, `第 ${pad} 回`);
+    const paras = paragraphs(next);
+    pending.push([file, next]);
+    entry.text_sha256 = sha256(next);
+    Object.assign(row, { heading: paras[0].trim(), paragraph_count: paras.length, text_sha256: entry.text_sha256 });
+    const notesPath = row.annotation_path && join(dir, row.annotation_path);
+    if (notesPath && existsSync(notesPath)) {
+      const notes = readFileSync(notesPath, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+      const shifted = notes.map((n) => shiftNote(n, moved, entry.fixes));
+      const before = paragraphs(text);
+      const fits = (n, all) => (all[n.para - 1] || '').slice(0, n.offset).endsWith((n.anchor || '').replace(/^…/, ''));
+      shifted.forEach((n, i) => {
+        if (n.offset < 0 || !fits(notes[i], before) || fits(n, paras)) return;
+        // 引文裡的字剛好被更正：照抓取時的同一套規則重新切一次
+        const prev = shifted[i - 1];
+        n.anchor = anchorFor(paras[n.para - 1], n.offset, prev?.para === n.para ? prev.offset : 0);
+        if (!fits(n, paras)) throw new Error(`批語 ${n.id} 的引文「${n.anchor}」對不回第 ${n.para} 段`);
+      });
+      pending.push([notesPath, `${shifted.map((n) => JSON.stringify(n)).join('\n')}\n`]);
+    }
+    changed += 1;
+  }
+  if (check) return { changed, count, pending: pending.length };
+  for (const [file, body] of pending) writeFileSync(file, body, 'utf8');
+  if (list.annotations && existsSync(join(dir, 'annotations'))) {
+    for (const f of readdirSync(join(dir, 'annotations'))) {
+      const path = join(dir, 'annotations', f);
+      let touched = false;
+      const lines = readFileSync(path, 'utf8').trim().split('\n').map((l) => {
+        const n = JSON.parse(l);
+        for (const [from, to] of list.annotations[n.id] || []) {
+          if (!n.note.includes(from)) continue;
+          n.note = replaceOnce(n.note, from, to, n.id).text; touched = true;
+        }
+        return JSON.stringify(n);
+      });
+      if (touched) writeFileSync(path, `${lines.join('\n')}\n`, 'utf8');
+    }
+  }
+  if (changed) {
+    writeFileSync(listPath, `${JSON.stringify(list, null, 1)}\n`, 'utf8');
+    writeFileSync(indexPath, `${JSON.stringify(index, null, 2)}\n`, 'utf8');
+  }
+  return { changed, count, pending: 0 };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [bookId, editionId] = process.argv.slice(2);
+  if (!bookId || !editionId) { console.error('用法：node tools/apply_text_corrections.mjs <book_id> <edition_id> [--check]'); process.exit(1); }
+  const check = process.argv.includes('--check');
+  const r = applyEdition(bookId, editionId, { check });
+  console.log(`${bookId}/${editionId}：清單 ${r.count} 處，${check ? `還沒套用 ${r.changed} 回` : `這次改了 ${r.changed} 回`}`);
+  if (check && r.changed) process.exit(1);
+}

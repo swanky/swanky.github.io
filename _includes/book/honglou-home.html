@@ -8,7 +8,6 @@
 {%- assign annotated = book.editions | where: 'id', 'gengchen-78' | first -%}
 {%- assign main_three = full | where: 'chapter', 3 | first -%}
 {%- assign early_three = early | where: 'chapter', 3 | first -%}
-{%- assign missing = full | where: 'chapter', annotated.missing_chapters.first | first -%}
 {%- assign readings = site.data.honglou_readings -%}
 {%- assign anchors = site.data.book_anchors['honglou-wikisource-120'] -%}
 {%- assign main_toc = page.url | append: 'text/' -%}
@@ -131,7 +130,7 @@
     </div>
     <div>
       <h3><a href="{{ early_toc | relative_url }}">{{ annotated.label }}</a></h3>
-      <p>想看脂批，選這一版。本站收 {{ early.size }} 篇，至第 {{ early.last.chapter }} 回，缺{{ missing.label }}，可<a href="{{ missing.url | relative_url }}">改讀一百二十回本這一回</a>。</p>
+      <p>想看脂批，選這一版。{{ early.size }} 回齊全。庚辰本原來缺第六十四、六十七回，用俄藏的列藏本補上，這兩回的頁尾都有註明。</p>
       <a href="{{ early.first.url | relative_url }}">從第一回讀起 →</a><a href="{{ early_toc | relative_url }}">庚辰本回目</a>
     </div>
   </div>
@@ -158,7 +157,7 @@
   [{{ person.name | jsonify }},{{ person.aliases | jsonify }},{{ portraits_url | append: '#' | append: person.slug | relative_url | jsonify }}]{% unless forloop.last %},{% endunless %}
   {%- endfor -%}
 ]</script>
-<script id="chapters" data-primary="{{ primary.label | split: '（' | first }}" data-secondary="{{ annotated.label | split: '（' | first }}" data-limit="{{ early.last.chapter }}" data-missing="{{ missing.chapter }}" type="application/json">[
+<script id="chapters" data-primary="{{ primary.label | split: '（' | first }}" data-secondary="{{ annotated.label | split: '（' | first }}" data-limit="{{ early.last.chapter }}" type="application/json">[
   {%- for c in full -%}
     {%- assign alt = early | where: 'chapter', c.chapter | first -%}
     {%- assign key = c.chapter | prepend: 'c' -%}

@@ -10,13 +10,9 @@
     include.id_mode  — 'id'（五書：段落本來就有 id="p-xxx-yyyy"，這裡可直接算出可用的 href）
                        ｜'nth'（金瓶梅：無 id，要等 assets/js/chapter-anchors.js 執行期找到段落才補 id／href）
     include.chapter  — 回號整數，補零算段落 id 用
-    include.fidelity — 選填，對應 edition.text_fidelity；預設 verbatim。非 verbatim（transcribed／
-                       converted）時，下方誠實標示不得說「一字未刪改」——那句話的出現次數在
-                       book-chapter.html 被測試鎖定為 1，本檔獨立管理自己的措辭，兩邊不會互相影響。
 {%- endcomment -%}
 {%- if include.anchors and include.anchors.size > 0 -%}
 {%- assign ch3 = include.chapter | prepend: '00' | slice: -3, 3 -%}
-{%- assign fid = include.fidelity | default: 'verbatim' -%}
 <nav class="{{ include.prefix }}-anchors" data-anchors data-mode="{{ include.id_mode }}" data-chapter="{{ include.chapter }}" aria-label="本{{ unit | default: '回' }}節點"{% if include.id_mode == 'nth' %} hidden{% endif %}>
   <p class="{{ include.prefix }}-anchors-head"><b>本{{ unit | default: '回' }}節點</b></p>
   <ul class="{{ include.prefix }}-anchors-list">
@@ -29,10 +25,6 @@
     {%- endif -%}
     {%- endfor -%}
   </ul>
-  {%- if fid == 'verbatim' -%}
-  <p class="{{ include.prefix }}-anchors-note">本{{ unit | default: '回' }}節點由 AI 整理，只是找位置的路標；原文一字未刪改。</p>
-  {%- else -%}
-  <p class="{{ include.prefix }}-anchors-note">本{{ unit | default: '回' }}節點由 AI 整理，只是找位置的路標；原文的文字站上不改動。</p>
-  {%- endif -%}
+  <p class="{{ include.prefix }}-anchors-note">本{{ unit | default: '回' }}節點由 AI 整理，只是找位置的路標；原文一字未刪。</p>
 </nav>
 {%- endif -%}

@@ -1,8 +1,8 @@
 {%- comment -%}顯示時移除維基文庫的單字保護和篇名連結標記，保留底本與引文校驗資料。{%- endcomment -%}
 {%- assign chapter_text = content | remove: '-{' | remove: '}-' | replace: '[[葬花吟]]', '葬花吟' -%}
-{%- if page.book_id == 'honglou' and page.chapter == 9 -%}
-  {%- comment -%}兩版同一張字圖。匯入時只剩顯示寬度，保留底本與段號，只在此處還原。{%- endcomment -%}
-  {%- capture original -%}管你{% include book/honglou-glyph.html %}相干{%- endcapture -%}
-  {%- assign chapter_text = chapter_text | replace: '管你46px|相干', original | replace: '管你40px|相干', original -%}
+{%- if chapter_text contains '〔原圖二字〕' -%}
+  {%- comment -%}電腦打不出來的兩個字，來源用同一張字圖。原文檔寫成〔原圖二字〕，只在畫面上換回字圖。{%- endcomment -%}
+  {%- capture glyph -%}{% include book/honglou-glyph.html %}{%- endcapture -%}
+  {%- assign chapter_text = chapter_text | replace: '〔原圖二字〕', glyph -%}
 {%- endif -%}
 {{ chapter_text }}

@@ -217,6 +217,16 @@ export function replaceTemplates(s, handler) {
 }
 
 /**
+ * -{…}- 裡的文字：平常是「這個字不要轉換」，原樣取用；也可能是各地寫法並列
+ * （-{zh:甲;zh-hans:乙;zh-hant:丙;}-，取正體）或帶旗標（-{A|云}-，取 | 之後）。
+ */
+export function variantText(body) {
+  const forms = Object.fromEntries([...body.matchAll(/(zh(?:-[a-z]+)?)\s*:\s*([^;]*)/gi)].map((m) => [m[1].toLowerCase(), m[2].trim()]));
+  for (const k of ['zh-tw', 'zh-hant', 'zh-hk', 'zh']) if (forms[k]) return forms[k];
+  return body.replace(/^\s*[A-Za-z]\s*\|/, '');
+}
+
+/**
  * wikitext → { text, heading, annotations }
  * 順序重要：先拆掉會包住正文的結構（header、ref、夾註、模板、連結），最後才處理空白。
  */
@@ -265,7 +275,7 @@ export function wikitextToPlain(wt) {
       if (m) {
         headerHeading = m[1]
           .replace(/'''/g, '')
-          .replace(/-\{([^{}]*)\}-/g, '$1')     // 回目裡也有 -{广}-（第 50 回）
+          .replace(/-\{([^{}]*)\}-/g, (_, x) => variantText(x))   // 回目裡也有 -{广}-（第 50 回）
           .replace(/【[^】]*】/g, '')
           // 只把跨行接回來（換行前後的空白一起吃掉，換成單一全形空白）。
           // 刻意不收斂行內的連續空白——那是底本的排版，儲存層盡量不動；
@@ -284,10 +294,12 @@ export function wikitextToPlain(wt) {
     // {{?|字形說明}} 是打不出來的字，來源頁顯示成 □，照樣用 □。{{*|…}} 是評語或注音，不收。
     if (['另', '僻字', '!', 'yl', 'propernoun'].includes(name)) return replaceTemplates(inner.split('|')[1] || '', handleTemplate);
     if (name === '?') return '□';
-    if (['*', 'footer', 'further', 'wikipedia', '檢索', 'textquality'].includes(name)) return null;
+    // {{gap|4em}} 是留白寬度，不是字
+    if (['*', 'gap', 'footer', 'further', 'wikipedia', '檢索', 'textquality'].includes(name)) return null;
     const bar = inner.indexOf('|');
     if (bar === -1) return null;                               // 無參數模板：丟掉
-    const body = inner.slice(bar + 1);
+    // {{ppoem|start=follow|詩句|end=follow}}：具名參數是排版設定，不是正文，前面後面都可能出現
+    const body = inner.slice(bar).replace(/\|\s*(?:start|end|class|style|align|width)\s*=[^|{}]*(?=\||$)/gi, '').replace(/^\|/, '');
     // 判準是內容被【】包住。同一個 {{~~}} 在紅樓夢 120 回本是用來包正文，
     // 所以只能看內容判斷，不能看模板名。
     if (/^\s*【/.test(body)) {
@@ -322,9 +334,13 @@ export function wikitextToPlain(wt) {
   s = s.replace(/<br\s*\/?>[ \t]*/g, '\n    ');
 
   // 5) 繁簡轉換抑制標記 -{...}- ：保留內文
-  s = s.replace(/-\{([^{}]*)\}-/g, '$1');
+  s = s.replace(/-\{([^{}]*)\}-/g, (_, x) => variantText(x));
   // MediaWiki 的 :: 縮排標記（用來排詩句）→ 轉成語意行的縮排
   s = s.replace(/^:+[ \t]*/gm, '    ');
+
+  // 7) 行內圖：打不出來的字，來源有時放一張字圖。留下看得懂的記號，讓殘留檢查擋下來，
+  //    由人決定寫成什麼字（曾經只剩「46px|」混進正文）。
+  s = s.replace(/\[\[(?:File|Image|文件|檔案|档案|圖像|图像):([^\]|]*)[^\]]*\]\]/gi, '〔圖：$1〕');
 
   // 8) 導覽行——**按結構判斷**：整行只由 [[...]] 連結與空白組成就整行刪掉。
   //    不要比對顯示文字：紅樓夢第 80 回的下一回寫成「高續下一回」，
@@ -460,8 +476,8 @@ for (let i = 0; i < limit; i += 1) {
   }
   const plain = conv.text;
 
-  // 多版本並列的頁面（第 67 回是「==列藏本==／==程高本==」）：這一回的文字不屬於
-  // 本底本，硬收進來等於冒充。報出來、跳過不寫，由 books.yml 的 missing_chapters 記錄。
+  // 多版本並列的頁面（庚辰本第 67 回是「==列藏本==／==程高本==」）：不能整頁收進來。
+  // 報出來、跳過不寫；要收哪一種由人決定，切好那一段後用 --cache 交進來，並在索引寫 source_note。
   if (/^==\s*[^=\n]*本\s*==/m.test(plain)) {
     problems.push(`第 ${n} 回：頁面並列多個版本（${(plain.match(/^==\s*([^=\n]*本)\s*==/gm) || []).join('、')}），不屬單一底本，已跳過`);
     await sleep(350);
@@ -473,7 +489,7 @@ for (let i = 0; i < limit; i += 1) {
     [/^==+/m, '章節標題 =='], [/\{\{/, '模板 {{'], [/\[\[/, '連結 [['],
     [/<ref/i, '註腳 <ref'], [/<\/?[a-z]+[^>]*>/i, 'HTML 標籤'], [/-\{/, '轉換標記 -{'], [/[|=]/, '模板參數 | 或 ='],
     [/【[^】]{0,8}[側眉夾雙批]/, '未抽出的抄本夾註'],
-    [MARK_RE, '批語位置標記（應在對位後全部移除）'],
+    [MARK_RE, '批語位置標記（應在對位後全部移除）'], [/〔圖：/, '行內字圖（要人工決定寫成什麼字）'],
   ].filter(([re]) => re.test(plain)).map(([, name]) => name);
   if (residue.length) problems.push(`第 ${n} 回：轉換後仍殘留 ${residue.join('、')}`);
 

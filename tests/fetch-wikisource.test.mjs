@@ -15,6 +15,15 @@ test('異文與罕用字取第一個寫法，後人評語、註解不收，看�
   assert.equal(plain('道\u200B士'), '道士');
 });
 
+test('排版設定、各地寫法與字圖不會變成正文', () => {
+  assert.equal(plain('甲。{{ppoem|start=same-line|end=follow|遂教美女習騎射。}}'), '甲。遂教美女習騎射。');
+  assert.equal(plain('{{ppoem|戰罷夜闌心力怯，|start=follow}}'), '戰罷夜闌心力怯，');
+  assert.equal(plain('{{gap|4em}}池塘一夜秋風冷'), '池塘一夜秋風冷');
+  assert.equal(plain('-{zh:甲;zh-hans:乙;zh-hant:丙;}-丁'), '丙丁');
+  assert.equal(plain('古語-{A|云}-，蘆雪-{广}-'), '古語云，蘆雪广');
+  assert.match(plain('管你[[File:紅樓夢生字Jiba.png|46px|]]相干'), /^管你〔圖：[^|]+〕相干$/, '留下記號，讓殘留檢查擋下來');
+});
+
 test('表頭寫成一行時只取回目，不把其他欄位當成內文；頁尾導覽不收', () => {
   assert.equal(plain('{{Header|title=離魂記|author=陳玄祐|section=|times=唐|notes=}}<onlyinclude>\n甲。\n</onlyinclude>'), '甲。');
   assert.equal(plain('{{header\n| section  = \n| author   = 蔣防\n}}\n乙。'), '乙。');

@@ -73,11 +73,12 @@ test('底本忠實度必須誠實標示，且頁面說法要跟著不同', () =>
   for (const f of ['verbatim', 'transcribed', 'converted']) {
     assert.ok(layout.includes(`when '${f}'`), `book-chapter.html 沒有處理 text_fidelity=${f}`);
   }
-  // 「一字未刪改」只能出現在 verbatim 那一支。只看會渲染出去的部分——
-  // 註解裡說明規則本身也會用到這五個字。
-  const rendered = layout.replace(/\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}/g, '');
-  assert.equal((rendered.match(/一字未刪改/g) || []).length, 1,
-    '「一字未刪改」在 book-chapter.html 的渲染內容出現超過一次——非逐字底本會被誤稱');
+  // 站上會更正謄錄錯字，所以只能說「一字未刪」，不能說沒改過；改了哪些要逐條列給讀者看
+  for (const f of ['_layouts/book-chapter.html', '_layouts/book-index.html', '_layouts/book-home.html', '_includes/book/chapter-guide.html', '_includes/chapter-anchors.html']) {
+    const rendered = readFileSync(f, 'utf8').replace(/\{%-?\s*comment\s*-?%\}[\s\S]*?\{%-?\s*endcomment\s*-?%\}/g, '');
+    assert.doesNotMatch(rendered, /一字未刪改|一字未改|沒有改字|不改字|不改動文字|文字站上不改動/, f);
+  }
+  assert.match(layout, /for f in page\.corrections/);
 });
 
 test('紅樓夢一百二十回本的用字說明與逐段重數相符', () => {
@@ -95,10 +96,14 @@ test('紅樓夢一百二十回本的用字說明與逐段重數相符', () => {
   }
 });
 
-test('底本自己缺的回必須先宣告，才允許章回號跳號', () => {
+test('庚辰本八十回齊全；用別本補的回，頁面要寫明來歷', () => {
   const gc = books.find((b) => b.id === 'honglou').editions.find((e) => e.id === 'gengchen-78');
-  assert.deepEqual(gc.missing_chapters, [67], '庚辰本缺第 67 回（維基文庫該頁並列列藏本與程高本，不屬本底本）');
-  assert.equal(gc.imported_chapters, gc.chapter_count - gc.missing_chapters.length);
+  assert.equal(gc.missing_chapters, undefined);
+  assert.deepEqual([gc.chapter_count, gc.imported_chapters], [80, 80]);
+  for (const [n, from] of [['022', '戚序本'], ['064', '列藏本'], ['067', '列藏本'], ['080', '沒有回目']]) {
+    const { data } = parseFrontMatter(readFileSync(`_books/honglou-gengchen-78-${n}.html`, 'utf8'));
+    assert.ok(data.source_note.includes(from), `第 ${n} 回沒有註明${from}`);
+  }
 });
 
 test('每本書的 blurb 是給讀者看的白話，不含工程術語', () => {

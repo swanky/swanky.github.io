@@ -131,10 +131,10 @@
     {% include book/reading-entry.html %}
     {% include book/textbook-note.html %}
 
-    {% include book/chapter-guide.html book_id=book.id edition_id=edition.id chapter=page.chapter fidelity=edition.text_fidelity %}
+    {% include book/chapter-guide.html book_id=book.id edition_id=edition.id chapter=page.chapter %}
 
     {%- if bk_anchors and bk_anchors.size > 0 -%}
-    {% include chapter-anchors.html anchors=bk_anchors prefix='bk' id_mode='id' chapter=page.chapter fidelity=edition.text_fidelity %}
+    {% include chapter-anchors.html anchors=bk_anchors prefix='bk' id_mode='id' chapter=page.chapter %}
     {%- endif -%}
 
     {% include book/clips.html title=book.title edition=edition.label %}
@@ -158,15 +158,15 @@
     <aside class="bk-note" aria-label="收錄說明">
       <h2>收錄說明</h2>
       {%- comment -%}
-        不同底本的忠實度不同，說法必須跟著不同——把「一字未刪改」寫死在 layout 裡，
-        對於用字經過簡繁轉換的謄本就是不實陳述。忠實度由 books.yml 的 text_fidelity
+        不同底本的忠實度不同，說法必須跟著不同。忠實度由 books.yml 的 text_fidelity
         指定，值來自 tools/assess_text_quality.mjs 的量測，不憑印象填。
+        站上會更正謄錄錯字，所以不能說「一字未改」；改了哪些由 page.corrections 逐條列出。
       {%- endcomment -%}
       {%- case edition.text_fidelity -%}
       {%- when 'verbatim' -%}
-      <p>本頁是《{{ book.title }}》{{ edition.label }}的原文，<b>一字未刪改</b>。{% unless has_ann %}閱讀提示與原文分開標示。{% endunless %}</p>
+      <p>本頁是《{{ book.title }}》{{ edition.label }}的原文，<b>一字未刪</b>。{% unless has_ann %}閱讀提示與原文分開標示。{% endunless %}</p>
       {%- when 'transcribed' -%}
-      <p>本頁是《{{ book.title }}》{{ edition.label }}的原文，站上<b>不改動文字</b>。這是照底本謄錄的版本，用字和底本可能有少量出入。{% unless has_ann %}閱讀提示與原文分開標示。{% endunless %}</p>
+      <p>本頁是《{{ book.title }}》{{ edition.label }}的原文，<b>一字未刪</b>。這是照底本謄錄的版本，用字和底本可能有少量出入。{% unless has_ann %}閱讀提示與原文分開標示。{% endunless %}</p>
       {%- when 'converted' -%}
       <p>本站保留《{{ book.title }}》{{ edition.label }}這份謄本的用字。謄本有些字經過轉換，核對原句時，可參考下方的用字紀錄。</p>
       {%- endcase -%}
@@ -180,11 +180,28 @@
         <dt>文字來源</dt><dd><a href="{{ text_source }}" target="_blank" rel="noopener noreferrer">{{ text_source }}</a>{% if page.source_note %}（{{ page.source_note }}）{% endif %}</dd>
         <dt>授權</dt><dd>{{ edition.license }}</dd>
         {% assign glyph_credit = site.data.book_glyphs[page.book_id] %}
-        {% if glyph_credit and glyph_credit.chapter == page.chapter %}
+        {% if glyph_credit and content contains '〔原圖二字〕' %}
         <dt>原文字圖</dt><dd>{{ glyph_credit.context }}<a href="{{ glyph_credit.source }}">原字圖</a>。{{ glyph_credit.credit }}，依 <a href="{{ glyph_credit.license_url }}">{{ glyph_credit.license }}</a> 授權，本站沿用原圖。複製文字時以「〔原圖二字〕」標示。</dd>
         {% endif %}
         <dt>本篇校驗碼</dt><dd><code>{{ page.text_sha256 | slice: 0, 16 }}…</code>（{{ page.paragraph_count }} 段，含{% if unit == '篇' %}篇名{% else %}回目{% endif %}）</dd>
       </dl>
+      {%- if page.corrections %}
+      <details class="bk-fixes">
+        <summary>這一{{ unit }}更正了 {{ page.corrections.size }} 處謄錄錯字</summary>
+        <table>
+          <thead><tr><th scope="col">原本寫成</th><th scope="col">改成</th><th scope="col">原因</th></tr></thead>
+          <tbody>
+            {%- for f in page.corrections %}
+            <tr><td>{{ f[0] | escape }}</td><td>{% if f[1] == '' %}（拿掉）{% else %}{{ f[1] | escape }}{% endif %}</td><td>{{ f[2] }}</td></tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+        <p>「原本寫成」是文字來源那一頁的樣子。轉字錯誤：簡體轉正體時選錯了字。缺字：來源打不出來，照另一份謄本的同一{{ unit }}補回。後人按語：現代整理者的話混進了正文。</p>
+      </details>
+      {%- endif %}
+      {%- if page.punctuation_fixes %}
+      <p>另有 {{ page.punctuation_fixes }} 處標點改成全書統一的寫法，文字沒有更動。</p>
+      {%- endif %}
       <p>校驗碼是這篇原文的指紋：站上每次重新產生頁面都會核對它，只要有一個字被改動就會對不上、建置直接失敗。</p>
     </aside>
   </main>
