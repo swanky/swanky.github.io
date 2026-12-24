@@ -171,6 +171,38 @@ test('通用 head 帶社群分享圖、Twitter 卡與 GA（退回站台預設圖
   assert.match(gtag, /location\.hostname === 'swanky\.github\.io'/);
 });
 
+test('每本書、書架和搜尋頁都有自己的分享圖，圖說的角色在名冊裡', () => {
+  const jpegSize = (f) => { // 讀 JPEG 的尺寸欄位
+    const b = readFileSync(f);
+    for (let i = 2; i < b.length;) {
+      if (b[i + 1] >= 0xc0 && b[i + 1] <= 0xc2) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  };
+  const names = {};
+  const check = (where, image, alt, ids) => {
+    assert.ok(image, `${where} 沒有分享圖，會退回站主的預設圖`);
+    assert.deepEqual(jpegSize(image.slice(1)), [1200, 630], `${where} 分享圖要 1200×630`);
+    const people = alt.split('：')[1].replace('六位角色定妝照', '').split('、');
+    assert.equal(people.length, 6, where);
+    for (const id of ids) names[id] ??= JSON.parse(readFileSync(`_data/book_characters/${id}.json`, 'utf8')).map((c) => c.name);
+    for (const p of people) assert.ok(ids.some((id) => names[id].includes(p)), `${where} 圖說的「${p}」不在角色名冊`);
+  };
+  const own = books.filter((b) => b.status !== 'planned' && !b.flagship_url);
+  for (const b of own) check(b.id, b.og_image, b.og_image_alt, [b.id]);
+  for (const f of ['books/index.html', 'books/search/index.html']) {
+    const { og_image: image, og_image_alt: alt } = parseFrontMatter(readFileSync(f, 'utf8')).data;
+    check(f, image, alt, own.map((b) => b.id));
+  }
+});
+
+test('有白話導讀的書，首頁的搜尋標題要寫出來', () => {
+  for (const b of books) {
+    if (!existsSync(`_data/book_guides/${b.id}.json`)) continue;
+    assert.match(readFileSync(`${b.id}/index.html`, 'utf8'), /^title: .*白話導讀/m, b.id);
+  }
+});
+
 test('非主底本章回的 <title> 加上底本簡稱，避免與主底本同回重複', () => {
   const src = readFileSync('_layouts/book-chapter.html', 'utf8');
   assert.match(src, /page\.edition_id != book\.primary_edition[\s\S]*?edition\.label \| split: '（' \| first/);
