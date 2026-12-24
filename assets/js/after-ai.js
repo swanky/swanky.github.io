@@ -125,7 +125,7 @@ const start = () => {
     all('[data-cl]').forEach((li) => li.classList.toggle('on', ok.includes(li.dataset.cl)));
     const more = c.proof.max - picks.size;
     put('pfS', full3 ? '時間只夠看三樣。先放掉一樣，再換。' : !picks.size ? '24 條測試全過，四件事一件也還沒有證據。'
-      : !miss.length ? '四件事都有證據了。再看一眼這次改了哪些檔案，確定測試沒有被動過。剩下的風險你願意擔，就可以上線。'
+      : !miss.length ? '四件事都有證據了。上線前再花一分鐘，看它改了哪些檔案，確定測試沒有被動過。剩下的風險你願意擔，就可以上線。'
         : `${ok.length ? `${ok.length} 件有證據，還差 ${miss.length} 件。` : '一件也還沒有證據。'}${more ? `還可以挑 ${more} 樣。` : '放掉一樣，換別的試試。'}`);
   };
   evs.forEach((e) => e.addEventListener('change', () => { const over = evs.filter((q) => q.checked).length > c.proof.max; if (over) e.checked = false; proof(over); }));
