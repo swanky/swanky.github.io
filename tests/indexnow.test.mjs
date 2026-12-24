@@ -34,3 +34,11 @@ test('金鑰檔在站台根目錄、內容等於金鑰', () => {
   assert.equal(readFileSync(f, 'utf8').trim(), KEY);
   assert.match(KEY, /^[0-9a-f]{32}$/);
 });
+
+test('等部署：看部署紀錄的結果，不看兩次推送靠太近時會誤報的 pages/builds', () => {
+  // 2026-12-25：前後差四分鐘推了兩次，pages/builds/latest 兩次都寫 errored，後一次其實有上線，231 頁沒有通知到
+  const yml = readFileSync(join(REPO_ROOT, '.github/workflows/indexnow.yml'), 'utf8'), sh = readFileSync(join(REPO_ROOT, 'tools/wait-pages.sh'), 'utf8').replace(/^\s*#.*$/gm, '');
+  assert.match(yml, /run: \|\s+bash tools\/wait-pages\.sh/); assert.match(yml, /deployments: read/);
+  for (const s of [yml, sh]) assert.ok(!s.includes('pages/builds'), '不要用 pages/builds 判斷有沒有上線');
+  assert.match(sh, /deployments\?environment=github-pages/); assert.match(sh, /merge-base --is-ancestor "\$GITHUB_SHA" "\$sha"/);
+});
