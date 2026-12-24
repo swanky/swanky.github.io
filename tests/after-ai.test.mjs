@@ -101,6 +101,18 @@ test('第 4 題：八種組合剛好寫滿，三格在半夜發簡訊', () => {
   assert.equal(gaps.filter((x) => x.never).length, 3);
   assert.ok(gaps.filter((x) => x.never).every((x) => x.c[2] === 'n'), '半夜發簡訊的都在晚上那幾格');
   assert.match(inc['q4.html'], /五格裡，三格會在半夜發簡訊，一格等不到回覆活動就開始了，一格跳過排第一的人/);
+  // 談完以後：八格都有答案，而且沒有一格違反「絕對不能發生」
+  const say = Object.fromEntries(cells.map((x) => [x.c, x.say ?? x.fix]));
+  assert.ok(Object.values(say).every(Boolean), '八格都要有答案');
+  for (const [k, v] of Object.entries(say)) {
+    if (k[2] === 'n') assert.match(v, /早上八點/, `${k} 在晚上，要等到早上八點`);
+    if (k[0] === 'n') { assert.match(v, /打電話/, `${k} 不到一天，要打電話`); assert.doesNotMatch(v, /簡訊|24 小時/); }
+    else assert.match(v, /24 小時/, `${k} 超過一天，留 24 小時`);
+    if (k[1] === 'n') assert.match(v, /問第一位/, `${k} 位子不夠，要先問排第一的人`);
+  }
+  assert.match(inc['q4.html'], /不到一天又碰到晚上，等到八點已經很趕，就不等兩小時，沒接到直接問下一位/);
+  for (const k of ['nyn', 'nnn']) assert.match(say[k], /沒接到就問下一位/);
+  assert.deepEqual(all(inc['q4.html'], /data-fill="(\w+)" aria-pressed/g), ['none', 'ai', 'us']);
   assert.equal(cells.filter((x) => x.c[2] === 'n').length, 4);
   assert.match(c.proof.items.find((x) => x.id === 'cells').say, /八格裡有四格在晚上/);
 });
@@ -149,6 +161,7 @@ test('交給 AI 的那張紙，和前四題的答案對得上', () => {
   assert.equal(six, 6); assert.match(b, /六張卡片/);
   for (const n of c.rules.never) assert.ok(b.includes(n), `那張紙漏了「${n}」`);
   assert.match(b, /八格決策表/);
+  assert.match(inc['brief.html'], /for x in cs\.rules\.cells[\s\S]*x\.say \| default: x\.fix/, '複製的時候要附上談完的八格');
 });
 
 test('頁面：樣式版本一致、閱讀時間照字數算、沒有不該出現的字', () => {

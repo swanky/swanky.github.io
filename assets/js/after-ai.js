@@ -92,9 +92,7 @@ const start = () => {
   });
 
   /* 第 4 題 */
-  $('dtB').addEventListener('click', (e) => {
-    const b = e.currentTarget, on = $('dt').classList.toggle('show'); b.setAttribute('aria-pressed', on); b.textContent = on ? b.dataset.b : b.dataset.a; put('dtS', on ? $('dtS').dataset.b : $('dtS').dataset.a);
-  });
+  seg('fill', (v) => { $('dt').dataset.fill = v; put('dtS', $('dtS').dataset[v]); });
 
   /* 第 5 題 */
   let how = 'risk';
