@@ -38,32 +38,37 @@
           ['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)) reading();
     }, options);
   }
+  // 在段落裡找出這一句，標起來並捲到看得見的位置。同一段出現幾次就標幾次，捲到第一次。
+  function markQuote(p, quote) {
+    if (!quote || !p || !reader.contains(p) || !p.matches('p[id^="p-"]')) return;
+    const text = p.textContent;
+    const nodes = [];
+    const ranges = [];
+    const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+    for (let offset = 0; walker.nextNode(); offset += walker.currentNode.length) nodes.unshift([walker.currentNode, offset]);
+    const locate = at => nodes.find(([, offset]) => offset <= at);
+    for (let start = text.indexOf(quote); start >= 0; start = text.indexOf(quote, start + quote.length)) {
+      const end = start + quote.length;
+      const [first, a] = locate(start);
+      const [last, b] = locate(end - 1);
+      const range = new Range();
+      range.setStart(first, start - a);
+      range.setEnd(last, end - b);
+      ranges.push(range);
+    }
+    if (!ranges.length) return;
+    if (window.CSS?.highlights && window.Highlight) CSS.highlights.set('bk-quote', new Highlight(...ranges));
+    requestAnimationFrame(() => {
+      window.scrollBy({ top: ranges[0].getBoundingClientRect().top - Math.max(132, window.innerHeight * .3), behavior: 'instant' });
+    });
+  }
+  // 提示和難詞的連結只到段落開頭，長段落要再往下找到那一句。
+  document.addEventListener('click', e => {
+    const a = e.target.closest('.reading-entry a[data-quote], .bk-words a');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    setTimeout(() => markQuote(document.getElementById(a.hash.slice(1)), a.dataset.quote || a.textContent));
+  });
   const quote = new URLSearchParams(location.search).get('quote');
   if (!quote || quote.length > 160) return;
-  window.addEventListener('load', () => {
-    const p = document.getElementById(location.hash.slice(1));
-    if (!p || !reader.contains(p) || !p.matches('p[id^="p-"]')) return;
-    const start = p.textContent.indexOf(quote);
-    if (start < 0) return;
-    const end = start + quote.length;
-    const range = new Range();
-    const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
-    let offset = 0;
-    while (walker.nextNode()) {
-      const node = walker.currentNode;
-      const next = offset + node.length;
-      if (offset <= start && start < next) range.setStart(node, start - offset);
-      if (offset < end && end <= next) {
-        range.setEnd(node, end - offset);
-        if (window.CSS?.highlights && window.Highlight) {
-          CSS.highlights.set('bk-quote', new Highlight(range));
-        }
-        requestAnimationFrame(() => {
-          window.scrollBy({ top: range.getBoundingClientRect().top - Math.max(132, window.innerHeight * .3), behavior: 'instant' });
-        });
-        break;
-      }
-      offset = next;
-    }
-  });
+  window.addEventListener('load', () => markQuote(document.getElementById(location.hash.slice(1)), quote));
 })();

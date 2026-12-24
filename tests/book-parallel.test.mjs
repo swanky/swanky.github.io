@@ -161,6 +161,9 @@ test('每則初讀提示都能沿各版連結找到原句，沒有把同回段�
     .flatMap(entries => Object.keys(entries).map(k => `${f.slice(0, -5)}-${k.slice(1)}`)));
   const missing = [...stories.map(s => 'honglou-' + Number(s.number)), ...guided].filter(key => !questions.has(key));
   assert.deepEqual(missing, [], '這幾回缺少問題');
+  // 長段落裡，點提示或難詞要捲到那一句，不能只停在段落開頭
+  assert.match(read('_includes/book/reading-entry.html'), /data-quote="\{\{ clue\.quote \| escape \}\}"/);
+  assert.ok(read('assets/js/book-quote.js').includes(".reading-entry a[data-quote], .bk-words a"));
   for (const [key, q] of questions) assert.ok(q.question && q.hint && q.clues > 0, key);
 });
 
