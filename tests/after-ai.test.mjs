@@ -177,6 +177,11 @@ test('頁面：樣式版本一致、閱讀時間照字數算、沒有不該出�
   assert.match(page, /超級智慧時代的軟體工程/);
 });
 
+test('有人動手、複製、做完練習，都會記一次', () => {
+  assert.match(js, /'se_topic_play', k/); assert.match(js, /'se_topic_copy', \{ brA: 'brief', brE: 'brief_blank' \}/); assert.match(js, /'se_topic_play', 'try', \{ right: r\.right \}/);
+  assert.match(js, /topic: 'after_ai'/);
+});
+
 test('入口都接上了', () => {
   const head = read('_includes/header.html');
   assert.equal(head.split("'/education/after-ai/'").length - 1, 2, '導覽列和總覽面板各一條');

@@ -41,6 +41,10 @@ export const calc = {
 const start = () => {
   const $ = (id) => document.getElementById(id), all = (s, r = document) => [...r.querySelectorAll(s)];
   const c = JSON.parse($('aaData').textContent), put = (id, t) => { $(id).textContent = t; }, big = (id, t) => { $(id).querySelector('b').textContent = t; };
+  /* 記下哪一題有人動手，事件名稱和八張主題全貌圖相同；同一題只記第一次 */
+  const ga = (name, item, more) => { if (window.gtag) window.gtag('event', name, { topic: 'after_ai', item, ...more }); }, used = new Set();
+  const play = (e) => { const b = e.target.closest('.aa :is(.seg button, #wlB, #pfB, .ck, .im__r, .ev, .qz summary)'), k = b && (b.closest('.qz') || { id: 'map' }).id; if (k && !used.has(k)) { used.add(k); ga('se_topic_play', k); } };
+  document.addEventListener('click', play); document.addEventListener('change', play);
   /* 分段按鈕：按下去的那一顆亮起來 */
   const seg = (attr, fn) => all(`[data-${attr}]`).forEach((b) => b.addEventListener('click', () => {
     all('button', b.parentNode).forEach((x) => x.setAttribute('aria-pressed', x === b)); fn(b.dataset[attr]);
@@ -148,6 +152,7 @@ const start = () => {
     try { await navigator.clipboard.writeText(text); } catch {
       const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); b.focus();
     }
+    if (ok) ga('se_topic_copy', { brA: 'brief', brE: 'brief_blank' }[b.dataset.copy] || b.dataset.copy.slice(0, 2));
     s.textContent = ok ? '複製好了，貼到筆記裡用' : '這裡不能複製，請打開範本自己選取'; b.classList.toggle('done', ok);
     clearTimeout(b.t); b.t = setTimeout(() => { s.textContent = old; b.classList.remove('done'); }, 2600);
   }));
@@ -166,7 +171,7 @@ const start = () => {
     put('trrH', `${cards.length} 份，判斷對 ${r.right} 份`); put('trrA', r.let); put('trrB', r.held);
     put('trrS', !missed.length ? '全對。下次開會，換你出題考同事。' : r.let > r.held ? '放得太快了，出事的時候收拾的是別人。先回去看這幾題：' : r.held > r.let ? '擋得太多了，累的是自己，後面就看不動了。先回去看這幾題：' : '先回去看這幾題：');
     $('trrL').replaceChildren(...missed.map((li) => { const l = document.createElement('li'), a = document.createElement('a'); a.href = `#${li.id.slice(4)}`; a.textContent = li.dataset.t; l.append(a); return l; }));
-    show(cards.length); res.focus({ preventScroll: true });
+    show(cards.length); res.focus({ preventScroll: true }); ga('se_topic_play', 'try', { right: r.right });
   };
   cards.forEach((li, i) => {
     all('[data-v]', li).forEach((b) => b.addEventListener('click', () => {
