@@ -21,6 +21,11 @@
   {%- assign edition_short = edition.label | split: '（' | first -%}
   {%- capture page_title %}{{ page_title }}（{{ edition_short }}）{% endcapture -%}
 {%- endif -%}
+{%- comment -%}有卷次的短篇集：同名的篇章不只一篇（聊齋有兩篇〈三生〉），標題帶上卷次才分得開{%- endcomment -%}
+{%- assign group_1 = page.group | slice: 0, 1 -%}
+{%- if group_1 == '卷' or group_1 == '附' -%}
+  {%- capture page_title %}{{ page.title }}（{{ page.group }}）｜{{ book.title }}原文{% endcapture -%}
+{%- endif -%}
 {%- assign seal = book.title | slice: 0, 1 -%}
 {%- comment -%}有導讀的回，搜尋描述用那一回的一句摘要；沒有就用匯入時寫的書目描述。{%- endcomment -%}
 {%- assign page_desc = page.description -%}
@@ -115,7 +120,9 @@
     {% include book/comic-return.html %}
   {%- endif -%}
 
-  {%- assign siblings = site.books | where: 'book_id', page.book_id | where: 'edition_id', page.edition_id | sort: 'chapter' -%}
+  {%- comment -%}短篇集後來補齊的篇章，chapter 是上線先後，翻頁要照原書的順序（order）{%- endcomment -%}
+  {%- assign sort_key = 'chapter' -%}{%- if page.order -%}{%- assign sort_key = 'order' -%}{%- endif -%}
+  {%- assign siblings = site.books | where: 'book_id', page.book_id | where: 'edition_id', page.edition_id | sort: sort_key -%}
   {%- assign idx = -1 -%}
   {%- for c in siblings %}{% if c.chapter == page.chapter %}{% assign idx = forloop.index0 %}{% endif %}{% endfor -%}
   {%- assign prev_i = idx | minus: 1 -%}

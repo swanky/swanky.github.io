@@ -93,6 +93,47 @@
 
     {% assign jump_key = book.id | append: '-' | append: edition.id %}
     <div id="chapter-picker">{% include book/jump.html scope=jump_key %}</div>
+    {%- comment -%}
+      短篇集補齊之後按原書的卷次分組（front matter 的 group／order；chapter 是上線先後，不能拿來排）。
+      篇數多的書（聊齋 496 篇）先列有白話導讀的，其餘只列篇名，一列放好幾篇。
+    {%- endcomment -%}
+    {%- if chapters.first.order %}
+    {%- assign toc = chapters | sort: 'order' -%}
+    {%- assign groups = toc | map: 'group' | uniq -%}
+    {%- assign many = false -%}{%- if chapters.size > 60 -%}{%- assign many = true -%}{%- endif %}
+    <div id="chapter-list">
+    {%- if many %}
+    {%- assign guided = site.data.book_guides[book.id][edition.id] | size %}
+    <h2 class="bk-toc-h" id="with-guide">先讀這 {{ guided }} 篇<small>附白話導讀和難詞解釋</small></h2>
+    <ol class="bk-chapter-list">
+      {%- assign toc_brief = true -%}{%- assign toc_no = 0 -%}
+      {%- for toc_c in toc -%}
+        {%- assign toc_key = toc_c.chapter | prepend: 'c' -%}
+        {%- if site.data.book_guides[book.id][edition.id][toc_key] -%}
+          {%- assign toc_no = toc_no | plus: 1 %}
+      {% include book/toc-row.html %}
+        {%- endif -%}
+      {%- endfor %}
+    </ol>
+    <nav class="bk-toc-nav" aria-label="跳到某一卷">
+      {%- for g in groups %}
+      <a href="#part-{{ forloop.index }}">{{ g }}</a>
+      {%- endfor %}
+    </nav>
+    {%- endif %}
+    {%- if many %}{% assign toc_brief = false %}{% else %}{% assign toc_brief = true %}{% endif -%}
+    {%- for g in groups %}
+    {%- assign part = toc | where: 'group', g %}
+    <h2 class="bk-toc-h" id="part-{{ forloop.index }}">{{ g }}<small>{{ part.size }} 篇</small></h2>
+    <ol class="bk-chapter-list{% if many %} bk-chapter-list--titles{% endif %}">
+      {%- for toc_c in part %}
+      {%- assign toc_no = forloop.index %}
+      {% include book/toc-row.html %}
+      {%- endfor %}
+    </ol>
+    {%- endfor %}
+    </div>
+    {%- else %}
     <ol id="chapter-list" class="bk-chapter-list">
       {%- for c in toc %}
       {%- if c.edition_id != edition.id %}
@@ -103,6 +144,7 @@
       <li><a href="{{ c.url | relative_url }}" data-number="{{ c.chapter }}">{% if unit == '篇' %}<span class="no">{{ c.chapter | prepend: '0' | slice: -2, 2 }}</span><span class="ttl">{{ c.label }}{% if c.author %}<small>{{ c.author }}</small>{% endif %}</span>{% else %}<span class="no">{{ c.label }}</span>{% if c.couplet != '' %}<span class="ttl">{{ c.couplet }}</span>{% endif %}{% endif %}</a>{% assign c_key = c.chapter | prepend: 'c' %}{% assign c_brief = site.data.book_guides[book.id][edition.id][c_key].brief %}{% if c_brief %}<p class="bk-brief">{{ c_brief }}</p>{% endif %}</li>
       {%- endfor %}
     </ol>
+    {%- endif %}
 
     {%- if edition.imported_chapters < edition.chapter_count %}
     <aside class="bk-note" aria-label="{% if missing_count > 0 %}底本缺回說明{% else %}收錄進度{% endif %}">

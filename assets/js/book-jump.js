@@ -9,7 +9,8 @@ if (root) {
     const number = a.dataset.number || new URL(a.href).pathname.match(/\/(\d{3})\/$/)?.[1];
     if (!number) continue;
     if (a.hasAttribute('data-missing')) missing.add(a.href);
-    const label = a.querySelector('.no')?.textContent || '卷首';
+    if (a.closest('.bk-chapter-list')?.previousElementSibling?.id === 'with-guide') continue;   // 這幾篇在卷次裡還會再列一次
+    const label = a.dataset.group || a.querySelector('.no')?.textContent || '卷首';
     const caption = a.querySelector('.ttl,.cp')?.textContent || '';
     chapters.push([Number(number), label, label + '　' + caption, a.href, null, []]);
   }

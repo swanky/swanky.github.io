@@ -1,0 +1,4 @@
+{%- comment -%}篇目的一列。toc_c：章回頁；toc_no：顯示的序號；toc_brief：要不要附導讀的一句話{%- endcomment -%}
+{%- assign toc_key = toc_c.chapter | prepend: 'c' -%}
+{%- assign toc_guide = site.data.book_guides[book.id][edition.id][toc_key] -%}
+<li><a href="{{ toc_c.url | relative_url }}" data-number="{{ toc_no }}" data-group="{{ toc_c.group | escape }}"><span class="no">{{ toc_no }}</span><span class="ttl">{{ toc_c.label }}{% if toc_c.author %}<small>{{ toc_c.author }}</small>{% endif %}{% if toc_guide and toc_brief == false %}<i class="bk-has-guide">導讀</i>{% endif %}</span></a>{% if toc_guide and toc_brief %}<p class="bk-brief">{{ toc_guide.brief }}</p>{% endif %}</li>

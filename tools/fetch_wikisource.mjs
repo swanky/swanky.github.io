@@ -10,9 +10,11 @@
  *     --page "紅樓夢/第{NNN}回" --from 1 --to 120 [--dry 3]
  *
  *   --page   維基文庫頁名樣板。{NNN}＝補零三位（第001回）；{NN}＝補零兩位；{CN}＝中文數字（第一回）
- *   --stories <json>  短篇集：改讀清單 {"entries":[{chapter,slug,title,page,section?,author?,source_note?,breaks?}]}，
+ *   --stories <json>  短篇集：改讀清單 {"entries":[{chapter,slug,title,page,section?,author?,source_note?,breaks?,group?,order?,keep_notes?}]}，
  *            每篇一個檔，第一段是篇名。清單放在 content/<book>/editions/<edition>/sources.json。
  *            breaks 是「從這幾個字開始另起一段」的清單，給整篇不分段的來源用，只加分段、不動文字
+ *            group／order 是目錄的分組與排序（chapter 一旦上線就不能改，後補的篇章靠 order 排進原書的位置）
+ *            keep_notes：{{*|（…）}} 在這一篇是原書的小字註，照樣留在正文裡
  *   --front <頁名>    第一回之前另有一篇（水滸一百二十回本的「引首」）：存成第 000 回，後面的回號不動
  *   --cache <json>    已抓好的頁面（{頁名:{text}}），有就不再連線
  *   --dry N  只抓前 N 回並印出結果，不寫檔（用來確認轉換規則）
@@ -70,7 +72,7 @@ export function toChineseNumeral(n) {
 const pageNameFor = (n) => PAGE_TPL.replace('{NNN}', pad3(n)).replace('{NN}', String(n).padStart(2, '0')).replace('{CN}', toChineseNumeral(n));
 
 /** 標題行的純文字：去掉連結與模板。廣記的標題寫成 ===[[謝小娥傳]]　{{*|（李公佐撰）}}=== */
-const headingText = (line) => replaceTemplates(line.replace(/^=+|=+\s*$/g, ''), () => '')
+const headingText = (line) => replaceTemplates(line.replace(/^=+|=+\s*$/g, '').replace(/\{\{ProperNoun\|([^{}|]*)\}\}/g, '$1'), () => '')
   .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/^[\s　]+|[\s　]+$/g, '');
 
 /** 短篇集的一頁常收很多篇：切出「== 篇名 ==」到下一個標題為止。沒指定 section 就是整頁一篇。 */
@@ -295,7 +297,7 @@ export function wikitextToPlain(wt) {
     // {{另|甲|乙}} 並列異文、{{僻字|字|組字式}}、{{!|字|字形說明}}、{{YL|年號|西元}}：取第一個。
     // {{?|字形說明}} 是打不出來的字，來源頁顯示成 □，照樣用 □。{{*|…}} 是評語或注音，不收。
     if (['另', '僻字', '!', 'yl', 'propernoun'].includes(name)) return replaceTemplates(inner.split('|')[1] || '', handleTemplate);
-    if (name === '?') return '□';
+    if (name === '?' || name === 'pua') return '□';   // PUA：來源用自造字，沒有字碼，任何字型都顯示不出來
     // {{gap|4em}} 是留白寬度，不是字
     if (['*', 'gap', 'footer', 'further', 'wikipedia', '檢索', 'textquality'].includes(name)) return null;
     const bar = inner.indexOf('|');
@@ -361,6 +363,7 @@ export function wikitextToPlain(wt) {
   s = s.replace(/<!--[\s\S]*?-->/g, '');
   // 已知標籤逐類處理。**刻意不寫「剝除所有標籤」**——那樣下面的殘留檢查就永遠
   // 不會再響，等於自廢武功；遇到沒見過的標籤要被擋下來、人工判斷怎麼處理。
+  s = s.replace(/<卷[一二三四五六七八九十]+完>/g, '');                              // 〈卷一完〉是頁面分隔，不是正文
   s = s.replace(/<section[^>]*\/?>/g, '');                                   // 區段轉錄標記，無內容
   s = s.replace(/<\/?(?:noinclude|includeonly|onlyinclude)[^>]*>/g, '');
   s = s.replace(/<li[^>]*>/g, '\n').replace(/<\/li>/g, '');                  // 列表項各自成行
@@ -471,7 +474,8 @@ for (let i = 0; i < limit; i += 1) {
   const pageName = story ? story.page : isFront ? FRONT : pageNameFor(n);
   let conv;
   try {
-    conv = wikitextToPlain(sectionOf(await fetchRaw(pageName), story?.section));
+    const section = sectionOf(await fetchRaw(pageName), story?.section);
+    conv = wikitextToPlain(story?.keep_notes ? section.replace(/\{\{\*\|/g, '{{小字註|') : section);
     // 篇名當第一段（下游規則：第一段是標題，不進正文）
     if (story) conv.text = `${story.title}\n\n${addBreaks(conv.text, story.breaks)}`;
   } catch (e) {
@@ -517,6 +521,7 @@ for (let i = 0; i < limit; i += 1) {
     ...(story ? { slug: story.slug, source_url: wikiUrl(story.page, story.section) } : {}),
     ...(story?.author ? { author: story.author } : {}),
     ...(story?.source_note ? { source_note: story.source_note } : {}),
+    ...(story?.order ? { group: story.group, order: story.order } : {}),
     ...(conv.annotations.length ? { annotation_count: conv.annotations.length, annotation_path: `annotations/${pad3(n)}.jsonl` } : {}),
   });
   if (!DRY) {
@@ -565,7 +570,7 @@ if (!DRY) {
       '保留 -{...}- 繁簡轉換抑制標記的內文',
       '移除看不見的零寬字元',
       '<poem> 與 <br> 的換行保留為語意行（縮排標記）',
-      ...(STORIES?.some((x) => x.breaks) ? ['來源整篇不分段或段落太長的，在情節轉換處另外分段（sources.json 的 breaks），文字與標點不變'] : []),
+      ...(STORIES?.some((x) => x.breaks) ? ['來源整篇不分段或段落太長的，在句子結尾另外分段（sources.json 的 breaks），文字與標點不變'] : []),
     ],
     text_changes: '未做繁簡轉換、未改字、未改標點、未經 AI 改寫。',
     license: '原文屬公共領域；維基文庫的校對與排版層為 CC BY-SA 4.0／GFDL',

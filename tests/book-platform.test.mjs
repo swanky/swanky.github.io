@@ -47,6 +47,21 @@ test('status 必須與實際收錄量一致，不能自稱全書上線卻只收�
   }
 });
 
+test('短篇集收齊：聊齋十二卷加附錄 496 篇，唐傳奇照《唐宋傳奇集》32 篇再加 4 篇', () => {
+  const rows = (b) => JSON.parse(readFileSync(`content/${b}/editions/wikisource/chapter_index.json`, 'utf8'));
+  const count = (list) => list.reduce((o, r) => ({ ...o, [r.group]: (o[r.group] || 0) + 1 }), {});
+  const lz = rows('liaozhai');
+  assert.deepEqual(count([...lz].sort((a, b) => a.order - b.order)), { 卷一: 42, 卷二: 40, 卷三: 44, 卷四: 40, 卷五: 43, 卷六: 45,
+    卷七: 39, 卷八: 43, 卷九: 49, 卷十: 26, 卷十一: 39, 卷十二: 42, 附錄: 4 });
+  assert.deepEqual(count(rows('tang-chuanqi')), { 單篇流傳的傳奇: 32, 出自小說集的傳奇: 4 });
+  for (const list of [lz, rows('tang-chuanqi')]) {
+    assert.deepEqual(list.map((r) => r.order).sort((a, b) => a - b), list.map((_, i) => i + 1), '排序要連號');
+  }
+  // 補全本之前就上線的 12 篇，編號與網址不能變
+  assert.deepEqual(lz.filter((r) => r.chapter <= 12).map((r) => r.slug), ['zhong-li', 'laoshan-daoshi', 'hua-pi', 'lu-pan', 'ying-ning',
+    'nie-xiaoqian', 'cu-zhi', 'xiao-xie', 'meiren-shou', 'xi-fangping', 'su-qiu', 'longfei-xianggong']);
+});
+
 test('短篇集要說清楚是選篇，館藏卡不能寫成全書上線', () => {
   // 短篇集的 chapter_count 是站上選了幾篇，光看收錄量會永遠是「齊」的
   for (const b of books.filter((x) => x.unit === '篇')) {

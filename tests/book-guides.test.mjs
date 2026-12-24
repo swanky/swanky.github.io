@@ -11,8 +11,10 @@ for (const book of books.filter((b) => existsSync(`_data/book_guides/${b.id}.jso
     const data = JSON.parse(readFileSync(`_data/book_guides/${book.id}.json`, 'utf8'));
     assert.deepEqual(Object.keys(data), [guideEdition(book.id)]);
     const entries = data[guideEdition(book.id)];
-    // 短篇集與《水滸傳》的導讀要涵蓋每一篇，不能漏
-    assert.deepEqual(checkGuides(book.id, entries, { requireAll: book.unit === '篇' || book.id === 'shuihu' }), []);
+    // 《水滸傳》七十回本的導讀要涵蓋每一回；短篇集補成全本之後，最早的 12 篇與 14 篇不能少
+    assert.deepEqual(checkGuides(book.id, entries, { requireAll: book.id === 'shuihu' }), []);
+    const least = { liaozhai: 12, 'tang-chuanqi': 14 }[book.id] || 0;
+    for (let n = 1; n <= least; n++) assert.ok(entries[`c${n}`], `${book.id} 第 ${n} 篇少了導讀`);
     assert.deepEqual(Object.keys(entries).filter((k) => !entries[k].words), [], '這幾回有導讀，卻沒有難詞解釋');
   });
 }
