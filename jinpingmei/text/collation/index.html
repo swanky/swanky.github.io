@@ -30,11 +30,12 @@ permalink: /jinpingmei/text/collation/
   <link href="{{ '/assets/css/_reading-tokens.css' | relative_url }}?v=20260901-1" rel="stylesheet">
   <link href="{{ '/assets/css/jinpingmei.css' | relative_url }}?v=20261009-1" rel="stylesheet">
   <style>
+    .co-main .act-title { text-wrap: balance; }
     .co-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 1.4rem; }
     .co-card { display: flex; gap: 16px; padding: 14px; border: 1px solid var(--jpm-line); background: var(--jpm-panel); }
     .co-card img { flex: 0 0 auto; width: auto; height: 190px; max-width: 78px; object-fit: contain; object-position: top; background: #eceae4; }
     .co-card div { min-width: 0; }
-    .co-glyph { margin: 0; font-family: var(--jpm-serif); font-size: 2.1rem; font-weight: 900; line-height: 1.2; color: var(--jpm-gold-bright); }
+    .co-card .co-glyph { margin: 0; font-family: var(--jpm-serif); font-size: 2.1rem; font-weight: 900; line-height: 1.2; color: var(--jpm-gold-bright); }
     .co-glyph del { margin-right: .3em; font-size: .62em; font-weight: 700; color: var(--jpm-muted); text-decoration-color: var(--jpm-red); }
     .co-card p { margin: .35rem 0 0; font-size: .9rem; line-height: 1.75; color: var(--jpm-muted); }
     .co-card .co-quote { color: var(--jpm-paper); font-family: var(--jpm-serif); font-size: 1rem; }
@@ -76,7 +77,7 @@ permalink: /jinpingmei/text/collation/
   <main id="collation-main" class="jpm-shell co-main">
     <section class="jpm-section" style="padding-bottom: 0">
       <p class="act-no"><b>原文書房</b><span>用字說明</span></p>
-      <h1 class="act-title">這些字，明代刻本這樣印<small>兩個版本一共改正 {{ co_total }} 處用字</small></h1>
+      <h1 class="act-title">這些字，明代刻本這樣印<small>兩個版本一共改正 {{ co_total | divided_by: 1000 }},{{ co_total | modulo: 1000 | prepend: '000' | slice: -3, 3 }} 處用字</small></h1>
       <p class="act-lead">書房裡的原文來自維基文庫的整理稿。當初抄回來的是網站自動轉換過的繁體版，不少字被程式換掉了：<b>丑時變成「醜時」，范千戶變成「範千戶」，种師道變成「種師道」</b>。2026 年 12 月，兩個版本都和整理稿的原稿逐字比過，有疑問的再翻明代刻本的影像，把字改回來。</p>
       <p class="act-lead" style="margin-top: .8rem">這次只改字，小說的文句沒有刪。崇禎本有幾處現代人寫的校註混進正文，順便拿掉了。</p>
     </section>
@@ -153,7 +154,7 @@ permalink: /jinpingmei/text/collation/
 
     <section class="jpm-section" style="padding-top: clamp(40px, 6vw, 64px); padding-bottom: 0" aria-labelledby="co-all">
       <h2 class="jpm-h2" id="co-all">改了哪些字</h2>
-      <p class="act-lead" style="margin: .8rem 0 1.1rem">詞話本 {{ co.changed.wanli }} 處，崇禎本 {{ co.changed.chongzhen }} 處，共 {{ co.changed.pairs }} 組。數字依序是詞話本、崇禎本改了幾處。</p>
+      <p class="act-lead" style="margin: .8rem 0 1.1rem">詞話本 {{ co.changed.wanli | divided_by: 1000 }},{{ co.changed.wanli | modulo: 1000 | prepend: '000' | slice: -3, 3 }} 處，崇禎本 {{ co.changed.chongzhen | divided_by: 1000 }},{{ co.changed.chongzhen | modulo: 1000 | prepend: '000' | slice: -3, 3 }} 處，共 {{ co.changed.pairs }} 組。數字依序是詞話本、崇禎本改了幾處。</p>
       <details class="jpm-guide">
         <summary><b>全部 {{ co.changed.pairs }} 組</b><span>由多到少排列</span></summary>
         <div class="jpm-guide-body">
