@@ -1,0 +1,27 @@
+{%- comment -%}
+  《金瓶梅》和《水滸傳》寫到同一段故事的回。place='top'：標題下一個小入口；place='end'：讀完原文後，說明兩邊差在哪。
+  資料 _data/jinpingmei_shuihu.json，先找本版本專屬、再找兩版共用；沒有對應的回不輸出。
+{%- endcomment -%}
+{%- assign sh_key = page.chapter | prepend: 'c' -%}
+{%- assign sh = site.data.jinpingmei_shuihu[page.edition][sh_key] | default: site.data.jinpingmei_shuihu.common[sh_key] -%}
+{%- if sh -%}
+{%- assign sh_docs = site.books | where: 'book_id', 'shuihu' -%}
+{%- if include.place == 'top' -%}
+{%- assign sh_doc = sh_docs | where: 'chapter', sh.to[0] | first -%}
+<p class="jpm-edition-switch"><a href="{{ sh_doc.url | relative_url }}">《水滸傳》{{ sh_doc.label }}也寫了這一段 ↗</a></p>
+{%- else -%}
+<aside class="paiji paiji--note jpm-shuihu" aria-label="同一段故事，《水滸傳》也寫了">
+  <div class="paiji-frame">
+    <p class="paiji-head"><b>同一段故事</b><small>《水滸傳》也寫了</small></p>
+    <p>{{ sh.note }}</p>
+    {%- for n in sh.to %}
+    {%- assign sh_doc = sh_docs | where: 'chapter', n | first %}
+    <p><a href="{{ sh_doc.url | relative_url }}">讀《水滸傳》{{ sh_doc.label }}〈{{ sh_doc.couplet }}〉 →</a></p>
+    {%- endfor %}
+    {%- if sh.share %}
+    <p class="jpm-guide-ai">比例是用程式比對站上兩份原文算的：異體字先統一，只算連續九個字以上相同的部分。</p>
+    {%- endif %}
+  </div>
+</aside>
+{%- endif -%}
+{%- endif -%}
