@@ -90,12 +90,26 @@ const brief = (s) => {
   const t = Array.from(s.replace(/\s+/g, ' ').trim());
   return t.length > 24 ? `${t.slice(0, 12).join('')}……${t.slice(-8).join('')}` : t.join('');
 };
+// 同一個字在一回裡改了三處以上（例如里→裡），頁尾併成一列寫處數；逐處的紀錄仍在清單正本
+const swapOf = ([from, to, kind]) => {
+  const a = Array.from(from), b = Array.from(to);
+  const at = a.length === b.length ? a.flatMap((c, i) => (c === b[i] ? [] : [i])) : [];
+  return at.length === 1 ? JSON.stringify([a[at[0]], b[at[0]], kind]) : '';
+};
+const mergeFixes = (words) => {
+  const times = new Map();
+  for (const w of words) times.set(swapOf(w), (times.get(swapOf(w)) || 0) + 1);
+  const many = [...times].filter(([k, n]) => k && n >= 3).sort((x, y) => y[1] - x[1]).map(([k, n]) => [...JSON.parse(k), n]);
+  return [...many, ...words.filter((w) => !swapOf(w) || times.get(swapOf(w)) < 3)];
+};
 const fixLines = (pad) => {
   const all = fixes[pad]?.fixes || [];
-  const words = all.filter((f) => f[3] !== '標點').map(([, from, to, kind]) => [brief(from), brief(to), kind]);
-  const marks = all.length - words.length;
+  const raw = all.filter((f) => f[3] !== '標點').map(([, from, to, kind]) => [from, to, kind]);
+  const words = mergeFixes(raw).map(([from, to, ...rest]) => [brief(from), brief(to), ...rest]);
+  const marks = all.length - raw.length;
   return [
     ...(words.length ? [`corrections: ${JSON.stringify(words)}`] : []),
+    ...(raw.length > words.length ? [`corrections_total: ${raw.length}`] : []),
     ...(marks ? [`punctuation_fixes: ${marks}`] : []),
   ];
 };

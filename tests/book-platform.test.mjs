@@ -100,15 +100,15 @@ test('紅樓夢一百二十回本的用字說明與逐段重數相符', () => {
   const ed = books.find(b => b.id === 'honglou').editions.find(e => e.id === 'wikisource-120');
   const files = readdirSync('_books').filter(name => /^honglou-wikisource-120-\d{3}\.html$/.test(name));
   assert.equal(files.length, 120);
-  const text = files.map(name => {
-    const { body } = parseFrontMatter(readFileSync('_books/' + name, 'utf8'));
-    return [...body.matchAll(/<p id="p-[^"]+"[^>]*>([\s\S]*?)<\/p>/g)]
-      .map(m => m[1].replace(/<[^>]+>/g, '')).join('');
-  }).join('');
-  for (const c of '宁复胜') {
-    const count = text.split(c).length - 1;
-    assert.ok(count > 0 && ed.note.includes('「' + c + '」' + count + ' 處'), c + ' 出現 ' + count + ' 次');
-  }
+  // 說明裡的兩個數字要和更正清單相同，而且改過的字不能再回到正文
+  const list = JSON.parse(readFileSync('content/honglou/editions/wikisource-120/corrections.json', 'utf8'));
+  const fixes = Object.values(list.chapters).flatMap((c) => c.fixes).filter((f) => f[3] === '殘留簡體');
+  const inner = fixes.filter(([, from, to]) => [...from].some((c, i) => c === '里' && [...to][i] === '裡')).length;
+  const say = (n) => `${n.toLocaleString('en-US')} 處`;
+  assert.ok(ed.note.includes(say(fixes.length)), `殘留簡體共 ${fixes.length} 處`);
+  assert.ok(ed.note.includes(say(inner)), `里→裡共 ${inner} 處`);
+  const text = files.map((name) => parseFrontMatter(readFileSync('_books/' + name, 'utf8')).body).join('');
+  assert.doesNotMatch(text, /[宁复胜体极种赶怜异坏怀机庄圣网优惊两张谁]/);
 });
 
 test('庚辰本八十回齊全；用別本補的回，頁面要寫明來歷', () => {

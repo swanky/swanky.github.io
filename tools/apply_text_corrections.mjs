@@ -69,6 +69,10 @@ export function shiftNote(note, moved, fixes) {
   return out;
 }
 
+/** 清單存檔：一處更正占一行。一本書可能上萬處，每處攤成六行會沒辦法看。 */
+export const listJson = (list) => `${JSON.stringify(list, null, 1)
+  .replace(/\[\n\s+([^[\]{}]*?)\n\s+\]/g, (_, s) => `[${s.split(/\n\s+/).join(' ')}]`)}\n`;
+
 export function applyEdition(bookId, editionId, { check = false } = {}) {
   const dir = join('content', bookId, 'editions', editionId);
   const listPath = join(dir, 'corrections.json');
@@ -127,7 +131,7 @@ export function applyEdition(bookId, editionId, { check = false } = {}) {
     }
   }
   if (changed) {
-    writeFileSync(listPath, `${JSON.stringify(list, null, 1)}\n`, 'utf8');
+    writeFileSync(listPath, listJson(list), 'utf8');
     writeFileSync(indexPath, `${JSON.stringify(index, null, 2)}\n`, 'utf8');
   }
   return { changed, count, pending: 0 };

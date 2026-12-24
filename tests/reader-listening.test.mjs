@@ -34,7 +34,7 @@ test('眼見、耳聞、推斷可改選，改選不重複計數', () => {
 test('指法和父子的判斷回到原句，保留小說用字', () => {
   const template = readFileSync('_includes/reader-scenes/listening.html', 'utf8');
   for (const [url, quote] of [
-    ['/honglou/text/086/', '并不是一個字，乃是一聲'],
+    ['/honglou/text/086/', '並不是一個字，乃是一聲'],
     ['/honglou/text/086/', '右手鉤五弦'],
     ['/sanguo/text/095/', '每一門上用二十軍士，扮作百姓，洒掃街道'],
     ['/sanguo/text/095/', '莫非諸葛亮無軍，故作此態？'],

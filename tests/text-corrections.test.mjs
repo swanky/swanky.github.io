@@ -40,7 +40,10 @@ test('每一份更正清單都已套用，且每一條都寫了原因', () => {
       // 頁尾列給讀者看的更正，處數要和清單相同
       const { data } = parseFrontMatter(readFileSync(`_books/${b}-${e}-${pad}.html`, 'utf8'));
       const words = fixes.filter((f) => f[3] !== '標點').length;
-      assert.equal(words ? JSON.parse(data.corrections).length : 0, words, `${b}/${e} ${pad}`);
+      // 同一個字改很多次會併成一列，第四欄是處數
+      const rows = words ? JSON.parse(data.corrections) : [];
+      assert.equal(rows.reduce((n, r) => n + (r[3] || 1), 0), words, `${b}/${e} ${pad}`);
+      assert.equal(Number(data.corrections_total ?? rows.length), words, `${b}/${e} ${pad}`);
       assert.equal(data.punctuation_fixes ?? 0, fixes.length - words, `${b}/${e} ${pad}`);
     }
   }
@@ -95,7 +98,6 @@ test('一個簡體字對兩個以上正體字的常見轉錯，沒有回來', ()
   const bad = /\u7687\u5f8c|\u5442\u5f8c|\u9418\u7e47|\u9418\u9997|\u9f8d\u9418|\u9418\u611b\u6975|\u9418\u9748\u6bd3|\u9418\u60c5\u5927\u58eb|\u4e94\u63a1|\u559d\u63a1|\u99ac\u9769\u88cf\u5c4d|\u8a69\u96f2：|\u66f8\u96f2：|\u4f46\u96f2：|\u5f80\u8907|\u4e0d\u8907\u4f86|\u6012\u767c\u6c96\u51a0|\u7d71\u79a6|\u5169\u9b25|\u676f\u5e79|\u559d\u5e79|\u66ec\u5e79|\u53c8\u4e7e\u9019|\u8239\u96bb\u9867\u6416|\u8239\u96bb\u6709\u516d|\u8d64\u9aef，\u7d05\u767c|\u982d\u5305\u88cf|\u500b\u5305\u88cf|\u53d6\u4e86\u5305\u88cf|\u4e0a\u5305\u88cf，/;
   const found = [];
   for (const { b, e, dir } of editions) {
-    if (b === 'honglou' && e === 'wikisource-120') continue; // 這一版來源整體繁簡混雜，頁面上另有說明
     for (const f of readdirSync(join(dir, 'chapters'))) {
       const t = readFileSync(join(dir, 'chapters', f), 'utf8');
       for (const m of t.matchAll(new RegExp(bad, 'g'))) found.push(`${b}/${e} ${f.slice(0, 3)}：${t.slice(Math.max(0, m.index - 8), m.index + 8).replace(/\s+/g, ' ')}`);

@@ -197,16 +197,16 @@
       </dl>
       {%- if page.corrections %}
       <details class="bk-fixes">
-        <summary>這一{{ unit }}更正了 {{ page.corrections.size }} 處謄錄錯字</summary>
+        <summary>這一{{ unit }}更正了 {{ page.corrections_total | default: page.corrections.size }} 處謄錄錯字</summary>
         <table>
           <thead><tr><th scope="col">原本寫成</th><th scope="col">改成</th><th scope="col">原因</th></tr></thead>
           <tbody>
             {%- for f in page.corrections %}
-            <tr><td>{{ f[0] | escape }}</td><td>{% if f[1] == '' %}（拿掉）{% else %}{{ f[1] | escape }}{% endif %}</td><td>{{ f[2] }}</td></tr>
+            <tr><td>{{ f[0] | escape }}</td><td>{% if f[1] == '' %}（拿掉）{% else %}{{ f[1] | escape }}{% endif %}</td><td>{{ f[2] }}{% if f[3] %}，共 {{ f[3] }} 處{% endif %}</td></tr>
             {%- endfor %}
           </tbody>
         </table>
-        <p>「原本寫成」是文字來源那一頁的樣子。轉字錯誤：簡體轉正體時選錯了字。缺字：來源打不出來，照另一份謄本的同一{{ unit }}補回。後人按語：現代整理者的話混進了正文。漏句：來源漏抄的句子，照手稿或抄本的影印本補上。現代寫法：古地名被改成現在的寫法。</p>
+        <p>「原本寫成」是文字來源那一頁的樣子。轉字錯誤：簡體轉正體時選錯了字。殘留簡體：來源沒有轉成正體的字。同一個字改了三處以上，只列一次並寫出處數。缺字：來源打不出來，照另一份謄本的同一{{ unit }}補回。後人按語：現代整理者的話混進了正文。漏句：來源漏抄的句子，照手稿或抄本的影印本補上。現代寫法：古地名被改成現在的寫法。</p>
       </details>
       {%- endif %}
       {%- if page.punctuation_fixes %}
