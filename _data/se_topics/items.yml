@@ -1,6 +1,6 @@
 # 主題頁用到、但不在 42 種檢查裡的項目。
-# t: 開頭＝做法條目（_se_library/techniques/），說明文字直接讀條目，這裡只補圖示、「從哪裡開始」「做完要有」；
-# g: 開頭＝圖解頁；其他開頭的說明都在這裡：a: 敏捷、r: 架構、s: 資安、d: 需求與成效、c: 資料一致性。
+# t: 開頭＝做法條目（_se_library/techniques/），說明文字直接讀條目，這裡只補圖示、「從哪裡開始」「做完要有」；條目名稱太專門的，另外寫 t 和 en；
+# g: 開頭＝圖解頁；其他開頭的說明都在這裡：a: 敏捷、r: 架構、s: 資安、d: 需求與成效、c: 資料一致性、f: 效能與容量。
 # 同一項可以放在好幾個主題頁。
 # org＝0 Scrum、1 極限程式設計、2 看板、3 更早或別的地方；who＝誰能開始，0 自己、1 要和別組談好、2 要主管一起決定（分法是本站建議）。
 # 網址錨點＝去掉前兩個字：t:ci → #ci、a:backlog → #backlog。
@@ -750,7 +750,7 @@ r:breaker:
   eg: 寄信廠商停了。報名照收，信先記下來、晚點再寄，不讓每個人都卡在「處理中」。
   when: 你的系統要等別人的系統回話的時候。
   start: 列出每一次對外的呼叫，各寫兩件事：等幾秒就放棄，放棄以後給使用者看什麼。
-  proof: 一張表，和真的把對方關掉、試過一次的結果
+  proof: 一張表，和在測試環境假裝對方沒回應、試過一次的結果
   myth: 沒等到回覆，不代表對方沒做。先確定同一件事送兩次也只算一次，才可以重試；重試要越隔越久，也要有次數上限，不然會把快撐不住的那一邊壓垮。
   sources:
   - t: Martin Fowler：Circuit Breaker（2014）
@@ -2348,3 +2348,545 @@ c:race:
   - t: "PortSwigger：Race conditions"
     u: https://portswigger.net/web-security/race-conditions
   more: ['y:last-seat', 'y:tests']
+t:tail-latency:
+  t: 最慢的那台說了算
+  en: Tail latency
+  icon: snail
+  who: 1
+  what: 一頁要問很多台、等全部回來才能顯示，最慢的那一台，就決定所有人等多久。
+  start: 畫出打開一頁會問幾個地方，各查第 95% 和第 99% 是幾秒。最慢的那一個，先問一句：「可不可以不等它？」
+  proof: 一張表：一頁問幾個地方、各自最慢多久、哪幾個可以不等
+  more: ['t:tail-latency', 'y:tail', 'w:tail', 'p:dean']
+f:goal:
+  t: 先講好，多快才算夠快
+  en: Performance target
+  icon: target
+  who: 1
+  what: 先寫下「哪個動作、多少人、幾秒內」，才知道要不要改，也才知道改到哪裡可以停。
+  eg: 研究網頁好不好用的 Jakob Nielsen 說：0.1 秒內有反應，像是自己動的手；1 秒內，思路不會斷；10 秒是注意力的極限。Google 的標準：主要內容 2.5 秒內出現，而且每四次打開，有三次做得到。
+  when: 還沒動手改之前；或老闆只說「要快一點」的時候。
+  start: 挑一個最重要的動作，照這句填空：「最忙的時候，＿＿% 的人，要在＿＿秒內看到＿＿。」再請管業務的人一起看過。
+  proof: 一句填好的話，旁邊寫著現在量到幾秒
+  myth: 不是每件事都要一樣快。一年查一次的報表，等十秒、看得到進度就好；按下按鈕沒反應，一秒都嫌久。
+  sources:
+  - t: "Nielsen Norman Group：Response Times，3 Important Limits"
+    u: https://www.nngroup.com/articles/response-times-3-important-limits/
+  - t: "web.dev：Core Web Vitals 的門檻怎麼訂"
+    u: https://web.dev/articles/defining-core-web-vitals-thresholds
+  more: ['t:error-budget']
+f:percentile:
+  t: 看最慢的那幾個，不看平均
+  en: Percentiles, p95
+  icon: chart-column-increasing
+  who: 0
+  what: 把每個人等的秒數從短排到長，看排在第 95% 的那一個。平均會把最慢的那一群蓋掉。
+  eg: Google 的書舉過一個例子：一般的請求約 50 毫秒，卻有 5% 慢了 20 倍。只看平均，一整天都看不出異狀。
+  when: 有人一直說慢，你手上的平均卻很漂亮的時候。
+  start: 拿最忙那一小時的紀錄，算三個數字：中間的、第 95% 的、最慢的。先看它們差幾倍。
+  cmd: "SELECT percentile_cont(ARRAY[0.5, 0.95, 1])\n WITHIN GROUP (ORDER BY 毫秒)\n FROM 請求紀錄;"
+  proof: 一張圖三條線：中間的、第 95% 的、最慢的
+  myth: 「第 95% 是 6 秒」不是說 95% 的人都等 6 秒，是有 5% 的人等得比 6 秒還久。各台機器自己的第 95%，也不能再拿來平均，要把原始數字放在一起重算。
+  sources:
+  - t: "Google SRE：Service Level Objectives"
+    u: https://sre.google/sre-book/service-level-objectives/
+  - t: "Prometheus：Histograms and summaries（為什麼不能再平均）"
+    u: https://prometheus.io/docs/practices/histograms/
+  more: ['t:tail-latency', 'b:sre']
+f:queue:
+  t: 門口排了多久
+  en: Queue time
+  icon: clock-3
+  who: 1
+  what: 把「在門口等」和「在窗口裡辦」分開記。程式自己記的時間，是輪到它才開始算，門口排的那一段不在裡面。
+  eg: 這一頁最上面那張圖，一開始看到的那個人等了 6 秒。窗口裡的三段加起來只有 1.8 秒，看程式的紀錄，會以為很快；另外 3 秒在門口，沒有人記。
+  when: 使用者說很慢，管程式的人卻說「我這裡只要一兩秒」的時候。
+  start: 請管最前面那一台的人，把請求轉給後面時，附上「幾點收到的」。程式一開始做，就拿現在的時間減掉它，差多少就是排了多久。兩台機器的時鐘要先對過。
+  cmd: "# nginx：轉給後面的時候，附上收到的時間\nproxy_set_header X-Request-Start \"t=${msec}\";"
+  proof: 一張圖兩條線：門口排了多久、窗口裡辦了多久；看忙的時候，哪一條先往上跑
+  myth: 排隊常常是結果，不是原因。排得久，先看窗口裡哪一段占最久、人是不是擠在一起來，最後才想加機器。
+  sources:
+  - t: AWS：Using load shedding to avoid overload
+    u: https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/
+  - t: New Relic：Configure request queue reporting
+    u: https://docs.newrelic.com/docs/apm/applications-menu/features/configure-request-queue-reporting/
+f:waterfall:
+  t: 看網頁一格格載入
+  en: Network waterfall
+  icon: chart-gantt
+  who: 0
+  what: 一個網頁會拆成幾十個檔案。瀏覽器內建的工具，把誰先來、誰後來、各花多久，畫成一張階梯圖。
+  eg: 報名頁要等五秒。打開一看，文字一秒就好了，後面四秒都在下載最上面那張照片。
+  when: 手機上很慢、公司電腦上不慢；或分不出是網頁慢，還是後面的系統慢。
+  start: 在 Chrome 按 F12，選 Network，勾 Disable cache，把速度改成 Slow 4G，再重新整理。點開最長的那一條，看 Timing：Waiting for server response 最久，是後面的系統慢，請工程師往下查；Content download 最久，是檔案太大或網路慢。
+  proof: 一張截圖，圈出最長的三條，各寫一句：可以不要、可以小一點，或可以晚一點
+  myth: 自己開第二次都很快，是因為瀏覽器把檔案留著。第一次來的人，看到的不是這樣，所以要先勾 Disable cache。
+  sources:
+  - t: "Chrome DevTools：Network features reference"
+    u: https://developer.chrome.com/docs/devtools/network/reference
+f:slowlog:
+  t: 把慢的查詢記下來
+  en: Slow query log
+  icon: scroll-text
+  who: 1
+  what: 請資料庫把超過一定時間的查詢記下來，再分清楚：是偶爾慢一次，還是每天被問幾萬次。
+  eg: 一個查詢要 0.3 秒，可是一天跑一萬次，加起來是 3,000 秒。另一個要 5 秒，一天只跑一次。先改前面那一個。
+  when: 時間都花在查資料，可是不知道是哪一個查詢的時候。
+  start: 和管資料庫的人一起，先把門檻設在 250 毫秒，跑一天，挑「次數乘時間」最大的三個。
+  cmd: "ALTER SYSTEM SET log_min_duration_statement = '250ms';\nSELECT pg_reload_conf();\n\n-- 跑完一天，記得改回來\nALTER SYSTEM RESET log_min_duration_statement;\nSELECT pg_reload_conf();"
+  proof: 三個查詢，各寫：一天幾次、一次多久、加起來多久
+  myth: 比門檻快、一天卻跑幾十萬次的，這裡記不到，要請管資料庫的人另外裝 pg_stat_statements，裝的時候要重開一次。門檻也不能設太低，光是寫紀錄就吃不消。紀錄裡會帶到姓名、電話，誰看得到要管。
+  sources:
+  - t: "PostgreSQL：Error Reporting and Logging"
+    u: https://www.postgresql.org/docs/current/runtime-config-logging.html
+  - t: "PostgreSQL：pg_stat_statements"
+    u: https://www.postgresql.org/docs/current/pgstatstatements.html
+f:slack:
+  t: 留一點空檔
+  en: Headroom
+  icon: battery-medium
+  who: 2
+  what: 平均算起來剛好夠，就是不夠。人不會一個接一個整齊地來，空著的那幾秒又存不起來，所以要多留一點。
+  eg: 照最簡單的排隊公式，只有一個窗口：忙到五成，平均要等一個人辦完那麼久；忙到九成，等九個人；忙到九成九，等九十九個人。
+  when: 決定要開幾台機器、幾個窗口、幾個人值班的時候。
+  start: 找出最忙的那五分鐘，算「來幾個 ÷ 接得住幾個」；辦活動，就看開放後的第一分鐘。超過七成，就開始想要加什麼、少做什麼。七成是起點，不是定律。
+  proof: 一個數字：最忙的時候用了幾成；再寫上超過幾成，誰要出來講話
+  myth: 空著的一成不是浪費，隊伍要靠它消化。不過窗口越多，要留的比例越小：一樣忙到九成，十個窗口平均只等 0.7 個人辦完那麼久。
+  sources:
+  - t: Adan、Resing：Queueing Systems，表 4.1 和表 5.1（2015，PDF）
+    u: https://www.win.tue.nl/~iadan/queueing.pdf
+  more: ['y:queue']
+f:little:
+  t: 裡面同時有幾個人
+  en: Little's law
+  icon: calculator
+  who: 0
+  what: 同時在裡面的人 ＝ 每秒進來幾個 × 每個人待幾秒。知道兩個，就算得出第三個。
+  eg: 每秒進來 50 個，每個待 0.4 秒，裡面平均有 20 個。變慢成 2 秒，裡面就變 100 個。來的人沒有變多，位子卻滿了。
+  when: 要決定連線開幾條、同時接幾個；或想不通「人又沒變多，怎麼會滿」的時候。
+  start: 從紀錄拿兩個數字：最忙的那段時間，每秒進來幾個、平均待多久。乘起來，和你們設的上限比一比。
+  proof: 一條算式，和現在的上限寫在一起
+  myth: 它說的是平均，要挑進出差不多的一段時間來算。人一直湧進來、還沒出去的那幾分鐘，不能這樣算。
+  sources:
+  - t: "Little：Little's Law as Viewed on Its 50th Anniversary（2011，PDF）"
+    u: https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf
+  more: ['y:queue']
+f:pool:
+  t: 連線不是越多越好
+  en: Connection pool
+  icon: plug
+  who: 1
+  what: 連到資料庫的線開太多，大家搶同一顆處理器和硬碟，反而一起變慢。
+  eg: Oracle 做過一次示範：同樣的工作，連線從 2,048 條減到 96 條，其他都沒改，回應從約 100 毫秒變成約 2 毫秒。
+  when: 有人說「連線不夠用，再開大一點」的時候。
+  start: 起點可以用這條算式：資料庫那台的處理器核心數 × 2 ＋ 硬碟數，四核心、一顆硬碟大約 9 條。寫的人說，還沒有在固態硬碟上驗證過，所以要到測試環境，照真的工作量，一次調一點，每次都量。
+  proof: 一張表：開幾條、一秒做完幾筆、第 95% 等多久
+  myth: 條數要全部加起來算。十台網站主機各開 20 條，資料庫那一頭看到的是 200 條。
+  sources:
+  - t: "HikariCP：About Pool Sizing"
+    u: https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing
+f:lanes:
+  t: 快的慢的，分開排
+  en: Bulkheads
+  icon: split
+  who: 1
+  what: 一份大報表，不要排在一百個人前面。急的、短的走一條，慢的、久的走另一條，各用各的機器。
+  eg: 金流公司 Stripe 把「收款」這種要緊的事分出來，替它保留一部分機器。文章舉的例子是留 20%，其他的事用超過八成，就先擋下來。
+  when: 平常都很快，有人一跑報表、一匯出，大家就一起慢的時候。
+  start: 列出超過五秒的工作，一件一件問：「慢十分鐘有關係嗎？」沒關係的，搬到另一條，或等半夜再跑。
+  proof: 一次對照：跑大報表的同時，報名的速度沒有變
+  myth: 分開以後，可能這條空著、那條在排。留多少給誰是取捨，要看數字慢慢調。
+  sources:
+  - t: "Azure：Bulkhead pattern"
+    u: https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead
+  - t: "Stripe：Scaling your API with rate limiters"
+    u: https://stripe.com/blog/rate-limiters
+  more: ['b:release-it']
+f:balance:
+  t: 分給比較閒的那台
+  en: Load balancing
+  icon: scale
+  who: 1
+  what: 好幾台一起接的時候，不要隨便丟，也不用每一台都問。隨便挑兩台，給比較閒的那一台。
+  eg: 像超市結帳：看兩條隊伍、排短的那一條，就比閉著眼睛選好很多。數學上證明過，從看一條變成看兩條，差別很大；再多看幾條，就沒有差那麼多了。
+  when: 有三台以上的機器，有的忙、有的閒的時候。
+  start: 看同一分鐘裡，每一台各在處理幾個。最忙的是最閒的兩倍以上，就去看分配的規則寫的是哪一種。
+  proof: 一張圖：每一台同時在處理的件數，高低差不多
+  myth: 壞掉的機器常常回得最快，因為它只回「錯誤」。只看誰最閒，會把人全送給壞的那一台。要先確定它是好的，再比誰閒。
+  sources:
+  - t: "Mitzenmacher 等人：The Power of Two Random Choices（綜述，PDF）"
+    u: https://www.eecs.harvard.edu/~michaelm/postscripts/handbook2001.pdf
+  - t: "Google SRE：Load Balancing in the Datacenter"
+    u: https://sre.google/sre-book/load-balancing-datacenter/
+f:later:
+  t: 不急的，晚點再做
+  en: Load leveling
+  icon: inbox
+  who: 0
+  what: 使用者不必當場等的事，先收下、排到另一條隊伍，後面再慢慢做。
+  eg: 報名成功的信，晚半分鐘收到沒關係。畫面先說「報名成功，信會寄到你的信箱」，窗口馬上空出來給下一個人。
+  when: 寄信、產生 PDF、轉檔、通知別的系統，這些沒做完也能讓人先走的事。
+  start: 把按下「送出」以後做的每一件事列出來，一件一件問：「這件沒做完，他能不能先走？」可以的，移到後面。
+  proof: 一張表：哪些當場做、哪些晚點做；晚點做的，最久多久要做完
+  myth: 事情沒有變少，只是換一個地方排。清單要存在重開也不會不見的地方；同一件有時會被拿到兩次，要認得出來已經做過。還要有人看兩個數字：還有幾件、最舊的一件等了多久。
+  sources:
+  - t: "Azure：Queue-Based Load Leveling pattern"
+    u: https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling
+  - t: "AWS：Avoiding insurmountable queue backlogs"
+    u: https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/
+f:spread:
+  t: 把時間錯開
+  en: Staggering, jitter
+  icon: calendar-range
+  who: 2
+  what: 大家擠在同一分鐘來，再多機器也難接。把開始的時間錯開，同一批機器就接得住。
+  eg: 2023 年普發現金 6,000 元，線上登記的前五天照身分證字號最後一碼分流，一天開放兩組，第六天起才不分。
+  when: 開放搶位、發通知信，還有每天整點一起跑的自動工作。
+  start: 看每一分鐘的流量圖，找出每天都會冒出來的尖峰。是自己排的工作撞在整點，就改成整點過後隨便挑幾分幾秒。
+  proof: 同一張流量圖，尖峰變矮、變寬
+  myth: 會擠在一起的不只是人。AWS 的定時工作，每一台都排一點不一樣的延後，因為一起醒來，就是一波尖峰。活動有名額的話，名額也要跟著分批，不然第二批搶不到。
+  sources:
+  - t: "數位發展部：普發現金登記，前五天照尾數分流（2023）"
+    u: https://moda.gov.tw/press/press-releases/4029
+  - t: "AWS：Timeouts, retries, and backoff with jitter"
+    u: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+f:img:
+  t: 圖片剛好就好
+  en: Responsive images
+  icon: image-down
+  who: 0
+  what: 手機螢幕只有這麼寬，不必送相機的原圖。同一張存兩三種大小，讓瀏覽器自己挑；還沒捲到的，先不要載。
+  eg: 本站的制服女孩那一頁有一張見面會的照片，原檔 14 MB。另外存成 960 點寬，剩 98 KB；480 點寬的，34 KB。手機照自己的螢幕挑一份。
+  when: 頁面上有照片的時候，尤其是別人自己上傳的。
+  start: 打開最多人看的那一頁，照檔案大小排，先縮前三名。最上面、一打開就看得到的那一張，不要設成晚點載。
+  cmd: "<img src=\"a-960.webp\" width=\"960\" height=\"640\" loading=\"lazy\" alt=\"…\"\n srcset=\"a-480.webp 480w, a-960.webp 960w\" sizes=\"100vw\">"
+  proof: 同一頁改前改後一共多大，和手機上打開要幾秒
+  myth: 不是越小越好。手機螢幕很細，縮過頭會糊，所以要留兩三種，不是只留最小的那一種。
+  sources:
+  - t: "HTTP Archive：Web Almanac 2024，Page Weight"
+    u: https://almanac.httparchive.org/en/2024/page-weight
+  - t: "web.dev：Serve responsive images"
+    u: https://web.dev/articles/serve-responsive-images
+  - t: "web.dev：Browser-level image lazy loading"
+    u: https://web.dev/articles/browser-level-image-lazy-loading
+f:script:
+  t: 網頁裡的程式，少送一點
+  en: Less JavaScript
+  icon: scissors
+  who: 0
+  what: 網頁裡的程式，手機要先下載、讀懂，再執行。忙著做這些的時候，畫面看得到，按下去卻沒有反應。
+  eg: HTTP Archive 統計 2024 年 10 月的網站首頁：手機上打開，光是程式，中位數就有 558 KB，只比圖片少。Google 的標準是按下去 200 毫秒內，畫面要有變化，而且每四次打開，有三次做得到。
+  when: 圖片都縮小了，手機上還是按了沒反應的時候。
+  start: 在 Chrome 按 F12，選 Network，只看 JS，照大小排。前五名各問一句：「這一頁用得到嗎？」用不到的拿掉；按了才用得到的，按了再載。
+  cmd: "// 按了，才去載地圖的程式\n地圖按鈕.onclick = async () => {\n  const { 畫地圖 } = await import('./map.js');\n  畫地圖();\n};"
+  proof: 一張表：前五名各多大、拿掉或延後了哪幾支；再用一支便宜的手機，量按下去多久有反應
+  myth: 在工程師的新手機上按，當然很順。要拿便宜的、用了幾年的手機來試。聊天視窗、追蹤碼這些別人家的程式，也要算進來。
+  sources:
+  - t: HTTP Archive：Web Almanac 2024，Page Weight
+    u: https://almanac.httparchive.org/en/2024/page-weight
+  - t: web.dev：Interaction to Next Paint（INP）
+    u: https://web.dev/articles/inp
+  - t: web.dev：Reduce JavaScript payloads with code splitting
+    u: https://web.dev/articles/reduce-javascript-payloads-with-code-splitting
+f:cdn:
+  t: 放到離他近的地方
+  en: CDN
+  icon: map-pin-house
+  who: 1
+  what: 圖片、樣式這些大家都一樣的檔案，在各地的機房各放一份，讓人就近拿。
+  eg: 光跑也要時間。紐約到雪梨，光在光纖裡來回一趟要 160 毫秒，實際的線路還會更久。一個網頁來回六趟，就是一秒。
+  when: 使用者和機房離得遠，或大家都在下載同一批檔案的時候。
+  start: 打開網頁的載入圖，看圖片和樣式檔是從哪裡來的。還從自己的機房一份一份送的，先搬這一類。
+  proof: 從別的縣市或國外各量一次，改前改後的秒數
+  myth: 放出去的那一份，改了不會馬上變。檔名帶上版本，改了就換名字，不用等舊的過期。有個人資料的頁面，不要放上去。
+  sources:
+  - t: "Ilya Grigorik：High Performance Browser Networking，延遲與頻寬"
+    u: https://hpbn.co/primer-on-latency-and-bandwidth/
+  - t: "web.dev：Content delivery networks"
+    u: https://web.dev/articles/content-delivery-networks
+  - t: "MDN：HTTP caching"
+    u: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching
+f:trips:
+  t: 少跑幾趟
+  en: Fewer round trips
+  icon: footprints
+  who: 0
+  what: 每問一次，都要一去一回。把十次小的合成一次，路上的時間就只算一次。
+  eg: 打開一頁要問後面十次，一次接一次，每一次來回 0.05 秒，光在路上就半秒。合成一次問，只剩 0.05 秒。
+  when: 手機上很慢，後面的系統卻說自己很快的時候。
+  start: 數一數打開一頁，要跟後面要幾次資料。一個等一個的，先合起來。
+  proof: 同一頁改前改後要幾次、手機上幾秒
+  myth: 合得太大也不好，用不到的也跟著送。一個畫面剛好要用的，放在一起就好。
+  sources:
+  - t: "Azure：Chatty I/O antipattern"
+    u: https://learn.microsoft.com/en-us/azure/architecture/antipatterns/chatty-io/
+f:ready:
+  t: 做好的先放著
+  en: Caching
+  icon: sandwich
+  who: 0
+  what: 算過一次的先留著，下一個人問同樣的事，直接拿給他。
+  eg: 課程介紹一天改不到一次，卻有五千個人看。留一份、每十分鐘更新，資料庫一天大約只要查 144 次。
+  when: 看的人多、改的人少，而且晚幾分鐘更新也沒關係的資料。
+  start: 挑一頁最多人看、而且每個人看到都一樣的，先問：「舊了十分鐘，會怎樣？」沒關係，就留十分鐘。有個人資料的，不要留給別人用。
+  proof: 兩個數字：有幾成的人拿到現成的、資料最多會舊多久
+  myth: 平常靠它，它不見的那一刻，所有人會一起湧到後面。要先在測試環境試過：把留著的全部清掉，後面接不接得住。
+  sources:
+  - t: "AWS：Caching challenges and strategies"
+    u: https://aws.amazon.com/builders-library/caching-challenges-and-strategies/
+  - t: "MDN：HTTP caching"
+    u: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching
+f:pre:
+  t: 先算好，等人來拿
+  en: Precomputed results
+  icon: moon-star
+  who: 0
+  what: 每次都要從頭加總的，找個沒人的時間先算好一份，白天直接給結果。
+  eg: 主管每天早上看「各單位報名人數」。半夜先算好存起來，早上打開只要讀十幾行。
+  when: 算很久、很多人看，而且用早一點的數字也可以的報表。
+  start: 找出一天被打開很多次、每次都要跑很久的報表，改成固定時間先算好，標題下面寫上資料到幾點。
+  cmd: "CREATE MATERIALIZED VIEW 各單位人數 AS\n SELECT 單位, count(*) FROM 名單 GROUP BY 單位;\n\n-- 更新的時候，看報表的人會卡住，所以排在半夜\nREFRESH MATERIALIZED VIEW 各單位人數;"
+  proof: 報表打開要幾秒，和畫面上「資料到今天早上 6:00」那一行
+  myth: 先算好的，就不是最新的。沒有寫時間，會有人拿早上的報表，去對下午的名單。
+  sources:
+  - t: "PostgreSQL：Materialized Views"
+    u: https://www.postgresql.org/docs/current/rules-materializedviews.html
+f:index:
+  t: 替資料做一份索引
+  en: Database index
+  icon: book-marked
+  who: 0
+  what: 像書後面的索引：另外存一份排好的目錄，找一筆資料，就不用從第一頁翻到最後一頁。
+  eg: 用手機號碼找一筆報名，沒有索引，就得把整張名單看過一遍。三千筆還不覺得，三百萬筆就要等。
+  when: 資料越多就越慢，或用某一個條件找，特別慢的時候。
+  start: 在資料夠多的測試環境，拿最慢的那個查詢，前面加上第一行。看到 Seq Scan、又掃過很多筆，就是在整張翻。這一行會真的執行，只拿來試查詢，不要試會改資料的。要加到正式的資料庫，先和管資料庫的人講好：中途失敗會留下一份壞掉的索引，要刪掉重做。
+  cmd: "EXPLAIN (ANALYZE, BUFFERS)\nSELECT * FROM 名單 WHERE 手機 = '0900000000';\n\nCREATE INDEX CONCURRENTLY ON 名單 (手機);"
+  proof: 同一個查詢，加之前和加之後各花多久、各掃過幾筆
+  myth: 不是越多越好。多一份索引，每次寫資料就要多改一份，也占空間。沒有人用的，要拿掉。
+  sources:
+  - t: "PostgreSQL：Indexes，Introduction"
+    u: https://www.postgresql.org/docs/current/indexes-intro.html
+  - t: "Use The Index, Luke：Anatomy of an SQL Index"
+    u: https://use-the-index-luke.com/sql/anatomy
+f:batch:
+  t: 一次問完
+  en: N+1 queries
+  icon: shopping-basket
+  who: 0
+  what: 名單問一次，每個人的資料又各問一次，就變成「一加 N 次」。把編號收集起來，一次問完。
+  eg: Rails 的手冊舉例：列出 10 本書和作者，照直覺寫要問資料庫 11 次，改寫以後 2 次。
+  when: 列表頁的資料一多就變慢，來的人卻沒有變多的時候。
+  start: 打開一次列表頁，數資料庫收到幾次查詢。列的筆數加倍、次數也跟著加倍，就是它。
+  cmd: "SELECT * FROM 單位 WHERE 編號 IN (3, 7, 12);  -- 不要在迴圈裡一個一個查"
+  proof: 列 10 筆和列 100 筆，查詢次數一樣
+  myth: 這種寫法在程式裡看不太出來，只是迴圈裡「順手拿一下」。測試資料只有三筆，也不會慢，要放夠多的資料才試得出來。
+  sources:
+  - t: "Rails Guides：Active Record Query Interface，N + 1 Queries Problem"
+    u: https://guides.rubyonrails.org/active_record_querying.html
+f:page:
+  t: 一次只拿一頁
+  en: Pagination
+  icon: files
+  who: 0
+  what: 一次給二十筆，要看更多再拿。不要把一萬筆一起送到手機上。
+  eg: 翻到第 500 頁特別慢。寫成「跳過前面 9,980 筆」，資料庫真的要先把那 9,980 筆拿出來、再丟掉。改成「從上一頁最後一筆往後拿」，翻到哪裡都差不多快。
+  when: 名單、訊息、交易紀錄，任何會一直變長的列表。
+  start: 找出沒有上限的列表，先加上一次最多幾筆。再把「跳過幾筆」改成「從哪一筆之後」。
+  cmd: "SELECT * FROM 名單\n WHERE 編號 < 8821      -- 上一頁的最後一筆\n ORDER BY 編號 DESC LIMIT 20;"
+  proof: 第 1 頁和第 500 頁，花的時間差不多
+  myth: 改成「從哪一筆之後」，就不能直接跳到第 87 頁。真的有人要跳頁，先問他在找什麼。給他搜尋，常常比翻頁快。
+  sources:
+  - t: "Use The Index, Luke：We need tool support for keyset pagination"
+    u: https://use-the-index-luke.com/no-offset
+f:algo:
+  t: 換一種做法
+  en: Better algorithm
+  icon: lightbulb
+  who: 0
+  what: 先別急著叫同一段程式跑快一點。換一種做法，有時候要做的事直接少掉一大半。
+  eg: 《GTA》線上版載入時，會把約 63,000 件商品一件一件互相比對，將近 20 億次。2021 年有位玩家看出這些商品本來就不會重複，直接拿掉這道比對，再修好另一個重複計算的地方，載入從 6 分鐘變成 1 分 50 秒。
+  when: 資料變兩倍，時間卻變四倍的時候。
+  start: 拿 1,000 筆、2,000 筆、4,000 筆各量一次。每次都變四倍，就去找「迴圈裡面還有一個迴圈」的地方。
+  proof: 一張圖：橫的是筆數，直的是秒數，線沒有往上翹
+  myth: 資料少的時候，簡單的做法常常一樣快、又好懂。先確定資料真的會變多，再換。
+  sources:
+  - t: "T0ST：How I cut GTA Online loading times by 70%（2021）"
+    u: https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/
+  more: ['p:knuth', 'b:programming-pearls']
+f:together:
+  t: 可以同時問的，一起問
+  en: Parallel requests
+  icon: align-start-vertical
+  who: 0
+  what: 幾件互不相干的事，不用一件等一件。一起問，等的是最久的那一件，不是全部加起來。
+  eg: 首頁要拿名單 0.4 秒、天氣 0.3 秒、公告 0.2 秒。一個等一個是 0.9 秒，一起問是 0.4 秒。
+  when: 一個畫面要向好幾個地方拿資料的時候。
+  start: 把每一步畫成橫條，標出「它要等誰的結果」。不用等的，挪到同一個起點。
+  cmd: "const [名單, 天氣, 公告] = await Promise.all([\n  拿名單(), 拿天氣(), 拿公告(),\n]);\n// 一個失敗，整批都算失敗。\n// 想讓其他的照樣出來，改用 Promise.allSettled"
+  proof: 同一頁改前改後的時間圖，橫條從接龍變成並排
+  myth: 省得下來的有上限。非得一件等一件的部分占三成，其他再怎麼一起做，最多也只快三倍多。也不要一次問太多，後面的系統會被你一個人塞滿。
+  sources:
+  - t: "MDN：Promise.all()"
+    u: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all
+  - t: "Amdahl：Validity of the single processor approach（1967，PDF）"
+    u: https://www3.cs.stonybrook.edu/~rezaul/Spring-2012/CSE613/reading/Amdahl-1967.pdf
+f:hedge:
+  t: 等太久，就再問另一台
+  en: Hedged requests
+  icon: phone-forwarded
+  who: 1
+  what: 問了一台，等得比平常久，就拿同一個問題再問另一台，誰先回就用誰的。
+  eg: Google 的例子：從 100 台機器讀 1,000 筆資料，等 10 毫秒還沒回就再問一台。最慢的千分之一，從 1,800 毫秒變成 74 毫秒，只多送了 2% 的請求。
+  when: 同一份資料放在好幾台上，平常很快，偶爾有一台特別慢的時候。
+  start: 先量出平常第 95% 是幾毫秒，拿它當「等多久再問」。先只開給查資料的動作。
+  proof: 開之前和開之後，最慢的那一群各是幾毫秒，和多送了幾 %
+  myth: 只能用在問幾次都一樣的事。扣款、寄信這樣做，就會做兩次。大家都在慢的時候也不要用，多問只會更塞。
+  sources:
+  - t: "Dean、Barroso：The Tail at Scale（2013，PDF）"
+    u: https://barroso.org/publications/TheTailAtScale.pdf
+  - t: "gRPC：Request Hedging"
+    u: https://grpc.io/docs/guides/request-hedging/
+  more: ['w:tail', 't:idempotency']
+f:part:
+  t: 先給看得到的
+  en: Progressive display
+  icon: panels-top-left
+  who: 0
+  what: 還沒全部好，先把好了的給他看。沒好的地方，畫出位置和進度，不要整頁空白。
+  eg: 內布拉斯加大學做過實驗：等網頁的時候，看得到進度條在動的人比較滿意，也願意等比較久，平均是看不到的人的 3 倍。
+  when: 有一段真的快不了的時候，像上傳、轉檔、等別家回覆。
+  start: 找出按下去超過一秒還沒反應的按鈕，先讓它說「正在送出」。會超過十秒的，再加上做到哪裡、大概還要多久。
+  proof: 一張清單：每一個要等的地方，畫面上都看得到「還在做」
+  myth: 這是讓人等得比較安心，不是真的變快。該量的、該改的，還是要做。
+  sources:
+  - t: "Nielsen Norman Group：Progress Indicators"
+    u: https://www.nngroup.com/articles/progress-indicators/
+  - t: "Nielsen Norman Group：Skeleton Screens"
+    u: https://www.nngroup.com/articles/skeleton-screens/
+f:warm:
+  t: 先熱機，再開門
+  en: Warm-up, cold start
+  icon: flame
+  who: 0
+  what: 剛開起來的機器，前幾個人會特別慢：程式還在載入，常用的資料還沒準備好。先自己跑幾次，再讓人進來。
+  eg: 雲端公司 AWS 說明，他們的函式服務 Lambda，這種「冷啟動」不到 1% 的次數，短的不到 100 毫秒，長的超過 1 秒。
+  when: 早上第一個人、剛改版、剛加一台機器的時候，特別慢。
+  start: 新的一台開好以後，先叫它自己打開最常用的十頁，都正常了，再分人給它。
+  proof: 剛上線那五分鐘的第 95%，和平常差不多
+  myth: 平常沒練過的「全部重開」，會比想的久。先在測試環境真的全部重開一次，量要多久。
+  sources:
+  - t: AWS：Lambda execution environment，Cold starts
+    u: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html
+  - t: Google SRE：Addressing Cascading Failures（重開以後，慢慢把人放回來）
+    u: https://sre.google/sre-book/addressing-cascading-failures/
+f:hot:
+  t: 大家都在問同一筆
+  en: Hot key
+  icon: merge
+  who: 0
+  what: 一萬個人同時問同一件事，不用查一萬次。第一個去查，其他人等同一個答案。
+  eg: Discord 的大群組一發公告，很多人會同時打開同一則訊息。他們在資料庫前面多放一層：同時來問同一筆的，只查一次，答案分給大家。
+  when: 有一個場次、一位名人、一則公告，突然所有人都在看。
+  start: 看最忙的那幾分鐘，被問最多的前十筆是什麼、各占幾成。第一名占得特別多，就先處理它。
+  proof: 在測試環境，一萬個人同時打開同一筆，資料庫只查了幾次
+  myth: 多加幾台機器，不一定救得了它。資料如果是分開放的，同一筆只在其中一台，其他幾台還是閒著。大家同時在「改」同一筆，更要一個一個來，加再多台也一樣。
+  sources:
+  - t: Discord：How Discord Stores Trillions of Messages
+    u: https://discord.com/blog/how-discord-stores-trillions-of-messages
+  - t: PostgreSQL：Explicit Locking（同時改同一筆，要等前一個改完）
+    u: https://www.postgresql.org/docs/current/explicit-locking.html
+f:plan:
+  t: 算出接得住幾個人
+  en: Capacity planning
+  icon: ruler
+  who: 1
+  what: 在人來以前先算：會來多少人、一個人要用多久、一台能接幾個、壞掉一台還夠不夠。
+  eg: 300 個人擠在三分鐘，每人占窗口 1.2 秒，平均剛好兩個窗口。照這一頁的練習跑，只開兩個，慢的那些人要排九秒多；開四個，不到半秒。
+  when: 開放報名、辦活動的前一個月；或平常就慢慢在變多的時候。
+  start: 先寫三行：平常多少人、活動會再多多少、一台接得住幾個。寫不出第三行，就在測試環境用程式假裝報名：從 10 個人開始，一次加一倍，加到第 95% 超過講好的秒數為止。寄信、簡訊、付款，先換成假的。
+  proof: 一張估算表，最後一行寫著「超過幾個人就接不住，那時怎麼辦」
+  myth: 估得再仔細，也有猜不到的一次。2022 年泰勒絲演唱會開賣，售票網站收到 35 億次請求，是過去最高的 4 倍。所以那最後一行，不能空著。
+  sources:
+  - t: "Google SRE：Introduction，Demand Forecasting and Capacity Planning"
+    u: https://sre.google/sre-book/introduction/
+  - t: "Ticketmaster：The Eras Tour onsale explained（2022）"
+    u: https://business.ticketmaster.com/business-solutions/taylor-swift-the-eras-tour-onsale-explained/
+  more: ['b:sre', 'y:queue']
+f:limit:
+  t: 一個人最多用幾次
+  en: Rate limiting
+  icon: hand
+  who: 1
+  what: 同一個人、同一支程式，一段時間內最多用幾次。超過的先擋下來，不讓一個人把大家的份用完。
+  eg: 有人寫了一支程式，一秒重新整理名額兩百次。訂好每個帳號一秒最多五次，其他人就不受影響。
+  when: 開放給別的程式用、登入、寄驗證碼，或有人會搶的活動。
+  start: 先不要真的擋。只記下「照這條規則，會擋到誰」，看一個星期，再決定數字。
+  proof: 一張表：哪些動作、一分鐘最多幾次、被擋的人會看到什麼
+  myth: 擋下來要講清楚是哪一條規則、幾秒後再試。只丟一個錯誤，對方會馬上再試，反而更多。
+  sources:
+  - t: "Stripe：Scaling your API with rate limiters"
+    u: https://stripe.com/blog/rate-limiters
+  - t: "Azure：Throttling pattern"
+    u: https://learn.microsoft.com/en-us/azure/architecture/patterns/throttling
+f:shed:
+  t: 接不住的，先請他等一下
+  en: Load shedding
+  icon: traffic-cone
+  who: 2
+  what: 人多到接不住，就先收接得住的，請後面的人等，告訴他還要多久。全部都收，就是每個人都很久。
+  eg: 快速道路的匝道紅綠燈就是這樣。2000 年美國明尼蘇達州把約 430 座關掉將近八週，尖峰時段通過的車反而少了 14%，車禍多了 26%。
+  when: 開賣、開放報名、突然上新聞，而且一時加不了機器的時候。
+  start: 先在測試環境找出「一分鐘最多幾個人，裡面還正常」，把門設在這個數字，再做一張會自己更新的等候頁。
+  proof: 在測試環境灌兩倍的人進來：裡面的人速度沒變，外面的人看得到還要等多久
+  myth: 請人等也要花力氣。等到快滿了才擋，連擋的力氣都沒有，要早一點。
+  sources:
+  - t: "明尼蘇達州交通局：Twin Cities Ramp Meter Evaluation，摘要（2001，PDF）"
+    u: https://www.dot.mn.gov/rampmeter/pdf/finalreport/execsumm.pdf
+  - t: "AWS：Using load shedding to avoid overload"
+    u: https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/
+  - t: "Cloudflare：Waiting Room"
+    u: https://developers.cloudflare.com/waiting-room/
+f:degrade:
+  t: 先關掉不重要的
+  en: Graceful degradation
+  icon: lightbulb-off
+  who: 2
+  what: 撐不住的時候，先關掉可有可無的，把力氣留給最重要的那一件。
+  eg: 報名擠爆時，先關掉「大家也在看」和即時人數，留下報名和查詢。搜尋也可以先只找一部分資料，答案差一點，但是回得來。
+  when: 一時加不了機器，服務又不能停的時候。
+  start: 把畫面上的東西分三級：一定要有、晚一點再有、關掉也行。第三級的，先做好一個一關就關的開關。
+  proof: 一張三級的表，和真的關過一次的紀錄
+  myth: 平常沒用過的開關，要用的時候常常是壞的。先在測試環境關一次，看主要的功能有沒有事；以後固定找一天再試。
+  sources:
+  - t: "Google SRE：Addressing Cascading Failures"
+    u: https://sre.google/sre-book/addressing-cascading-failures/
+  more: ['e:apollo', 't:feature-flags']
+f:scale:
+  t: 人多，就自動加機器
+  en: Autoscaling
+  icon: copy-plus
+  who: 1
+  what: 先訂好規則：忙到幾成就多開一台，閒下來再關掉。
+  eg: 平常開兩台，忙到六成就加一台，最多十台，半夜再退回兩台。
+  when: 一天裡忙和閒差很多，或說不準什麼時候會突然變多的時候。
+  start: 先做到「任何一台隨時關掉都沒關係」，再談自動加。接著訂三個數字：最少幾台、最多幾台、忙到幾成就加。
+  proof: 一次演練：從變忙，到新的那一台真的接到人，花了幾分鐘
+  myth: 常常來不及。開新的一台要好幾分鐘，開放報名只要幾秒就滿了。知道哪一天會爆，就提早開好。真正塞住的是資料庫，前面加再多台也沒用，還會更擠。
+  sources:
+  - t: "Google SRE Workbook：Managing Load"
+    u: https://sre.google/workbook/managing-load/
+  - t: "AWS：Set the default instance warmup for an Auto Scaling group"
+    u: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-default-instance-warmup.html
+f:replica:
+  t: 查詢分給副本
+  en: Read replicas
+  icon: book-copy
+  who: 1
+  what: 看的人比改的人多很多，就多抄幾份一樣的資料庫，專門給人看。要改的，還是回到主要的那一份。
+  eg: 報表和搜尋去問副本，報名和付款留在主要的那一份。月底跑報表，報名就不會跟著慢。
+  when: 資料庫忙的大多是查詢，而且晚幾秒看到新的也沒關係的時候。
+  start: 數一數資料庫的工作，查詢和修改各占幾成。大部分是查詢，就先把報表搬到副本。
+  proof: 主要那一份有多忙，搬之前和搬之後各一個數字
+  myth: 副本會慢一步。剛報名完馬上去問它，可能會說「查無此人」。剛改過的那個人，要讓他回去問主要的那一份。
+  sources:
+  - t: "AWS：Working with DB instance read replicas"
+    u: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html

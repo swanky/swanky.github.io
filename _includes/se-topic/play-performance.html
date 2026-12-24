@@ -1,0 +1,12 @@
+{%- comment -%} 練習：開放報名那幾分鐘，要開幾個窗口。計算在 assets/js/se-topic-performance.js 的 plan() {%- endcomment -%}
+{%- assign sets = 'n|會來多少人|120:120 人,300:300 人,600:600 人,1200:1,200 人;min|擠在幾分鐘裡|1:1 分鐘,3:3 分鐘,10:10 分鐘;hold|一個人占窗口多久|0.3:0.3 秒,0.6:0.6 秒,1.2:1.2 秒' -%}
+<div class="play"><h3>開放報名那幾分鐘，要開幾個窗口？</h3>
+<p>「一分鐘來 100 個人，一個人 1.2 秒，所以兩個窗口剛剛好。」算式沒有錯，可是真的只開兩個，會發生什麼事？先選你的情況，猜要開幾個，再讓他們真的進來排一次。</p>
+<p class="play__a">一個窗口，就是系統同時能處理的一個人；一台機器通常有好幾個窗口，有幾個要問管機器的人。每一種都拿 41 批不同的人各排一次，取中間那一批：來的時間是隨機的，每個人用的時間有長有短，從一半到一倍半。</p>
+<p class="nojs">這一題要打開瀏覽器的 JavaScript 才能玩。</p>
+<div class="pan"><div><h3>你的情況<small id="planAvg"></small></h3>
+  {% assign rows = sets | split: ';' %}{% for r in rows %}{% assign v = r | split: '|' %}<div class="opts" role="group" aria-label="{{ v[1] }}"><p>{{ v[1] }}</p><div>{% assign ks = v[2] | replace: '1,200', '1，200' | split: ',' %}{% for k in ks %}{% assign kv = k | split: ':' %}<button type="button" data-set="{{ v[0] }}:{{ kv[0] }}" aria-pressed="false">{{ kv[1] | replace: '，', ',' }}</button>{% endfor %}</div></div>{% endfor %}
+  <div class="opts own" role="group" aria-label="我要開幾個窗口"><p>我要開</p><div><button type="button" id="deskLess" aria-label="少開一個">−</button><strong><b id="deskNow">2</b>個窗口</strong><button type="button" id="deskMore" aria-label="多開一個">＋</button></div></div>
+  <button class="go" id="planGo" type="button">讓他們進來排一次</button><div class="que" id="planQ"></div></div><div id="planRes" aria-live="polite"></div></div>
+<p class="home"><b>帶回去做</b><span>挑一筆特別慢的請求，和一筆平常的並排，標出時間花在哪一站。先改差最多的那一段，改完用同一個方法再量一次。</span></p>
+<p class="also">算出這些秒數的程式：<a href="https://github.com/swanky/swanky.github.io/blob/master/assets/js/se-topic-performance.js" target="_blank" rel="noopener">十件事和窗口練習</a><a href="https://github.com/swanky/swanky.github.io/blob/master/tests/se-topic-performance.test.mjs" target="_blank" rel="noopener">核對這些秒數的測試</a></p></div>

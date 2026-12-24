@@ -1,5 +1,5 @@
 // 軟體工程主題頁（_data/se_topics/index.yml 列的每一頁）：全貌圖、三個程度、手上的事、故事和專欄總表，彼此要對得起來
-// npm test 不裝套件，資料檔用規則直接抓：項目代號只有兩種樣子，'01' 或一個字母加冒號開頭（t: 做法、g: DevOps、a: 敏捷、r: 架構、s: 資安、d: 需求與成效、c: 資料一致性）。
+// npm test 不裝套件，資料檔用規則直接抓：項目代號只有兩種樣子，'01' 或一個字母加冒號開頭（t: 做法、g: DevOps、a: 敏捷、r: 架構、s: 資安、d: 需求與成效、c: 資料一致性、f: 效能與容量）。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -37,7 +37,7 @@ const parts = ['_layouts/se-topic.html', ...readdirSync(join(ROOT, '_includes/se
 const column = read('_posts/2026-11-15-all-code-is-slop-verification-evidence.md');
 
 test('主題照做一件事的先後排，項數和全貌圖一致，沒有重複', () => {
-  assert.deepEqual(topics.map((x) => x.id), ['discovery', 'agile', 'architecture', 'consistency', 'testing', 'devops', 'security']);
+  assert.deepEqual(topics.map((x) => x.id), ['discovery', 'agile', 'architecture', 'consistency', 'testing', 'devops', 'performance', 'security']);
   for (const x of topics) {
     assert.equal(x.map.length, x.n, `${x.id} 的全貌圖有 ${x.map.length} 項，index.yml 寫 ${x.n}`);
     assert.equal(new Set(x.map.map(anchor)).size, x.n, `${x.id} 有兩項用到同一個網址代號`);

@@ -1,0 +1,26 @@
+{%- comment -%}
+效能與容量的全貌圖。上面是十件會變慢的事：同樣 100 個人，只換一個條件再排一次隊（計算在 assets/js/se-topic-performance.js 的 run()）；一根是一個人，下面是選到的那個人，時間花在哪一站。
+下面一條五線道的路：橫的是六個站，直的是五組做法，共 42 項；點一塊路牌，只看那一站。沒有 JavaScript 時停在第一件事，其他幾件的結果直接寫在按鈕下面。
+{%- endcomment -%}
+{%- assign c0 = t.cases[0] -%}{%- assign sides = 'a,b' | split: ',' -%}
+{%- assign segn = '路上,門口排隊,跑程式,查資料庫,等別人家寄信,手機載圖' | split: ',' -%}{%- assign segk = 'k0,k1,k2,k2,k2,k0' | split: ',' -%}
+{%- assign most = 0 -%}{%- for v in t.trace.a -%}{%- assign most = most | plus: v -%}{%- endfor -%}
+<div class="duo"><div class="wide duo__g">
+  <div class="duo__q"><h2>十件會變慢的事</h2><p>兩邊是同樣的 100 個人，只差一個條件。<span>圖上一根是一個人，點一根就看他。</span></p>
+    <ol class="duo__l">{% for c in t.cases %}<li><button type="button" data-try="{{ c.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ c.t }}<small>{{ c.d }}</small></button><p>「{{ c.a.t }}」，第 95 個人等 {{ c.a.n }} 秒；「{{ c.b.t }}」，{{ c.b.n }} 秒。{{ c.say }}</p></li>{% endfor %}</ol></div>
+  <div class="ctl"><div class="see" role="group" aria-label="看哪一個人"><button type="button" data-see="0.5" aria-pressed="false">中間的人</button><button type="button" data-see="0.95" aria-pressed="true">慢的人<small>（第 95%）</small></button><button type="button" data-see="1" aria-pressed="false">最慢的人</button></div><button type="button" id="mob">換一批人</button><p class="hue"><span class="hue__t">一根是一個人：</span><span class="k1">在門口排隊</span><span class="k2">在窗口裡</span><span class="k0">路上和手機</span></p></div>
+  {% for s in sides %}{% assign v = c0[s] %}<section class="duo__x" data-side="{{ s }}" aria-label="{% if s == 'a' %}原本{% else %}換一個做法{% endif %}"><header><h3><span data-h>{{ v.t }}</span><small>{% if s == 'a' %}原本{% else %}換一個做法{% endif %}</small></h3><p class="duo__n{% if s == 'b' %} win{% endif %}"><b>{{ v.n }}</b><span>秒看到畫面<small>最慢的 5% 等更久</small></span></p></header>
+    <div class="sky"></div><p class="load"></p>
+    <h4 class="wf__h">第 {{ t.trace.who[s] }} 個來的人，時間花在哪一站</h4>
+    <ol class="wf">{% assign at = 0 %}{% assign long = t.trace[s] | sort | last %}{% for v in t.trace[s] %}{% assign q = forloop.index0 %}<li{% if v == long %} class="mx"{% endif %}><span>{{ segn[q] }}</span><i><b class="{{ segk[q] }}" style="margin-left:{{ at | times: 100 | divided_by: most | round: 2 }}%;width:{{ v | times: 100 | divided_by: most | round: 2 }}%"></b></i><em>{{ v }}</em></li>{% assign at = at | plus: v %}{% endfor %}</ol>
+    <p class="wf__e"></p></section>
+  {% endfor %}<div class="duo__s"><p class="duo__t" id="say" aria-live="polite">{{ c0.say }}</p><p class="duo__m" id="cost">代價：{{ c0.cost }}</p>
+    <details class="duo__d" id="diff"><summary>看怎麼做，還有真的例子</summary><div></div></details></div>
+</div></div>
+<script type="application/json" id="cases">{{ t.cases | jsonify | replace: '</', '<\/' }}</script>
+<div class="road" data-on="">
+  <div class="gty"><div class="wide gty__g"><p class="gty__h"><b><span>從按下去，</span><span>到看見畫面</span></b><span class="gty__t"><span>點一塊路牌，</span><span>只看那一站</span></span></p>{% for st in t.stops %}<button type="button" class="sgn" data-stn="{{ forloop.index0 }}" aria-pressed="false"><b>{{ st.t }}</b><small>{{ st.d }}</small></button>{% endfor %}</div></div>
+  <div class="asph">{% for a in t.map %}{% assign s = forloop.index0 %}{% assign n = 0 %}<section class="lane" id="tp-s{{ s }}" data-seg="{{ s }}" aria-label="{{ a.name }}"><div class="wide lane__g"><header><h2>{{ a.name }}</h2><p>{{ a.sub }}</p></header>
+    {% for st in t.stops %}{% assign c = a.at[forloop.index0] %}<div class="bay{% if c == 0 %} bay--0{% endif %}" data-at="{{ forloop.index0 }}">{% if c > 0 %}<b class="bay__s">{{ st.t }}</b>{% for q in (1..c) %}{% assign i = a.items[n] %}{% include se-topic/it.html ref=i %}{% assign n = n | plus: 1 %}{% endfor %}{% else %}<svg class="van" viewBox="0 0 64 30" aria-hidden="true"><rect x="2" y="3" width="58" height="24" rx="8" fill="#fffdf9"/><path d="M17 6h22v18H17z" fill="#dfe8fb"/><path d="M42 6q8 9 0 18M14 7q-5 8 0 16" fill="none" stroke="#1c1a17" stroke-width="4"/><path d="M58 7v4M58 19v4" stroke="#f6c343" stroke-width="3.4"/></svg>{% endif %}</div>{% endfor %}</div></section>
+  {% endfor %}</div>
+</div>

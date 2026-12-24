@@ -1,0 +1,455 @@
+# 主題頁「效能與容量」：/education/software-engineering/performance/，版型 _layouts/se-topic.html。共用欄位說明見 testing.yml 開頭。
+# cases 是全貌圖上半部的十件事。a＝原本，b＝改了以後；n＝100 個人照快慢排，第 95 個等了幾秒。
+# 這些秒數由 assets/js/se-topic-performance.js 的 run() 真的排一次隊算出來，tests/se-topic-performance.test.mjs 會核對兩邊一致，也換三百批人確認結論不是碰巧。
+# trace 是沒有 JavaScript 時顯示的那一個人：who 是第幾個來的，a、b 是時間花在哪幾站，也會核對。
+# to＝要改的在哪一站，是 stops 的第幾個（從 0 數）；最長的常常是門口排隊，要改的卻在別站。say 一句話、cost 代價、how／code 怎麼寫、rt／real 真的發生過或文件怎麼寫、src 出處。
+# map 的 at＝這一組每一站各有幾項，順序是 stops 的順序；加起來要等於 items 的數量。
+id: performance
+name: 效能與容量
+own: true
+h: 加機器以前，｜先找到慢的那一站
+lead: 網站慢，最常聽到的是「加機器」。可是一個人等的那幾秒，有的花在門口排隊，有的在查資料，有的只是圖片太大。選一件會變慢的事，看同樣 100 個人各等多久、卡在哪一站，又該改哪一站。下面 42 種做法，照它管的那一站排好。
+hint: 先找最長的那一段；如果是排隊，再看誰占著窗口
+note: 隊伍是瀏覽器當場排的：100 個人，誰先來、誰比較慢，都是隨機的。每一站幾秒是本站設的，不是量來的；真的系統，每一站都可能要排隊，這裡只排門口。換一批人，數字會變，哪一種比較快幾乎不變。分站和分組是本站整理。
+views:
+- id: map
+  t: 一條路
+- id: lv
+  t: 三個程度
+- id: sit
+  t: 手上的事
+- id: who
+  t: 誰能開始
+stops:
+- {t: 路上, d: 網路要跑多遠}
+- {t: 門口, d: 前面還有幾個人}
+- {t: 程式裡, d: 要算多少東西}
+- {t: 資料庫, d: 要翻幾筆資料}
+- {t: 別人家, d: 要等誰回答}
+- {t: 手機上, d: 看到畫面沒有}
+cases:
+- id: crowd
+  t: 還沒客滿，就慢了
+  d: 同一時間開放
+  to: 1
+  a: {t: 大家同一時間來, n: 6.0}
+  b: {t: 分兩批來, n: 3.3}
+  say: 一分鐘接得住 100 人，平均只來 90 人，門口還是要排。人不會一個接一個整齊地來，窗口空著的那幾秒，又留不到下一分鐘。
+  cost: 有一半的人要晚一點才能報名，得先公告清楚。名額有限的話，也要分成兩份，不然第二批搶不到。
+  how: 分批的公告
+  code: "第一天 10:00  尾數 0 到 4\n第二天 10:00  尾數 5 到 9\n第三天起      不限"
+  rt: 真的這樣做過
+  real: 2023 年普發現金 6,000 元，線上登記的前五天照身分證字號或居留證號的尾數分流，一天開放兩組，第六天起才不分，為的就是紓解流量。
+  src:
+  - t: 數位發展部：普發現金登記，前五天照尾數分流（2023）
+    u: https://moda.gov.tw/press/press-releases/4029
+- id: wrong
+  t: 改錯了地方
+  d: 很努力，卻沒有變快
+  to: 3
+  a: {t: 原本的程式, n: 6.0}
+  b: {t: 程式快了一倍, n: 5.4}
+  say: 跑程式只占 0.1 秒上下。改快一倍，每個人只少 0.05 秒；另外那半秒，是後面的人跟著少排。同樣快一倍，改在查資料，會變成 3.1 秒。
+  cost: 要先花時間量，才能動手。
+  how: 先量，前後各記一次
+  code: "const t = performance.now();\nconst 名單 = await 查名單();\nconsole.log('查名單', performance.now() - t, '毫秒');"
+  rt: 真的發生過
+  real: 2021 年，有玩家受不了《GTA》線上版每次都要等六分鐘，拿工具去量，才看到時間花在兩個地方。其中一個，是把約 63,000 件商品一件一件互相比對，將近 20 億次。改掉那兩處，變成 1 分 50 秒，遊戲公司付了他一萬美元獎金。
+  src:
+  - t: "T0ST：How I cut GTA Online loading times by 70%（2021）"
+    u: https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/
+- id: batch
+  t: 一筆一筆問
+  d: 名單 30 人，查 30 次
+  to: 3
+  a: {t: 查 30 次, n: 6.0}
+  b: {t: 一次查完, n: 2.4}
+  say: 查一次只要 0.02 秒，沒有感覺；查 30 次，就是 0.6 秒。這段時間他還占著窗口，後面的人只好一直等。
+  cost: 一次拿太多也會慢，要分頁。
+  how: 查詢怎麼寫
+  code: "-- 原本：名單上每個人，各查一次\nSELECT * FROM 單位 WHERE 編號 = 3;\n\n-- 改成：一次問完\nSELECT * FROM 單位 WHERE 編號 IN (3, 7, 12);"
+  rt: 文件上怎麼寫
+  real: Rails 是寫網站常用的工具，它的手冊就拿這件事當例子：列出 10 本書和作者，照直覺寫要問資料庫 11 次，改寫以後 2 次。這個毛病有名字，叫 N+1。
+  src:
+  - t: "Rails Guides：Active Record Query Interface"
+    u: https://guides.rubyonrails.org/active_record_querying.html
+- id: later
+  t: 寄完信才說好
+  d: 等別人家半秒
+  to: 4
+  a: {t: 等信寄出去, n: 6.0}
+  b: {t: 先說好，信晚點寄, n: 2.5}
+  say: 寄信只要半秒，可是那半秒占著窗口。移到後面去做，兩個窗口一分鐘就從接 100 人，變成接 171 人。
+  cost: 信會晚一點到；還要有人看，待寄的信有沒有越堆越高。
+  how: 程式怎麼改
+  code: "存進名單();\n放進待寄清單(信);   // 一樣存進資料庫，重開才不會不見\n回答('報名成功，信會寄到你的信箱');\n\n// 另一支程式照自己的速度，一封一封寄"
+  rt: 文件上怎麼寫
+  real: 微軟的架構手冊建議，在前面和後面的系統中間放一條隊伍。前面一下子來很多，先排在隊伍裡，後面照自己的速度做，才不會被壓垮，或讓人等到逾時。
+  src:
+  - t: "Azure：Queue-Based Load Leveling pattern"
+    u: https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling
+- id: img
+  t: 圖片太大
+  d: 手機上一直在轉
+  to: 5
+  a: {t: 放相機的原圖, n: 6.0}
+  b: {t: 縮到剛好, n: 5.3}
+  say: 每個人都快了 0.7 秒，門口的隊伍卻一樣長，因為手機載圖不占窗口。這一招對每個人都有感，但是救不了排隊。
+  cost: 每張圖要多存幾種大小。
+  how: 網頁怎麼寫
+  code: "<img src=\"a-960.webp\"\n srcset=\"a-480.webp 480w, a-960.webp 960w\"\n sizes=\"100vw\" width=\"960\" height=\"640\" alt=\"…\">"
+  rt: 大家的現況
+  real: HTTP Archive 統計 2024 年 10 月的網站首頁：手機上打開，大小的中位數是 2,311 KB。分開看，圖片的中位數最大，900 KB；程式其次，558 KB。
+  src:
+  - t: "HTTP Archive：Web Almanac 2024，Page Weight"
+    u: https://almanac.httparchive.org/en/2024/page-weight
+- id: desk
+  t: 加一個窗口
+  d: 加機器，窗口就變多
+  to: 1
+  a: {t: 兩個窗口, n: 6.0}
+  b: {t: 三個窗口, n: 3.3}
+  say: 有用，一分鐘接得住的人從 100 變成 150。可是一次查完是 2.4 秒、信晚點寄是 2.5 秒，都比它快，也不用每個月多付錢。慢在圖片的，加再多窗口也救不了。
+  cost: 每個月多付錢；後面的資料庫，也要接得住多出來的人。
+  how: 怎麼算
+  code: "一分鐘接得住幾人\n＝ 窗口數 × 60 ÷ 一個人占幾秒\n\n2 × 60 ÷ 1.2 ＝ 100 人\n3 × 60 ÷ 1.2 ＝ 150 人"
+  rt: 加過頭的例子
+  real: Oracle 做過一次示範：同時連到資料庫的線，從 2,048 條減到 96 條，其他都沒改，回應從約 100 毫秒變成約 2 毫秒。窗口開太多，後面反而擠成一團。
+  src:
+  - t: "HikariCP：About Pool Sizing"
+    u: https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing
+- id: report
+  t: 有人在跑大報表
+  d: 兩份，各占 20 秒
+  to: 2
+  a: {t: 跟大家排同一條, n: 11.6}
+  b: {t: 撥一個窗口給報表, n: 6.0}
+  say: 兩個人同時按了「匯出全年報表」，三個窗口剩一個，後面的人突然要等十幾秒。撥一個窗口專門跑報表，再多份報表，也占不到另外兩個。
+  cost: 沒有人跑報表的時候，那個窗口是空的。只有兩個窗口的話，硬撥一個出去，報名會更慢。
+  how: 怎麼分
+  code: "報名、查名額 → 窗口一、窗口二\n匯出、跑報表 → 窗口三\n\n兩邊不能互相借用"
+  rt: 別人怎麼做
+  real: 金流公司 Stripe 把「收款」這種要緊的事分出來，替它保留一部分機器。文章舉的例子是留 20%：其他的事一用超過八成，就先擋下來。
+  src:
+  - t: "Stripe：Scaling your API with rate limiters"
+    u: https://stripe.com/blog/rate-limiters
+- id: slowest
+  t: 五台裡有一台慢
+  d: 全部回來才能顯示
+  to: 4
+  a: {t: 等全部都回來, n: 9.2}
+  b: {t: 太久沒回，問另一台, n: 6.5}
+  say: 每台一百次只慢一次，聽起來很少。可是一頁要問五台、等全部回來，一百個人大約有五個碰到，還連累排在後面的人。
+  cost: 機器會更忙一點；只能用在查資料，不能用在付款。
+  how: 怎麼問
+  code: "問第一台\n0.9 秒還沒回 → 同一題再問另一台\n誰先回就用誰的，另一個取消\n\n0.9 秒怎麼來的：平常第 95% 大約就是這麼久"
+  rt: 別人怎麼做
+  real: Google 的例子：從 100 台機器讀 1,000 筆資料，等 10 毫秒還沒回，就再問一台。最慢的千分之一，從 1,800 毫秒變成 74 毫秒，只多送了 2% 的請求。
+  src:
+  - t: "Dean、Barroso：The Tail at Scale（2013，PDF）"
+    u: https://barroso.org/publications/TheTailAtScale.pdf
+- id: again
+  t: 等不及，又按一次
+  d: 人比平常多三成
+  to: 5
+  a: {t: 每 5 秒沒反應，就再按一次, n: 48.9}
+  b: {t: 只按一次, n: 12.5}
+  say: 每重按一次，隊伍就多一個。越慢越多人按，越多人按就越慢，窗口忙著做的，有不少是同一個人重按的。
+  cost: 畫面要做得會動：看得到前面還有幾個、大概多久，他才不會一直按。
+  how: 畫面怎麼做
+  code: "按下去   → 按鈕先停用，寫「已經收到」\n等待中   → 前面還有 12 位，大約 10 秒\n重新整理 → 還是原來的號碼，不重排"
+  rt: 真的發生過
+  real: 2010 年，Facebook 停了大約兩個半小時。一個設定值被當成錯的，每一台都去資料庫重拿，一秒幾十萬次，資料庫撐不住；拿不到，又再拿一次。最後只好先把整個網站關掉，等資料庫恢復，再慢慢放人進來。
+  src:
+  - t: "Facebook Engineering：More Details on Today's Outage（2010）"
+    u: https://engineering.fb.com/2010/09/23/uncategorized/more-details-on-today-s-outage/
+- id: shed
+  t: 人多到接不住
+  d: 來的比接得住的多
+  to: 1
+  a: {t: 全部收進來, n: 12.5}
+  b: {t: 排太長，先請他等, n: 5.0}
+  say: 全部收進來，就是每個人都很久。前面排滿四個人，就請後面的過一分鐘再來，進來的人才快得起來。
+  cost: 這 100 個人裡，有 18 個第一次進不來，要再等一分鐘。請他們回來的時間要錯開幾秒，不然又是同一波。
+  how: 怎麼回答
+  code: "前面排滿 4 個人，就回答：\nHTTP 503 Service Unavailable\nRetry-After: 60\n\n畫面上寫：現在人很多，請 1 分鐘後再來"
+  rt: 真的試過
+  real: 2000 年，美國明尼蘇達州把約 430 座快速道路匝道的紅綠燈關掉將近八週，做了一次實驗。車子想上去就上去，結果快速道路上的車流量少了 9%，尖峰時段通過的車少了 14%，測試路段的尖峰行車時間多了 22%，尖峰時段的車禍多了 26%。
+  src:
+  - t: 明尼蘇達州交通局：Twin Cities Ramp Meter Evaluation，摘要（2001，PDF）
+    u: https://www.dot.mn.gov/rampmeter/pdf/finalreport/execsumm.pdf
+trace:
+  who: {a: 46, b: 26}
+  a: [0.20, 2.97, 0.15, 0.90, 0.75, 1.00]
+  b: [0.20, 0.32, 0.15, 0.89, 0.74, 1.00]
+map:
+- name: 先量
+  sub: 看時間花在哪一站
+  at: [1, 2, 2, 1, 1, 2]
+  items: ['f:waterfall', 'f:percentile', 'f:queue', '33', '10', 'f:slowlog', '38', 'f:goal', '40']
+- name: 排隊
+  sub: 別讓人擠在一起
+  at: [0, 3, 2, 1, 1, 0]
+  items: ['f:spread', 'f:little', 'f:slack', 'f:balance', 'f:lanes', 'f:pool', 'f:later']
+- name: 少做一點
+  sub: 每一站少花幾秒
+  at: [2, 1, 2, 2, 0, 3]
+  items: ['f:cdn', 'f:trips', 'f:ready', 'f:algo', 'f:pre', 'f:index', 'f:batch', 'f:img', 'f:script', 'f:page']
+- name: 等最慢的
+  sub: 別被一個拖住
+  at: [0, 1, 1, 1, 2, 1]
+  items: ['f:warm', 'f:together', 'f:hot', 't:tail-latency', 'f:hedge', 'f:part']
+- name: 撐不住時
+  sub: 接不住，先想好
+  at: [0, 4, 3, 1, 2, 0]
+  items: ['23', 'f:plan', 'f:limit', 'f:shed', 'f:scale', 'f:degrade', '26', 'f:replica', 'r:breaker', 'c:backoff']
+levels:
+- who: 不寫程式，但要辦活動、管網站，或常被問「為什麼這麼慢」。
+  goal: 先會 13 項：說得出慢在哪一站，也估得出接得住幾個人。
+  read:
+  - k: 動手玩
+    t: 為什麼手搖飲多來兩個人，就突然要等很久？
+    u: play/queue/
+  - k: 動手玩
+    t: 一百個人都準時的機率有多高？
+    u: play/tail/
+  - k: 故事
+    t: HealthCare.gov 上線
+    u: events/hcgov/
+  do: 用手機的行動網路，打開你們最重要的那一頁三次，每次都關掉、再開新的無痕視窗，各按碼表：幾秒看到東西、幾秒可以按。再用電腦照「看網頁一格格載入」，找出最長的那一條。
+  out: 一張紙：現在幾秒、希望幾秒、最久的是在下載，還是在等後面回
+  items: ['f:goal', 'f:percentile', '40', 'f:waterfall', 'f:img', 'f:page', 'f:part', 'f:spread', 'f:later', 'f:ready', 'f:slack', 'f:plan', 'f:shed']
+- who: 會寫程式或開規格，做過越來越慢的網頁或報表。
+  goal: 再會 15 項：找得到最慢的那一個查詢，改得掉，也證明得了。
+  read:
+  - k: 做法
+    t: 可觀測性
+    u: techniques/observability/
+  - k: 文章
+    t: Dapper：Google 的分散式追蹤
+    u: articles/dapper/
+  - k: 人物
+    t: Donald Knuth：先量，再談最佳化
+    u: people/knuth/
+  do: 挑一筆特別慢的請求，和一筆平常的並排，標出每一站花幾秒。只改差最多的那一站，再用同一個方法量一次。
+  out: 一張改前改後的對照，寫著量法、資料量和同時幾個人
+  items: ['f:queue', '38', '33', 'f:slowlog', 'f:index', 'f:batch', 'f:pre', 'f:algo', 'f:together', 'f:trips', 'f:cdn', 'f:script', 'f:limit', 'c:backoff', '23']
+- who: 系統有很多台機器，或有「大家同一天一起來」的日子。
+  goal: 最後 14 項，講最慢的那一群從哪裡來，和撐不住的時候先放掉什麼。
+  read:
+  - k: 文章
+    t: The Tail at Scale
+    u: articles/tail/
+  - k: 書
+    t: Release It!
+    u: books/release-it/
+  - k: 書
+    t: Site Reliability Engineering
+    u: books/sre/
+  do: 照去年最忙的那一分鐘，再多加一半的人，在測試環境跑一次。先把寄信、簡訊、付款換成假的，機器和資料量要和正式的一樣。中途關掉一台，看其他幾台接不接得住。
+  out: 一張容量表：一台接得住幾個、壞一台剩多少、超過幾個人就先請他等
+  items: ['f:little', 'f:lanes', 'f:pool', 'f:balance', 't:tail-latency', 'f:hedge', 'f:warm', 'f:hot', 'f:degrade', 'f:scale', 'f:replica', 'r:breaker', '10', '26']
+jobs:
+- group: 有人說很慢
+  list:
+  - t: 客戶說很慢，我這裡卻很快
+    why: 你用的是公司電腦和辦公室的網路，他用的是手機。先問三件事：哪一頁、幾點、用什麼打開，再照他的樣子開一次。
+    items: ['f:waterfall', '40', 'f:percentile']
+    add:
+    - w: 那一頁有很多圖片
+      i: ['f:img']
+    - w: 離你們很遠的地方特別慢
+      i: ['f:cdn', 'f:trips']
+    - w: 畫面出來了，按了卻沒有反應
+      i: ['f:script']
+    stop: 照他的樣子重做得出來，也指得出最長的那一站；改完，請他再開一次。
+  - t: 平常都好，只有忙的時候慢
+    why: 人少不慢、人多才慢，多半是在門口排隊。先把排了多久量出來，再看是人變多了，還是每個人占得更久。
+    items: ['f:queue', 'f:slack', 'f:little']
+    add:
+    - w: 窗口裡有可以晚點做的事
+      i: ['f:later']
+    - w: 每天固定時間就慢
+      i: ['f:spread']
+    - w: 剛開的機器特別慢
+      i: ['f:warm']
+    stop: 最忙的那五分鐘，第 95% 的人也在講好的秒數以內。
+  - t: 資料越多，同一頁越慢
+    why: 來的人沒有變多，那就是每個人要做的事變多了。拿資料少的和資料多的各開一次，看哪一站變長。
+    items: ['f:batch', 'f:index', 'f:page']
+    add:
+    - w: 查詢都改了，還是慢
+      i: ['f:algo']
+    stop: 放十倍的資料再開一次，時間差不多。
+  - t: 月底有人跑報表，全公司都變慢
+    why: 報表本來就要跑很久，問題是它和大家排同一條。先分開，再想怎麼讓它自己快一點。
+    items: ['f:lanes', 'f:pre', 'f:replica']
+    add:
+    - w: 很多人看的是同一份
+      i: ['f:ready']
+    stop: 跑報表的同時，其他人的速度沒有變。
+  - t: 改完了，怎麼證明真的變快
+    why: 自己開三次覺得變快，不算數。同樣的機器、同樣的資料、同樣多的人，改前改後各量很多次，看最慢的那一群。
+    items: ['10', 'f:percentile', '40']
+    add:
+    - w: 怕撐不久，跑幾天又變慢
+      i: ['26']
+    stop: 一張對照：改前、改後，中間的和第 95% 的各幾秒，還有是怎麼量的。
+- group: 還沒發生
+  list:
+  - t: 下個月開放報名，怕擠爆
+    why: 先算，再測，最後想好接不住怎麼辦。三件都要在開放以前做完，當天能做的很少。灌人進去測以前，先把寄信、簡訊、付款換成假的，不然會真的寄出去、真的扣款。
+    items: ['f:plan', '23', 'f:shed']
+    add:
+    - w: 開放時間可以自己訂
+      i: ['f:spread']
+    - w: 會有人寫程式來搶
+      i: ['f:limit']
+    stop: 照上次最忙的那一分鐘再多一半，在測試環境跑過了；超過的人，看得到等候頁。
+  - t: 老闆問：要不要加機器
+    why: 加機器救得了門口排隊，救不了圖片太大，也救不了別人家的系統慢。就算真的在排隊，也先看誰占著窗口：把那一段縮短，隊伍一樣會變短。
+    items: ['f:percentile', 'f:queue', '38']
+    add:
+    - w: 最長的是資料庫
+      i: ['f:slowlog', 'f:pool']
+    - w: 真的是窗口不夠
+      i: ['f:slack', 'f:scale', 'f:balance']
+    stop: 一張紙：最長的是哪一站、加了以後估計變成幾秒、一個月多花多少錢。
+  - t: 要訂一個「夠快」的標準
+    why: 標準要寫成人等幾秒，不是機器用了幾成。先挑最重要的三個動作，其他的之後再說。
+    items: ['f:goal', 'f:percentile', '40']
+    add:
+    - w: 要寫進驗收條件
+      i: ['23']
+    stop: 三個動作各有一句話：最忙的時候，幾成的人在幾秒內做完；旁邊寫著現在是幾秒。
+  - t: 一個畫面要問五個系統
+    why: 每多問一個，就多一個會慢的。先分三種：可以一起問的、可以晚點出現的、根本不用等的。
+    items: ['f:together', 'f:part', 't:tail-latency']
+    add:
+    - w: 有一個常常沒回
+      i: ['r:breaker']
+    - w: 同一份資料有好幾台
+      i: ['f:hedge']
+    stop: 在測試環境假裝其中一個系統沒回應，畫面還是出得來，只少那一塊。
+- group: 正在出事
+  pre: 先問剛剛改了什麼；是它，就先退回去。不是，再往下看。
+  list:
+  - t: 現在就很慢，人還一直進來
+    why: 先讓隊伍變短，再找原因。加得了機器就加；加不了，就關掉不重要的，請後面的人等。什麼都沒準備的話，先換成一張只有文字的公告，寫清楚幾點再來。
+    items: ['f:degrade', 'f:shed', 'c:backoff']
+    add:
+    - w: 只有一兩個人在狂刷
+      i: ['f:limit']
+    - w: 大家都在看同一筆
+      i: ['f:hot']
+    stop: 進來的人恢復平常的速度，外面的人看得到還要等多久。今天的數字都留下來，明天再查原因。
+  - t: 整個倒了，重開又馬上倒
+    why: 門外的人都在等，一開就全部湧進來；偏偏剛開起來的機器最慢，常用的資料也還沒準備好。先把門關著，等機器熱好了，再一批一批放人。
+    items: ['f:warm', 'f:shed', 'f:spread']
+    add:
+    - w: 拿不到的人一直重試
+      i: ['c:backoff']
+    stop: 先只放一小部分的人，穩住了再多放一點；全部放完，寫下每一步花了多久。
+- group: 交給 AI 做
+  list:
+  - t: 請 AI 把程式改快
+    why: 只說「改快一點」，它會挑它看得到的地方改。先量好，把最長的那一站和數字交給它，改完用同一個方法再量。
+    items: ['33', 'f:algo', '10']
+    add:
+    - w: 慢在查資料
+      i: ['f:slowlog', 'f:index']
+    stop: 同一個量法，第 95% 真的變小；原本的測試，也都還會過。
+  - t: AI 功能要等很久，以為當掉了
+    why: AI 的回答本來就慢，一時快不了。先讓人看得到它在做，再想哪些可以先做好、哪些可以晚點給。
+    items: ['f:part', 'f:later', 'f:ready']
+    add:
+    - w: 它要同時叫好幾個工具
+      i: ['f:together', 't:tail-latency']
+    stop: 按下去，一秒內就有反應；會超過十秒的，看得到做到哪裡。
+end: 把這一次慢在哪一站、改了什麼、變成幾秒，寫成一張紙。下次有人說「網站好慢」，從這張紙開始。
+stories_note: 真的發生過的事，和它最能說明的那一項。按鈕上的，是可以接著看的那一項。
+stories:
+- key: event-hcgov
+  'on':
+  - item: '38'
+    text: 剛上線那幾週，打開一頁平均要等八秒左右，站方自己說監看的工具不夠，看不出問題在哪。補上監看，修了幾百個錯，也加了機器，兩個月後降到一秒以內。
+  src:
+  - t: "CMS：HealthCare.gov Progress and Performance Report（2013）"
+    u: https://cms.gov/newsroom/press-releases/healthcaregov-progress-and-performance-report
+  - t: "CMS：Better HealthCare.gov（2013）"
+    u: https://cms.gov/newsroom/fact-sheets/better-healthcaregov-and-improved-enrollment-experience
+- key: event-awsoct
+  'on':
+  - item: f:shed
+    text: 網址修好以後還沒完。管主機的系統積了太多工作，還沒做完就逾時，逾時又排回隊伍，一直沒有進展。工程師先限制進來的量，再挑一部分重開，才清得掉。
+  src:
+  - t: "AWS：DynamoDB 服務中斷說明（2025 年 10 月）"
+    u: https://aws.amazon.com/message/101925/
+- key: event-apollo
+  'on':
+  - item: f:degrade
+    text: 登月小艇的電腦忙不過來，跳出警報、重新啟動，只接著做重要的工作，其他先丟掉。哪些可以丟，寫程式的時候就排好了。
+- key: event-s3
+  'on':
+  - item: f:warm
+    text: 不小心關掉一大片機器，要整個重開。其中有些系統好幾年沒有全部重開過，花的時間比預期久。沒練過的重開，常常比想的慢。
+- key: event-fb21
+  'on':
+  - item: f:spread
+    text: 網路修好了，卻不敢一次全開：人一起湧回來，可能又壓垮一次，連機房的用電都有危險。他們照平常演練的做法，慢慢把人放回來。
+  src:
+  - t: "Meta：More details about the October 4 outage（2021）"
+    u: https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/
+- key: person-dean
+  y: '2013'
+  'on':
+  - item: t:tail-latency
+    text: 他和 Barroso 算給大家看：每台機器一百次只慢一次，一頁要問一百台，就有大約 63% 的人碰到慢的。
+- key: person-knuth
+  y: '1974'
+  'on':
+  - item: '33'
+    text: 1974 年他寫，97% 的時候，都該忘掉那些小小的效率；關鍵的 3% 不能放過，但是要先用工具找出來，因為憑直覺猜的人常常猜錯。
+  src:
+  - t: "Knuth：Structured Programming with go to Statements（1974，PDF）"
+    u: https://pic.plover.com/knuth-GOTO.pdf
+- key: person-pike
+  y: '1989'
+  'on':
+  - item: f:algo
+    text: 他寫過五條規則。第三條說，花俏的做法在資料少的時候反而慢，而資料通常不多。先量過，確定資料真的很多，再換。
+  src:
+  - t: "Rob Pike：Notes on Programming in C"
+    u: http://www.lysator.liu.se/c/pikestyle.html
+- key: person-wirth
+  y: '1995'
+  'on':
+  - item: f:scale
+    text: 1995 年他引用同事 Martin Reiser 的話：軟體變慢的速度，比硬體變快的速度還快。只靠換更快的機器，追不上越寫越肥的程式。
+- key: person-hopper
+  y: 1960 年代末起
+  'on':
+  - item: f:cdn
+    text: 她演講時會發給大家一截電線，長 11.8 吋，大約 30 公分：十億分之一秒裡，電最多只能跑這麼遠。放得越遠就越久，誰也改不了。
+  src:
+  - t: "Open Culture：Grace Hopper Shows Us How to Visualize a Nanosecond（1983 年的演講）"
+    u: https://openculture.com/2019/05/pioneering-computer-scientist-grace-hopper-shows-us-how-to-visualize-a-nanosecond-1983.html
+- key: person-gray
+  y: 1986、1997
+  'on':
+  - item: f:ready
+    text: 哪些資料值得先放著？他替當時的機器算過一筆帳：大約每五分鐘就會再用到一次的，放在記憶體裡比較划算。十年後重算，還是差不多。
+  src:
+  - t: "Gray、Graefe：The Five-Minute Rule Ten Years Later（1997，PDF）"
+    u: http://jimgray.azurewebsites.net/5_min_rule_sigmod.pdf
+- key: person-codd
+  'on':
+  - item: f:index
+    text: 1970 年的論文裡就寫了：索引讓查詢變快，也讓新增和刪除變慢。加一份、拿掉一份，程式都不該因此重寫。
+  src:
+  - t: "Codd：A Relational Model of Data for Large Shared Data Banks（1970，PDF）"
+    u: https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf
+books:
+- book-sre
+- book-release-it
+- book-programming-pearls

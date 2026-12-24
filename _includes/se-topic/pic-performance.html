@@ -1,0 +1,8 @@
+{%- comment -%} 效能與容量的縮圖：六塊路牌、五線道，一格是一項，見 pic.html {%- endcomment -%}
+<svg class="pic" viewBox="0 0 316 138" aria-hidden="true">
+{%- assign vc = '#cfddf9,#fdf0c9,#f9dc88,#eeb427,#5f86e0' | split: ',' -%}{%- assign ly = '23.5,41,65.5,90,107.5' | split: ',' -%}
+{%- if lit -%}<path d="M1 20h314M1 136h314" stroke="var(--ln)" stroke-width="2.4"/>{%- else -%}<path d="M0 18h316v120H0z" fill="#2b2e35"/><path d="M0 19.500h316" stroke="#f6c343" stroke-width="3"/><path d="M0 136.500h316" stroke="#fffdf9" stroke-width="3"/>{%- endif -%}
+{%- for a in (0..5) -%}<rect x="{{ a | times: 51 | plus: 8 }}" y="1" width="44" height="13" rx="2.500" fill="{% if lit %}var(--ln){% else %}#0d6b4b{% endif %}"/>{%- endfor -%}
+{%- for a in t.map -%}{%- assign s = forloop.index0 -%}{%- assign n = 0 -%}{%- unless forloop.first -%}<path d="M0 {{ ly[s] | minus: 2.5 }}h316" stroke="{% if lit %}var(--ln){% else %}#fffdf9{% endif %}" stroke-width="1.4" stroke-dasharray="9 7"{% if lit %} opacity=".6"{% endif %}/>{%- endunless -%}
+{%- for c in a.at -%}{%- assign rx = forloop.index0 | times: 51 | plus: 8 -%}{%- if c > 0 -%}{%- for q in (1..c) -%}{%- assign i = a.items[n] -%}<rect x="{{ rx }}" y="{{ q | minus: 1 | times: 7 | plus: ly[s] }}" width="44" height="5.200" rx="2.400" fill="{% if lit %}{% if lit contains i %}var(--hl){% else %}var(--dim){% endif %}{% else %}{{ vc[s] }}{% endif %}"/>{%- assign n = n | plus: 1 -%}{%- endfor -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+</svg>
