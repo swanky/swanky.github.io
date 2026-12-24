@@ -77,6 +77,7 @@ test('做法的每一步都說得出用到哪個道理，每個道理都有步�
     const { frame, steps } = x.way; assert.equal(frame.length, 4); assert.ok(steps.length >= 3 && steps.length <= 4);
     for (const s of [...frame, ...steps]) assert.ok(s.by.length && s.by.every((n) => n >= 1 && n <= 3), `${x.id}「${s.t}」沒有寫是哪個道理`);
     assert.deepEqual([...new Set(steps.flatMap((s) => s.by))].sort(), [1, 2, 3], `${x.id} 有道理沒有用在步驟裡`);
+    if (/\d{4} 年/.test(x.way.from)) assert.ok(x.way.src?.length, `${x.id} 的做法寫了哪一年，要附出處`);
     assert.deepEqual(x.quiz.map((q) => q.by), [1, 2, 3], `${x.id} 的三題要各考一個道理`);
     for (const q of x.quiz) { assert.equal(new Set(q.o).size, 3); assert.ok(q.o[q.a] && q.w.length >= 25, `${x.id}「${q.q}」要有正確答案和理由`); }
   }
@@ -107,7 +108,7 @@ test('道理裡寫出來的數字，重算一次都一樣', () => {
   assert.match(th['q7a.html'], /自己就少了 60 通[\s\S]*一共少了 120 通[\s\S]*功勞是 60 通/); assert.equal((300 - 180) - (300 - 240), 60); assert.equal((300 - 180) / 300, 0.4, '課一開始說的「少了四成」'); for (const [n, y] of [[300, 50], [240, 86], [180, 122]]) assert.equal(230 - 0.6 * n, y);
   const luck = (a, b) => { const n = a + b; let p = 0.5 ** n * 1, s = 0; for (let k = 0; k <= n; k += 1) { if (k >= a) s += p; p *= (n - k) / (k + 1); } return 2 * s; }; assert.ok(luck(24, 18) > 0.4 && luck(24, 18) < 0.5 && luck(240, 180) < 0.01, `碰巧的機會：${luck(24, 18)}、${luck(240, 180)}`); assert.ok(text('q7', 0).includes('四成多') && text('q7', 0).includes('不到百分之一'));
   assert.ok(c_.q7.quiz[0].w.includes('60 − 40 ＝ 20') && c_.q7.quiz[0].o[c_.q7.quiz[0].a] === '20 個');
-  assert.match(th['q7b.html'], /開放 30 個名額[\s\S]*if i > 21[\s\S]*空位 9 個<\/b>來了 21 個人[\s\S]*只開放 21 個名額/); assert.equal(30 - 21, c.impact.gap);
+  assert.match(th['q7b.html'], /開放 30 個名額[\s\S]*if i > 21[\s\S]*空位 9 個<\/b>來了 21 個人[\s\S]*只開放 10 個名額[\s\S]*if i > 10[\s\S]*elsif i > 7[\s\S]*空位 3 個，達標！<\/b>只來了 7 個人/); assert.equal(30 - 21, c.impact.gap); assert.equal(c.impact.gap / 30, 3 / 10, '兩邊一樣有三成沒來'); assert.ok(3 <= c.impact.target && 7 < 21); assert.ok(text('q7', 1).includes('從 30 個砍成 10 個：一樣有三成的人沒來，空位剩 3 個，達標了；來的人卻從 21 個掉到 7 個'));
   assert.deepEqual([calc.harm(10, 60, 30), calc.harm(10, 3, 2), calc.harm(10, 5, 10)], [900, 50, 150]); assert.match(th['q7c.html'], /<b>900<\/b>[\s\S]*<b>50<\/b>/); assert.deepEqual([calc.harm(10, 5, 2), calc.harm(10, 2, 10), calc.harm(8, 5, 10)], [70, 120, 120]); assert.ok(c_.q7.quiz[2].w.includes('10 ×（5 ＋ 10）＝ 150') && c_.q7.quiz[2].w.includes('剩 70 封；發現得快、寄慢一點，都還有 120 封') && c_.q7.quiz[2].o[c_.q7.quiz[2].a].startsWith('停下來'));
   for (const [v, y] of [[81, 46], [54, 154], [42, 202], [75, 70], [68, 98], [56, 146]]) { assert.equal(250 - (v - 30) * 4, y); assert.ok(th['q8c.html'].includes(`>${v}%</text>`) && new RegExp(`cy="${y}"`).test(th['q8c.html']), `第 8 課的圖，${v}% 畫錯高度`); }
   assert.ok(text('q8', 2).includes('寫過的記得 56%，重讀的剩 42%')); assert.match(th['q8c.html'], new RegExp(`多記得 ${56 - 42} 個百分點`));
@@ -122,16 +123,16 @@ test('八課各有一頁，題目、課號和總覽對得上', () => {
     assert.ok(fm(s, 'description').length <= 80 && fm(s, 'seo_title').length <= 40); assert.match(s, new RegExp(`name: 第 ${i + 1} 課, url: ${URL_}${x.slug}/`));
     assert.ok(read('llms.txt').includes(`[第 ${i + 1} 課：${fm(s, 'title')}](https://swanky.github.io${URL_}${x.slug}/): ${fm(s, 'description')}`), `llms.txt 少了第 ${i + 1} 課，或說明不一樣`);
     const q = qs[i].replace(/ {2}tpl: \|\n(?: {4}.*\n|\n)+/g, ''), min = (han(JSON.stringify(x)) + han(q) + han(inc[`${x.id}.html`])) / 400;
-    assert.ok(min > 4 && min < 8, `${x.slug} 光讀字要 ${min.toFixed(1)} 分鐘，加上動手和小測驗，總覽寫一課大約 10 分鐘`);
+    assert.ok(min > 4 && min < 8, `${x.slug} 光讀字要 ${min.toFixed(1)} 分鐘，加上動手和小測驗，總覽寫一課大約 10 到 15 分鐘`);
   });
-  assert.match(page, /一課大約 10 分鐘/);
+  assert.match(page, /一課大約 10 到 15 分鐘/);
 });
 
 test('站內連結都有對應的頁面和項目', () => {
   const items = read('_data/se_topics/items.yml');
   const extra = JSON.parse(read('_data/se_library/index.json'));
   const urls = new Set(Object.values(extra).flat().map((r) => r.u));
-  const src = [...les.sup.src, ...les.pr.rows.flatMap((r) => r.src), ...les.lessons.flatMap((x) => x.cs.flatMap((c) => c.src))];
+  const src = [...les.sup.src, ...les.pr.rows.flatMap((r) => r.src), ...les.lessons.flatMap((x) => [...x.cs.flatMap((c) => c.src), ...(x.way.src ?? [])])];
   for (const s of src) assert.ok(s.t && (/^https:\/\//.test(s.u) || !s.u.includes(':')), `出處「${s.t}」的網址不對`);
   const links = [...all(yml, /\bu: '?([a-z][a-z-]+\/[^\s'},]*)/g), ...all(yml, /\bu: '?(\/[^\s'},]*)/g), ...src.map((s) => s.u).filter((u) => !u.startsWith('https:'))];
   assert.ok(links.length >= 30, `只抓到 ${links.length} 條連結`);
@@ -198,7 +199,7 @@ test('第 4 題：八種組合剛好寫滿，三格在半夜發簡訊', () => {
   const say = Object.fromEntries(cells.map((x) => [x.c, x.say ?? x.fix]));
   assert.ok(Object.values(say).every(Boolean), '八格都要有答案');
   for (const [k, v] of Object.entries(say)) {
-    if (k[2] === 'n') assert.match(v, /早上八點/, `${k} 在晚上，要等到早上八點`); else assert.match(v, /^十分鐘內/, `${k} 在白天，要寫上期限（道理③）`);
+    assert.match(v, k[2] === 'n' ? /^等到早上八點，十分鐘內/ : /^十分鐘內/, `${k} 要寫上期限（道理③），晚上的等到早上八點`);
     if (k[0] === 'n') { assert.match(v, /打電話/, `${k} 不到一天，要打電話`); assert.doesNotMatch(v, /簡訊|24 小時/); }
     else assert.match(v, /24 小時/, `${k} 超過一天，留 24 小時`);
     if (k[0] === 'n') assert.match(v, /沒接到就問下一位/, `${k} 不到一天，等不了回覆`);
@@ -213,6 +214,16 @@ test('第 4 題：八種組合剛好寫滿，三格在半夜發簡訊', () => {
   assert.deepEqual(all(inc['q4.html'], /data-fill="(\w+)" aria-pressed/g), ['none', 'ai', 'us']);
   assert.equal(cells.filter((x) => x.c[2] === 'n').length, 4);
   assert.match(c.proof.items.find((x) => x.id === 'cells').say, /八格裡有四格在晚上/);
+});
+
+test('題目裡寫的時間，算回去要落在它說的那一格；練接手要等四場看完', () => {
+  const left = +c.talk.q.match(/只剩 (\d+) 小時/)[1], at = (((10 - left) % 24) + 24) % 24; // 活動早上十點開場
+  assert.equal(at, 14); assert.match(c.talk.q, /前一天下午兩點/);
+  assert.ok(left < 24 && at >= 8 && at < 22, '不到一天、白天，才是打電話的那一格；晚上要等到早上八點');
+  assert.ok(c.talk.rows.some((r) => r.t.includes(`${left} 小時等不了 24 小時`)));
+  assert.match(c.rules.examples[0].t, /前一天下午三點/, '離開場 19 小時：不到一天、白天');
+  assert.match(c.drill, /四場看完、下了結論，之後每四場留一場/); assert.ok(c.launch.some((x) => x.v.includes('辦完四場再下結論')));
+  assert.ok(c.story.cards.find((x) => x.p === 2).t.includes('額滿就排進候補') && part('brief').includes('（額滿就排進候補）'), '通知候補第一位以前，要先有人排進候補');
 });
 
 test('第 5 題：三種管法的次數，和加了保險以後', () => {
