@@ -3,9 +3,9 @@ layout: default
 title: 超級智慧時代的軟體工程
 redirect_from:
   - /education/after-ai/
-aliases: [程式交給 AI 之後, 程式交給AI之後, 超級智慧, 超級智慧時代, 超級智慧軟體工程, AI 時代的軟體工程, AI 寫程式之後, 放不放行, 放手清單, 影響地圖, 事件風暴, 使用者故事地圖, 決策表, 交給 AI 的一張紙, 工程師會不會被取代]
-seo_title: 超級智慧時代的軟體工程：八個還是要由人決定的問題
-description: 程式交給 AI 之後，軟體工程還剩下什麼？同一個案子走完八個問題，每題都有填好的範例、可複製的空白範本，最後練八份「放不放行」。
+aliases: [程式交給 AI 之後, 程式交給AI之後, 超級智慧, 超級智慧時代, 超級智慧軟體工程, AI 時代的軟體工程, AI 寫程式之後, 放不放行, 瓶頸會搬家, Amdahl 定律, 委託代理問題, 工程師會不會被取代]
+seo_title: 超級智慧時代的軟體工程：八課，學 AI 會寫程式以後還要由人決定的事
+description: 程式交給 AI 之後，軟體工程還剩下什麼？八課各回答一個問題：先懂三個道理，再學一種做法，拿同一個案子走一次，附小測驗和空白範本。
 keywords: 超級智慧,AI 時代的軟體工程,影響地圖,事件風暴,使用者故事地圖,決策表,放手清單,驗證,史旺基
 permalink: /education/software-engineering/superintelligence/
 og_image: /assets/img/after-ai/og.jpg
@@ -22,13 +22,15 @@ breadcrumbs:
 ---
 {%- comment -%}
 超級智慧時代的軟體工程（副標題：程式交給 AI 之後），放在軟體工程學習分享底下。文字在 _data/after_ai/page.yml，示範案子的人物和數字在 _data/after_ai/case.json。
-八題各自的互動圖在 _includes/after-ai/q1.html 到 q8.html，算法在 assets/js/after-ai.js，tests/after-ai.test.mjs 會核對頁面上的數字。
-共用樣式借用軟體工程主題頁的 se-topic.css。沒有 JavaScript 時，圖停在填好的樣子，其他內容全部攤開。
+這一頁是總覽：全貌圖、超級智慧是什麼、為什麼是這八個問題、課表、八份放不放行。八課各有一頁（_layouts/si-lesson.html），道理、做法和小測驗在 _data/after_ai/lessons.json。
+互動的算法在 assets/js/after-ai.js，tests/after-ai.test.mjs 會核對頁面上的數字。共用樣式借用軟體工程主題頁的 se-topic.css。沒有 JavaScript 時，圖停在填好的樣子，其他內容全部攤開。
 {%- endcomment -%}
 {%- assign pg = site.data.after_ai.page -%}
 {%- assign cs = site.data.after_ai.case -%}
+{%- assign ls = site.data.after_ai.lessons -%}
 {%- assign base = '/education/software-engineering/' -%}
-{%- assign ver = '20261224-7' -%}
+{%- assign home = '/education/software-engineering/superintelligence/' -%}
+{%- assign ver = '20261224-8' -%}
 {%- assign tints = '#fdf0c9,#f9dc88,#f3c850,#eeb427,#dfe8fb,#c6d6f9,#a9c1f5,#8aabf0' | split: ',' -%}
 {% include breadcrumbs-jsonld.html %}
 <script type="application/ld+json">
@@ -42,25 +44,27 @@ breadcrumbs:
   "isAccessibleForFree": true,
   "dateModified": "{{ page.updated }}",
   "image": "{{ page.og_image | absolute_url }}",
-  "author": {"@type": "Person", "name": "史旺基", "url": "{{ '/' | absolute_url }}"}
+  "author": {"@type": "Person", "name": "史旺基", "url": "{{ '/' | absolute_url }}"},
+  "hasPart": [{% for x in ls.lessons %}{% assign q = pg.qs[forloop.index0] %}{"@type": "LearningResource", "position": {{ forloop.index }}, "name": {{ q.h | remove: '｜' | jsonify }}, "url": "{{ home | append: x.slug | append: '/' | absolute_url }}"}{% unless forloop.last %}, {% endunless %}{% endfor %}]
 }
 </script>
 <link rel="stylesheet" href="{{ '/assets/css/se-topic.css' | relative_url }}?v={{ ver }}">
 <link rel="stylesheet" href="{{ '/assets/css/after-ai.css' | relative_url }}?v={{ ver }}">
+<link rel="stylesheet" href="{{ '/assets/css/si-lesson.css' | relative_url }}?v={{ ver }}">
 <main id="main" class="tpc aa">
 <script>document.documentElement.classList.add('tpjs')</script>
 
 <div class="top"><div class="wide top__g">
   <nav class="crumb" aria-label="所在位置"><a href="{{ '/education/' | relative_url }}">教育訓練</a><span aria-hidden="true">›</span><a href="{{ base | relative_url }}">軟體工程學習分享</a></nav>
-  <nav class="jump" aria-label="這一頁的四段"><a href="#map">先看全貌</a><a href="#q1">走完八題</a><a href="#try">練放不放行</a><a href="#legacy">換一個案子</a></nav>
+  <nav class="jump" aria-label="這一頁的四段"><a href="#map">先看全貌</a><a href="#why">為什麼是這八個</a><a href="#lessons">八課</a><a href="#try">練放不放行</a></nav>
 </div></div>
 
-<div class="wide intro"><h1><span class="kt">超級智慧時代的</span><span class="kt">軟體工程</span><small>程式交給 AI 之後</small></h1><p class="intro__l">AI 寫程式越來越快，有一天也許比所有人都會寫。到那時候，還有八個問題要由人來決定。這一頁用同一個案子從第 1 題走到第 8 題，每題都有填好的範例和空白範本，明天開會就能用。不寫程式也讀得懂，照順序讀完大約 17 分鐘。</p></div>
+<div class="wide intro"><h1><span class="kt">超級智慧時代的</span><span class="kt">軟體工程</span><small>程式交給 AI 之後</small></h1><p class="intro__l">AI 寫程式越來越快，有一天也許比所有人都會寫。到那時候，還有八個問題要由人來決定。這裡有八課，一課回答一個：先懂三個道理，再學一種做法，拿同一個案子走一次，最後考考自己。不寫程式也讀得懂，一課大約 5 分鐘。</p></div>
 
 <div id="map">
 <section class="mode" aria-labelledby="mdh"><div class="wide mode__g">
   <div class="mode__c"><h2 id="mdh">改一個活動頁要 20 天。寫程式這一段，換成：</h2><div class="seg" role="group" aria-labelledby="mdh">{% for m in cs.modes %}<button type="button" data-mode="{{ m.id }}" aria-pressed="{% if m.id == 'ai' %}true{% else %}false{% endif %}">{{ m.t }}</button>{% endfor %}</div></div>
-  <div class="mode__b"><div class="day" id="day" aria-hidden="true"><i style="--d:9"><b>9 天</b>前四題</i><i class="code" style="--d:.3"></i><i class="b" style="--d:8"><b>8 天</b>後四題</i></div><p class="say2" id="mdS" aria-live="polite">{{ cs.modes[1].say }}</p></div>
+  <div class="mode__b"><div class="day" id="day" aria-hidden="true"><i style="--d:9"><b>9 天</b>寫程式之前</i><i class="code" style="--d:.3"></i><i class="b" style="--d:8"><b>8 天</b>寫完以後</i></div><p class="say2" id="mdS" aria-live="polite">{{ cs.modes[1].say }}</p></div>
 </div></section>
 
 <section id="mp" class="mp" data-m="ai" aria-label="全貌圖">
@@ -68,13 +72,30 @@ breadcrumbs:
 </section>
 </div>
 
-<section class="who" aria-labelledby="whh"><div class="wide"><h2 id="whh">你是哪一種？從這裡開始</h2><ul>{% for p in pg.paths %}{% assign g0 = p.go | first %}<li><h3>{{ p.t }}</h3><p>{{ p.d }}</p><p class="who__o"><b>帶走</b>{{ p.out }}</p><p class="who__g">{% if g0 == 'try' %}<a class="wd" href="#try">先做八份練習</a>{% else %}{% for g in p.go %}{% assign gn = g | remove: 'q' %}<a href="#{{ g }}" aria-label="第 {{ gn }} 題">{{ gn }}</a>{% endfor %}{% endif %}</p></li>{% endfor %}</ul></div></section>
+<section class="sup" aria-labelledby="suph"><div class="wide sup__g">
+  <div><h2 id="suph">{{ ls.sup.h }}</h2>{% for p in ls.sup.p %}<p>{{ p }}</p>{% endfor %}</div>
+  <figure><blockquote>{{ ls.sup.q }}</blockquote><figcaption>{{ ls.sup.by }}</figcaption><ul>{% for x in ls.sup.src %}{% include after-ai/link.html x=x %}{% endfor %}</ul></figure>
+</div></section>
 
-<div class="qs" id="qs">
-<nav class="qn" aria-label="八題"><div class="wide">{% for q in pg.qs %}{% if forloop.index == 5 %}<a class="qn__a" href="#brief">{% include se-topic/ic.html n="bot" %}<span>交給 AI</span></a>{% endif %}<a href="#{{ q.id }}" style="--c:{{ tints[forloop.index0] }}"><b>{{ forloop.index }}</b><span>{{ q.s }}</span></a>{% endfor %}</div></nav>
-{% for q in pg.qs %}{% assign qi = forloop.index0 %}{% if qi == 4 %}{% include after-ai/brief.html %}{% endif %}
-{% include after-ai/q.html %}{% endfor %}
-</div>
+<section class="pr" id="why" aria-labelledby="prh"><div class="wide">
+  <h2 id="prh">{% include education/kt.html t=ls.pr.h %}</h2>
+  <div class="pr__g">{% for r in ls.pr.rows %}{% assign th = 'after-ai/th/' | append: r.id | append: '.html' %}<article>
+    <p class="cpt__k"><i aria-hidden="true">{{ forloop.index }}</i><span lang="en">{{ r.en }}</span></p><h3>{{ r.t }}</h3><p class="cpt__d">{{ r.def }}</p>
+    <figure class="th">
+{% include {{ th }} %}
+    </figure>
+    <div class="pr__t">{% for p in r.why %}<p>{{ p }}</p>{% endfor %}<p class="pr__s">{{ r.so }}</p></div>
+    <details><summary>什麼時候不適用、出處</summary><p>{{ r.limit }}</p><ul>{% for x in r.src %}{% include after-ai/link.html x=x %}{% endfor %}</ul></details>
+  </article>{% endfor %}</div>
+</div></section>
+
+<section class="crs" id="lessons" aria-labelledby="crsh"><div class="wide">
+  <h2 id="crsh"><span class="kt">八課，照順序讀，</span><span class="kt">或挑一課讀</span></h2><p class="crs__p">{{ ls.case }}</p>
+  <p class="crs__h" aria-hidden="true"><span>問題</span><span>三個道理</span><span>學會的做法</span></p>
+  <ol>{% for x in ls.lessons %}{% assign k = forloop.index0 %}{% assign q = pg.qs[k] %}{% if k == 4 %}<li class="crs__b"><a href="{{ home | append: 'rules/#brief' | relative_url }}">{% include se-topic/ic.html n="bot" %}<b>前四課的答案，寫成交給 AI 的一張紙</b><span>六行，有填好的，也有空白的</span>{% include se-topic/ic.html n="arrow-right" %}</a></li>{% endif %}<li id="{{ q.id }}" style="--c:{{ tints[k] }}"><a href="{{ home | append: x.slug | append: '/' | relative_url }}"><i aria-hidden="true">{{ forloop.index }}</i><span class="crs__q"><b><span class="sr">第 {{ forloop.index }} 課：</span>{% include education/kt.html t=q.h %}</b></span><span class="crs__c"><small class="sr">三個道理：</small>{% for c in x.cs %}<span>{{ c.s }}</span>{% endfor %}</span><span class="crs__w"><small>學會的做法：</small>{{ x.way.t }}</span>{% include se-topic/ic.html n="arrow-right" %}</a></li>{% endfor %}</ol>
+</div></section>
+
+<section class="who" aria-labelledby="whh"><div class="wide"><h2 id="whh">你是哪一種？從這裡開始</h2><ul>{% for p in pg.paths %}{% assign g0 = p.go | first %}<li><h3>{{ p.t }}</h3><p>{{ p.d }}</p><p class="who__o"><b>帶走</b>{{ p.out }}</p><p class="who__g">{% if g0 == 'try' %}<a class="wd" href="#try">先做八份練習</a>{% else %}{% for g in p.go %}{% assign gn = g | remove: 'q' %}{% assign gi = gn | minus: 1 %}<a href="{{ home | append: ls.lessons[gi].slug | append: '/' | relative_url }}" aria-label="第 {{ gn }} 課">{{ gn }}</a>{% endfor %}{% endif %}</p></li>{% endfor %}</ul></div></section>
 
 {% include after-ai/try.html %}
 {% include after-ai/legacy.html %}
@@ -82,9 +103,9 @@ breadcrumbs:
 
 <div class="next"><a class="wide" href="{{ base | relative_url }}"><span>每一種做法的細節：軟體工程學習分享</span>{% include se-topic/ic.html n="arrow-right" %}</a></div>
 <div class="fin"><div class="wide">
-  <p>案子裡的人物、天數、封數和張數，都是本站編的。標了年份的事件是真的，出處寫在每一題底下。</p>
+  <p>案子裡的人物、天數、封數和張數，都是本站編的。標了年份的研究和事件是真的，出處寫在每一課裡。</p>
   <p>圖示：<a href="https://lucide.dev/license" target="_blank" rel="noopener license">Lucide，ISC 授權</a>。最後查核：{{ page.updated | date: '%Y-%m-%d' }}</p>
 </div></div>
 </main>
-<script type="application/json" id="aaData">{{ cs | jsonify }}</script>
+<script type="application/json" id="aaData">{"days":{{ cs.days | jsonify }},"modes":{{ cs.modes | jsonify }}}</script>
 <script type="module" src="{{ '/assets/js/after-ai.js' | relative_url }}?v={{ ver }}"></script>

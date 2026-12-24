@@ -149,7 +149,7 @@ layout: default
       {%- if k == "tech" -%}{%- assign slug = page.key | remove_first: "tech-" -%}{%- capture ref -%}"t:{{ slug }}"{%- endcapture -%}
       {%- capture maps -%}{%- for x in site.data.se_topics.index -%}{%- assign inmap = site.data.se_topics[x.id].levels | jsonify -%}{%- if inmap contains ref -%}<a href="{{ base | append: x.id | append: '/' | relative_url }}#{{ slug }}">{{ x.t }}</a>{%- endif -%}{%- endfor -%}{%- endcapture -%}
       {%- if maps != "" %}<p class="sel-note">在全貌圖上看它的位置：{{ maps | replace: "</a><a", "</a>、<a" }}</p>{% endif -%}
-      {%- capture mine -%}techniques/{{ slug }}/{%- endcapture -%}{%- for q in site.data.after_ai.page.qs -%}{%- for x in q.more -%}{%- if x.u == mine %}<p class="sel-note">想看填好的範例、拿空白範本：<a href="{{ '/education/software-engineering/superintelligence/#' | append: q.id | relative_url }}">超級智慧時代的軟體工程，第 {{ forloop.parentloop.index }} 題</a></p>{% endif -%}{%- endfor -%}{%- endfor -%}{%- endif %}
+      {%- capture mine -%}techniques/{{ slug }}/{%- endcapture -%}{%- for q in site.data.after_ai.page.qs -%}{%- assign les = site.data.after_ai.lessons.lessons[forloop.index0] -%}{%- for x in q.more -%}{%- if x.u == mine %}<p class="sel-note">想先懂背後的道理，再看填好的範例：<a href="{{ '/education/software-engineering/superintelligence/' | append: les.slug | append: '/' | relative_url }}">超級智慧時代的軟體工程，第 {{ forloop.parentloop.index }} 課</a></p>{% endif -%}{%- endfor -%}{%- endfor -%}{%- endif %}
 
       {% if k == "play" and page.core %}
       <details class="sel-pro" id="math">

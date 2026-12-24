@@ -1,4 +1,4 @@
-{%- comment -%} 第 2 題：上面是貼在牆上的事件，下面是二十天花在哪裡 {%- endcomment -%}
+{%- comment -%} 第 2 課：上面是貼在牆上的事件，下面是二十天花在哪裡 {%- endcomment -%}
 {%- assign seen = cs.wall | where: 'seen', true -%}
 <div class="wl" id="wl" tabindex="0" role="group" aria-label="七張便利貼，照時間由左到右"><ol>{% for w in cs.wall %}<li class="{% if w.stuck %}bad{% endif %}{% unless w.seen %} un{% endunless %}"><span class="wl__n"><b>{{ w.t }}</b><small>{{ w.who }}，{{ w.at }}</small></span>{% if w.stuck %}<em>{% include se-topic/ic.html n="triangle-alert" %}{{ w.stuck }}</em>{% endif %}</li>{% endfor %}</ol></div>
 <div class="act"><button type="button" class="bt" id="wlB" aria-pressed="false" data-a="換成 AI 只讀程式看到的樣子" data-b="把看不到的貼回來">換成 AI 只讀程式看到的樣子</button><p class="say2" id="wlS" aria-live="polite" data-a="{{ cs.wall | size }} 張便利貼，有 {{ cs.wall.size | minus: seen.size }} 張發生在電話、紙本、手機和現場。" data-b="AI 讀完全部的程式，{{ cs.wall | size }} 張只看得到 {{ seen | size }} 張。空位怎麼來的，剛好都在看不到的地方。">{{ cs.wall | size }} 張便利貼，有 {{ cs.wall.size | minus: seen.size }} 張發生在電話、紙本、手機和現場。</p></div>

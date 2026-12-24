@@ -1,0 +1,8 @@
+{%- comment -%} 同樣六件事：排成清單和排成地圖。旅行的例子是本站編的 {%- endcomment -%}
+{%- assign items = '訂機票|1,訂飯店|3,選靠窗的座位|1,加訂早餐|3,加買行李重量|1,換高樓層房間|3' | split: ',' -%}
+{%- assign stops = '去機場,飛過去,到市區,住下來,回家' | split: ',' -%}
+<p class="th__h">第一次自己出國，先準備最重要的六件</p>
+<div class="lm">
+<div class="lm__l"><h4>排成清單</h4><ol>{% for x in items %}{% assign z = x | split: '|' %}<li class="s{{ z[1] }}">{{ z[0] }}</li>{% endfor %}</ol></div>
+<div class="lm__m"><h4>排成地圖</h4><ol>{% for s in stops %}{% assign k = forloop.index0 | append: '' %}{% assign n = 0 %}{% capture cards %}{% for x in items %}{% assign z = x | split: '|' %}{% if z[1] == k %}{% assign n = n | plus: 1 %}<i class="s{{ k }}">{{ forloop.index }}</i>{% endif %}{% endfor %}{% endcapture %}<li{% if n == 0 %} class="gap"{% endif %}><b>{{ s }}</b>{% if n == 0 %}<em>空的</em>{% else %}{{ cards }}{% endif %}</li>{% endfor %}</ol><p>六件都做好了，還是卡在去機場那一步</p></div>
+</div>

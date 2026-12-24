@@ -1,0 +1,8 @@
+{%- comment -%} 手電筒：一條拉桿移動光圈，蟲在右上角。亮的一層用遮罩蓋在暗的上面 {%- endcomment -%}
+<div class="tor" id="tor" style="--x:24%;--y:62%">
+{%- for m in (0..1) -%}
+<svg viewBox="0 0 480 270" aria-hidden="true" class="tor__{{ m }}"><rect width="480" height="270"/>{% for r in (0..8) %}{% for c in (0..15) %}<circle cx="{{ c | times: 30 | plus: 15 }}" cy="{{ r | times: 30 | plus: 15 }}" r="{% if m == 1 %}5{% else %}3{% endif %}"/>{% endfor %}{% endfor %}{% if m == 1 %}<g class="bug" transform="translate(392 72)"><ellipse rx="15" ry="19" fill="#d9573d"/><path d="M0-19v38M-15-4l-13-8M-15 6l-14 4M15-4l13-8M15 6l14 4M-6-18l-7-10M6-18l7-10" /></g>{% endif %}</svg>
+{%- endfor -%}
+</div>
+<label class="tor__c"><span>移動手電筒</span><input type="range" id="torR" min="0" max="100" step="1" value="14"></label>
+<p class="say2" id="torS" aria-live="polite" data-a="照到的地方都沒事。整間房間呢？" data-b="找到了。剛才沒照到，不是沒有。">照到的地方都沒事。整間房間呢？</p>
