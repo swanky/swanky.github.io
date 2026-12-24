@@ -86,16 +86,19 @@
   {%- assign has_ann = false -%}
   {%- if content contains 'annotations:begin' -%}{%- assign has_ann = true -%}{%- endif -%}
 
-  {%- comment -%}只配對同書同回。分段、回目文字因底本而異，不能照搬段號。{%- endcomment -%}
+  {%- comment -%}
+    只配對同書同回。分段、回目文字因底本而異，不能照搬段號。
+    兩個版本的回數錯開時（books.yml 的 story_offset），照故事對，不照回號。
+  {%- endcomment -%}
   {%- capture edition_links -%}
     {%- if book.editions.size > 1 -%}
-      {%- assign same_chapter = site.books | where: 'book_id', page.book_id | where: 'chapter', page.chapter -%}
       {%- for other in book.editions -%}
         {%- if other.id == edition.id -%}{%- continue -%}{%- endif -%}
-        {%- assign alt = same_chapter | where: 'edition_id', other.id | first -%}
+        {%- assign want = page.chapter | minus: edition.story_offset | plus: other.story_offset -%}
+        {%- assign alt = site.books | where: 'book_id', page.book_id | where: 'chapter', want | where: 'edition_id', other.id | first -%}
         {%- assign short_name = other.label | split: '（' | first -%}
         {%- if alt -%}
-          <a class="bk-alternate" href="{{ alt.url | relative_url }}" aria-label="換讀{{ short_name }}{{ alt.label }}，從頭開始">換讀{{ short_name }}</a>
+          <a class="bk-alternate" href="{{ alt.url | relative_url }}" aria-label="換讀{{ short_name }}{{ alt.label }}，從頭開始">換讀{{ short_name }}{% if want != page.chapter %}{{ alt.label }}{% endif %}</a>
         {%- elsif other.missing_chapters contains page.chapter -%}
           <span class="bk-gap">{{ short_name }}缺此{{ unit }}</span>
         {%- endif -%}

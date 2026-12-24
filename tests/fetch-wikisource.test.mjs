@@ -57,7 +57,11 @@ test('短篇集的清單、原文檔與索引對得上，分段點就是段落�
       const text = readFileSync(`${dir}/${index[i].path}`, 'utf8').replace(/\r\n/g, '\n');
       assert.equal(createHash('sha256').update(text).digest('hex'), index[i].text_sha256, e.title);
       assert.doesNotMatch(text, /[{}<>[\]|=\u200B]/, `${e.title} 殘留來源頁標記`);
-      const starts = text.split('\n\n').map((p) => p.trim());
+      // 分段點照來源頁的字寫；站上更正過的錯字先還原再比
+      const paras = text.split('\n\n');
+      const fixes = existsSync(`${dir}/corrections.json`) ? JSON.parse(readFileSync(`${dir}/corrections.json`, 'utf8')).chapters[String(e.chapter).padStart(3, '0')]?.fixes || [] : [];
+      for (const [p, from, to] of [...fixes].reverse()) if (to) paras[p - 1] = paras[p - 1].replace(to, () => from);
+      const starts = paras.map((p) => p.trim());
       for (const b of e.breaks || []) assert.ok(starts.some((p) => p.startsWith(b)), `${e.title}：${b}`);
     }
   }

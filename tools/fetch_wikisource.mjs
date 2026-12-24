@@ -13,6 +13,7 @@
  *   --stories <json>  短篇集：改讀清單 {"entries":[{chapter,slug,title,page,section?,author?,source_note?,breaks?}]}，
  *            每篇一個檔，第一段是篇名。清單放在 content/<book>/editions/<edition>/sources.json。
  *            breaks 是「從這幾個字開始另起一段」的清單，給整篇不分段的來源用，只加分段、不動文字
+ *   --front <頁名>    第一回之前另有一篇（水滸一百二十回本的「引首」）：存成第 000 回，後面的回號不動
  *   --cache <json>    已抓好的頁面（{頁名:{text}}），有就不再連線
  *   --dry N  只抓前 N 回並印出結果，不寫檔（用來確認轉換規則）
  *
@@ -34,6 +35,7 @@ const arg = (k, d) => { const i = argv.indexOf(`--${k}`); return i > -1 ? argv[i
 const BOOK = arg('book');
 const EDITION = arg('edition');
 const PAGE_TPL = arg('page');
+const FRONT = arg('front');
 const FROM = Number(arg('from', 1));
 const TO = Number(arg('to', 1));
 const DRY = argv.includes('--dry') ? Number(arg('dry', 3)) : 0;
@@ -355,6 +357,7 @@ export function wikitextToPlain(wt) {
   // 10) 粗體斜體、分隔線、HTML 註解、已知標籤
   s = s.replace(/'''''|'''|''/g, '');
   s = s.replace(/^-{4,}\s*$/gm, '');
+  s = s.replace(/__[A-Z]+__/g, '');                                          // __TOC__ 之類的版面指令
   s = s.replace(/<!--[\s\S]*?-->/g, '');
   // 已知標籤逐類處理。**刻意不寫「剝除所有標籤」**——那樣下面的殘留檢查就永遠
   // 不會再響，等於自廢武功；遇到沒見過的標籤要被擋下來、人工判斷怎麼處理。
@@ -429,7 +432,7 @@ export function wikitextToPlain(wt) {
   // 13) 回目：內文沒有時用 header 的 section 補上（庚辰本的回目只在 header 裡）。
   //     補了就多一段，前面算好的段號要跟著往後推一位。
   const firstPara = s.split(/\n\s*\n/)[0] || '';
-  const looksLikeHeading = /^(第[一二三四五六七八九十百零〇\d]+回|楔子|引子|卷首|凡例)/.test(firstPara.trim());
+  const looksLikeHeading = /^(第[一二三四五六七八九十百零〇\d]+回|楔子|引首|引子|卷首|凡例)/.test(firstPara.trim());
   if (!looksLikeHeading && headerHeading) {
     s = `${headerHeading}\n\n${s}`;
     for (const pos of positions) if (pos) pos.para += 1;
@@ -457,14 +460,15 @@ const write = (p, s) => { mkdirSync(dirname(p), { recursive: true }); writeFileS
 const index = [];
 const problems = [];
 let annTotal = 0;
-const total = STORIES ? STORIES.length : TO - FROM + 1;
+const total = STORIES ? STORIES.length : TO - FROM + 1 + (FRONT ? 1 : 0);
 const limit = DRY ? Math.min(DRY, total) : total;
 const wikiUrl = (page, section) => `https://zh.wikisource.org/wiki/${page}${section ? `#${section}` : ''}`;
 
 for (let i = 0; i < limit; i += 1) {
   const story = STORIES?.[i];
-  const n = story ? story.chapter : FROM + i;
-  const pageName = story ? story.page : pageNameFor(n);
+  const isFront = !story && FRONT && i === 0;
+  const n = story ? story.chapter : isFront ? 0 : FROM + i - (FRONT ? 1 : 0);
+  const pageName = story ? story.page : isFront ? FRONT : pageNameFor(n);
   let conv;
   try {
     conv = wikitextToPlain(sectionOf(await fetchRaw(pageName), story?.section));
@@ -489,7 +493,7 @@ for (let i = 0; i < limit; i += 1) {
     [/^==+/m, '章節標題 =='], [/\{\{/, '模板 {{'], [/\[\[/, '連結 [['],
     [/<ref/i, '註腳 <ref'], [/<\/?[a-z]+[^>]*>/i, 'HTML 標籤'], [/-\{/, '轉換標記 -{'], [/[|=]/, '模板參數 | 或 ='],
     [/【[^】]{0,8}[側眉夾雙批]/, '未抽出的抄本夾註'],
-    [MARK_RE, '批語位置標記（應在對位後全部移除）'], [/〔圖：/, '行內字圖（要人工決定寫成什麼字）'],
+    [MARK_RE, '批語位置標記（應在對位後全部移除）'], [/__[A-Z]+__/, '版面指令 __TOC__'], [/〔圖：/, '行內字圖（要人工決定寫成什麼字）'],
   ].filter(([re]) => re.test(plain)).map(([, name]) => name);
   if (residue.length) problems.push(`第 ${n} 回：轉換後仍殘留 ${residue.join('、')}`);
 
@@ -497,7 +501,7 @@ for (let i = 0; i < limit; i += 1) {
   const heading = (paras[0] || '').trim();
 
   // 品質閘門：第一段必須是回目，且整回要有足夠內容
-  if (!story && !/^(第[一二三四五六七八九十百零〇\d]+回|楔子|引子|卷首|凡例)/.test(heading)) {
+  if (!story && !/^(第[一二三四五六七八九十百零〇\d]+回|楔子|引首|引子|卷首|凡例)/.test(heading)) {
     problems.push(`第 ${n} 回：第一段不像回目 →「${heading.slice(0, 30)}」`);
   }
   if (paras.length < (story ? 2 : 5)) problems.push(`第 ${n} 回：只切出 ${paras.length} 段，疑似抓到空頁或轉換失敗`);

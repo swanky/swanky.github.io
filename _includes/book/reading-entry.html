@@ -1,7 +1,11 @@
 {%- assign rw_id = page.book_id | default: page.collection -%}
 {%- assign rw_edition = page.edition_id | default: page.edition -%}
-{%- assign rw_key = page.chapter | prepend: 'c' -%}
+{%- comment -%}提問按主要版本的回數登記。回數錯開的版本先換算；線索的句子在這一版找不到，就不出這一題。{%- endcomment -%}
+{%- assign rw_book = site.data.books | where: 'id', rw_id | first -%}
+{%- assign rw_ed = rw_book.editions | where: 'id', rw_edition | first -%}
+{%- assign rw_key = page.chapter | minus: rw_ed.story_offset | prepend: 'c' -%}
 {%- assign rw_question = site.data.book_questions[rw_id][rw_key] -%}
+{%- unless rw_question.clues.first[rw_edition] -%}{%- assign rw_question = nil -%}{%- endunless -%}
 {%- assign rw_serial = page.chapter | prepend: '00' | slice: -3, 3 -%}
 <section class="reading-entry" aria-label="開始閱讀">
   {% if rw_question %}

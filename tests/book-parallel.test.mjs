@@ -145,13 +145,18 @@ test('每則初讀提示都能沿各版連結找到原句，沒有把同回段�
       const clue = /^      - \{ label: ([^,]+), quote: ([^,]+), (.+) \}$/.exec(line);
       assert.ok(clue && current?.hasClues, `無法辨認線索 ${line}`);
       const [, label, quote, refs] = clue;
-      const editions = book.editions.filter(e => current.chapter <= e.chapter_count &&
-        !e.missing_chapters?.includes(current.chapter));
       const targets = refs.split(', ').map(pair => pair.split(': '));
-      assert.deepEqual(targets.map(([ed]) => ed).sort(), editions.map(e => e.id).sort(), label);
+      const listed = targets.map(([ed]) => ed);
+      // 回數錯開的版本（story_offset）用字不同，同一題的線索要嘛全都找得到原句，要嘛整題不出
+      const editions = book.editions.filter(e => current.chapter <= e.chapter_count &&
+        !e.missing_chapters?.includes(current.chapter) && (!e.story_offset || listed.includes(e.id)));
+      assert.deepEqual([...listed].sort(), editions.map(e => e.id).sort(), label);
+      current.listed ??= listed.join();
+      assert.equal(listed.join(), current.listed, `${label}：同一題的線索版本不一致`);
       for (const [edition, paragraph] of targets) {
         assert.match(paragraph, /^\d{1,4}$/, line);
-        checkQuote(book.id, edition, current.chapter, paragraph.padStart(4, '0'), quote, label);
+        const offset = book.editions.find(e => e.id === edition).story_offset || 0;
+        checkQuote(book.id, edition, current.chapter + offset, paragraph.padStart(4, '0'), quote, label);
       }
       current.clues++;
     }

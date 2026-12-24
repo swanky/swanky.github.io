@@ -298,6 +298,21 @@ test('水滸傳收錄楔子與全七十回', () => {
   assert.equal(wedge.data.label, '楔子');
 });
 
+test('水滸傳一百二十回本收引首與全部一百二十回，和七十回本整整差一回', () => {
+  const read = (ed, n) => parseFrontMatter(readFileSync(`_books/shuihu-${ed}-${String(n).padStart(3, '0')}.html`, 'utf8')).data;
+  const chapters = readdirSync('_books').filter((f) => f.startsWith('shuihu-wikisource-120-'))
+    .map((f) => Number(f.match(/-(\d{3})\.html$/)[1])).sort((a, b) => a - b);
+  assert.deepEqual(chapters, Array.from({ length: 121 }, (_, i) => i));
+  assert.equal(read('wikisource-120', 0).label, '引首');
+  // 「換讀」照 story_offset 對：每一組回目至少要有連續四個字相同，差一回就會對不上
+  const { story_offset: offset } = books.find((b) => b.id === 'shuihu').editions.find((e) => e.id === 'wikisource-120');
+  const grams = (s) => new Set(Array.from({ length: s.length - 3 }, (_, i) => s.slice(i, i + 4)));
+  for (let n = 0; n <= 70; n++) {
+    const a = read('gutenberg-23863', n).couplet, b = grams(read('wikisource-120', n + offset).couplet);
+    assert.ok([...grams(a)].some((g) => b.has(g)), `第 ${n} 回回目對不上：${a}`);
+  }
+});
+
 test('回目一律拆成回數＋對句，不得整條塞進 label（回目列表會印兩次）', () => {
   // 正式站 bug：三國演義那份底本的回目寫成「第一回：上聯，下聯」，切割器只認空白，
   // 於是 120 篇的 couplet 全空、label 是整條回目，回目列表把同一句印了兩次。
@@ -313,7 +328,8 @@ test('回目一律拆成回數＋對句，不得整條塞進 label（回目列�
   const stories = new Set(books.filter((b) => b.unit === '篇').map((b) => b.id));
   const noCouplet = readdirSync('_books').filter((f) => f.endsWith('.html')).filter((f) => {
     const { data } = parseFrontMatter(readFileSync(`_books/${f}`, 'utf8'));
-    return data.couplet === '' && !stories.has(data.book_id);
+    // 《水滸傳》一百二十回本的引首，來源本來就只有這兩個字
+    return data.couplet === '' && !stories.has(data.book_id) && data.label !== '引首';
   });
   assert.deepEqual(noCouplet, [], `這些篇章沒有對句：${noCouplet.join('、')}`);
 });

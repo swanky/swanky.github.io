@@ -18,7 +18,7 @@
  */
 export function splitHeading(heading) {
   const h = heading.trim().replace(/[ \t　]+/g, '　');
-  const m = /^(楔子|引子|卷首|凡例|第[〇零一二三四五六七八九十百千○\d]+[回卷折出章])/.exec(h);
+  const m = /^(楔子|引首|引子|卷首|凡例|第[〇零一二三四五六七八九十百千○\d]+[回卷折出章])/.exec(h);
   const i = m ? m[0].length : h.search(/　/);
   if (i === -1) return { label: h, couplet: '' };
   return { label: h.slice(0, i), couplet: h.slice(i).replace(/^[　：:，,、]+/, '') };
