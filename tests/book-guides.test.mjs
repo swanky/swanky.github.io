@@ -13,6 +13,7 @@ for (const book of books.filter((b) => existsSync(`_data/book_guides/${b.id}.jso
     const entries = data[guideEdition(book.id)];
     // 短篇集與《水滸傳》的導讀要涵蓋每一篇，不能漏
     assert.deepEqual(checkGuides(book.id, entries, { requireAll: book.unit === '篇' || book.id === 'shuihu' }), []);
+    assert.deepEqual(Object.keys(entries).filter((k) => !entries[k].words), [], '這幾回有導讀，卻沒有難詞解釋');
   });
 }
 

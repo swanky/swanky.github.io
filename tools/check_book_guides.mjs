@@ -19,6 +19,7 @@ export const BOOKS = parseYamlSequence(readFileSync(join(ROOT, '_data/books.yml'
 // generic：某回拿來當人名的泛稱，不列入全書人名字典；also：原文換了稱呼的同一人。
 const BOOK_RULES = {
   shuihu: { banned: ['征遼', '方臘', '征田虎', '征王慶', '田虎', '王慶'], gated: ['招安'] },
+  sanguo: { also: { 周瑜: ['周郎', '公瑾'] } },
   xiyou: { gated: ['白骨精'] },
   honglou: { banned: ['獄神廟', '脂硯齋', '探佚'] },
   rulin: {
@@ -28,7 +29,7 @@ const BOOK_RULES = {
       范進: ['張、范二位'], 蘧公孫: ['蘧駪夫'], 莊紹光: ['莊徵君', '莊尚志'], 余大先生: ['余有達'], 余二先生: ['余有重', '余持'],
     },
   },
-  fengshen: { generic: ['千年狐狸'], also: { 燃燈道人: ['燃燈'], 周武王: ['武王'] } },
+  fengshen: { generic: ['千年狐狸'], also: { 燃燈道人: ['燃燈'], 周武王: ['武王'], 姜子牙: ['子牙', '姜尚'] } },
 };
 export const guideEdition = (book) => BOOKS.find((b) => b.id === book).primary_edition;
 

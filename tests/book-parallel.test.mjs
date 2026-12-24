@@ -156,8 +156,11 @@ test('每則初讀提示都能沿各版連結找到原句，沒有把同回段�
       current.clues++;
     }
   }
-  for (const key of [...stories.map(s => 'honglou-' + Number(s.number)),
-    'sanguo-1', 'xiyou-1', 'shuihu-1']) assert.ok(questions.has(key), `缺少問題 ${key}`);
+  // 有漫畫或有導讀的每一回都要有問題
+  const guided = readdirSync('_data/book_guides').flatMap(f => Object.values(JSON.parse(read(`_data/book_guides/${f}`)))
+    .flatMap(entries => Object.keys(entries).map(k => `${f.slice(0, -5)}-${k.slice(1)}`)));
+  const missing = [...stories.map(s => 'honglou-' + Number(s.number)), ...guided].filter(key => !questions.has(key));
+  assert.deepEqual(missing, [], '這幾回缺少問題');
   for (const [key, q] of questions) assert.ok(q.question && q.hint && q.clues > 0, key);
 });
 
