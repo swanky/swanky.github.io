@@ -1,4 +1,4 @@
-// 「程式交給 AI 之後」（/education/after-ai/）：頁面上寫出來的數字都由 calc 重算一次，用到的連結、圖示、範例都要存在
+// 「超級智慧時代的軟體工程」（/education/software-engineering/superintelligence/）：頁面上寫出來的數字都由 calc 重算一次，用到的連結、圖示、範例都要存在
 // 文字在 _data/after_ai/page.yml，案子的數據在 _data/after_ai/case.json；npm test 不裝套件，yml 用規則直接抓
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,7 +15,8 @@ const yml = read('_data/after_ai/page.yml');
 const part = (key) => yml.split(/\n(?=[a-z]+:)/).find((x) => x.startsWith(`${key}:`)) ?? '';
 const qs = part('qs').split(/\n(?=- id: )/).slice(1);
 const tries = part('tries').split(/\n(?=- q: )/).slice(1);
-const page = read('education/after-ai/index.html');
+const URL_ = '/education/software-engineering/superintelligence/';
+const page = read(`${URL_.slice(1)}index.html`);
 const inc = Object.fromEntries(readdirSync(join(ROOT, '_includes/after-ai')).map((f) => [f, read(`_includes/after-ai/${f}`)]));
 const js = read('assets/js/after-ai.js');
 const on = (...x) => new Set(x);
@@ -188,7 +189,7 @@ test('頁面：樣式版本一致、閱讀時間照字數算、沒有不該出�
   assert.ok(Math.abs(min - han / 400) <= 4, `寫 ${min} 分鐘，照字數算是 ${(han / 400).toFixed(1)} 分鐘`);
   assert.doesNotMatch(text, /待補|整理中|TODO|真實世界資產|SI 時代/);
   assert.deepEqual(text.match(/[\u4e00-\u9fff][,;?!](?=[\u4e00-\u9fff])/g) ?? [], [], '中文之間要用全形標點');
-  assert.match(page, /超級智慧時代的軟體工程/);
+  assert.match(page.replace(/<\/?span[^>]*>/g, ''), /<h1>超級智慧時代的軟體工程<small>/, '主標題（站主 2026-12-24 指定）');
 });
 
 test('有人動手、複製、做完練習，都會記一次', () => {
@@ -198,8 +199,10 @@ test('有人動手、複製、做完練習，都會記一次', () => {
 
 test('入口都接上了', () => {
   const head = read('_includes/header.html');
-  assert.equal(head.split("'/education/after-ai/'").length - 1, 2, '導覽列和總覽面板各一條');
-  for (const f of ['education/index.html', 'education/ai/index.html', 'education/software-engineering/index.html', '_includes/se-lib/more.html', '_layouts/se-topic.html', '_layouts/se-item.html']) assert.ok(read(f).includes('/education/after-ai/'), `${f} 沒有連到新頁`);
-  assert.ok(read('llms.txt').includes(`(https://swanky.github.io/education/after-ai/): ${page.match(/^description: (.+)$/m)[1]}`));
+  assert.equal(head.split(`'${URL_}'`).length - 1, 2, '導覽列和總覽面板各一條');
+  const sub = head.slice(head.indexOf('<span>軟體工程學習分享</span>')); assert.ok(sub.slice(0, sub.indexOf('</ul>')).includes(`'${URL_}'`), '導覽列要放在「軟體工程學習分享」下面一層');
+  assert.match(page, /^redirect_from:\n  - \/education\/after-ai\/$/m, '舊網址要轉過來');
+  for (const f of ['education/index.html', 'education/ai/index.html', 'education/software-engineering/index.html', '_includes/se-lib/more.html', '_layouts/se-topic.html', '_layouts/se-item.html']) { assert.ok(read(f).includes(URL_), `${f} 沒有連到這一頁`); assert.ok(!read(f).includes('/education/after-ai/'), `${f} 還連到舊網址`); }
+  assert.ok(read('llms.txt').includes(`(https://swanky.github.io${URL_}): ${page.match(/^description: (.+)$/m)[1]}`));
   for (const f of ['og.jpg', 'map.webp']) assert.ok(existsSync(join(ROOT, 'assets/img/after-ai', f)));
 });

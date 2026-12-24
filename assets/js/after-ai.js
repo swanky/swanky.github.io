@@ -1,4 +1,4 @@
-/* 「程式交給 AI 之後」（/education/after-ai/）的互動。文字都在 HTML 裡，這裡只做：切換、算數字、複製、一次一份的練習。
+/* 「超級智慧時代的軟體工程」（/education/software-engineering/superintelligence/）的互動。文字都在 HTML 裡，這裡只做：切換、算數字、複製、一次一份的練習。
    案子的數據在 _data/after_ai/case.json，頁面把同一份放進 #aaData。
    calc 是純計算，tests/after-ai.test.mjs 會拿它核對頁面上寫出來的數字；改規則前先跑測試。 */
 
