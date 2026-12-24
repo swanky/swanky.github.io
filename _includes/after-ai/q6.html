@@ -1,0 +1,10 @@
+{%- comment -%} 第 6 題：左邊挑三樣證據，右邊四盞燈亮幾盞 {%- endcomment -%}
+{%- assign m = cs.proof -%}
+<div class="pf" id="pf"><div class="pf__i">
+  <h4>它已經給你看的</h4>
+  {% for x in m.items %}{% if forloop.first %}<div class="ev ev--0"><i class="ev__b">{% include se-topic/ic.html n="check" %}</i><span><b>{{ x.t }}</b><small>{{ x.say }}</small></span></div>
+  <h4>再挑 {{ m.max }} 樣，請它附上</h4>{% else %}<label class="ev"><input type="checkbox" data-ev="{{ x.id }}"><i class="ev__b" aria-hidden="true">{% include se-topic/ic.html n="check" %}</i><span><b>{{ x.t }}</b><small>{{ x.say }}</small></span></label>{% endif %}
+  {% endfor %}</div>
+  <div class="pf__c"><h4>要證明的四件事</h4><ul>{% for x in m.claims %}<li data-cl="{{ x.id }}"><i>{% include se-topic/ic.html n="check" %}<b aria-hidden="true">?</b></i><span>{{ x.t }}<small class="nojs">{% for e in m.items %}{% if e.ok contains x.id %}看「{{ e.t }}」{% endif %}{% endfor %}</small></span></li>{% endfor %}</ul>
+  <p class="say2" id="pfS" aria-live="polite">24 條測試全過，四件事一件也還沒證明。</p><button type="button" class="bt" id="pfB">直接看該挑哪三樣</button></div>
+</div>

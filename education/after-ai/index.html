@@ -1,0 +1,87 @@
+---
+layout: default
+title: 程式交給 AI 之後
+aliases: [程式交給AI之後, 超級智慧, 超級智慧時代, 超級智慧時代的軟體工程, AI 時代的軟體工程, AI 寫程式之後, 放不放行, 放手清單, 影響地圖, 事件風暴, 使用者故事地圖, 決策表, 交給 AI 的一張紙, 工程師會不會被取代]
+seo_title: 程式交給 AI 之後：八個問題，還是要由人決定
+description: 超級智慧時代的軟體工程。同一個案子走完八個問題，每題都有填好的範例、可複製的空白範本，最後練八份「放不放行」。
+keywords: 超級智慧,AI 時代的軟體工程,影響地圖,事件風暴,使用者故事地圖,決策表,放手清單,驗證,史旺基
+permalink: /education/after-ai/
+og_image: /assets/img/after-ai/og.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: 程式交給 AI 之後的全貌圖，上排四個問題、中間一條輸送帶、下排四個問題
+nav_active: education
+updated: 2026-12-24
+breadcrumbs:
+  - {name: 主頁, url: /}
+  - {name: 教育訓練, url: /education/}
+  - {name: 程式交給 AI 之後, url: /education/after-ai/}
+---
+{%- comment -%}
+程式交給 AI 之後（超級智慧時代的軟體工程）。文字在 _data/after_ai/page.yml，示範案子的人物和數字在 _data/after_ai/case.json。
+八題各自的互動圖在 _includes/after-ai/q1.html 到 q8.html，算法在 assets/js/after-ai.js，tests/after-ai.test.mjs 會核對頁面上的數字。
+共用樣式借用軟體工程主題頁的 se-topic.css。沒有 JavaScript 時，圖停在填好的樣子，其他內容全部攤開。
+{%- endcomment -%}
+{%- assign pg = site.data.after_ai.page -%}
+{%- assign cs = site.data.after_ai.case -%}
+{%- assign base = '/education/software-engineering/' -%}
+{%- assign ver = '20261224-6' -%}
+{%- assign tints = '#fdf0c9,#f9dc88,#f3c850,#eeb427,#dfe8fb,#c6d6f9,#a9c1f5,#8aabf0' | split: ',' -%}
+{% include breadcrumbs-jsonld.html %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": {{ page.seo_title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "url": "{{ page.url | absolute_url }}",
+  "inLanguage": "zh-TW",
+  "isAccessibleForFree": true,
+  "dateModified": "{{ page.updated }}",
+  "image": "{{ page.og_image | absolute_url }}",
+  "author": {"@type": "Person", "name": "史旺基", "url": "{{ '/' | absolute_url }}"}
+}
+</script>
+<link rel="stylesheet" href="{{ '/assets/css/se-topic.css' | relative_url }}?v={{ ver }}">
+<link rel="stylesheet" href="{{ '/assets/css/after-ai.css' | relative_url }}?v={{ ver }}">
+<main id="main" class="tpc aa">
+<script>document.documentElement.classList.add('tpjs')</script>
+
+<div class="top"><div class="wide top__g">
+  <nav class="crumb" aria-label="所在位置"><a href="{{ '/education/' | relative_url }}">教育訓練</a><span aria-hidden="true">›</span><span aria-current="page">程式交給 AI 之後</span></nav>
+  <nav class="jump" aria-label="這一頁的四段"><a href="#map">先看全貌</a><a href="#q1">走完八題</a><a href="#try">練放不放行</a><a href="#legacy">換一個案子</a></nav>
+</div></div>
+
+<div class="wide intro"><h1>程式交給 AI 之後<small>超級智慧時代的軟體工程</small></h1><p class="intro__l">AI 寫程式越來越快，有一天也許比所有人都會寫。到那時候，還有八個問題要由人來決定。這一頁用同一個案子從第 1 題走到第 8 題，每題都有填好的範例和空白範本，明天開會就能用。不寫程式也讀得懂，照順序讀完大約 17 分鐘。</p></div>
+
+<div id="map">
+<section class="mode" aria-labelledby="mdh"><div class="wide mode__g">
+  <div class="mode__c"><h2 id="mdh">改一個報名頁要 20 天。寫程式這一段，換成：</h2><div class="seg" role="group" aria-labelledby="mdh">{% for m in cs.modes %}<button type="button" data-mode="{{ m.id }}" aria-pressed="{% if m.id == 'ai' %}true{% else %}false{% endif %}">{{ m.t }}</button>{% endfor %}</div></div>
+  <div class="mode__b"><div class="day" id="day" aria-hidden="true"><i style="--d:9"><b>9 天</b>前四題</i><i class="code" style="--d:.3"></i><i class="b" style="--d:8"><b>8 天</b>後四題</i></div><p class="say2" id="mdS" aria-live="polite">{{ cs.modes[1].say }}</p></div>
+</div></section>
+
+<section id="mp" class="mp" data-m="ai" aria-label="全貌圖">
+{% include after-ai/map.html %}
+</section>
+</div>
+
+<section class="who" aria-labelledby="whh"><div class="wide"><h2 id="whh">你是哪一種？從這裡開始</h2><ul>{% for p in pg.paths %}{% assign g0 = p.go | first %}<li><h3>{{ p.t }}</h3><p>{{ p.d }}</p><p class="who__o"><b>帶走</b>{{ p.out }}</p><p class="who__g">{% if g0 == 'try' %}<a class="wd" href="#try">先做八份練習</a>{% else %}{% for g in p.go %}{% assign gn = g | remove: 'q' %}<a href="#{{ g }}" aria-label="第 {{ gn }} 題">{{ gn }}</a>{% endfor %}{% endif %}</p></li>{% endfor %}</ul></div></section>
+
+<div class="qs" id="qs">
+<nav class="qn" aria-label="八題"><div class="wide">{% for q in pg.qs %}{% if forloop.index == 5 %}<a class="qn__a" href="#brief">{% include se-topic/ic.html n="bot" %}<span>交給 AI</span></a>{% endif %}<a href="#{{ q.id }}" style="--c:{{ tints[forloop.index0] }}"><b>{{ forloop.index }}</b><span>{{ q.s }}</span></a>{% endfor %}</div></nav>
+{% for q in pg.qs %}{% assign qi = forloop.index0 %}{% if qi == 4 %}{% include after-ai/brief.html %}{% endif %}
+{% include after-ai/q.html %}{% endfor %}
+</div>
+
+{% include after-ai/try.html %}
+{% include after-ai/legacy.html %}
+{% include after-ai/about.html %}
+
+<div class="next"><a class="wide" href="{{ base | relative_url }}"><span>每一種做法的細節：軟體工程學習分享</span>{% include se-topic/ic.html n="arrow-right" %}</a></div>
+<div class="fin"><div class="wide">
+  <p>案子裡的人物、天數、封數和張數，都是本站編的。標了年份的事件是真的，出處寫在每一題底下。</p>
+  <p>圖示：<a href="https://lucide.dev/license" target="_blank" rel="noopener license">Lucide，ISC 授權</a>。最後查核：{{ page.updated | date: '%Y-%m-%d' }}</p>
+</div></div>
+</main>
+<script type="application/json" id="aaData">{{ cs | jsonify }}</script>
+<script type="module" src="{{ '/assets/js/after-ai.js' | relative_url }}?v={{ ver }}"></script>

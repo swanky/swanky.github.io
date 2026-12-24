@@ -1,0 +1,4 @@
+{%- comment -%} 30 張椅子。gap＝空幾張（預設 9）；空的那幾張分散開來，data-n 是空出來的順序，互動時由 after-ai.js 開關 {%- endcomment -%}
+{%- assign _g = include.gap | default: 9 -%}{%- assign _o = '3,17,8,25,12,29,6,21,14' | split: ',' -%}
+<svg class="seats" viewBox="0 0 600 112" aria-hidden="true">{%- for i in (0..29) -%}{%- assign _x = i | modulo: 15 | times: 40 | plus: 5 -%}{%- assign _y = i | divided_by: 15 | times: 56 | plus: 2 -%}{%- assign _k = -1 -%}{%- for o in _o -%}{%- assign _v = o | plus: 0 -%}{%- if _v == i -%}{%- assign _k = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+<g{% if _k >= 0 %} data-n="{{ _k }}"{% if _k < _g %} class="no"{% endif %}{% endif %} transform="translate({{ _x }} {{ _y }})"><rect class="sc" x="3" y="16" width="24" height="26" rx="6"/><path class="le" d="M7 42v8M23 42v8"/><path class="bo" d="M4 44v-13a11 11 0 0 1 22 0v13z"/><circle class="he" cx="15" cy="10" r="8.500"/></g>{%- endfor -%}</svg>

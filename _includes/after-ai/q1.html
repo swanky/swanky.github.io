@@ -1,0 +1,10 @@
+{%- comment -%} 第 1 題：影響地圖。右邊三件事可以打開、關掉，看當天空幾個位子 {%- endcomment -%}
+{%- assign m = cs.impact -%}
+<div class="im" id="im">
+  <p class="im__g"><small>目標</small><b>{{ m.goal }}</b></p>
+  <div class="im__h" aria-hidden="true"><span>誰</span><span>他會開始做什麼不一樣的事</span><span>我們做什麼<em>點開關看看</em></span></div>
+  {% for r in m.rows %}<label class="im__r{% if r.on %} on{% endif %}"><span class="im__w"><small>誰</small>{{ r.who }}</span><span class="im__a"><small>他會開始</small>{{ r.act }}</span><span class="im__m"><input type="checkbox" data-im="{{ r.id }}"{% if r.on %} checked{% endif %}><i class="sw" aria-hidden="true"></i><b>{{ r.make }}</b></span></label>
+  {% endfor %}
+</div>
+<div class="im__o"><p class="num" id="imN"><small>當天空</small><b>{{ m.gap }}</b><small>個</small></p>{% include after-ai/seats.html %}<p class="say2" id="imS" aria-live="polite">{{ m.say.wait }}</p></div>
+<ul class="nojs plain">{% for s in m.say %}<li>{{ s[1] }}</li>{% endfor %}</ul>

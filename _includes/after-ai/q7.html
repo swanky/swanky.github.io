@@ -1,0 +1,7 @@
+{%- comment -%} 第 7 題：30 封信＝早上八點到八點半，一封代表那一分鐘寄出的 10 封簡訊 {%- endcomment -%}
+<div class="act act--t"><p class="num num--bad" id="tlN"><small>寄出去</small><b>50</b><small>封</small></p><div class="act__c"><label class="ck"><input type="checkbox" id="tlA" checked><i class="sw" aria-hidden="true"></i>不對勁就發警報</label><label class="ck"><input type="checkbox" id="tlB" checked><i class="sw" aria-hidden="true"></i>有一顆停止鈕</label></div><p class="say2" id="tlS" aria-live="polite">8:03 警報響，8:05 停下來。50 個人收到錯的日期，另外 250 個人不會收到。</p></div>
+<ol class="tl" id="tl" role="img" aria-label="早上八點到八點半，三十個信封排成一列。寄出幾封，寫在上面那句話裡">{% for i in (1..30) %}<li class="{% if i <= 5 %}sent{% endif %}{% if i == 3 %} alarm{% endif %}{% if i == 5 %} stop{% endif %}">{% assign t = i | minus: 1 | modulo: 5 %}{% if t == 0 %}<time>8:{% assign mm = i | minus: 1 %}{% if mm < 10 %}0{% endif %}{{ mm }}</time>{% endif %}<svg viewBox="0 0 36 26" aria-hidden="true"><rect x="1.500" y="1.500" width="33" height="23" rx="3"/><path d="M2 4l16 11L34 4"/></svg></li>{% endfor %}</ol>
+<p class="src2">一個信封代表那一分鐘寄出的 10 封。紅色是寄出去的，白色是攔下來的。</p>
+<p class="nojs plain">沒有警報，11:10 有人打電話來問才知道；沒有停止鈕，找人登入後台改設定要 45 分鐘。兩樣少一樣，300 封都會寄完。</p>
+<h4 class="fh">上線前就寫好的四行</h4>
+<dl class="lc">{% for x in cs.launch %}<div><dt>{{ x.k }}</dt><dd>{{ x.v }}</dd></div>{% endfor %}</dl>

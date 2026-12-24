@@ -1,0 +1,10 @@
+{%- comment -%} 八份 AI 交來的東西，放行或退回。文字都在這裡，JavaScript 只負責一次給一份和算結果 {%- endcomment -%}
+<section class="try" id="try" aria-labelledby="tryh"><div class="wide try__g">
+  <div class="try__l"><h2 id="tryh"><span class="kt">AI 交來八份東西，</span><span class="kt">你放不放行？</span></h2>
+    <p>一題一份。有些可以放行，有些要退回，數量不告訴你。先決定，再看理由。</p>
+    <ol class="try__p" aria-hidden="true">{% for x in pg.tries %}<li>{{ forloop.index }}</li>{% endfor %}</ol></div>
+  <div class="try__r"><ol class="trs" id="trs">{% for x in pg.tries %}{% assign k = forloop.index0 %}<li id="try-{{ x.q }}" data-ok="{{ x.ok }}" data-t="{{ x.t }}"><div class="pp"><p class="pp__h"><span>第 {{ forloop.index }} 份</span>{{ x.t }}</p><ul>{% for b in x.b %}<li>{{ b }}</li>{% endfor %}</ul><b class="pp__s" aria-hidden="true">{% if x.ok %}放行{% else %}退回{% endif %}</b></div>
+      <div class="trs__b"><button type="button" class="bt bt--ok" data-v="true">{% include se-topic/ic.html n="check" %}放行</button><button type="button" class="bt bt--no" data-v="false">{% include se-topic/ic.html n="undo-2" %}退回</button></div>
+      <div class="trs__a" tabindex="-1"><h3>{% if x.ok %}可以放行{% else %}該退回{% endif %}</h3><p>{{ x.why }}</p><p class="trs__n"><a href="#{{ x.q }}">回去看第 {{ forloop.index }} 題</a><button type="button" class="bt bt--g" data-next>{% if forloop.last %}看結果{% else %}下一份{% endif %}{% include se-topic/ic.html n="arrow-right" %}</button></p></div></li>{% endfor %}</ol>
+    <div class="trr" id="trr" hidden tabindex="-1"><h3 id="trrH"></h3><dl><div><dt>有問題，你放行了</dt><dd><b id="trrA"></b>／{{ pg.tries | where: 'ok', false | size }} 份</dd></div><div><dt>沒問題，你退回了</dt><dd><b id="trrB"></b>／{{ pg.tries | where: 'ok', true | size }} 份</dd></div></dl><p id="trrS"></p><ul id="trrL"></ul><button type="button" class="bt bt--g" id="trrX">{% include se-topic/ic.html n="rotate-ccw" %}再練一次</button></div></div>
+</div></section>
