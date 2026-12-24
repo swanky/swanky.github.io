@@ -97,7 +97,7 @@ export function applyEdition(bookId, editionId, { check = false } = {}) {
       const notes = readFileSync(notesPath, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
       const shifted = notes.map((n) => shiftNote(n, moved, entry.fixes));
       const before = paragraphs(text);
-      const fits = (n, all) => (all[n.para - 1] || '').slice(0, n.offset).endsWith((n.anchor || '').replace(/^…/, ''));
+      const fits = (n, all) => (all[n.para - 1] || '').slice(0, n.offset).trimEnd().endsWith((n.anchor || '').replace(/^…/, ''));
       shifted.forEach((n, i) => {
         if (n.offset < 0 || !fits(notes[i], before) || fits(n, paras)) return;
         // 引文裡的字剛好被更正：照抓取時的同一套規則重新切一次

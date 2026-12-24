@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { applyEdition, correctChapter, replaceOnce, shiftNote } from '../tools/apply_text_corrections.mjs';
 import { parseFrontMatter } from '../tools/validate_content.mjs';
 
@@ -70,6 +71,34 @@ test('正文沒有排版代碼、缺字說明、亂碼與現代整理者的話',
         }
         for (const m of p.matchAll(/□/g)) if (!GAPS.has(`${b}/${e} ${pad}`)) found.push(`${b}/${e} ${pad} 第 ${i + 1} 段有打不出來的字：${p.slice(m.index - 8, m.index + 8)}`);
       });
+    }
+  }
+  assert.deepEqual(found, []);
+});
+
+// 簡體的「斗」「仆」各對兩個正體字，整批換很容易換過頭（2026-12-25 差點把「仰山斗」改成「仰山鬥」）
+test('量米的斗、北斗、斗室沒有寫成鬥，跌倒的仆沒有寫成僕', () => {
+  const bad = /[升北星山觔筋熨漏]鬥|鬥[室米酒粟大膽]|(?<!吾|我|小|老|二|兩|三|四|家|童|婢|奴|喚|命|令|呼)僕地|[驚顛僵蹶昏]僕|僕倒/;
+  const found = [];
+  for (const { b, e, dir } of editions) {
+    for (const f of readdirSync(join(dir, 'chapters'))) {
+      const t = readFileSync(join(dir, 'chapters', f), 'utf8');
+      for (const m of t.matchAll(new RegExp(bad, 'g'))) found.push(`${b}/${e} ${f.slice(0, 3)}：${t.slice(Math.max(0, m.index - 8), m.index + 8).replace(/\s+/g, ' ')}`);
+    }
+  }
+  assert.deepEqual(found, []);
+});
+
+// 每一條都是 2026-12-25 用簡繁詞庫掃出來、真的在站上出現過的轉錯字
+test('一個簡體字對兩個以上正體字的常見轉錯，沒有回來', () => {
+  // 用碼位寫，原文同步工具才不會把這裡的錯字也「改對」；依序是：皇（後）、鐘（繇）、五（採）、馬革（裏）屍等
+  const bad = /\u7687\u5f8c|\u5442\u5f8c|\u9418\u7e47|\u9418\u9997|\u9f8d\u9418|\u9418\u611b\u6975|\u9418\u9748\u6bd3|\u9418\u60c5\u5927\u58eb|\u4e94\u63a1|\u559d\u63a1|\u99ac\u9769\u88cf\u5c4d|\u8a69\u96f2：|\u66f8\u96f2：|\u4f46\u96f2：|\u5f80\u8907|\u4e0d\u8907\u4f86|\u6012\u767c\u6c96\u51a0|\u7d71\u79a6|\u5169\u9b25|\u676f\u5e79|\u559d\u5e79|\u66ec\u5e79|\u53c8\u4e7e\u9019|\u8239\u96bb\u9867\u6416|\u8239\u96bb\u6709\u516d|\u8d64\u9aef，\u7d05\u767c|\u982d\u5305\u88cf|\u500b\u5305\u88cf|\u53d6\u4e86\u5305\u88cf|\u4e0a\u5305\u88cf，/;
+  const found = [];
+  for (const { b, e, dir } of editions) {
+    if (b === 'honglou' && e === 'wikisource-120') continue; // 這一版來源整體繁簡混雜，頁面上另有說明
+    for (const f of readdirSync(join(dir, 'chapters'))) {
+      const t = readFileSync(join(dir, 'chapters', f), 'utf8');
+      for (const m of t.matchAll(new RegExp(bad, 'g'))) found.push(`${b}/${e} ${f.slice(0, 3)}：${t.slice(Math.max(0, m.index - 8), m.index + 8).replace(/\s+/g, ' ')}`);
     }
   }
   assert.deepEqual(found, []);
