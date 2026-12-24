@@ -1,0 +1,326 @@
+# 主題頁「測試」：/education/software-engineering/testing/，版型 _layouts/se-topic.html。
+# map 全貌圖的分段；levels 三個程度（items 三段加起來要剛好等於全貌圖上的每一項）；stories 真實的故事（on＝對到哪一項，src＝出處，可以多個）；books 書單（_data/se_library/index.json 的 key）。
+# jobs 解決手上的事：why 怎麼判斷；items 先做、照順序；add 遇到 w 的情況才加做 i；stop 做到哪裡可以停；整組共用的第一步寫在 pre（不要取名 first，Liquid 會當成「第一個欄位」）。
+# 項目代號：兩位數字在 checks.yml，其餘在 items.yml。測試 tests/se-topics.test.mjs 會核對數量和代號。
+id: testing
+name: 測試
+h: 42 種檢查，｜一半以上在上線之後
+lead: 左邊 20 種，在自己的環境就做得到；右邊 22 種，放上正式環境以後做。右邊做得再多，也代替不了左邊。點任何一項，看它是什麼、怎麼開始。
+hint: 顏色越深，出錯時被影響的人越多
+note: 42 種檢查照 <a href="https://www.youtube.com/watch?v=ZZ19zhYnDKY&amp;t=4432s" target="_blank" rel="noopener">Lauren Tan 2026 年 11 月演講的投影片</a>，監控在發布時和發布後各列一次。四個階段的分法來自 <a href="https://copyconstruct.medium.com/testing-in-production-the-safe-way-18ca102d0ef1" target="_blank" rel="noopener">Cindy Sridharan 2018 年的文章</a>，她的原圖列了 39 種。她寫明，在正式環境測試只適合自己管得到部署的線上服務，不適用手機 App、攸關安全的系統和嵌入式軟體。本站補充：整合測試、負載測試和效能剖析，在測試環境也能先做。問句分組、版面和人形圖是本站整理，人形圖只是示意。
+views:
+- id: map
+  t: 四個階段
+- id: lv
+  t: 三個程度
+- id: ai
+  t: AI 能接手多少
+- id: role
+  t: 以前誰負責
+- id: inc
+  t: 真實事故
+map:
+- name: 上線前
+  where: 在自己的環境做
+  who: 只影響團隊
+  cols:
+  - - q: 一小塊，對不對？
+      items: ['01', '03', '11', '04', '05']
+    - q: 有沒有違反規則？
+      items: ['12', '07', '06']
+    - q: 測試抓得到錯嗎？
+      items: ['09', '08']
+  - - q: 能用嗎？好用嗎？
+      items: ['02', '17', '13', '16', '14', '15']
+    - q: 夠快、夠安全嗎？
+      items: ['10', '20', '18', '19']
+- name: 部署
+  where: 放上正式環境，先不給人用
+  who: 不能影響到人
+  cols:
+  - - q: 在正式環境，也行嗎？
+      items: ['21', '25', '22', '24', '23', '26']
+- name: 發布
+  where: 一批一批開放
+  who: 只影響少數人
+  cols:
+  - - q: 少數人先用，有事嗎？
+      items: ['27', '30', '29', '28', '31']
+- name: 發布後
+  where: 所有人都在用
+  who: 可能影響所有人
+  cols:
+  - - q: 現在好不好？
+      items: ['36', '40', '34', '38', '33', '39', '32']
+  - - q: 主動試試看，會怎樣？
+      items: ['37', '35']
+    - q: 查得到、改得了嗎？
+      items: ['41', '42']
+levels:
+- who: 還沒寫過測試，或聽不懂工程師說的是哪一種。
+  goal: 先認得 8 種，聽得懂大家在說什麼。
+  read:
+  - k: 零基礎課
+    t: 知道對不對：錯誤從哪裡來，怎麼抓
+    u: learn/from-zero/testing/
+  - k: 圖解
+    t: 分清檢查和測試
+    u: checking-vs-testing/
+  - k: 事故
+    t: Therac-25 放射治療機
+    u: events/therac/
+  do: 挑一個你熟悉的功能，寫下三條錯了會出大事的規則。每條配三組例子：正常的、剛好在邊界的、不該發生的，都寫出應該得到什麼結果。手上沒有專案，就用這一頁的活動報名網站。
+  out: 三條規則，九組操作和應有的結果
+  items: ['02', '13', '16', '01', '21', '14', '15', '36']
+- who: 專案裡已經有測試，錯還是會漏出去。
+  goal: 再會用 15 種：測試自動重跑，也證明抓得到錯。
+  read:
+  - k: 圖解
+    t: 測試金字塔
+    u: test-pyramid/
+  - k: 做法
+    t: 持續整合
+    u: techniques/ci/
+  - k: 做法
+    t: 性質測試與變異測試
+    u: techniques/mutation-property/
+  do: 把現有的測試和寫法檢查接成一個指令。再故意改壞一行重要的規則，看有沒有測試失敗；沒有，就補一條。看完記得改回來。
+  out: 一個全部重跑的指令，和故意改壞之後的測試結果
+  items: ['12', '07', '09', '08', '03', '11', '17', '05', '10', '20', '25', '27', '30', '31', '34']
+- who: 上線出事，第一個被找的是你。
+  goal: 最後 19 種：一般測試不容易碰到的錯，和上線後才看得到的問題。
+  read:
+  - k: 事故
+    t: Knight Capital 的 45 分鐘
+    u: events/knight/
+  - k: 做法
+    t: 威脅建模
+    u: techniques/threat-modeling/
+  - k: 做法
+    t: 不究責的事故檢討
+    u: techniques/blameless/
+  do: 翻出上一次線上出的錯，在全貌圖上找：哪一種檢查，本來有機會先擋下它？把那一次的情況做成那種檢查。
+  out: 一條新的檢查，重跑得出上一次的錯
+  items: ['04', '06', '18', '19', '22', '23', '24', '26', '28', '29', '32', '33', '35', '37', '38', '39', '40', '41', '42']
+jobs:
+- group: 寫和改的時候
+  list:
+  - t: AI 交來一大包修改，看不完
+    why: 先請它交一張表：每條需求、正常和例外的情況、應有的結果、實際跑出來的證據。看表，再看有沒有改到不該改的地方。
+    items: ['13', '02', '14']
+    add:
+    - w: 有畫面要看
+      i: ['17']
+    - w: 懷疑它寫的測試沒在測
+      i: ['08']
+    stop: 表上每一條都有證據。碰到錢、權限和刪資料的修改，有人看過程式。
+  - t: 剛改完一個小地方，要交出去
+    why: 改得小，影響不一定小。先想這一改會動到哪條規則，測改的地方，再跑相關的舊功能。
+    items: ['01', '14']
+    add:
+    - w: 想讓每次提交都自動檢查
+      i: ['12', '07']
+    stop: 改的地方，和相關的舊功能，都過了。
+  - t: 測試全過，錯還是漏出去
+    why: 先照當時的資料和步驟，把那個錯重現出來，寫成一條修好前會失敗、修好後會過的測試。再看附近還有哪些規則沒測到。
+    items: ['14', '09', '08']
+    add:
+    - w: 輸入的花樣太多，人列不完
+      i: ['05', '04']
+    stop: 那個錯有測試守著，附近的重要規則也各有一條。
+- group: 交出去之前
+  list:
+  - t: 不確定這是不是對方要的
+    why: 動工前就講好誰來驗收、看什麼算過，不要等期限到了才改條件。
+    items: ['13', '16']
+    add:
+    - w: 兩個做法都符合需求，想知道哪個效果好，也有夠多人可以試
+      i: ['37']
+    stop: 對方照講好的條件自己試過，點頭了。
+  - t: 要和別人的系統接起來
+    why: 先把雙方用到的欄位、單位和行為寫成約定，兩邊改版時都跑一次。最後接上對方的測試環境，真的送一筆看看。
+    items: ['11', '21']
+    add:
+    - w: 對方的環境還沒好
+      i: ['03']
+    stop: 兩邊的約定都過，也真的送成功一筆。
+  - t: 會碰到錢、個資或權限
+    why: 先畫出資料怎麼流，寫下誰能看、誰能改、哪些事絕對不能發生兩次，再用實際的例子驗。
+    items: ['19', '13', '02']
+    add:
+    - w: 對外開放，值得請人來攻看看（要先拿到授權）
+      i: ['18']
+    - w: 規則又複雜、又錯不起
+      i: ['06']
+    - w: 以後要查得到誰做了什麼
+      i: ['41']
+    stop: 每一條「不能發生」都有人試過，結果留著。
+- group: 上線前後
+  list:
+  - t: 明天要上線
+    why: 先確認新版和舊版的數字分得開看，約好變差多少就停、怎麼退。裝好以後先跑最短的一份清單：打得開、能登入、查得到一筆資料。沒過就不開放。
+    items: ['28', '25', '15', '27']
+    add:
+    - w: 想先裝好，晚點再打開
+      i: ['30']
+    stop: 看滿事先約好的時間和人數，數字沒變差，才放給所有人。
+  - t: 活動快到了，怕人一多就掛
+    why: 先寫清楚：多少人同時用的時候，要多快、錯多少以內。沒有這一行，測完也不知道算不算過。
+    items: ['20', '23']
+    add:
+    - w: 活動要開好幾天
+      i: ['26']
+    stop: 照預估的最多人數測過，速度和錯誤都在約定裡面。
+  - t: 要把舊系統換掉
+    why: 先拿以前的資料跑兩邊，逐筆比。再複製一小部分真的流量給新版，事先確認它不會真的扣款、寄信或改資料。舊版也可能本來就是錯的，對不上先查誰對。
+    items: ['22', '24', '29', '28']
+    add:
+    - w: 要自己動手把流量複製一份
+      i: ['32']
+    stop: 流量全部搬完，也試過切得回去。
+- group: 線上出狀況
+  pre: 還在影響人的話，先照處理手冊把影響壓下來，紀錄留著；穩了再往下查。
+  list:
+  - t: 變慢了，不知道慢在哪
+    why: 先看哪些人、哪個動作特別慢，再追一次慢的操作，看卡在哪一站。確定慢在程式裡面，才拆開量。
+    items: ['40', '38', '33']
+    add:
+    - w: 改完了，要證明真的變快
+      i: ['10']
+    stop: 找到最慢的那一段，改完再量一次，數字真的變好。
+  - t: 出錯了，查不出原因
+    why: 先看錯誤有沒有集中在同一個地方：同一款手機、同一個版本、同一個動作。算錯錢、重複報名這種，程式可能完全沒報錯，就直接從紀錄查那一筆。
+    items: ['31', '34']
+    add:
+    - w: 現有的紀錄不夠看
+      i: ['39']
+    - w: 一定要用真的流量才重現得了，個資也處理好了
+      i: ['32']
+    stop: 說得出原因，也重現得出來。
+  - t: 同樣的事故又來一次
+    why: 翻出上次說要改的事，查哪一件沒做、哪一件做了沒用。先修掉重複發生的原因，再補一條能證明修好了的測試或警報。
+    items: ['42', '14', '36']
+    add:
+    - w: 想確認壞掉一部分也撐得住，而且隨時能喊停
+      i: ['35']
+    stop: 上次說要改的，每一件都有下落；新的檢查真的會響。
+end: 沒做到的、不確定的，直接寫出來。需要人決定的，先停下來問。
+stories_note: 每一件都有公開的報告或紀錄。按鈕上的檢查，有的報告直接提到，有的是本站照原因對上去的。
+stories:
+- key: event-therac
+  name: Therac-25
+  'on':
+  - item: '01'
+    text: 調查論文寫著：單元測試和軟體測試看來做得很少，力氣多半花在整台機器的測試上。
+  src:
+  - t: Leveson、Turner 的調查論文（1993）
+    u: https://www.cs.columbia.edu/~junfeng/08fa-e6998/sched/readings/therac25.pdf
+- key: event-patriot
+  name: 愛國者飛彈
+  'on':
+  - item: '26'
+    text: 連開約 20 小時，雷達就可能看錯位置。出事那一組，已經連開超過 100 小時。
+  src:
+  - t: 美國審計署的調查報告（1992，網路存檔）
+    u: https://web.archive.org/web/20130128004841/http://www.fas.org/spp/starwars/gao/im92026.htm
+- key: event-pentium
+  name: Pentium 除法錯誤
+  'on':
+  - item: '06'
+    text: 查表漏了幾格，只有特定的數字組合會踩到。後來 AMD 替自己晶片的除法演算法核心，做了一份由機器檢查過的數學證明。
+  src:
+  - t: Intel 白皮書（1994）
+    u: https://www.ardent-tool.com/CPU/Intel/fdiv/white11.pdf
+  - t: AMD K5 除法演算法的機器證明（1996）
+    u: https://www.cs.utexas.edu/~moore/publications/divide_paper.pdf
+- key: event-ariane
+  name: 亞利安五號
+  'on':
+  - item: '21'
+    text: 模擬整趟飛行時，用模擬的訊號代替真的導航系統。真的那套也接上去測過，但只測了接線和通訊。
+  src:
+  - t: 事故調查委員會報告（1996）
+    u: https://www-users.cse.umn.edu/~arnold/disasters/ariane5rep.html
+- key: event-mco
+  name: 火星氣候探測者號
+  'on':
+  - item: '11'
+    text: 介面文件規定用公制，交過來的檔案卻是英制，收的那一邊以為對方照規定給。
+  src:
+  - t: NASA 調查委員會第一階段報告（1999）
+    u: https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf
+- key: event-horizon
+  name: 英國郵局 Horizon
+  'on':
+  - item: '41'
+    text: 技術人員可以從遠端更動分局的帳，分局經理可能完全不知道。2009 年以前，系統沒有記下誰進去過；到 2015 年 7 月為止，也只記登入和登出。
+  src:
+  - t: 英國高等法院判決（2019），第 540、1008 段
+    u: https://www.judiciary.uk/wp-content/uploads/2019/12/bates-v-post-office-judgment.pdf
+- key: event-knight
+  name: Knight Capital
+  'on':
+  - item: '14'
+    text: 2005 年搬動了計數的那一段，美國證管會的命令寫著：搬完沒有重新測過。
+  - item: '28'
+    text: 開盤前系統寄出 97 封提到錯誤的自動郵件，它們沒有被設計成警報，多半沒有人看。
+  src:
+  - t: 美國證管會的行政命令（2013）
+    u: https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf
+- key: event-hcgov
+  name: HealthCare.gov
+  'on':
+  - item: '23'
+    text: 上線前不到五天，才在小規模的效能測試裡發現，撐得住的同時上線人數，遠比規劃的少。
+  src:
+  - t: 美國衛生部監察長辦公室報告 OEI-06-14-00350（2016）
+    u: https://oig.hhs.gov/documents/evaluation/2981/OEI-06-14-00350-Complete%20Report.pdf
+- key: event-heartbleed
+  name: Heartbleed
+  'on':
+  - item: '04'
+    text: 一年後，有人用不算複雜的模糊測試，在自己的電腦上跑約 6 小時，就讓這個洞現形。他也說，漏洞公開當時，這個工具大概還沒這麼好用。
+  src:
+  - t: Hanno Böck 的重現紀錄（2015）
+    u: https://blog.hboeck.de/archives/868-How-Heartbleed-couldve-been-found.html
+- key: event-max
+  name: 波音 737 MAX
+  'on':
+  - item: '16'
+    text: 美國運輸安全委員會指出：評估時沒有考慮到好幾個警報一起響，機師會先處理哪一個。
+  src:
+  - t: 美國運輸安全委員會建議報告（2019）
+    u: https://www.ntsb.gov/investigations/AccidentReports/Reports/ASR1901.pdf
+- key: event-fb21
+  name: Facebook 2021
+  'on':
+  - item: '35'
+    text: 他們平常會演練整個區域斷線，但沒有演練過骨幹網路全部斷掉。
+  src:
+  - t: Meta 工程部落格（2021）
+    u: https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/
+- key: event-xz
+  name: xz 後門
+  'on':
+  - item: '33'
+    text: 登入從 0.3 秒變成 0.8 秒，他用效能工具一路追，追到一個後門。
+  src:
+  - t: Andres Freund 的公開信（2024）
+    u: https://www.openwall.com/lists/oss-security/2024/03/29/4
+- key: event-crowdstrike
+  name: CrowdStrike
+  'on':
+  - item: '27'
+    text: 這個更新沒有分批，當時連著線、版本符合的 Windows 電腦都可能收到。根因報告列的改善之一，就是以後要分批發布。
+  src:
+  - t: CrowdStrike 根因報告（2024）
+    u: https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf
+- key: event-cf25
+  name: Cloudflare 2025
+  'on':
+  - item: '25'
+    text: 自己系統做出來的設定檔大了一倍，超過程式能處理的上限，一讀就當掉。事後他們要把這種檔案當成外面來的一樣檢查。
+  src:
+  - t: Cloudflare 事後報告（2025）
+    u: https://blog.cloudflare.com/18-november-2025-outage/
+books: [book-tdd-by-example, book-legacy-code, book-release-it, book-design-things]

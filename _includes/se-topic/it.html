@@ -1,0 +1,5 @@
+{%- comment -%} 全貌圖上的一項。沒有 JavaScript 時點下去跳到頁尾的完整說明；有的話開側邊說明 {%- endcomment -%}
+{%- include se-topic/get.html ref=include.ref -%}
+{%- assign inc = '' -%}{%- assign incn = 0 -%}
+{%- for s in t.stories -%}{%- for o in s.on -%}{%- if o.item == ref -%}{%- if incn == 0 -%}{%- if s.name -%}{%- assign inc = s.name -%}{%- else -%}{%- assign r = all | where: 'key', s.key | first -%}{%- assign inc = r.t -%}{%- endif -%}{%- endif -%}{%- assign incn = incn | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+<a class="it" href="#{{ aid }}" data-it="{{ aid }}" data-ic="{{ x.icon }}" data-lv="{{ lv }}"{% if x.ai %} data-ai="{{ x.ai }}"{% endif %}{% if x.role %} data-role="{{ x.role }}"{% endif %}{% if x.org %} data-org="{{ x.org }}"{% endif %}{% if incn > 0 %} data-inc="{{ inc | escape }}{% if incn > 1 %} 等 {{ incn }} 件{% endif %}"{% endif %}><i>{% include se-topic/ic.html n=x.icon %}</i><span><b>{{ nm | escape }}</b><small{% if nm != en %} lang="en"{% endif %}>{{ x.zh | default: en | escape }}</small></span></a>

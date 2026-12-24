@@ -1,0 +1,15 @@
+{%- comment -%}
+把一個項目代號（ref）換成可以用的欄位，給同一頁的其他元件讀：
+x＝資料、doc＝做法條目（只有 t: 有）、aid＝網址錨點、nm／en＝名稱、def＝一句話說明、lv＝程度（0–2）。
+前提：版型先設好 t（主題資料）和 techs（全部做法條目）。
+{%- endcomment -%}
+{%- assign ref = include.ref -%}{%- assign doc = nil -%}
+{%- assign x = site.data.se_topics.checks[ref] -%}
+{%- if x -%}{%- assign aid = 't-' | append: ref -%}
+{%- else -%}
+  {%- assign x = site.data.se_topics.items[ref] -%}{%- assign aid = ref | slice: 2, 60 -%}
+  {%- assign rk = ref | slice: 0, 2 -%}
+  {%- if rk == 't:' -%}{%- assign dk = 'tech-' | append: aid -%}{%- assign doc = techs | where: 'key', dk | first -%}{%- endif -%}
+{%- endif -%}
+{%- assign nm = x.t | default: doc.title -%}{%- assign en = x.en | default: doc.en -%}{%- assign def = x.what | default: doc.line -%}
+{%- for l in t.levels -%}{%- if l.items contains ref -%}{%- assign lv = forloop.index0 -%}{%- endif -%}{%- endfor -%}

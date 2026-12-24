@@ -71,7 +71,13 @@
             <li><a href="{{ '/education/ai/prompt-cheatsheet/' | relative_url }}">台灣版提示詞小抄</a></li>
             <li><a href="{{ '/education/crypto/' | relative_url }}">Web3 學習分享</a></li>
             <li><a href="{{ '/education/crypto/wiki/' | relative_url }}">Web3 知識庫</a></li>
-            <li><a href="{{ '/education/software-engineering/' | relative_url }}">軟體工程學習分享</a></li>
+            <li class="dropdown"><a href="{{ '/education/software-engineering/' | relative_url }}"><span>軟體工程學習分享</span> <i class="bi bi-chevron-right"></i></a>
+              <ul>
+                <li><a href="{{ '/education/software-engineering/' | relative_url }}">總覽</a></li>
+                {% for x in site.data.se_topics.index %}<li><a href="{{ x.id | prepend: '/education/software-engineering/' | append: '/' | relative_url }}">{{ x.t }}</a></li>
+                {% endfor %}
+              </ul>
+            </li>
           </ul>
         </li>
         <li class="dropdown"><a href="{{ '/explore/' | relative_url }}"{% if explore_navs contains nav_active %} class="active" aria-current="true"{% endif %}><span>自我探索</span> <i class="bi bi-chevron-down"></i></a>
@@ -208,6 +214,8 @@
         <a href="{{ '/education/crypto/bitcoin-atlas/' | relative_url }}">比特幣人物與作品</a>
         <a href="{{ '/education/crypto/wiki/' | relative_url }}">Web3 知識庫</a>
         <a href="{{ '/education/software-engineering/' | relative_url }}">軟體工程學習分享</a>
+        {% for x in site.data.se_topics.index %}<a href="{{ x.id | prepend: '/education/software-engineering/' | append: '/' | relative_url }}">{{ x.nav | default: x.t }}</a>
+        {% endfor %}
       </div>
     </section>
 

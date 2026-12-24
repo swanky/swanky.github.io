@@ -1,0 +1,306 @@
+# 主題頁「DevOps」：/education/software-engineering/devops/，版型 _layouts/se-topic.html。欄位說明見 testing.yml 開頭。
+# 項目代號：兩位數字在 checks.yml，其餘在 items.yml。測試 tests/se-topics.test.mjs 會核對數量和代號。
+id: devops
+name: DevOps
+h: DevOps 讓一次改動，｜安全地繞完一圈
+lead: 一次改動從起跑線出發，走完五站再繞回來，這次的問題變成下次的檢查。改動越小，越好找錯，也越好退。點任何一項，看它是什麼、怎麼開始。
+hint: 照 1 到 5 走一圈，就是一次改動的路
+note: 五站是本站整理的分法。34 項裡，22 項來自<a href="/education/software-engineering/testing/">測試那張圖</a>的右半邊，12 項是站內既有的做法和圖解。
+views:
+- id: map
+  t: 五站
+- id: lv
+  t: 三個程度
+- id: inc
+  t: 真實事故
+map:
+- name: 合進來
+  sub: 改好的，當天就合在一起
+  items: ['t:version-control', 't:code-review', 't:ci', 't:supply-chain']
+- name: 送上去
+  sub: 放上正式環境，先不給人用
+  items:
+  - g:deployment-pipeline
+  - t:continuous-delivery
+  - t:containers-iac
+  - t:twelve-factor
+  - '21'
+  - '25'
+  - '22'
+  - '24'
+  - '23'
+  - '26'
+- name: 放出去
+  sub: 一批一批開放，有問題就退
+  items: ['30', '27', '29', '28', '31']
+- name: 看得見
+  sub: 現在好不好，出事查得到
+  items: ['t:observability', '36', '40', '34', '38', '33', '39', '32']
+- name: 學起來
+  sub: 這次發現的，決定下次怎麼做
+  items: ['t:blameless', 't:error-budget', 'g:dora-metrics', '42', '35', '37', '41']
+levels:
+- who: 聽過 DevOps，說不出它在做什麼。
+  goal: 先認得 8 項，看得懂一次改動怎麼走到使用者面前。
+  read:
+  - k: 零基礎課
+    t: 送上線：從你的電腦到訪客眼前
+    u: learn/from-zero/shipping/
+  - k: 圖解
+    t: 部署管線
+    u: deployment-pipeline/
+  - k: 故事
+    t: 第一屆 DevOpsDays
+    u: events/devopsdays/
+  do: 挑你們上一次上線，把從改完到使用者看到的每一步寫成一行，旁邊標出等了多久。手上沒有專案，就問一位做軟體的朋友，請他講一次給你聽。
+  out: 一張步驟表，等最久的那一步有圈起來
+  items:
+  - t:version-control
+  - t:code-review
+  - t:ci
+  - g:deployment-pipeline
+  - t:continuous-delivery
+  - '27'
+  - '36'
+  - t:blameless
+- who: 已經有自動測試或自動上線，每次上線還是緊張。
+  goal: 再會用 12 項：每次上線都小，先給少數人用，有問題就停。
+  read:
+  - k: 做法
+    t: 持續交付
+    u: techniques/continuous-delivery/
+  - k: 做法
+    t: 功能開關
+    u: techniques/feature-flags/
+  - k: 做法
+    t: 可觀測性
+    u: techniques/observability/
+  do: 下一個小功能，先用開關藏著上線。自己人試過，再開給一小群一般的使用者；事先約好要看滿多少人次，數字沒變差才放大。
+  out: 一次先藏著上線、再一批一批打開的紀錄
+  items: ['30', 't:containers-iac', 't:twelve-factor', '21', '25', '29', '28', '31', '34', '40', 't:observability', 'g:dora-metrics']
+- who: 服務掛了，由你決定先做什麼。
+  goal: 最後 14 項：可以壞多少、怎麼練習出事、怎麼查到底。
+  read:
+  - k: 做法
+    t: SLO、錯誤預算與不究責檢討
+    u: techniques/error-budget/
+  - k: 圖解
+    t: DORA 五項指標
+    u: dora-metrics/
+  - k: 事故
+    t: Facebook 從網路上消失
+    u: events/fb21/
+  do: 挑一個使用者最在意的動作，訂一個目標，再算還能失敗幾次。例如最近 30 天有一萬次報名，目標是 99.9% 成功，最多就是失敗 10 次；已經失敗 7 次，還剩 3 次。
+  out: 一個目標，和目前還能失敗幾次
+  items: ['t:supply-chain', '22', '24', '23', '26', 't:error-budget', '38', '33', '39', '42', '35', '37', '32', '41']
+jobs:
+- group: 上線之前
+  list:
+  - t: 每次上線都要弄一整晚
+    why: 把最近一次上線的每一步列出來，分開記：真的在做多久、在等多久。先改最久的那一段，常常是在等人、等機器、等下一班。
+    items: ['t:continuous-delivery', 'g:deployment-pipeline']
+    add:
+    - w: 最久的是等測試，或等大家的修改合起來
+      i: ['t:ci']
+    - w: 想知道改了以後有沒有變快
+      i: ['g:dora-metrics']
+    stop: 下一次上線，最久的那一段真的變短。
+  - t: 測試機正常，正式機就壞
+    why: 兩邊跑同一份程式，環境照同一份檔案建起來，只有網址、密碼這類不同的另外放。有人手動改過、沒寫下來的地方，先找出來。
+    items: ['t:containers-iac', 't:twelve-factor', '25']
+    add:
+    - w: 接到別人的服務才壞
+      i: ['21']
+    stop: 兩邊剩下的不同，每一個都說得出為什麼。
+  - t: 明天要上線
+    why: 先確認新版和舊版的數字分得開看，約好變差多少就停、怎麼退。裝好以後，自己先走一遍最重要的流程，沒過就不開放。
+    items: ['28', '25', '27']
+    add:
+    - w: 想先裝好，晚點再打開
+      i: ['30']
+    stop: 看滿事先約好的時間和人數，數字沒變差，才放給所有人。
+  - t: 要把舊系統換掉
+    why: 先拿以前的資料跑兩邊，逐筆比。再複製一小部分真的流量給新版，事先確認它不會真的扣款、寄信或改資料。舊版也可能本來就是錯的，對不上先查誰對。
+    items: ['22', '24', '29', '28']
+    add:
+    - w: 要自己動手把流量複製一份
+      i: ['32']
+    stop: 流量全部搬完，也試過切得回去。
+- group: 線上出狀況
+  pre: 還在影響人的話，先照處理手冊把影響壓下來，紀錄留著；穩了再往下查。
+  list:
+  - t: 監控全綠，使用者卻說壞了
+    why: 先問清楚：幾點、用什麼手機、按了什麼、看到什麼。照著做一次，再去查那段時間的數字和紀錄。機器沒事，不代表畫面打得開。
+    items: ['40', '34']
+    add:
+    - w: 那一次操作，根本沒留下紀錄
+      i: ['t:observability']
+    stop: 重現得出來，或說得出還缺哪一種紀錄。
+  - t: 變慢了，不知道慢在哪
+    why: 先看哪些人、哪個動作特別慢，再追一次慢的操作，看卡在哪一站。確定慢在程式裡面，才拆開量。
+    items: ['40', '38', '33']
+    stop: 找到最慢的那一段，改完再量一次，數字真的變好。
+  - t: 出錯了，查不出原因
+    why: 先看錯誤有沒有集中在同一個地方：同一款手機、同一個版本、同一個動作。算錯錢、重複報名這種，程式可能完全沒報錯，就直接從紀錄查那一筆。
+    items: ['31', '34']
+    add:
+    - w: 現有的紀錄不夠看
+      i: ['39']
+    - w: 一定要用真的流量才重現得了，個資也處理好了
+      i: ['32']
+    stop: 說得出原因，也重現得出來。
+  - t: 同樣的事故又來一次
+    why: 翻出上次說要改的事，查哪一件沒做、哪一件做了沒用。先修掉重複發生的原因，再補一條能證明修好了的測試或警報。
+    items: ['t:blameless', '42', '36']
+    add:
+    - w: 想確認壞掉一部分也撐得住，而且隨時能喊停
+      i: ['35']
+    stop: 上次說要改的，每一件都有下落；新的檢查真的會響。
+- group: 想改做法
+  list:
+  - t: 別人的套件爆出漏洞，不知道自己有沒有中
+    why: 列出正在跑的系統用了哪些套件、哪一版，套件裡面又帶進來的也算。拿公告去比，分成三堆：有中、沒中、還不確定。
+    items: ['t:supply-chain']
+    add:
+    - w: 事後要拿得出「都查過了」的紀錄
+      i: ['41']
+    stop: 每一套系統都有結果，修好的再比一次。
+  - t: 要先加新功能，還是先讓服務穩一點
+    why: 先講好可以壞多少。還有額度，就繼續上新功能；快用完了，就先修。會動到錢、個資或救不回來的，額度再多也要另外把關。
+    items: ['t:error-budget', '36']
+    add:
+    - w: 想看有沒有顧了快、丟了穩
+      i: ['g:dora-metrics']
+    stop: 目標、剩下的額度、用完了怎麼辦，三件都寫下來。
+  - t: 改完怕壞，越拖越不敢上
+    why: 先問最怕哪一步。怕和別人的修改打架，就切小、每天合；怕改壞舊功能，就先補測試；怕影響太多人，就先給少數人用。
+    items: ['t:version-control', 't:ci']
+    add:
+    - w: 做到一半，還不能給人看
+      i: ['30']
+    - w: 怕一出事就影響所有人
+      i: ['27']
+    stop: 今天改的，今天就合得回去。
+end: 沒做到的、不確定的，直接寫出來。會動到正式環境的，先停下來問。
+stories_note: 這些事，都落在五站裡的某一項。按鈕上的，有的報告直接提到，有的是本站照原因對上去的。
+stories:
+- key: event-patriot
+  name: 愛國者飛彈
+  'on':
+  - item: '26'
+    text: 連開約 20 小時，雷達就可能看錯位置。出事那一組，已經連開超過 100 小時。
+  src:
+  - t: 美國審計署的調查報告（1992，網路存檔）
+    u: https://web.archive.org/web/20130128004841/http://www.fas.org/spp/starwars/gao/im92026.htm
+- key: event-ariane
+  name: 亞利安五號
+  'on':
+  - item: '21'
+    text: 模擬整趟飛行時，用模擬的訊號代替真的導航系統。真的那套也接上去測過，但只測了接線和通訊。
+  src:
+  - t: 事故調查委員會報告（1996）
+    u: https://www-users.cse.umn.edu/~arnold/disasters/ariane5rep.html
+- key: event-horizon
+  name: 英國郵局 Horizon
+  'on':
+  - item: '41'
+    text: 技術人員可以從遠端更動分局的帳，分局經理可能完全不知道。2009 年以前，系統沒有記下誰進去過；到 2015 年 7 月為止，也只記登入和登出。
+  src:
+  - t: 英國高等法院判決（2019），第 540、1008 段
+    u: https://www.judiciary.uk/wp-content/uploads/2019/12/bates-v-post-office-judgment.pdf
+- key: event-devopsdays
+  name: 第一屆 DevOpsDays
+  'on':
+  - item: g:deployment-pipeline
+    text: 寫程式的人和負責讓服務跑得穩的人，坐下來談同一件事。議程裡就有一場講持續整合、管線和部署。
+  src:
+  - t: 第一屆 DevOpsDays 議程（2009）
+    u: https://legacy.devopsdays.org/events/2009-ghent/program
+- key: event-knight
+  name: Knight Capital
+  'on':
+  - item: '28'
+    text: 八台機器，漏裝了一台。開盤前系統寄出 97 封提到錯誤的自動郵件，它們沒有被設計成警報，多半沒有人看。
+  src:
+  - t: 美國證管會的行政命令（2013）
+    u: https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf
+- key: event-hcgov
+  name: HealthCare.gov
+  'on':
+  - item: '23'
+    text: 上線前不到五天，才在小規模的效能測試裡發現，撐得住的同時上線人數，遠比規劃的少。
+  src:
+  - t: 美國衛生部監察長辦公室報告 OEI-06-14-00350（2016）
+    u: https://oig.hhs.gov/documents/evaluation/2981/OEI-06-14-00350-Complete%20Report.pdf
+- key: event-leftpad
+  name: left-pad
+  'on':
+  - item: t:supply-chain
+    text: 一個只有幾行的小套件被作者收回。許多間接用到它的專案，突然沒辦法重新安裝。
+- key: event-gitlab
+  name: GitLab
+  'on':
+  - item: t:blameless
+    text: 工程師刪錯了資料庫。報告接著追問：備份為什麼失敗？失敗了，為什麼沒有人收到通知？
+- key: event-s3
+  name: AWS S3
+  'on':
+  - item: t:blameless
+    text: 打錯一個參數，關掉一大批機器。他們改的是工具，讓它一次關不了那麼多。
+- key: event-solarwinds
+  name: SolarWinds
+  'on':
+  - item: t:supply-chain
+    text: 攻擊者在做安裝檔的那台機器上動手腳，出來的檔案照樣蓋著原廠的章。
+- key: event-fb21
+  name: Facebook 2021
+  'on':
+  - item: '35'
+    text: 他們平常會演練整個區域斷線，但沒有演練過骨幹網路全部斷掉。
+  src:
+  - t: Meta 工程部落格（2021）
+    u: https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/
+- key: event-log4shell
+  name: Log4Shell
+  'on':
+  - item: t:supply-chain
+    text: 要修，得先找到哪些系統用了它、哪一版。軟體成分表就是為了這件事做的；不過美國政府 2022 年做檢討時，訪談了已經在用成分表的團體，沒有一個說自己是靠它找到的。
+  src:
+  - t: 美國網路安全審查委員會：Log4j 檢討報告（2022）
+    u: https://www.cisa.gov/sites/default/files/publications/CSRB-Report-on-Log4-July-11-2022_508.pdf
+- key: event-xz
+  name: xz 後門
+  'on':
+  - item: '33'
+    text: 登入從 0.3 秒變成 0.8 秒，他用效能工具一路追，追到一個後門。
+  src:
+  - t: Andres Freund 的公開信（2024）
+    u: https://www.openwall.com/lists/oss-security/2024/03/29/4
+- key: event-crowdstrike
+  name: CrowdStrike
+  'on':
+  - item: '27'
+    text: 這個更新沒有分批，當時連著線、版本符合的 Windows 電腦都可能收到。根因報告列的改善之一，就是以後要分批發布。
+  src:
+  - t: CrowdStrike 根因報告（2024）
+    u: https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf
+- key: event-shai
+  name: Shai-Hulud
+  'on':
+  - item: t:supply-chain
+    text: 偷到一個開發者的鑰匙，就用他的名義，把動過手腳的版本發布到他的其他套件。
+- key: event-cf25
+  name: Cloudflare 2025
+  'on':
+  - item: '25'
+    text: 自己系統做出來的設定檔大了一倍，超過程式能處理的上限，一讀就當掉。事後他們要把這種檔案當成外面來的一樣檢查。
+  src:
+  - t: Cloudflare 事後報告（2025）
+    u: https://blog.cloudflare.com/18-november-2025-outage/
+books:
+- book-phoenix
+- book-continuous-delivery
+- book-accelerate
+- book-sre
+- book-release-it
+- book-team-topologies

@@ -23,7 +23,7 @@ breadcrumbs:
 {% assign entry = site.data.se_entry %}{% assign lib = site.data.se_library.index %}
 {% assign all = lib.events | concat: lib.people | concat: lib.techniques | concat: lib.books | concat: lib.articles | concat: lib.play %}
 {% assign base = '/education/software-engineering/' %}
-<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261223-1">
+<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261224-1">
 <link rel="stylesheet" href="{{ '/assets/css/se-play.css' | relative_url }}?v=20261223-1">
 {% assign ax = tl.axis %}
 {% assign allnodes = tl.acts[0].nodes | concat: tl.acts[1].nodes %}
@@ -34,6 +34,13 @@ breadcrumbs:
     <div class="tl-wrap">
       <h1 id="tl-h1"><small>軟體工程學習分享｜最先進的軟體工程</small><span class="kt">瓶頸一直</span><span class="kt">在搬家</span></h1>
       <p class="tl-hero__lead">最先進不是工具名單。把一件工作拆成五格來看：從 1968 到今天，每一次進步，都在回應當時最卡的那一格。<a class="tl-hero__start" href="{{ '/education/software-engineering/learn/from-zero/' | relative_url }}" onclick="if(window.gtag){gtag('event','se_start_click',{cta_position:'hero'});}">沒碰過程式？先從這裡開始 →</a></p>
+
+      <nav class="tl-topics" aria-labelledby="tl-topics-h">
+        <h2 id="tl-topics-h">想專心學一個主題？<span class="kt">先看它的全貌圖</span></h2>
+        <ul>{% for x in site.data.se_topics.index %}{% assign t = site.data.se_topics[x.id] %}
+          <li><a href="{{ base | append: x.id | append: '/' | relative_url }}" onclick="if(window.gtag){gtag('event','se_topic_click',{topic:'{{ x.id }}',cta_position:'hero'});}">{% include se-topic/pic.html %}<b>{{ x.t }}</b><i>{{ x.n }} {{ x.unit }}</i><span>{{ x.one }}</span></a></li>{% endfor %}
+        </ul>
+      </nav>
 
       <nav class="ax ax--hero" aria-label="五格軸與十個年份">
         <p class="ax__cap">{{ ax.title }}<span>金點＝現在最卡的那一格</span></p>

@@ -146,6 +146,9 @@ layout: default
       {% endcase %}
 
       {% if page.note %}<p class="sel-note">補充：{{ page.note | escape }}</p>{% endif %}
+      {%- if k == "tech" -%}{%- assign slug = page.key | remove_first: "tech-" -%}{%- capture ref -%}"t:{{ slug }}"{%- endcapture -%}
+      {%- capture maps -%}{%- for x in site.data.se_topics.index -%}{%- assign inmap = site.data.se_topics[x.id].levels | jsonify -%}{%- if inmap contains ref -%}<a href="{{ base | append: x.id | append: '/' | relative_url }}#{{ slug }}">{{ x.t }}</a>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+      {%- if maps != "" %}<p class="sel-note">在全貌圖上看它的位置：{{ maps | replace: "</a><a", "</a>、<a" }}</p>{% endif -%}{%- endif %}
 
       {% if k == "play" and page.core %}
       <details class="sel-pro" id="math">

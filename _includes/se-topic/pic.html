@@ -1,0 +1,32 @@
+{%- comment -%}
+全貌圖的縮圖。t＝主題資料（呼叫前設好）；level 有給的話，只亮起那個程度的項目（單色，用在「照程度讀」）；沒給就是彩色版（入口頁）。
+{%- endcomment -%}
+{%- assign lit = nil -%}{%- if include.level -%}{%- assign lit = t.levels[include.level].items -%}{%- endif -%}
+{%- case t.id -%}
+{%- when 'testing' -%}
+<svg class="pic" viewBox="0 0 316 132" aria-hidden="true">
+{%- unless lit -%}<path d="M10 0h91v132H10a10 10 0 0 1-10-10V10A10 10 0 0 1 10 0z" fill="#dfe8fb"/><path d="M112 0h52v132h-52z" fill="#fdf0c9"/><path d="M164 0h52v132h-52z" fill="#f9dc88"/><path d="M216 0h90a10 10 0 0 1 10 10v112a10 10 0 0 1-10 10h-90z" fill="#eeb427"/>{%- endunless -%}
+<path d="M103 0h7v132h-7z" fill="{% if lit %}var(--hl){% else %}#e5a300{% endif %}"/>
+{%- assign xs = '6,53,117,169,221,269' | split: ',' -%}{%- assign fills = '#264b9d,#264b9d,#a87400,#8a5d00,#1c1a17,#1c1a17' | split: ',' -%}{%- assign k = 0 -%}
+{%- for a in t.map -%}{%- for c in a.cols -%}{%- assign y = 7 -%}{%- for g in c -%}{%- for i in g.items -%}<rect x="{{ xs[k] }}" y="{{ y }}" width="42" height="7" rx="3.5" fill="{% if lit %}{% if lit contains i %}var(--hl){% else %}var(--dim){% endif %}{% else %}{{ fills[k] }}{% endif %}"/>{%- assign y = y | plus: 11 -%}{%- endfor -%}{%- assign y = y | plus: 7 -%}{%- endfor -%}{%- assign k = k | plus: 1 -%}{%- endfor -%}{%- endfor -%}
+</svg>
+{%- when 'devops' -%}
+<svg class="pic" viewBox="0 0 312 146" aria-hidden="true">
+{%- assign road = 'M7 73V33a26 26 0 0 1 26-26H279a26 26 0 0 1 26 26V113a26 26 0 0 1-26 26H33a26 26 0 0 1-26-26Z' -%}
+{%- if lit -%}<path d="{{ road }}" fill="none" stroke="var(--ln)" stroke-width="11"/><path d="M28 82h256" stroke="var(--ln)" stroke-width="2"/>
+{%- else -%}<path d="{{ road }}" fill="#fffdf9"/>{%- assign cuts = '0,16.9,33.1,50,74,100' | split: ',' -%}{%- assign cols = '#264b9d,#f9dc88,#efb52c,#d08a00,#121b36' | split: ',' -%}{%- for c in cols -%}{%- assign a0 = cuts[forloop.index0] | plus: 0 -%}{%- assign a1 = cuts[forloop.index] | minus: a0 -%}<path d="{{ road }}" pathLength="100" fill="none" stroke="{{ c }}" stroke-width="13" stroke-dasharray="{{ a1 | round: 1 }} 200" stroke-dashoffset="-{{ a0 }}"/>{%- endfor -%}<path d="M28 82h256" stroke="#1c1a17" stroke-width="1.6"/>
+{%- endif -%}
+{%- assign px = '28,102,234,177,28' | split: ',' -%}{%- assign py = '24,24,24,88,88' | split: ',' -%}{%- assign pk = '1,2,1,2,2' | split: ',' -%}{%- assign fills = '#264b9d,#e0b43c,#efb52c,#d08a00,#121b36' | split: ',' -%}
+{%- for a in t.map -%}{%- assign s = forloop.index0 -%}{%- assign kc = pk[s] | plus: 0 -%}{%- for i in a.items -%}{%- assign col = forloop.index0 | modulo: kc | times: 57 | plus: px[s] -%}{%- assign row = forloop.index0 | divided_by: kc | times: 11 | plus: py[s] -%}<rect x="{{ col }}" y="{{ row }}" width="50" height="7" rx="3.5" fill="{% if lit %}{% if lit contains i %}var(--hl){% else %}var(--dim){% endif %}{% else %}{{ fills[s] }}{% endif %}"/>{%- endfor -%}{%- endfor -%}
+</svg>
+{%- when 'agile' -%}
+<svg class="pic" viewBox="0 0 300 138" aria-hidden="true">
+{%- assign bx = '2,72,142,212' | split: ',' -%}{%- assign by = '16,24,32,40' | split: ',' -%}{%- assign bw = '296,218,140,62' | split: ',' -%}{%- assign bh = '104,88,72,56' | split: ',' -%}
+{%- assign bc = '#f8e3a6,#cfddf9,#264b9d,#121b36' | split: ',' -%}{%- assign bs = '#c58d00,#6c8dd6,#8fb0f5,#e5a300' | split: ',' -%}
+{%- for a in t.map -%}{%- assign s = forloop.index0 -%}<rect x="{{ bx[s] }}" y="{{ by[s] }}" width="{{ bw[s] }}" height="{{ bh[s] }}" rx="11" fill="{% if lit %}none{% else %}{{ bc[s] }}{% endif %}" stroke="{% if lit %}var(--ln){% else %}{{ bs[s] }}{% endif %}" stroke-width="2.5"/>{%- endfor -%}
+{%- assign ix = '12,82,152,220' | split: ',' -%}{%- assign iy = '26,38,48,54' | split: ',' -%}{%- assign iw = '50,50,50,46' | split: ',' -%}{%- assign fills = '#8a5d00,#3d62b3,#dfe8fb,#e5a300' | split: ',' -%}
+<rect x="2" y="2" width="52" height="7" rx="3.5" fill="{% if lit %}{% if lit contains 'a:manifesto' %}var(--hl){% else %}var(--dim){% endif %}{% else %}#e5a300{% endif %}"/>
+{%- for a in t.map -%}{%- assign s = forloop.index0 -%}{%- for i in a.items -%}<rect x="{{ ix[s] }}" y="{{ forloop.index0 | times: 11 | plus: iy[s] }}" width="{{ iw[s] }}" height="7" rx="3.5" fill="{% if lit %}{% if lit contains i %}var(--hl){% else %}var(--dim){% endif %}{% else %}{{ fills[s] }}{% endif %}"/>{%- endfor -%}{%- endfor -%}
+{%- for i in t.roles -%}<rect x="{{ forloop.index0 | times: 62 | plus: 60 }}" y="128" width="52" height="7" rx="3.5" fill="{% if lit %}{% if lit contains i %}var(--hl){% else %}var(--dim){% endif %}{% else %}#e5a300{% endif %}"/>{%- endfor -%}
+</svg>
+{%- endcase -%}

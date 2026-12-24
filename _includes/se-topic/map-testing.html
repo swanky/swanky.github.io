@@ -1,0 +1,13 @@
+{%- comment -%} 測試的全貌圖：一道門分左右。左邊自己的環境，右邊越走越多人 {%- endcomment -%}
+<div class="tm wide">
+{%- for a in t.map -%}{%- assign s = forloop.index0 -%}
+{%- assign n = 0 -%}{%- for c in a.cols -%}{%- for g in c -%}{%- assign n = n | plus: g.items.size -%}{%- endfor -%}{%- endfor -%}
+{%- if s == 0 -%}{%- assign pn = 3 -%}{%- assign po = 3 -%}{%- else -%}{%- assign pn = 8 -%}{%- assign po = 0 -%}{%- if s == 2 -%}{%- assign po = 2 -%}{%- elsif s == 3 -%}{%- assign po = 8 -%}{%- endif -%}{%- endif -%}
+{%- if s == 1 %}<div class="gate">{% include se-topic/ic.html n="door-open" %}<p>放上正式環境</p>{% include se-topic/ic.html n="arrow-right" %}</div>{% endif %}
+<div class="st st{{ s }}" id="tp-s{{ s }}">
+  <header class="st__h"><b class="st__n">{{ n }}</b><h2>{{ a.name }}</h2><p>{{ a.where }}</p><p class="ppl"><svg viewBox="0 0 {{ pn | times: 11 }} 20" aria-hidden="true">{% for k in (1..pn) %}<g transform="translate({{ forloop.index0 | times: 11 }})"{% if k <= po %} class="on"{% endif %}><circle cx="5" cy="4" r="3.1"/><path d="M1 19.2v-6.4a4 4 0 0 1 8 0v6.4z"/></g>{% endfor %}</svg>{{ a.who }}</p></header>
+  {% if a.cols.size > 1 %}<div class="cols">{% endif %}{% for c in a.cols %}{% if a.cols.size > 1 %}<div>{% endif %}{% for g in c %}<div class="grp"><h3 class="q">{{ g.q }}</h3><div class="grp__i">{% for i in g.items %}{% include se-topic/it.html ref=i %}{% endfor %}</div></div>{% endfor %}{% if a.cols.size > 1 %}</div>{% endif %}{% endfor %}{% if a.cols.size > 1 %}</div>{% endif %}
+</div>
+{%- endfor %}
+<div class="sum"><div class="waf" role="img" aria-label="42 種檢查裡，20 種在上線前，22 種在上線後">{% for k in (1..42) %}<i{% if k > 20 %} class="g"{% endif %}></i>{% endfor %}</div><div><p>42 種裡有 22 種，在門的這一邊</p><h3>過了這道門，才碰得到</h3><ul><li>{% include se-topic/ic.html n="scroll-text" %}真的資料</li><li>{% include se-topic/ic.html n="activity" %}真的流量</li><li>{% include se-topic/ic.html n="users" %}真的人</li></ul></div></div>
+</div>

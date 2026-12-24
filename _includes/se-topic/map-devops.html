@@ -1,0 +1,7 @@
+{%- comment -%} DevOps 的全貌圖：五站跑道。跑道的顏色由 assets/js/se-topic.js 照實際大小畫，沒有 JavaScript 時是一圈素色邊框 {%- endcomment -%}
+{%- assign areas = 'a,b,c,d,e' | split: ',' -%}
+<div class="dm wide"><svg class="dm__t" data-lap="big" aria-hidden="true"></svg><i class="run" aria-hidden="true">{% include se-topic/ic.html n="git-commit-horizontal" %}</i><div class="dm__g">
+{%- for a in t.map -%}{%- assign s = forloop.index0 %}
+<div class="ds ds{{ s }}"><header class="ds__h" id="tp-s{{ s }}" style="grid-area:h{{ areas[s] }}"><b>{{ s | plus: 1 }}</b><h2>{{ a.name }}</h2><p>{{ a.sub }}</p></header><div class="ds__i" style="grid-area:{{ areas[s] }}">{% for i in a.items %}{% include se-topic/it.html ref=i %}{% endfor %}</div></div>
+{%- endfor %}
+<div class="dm__m"><b>{% include se-topic/ic.html n="arrow-left" %}一次改動，從這裡出發</b><p>寫程式的人和讓服務跑得穩的人，一起顧這一圈</p></div></div><p class="dm__r">{% include se-topic/ic.html n="rotate-cw" %}繞回第 1 站，帶著這次學到的再改下一次</p></div>

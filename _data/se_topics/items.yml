@@ -1,0 +1,397 @@
+# DevOps、敏捷兩個主題用到、但不在 42 種檢查裡的項目。
+# t: 開頭＝做法條目（_se_library/techniques/），說明文字直接讀條目，這裡只補圖示、「從哪裡開始」「做完要有」；
+# g: 開頭＝圖解頁；a: 開頭＝敏捷的項目，說明都在這裡。org＝0 Scrum、1 極限程式設計、2 看板、3 更早或別的地方。
+# 網址錨點＝去掉前兩個字：t:ci → #ci、a:backlog → #backlog。
+t:version-control:
+  icon: git-branch
+  start: 先挑一個沒有密碼和個資的資料夾放進去。從今天起，每做完一件事就提交一次，訊息寫為什麼改。
+  proof: 一份看得懂的修改紀錄
+  more: ['t:version-control']
+t:code-review:
+  icon: message-square-code
+  start: 寫下三件一定要由人看的事，格式和命名先交給工具擋。
+  proof: 看過的改動，和留下來的問答
+  more: ['t:code-review']
+t:ci:
+  icon: git-merge
+  start: 先讓每次合併都自動跑一次測試，沒過就先修它。再約好每個人每天至少把修改合回主線一次。
+  proof: 主線上每一次合併的測試結果
+  more: ['t:ci']
+  org: 1
+t:supply-chain:
+  icon: package-search
+  start: 列出用了哪些套件、哪一版，套件裡面又帶進來的也算。鎖定版本，再讓工具定期掃描。
+  proof: 一份查得到套件和版本的清單
+  more: ['t:supply-chain']
+t:continuous-delivery:
+  icon: truck
+  start: 把從改完到上線的每一步寫出來，標出在等什麼，先縮短等最久的那一步。
+  proof: 一條每次都照走的上線路徑
+  more:
+  - t:continuous-delivery
+t:containers-iac:
+  icon: container
+  start: 先挑測試環境，把它怎麼設寫成檔案，再照檔案重建一次看看。
+  proof: 照檔案重建得出來的環境
+  more: ['t:containers-iac']
+t:twelve-factor:
+  icon: luggage
+  start: 把寫死在程式裡的網址、帳號和每個環境不一樣的設定找出來，搬到程式外面。
+  proof: 換一台機器跑，程式一行都沒改
+  more: ['t:twelve-factor']
+t:observability:
+  icon: eye
+  start: 給每次操作一個編號，經過的每個服務都帶著它，也記下各花了多久。
+  proof: 挑一次操作，查得出它走過哪裡、各花多久
+  more: ['t:observability']
+t:error-budget:
+  t: SLO 與錯誤預算
+  icon: wallet
+  start: 挑一個使用者最在意的動作，先訂 30 天內要成功的比例，再寫下額度用完時要停掉什麼。
+  proof: 一個目標，和還能失敗幾次
+  more: ['t:error-budget']
+t:blameless:
+  icon: heart-handshake
+  start: 挑一件最近的小事故，寫下時間線：當時看得到什麼、做了什麼決定、為什麼合理。寫職務，不點名。
+  proof: 一條時間線，和一件有人負責、有期限的改善
+  more: ['t:blameless']
+t:tdd:
+  icon: test-tube-diagonal
+  start: 挑一條會算錯的規則，先寫出怎樣算對，看它失敗，再寫程式讓它通過，最後整理乾淨、再跑一次。
+  proof: 一條先失敗、後來通過的測試
+  more: ['t:tdd']
+  org: 1
+t:refactoring:
+  icon: brush
+  start: 下次要改哪一塊，就先整理那一塊。整理和加功能分成兩次交。
+  proof: 一次只有整理的修改，和前後一樣的測試結果
+  more: ['t:refactoring']
+  org: 1
+t:example-mapping:
+  icon: message-circle-question
+  start: 拿一張需求，找管產品的人、寫程式的人和測試的人坐下來，各說一個例子。答不出來的，另外記一張。
+  proof: 幾條規則，每條配一兩個大家都同意的例子，和還沒答案的問題
+  more: ['t:example-mapping']
+  org: 3
+t:iterative:
+  icon: compass
+  start: 寫下這件事最沒把握的三點，下一輪先做最可能推翻計畫的那一點。
+  proof: 一個問題，和試出來的答案
+  more: ['t:iterative']
+  org: 3
+g:deployment-pipeline:
+  t: 部署管線
+  en: Deployment pipeline
+  icon: workflow
+  what: 把從提交到上線切成幾道關卡。前面的快、全自動，後面的慢，但查得更徹底。
+  eg: 報名網站改了一行額滿的判斷。先花幾分鐘跑快的測試，過了才跑完整流程，最後才請人看一眼。
+  when: 從改完到上線要經過兩道以上的檢查，或常常不知道卡在哪一關的時候。
+  start: 看一下最近一次提交後，第一關跑了多久。超過十分鐘，就把慢的檢查移到後面那一關。
+  proof: 每一關過了沒有、花了多久
+  myth: 一千個測試過了九百九十九個，還是沒過。先修那一個，不要重跑到過為止。
+  more:
+  - g:deployment-pipeline
+g:dora-metrics:
+  t: DORA 五項指標
+  en: DORA metrics
+  icon: chart-column-increasing
+  what: 用五個數字看一個服務交付得快不快、穩不穩。
+  eg: 報名網站上個月的五個數字：改動平均兩天上線、每週部署三次、部署失敗半小時救回來、十次有一次要馬上搶修、十次有一次是臨時為了修事故。
+  when: 每個人都很忙，功能卻還是上線得慢、一上線就出事的時候。
+  start: 先算第一個：挑最近一個上線的改動，從提交到上線花了多久，時間都花在哪一關。
+  proof: 同一個服務的數字，下個月再量一次，拿來跟自己比
+  myth: 跟自己的過去比，不要拿來比團隊。本站建議也不要拿來評個人，容易有人去衝數字。
+  more: ['g:dora-metrics']
+a:manifesto:
+  t: 宣言的四句話
+  en: Agile Manifesto
+  icon: mountain-snow
+  org: 3
+  what: 十七個人在 2001 年寫下的四組取捨。後面那一邊也有價值，只是更看重前面那一邊。
+  eg: 需求改了，合約還沒改。先坐下來談怎麼改，再回頭補合約。
+  when: 團隊為了流程或文件爭執，忘了一開始要解決什麼的時候。
+  start: 把四句話唸一遍，各找一件上個月真的發生過的事對照。
+  proof: 四句話，四件自己團隊的例子
+  myth: 它沒有說不要文件、不要計畫。宣言自己就寫著，後面那一邊也有價值。
+  sources:
+  - t: 敏捷軟體開發宣言
+    u: https://agilemanifesto.org/iso/zhcht/manifesto.html
+  more: ['e:snowbird']
+a:goal:
+  t: 產品目標
+  en: Product Goal
+  icon: mountain
+  org: 0
+  what: 這個產品以後要變成什麼樣子，用一句話講完。計畫都照著它排。
+  eg: 社區活動報名：「三個月後，里民不用打電話，自己就能在手機上報名和取消。」
+  when: 要開一個新產品，或清單越來越長、卻說不出往哪裡走的時候。
+  start: 寫一句：幾個月以後，誰做得到什麼以前做不到的事。寫不出來，先別排功能。
+  proof: 一句團隊每個人都講得出來的目標
+  myth: 不要同時追好幾個。Scrum 指南寫的是，達成或放棄這一個，才換下一個。
+  sources:
+  - t: Scrum Guide 2020
+    u: https://scrumguides.org/scrum-guide.html
+a:backlog:
+  t: 產品待辦清單
+  en: Product Backlog
+  icon: list-ordered
+  org: 0
+  what: 一張排好順序的清單，寫著產品還需要什麼。團隊要做的事，都從這一張拿。
+  eg: 報名網站的清單，第一項是「看得到還剩幾個名額」，第二項是「取消報名」，最後才是「換一張封面」。
+  when: 需求從會議、訊息、電話到處進來的時候。
+  start: 把散在各處的需求抄到同一張表，先把最上面五項講清楚。
+  proof: 一張有先後的清單，最上面幾項大家都看得懂
+  myth: 它不是寫完就定案的規格書。做了一段才知道還缺什麼，清單會跟著長。
+  sources:
+  - t: Scrum Guide 2020
+    u: https://scrumguides.org/scrum-guide.html
+a:order:
+  t: 排順序
+  en: Ordering
+  icon: arrow-down-wide-narrow
+  org: 0
+  what: 先做哪一件，由一個人負責決定。Scrum 裡，這個人是產品負責人。
+  eg: 名額顯示和線上付款都有人要。這一季最多人打電話問的是還有沒有位子，名額就排前面。
+  when: 每個人都說自己的最急的時候。
+  start: 拿清單上的前兩項問：只能先做一個，做哪一個？一路往下比。
+  proof: 一張只有一個第一名的清單
+  myth: 每一項都標「高」，等於沒有排。這裡排的是先後；這一輪做得了多少、誰做哪一件，由動手的人決定。
+  sources:
+  - t: Scrum Guide 2020
+    u: https://scrumguides.org/scrum-guide.html
+a:story:
+  t: 使用者故事
+  en: User story
+  icon: sticky-note
+  org: 1
+  what: 用一張小卡寫下使用者要什麼。字很少，用來提醒大家坐下來談。
+  eg: 卡片上寫「里民可以自己取消報名」。談過之後補上例子：活動前一天可以取消，當天不行。
+  when: 要把需求交給別人做，而對方一定會有問題想問的時候。
+  start: 一張卡做三件事：寫一句話；找要用的人談，估的時候談，動手前再談一次；留下幾個例子當驗收。
+  proof: 一張卡，和談完留下的驗收例子
+  myth: 卡片不是縮短的規格書。它只代表那一條需求，內容要靠談。
+  sources:
+  - t: Ron Jeffries：Card, Conversation, Confirmation（2001）
+    u: https://ronjeffries.com/xprog/articles/expcardconversationconfirmation/
+  - t: Bill Wake：INVEST（2003）
+    u: https://xp123.com/articles/invest-in-good-stories-and-smart-tasks/
+a:split:
+  t: 拆小
+  en: Splitting stories
+  icon: cake-slice
+  org: 1
+  what: 把一件大事切成幾塊，每一塊單獨交出去，都有人用得到。
+  eg: 線上報名的第一塊：里民報得了一場活動，知道有沒有成功，額滿會被擋下來。第二塊加上還剩幾個名額，第三塊才是自己取消。
+  when: 一件事要做好幾週，沒有人說得清楚做到哪裡的時候。
+  start: 像切蛋糕，從上往下切：畫面、規則、存資料各切一點，不要先做完一整層。
+  proof: 幾塊各自能用、幾天內做得完的小事
+  myth: 先做完資料庫、再做畫面，也是在拆，但前面幾週，使用者還拿不到能用的東西。
+  sources:
+  - t: Bill Wake：INVEST（2003）
+    u: https://xp123.com/articles/invest-in-good-stories-and-smart-tasks/
+  - t: Scrum Guide 2020
+    u: https://scrumguides.org/scrum-guide.html
+a:size:
+  t: 估大小
+  en: Sizing
+  icon: scaling
+  org: 1
+  what: 抓一下每件事有多大，由真正要動手的人來估。
+  eg: 「取消報名」和做過的「修改電話」差不多大，放同一格。「線上付款」沒做過，先標不知道。
+  when: 要決定這一輪放得下幾件事的時候。
+  start: 拿一件做過的事當尺，其他的只說：比它小、差不多、比它大、還不知道。兩個人差很多就停下來問，誰想到了別人沒想到的。
+  proof: 每件事一個大概的大小，沒把握的有標出來
+  myth: 不要拿來比團隊。有人用數字記大小，叫「故事點數」，可能是 Ron Jeffries 發明的；他說如果真的是他，他現在有點抱歉。他認為拿估得準不準、每輪做完幾點來比團隊有害，能不估就不估，把事情切小就好。
+  sources:
+  - t: Ron Jeffries：Story Points Revisited（2019）
+    u: https://ronjeffries.com/articles/019-01ff/story-points/Index.html
+  - t: Scrum Guide 2020
+    u: https://scrumguides.org/scrum-guide.html
+a:planning:
+  t: Sprint 規劃
+  en: Sprint Planning
+  icon: calendar-check
+  org: 0
+  what: 一輪的開頭，一起決定三件事：這一輪為什麼值得做、做得完哪幾件、打算怎麼做。
+  eg: 這兩週要讓里民能自己報名。挑出三件事，再把第一件拆成每塊一天內做得完的工作。
+  when: 每一輪都從它開始。一輪是一個月的話，最多開八小時；輪越短，通常開得越短。
+  start: 照三個問題的順序開。第一題「為什麼值得做」還沒有答案，先不要挑事情。
+  proof: 一個目標、選好的幾件事，和怎麼做的計畫。這三樣合起來，就是這一輪的工作清單
+  myth: 不是主管分派工作。要做哪幾件，由動手的人選，選之前先和產品負責人談過。
+  sources:
+  - t: Scrum Guide 2020
+    u: https://scrumguides.org/scrum-guide.html
+a:sgoal:
+  t: Sprint 目標
+  en: Sprint Goal
+  icon: target
+  org: 0
+  what: 這一輪只追一個目標。做法和要做的事可以調整，目標不動。
+  eg: 目標是「里民能自己報名」。簡訊通知比想像中難，就先改成在畫面上顯示報名成功，目標還是達得到。
+  when: 一輪塞了七件互不相干的事，大家各做各的時候。
+  start: 寫一句：這一輪結束，誰做得到什麼。再看清單上每一件，有沒有幫到這一句。
+  proof: 一句每天拿得出來對照的目標
+  myth: 「做完這七張卡」是清單，不是目標。
+  sources:
+  - t: Scrum Guide 2020
+    u: https://scrumguides.org/scrum-guide.html
+a:dod:
+  t: 完成的定義
+  en: Definition of Done
+  icon: list-checks
+  org: 0
+  what: 大家先講好，做到什麼程度才能說「做完了」。
+  eg: 別人看過程式、測試都過、在手機上走過一遍、說明也更新了。少一樣，就還沒完成。
+  when: 說「做好了」之後，還一直有人在補東西的時候。
+  start: 翻出最近三件說做完、後來又補的事，把當時漏掉的步驟寫成清單。
+  proof: 一張每件事都照用的清單
+  myth: 和驗收例子不同。完成的定義是每件事都要過的底線，驗收例子只屬於那一件事。
+  sources:
+  - t: Scrum Guide 2020
+    u: https://scrumguides.org/scrum-guide.html
+a:inc:
+  t: 可用的成果
+  en: Increment
+  icon: package
+  org: 0
+  what: 每一輪交出真的能用的東西。它和以前做好的放在一起，全部都還能用。
+  eg: 第一輪，里民報得了名，額滿會被擋下來。第二輪多了還剩幾個名額，第一輪做的也沒有壞。
+  when: 做了兩個月，還沒有人真的用過的時候。
+  start: 問一句：今天就停下來的話，手上有什麼可以給人用？
+  proof: 一個打得開、能操作的版本
+  myth: 簡報和設計圖不算。做好了就可以先交出去，不用等到這一輪結束。
+  sources:
+  - t: Scrum Guide 2020
+    u: https://scrumguides.org/scrum-guide.html
+a:review:
+  t: Sprint 檢視
+  en: Sprint Review
+  icon: presentation
+  org: 0
+  what: 把這一輪做好的東西拿給在意它的人看，再一起決定接下來做什麼。
+  eg: 請里長當場用手機報名一次。他問：「長輩沒有手機怎麼辦？」清單上就多了一項「代替別人報名」。
+  when: 每一輪快結束的時候。一輪是一個月的話，最多四小時。
+  start: 讓對方自己操作，你在旁邊看，先不解釋。留一半時間談接下來先做什麼。
+  proof: 下一步的決定：清單改了什麼，或為什麼照原來的走
+  myth: 不要變成單向報告。Scrum 指南說它是工作會議，應該避免只做簡報。
+  sources:
+  - t: Scrum Guide 2020
+    u: https://scrumguides.org/scrum-guide.html
+a:retro:
+  t: 回顧會
+  en: Sprint Retrospective
+  icon: rotate-ccw
+  org: 0
+  what: 團隊停下來看這一輪是怎麼合作的，挑出最有幫助的改變，盡快動手。
+  eg: 這一輪有兩件事卡在等人看。決定下一輪每天下午留半小時互相看，兩週後再看有沒有變快。
+  when: 一輪的最後。一輪是一個月的話，最多三小時。
+  start: 每個人寫一件順的、一件卡住的。先只挑一件改，寫下誰、什麼時候做。
+  proof: 一個下一輪就會做的改變
+  myth: 談了十件、一件都沒改，下次就很難再請大家開口。
+  sources:
+  - t: Scrum Guide 2020
+    u: https://scrumguides.org/scrum-guide.html
+a:daily:
+  t: 每日站會
+  en: Daily Scrum
+  icon: users-round
+  org: 0
+  what: 每天 15 分鐘，看離這一輪的目標還差多少，再決定今天要不要換個做法。
+  eg: 「簡訊通知卡兩天了，照這樣月底來不及。今天小玉先和我一起看，封面晚一點再做。」
+  when: 每個工作天，同一個時間、同一個地方。
+  start: 對著目標問三題：還差什麼、什麼卡住了、今天誰和誰先一起解決哪一件。
+  proof: 每個人知道今天先做什麼、誰要幫誰
+  myth: 不是輪流向主管報告。要長談的事，會後找有關的人就好。
+  sources:
+  - t: Scrum Guide 2020
+    u: https://scrumguides.org/scrum-guide.html
+  - t: XP：Daily Stand Up Meeting
+    u: http://www.extremeprogramming.org/rules/standupmeeting.html
+a:board:
+  t: 看板
+  en: Kanban board
+  icon: square-kanban
+  org: 2
+  what: 把每件工作放在同一張板子上，看得到走到哪一步、卡在哪裡。
+  eg: 四欄：還沒做、在做、等人看、好了。「等人看」積了六張，就知道卡在哪裡。
+  when: 常常要問「那件事現在到哪了」的時候。
+  start: 照團隊現在真正的步驟畫欄位，不要畫成希望的樣子。手上的工作全部貼上去。
+  proof: 一張和實際狀況一樣的板子
+  myth: 貼上去不等於有在管。放很久沒動的，要先拿出來談。
+  sources:
+  - t: The Kanban Guide（2025 年 5 月）
+    u: https://kanbanguides.org/english/
+a:wip:
+  t: 限制同時進行
+  en: Controlling WIP
+  icon: octagon-pause
+  org: 2
+  what: 先講好同時最多做幾件。滿了就先幫忙做完，不再開新的。
+  eg: 「在做」最多放三件。已經三件了，你剛好有空：去看別人寫好的，不要開第四件。
+  when: 每個人手上都有五件事，沒有一件做得完的時候。
+  start: 先講好哪一步算開始、哪一步算做完，正在等人的也算進去。挑一個常塞住的地方，訂一個做得到的上限，跑兩週看看。
+  proof: 一個寫在板子上的數字
+  myth: 看到有人空著就塞新工作，做到一半的只會越堆越多。
+  sources:
+  - t: The Kanban Guide（2025 年 5 月）
+    u: https://kanbanguides.org/english/
+  more: ['y:queue']
+a:pair:
+  t: 結對程式設計
+  en: Pair programming
+  icon: users
+  org: 1
+  what: 兩個人一起寫同一段程式，邊寫邊看，鍵盤輪流用。
+  eg: 一個人打字，另一個人盯著看有沒有漏掉額滿的情況。過一陣子交換。
+  when: 規則複雜、錯了很痛，或想讓第二個人也懂這一塊的時候。
+  start: 約一小時，只做一件事。先講好要做到哪裡，再決定誰先打字。
+  proof: 一段兩個人都講得清楚的程式
+  myth: 不是老師帶學生。XP 的說法是兩個人對等合作，經驗差很多也一樣。〈On Pair Programming〉另外介紹一種熟手帶新手的做法，適合剛加入的人，但說不要一直用。
+  sources:
+  - t: XP：Pair Programming
+    u: http://www.extremeprogramming.org/rules/pair.html
+  - t: On Pair Programming（2020）
+    u: https://martinfowler.com/articles/on-pair-programming.html
+a:po:
+  t: 產品負責人
+  en: Product Owner
+  icon: flag
+  org: 0
+  what: 決定先做什麼，讓團隊做出來的東西最有價值。由一個人擔任，不是委員會。
+  eg: 行銷要封面、客服要查詢、里長要名單。產品負責人聽完三邊，排出先後，也說得出理由。
+  when: 好幾個人都能叫團隊改方向的時候。
+  start: 先確認一件事：產品負責人排好的順序，別人能不能繞過去直接改？
+  proof: 一個名字，和大家都認的那張清單
+  myth: 可以請別人幫忙寫清單，但負責的還是同一個人。
+  sources:
+  - t: Scrum Guide 2020
+    u: https://scrumguides.org/scrum-guide.html
+a:sm:
+  t: Scrum Master
+  en: Scrum Master
+  zh: 幫團隊排除障礙的人
+  icon: life-buoy
+  org: 0
+  what: 幫團隊把 Scrum 用對，讓卡住大家的事有人解決。
+  eg: 測試機要等三天才借得到。Scrum Master 去找管機器的人談，改成團隊自己就能開。
+  when: 會都開了、板子也貼了，做事的方法卻沒有變好的時候。
+  start: 問團隊一句：現在最常在等什麼？先解決那一個。
+  proof: 一件改善過的事，和改善前後各等多久
+  myth: 不只是開會的主持人，也不是替大家扛工作。Scrum 指南寫的是，要對團隊有沒有成效負責：幫大家看出卡在哪裡，把做法改好。
+  sources:
+  - t: Scrum Guide 2020
+    u: https://scrumguides.org/scrum-guide.html
+a:dev:
+  t: 開發成員
+  en: Developers
+  icon: hammer
+  org: 0
+  what: 真正動手的人，每一輪一起交出能用的東西。設計和測試也算，不只寫程式。
+  eg: 這一輪要做「取消報名」：畫面、文字、程式、測試，團隊裡都找得到人做，不用排隊等別的部門。
+  when: 東西做到一半，總要等別的部門接手的時候。
+  start: 數一數交出一件事需要哪些本事，缺哪一樣，先找人補或找人教。
+  proof: 一張本事清單，和缺的那幾樣由誰補
+  myth: 人多不一定快。Scrum 指南說整個團隊通常在 10 人以內，太大可以考慮分成幾個，共用同一個產品目標、待辦清單和產品負責人。
+  sources:
+  - t: Scrum Guide 2020
+    u: https://scrumguides.org/scrum-guide.html

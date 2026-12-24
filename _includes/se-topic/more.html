@@ -1,0 +1,14 @@
+{%- comment -%} 站內再讀：把代號換成連結。refs＝代號陣列（t: 做法、g: 圖解、p: 人物、y: 動手玩、e: 故事） {%- endcomment -%}
+{%- for q in include.refs -%}
+{%- assign mk = q | slice: 0, 2 -%}{%- assign mi = q | slice: 2, 60 -%}
+{%- case mk -%}
+{%- when 't:' -%}{%- assign lab = '做法' -%}{%- assign mkey = 'tech-' | append: mi -%}
+{%- when 'p:' -%}{%- assign lab = '人物' -%}{%- assign mkey = 'person-' | append: mi -%}
+{%- when 'y:' -%}{%- assign lab = '動手玩' -%}{%- assign mkey = 'play-' | append: mi -%}
+{%- when 'e:' -%}{%- assign lab = '故事' -%}{%- assign mkey = 'event-' | append: mi -%}
+{%- else -%}{%- assign lab = '圖解' -%}{%- assign mkey = nil -%}
+{%- endcase -%}
+{%- if mkey -%}{%- assign mr = all | where: 'key', mkey | first -%}{%- assign mt = mr.t -%}{%- assign mu = mr.u -%}
+{%- else -%}{%- assign mu = base | append: mi | append: '/' -%}{%- case mi -%}{%- when 'test-pyramid' -%}{%- assign mt = '測試金字塔' -%}{%- when 'checking-vs-testing' -%}{%- assign mt = '分清檢查和測試' -%}{%- when 'deployment-pipeline' -%}{%- assign mt = '部署管線' -%}{%- when 'dora-metrics' -%}{%- assign mt = 'DORA 五項指標' -%}{%- when 'essence-and-accident' -%}{%- assign mt = '難的那一半為什麼還在' -%}{%- endcase -%}{%- endif -%}
+<li><a href="{{ mu | relative_url }}"><small>{{ lab }}</small>{{ mt | escape }}</a></li>
+{%- endfor -%}

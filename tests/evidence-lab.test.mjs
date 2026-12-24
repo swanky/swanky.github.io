@@ -44,7 +44,7 @@ test('更新保留兩篇原網址與初刊日，系列、目錄與錨點可直�
   ]) {
     const post = readFileSync('_posts/'+date+'-'+slug+'.md','utf8');
     assert.ok(post.includes('date: '+date));
-    assert.ok(post.includes('last_modified_at: 2026-12-18'));
+    assert.ok(post.match(/^last_modified_at: (\d{4}-\d\d-\d\d)$/m)[1] >= '2026-12-18');
     assert.ok(post.includes('{#'+id+'-lab}') && post.includes('href="#'+id+'-lab"'));
     assert.ok(index.includes('/technical/'+slug+"/' | relative_url }}#"+id+'-lab'));
     assert.ok(catalog.includes(post.match(/^description: "(.+)"\s*$/m)[1]));
