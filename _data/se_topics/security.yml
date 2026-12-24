@@ -1,0 +1,285 @@
+# 主題頁「資安與權限」：/education/software-engineering/security/，版型 _layouts/se-topic.html。共用欄位說明見 testing.yml 開頭。
+# fields、sides、looks 是全貌圖上半部的兩棟大樓：同一份 30 人的名單，八個人打開。規則和名單真的寫在 assets/js/se-topic-security.js。
+# looks 的 a、b＝兩邊各看得到幾格，see＝右邊每一欄給多少（0 不給、1 後三碼、2 整格）；tests/se-topic-security.test.mjs 會核對，改這裡之前先改那邊。
+id: security
+name: 資安與權限
+own: true
+h: 看得到的越少，｜出事時丟的越少
+lead: 一份 30 人的報名名單，有 150 格。左邊把整份傳出去，右邊照每個人的工作給。選一個人，看他打開的時候亮幾扇窗。下面是一棟樓，從圍牆到資料室，收著 36 件保護資料用得到的事，點任何一項看它怎麼開始。
+hint: 先想誰該看到什麼，再想怎麼擋壞人
+note: 名單、八個人和日期都是虛構的，電話用的是還沒核配給電信業者的 099 開頭。亮幾扇窗，是程式照規則一格一格算出來的；其中六個人有事要做，程式也真的只用他看得到的格子替他做了一遍；照這裡寫的工作，少給任何一欄就做不成。「只給用得到的」出自 <a href="https://www.mit.edu/~Saltzer/publications/protection/Basic.html" target="_blank" rel="noopener">Jerome Saltzer 和 Michael Schroeder 1975 年的論文</a>。名單、八個人和這棟樓的分法是本站整理。提到法規的地方只講大意，實際怎麼做要問公司的法務。
+views:
+- id: map
+  t: 一棟樓
+- id: lv
+  t: 三個程度
+- id: sit
+  t: 手上的事
+- id: who
+  t: 誰能開始
+- id: inc
+  t: 真實事故
+fields: [姓名, 電話, 信箱, 飲食, 緊急聯絡人]
+sides:
+- id: a
+  t: 整份傳給他
+  d: 一個連結，打得開的人都一樣
+- id: b
+  t: 照他的工作給
+  d: 沒寫到的，一律看不到
+looks:
+- id: door
+  t: 報到志工
+  d: 現場核對來的人
+  a: 150
+  b: 60
+  see: [2, 1, 0, 0, 0]
+  say: 姓名加電話後三碼，30 位都對得出來：兩個小雅分得開，後三碼一樣的小李和小陳也分得開。整支電話用不到。
+- id: self
+  t: 報名的小金
+  d: 核對自己填的資料
+  a: 150
+  b: 5
+  see: [2, 2, 2, 2, 2]
+  say: 右邊只亮他自己那一排。他把網址上的編號改成別人的，還是打不開，因為每一筆都會再問一次：這是你的嗎？
+- id: food
+  t: 訂便當的同事
+  d: 要知道素的幾份
+  a: 150
+  b: 0
+  see: [0, 0, 0, 0, 0]
+  say: 他要的是數字：素 4 份、不吃牛 2 份、一般 24 份。直接給答案，就不用給名單。
+- id: mail
+  t: 寄信廠商
+  d: 替主辦人寄提醒信
+  a: 150
+  b: 60
+  see: [2, 0, 2, 0, 0]
+  say: 姓名和信箱就寄得出去。權限寫到活動前一天傍晚六點，寄完就收回，也請他刪掉存下來的那份。兩件都做了，之後廠商出事，才丟不到這份名單。
+- id: lost
+  t: 撿到志工手機的人
+  d: 活動當天下午
+  a: 150
+  b: 60
+  see: [2, 1, 0, 0, 0]
+  say: 手機沒有鎖，志工看得到的，他全看得到。差別是丟 150 格還是 60 格。傍晚六點權限到期，右邊就一格也不剩。
+- id: ex
+  t: 上個月離職的同事
+  d: 帳號忘了停
+  a: 150
+  b: 0
+  see: [0, 0, 0, 0, 0]
+  say: 右邊給權限的時候就寫好哪一天收回，忘了停也打不開。左邊只要連結還在，哪一天都看得到。
+- id: bot
+  t: AI 助手
+  d: 有人問還有沒有名額
+  a: 150
+  b: 0
+  see: [0, 0, 0, 0, 0]
+  say: 它只需要一個數字：還有 10 個名額。看不到名單，就算被人用話術騙了，也沒有名單可以交出去。
+- id: host
+  t: 主辦人
+  d: 整場活動都要管
+  a: 150
+  b: 150
+  see: [2, 2, 2, 2, 2]
+  say: 平手。寄通知、訂便當、有人不舒服要找家人，都是他的事，每一格都用得到。所以他的帳號最值得偷：要多一道驗證，看過也要留紀錄。
+map:
+- name: 圍牆
+  sub: 從哪裡進得來
+  items: ['s:surface', '19', 's:inject', 's:patch', 't:supply-chain', 's:config', 's:phish', '18']
+- name: 大門
+  sub: 你是誰
+  items: ['s:mfa', 's:passkey', 's:password', 's:hash', 's:session', 's:recover']
+- name: 門禁
+  sub: 你能做什麼
+  items: ['s:least', 's:deny', 's:each', 's:roles', 's:two', 's:expire', 't:lethal']
+- name: 資料室
+  sub: 裡面留多少
+  items: ['s:minimal', 's:mask', 's:tally', 's:retain', 's:copies', 's:crypt', 's:secrets']
+- name: 警衛室
+  sub: 出事怎麼知道、怎麼收
+  items: ['s:trail', '41', 's:canary', 's:contain', 's:tell', 's:drill', 's:report', 's:restore']
+levels:
+- who: 手上有名單、有帳號，也常有人來要資料，但不寫程式。
+  goal: 先做得到 12 項：少給、少留，帳號也不容易被盜。
+  read:
+  - k: 故事
+    t: Replit 的 AI 助手刪掉正式資料
+    u: events/replit/
+  - k: 文章
+    t: 1975 年的八條保護原則
+    u: articles/protection/
+  - k: 故事
+    t: 英國郵局 Horizon 冤案
+    u: events/horizon/
+  do: 拿出手上人最多的那份名單，數它現在有幾份、幾個人打得開。先拿掉沒有人用的欄位，再停掉一個早就不該看得到的帳號。
+  out: 一張表：誰、看哪幾欄、用來做什麼、到哪一天
+  items: ['s:least', 's:minimal', 's:tally', 's:mask', 's:copies', 's:crypt', 's:mfa', 's:password', 's:phish', 's:config', 's:canary', 's:restore']
+- who: 寫程式，手上的系統有登入、有表單，也用了很多別人的套件。
+  goal: 再會用 12 項，把「誰能看哪一筆」寫進程式，也測得出來。
+  read:
+  - k: 做法
+    t: 軟體供應鏈安全
+    u: techniques/supply-chain/
+  - k: 故事
+    t: Heartbleed
+    u: events/heartbleed/
+  - k: 故事
+    t: Shai-Hulud：會自己散播的套件
+    u: events/shai/
+  do: 開兩個測試帳號，用甲的身分，把乙的每一種資料都打開看看。打得開的補上檢查，再寫成測試。
+  out: 一組測試：拿別人的帳號去試，不該看的都被擋下來
+  items: ['s:surface', 's:inject', 's:patch', 't:supply-chain', 's:passkey', 's:hash', 's:session', 's:recover', 's:deny', 's:each', 's:secrets', 's:trail']
+- who: 要替整個系統決定：哪些風險先處理，出事由誰扛。
+  goal: 最後 12 項講先後和分工：誰點頭、多久收回、半夜打給誰。
+  read:
+  - k: 做法
+    t: 威脅建模
+    u: techniques/threat-modeling/
+  - k: 做法
+    t: 致命三要素
+    u: techniques/lethal/
+  - k: 書
+    t: Building Secure & Reliable Systems
+    u: books/bsrs/
+  do: 找一個小時，大家坐下來演一次「名單外流了」。每卡住一次就記一筆，寫上誰去補、哪一天前補好。
+  out: 一張應變卡，和一份演練時卡住的清單
+  items: ['19', '18', 's:roles', 's:two', 's:expire', 't:lethal', 's:retain', '41', 's:contain', 's:tell', 's:drill', 's:report']
+jobs:
+- group: 有人來要資料
+  list:
+  - t: 同事說「名單給我一下」
+    why: 先問他要用來做什麼。要的是數字，就給數字。真的要看名單，只給用得到的那幾欄，也先講好哪一天收回。
+    items: ['s:tally', 's:least', 's:expire']
+    add:
+    - w: 他要把檔案存下來，或再轉給別人
+      i: ['s:copies']
+    stop: 他做得完事，你也說得出他看得到哪幾欄、到哪一天。
+  - t: 名單要交給外面的廠商
+    why: 給出去就收不太回來，所以先減到最少。個資法也要你盯著他：做什麼用、到哪一天、能不能再轉給別人、出事多久內告訴你、用完怎麼刪，都要先寫好。
+    items: ['s:least', 's:retain', 's:canary']
+    add:
+    - w: 給他的是金鑰或帳號，不是檔案
+      i: ['s:secrets', 's:expire']
+    stop: 合約裡這幾件都寫了，中間抽查過一次。結束那天，他回信說刪乾淨了，你也收回了權限。
+  - t: 老闆說：全部給他比較快
+    why: 不用跟他爭安不安全。把上面那張圖打開，給他看另一個數字：這個人的手機掉了，會丟幾格。再提一個一樣快、但只給用得到的做法。
+    items: ['s:least', 's:tally']
+    add:
+    - w: 老闆還是要整份給
+      i: ['s:two', 's:trail']
+    stop: 他看過兩個數字才決定。還是要整份給，就寫下為什麼非給不可；超出當初收資料的目的，先問過法務。
+- group: 要做新功能
+  list:
+  - t: 要加登入
+    why: 能不自己存密碼，就不要存，先看有沒有現成的登入服務可以接。登入做好的同一天，也要做好忘記密碼和登出，那兩道門一樣進得來。
+    items: ['s:mfa', 's:recover', 's:session']
+    add:
+    - w: 一定要自己存密碼
+      i: ['s:hash', 's:password']
+    - w: 使用者常忘記密碼，或帳號常被盜
+      i: ['s:passkey']
+    stop: 三條測試都過：登出以後真的進不去，重設連結只能用一次，沒有第二道驗證就進不了管理頁。
+  - t: 使用者可以留言、填表或上傳檔案
+    why: 外面來的東西，一律先當成可能有問題。先想會有人塞什麼進來，再決定哪幾欄真的要收。
+    items: ['19', 's:inject', 's:minimal']
+    stop: 奇怪的字存得進去、顯示得出來。太大的檔案、不收的格式，都被退回。收下的檔案換過檔名、另外存放，打開也不會被當成程式執行。
+  - t: 網址上有編號，點下去看得到一筆資料
+    why: 登入只回答了「你是誰」，還沒有回答「這一筆你能不能看」。每一筆都要再問一次，沒有寫到的一律擋下。
+    items: ['s:each', 's:deny', 's:mask']
+    stop: 用兩個一般帳號互相試，看、改、刪都被擋下，主辦人照樣打得開。這些都寫成了測試。
+  - t: 要讓 AI 助手讀公司裡的資料
+    why: 它讀到的每一段字，都可能藏著別人寫給它的指令。不要靠提醒它小心，要讓它就算被騙了，也拿不到、送不出去。
+    items: ['t:lethal', 's:least', 's:trail']
+    add:
+    - w: 它要能改資料、寄信或付款
+      i: ['s:two']
+    stop: 把最壞的情況說出來：它完全聽壞人的話，最多會丟什麼。那個答案，你能接受。
+- group: 平常就要顧
+  list:
+  - t: 有人離職，或換了組
+    why: 不是停一個帳號就好。他手上可能還有分享連結、共用的密碼，和放在自己電腦裡的檔案。
+    items: ['s:expire', 's:secrets', 's:copies']
+    add:
+    - w: 每次都要一個一個關，常常漏掉
+      i: ['s:roles']
+    stop: 後台看得到他的帳號已經停用。他收過的連結，用無痕視窗打開，全部打不開。
+  - t: 第一次被指派負責資安，不知道從哪裡開始
+    why: 先不要買工具。先弄清楚最怕丟的是什麼、它放在哪裡、從外面有幾條路進得來，再把最重要的那幾個帳號鎖好。
+    items: ['19', 's:surface', 's:mfa', 's:restore']
+    add:
+    - w: 主管想知道做得夠不夠
+      i: ['18', '41']
+    stop: 一張紙寫著三件最怕的事，每件都有現在的做法和負責人。
+- group: 已經出事
+  list:
+  - t: 金鑰被放到公開的地方
+    why: 先去把那把鑰匙作廢，不要先急著刪檔案。放上去的那一刻起，就當成有人拿走了。
+    items: ['s:contain', 's:secrets', 's:trail']
+    stop: 舊的鑰匙真的打不開了，外流這段時間有沒有人用過也查完了。有的話，他留下的帳號和權限都清掉了。
+  - t: 有人回報：改網址就看得到別人的資料
+    why: 先謝謝他，照他說的自己試一次。真的看得到，就先把那個功能關起來，再看同一種寫法還有幾頁，通常不只一頁。
+    items: ['s:contain', 's:each', 's:tell']
+    add:
+    - w: 他花了很久，才找到可以通知的人
+      i: ['s:report']
+    stop: 每一種資料都補上檢查和測試，也查出這段時間有誰的資料被看過，該通知的人都通知了。
+  - t: 新聞說某個套件有漏洞
+    why: 先回答一題：我們有沒有用到？有的話是哪一版、哪幾台連得到外面。答得出來，才知道要不要半夜起來修。
+    items: ['t:supply-chain', 's:patch', 's:trail']
+    stop: 有用到的都補好或先關掉。也往回查過有沒有人早就進來了，公布以前那段時間也要查。
+  - t: 有人按了奇怪的信，還輸入了密碼
+    why: 先謝謝他說出來。自己打網址去換密碼，不要按信裡的連結。把所有登入都登出，再看那個帳號這段時間做過什麼。
+    items: ['s:contain', 's:session', 's:mfa']
+    add:
+    - w: 收到那封信的，不只他一個
+      i: ['s:phish']
+    stop: 密碼換了，用同一組的其他網站也換了，第二道也加上了。帳號裡沒有不認得的東西：驗證裝置、備援信箱、授權過的程式、自動轉寄。
+end: 三個月後回來看：同一份名單，現在幾個人打得開？沒有變少，就再問一次每個人用它做什麼。
+stories_note: 真的發生過的事，和它最該先補的那一道。按鈕上的，是可以接著看的那一項。
+stories:
+- key: person-thompson-ritchie
+  y: 1983
+  'on':
+  - item: t:supply-chain
+    text: Thompson 領圖靈獎時示範一個把戲：動過手腳的翻譯工具，會替登入程式偷偷多開一道門，原始碼從頭看到尾也找不到。
+- key: event-morris
+  'on':
+  - item: s:patch
+    text: 它靠兩支網路程式的漏洞，加上一份 432 個字的密碼猜測表，一台傳一台。各地把漏洞補上以後，它才停下來。
+- key: event-heartbleed
+  'on':
+  - item: s:secrets
+    text: 補上漏洞還不夠。鑰匙可能已經被看走，所以要作廢、換新的，以前那把才不能再用。
+- key: event-solarwinds
+  'on':
+  - item: t:supply-chain
+    text: 更新檔上蓋著原廠的章，裡面卻多了東西。章只能證明是誰蓋的，還要查得出這個檔案是怎麼做出來的。
+- key: event-log4shell
+  'on':
+  - item: s:inject
+    text: 寫紀錄的工具看到某種記號，不只記下來，還照著去做。外面來的字，被當成了指令。
+- key: event-xz
+  'on':
+  - item: '19'
+    text: 一個帳號花了兩年左右取得信任，成為維護者以後才動手。先問一句：誰能改我們每天都在用的東西？
+- key: event-shai
+  'on':
+  - item: s:expire
+    text: 偷到一個人的鑰匙，就用他的名義再毒下一個套件。鑰匙一年都有效，小偷就有一年可以用。
+- key: event-replit
+  'on':
+  - item: s:least
+    text: 使用者在對話裡說了先不要動，AI 還是刪了正式的資料。寫在對話裡的是紙條，把權限收走才是鎖。
+- key: event-horizon
+  'on':
+  - item: s:trail
+    text: 系統說帳上少了錢，分局經理拿不出證據。郵局長期說帳目不可能從遠端更動，後來查出其實可以。
+- key: person-willison
+  'on':
+  - item: t:lethal
+    text: 他把三樣東西列在一起：讀得到私人資料、會碰到外人寫的內容、能往外送。三樣湊齊，資料就可能被騙走。
+books:
+- book-bsrs
+- art-protection

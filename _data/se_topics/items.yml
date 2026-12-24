@@ -856,3 +856,509 @@ r:fitness:
     u: https://www.thoughtworks.com/radar/techniques/architectural-fitness-function
   - t: ArchUnit（Java 用）
     u: https://www.archunit.org/
+# ── 資安與權限 ──
+t:lethal:
+  icon: bot-off
+  who: 1
+  start: 畫三個圈：讀得到私人資料、會碰到外人寫的內容、能往外送。看你的 AI 助手站在幾個圈裡。三個都站，就先拿掉一個。
+  proof: 一張表：它讀得到什麼、送得到哪裡、拿掉了哪一個
+  more: ['t:lethal']
+s:surface:
+  t: 少開幾道門
+  en: Attack surface reduction
+  icon: door-closed-locked
+  who: 1
+  what: 每多一個網址、帳號、對外的功能，就多一道別人可以試的門。沒有人用的先關掉。
+  eg: 2021 年美國 Colonial 輸油管停擺。執行長在國會說，入侵者用的是一個本來就不該再使用的舊遠端連線，只要一組密碼就進得來。
+  when: 新功能上線之前；或說不出自己有哪些東西連得到外面的時候。
+  start: 列出所有從外面打得開的網址和帳號，每一個旁邊寫誰在用。寫不出來的先問一輪，沒有人認領就停用。
+  proof: 一份對外清單，每一項都有負責人
+  myth: 「網址沒有公開，別人找不到」靠不住。1975 年的八條原則就寫了：安全不能建立在別人不知道上面。
+  sources:
+  - t: OWASP：Attack Surface Analysis Cheat Sheet
+    u: https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html
+  - t: 美國參議院聽證會逐字稿：Threats to Critical Infrastructure（2021）
+    u: https://www.govinfo.gov/content/pkg/CHRG-117shrg46569/html/CHRG-117shrg46569.htm
+  - t: Saltzer、Schroeder：八條保護原則（1975）
+    u: https://www.mit.edu/~Saltzer/publications/protection/Basic.html
+s:inject:
+  t: 填的字，只當成字
+  en: Injection
+  icon: text-cursor-input
+  who: 0
+  what: 有人在姓名欄填了一段指令，系統不能照著做。存進去、查詢、顯示出來，都只把它當成文字。
+  eg: 有人在「姓名」填了一小段程式。沒處理好的話，主辦人一打開名單，那段程式就在他的瀏覽器裡跑起來，用他的身分做事。
+  when: 任何會儲存、查詢、顯示別人填的內容的地方。
+  start: 查資料庫時，用「參數」把值帶進去，不要自己把文字接成指令。畫面顯示交給框架預設的處理，找出程式裡刻意關掉它的地方。
+  proof: 一條測試：姓名填單引號和 <script>，存得進去、顯示得出來，什麼事都沒發生
+  myth: 擋掉幾個符號不夠，還會讓 O’Brien 這樣的人報不了名。該做的是把指令和資料分開。
+  sources:
+  - t: OWASP Top 10:2025：A05 Injection
+    u: https://owasp.org/Top10/2025/A05_2025-Injection/
+  - t: OWASP：SQL Injection Prevention Cheat Sheet
+    u: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+  - t: OWASP：Cross Site Scripting Prevention Cheat Sheet
+    u: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+s:patch:
+  t: 有更新就補
+  en: Patching
+  icon: bandage
+  who: 1
+  what: 漏洞一公布，想入侵的人也看得到。先補已經有人拿來入侵的那些。
+  eg: 2017 年美國徵信公司 Equifax 外洩至少 1 億 4550 萬人的資料。漏洞公布才 2 天，就有人來掃描它的系統找這個洞；兩個月後，資料開始被搬走。
+  when: 每週固定看一次；看到「已經有人在利用」的，不要等下一次。
+  start: 把你們用到的軟體，和美國資安主管機關 CISA 的「已遭利用漏洞清單」（英文）對一遍。對到的排第一。
+  proof: 一張表：哪個漏洞、影響哪幾台、哪一天補好、有沒有往回查
+  myth: 補好不代表沒事。2022 年 Exchange 郵件系統的漏洞，公布以前就有人拿來入侵、留下後門，補丁趕不走已經進來的人，所以還要往回查。
+  sources:
+  - t: CISA：Known Exploited Vulnerabilities Catalog
+    u: https://www.cisa.gov/known-exploited-vulnerabilities
+  - t: 美國審計署 GAO-18-559：Equifax 外洩調查（2018，PDF）
+    u: https://www.gao.gov/assets/gao-18-559.pdf
+  - t: Microsoft：Analyzing attacks using the Exchange vulnerabilities（2022）
+    u: https://www.microsoft.com/en-us/security/blog/2022/09/30/analyzing-attacks-using-the-exchange-vulnerabilities-cve-2022-41040-and-cve-2022-41082/
+s:config:
+  t: 預設值先改掉
+  en: Security misconfiguration
+  icon: settings-2
+  who: 0
+  what: 軟體沒有壞，是設定開太大：預設帳號沒改、雲端資料夾設成公開、錯誤畫面把內部細節全印出來。
+  eg: 名單放在雲端硬碟，分享設成「知道連結的人都能看」。連結每被轉寄一次，就多一群人打得開。
+  when: 新東西第一次放上網、換雲端服務、升級之後。
+  start: 開一個無痕視窗，把自己的網址和分享連結全部打開一次，看到什麼就記下來。
+  proof: 一份「沒登入也打得開」的清單，每一項都是故意的
+  myth: 設定不是按一下就好。隨手在後台改一個選項，之後沒有人說得出是誰改的、為什麼改。
+  sources:
+  - t: OWASP Top 10:2025：A02 Security Misconfiguration
+    u: https://owasp.org/Top10/2025/A02_2025-Security_Misconfiguration/
+s:phish:
+  t: 假信和假網站
+  en: Phishing
+  icon: fish
+  who: 0
+  what: 騙人自己把密碼或錢交出去。再小心的人都可能按下去，所以要做到按下去也不會出大事。
+  eg: 信裡說「名單檔案已過期，請重新登入」，連到一個做得一模一樣的登入頁。
+  when: 只要公司裡有人收得到外面寄來的信，就用得到。
+  start: 先把自己的信箱改用通行金鑰，假網站騙不走它。再跟同事約好：看到怪信傳給誰。
+  proof: 從第一個人回報，到全公司收到提醒，花了幾分鐘
+  myth: 處罰按下去的人，下次就沒有人敢說了。英國國家資安中心寫得很直接：責怪使用者點了連結，沒有用。
+  sources:
+  - t: "英國 NCSC：Phishing attacks: defending your organisation"
+    u: https://www.ncsc.gov.uk/guidance/phishing
+s:mfa:
+  t: 多一道驗證
+  en: Multifactor authentication（MFA）
+  zh: MFA
+  icon: smartphone
+  who: 0
+  what: 除了密碼，再看一樣只有你有的東西，例如手機或實體金鑰。密碼被偷了，還有第二道。
+  eg: 主辦人在別的網站用過同一組密碼，那個網站外洩了。有人拿來登入，卡在第二道。
+  when: 先裝在信箱、看得到整份名單的帳號、能改設定和能付款的帳號。
+  start: 今天就替自己的信箱打開，備用碼存在手機以外的地方，換手機才進得去。接著是管理者帳號。
+  proof: 一份重要帳號清單，標出哪些已經有第二道
+  myth: 不是每一種都一樣牢。簡訊驗證碼、驗證器 App 的六位數、「按同意」的通知都騙得走，能換就換成通行金鑰。
+  sources:
+  - t: CISA：More than a Password
+    u: https://www.cisa.gov/MFA
+  - t: CISA：Implementing Phishing-Resistant MFA（2022，PDF）
+    u: https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf
+s:passkey:
+  t: 通行金鑰
+  en: Passkeys
+  icon: fingerprint
+  who: 1
+  what: 用指紋、臉或螢幕鎖登入。沒有密碼可以打，也就沒有密碼可以被騙走。設好以後舊密碼可能還能用，能關就關。
+  eg: 假的登入頁做得再像，網址就是不對。手機比對網址，不會把鑰匙拿出來。
+  when: 帳號常被盜，或客服整天在處理忘記密碼的服務。
+  start: 先替自己的信箱設一把，整個流程走一次。再看你們的登入服務支不支援。
+  proof: 一個能用通行金鑰登入的測試帳號，和一頁「換手機時怎麼辦」
+  myth: 指紋不會傳到網站。它只在手機裡用來打開那把鑰匙，網站只知道「驗過了」。
+  sources:
+  - t: FIDO Alliance：Passkeys
+    u: https://fidoalliance.org/passkeys/
+  - t: NIST SP 800-63B-4（2025）
+    u: https://pages.nist.gov/800-63-4/sp800-63b/authenticators/
+s:password:
+  t: 密碼要長，不用常換
+  en: Password rules
+  icon: rectangle-ellipsis
+  who: 0
+  what: 長度最有用，而且每個網站都要不一樣。逼人加大寫和符號、每三個月換一次，換來的多半是好猜的變化，例如 Password1!。
+  eg: 美國 NIST 2025 年的標準：只靠密碼登入的，至少 15 個字元；不得要求定期更換，也不得規定要混用哪些字元。
+  when: 自己做登入，或負責公司密碼規定的時候。
+  start: 先把自己信箱的密碼換成 15 個字以上、別處沒用過的。負責公司規定的人，再拿掉定期更換和字元規定，改成擋掉常見和外洩過的密碼，也讓人可以貼上，密碼管理工具才能用。
+  proof: 一頁新的密碼規定，和一條「太常見的密碼設不了」的測試
+  myth: 「不用換」有例外：有跡象顯示密碼外洩了，就要馬上換。適用台灣《資通安全管理法》的機關也要先看規定，附表十對內部使用者的密碼，還要求複雜度和更換期限。
+  sources:
+  - t: NIST SP 800-63B-4（2025）
+    u: https://pages.nist.gov/800-63-4/sp800-63b/authenticators/
+  - t: NIST SP 800-63B-4 附錄 A：密碼的強度
+    u: https://pages.nist.gov/800-63-4/sp800-63b/passwords/
+  - t: "英國 NCSC：Password policy: updating your approach"
+    u: https://www.ncsc.gov.uk/collection/passwords/updating-your-approach
+  - t: 資通安全責任等級分級辦法附表十（全國法規資料庫）
+    u: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0030304
+s:hash:
+  t: 不存密碼本身
+  en: Password hashing
+  icon: hash
+  who: 1
+  what: 系統只存算過的結果，不存密碼本身，也算不回去。每個人再加一段不同的亂數，偷到的人只能一個一個慢慢猜。
+  eg: 按「忘記密碼」，對方把你原本的密碼寄來。這代表它存的是原文，或解得回來。
+  when: 自己存使用者密碼的時候。能不自己存，就交給現成的登入服務。
+  start: 查現在用什麼方法存。看到原文、MD5、SHA-1，或只用 SHA-256 算過，就排進最近的工作，改用 Argon2id 這類故意算得慢的方法。
+  proof: 打開資料表也看不出誰的密碼是什麼；兩個人密碼相同，存的值也不同
+  myth: 加密和雜湊不同。加密解得回來，鑰匙一起被偷就全部看光；雜湊沒有鑰匙，也解不回來。
+  sources:
+  - t: OWASP：Password Storage Cheat Sheet
+    u: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  - t: "Morris、Thompson：Password Security: A Case History（1979，PDF）"
+    u: https://rist.tech.cornell.edu/6431papers/MorrisThompson1979.pdf
+s:session:
+  t: 登入會過期
+  en: Session expiration
+  icon: timer
+  who: 1
+  what: 登入以後，瀏覽器會拿到一張通行證。它要有期限，登出的時候要真的作廢。
+  eg: 在圖書館的電腦打開後台，忘了登出。下一個人按上一頁，名單還在。
+  when: 有登入功能就要。看得到別人資料的後台，期限要更短。
+  start: 登出以後，把剛才那張通行證拿來再試一次。還進得去，就是沒有真的作廢。
+  proof: 一條測試：登出以後，舊的通行證打不開任何一頁
+  myth: 關掉瀏覽器不等於登出。很多瀏覽器重開以後，會把上次的登入一起帶回來。
+  sources:
+  - t: OWASP：Session Management Cheat Sheet
+    u: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+s:recover:
+  t: 忘記密碼也是一道門
+  en: Account recovery
+  icon: key-round
+  who: 1
+  what: 找回帳號的流程，要和登入一樣牢。不然大門再好，別人從這裡進來。
+  eg: 回答「媽媽姓什麼」就能重設密碼。認識你的人都答得出來。
+  when: 設計登入的同一天，一起設計。
+  start: 自己走一次忘記密碼。看重設連結能不能用兩次、放一天還有沒有效、畫面會不會透露這個信箱有沒有註冊。
+  proof: 重設連結只能用一次、會過期；信箱有沒有註冊，畫面都說同一句話
+  myth: 客服也是一條找回的路。在電話裡說服客服就能改手機號碼，前面做的都白費，所以客服也要照同一套查核。
+  sources:
+  - t: OWASP：Forgot Password Cheat Sheet
+    u: https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html
+s:least:
+  t: 只給用得到的
+  en: Least privilege
+  icon: minimize-2
+  who: 0
+  what: 每個人、每支程式，只拿到做完這件事需要的權限。
+  eg: 報到志工要核對來的人，姓名加電話後三碼就夠了。整支電話、信箱、家人的電話，都不用給。
+  when: 每一次有人開口要權限、要檔案的時候。
+  start: 拿出手上人最多的那份名單，問每個打得開的人一句：「你用它做什麼？」用不到的欄位先拿掉。
+  proof: 一張表：誰、看哪幾欄、用來做什麼、到哪一天
+  myth: 不是不信任他。他的手機掉了、帳號被盜了，外流的就是他看得到的那些。
+  sources:
+  - t: Saltzer、Schroeder：八條保護原則（1975）
+    u: https://www.mit.edu/~Saltzer/publications/protection/Basic.html
+  more: ['w:protection', 'b:bsrs']
+s:deny:
+  t: 沒說可以，就是不行
+  en: Deny by default
+  icon: ban
+  who: 1
+  what: 規則沒寫到的，一律擋下。少寫一條，會有人來說打不開；預設全開的話，少擋一條，沒有人會告訴你。
+  eg: 新加一個「匯出」按鈕，忘了設定誰能按。預設不給，最多是主辦人按不動；預設給，就是人人都能下載。
+  when: 寫權限規則、開雲端資料夾、加新功能的時候。
+  start: 加一個還沒有授權給任何人的新頁面，用一般帳號打開。看得到，就是預設開著。
+  proof: 一條測試：沒有寫規則的頁面，誰都進不去
+  myth: 列出壞人來擋，永遠列不完。列得完的是「誰可以進來」。
+  sources:
+  - t: Saltzer、Schroeder：八條保護原則（1975）
+    u: https://www.mit.edu/~Saltzer/publications/protection/Basic.html
+  - t: OWASP：Authorization Cheat Sheet
+    u: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+s:each:
+  t: 每一筆都再問一次
+  en: Object level authorization
+  icon: scan-eye
+  who: 1
+  what: 登入了，不代表什麼都能看。每打開一筆資料，都要再查一次這一筆他能不能看。
+  eg: 報名確認的網址最後是 12。改成 13，就看到別人的電話，這就是少問了一次。
+  when: 網址或畫面上有編號，點下去會打開一筆資料的時候。
+  start: 開兩個測試帳號。用甲登入，去打開乙的那一筆。
+  proof: 一組測試：看、改、刪都拿別人的帳號試過，不該動的全部擋下，該看得到的也還看得到
+  myth: 這不是少見的錯。OWASP 2025 年的十大風險裡，存取控制排第一。
+  sources:
+  - t: OWASP API Security：Broken Object Level Authorization（2023）
+    u: https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
+  - t: OWASP Top 10:2025：A01 Broken Access Control
+    u: https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/
+s:roles:
+  t: 權限跟著角色走
+  en: Role-based access control（RBAC）
+  zh: RBAC
+  icon: id-card-lanyard
+  who: 2
+  what: 先定義「報到志工」能做什麼，再決定誰是志工。換人的時候只換名單，不用重設一遍。
+  eg: 小李這個月當志工，下個月不當了。把他從「志工」拿掉，他看得到的東西就一起收回。
+  when: 好幾個人共用一套系統，而且有人進進出出的時候。
+  start: 寫下三到五種角色，各自要做哪些事。越寫越多的時候先停，看哪幾個可以合併。
+  proof: 一張角色表，和一份誰屬於哪個角色的名單
+  myth: 角色只回答「志工能不能看名單」，沒有回答「這一場的名單，他能不能看」。OWASP 建議寫程式時，優先連屬性和關係一起看：他是不是這一場的志工。
+  sources:
+  - t: NIST：Role Based Access Control
+    u: https://csrc.nist.gov/projects/role-based-access-control
+  - t: OWASP：Authorization Cheat Sheet
+    u: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+s:two:
+  t: 大事要兩個人點頭
+  en: Separation of privilege
+  icon: user-check
+  who: 2
+  what: 匯出整份名單、刪除資料、付一大筆錢，一個人按不下去，要第二個人確認。
+  eg: 要匯出名單的人先寫用途，主辦人看過才放行。系統記下兩個人的名字。
+  when: 一個帳號被盜，就會出大事的那幾個動作。
+  start: 列出三個做了就收不回來的動作，先替最嚴重的那個加上第二個人。
+  proof: 一筆紀錄，看得出誰申請、誰同意、為了什麼
+  myth: 什麼事都要兩個人，大家就會閉著眼睛按同意。只留給最重的那幾件。
+  sources:
+  - t: Saltzer、Schroeder：八條保護原則（1975）
+    u: https://www.mit.edu/~Saltzer/publications/protection/Basic.html
+s:expire:
+  t: 權限會到期
+  en: Access expiry and review
+  icon: calendar-x-2
+  who: 2
+  what: 給權限的時候，就寫好哪一天收回。離職、換組、專案結束，當天就收。
+  eg: 志工的權限寫到活動當天傍晚六點。隔天他的手機掉了，撿到的人什麼都看不到。
+  when: 每一次給權限的時候。之後固定一段時間，再整份看一遍。
+  start: 列出現在有權限的人，找出已經離職、換組，或很久沒登入的，先停掉。
+  proof: 一份看過的名單，每個人旁邊都有到期日或負責人
+  myth: 停了帳號還不夠。分享連結、大家共用的密碼、他手上的金鑰，要一起換掉。
+  sources:
+  - t: AWS：Security best practices in IAM
+    u: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+s:minimal:
+  t: 用不到的，不要收
+  en: Data minimisation
+  icon: file-minus
+  who: 0
+  what: 沒有收的資料，不會外流。每多問一欄，就多一份要保管的責任。
+  eg: 兩小時的講座，報名表問了身分證字號和生日。問主辦人要拿來做什麼，答不出來，就拿掉。
+  when: 設計表單的時候；或拿到一份別人設計好的表單。
+  start: 拿出現在用的表單，每一欄寫下誰會用、用來做什麼。寫不出來的就刪掉。
+  proof: 一份每一欄都有用途的表單
+  myth: 「先收起來，以後也許用得到」不是理由。個人資料保護法第 5 條寫明，蒐集不得逾越特定目的的必要範圍。
+  sources:
+  - t: 個人資料保護法（全國法規資料庫）
+    u: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021
+  - t: 歐盟 GDPR 第 5 條
+    u: https://gdpr-info.eu/art-5-gdpr/
+s:mask:
+  t: 遮住用不到的部分
+  en: Masking
+  icon: eye-off
+  who: 1
+  what: 只露出認得出來的那幾碼，其他蓋住。真的要看整支，再按一次、留下紀錄。
+  eg: 現場核對，姓名加上 ***333，就對得出是哪一位，不用看整支電話。
+  when: 畫面、報表、客服系統會出現個人資料的時候。
+  start: 從最多人看的那個畫面開始，把電話和信箱遮起來。
+  proof: 遮過的畫面；打開瀏覽器的開發者工具，也找不到完整的號碼
+  myth: 只在畫面上遮，等於沒遮。整支號碼如果已經傳到瀏覽器，懂的人打開工具就看得到；試算表把欄位隱藏也一樣。要在送出來之前就遮掉。
+  sources:
+  - t: OWASP API Security：Broken Object Property Level Authorization（2023）
+    u: https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/
+  - t: OWASP API Security：Excessive Data Exposure（2019）
+    u: https://owasp.org/API-Security/editions/2019/en/0xa3-excessive-data-exposure/
+s:tally:
+  t: 給數字，不給名單
+  en: Aggregates
+  icon: chart-pie
+  who: 0
+  what: 很多人開口要名單，其實只要一個數字。給「素食 4 份」，就不用交出 30 個人的姓名。
+  eg: 2023 年，有人請北愛爾蘭警方提供各職級的人數。回覆用的試算表裡藏著另一張工作表，上面是 9,483 名員警和職員的姓氏、職級和單位。
+  when: 有人說「名單給我一下」的時候。
+  start: 下次有人要名單，先問：「你想知道什麼？」數字答得出來的，就給數字。
+  proof: 一份只有統計的檔案，而且另存成藏不了東西的格式，例如純文字
+  myth: 數字太小也認得出人。「三樓吃素的有 1 位」，大家都知道是誰。
+  sources:
+  - t: 北愛爾蘭警方外流事件獨立檢討報告（2023，PDF）
+    u: https://www.nipolicingboard.org.uk/files/nipolicingboard/2023-12/review-of-the-psni-data-breach-8-august-2023.pdf
+  - t: Latanya Sweeney：Simple Demographics Often Identify People Uniquely（2000）
+    u: https://dataprivacylab.org/projects/identifiability/
+s:retain:
+  t: 放多久，先講好
+  en: Retention
+  icon: trash-2
+  who: 2
+  what: 資料也有到期日。活動辦完、用途沒了，就該刪掉。
+  eg: 三年前那場活動的名單，還躺在五個人的信箱裡。沒有人在用，外流的時候卻一樣要負責。
+  when: 收資料之前就決定。沒有決定過的，從最舊的那一份開始。
+  start: 在報名頁寫清楚誰收的、做什麼用、給誰用、怎麼要求刪除，再加一句「活動結束 30 天後刪除」，把那一天放進行事曆。
+  proof: 一筆刪除紀錄：刪了什麼、哪一天刪的、備份裡的什麼時候過期
+  myth: 不是全部都要刪。發票、合約另有法定的保存年限，要分開放。個資法第 11 條要求在目的消失或期限屆滿時主動刪除或停止使用，也留了這類例外。
+  sources:
+  - t: 個人資料保護法（全國法規資料庫）
+    u: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021
+  - t: 個人資料保護法施行細則第 21 條
+    u: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050022
+  - t: 個人資料保護法第 8 條：收的時候要告知哪些事
+    u: https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=I0050021&flno=8
+s:copies:
+  t: 匯出的檔案也算
+  en: Copies and test data
+  icon: files
+  who: 0
+  what: 系統鎖得再好，有人按一次匯出，就多一份沒有人管的名單。複製到測試機的、交給廠商的，也都算你的。
+  eg: 為了測新版，把真的名單整份複製到測試機。那台機器誰都進得去。
+  when: 有「匯出」按鈕、有測試環境、檔案會寄來寄去的時候。
+  start: 找一份名單，數它現在有幾份：信箱、雲端、筆電、測試機。用不到的先刪。
+  proof: 一張圖：這份名單有幾份、各在哪裡、誰負責
+  myth: Excel 設了密碼，密碼卻寫在同一封信裡，等於沒有設。
+  sources:
+  - t: 個人資料保護法施行細則第 8 條：委託別人處理，也要監督
+    u: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050022
+  - t: NIST SP 800-53 SA-3(2)：正式資料用在測試環境，要和正式環境一樣保護
+    u: https://csf.tools/reference/nist-sp-800-53/r5/sa/sa-3/sa-3-2/
+s:crypt:
+  t: 路上和櫃子裡都上鎖
+  en: Encryption in transit and at rest
+  zh: Encryption
+  icon: lock
+  who: 1
+  what: 傳送的時候加密，網址開頭會是 https；存放的時候也加密。半路被攔下、筆電被偷走，看到的都是亂碼。
+  eg: 志工在咖啡店用公共網路打開名單。有加密，旁邊的人攔到也讀不懂。
+  when: 每一個網頁都要。筆電、手機和備份也要。
+  start: 先打開自己筆電的磁碟加密，修復金鑰存在別的地方，弄丟了檔案可能救不回來；公司的電腦請 IT 開。網站請工程師確認：從 http 進來，會轉到 https。
+  proof: 每一頁都會轉到 https 的檢查結果
+  myth: 加密擋不住拿著鑰匙的人。離職同事的帳號還能登入，他看到的就是解開以後的名單。
+  sources:
+  - t: OWASP：Transport Layer Security Cheat Sheet
+    u: https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html
+  - t: OWASP：Cryptographic Storage Cheat Sheet
+    u: https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
+s:secrets:
+  t: 鑰匙不寫進程式
+  en: Secrets management
+  icon: key-square
+  who: 1
+  what: 資料庫密碼、寄信廠商給的金鑰，放在專門的保管處，不要放在程式、文件和對話裡。
+  eg: 有人把程式放上公開的網站，忘了裡面有寄信廠商的金鑰。第一件事是去廠商那裡把這把鑰匙作廢。
+  when: 程式要連到別的系統的時候。
+  start: 在專案裡搜尋 password、key、token，過去的版本也要找。放到公開地方過的，先作廢。沒有外流的，先換上新的、確認跑得動，再把舊的作廢。
+  proof: 專案裡找不到任何還能用的鑰匙，而且有工具會自動擋下來
+  myth: 從最新版刪掉沒有用，舊版本裡還在。GitHub 的說明寫得很清楚：先作廢或更換，通常就不必去改寫歷史。
+  sources:
+  - t: OWASP：Secrets Management Cheat Sheet
+    u: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+  - t: GitHub：Removing sensitive data from a repository
+    u: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
+s:trail:
+  t: 誰看過都記下來
+  en: Audit trail
+  icon: scroll-text
+  who: 1
+  what: 系統自動記下誰、什麼時候、看了或改了哪一筆。出事的時候，才說得出影響到誰。
+  eg: 有人問「我的電話是誰給出去的」。查得到這個月有三個人打開過，各是為了什麼。
+  when: 系統裡有別人的個人資料，或有錢的時候。
+  start: 先記五件：登入成功、登入失敗、權限被擋、有人打開個人資料、有人匯出。紀錄放在做事的人改不到的地方。
+  proof: 隨便挑一筆資料，五分鐘內說得出誰看過
+  myth: 紀錄裡不要寫進密碼、通行證和完整的個人資料。不然這份紀錄，就是下一份外流的名單。
+  sources:
+  - t: OWASP：Logging Cheat Sheet
+    u: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+  - t: OWASP Top 10:2025：A09 Security Logging and Alerting Failures
+    u: https://owasp.org/Top10/2025/A09_2025-Security_Logging_and_Alerting_Failures/
+s:canary:
+  t: 放一個假的人
+  en: Canary token
+  icon: bird
+  who: 0
+  what: 在名單裡放一個不存在的人，信箱是專門為他開的。除了你們自己寄的信，不該有別人找得到他。哪天收到別的信，就知道名單流出去了。
+  eg: 交給寄信廠商的那份，多了一位「王小鳥」，信箱只出現在這一份裡。三個月後它收到廣告信，就知道是從哪裡流出去的。
+  when: 名單要交給外面的人，或想知道有沒有人亂翻的時候。
+  start: 給每個拿到名單的單位，各放一個不同的假信箱。算人數、訂便當的時候，記得把他們扣掉。
+  proof: 一張對照表：哪個假信箱，放在誰的那一份裡
+  myth: 它不會擋人，只負責通知。要有人看那個信箱，才有用。
+  sources:
+  - t: Canarytokens：What are Canarytokens
+    u: https://docs.canarytokens.org/guide/
+  - t: OWASP Top 10:2025：A09（honeytokens）
+    u: https://owasp.org/Top10/2025/A09_2025-Security_Logging_and_Alerting_Failures/
+s:contain:
+  t: 先止血，再查原因
+  en: Containment
+  icon: siren
+  who: 2
+  what: 發現外流，先把門關上：停帳號、換鑰匙、關掉那個功能。先停用，不要刪除，再馬上把紀錄另存一份。
+  eg: 有人在網路上貼出名單。第一個小時做四件：關掉分享連結、換掉廠商的金鑰、另存一份登入紀錄，再請那個網站撤下來。
+  when: 覺得「好像不太對」，就先看一眼是不是真的。看起來是真的，先關再查，不用等查清楚。
+  start: 現在就寫好一張卡：先停哪些帳號、誰有權停、半夜打給誰。
+  proof: 一張貼在牆上的應變卡，上面的電話都打得通
+  myth: 急著把電腦重灌，會把證據一起洗掉，之後就查不出他怎麼進來的。
+  sources:
+  - t: NIST SP 800-61 第 3 版：事故應變的建議（2025）
+    u: https://doi.org/10.6028/NIST.SP.800-61r3
+s:tell:
+  t: 告訴受影響的人
+  en: Breach notification
+  icon: mail-open
+  who: 2
+  what: 說清楚丟了什麼、可能被拿去做什麼、你做了什麼、他現在該做什麼。
+  eg: 「您的姓名和電話在 8 月 3 日外流，沒有付款資料。我們已經關掉外流的連結。最近如果有人自稱主辦單位要您轉帳，請不要理會。有問題請打＿＿。」
+  when: 一確定外流，就先問法務通報期限，不要等名單查完。有些期限從你知道那一刻起算：台灣的數位經濟相關產業（影響大的事故）和歐盟，原則上都要在 72 小時內通報主管機關。
+  start: 先把這封信寫好，日期和項目空著。現在就問清楚，你們這一行有沒有自己的通報期限。
+  proof: 一份寫好的通知，和誰有權決定寄出
+  human: 法規怎麼適用，要問公司的法務。
+  myth: 不說不會沒事。個資法第 12 條規定要通知當事人，施行細則第 22 條寫明要講兩件：發生了什麼、你已經做了什麼。2025 年 11 月的修正又加上通報主管機關，到 2026 年 12 月 24 日還沒有定施行日期，但有些行業依自己的辦法，現在就要通報。
+  sources:
+  - t: 個人資料保護法（全國法規資料庫）
+    u: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021
+  - t: 個人資料保護法施行細則第 22 條
+    u: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050022
+  - t: 數位經濟相關產業個人資料檔案安全維護管理辦法第 8 條
+    u: https://law.moj.gov.tw/LawClass/LawAll.aspx?PCODE=K0010162
+  - t: 歐盟 GDPR 第 33 條
+    u: https://gdpr-info.eu/art-33-gdpr/
+s:drill:
+  t: 先演一次
+  en: Tabletop exercise
+  icon: theater
+  who: 2
+  what: 找一個小時，大家坐下來假裝名單外流了，一步一步說自己會做什麼。
+  eg: 「星期六早上十點，有人在論壇貼出名單。」第一題就卡住：誰有權限關掉網站？
+  when: 應變卡寫好以後。人員換了一批，也值得再演一次。
+  start: 美國 CISA 有現成的劇本和簡報範本，可以下載來改。挑一個最像你們的。
+  proof: 一張清單：演練時卡在哪裡、誰負責補、哪一天前補好
+  myth: 演得很順，可能是題目太簡單。加一個條件再試：負責的人正在飛機上。
+  sources:
+  - t: CISA：Tabletop Exercise Packages
+    u: https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages
+s:report:
+  t: 讓外人找得到你
+  en: Vulnerability disclosure
+  icon: inbox
+  who: 2
+  what: 發現你有漏洞的人，常常不是你的員工。給他一個信箱，也寫清楚哪些可以試、哪些不行，照著做的人，公司不會追究。
+  eg: 有人發現改網址就看得到別人的電話，想告訴你，找遍網站只有一張客服表單。
+  when: 有對外的網站或服務就要。
+  start: 在網站放一個 security.txt，寫上聯絡信箱和到期日，再找一個人固定看那個信箱。這個檔只說找誰，不代表准人來測試；可以試什麼要另外寫一頁，先給法務看過。
+  proof: 打開「你的網址/.well-known/security.txt」看得到；寄信過去，有人回
+  myth: 收到通報，先道謝，再查證。一開口就威脅提告，下一個發現的人可能就直接公開了。
+  sources:
+  - t: RFC 9116：security.txt
+    u: https://www.rfc-editor.org/rfc/rfc9116.txt
+  - t: OWASP：Vulnerability Disclosure Cheat Sheet
+    u: https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html
+s:restore:
+  t: 備份要真的還原過
+  en: Tested backups
+  icon: archive-restore
+  who: 1
+  what: 勒索軟體會把檔案鎖起來，連得到的備份也一起鎖。留一份離線的，還要定期拿出來還原一次。
+  eg: 2017 年 GitLab 誤刪正式資料庫，打開每天的自動備份，才發現裡面是空的，已經失敗好一陣子。
+  when: 資料不見了，就會停工的時候。
+  start: 今天就挑一份備份，還原到另一台電腦，記下花了多久。
+  proof: 上一次還原成功的日期，和花了多久
+  myth: 雲端同步不是備份。這裡刪掉，那裡也跟著刪掉。
+  sources:
+  - t: CISA：#StopRansomware Guide
+    u: https://www.cisa.gov/stopransomware/ransomware-guide
+  - t: GitLab：Postmortem of database outage of January 31（2017）
+    u: https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/

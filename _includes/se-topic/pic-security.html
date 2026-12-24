@@ -1,0 +1,10 @@
+{%- comment -%} 資安與權限的縮圖：上面圍牆、中間三間、下面警衛室，見 pic.html {%- endcomment -%}
+<svg class="pic" viewBox="0 0 316 138" aria-hidden="true">
+{%- assign fc = '#cfddf9,#fdf0c9,#f9dc88,#eeb427,#264b9d' | split: ',' -%}{%- assign bc = '#264b9d,#8a5d00,#8a5d00,#1c1a17,#cfddf9' | split: ',' -%}
+{%- if lit -%}<path d="M2.5 2.5h311v126h-311zM2.5 33h311M2.5 98h311M106 33v65M210 33v65" fill="none" stroke="var(--ln)" stroke-width="4"/>
+{%- else -%}<path d="M0 0h316v131H0z" fill="#fffdf9"/><path d="M4 4h308v27H4z" fill="{{ fc[0] }}"/><path d="M4 35h100v61H4z" fill="{{ fc[1] }}"/><path d="M108 35h100v61H108z" fill="{{ fc[2] }}"/><path d="M212 35h100v61H212z" fill="{{ fc[3] }}"/><path d="M4 100h308v27H4z" fill="{{ fc[4] }}"/><path d="M0 60h4v14H0zM104 60h4v14h-4zM208 60h4v14h-4z" fill="#1c1a17"/>{%- endif -%}
+{%- for a in t.map -%}{%- assign s = forloop.index0 -%}{%- for i in a.items -%}{%- assign k = forloop.index0 -%}
+{%- if s == 0 or s == 4 -%}{%- assign rx = k | times: 37 | plus: 13 -%}{%- if s == 0 -%}{%- assign y = 14 -%}{%- else -%}{%- assign y = 110 -%}{%- endif -%}{%- assign w = 30 -%}
+{%- else -%}{%- assign c = k | modulo: 2 -%}{%- assign r = k | divided_by: 2 -%}{%- assign rx = s | minus: 1 | times: 104 | plus: 13 -%}{%- assign cx = c | times: 43 -%}{%- assign rx = rx | plus: cx -%}{%- assign y = r | times: 13 | plus: 43 -%}{%- assign w = 38 -%}{%- endif -%}
+<rect x="{{ rx }}" y="{{ y }}" width="{{ w }}" height="7" rx="3.5" fill="{% if lit %}{% if lit contains i %}var(--hl){% else %}var(--dim){% endif %}{% else %}{{ bc[s] }}{% endif %}"/>{%- endfor -%}{%- endfor -%}
+</svg>
