@@ -22,7 +22,7 @@ related: [{"k": "做法", "t": "致命三要素", "u": "/education/software-engi
 plays: [{"t": "AI 怎麼決定下一個字？", "u": "/education/software-engineering/play/next/", "d": "先猜它會接哪個字，再按按看。", "w": "next"}]
 sources: [{"t": "The Register 報導", "u": "https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/"}, {"t": "Replit 官方回應", "u": "https://ld.replit.com/blog/doubling-down-on-our-commitment-to-secure-vibe-coding"}, {"t": "Jason Lemkin 事後文章", "u": "https://www.saastr.com/replits-new-release-address-most-of-the-challenges-we-hit-vibe-coding-but-is-prosumer-vibe-coding-really-ready-for-commercial-apps-yet/"}]
 gl: [{"t": "正式環境", "d": "真正的使用者正在用的那一套系統。"}, {"t": "資料庫", "d": "專門存資料、查資料的系統。"}]
-glp: [{"t": "語言模型", "d": "一次預測下一小段文字的 AI。"}]
+glp: [{"t": "最小權限", "d": "每個人、每支程式只拿到做這件事需要的權限，多的不給。"}, {"t": "語言模型", "d": "一次預測下一小段文字的 AI。"}]
 updated: "2026-12-23"
 prev_item: {"t": "CrowdStrike 全球藍屏", "u": "/education/software-engineering/events/crowdstrike/"}
 next_item: {"t": "Shai-Hulud：會自己散播的套件", "u": "/education/software-engineering/events/shai/"}

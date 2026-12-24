@@ -24,7 +24,7 @@ gl: [{"t": "正式環境", "d": "真正的使用者正在用的那一套系統�
 glp: [{"t": "延遲", "d": "從送出請求到收到回應要等多久。"}]
 updated: "2026-12-23"
 prev_item: {"t": "軟體供應鏈安全", "u": "/education/software-engineering/techniques/supply-chain/"}
-next_item: {"t": "SLO、錯誤預算與不究責檢討", "u": "/education/software-engineering/techniques/error-budget/"}
+next_item: {"t": "價值流圖", "u": "/education/software-engineering/techniques/value-stream/"}
 og_image: "/assets/img/se-library/og/techniques.jpg"
 og_image_width: 1200
 og_image_height: 630

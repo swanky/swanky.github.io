@@ -19,6 +19,7 @@ ai_view: {"when": "2025 年 8 月與 2026 年 1 月", "kind": "本人", "say": "
 related: [{"k": "書", "t": "Domain-Driven Design", "u": "/education/software-engineering/books/ddd/", "d": "程式裡的詞，就是開會時的詞。", "m": "DD"}, {"k": "做法", "t": "限界上下文", "u": "/education/software-engineering/techniques/bounded-context/", "d": "不要逼全公司共用同一個「客戶」。", "img": {"s": "/assets/img/se-library/tech-bounded-context-s.webp", "sw": 480, "sh": 320, "alt": "三個籃子並排，裝著綠色小果、蘋果和酪梨"}}, {"k": "做法", "t": "用例子談需求", "u": "/education/software-engineering/techniques/example-mapping/", "d": "規則聽起來都懂，一舉例就知道誰想的不一樣。", "img": {"s": "/assets/img/se-library/tech-example-mapping-s.webp", "sw": 480, "sh": 320, "alt": "一個黑框鬧鐘放在木條桌上，背景是模糊的磚牆"}}]
 sources: [{"t": "DDD Reference（作者免費釋出的定義摘要）", "u": "https://www.domainlanguage.com/ddd/reference/"}, {"t": "Martin Fowler：Bounded Context", "u": "https://martinfowler.com/bliki/BoundedContext.html"}, {"t": "Evans 原文：AI Components for a Deterministic System", "u": "https://www.domainlanguage.com/articles/ai-components-deterministic-system/"}, {"t": "Evans 原文：Context Mapping with an AI-based Component", "u": "https://www.domainlanguage.com/articles/context-mapping-an-ai-based-component/"}]
 aliases: ["埃文斯", "領域驅動", "DDD"]
+gl: [{"t": "限界上下文", "d": "一個詞只有一種意思的範圍。出了這個範圍，同一個詞可能指別的東西。"}]
 updated: "2026-12-23"
 prev_item: {"t": "Alistair Cockburn", "u": "/education/software-engineering/people/cockburn/"}
 next_item: {"t": "Rich Hickey", "u": "/education/software-engineering/people/hickey/"}

@@ -24,6 +24,7 @@ sources: [{"t": "Royce（1970）", "u": "https://www.praxisframework.org/files/r
 aliases: ["Iterative, risk-driven development"]
 gl: [{"t": "模組", "d": "一塊可以單獨理解、單獨更換的程式。"}]
 updated: "2026-12-23"
+prev_item: {"t": "使用者故事地圖", "u": "/education/software-engineering/techniques/story-mapping/"}
 next_item: {"t": "用例子談需求", "u": "/education/software-engineering/techniques/example-mapping/"}
 og_image: "/assets/img/se-library/og/techniques.jpg"
 og_image_width: 1200

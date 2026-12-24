@@ -22,6 +22,7 @@ aliases: ["RAG"]
 glp: [{"t": "潛在變數", "d": "看不到、但會影響結果的東西。"}, {"t": "RAG", "d": "先找出相關資料，再讓模型參考那些資料回答。"}, {"t": "Σ", "d": "把一整串數字全部加起來的記號。"}, {"t": "token", "d": "模型讀寫文字的基本單位，可能是一個字、半個詞或一個標點。"}, {"t": "向量", "d": "一排有順序的數字。可以記下一個詞的特徵，也可以記下每個人各做了幾件事。"}, {"t": "召回率", "d": "該找出來的，實際找到了幾成。"}]
 updated: "2026-12-23"
 prev_item: {"t": "致命三要素", "u": "/education/software-engineering/techniques/lethal/"}
+next_item: {"t": "依風險決定放手多少", "u": "/education/software-engineering/techniques/risk-tiers/"}
 og_image: "/assets/img/se-library/og/techniques.jpg"
 og_image_width: 1200
 og_image_height: 630

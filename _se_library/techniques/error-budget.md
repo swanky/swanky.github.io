@@ -27,7 +27,7 @@ aliases: ["SRE"]
 gl: [{"t": "維運", "d": "系統上線之後，讓它一直正常運作的工作。"}, {"t": "SRE", "d": "用寫程式的方法做維運，讓服務又穩又快。也是一種職稱。"}]
 glp: [{"t": "告警", "d": "系統發現不對勁時，自動通知人的訊息。"}, {"t": "合併", "d": "把幾份內容合成一份。版本控制裡，指把兩條修改路線合在一起。"}]
 updated: "2026-12-23"
-prev_item: {"t": "十二要素應用程式", "u": "/education/software-engineering/techniques/twelve-factor/"}
+prev_item: {"t": "價值流圖", "u": "/education/software-engineering/techniques/value-stream/"}
 next_item: {"t": "可觀測性", "u": "/education/software-engineering/techniques/observability/"}
 og_image: "/assets/img/se-library/og/techniques.jpg"
 og_image_width: 1200

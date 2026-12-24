@@ -6,6 +6,7 @@
       python -X utf8 tools/se-library/photos.py --text   只把替代文字、圖說、授權、焦點同步到登記表，不動圖檔
 
 讀：tools/se-library/photos_src.json   每張圖的來源頁、作者、授權、焦點、替代文字、圖說（手寫）
+      real：照片拍的就是那個做法本身，不是拿來打比方
 寫：assets/img/se-library/<代號>.webp   單則頁用的大圖（最寬 960，不放大）
     assets/img/se-library/<代號>-s.webp 清單小圖（人物 4:5 對準臉，其他 3:2；標誌類寫 fit，整張放進底色、不裁切）
     tools/se-library/photos.json        給 import.py 用的登記表
@@ -73,7 +74,7 @@ def save(im, path, limit):
         q -= 6
 
 
-TEXT = ("alt", "cap", "by", "lic", "lic_url", "page", "noun", "obj")
+TEXT = ("alt", "cap", "by", "lic", "lic_url", "page", "noun", "obj", "real")
 
 
 def sync_text():

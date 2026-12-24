@@ -25,7 +25,7 @@ aliases: ["BDD、Example Mapping"]
 glp: [{"t": "規格", "d": "把要求寫清楚的文件：東西該做到什麼、碰到各種情況該怎麼反應。"}, {"t": "取樣", "d": "只挑一部分來看，用它推估整體。"}, {"t": "模型檢查", "d": "把系統可能的走法和要守住的規則交給電腦，找有沒有哪一條走法會犯規。有的方法保證全部看過，有的只看到某個範圍。"}]
 updated: "2026-12-23"
 prev_item: {"t": "迭代與風險優先", "u": "/education/software-engineering/techniques/iterative/"}
-next_item: {"t": "限界上下文", "u": "/education/software-engineering/techniques/bounded-context/"}
+next_item: {"t": "決策表", "u": "/education/software-engineering/techniques/decision-table/"}
 og_image: "/assets/img/se-library/og/techniques.jpg"
 og_image_width: 1200
 og_image_height: 630

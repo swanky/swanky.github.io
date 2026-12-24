@@ -1,0 +1,207 @@
+# 本站自己寫的做法條目。正本不在 rwa 的〈軟體的八十年〉，所以獨立放這裡，由 import.py 併進去一起產生。
+# 欄位和正本相同（見 import.py 的 FIELDS）；before 是排在同一組的哪一則前面。要改內容改這個檔，再重跑 import.py；不要改 _se_library/ 底下產出的檔案。
+# 出處都打開過原文，日期記在 updated。
+updated: "2026-12-24"
+items:
+
+- id: impact-mapping
+  before: iterative
+  group: 想清楚要做什麼
+  cell: 1
+  name: 影響地圖
+  en: Impact mapping
+  year: "2012"
+  tag: 先問誰要做什麼不一樣的事
+  line: 先講好要改變誰的什麼行為，再談做什麼功能。
+  like: 想讓弟弟早點睡，你買了一盞很貴的夜燈。可是他不睡，是在等爸爸下班。燈再漂亮也沒用。
+  problem: 開會列出二十個功能，每一個都有人要。全部做完上線，還是沒有人說得出有沒有用，因為一開始就沒講過：做完之後，誰會開始做什麼不一樣的事。
+  did: Gojko Adzic 在 2012 年的書裡，把這件事畫成一張四層的圖：目標、誰、他的行為要怎麼變、我們做什麼。一層一層往下問，最後一層才輪到功能。每個功能都要掛在某個人的某個改變底下，掛不上去的先不做。
+  deep: 圖上每一條線都是猜的。第一種猜測是「做了這個，他就會改變」，第二種是「他改變了，目標就會動」，上線以後要回來看這兩件事。原作者說得很直接：做出來的東西沒有帶來該有的改變，功能再正常也算失敗。
+  myth: 拿現成的功能清單倒著填，再替每一個補上理由，畫出來的圖長得一樣，卻什麼都沒問到。「行為」那一層寫的是人做的事，例如「不能來的人，前一天就說」，不是「使用取消功能」。
+  when: 要開一個新案子，或手上有一長串功能、不知道先做哪個的時候。改一行字、修一個錯，不用畫。
+  today: 請 AI 列做法之前，先把目標和想改變的行為寫給它，列出來的才不會只是更多功能。再請它當反方：「做了這個，目標還是沒動，最可能是哪一條線猜錯了？」
+  pro: |
+    兩種猜測要分開驗。「做法會不會改變行為」可以隨機分組來試：2013 年，倫敦的一個醫療體系把提醒簡訊分成四種隨機寄出，多寫一句沒來的代價、並附上電話的那一種，沒來的比例從 11.1% 降到 8.4%。「行為會不會帶動目標」比較難，目標常常同時受好幾件事影響，至少要先量好做之前的數字。
+    整條線要成立，兩種猜測都得對。假設兩件事互不影響，各有七成把握，兩個都對的機會只剩四成九。先試哪一條？挑最沒把握、又最便宜試的那一條。
+    第二層不只寫會幫忙的人。官方說明列的問題裡，有一題是「誰會擋住這件事」。這些人也要上圖，他們的行為一樣能讓目標達不到。
+  sources:
+  - {title: "Impact Mapping：Drawing impact maps", url: "https://www.impactmapping.org/drawing.html"}
+  - {title: "Impact Mapping：About（沒有帶來改變的成果，算失敗）", url: "https://www.impactmapping.org/about.html"}
+  - {title: "Gojko Adzic《Impact Mapping》（2012）", url: "https://www.impactmapping.org/book.html"}
+  - {title: "PLOS ONE：寫上沒來的代價，讓比較多病人準時看診（2015）", url: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0137306"}
+
+- id: event-storming
+  before: iterative
+  group: 想清楚要做什麼
+  cell: 1
+  name: 事件風暴
+  en: EventStorming
+  year: "2013"
+  tag: 一面牆，把發生過的事排成一線
+  line: 每個人只知道一段，貼上同一面牆才看得到全程。
+  like: 校外教學回來，老師發便利貼，請大家寫「發生了什麼事」，照時間貼成一排。貼完才發現中間有二十分鐘，沒有人知道是誰在顧行李。
+  problem: 一件事要經過三、四個人的手。問每一個人，他都只講得出自己那一段。問主管，聽到的是「應該」怎麼跑。
+  did: Alberto Brandolini 在 2013 年把做法寫出來：找一間大房間，牆上貼長長的捲筒紙，請「知道答案的人」和「知道該問什麼的人」一起來。先用橘色便利貼寫已經發生的事，照時間排成一線；再補上是誰做的、和哪個外面的系統有關。
+  deep: 先寫「發生了什麼」，不寫「該做什麼」。「報名截止了」「候補名單印出來了」，這種句子不用懂技術就寫得出來。寫到吵起來的地方最值得：兩個人排的先後不同，或同一個詞意思不一樣。先貼一張顯眼的標記，不急著當場解決。
+  myth: 它不是在畫系統架構圖，也不只給工程師用。原作者在自己公司辦過一場，來的人都不是工程師，花了兩小時左右，只貼到「發生了什麼事」就停。結束時，新來的人都弄懂了公司在做什麼。
+  when: 一件事跨好幾個人、好幾個部門，沒有人說得出全程的時候。一個人就做得完的事不用。
+  today: 可以請 AI 先讀程式，把看得到的流程列成初稿，再請每天在做的人來補。打電話、抄在紙上、私下傳訊息，這些程式裡都沒有，只有人講得出來。兩邊對不上的地方，就是要先問清楚的地方。
+  pro: |
+    事件排好以後，系統的邊界常會自己露出來：同一個詞開始有兩種解釋的地方，就是限界上下文的候選邊界。原作者把這件事列在加分項，也提醒主持的人別追求把模型補到完整，那張圖一定很大，補完沒有多少好處。
+    牆上只有一條時間軸，真正的先後卻常常只有一部分。兩件事沒有因果關係時，誰貼左邊只是順手。可以這樣分：少了前一件，後一件還會不會發生？會的話，兩件事多半可以同時做，或換個順序。這正是偏序和全序的差別。
+    業界已經有人讓 AI 先畫。Thoughtworks 2026 年 2 月的座談紀錄提到，有團隊用大型語言模型從程式碼找出事件和動作，自動產生一份初稿，再請熟業務的專家修正，把好幾週的訪談壓成幾天。這是與會者的說法，沒有公開的數據。
+  sources:
+  - {title: "Alberto Brandolini：Introducing Event Storming（2013）", url: "http://ziobrando.blogspot.com/2013/11/introducing-event-storming.html"}
+  - {title: "EventStorming 官方網站：四種用途", url: "https://www.eventstorming.com/"}
+  - {title: "Thoughtworks：The future of software engineering 座談紀錄（2026 年 2 月，PDF）", url: "https://www.thoughtworks.com/content/dam/thoughtworks/documents/report/tw_future%20_of_software_development_retreat_%20key_takeaways.pdf"}
+
+- id: story-mapping
+  before: iterative
+  group: 想清楚要做什麼
+  cell: 1
+  name: 使用者故事地圖
+  en: User story mapping
+  year: "2005、2008"
+  tag: 先從頭走到尾，再決定做多細
+  line: 每一步都先有最簡單的一張，才走得到最後。
+  like: 博物館拼恐龍，先把脊椎從頭接到尾，再一根一根掛上肋骨。只把一顆牙齒磨得很漂亮，看的人還是不知道牠長什麼樣子。
+  problem: 待辦清單有八十條，照重要程度排好了。第一個月做完最重要的十條，拿給人一試，連報名都走不完，因為「告訴他報上了」排在第四十三條。
+  did: Jeff Patton 把清單改成一張圖。最上面一排，由左到右寫使用者做的事，照你跟別人介紹它的順序。每件事底下往下掛細節，越不能少的放越上面。再橫著貼一條膠帶，膠帶以上就是第一個版本。
+  deep: 上面那一排不用比誰重要。他拿汽車打比方：問「引擎和變速箱哪個重要」沒有意義，兩個都要有；能選的是四汽缸還是六汽缸。所以每一格先做最簡單的，整條路就走得通，之後再一格一格換成更好的。
+  myth: 圖畫好了，不代表大家想的一樣。Patton 說，他書裡最常被引用的一句是「共用的文件，不等於共同的理解」。要帶著圖，請真的會用的人從左邊走到右邊，他才會說「這裡少了兩步」。
+  when: 從零做一樣新東西，或清單長到沒人說得出全貌的時候。只替舊系統加一兩個功能，就替那個功能畫一小張。
+  today: AI 讀完一份長文件就能畫出一張地圖。Patton 自己在 2026 年 11 月也做了這種工具，他擔心的是：文件是別人寫的，圖是 AI 畫的，那到底是誰和誰有了共識？初稿可以交給它，從左走到右那一趟要自己來。
+  pro: |
+    清單和地圖差在多了一條限制。照分數由高往低拿，拿到的是分數加起來最高的一堆；要走得完，還得加上「每一步至少拿一張」。如果每張要花的時間差不多，最好的拿法很簡單：先在每一步各拿分數最高的一張，剩下的名額再從所有卡片裡由高往低補。每張的大小差很多，就變成更難的取捨，不過卡片只有十幾張時，用手移一移就夠了。
+    第一條膠帶以上的部分，Alistair Cockburn 叫它會走路的骨架（walking skeleton）：功能少到不能再少，但從頭走得到尾。它也順便回答了「各部分接不接得起來」，不用等到最後才發現。
+    Patton 2005 年第一次寫這個做法時，兩條軸是「使用的先後」和「多不可少」。它不是用來估時間的圖：橫軸是故事的順序，不是日期。
+  sources:
+  - {title: "Jeff Patton：How You Slice It（2005，PDF）", url: "https://www.jpattonassociates.com/wp-content/uploads/2015/01/how_you_slice_it.pdf"}
+  - {title: "Jeff Patton：The New User Story Backlog is a Map（2008）", url: "https://jpattonassociates.com/the-new-backlog/"}
+  - {title: "Jeff Patton：教 AI 照他的方式畫地圖（2026）", url: "https://jpattonassociates.com/story-mapping-claude-plugin/"}
+
+- id: decision-table
+  before: bounded-context
+  group: 想清楚要做什麼
+  cell: 1
+  name: 決策表
+  en: Decision table
+  year: "1960 年代初"
+  tag: 每一種組合都寫一格
+  line: 空著的那一格不是沒有規則，是還沒有人決定。
+  like: 剪刀石頭布，兩個人各有三種出法，一共九種組合，每一種都講好誰贏，所以不會吵。只講好「石頭贏剪刀」就開始玩，一出布就吵起來。
+  problem: 規則寫成句子，每一句讀起來都對。兩句碰在一起該聽誰的，句子裡沒有寫，要等到有人真的碰上才知道。
+  did: 把會影響結果的條件列出來，每一欄是一種組合，最下面寫那時候要做什麼。三個是非題就有八欄，一欄都不能空。RAND 的 Solomon Pollack 在 1963 年寫過一份報告，談怎麼用這種表檢查規則：有沒有漏掉的組合、有沒有互相矛盾、有沒有重複。
+  deep: 空著的那一欄，程式還是會做出某個動作，只是沒有人選過。寫的人會照自己的想法補上，AI 也會。差別在於：是你決定的，還是它猜的。
+  myth: 條件越多，不代表越周到。每多一個是非題，欄數就多一倍：五個是三十二欄，十個是一千多欄，沒有人看得完。超過四、五個，先找出不會互相影響的，拆成兩張。
+  when: 兩到四個條件會互相影響的時候，例如金額、名額、資格、權限。只有一個條件，寫一句話就夠。
+  today: 請 AI 把你講過的規則展開成整張表，沒講過的那幾格標出來，不准自己填。你要看的就是那幾格。
+  pro: |
+    一張表有沒有漏、有沒有打架，算得出來。n 個是非題有 2ⁿ 種組合；一條規則如果有 k 題寫「不影響」，它就涵蓋 2ᵏ 種。任兩條規則都不重疊，而且每條涵蓋的數目加起來剛好是 2ⁿ，這張表才是不漏也不重複。只對總數不夠：一格蓋了兩次、另一格沒蓋到，加起來也會一樣。
+    它和「用例子談需求」互補。例子從具體的人出發，容易談，也容易漏；表從條件出發，不會漏，讀起來卻很乾。本站建議先談例子，找出真正有影響的條件，再用表把剩下的格子問完。Thoughtworks 2026 年 2 月的座談紀錄也提到，有團隊因為使用者故事對 AI 來說太模糊，重新撿起決策表和狀態機。
+    決策表看不出先後。「取消之後又反悔」「遞補到一半，活動改期」這類規則，要看之前發生過什麼，改畫狀態圖比較合適。格子多到測不完時，可以退一步，只保證任兩題的每種搭配都測過，代價是三題碰在一起才會出的錯可能漏掉。
+  sources:
+  - {title: "Solomon Pollack：Analysis of the Decision Rules in Decision Tables（RAND，1963）", url: "https://www.rand.org/pubs/research_memoranda/RM3669.html"}
+  - {title: "Solomon Pollack：What is DETAB-X?（RAND，1962）", url: "https://www.rand.org/pubs/papers/P2608-1.html"}
+  - {title: "Thoughtworks：The future of software engineering 座談紀錄（2026 年 2 月，PDF）", url: "https://www.thoughtworks.com/content/dam/thoughtworks/documents/report/tw_future%20_of_software_development_retreat_%20key_takeaways.pdf"}
+
+- id: value-stream
+  before: error-budget
+  group: 知道有沒有變好
+  cell: 5
+  name: 價值流圖
+  en: Value stream mapping
+  year: 源自製造業
+  tag: 一步一步量：做了多久、等了多久
+  line: 先找出時間花在等什麼，再決定要把哪一段變快。
+  like: 去看醫生：等叫號五十分鐘，看診三分鐘，等領藥十五分鐘。醫生講話快一倍，你只早一分半鐘回家。
+  problem: 每個人都很忙，東西卻要好幾個星期才出得去。買了更快的工具，日子還是一樣長。
+  did: 把一件事從「有人說需要」到「有人用得到」的每一步排成一列，每一步寫兩個數字：動手做多久、在旁邊等多久。全部加起來，先看最長的那一段。
+  deep: 算一個本站編的例子。一個小功能從提出到上線花了二十天，其中寫程式三天。寫程式快十倍，整件事還要十七點三天；就算完全不花時間，也要十七天。把「等下次開會」從五天縮成一天，就直接少四天。
+  myth: 它不必量得很準。DORA 的指南說，這件事需要的精確度很低：一個要跑好幾天的流程，省幾分鐘看不出差別。它也不是拿來抓誰慢的，指南提醒要多看交接的地方，誤會和延誤常出在那裡。
+  when: 大家都很趕、東西還是出不去的時候；還有準備花錢買更快的工具之前。
+  today: 讓 AI 幫忙寫程式之前先畫一張，用了一個月再畫一張。寫變快以後，下一個塞住的可能是看程式的人，也可能是每週只開一次的會。
+  pro: |
+    只加快一段，整體最多快多少，算得出來。那一段占全程的比例是 p、變快 s 倍，總時間就剩下原來的 (1−p)＋p/s。上面的例子 p＝3/20，s 再大也只能降到 85%，也就是最多快 1/0.85≈1.18 倍。這和 Amdahl 1967 年談平行計算的道理相同。
+    塞住的地方會搬家，排隊理論說得出為什麼。假設只有一個人在審，送來的時間和審的時間都很隨機（M/M/1），平均排隊時間就是「審一件的平均時間」乘上 ρ/(1−ρ)，ρ 是他有多忙。從八成忙變成九成五忙，等待會從 4 倍變成 19 倍。寫的速度加快、審的人沒有增加，先爆開的是等待。
+    Thoughtworks 2026 年 6 月的歐洲場座談紀錄把它說成兩個時鐘：一個量寫程式花多久，一個量等人決定花多久。與會的團隊發現第一個快了很多，整體時程卻沒有變短，因為卡在做決定和把規格講清楚。這是與會者的觀察，不是統計。
+  sources:
+  - {title: "DORA：How to use value stream mapping", url: "https://dora.dev/guides/value-stream-management/"}
+  - {title: "Amdahl：Validity of the single processor approach（1967，PDF）", url: "https://www3.cs.stonybrook.edu/~rezaul/Spring-2012/CSE613/reading/Amdahl-1967.pdf"}
+  - {title: "M/G/1 佇列講義（Virtamo）", url: "https://ecs.syr.edu/faculty/fawcett/handouts/CSE681summer/Lecture10/queueNotes/E_lect11.pdf"}
+  - {title: "Thoughtworks：The future of software engineering 歐洲場座談紀錄（2026 年 6 月，PDF）", url: "https://www.thoughtworks.com/content/dam/thoughtworks/documents/report/tw_future_of_software_engineering_europe_2026.pdf"}
+
+- id: risk-tiers
+  group: AI 協作
+  name: 依風險決定放手多少
+  en: One-way and two-way doors
+  year: "2015 起"
+  tag: 收得回來的，先放手
+  line: 放手多少，看做錯了收不收得回來，不看它多厲害。
+  like: 教練車的副駕駛座前面，也有一組踏板。在空地繞圈，教練的腳可以離開；開上馬路，他的腳就放在煞車上。學生是同一個人，不一樣的是撞到的代價。
+  problem: 每一步都要人按同意，按到後來就不看了。全部放手，又怕它哪天做出一件收不回來的事。
+  did: 替每一種動作問兩題：做錯了，收得回來嗎？會影響到誰？收得回來、只影響自己的，讓它直接做。收得回來、但別人會看到的，做完說一聲。收不回來的，先問再做。
+  deep: |
+    Amazon 的 Jeff Bezos 在 2015 年給股東的信裡把決定分成兩種：單向門走過去就回不來，要慢慢想；雙向門不對就退回來，該很快做完。他擔心的是，公司一大，就把雙向門也當成單向門來走。
+    問得太多也會失效。Anthropic 說，它的寫程式工具跳出來問「可不可以」時，使用者有 93% 按了同意；按久了，就不太看自己同意了什麼。
+  myth: AI 變強了，不等於什麼都能放手。變強，出錯的次數會變少；那件事收不收得回來，並沒有變。
+  when: 開始讓 AI 自己動手之前，也就是它可以改檔案、寄信、刪資料、花錢的時候。只請它出主意、寫草稿，不用分這麼細。
+  today: 列出它這個月會做的事，每件標一個：直接做、做完說一聲、先問我。「先問我」太多，你會按到不看。挑幾件改成收得回來的做法，例如先寄給自己看一次，刪掉的先放進回收區。
+  pro: |
+    用期望值可以算出什麼時候該問。讓它直接做，代價是 p×L，p 是出錯的機率，L 是錯了的損失。先問人，代價是 c＋(1−d)×p×L，c 是打斷一次的成本，d 是人看得出錯的機率。所以 d×p×L 大於 c 時，先問比較划算。問得越多、d 越低，問就越不值得；把事情改成收得回來，L 變小，就可以不問。
+    分級要由系統擋住，不能只寫在提示詞裡。「說好不會做」和「沒有權限做」差很多，後者就是 1975 年 Saltzer 和 Schroeder 談的最小權限。
+    業界的講法是看「爆炸半徑」。Thoughtworks 2026 年 2 月的座談紀錄把系統分成公司內部的工具、給外面的人用的服務、出錯會傷到人的系統，越後面，越需要人來看。歐盟《人工智慧法》第 14 條也要求，高風險系統的人為監督要和風險、自主程度、使用情境相稱；它只管列為高風險的系統，但「相稱」這個想法，一般的小系統也用得上。
+  sources:
+  - {title: "Jeff Bezos：2015 年致股東信", url: "https://www.sec.gov/Archives/edgar/data/1018724/000119312516530910/d168744dex991.htm"}
+  - {title: "Anthropic：Claude Code auto mode（2026）", url: "https://www.anthropic.com/engineering/claude-code-auto-mode"}
+  - {title: "歐盟《人工智慧法》第 14 條：人為監督", url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689"}
+  - {title: "Thoughtworks：The future of software engineering 座談紀錄（2026 年 2 月，PDF）", url: "https://www.thoughtworks.com/content/dam/thoughtworks/documents/report/tw_future%20_of_software_development_retreat_%20key_takeaways.pdf"}
+
+- id: accountable
+  group: AI 協作
+  name: 負責的人要停得下來
+  en: Accountability, moral crumple zone
+  year: "2019"
+  tag: 看得到、來得及、停得下來
+  line: 只掛名字、停不了它的人，不算負責。
+  like: 救生員坐得高，看得到整個泳池；一個人只顧一池，來得及；脖子上有哨子，一吹大家都停。少一樣，椅子上坐了人也救不了誰。
+  problem: 系統自己會動了，出事時總要有人出面。名單上的那個人，常常沒收到通知；就算收到了，也沒有權限把它關掉。
+  did: 上線前對著一個名字問三題。看得到嗎：出事的時候，什麼會通知他。來得及嗎：從他看到，到停下來，中間會多壞掉多少。停得下來嗎：停止鈕在哪裡，他有沒有權限按，已經送出去的怎麼收。
+  deep: 研究人員 Madeleine Clare Elish 在 2019 年替這種位置取了名字：道德潰縮區。車子的潰縮區撞扁自己，保護裡面的人；道德潰縮區反過來，保住系統，犧牲離它最近的那個人。她寫三哩島核電廠的事故：操作員知道系統不對勁，卻沒有足夠的資訊，也沒有權力去改。
+  myth: 「有人在旁邊看著」不等於安全。Lisanne Bainbridge 在 1983 年的論文引用監看研究說，再認真的人，盯著一個幾乎沒事發生的畫面，大約半小時就盯不住了。所以「看得到」要靠警報，不能靠人一直看。
+  when: 每一個會自己動的東西上線之前：自動發信、自動扣款、自動改資料、AI 自己跑的工作。
+  today: 上線單上多寫三行：誰會看到、多久內看到、按哪裡停。寫不出來的那一行，就是還不能放手的原因。寫完真的按一次，看它停不停得下來。
+  pro: |
+    壞掉多少，大約是「每分鐘壞幾件 ×（多久才發現＋多久才停下來）」，上限是總共幾件。三百封簡訊內容寫錯，每分鐘寄十封：三分鐘有警報、兩分鐘停下來，寄出五十封；少了警報，或找不到停止鈕，時間一拉長，三百封就寄完了。兩段時間是相加的，只縮短其中一段，另一段夠長，結果還是一樣。
+    歐盟《人工智慧法》第 14 條對高風險系統的要求，和這三題很接近：監督的人要看得懂、能監看，要記得人容易太相信機器，要能決定不用或推翻結果，還要能用停止鈕這類方式讓它安全停下。
+    台灣的《人工智慧基本法》2026 年 1 月 14 日公布，第 4 條把「人類自主」和「問責」列為原則，第 17 條要求政府就高風險應用明確責任歸屬和歸責條件。這些是對政府的要求，不會替你的系統指定負責的人。業界也還沒有答案：Thoughtworks 歐洲場的座談紀錄寫，大家一再提到要有人負責，但該是誰，沒有共識。
+  sources:
+  - {title: "Madeleine Clare Elish：Moral Crumple Zones（2019）", url: "https://estsjournal.org/index.php/ests/article/view/260"}
+  - {title: "Lisanne Bainbridge：Ironies of Automation（1983，PDF）", url: "https://ckrybus.com/static/papers/Bainbridge_1983_Automatica.pdf"}
+  - {title: "歐盟《人工智慧法》第 14 條：人為監督", url: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689"}
+  - {title: "全國法規資料庫：人工智慧基本法", url: "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0160093"}
+  - {title: "Thoughtworks：The future of software engineering 歐洲場座談紀錄（2026 年 6 月，PDF）", url: "https://www.thoughtworks.com/content/dam/thoughtworks/documents/report/tw_future_of_software_engineering_europe_2026.pdf"}
+
+- id: keep-practicing
+  group: AI 協作
+  name: 留一點自己做
+  en: Cognitive debt
+  year: "1983、2026"
+  tag: 手機沒電那天，還回得了家
+  line: 平常沒練，要接手的那天就接不住。
+  like: 搬來三年，天天開導航上班。手機沒電那天，才發現自己不認得回家的路。
+  problem: AI 寫得又快又像樣，大家越看越少。等到它寫錯，或半夜系統壞了要人接手，才發現沒有人說得出這一段為什麼這樣寫。
+  did: 固定留一小部分自己來。動手前先猜一次答案，再拿 AI 的來比。每個改動上線前，至少有一個人說得出它在做什麼、為什麼。每隔一陣子，挑一個小錯，不靠 AI 從頭查一次。
+  deep: 2026 年有一項隨機試驗，請 52 位會寫 Python 的人學一套沒用過的工具，一半可以問 AI。用 AI 的那組沒有明顯比較快；做完馬上測驗，滿分 27 分，平均少了 4 分多，找錯誤的題目差最多。同樣可以問 AI，會追問「為什麼」的人考得比較好。
+  myth: 這不是叫大家別用 AI。美國聯邦航空總署 2013 年提醒航空公司，一直用自動飛行，機師手動飛的能力得不到練習，還可能退步。它沒有叫大家關掉自動駕駛，而是要公司安排機會，讓機師在合適的時候自己飛。
+  when: 帶新人的時候，還有任何一個「壞了就要人接手」的系統。用完就丟的小東西不用。
+  today: 每週挑一個 AI 寫的小改動，請一位同事不看程式，講它為什麼這樣寫。講不出來就一起讀，把理由寫回去。
+  pro: |
+    Bainbridge 在 1983 年就寫過這個反諷：現在監看機器的人，靠的是當年自己動手練出來的本事，後來的人不能指望有。她還說，自動化拿走簡單的部分，剩下的可能更難，所以最成功的自動化，可能最需要花錢訓練人。
+    Margaret-Anne Storey 2026 年談的是認知負債：技術債在程式裡，認知負債在人的腦裡。她帶的學生團隊做到第七、八週，改一個小地方就壞別的；一開始怪程式亂，後來才發現沒有人說得出當初為什麼那樣設計。她建議團隊可以要求，每個 AI 產生的改動上線前，至少有一個人完全看懂，並寫下為什麼。
+    那項試驗有它的限制：只用一套函式庫、全程一小時左右、做完馬上考，量的不是長期能力。「會追問的人考得好」是事後把用法分成六種看出來的，每種只有兩到七人，不能當成因果。論文在 2026 年 11 月更正過數字，這裡用的是更正後的版本。
+  sources:
+  - {title: "Shen、Tamkin：How AI Impacts Skill Formation（2026，第 3 版）", url: "https://arxiv.org/abs/2601.20245"}
+  - {title: "Lisanne Bainbridge：Ironies of Automation（1983，PDF）", url: "https://ckrybus.com/static/papers/Bainbridge_1983_Automatica.pdf"}
+  - {title: "美國聯邦航空總署：手動飛行的安全提醒 SAFO 13002（2013，PDF）", url: "https://www.faa.gov/sites/faa.gov/files/other_visit/aviation_industry/airline_operators/airline_safety/SAFO13002.pdf"}
+  - {title: "Margaret-Anne Storey：From Technical Debt to Cognitive Debt（2026）", url: "https://margaretstorey.com/blog/2026/02/09/cognitive-debt/"}

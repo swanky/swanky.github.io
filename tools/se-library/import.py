@@ -5,6 +5,7 @@
 用法：python -X utf8 tools/se-library/import.py [--src <rwa 的 software-engineering 資料夾>]
 
 讀：<src>/軟體的八十年_資料.json（正本在 rwa repo，文字以那份為準）
+    tools/se-library/extra.yml       本站自己寫的做法條目（正本沒有的），併進來一起產生
     tools/se-library/overrides.json  網站版要改的字（舊字對不上就停下來，代表正本改過）
     tools/se-library/photos.json     圖片登記表（tools/se-library/photos.py 產生）
 寫：_se_library/<區>/<代號>.md       每則一頁，只有 front matter，版型是 _layouts/se-item.html
@@ -13,7 +14,7 @@
     _data/se_library/ai_views.json   「同一批人，現在怎麼看 AI」
     _data/se_library/generations.json「你是哪一代」
     _data/se_library/industry.json   業界怎麼做（來自 <src>/_build/data/industry.yml）
-要改內容：改 rwa 的正本再重跑；只有網站要不同時才寫進 overrides.json。不要直接改產出的檔案。
+要改內容：改 rwa 的正本再重跑；只有網站要不同時才寫進 overrides.json，本站自己寫的條目改 extra.yml。不要直接改產出的檔案。
 """
 import argparse
 import json
@@ -126,6 +127,8 @@ def aliases(i):
             "tail-latency": {"p99", "尾端延遲"}, "end-to-end": {"端到端"}, "blameless": {"不究責"}, "twelve-factor": {"十二要素"}, "context-eng": {"脈絡工程"},
             "harness-eng": {"駕馭工程"}, "sdd": {"規格驅動"}, "evals": {"評測"}, "lethal": {"致命三要素"}, "di": {"依賴注入"}, "delta-debugging": {"系統化除錯", "Delta debugging"},
             "threat-modeling": {"威脅建模"}, "rag": {"RAG"},
+            "impact-mapping": {"影響地圖"}, "event-storming": {"事件風暴"}, "story-mapping": {"故事地圖"}, "decision-table": {"決策表"}, "value-stream": {"價值流"},
+            "risk-tiers": {"爆炸半徑", "單向門"}, "accountable": {"道德潰縮區"}, "keep-practicing": {"認知負債"},
         }.get(i["id"], set())
     elif k == "book":
         out.add(re.sub(r"（.*?）", "", n))
@@ -224,6 +227,14 @@ def main():
     data = load(Path(args.src) / "軟體的八十年_資料.json")
     over = load(HERE / "overrides.json")
     photos = load(HERE / "photos.json") if (HERE / "photos.json").exists() else {}
+    # 本站自己寫的條目：排在同一組的哪一則前面用 before 指定，沒寫就接在最後
+    extra = yaml.safe_load((HERE / "extra.yml").read_text(encoding="utf-8"))
+    for i in extra["items"]:
+        i.update(kind="tech", key="tech-" + i["id"], updated=extra["updated"])
+        keys = [x.get("key") for x in data["items"]]
+        if i["key"] in keys:
+            sys.exit(f"extra.yml：正本已經有 {i['key']}，請確認要留哪一份")
+        data["items"].insert(keys.index("tech-" + i["before"]) if i.get("before") else len(keys), i)
     items = [i for i in data["items"] if i["kind"] in FIELDS]
 
     # 網站版改字：每一條都要對得上正本，對不上就停
@@ -420,7 +431,7 @@ def main():
             if any(alias):
                 fm["aliases"] = [a for a in alias if a]
             fm["gl"], fm["glp"] = split_terms([str(i.get(f, "")) for f in TEXT_FIELDS if f != "pro"], [i.get("pro", "")])
-            fm["updated"] = data["updated"]
+            fm["updated"] = i.get("updated") or data["updated"]
             if n:
                 fm["prev_item"] = {"t": L[n - 1]["name"], "u": url[L[n - 1]["key"]]}
             if n + 1 < len(L):

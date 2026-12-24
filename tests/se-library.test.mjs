@@ -1,4 +1,4 @@
-// 軟體工程學習分享：233 個單則頁、九個總覽頁和入口頁，資料要對得起來
+// 軟體工程學習分享：241 個單則頁、九個總覽頁和入口頁，資料要對得起來
 // 單則頁由 tools/se-library/import.py 產生，每個欄位都是 JSON 值，所以不用 YAML 套件也讀得到。
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -65,7 +65,8 @@ test('事故、人物、做法每一則都有照片；每張照片都有檔案�
   for (const [k, r] of Object.entries(reg)) {
     for (const f of ['l', 's']) assert.ok(existsSync(join(ROOT, r[f])), `${k} 缺檔 ${r[f]}`);
     for (const f of ['alt', 'by', 'lic', 'page']) assert.ok(r[f], `${k} 缺 ${f}`);
-    assert.match(r.lic, /^(公有領域|作者允許自由使用|CC0|CC BY(-SA)? \d\.\d( \w+)?)$/, `${k} 的授權不在允許清單：${r.lic}`);
+    assert.match(r.lic, /^(公有領域|作者允許自由使用|本站拍攝|CC0|CC BY(-SA)? \d\.\d( \w+)?)$/, `${k} 的授權不在允許清單：${r.lic}`);
+    if (r.lic === '本站拍攝') assert.match(r.page, /^https:\/\/www\.flickr\.com\/photos\/swanky-hsiao\//, `${k} 要連回站主自己的相簿`);
     if (r.lic.startsWith('CC')) assert.match(r.lic_url ?? '', /^https:\/\/creativecommons\.org\//, `${k} 缺授權連結`);
     assert.match(r.page, /^https:\/\//);
   }
