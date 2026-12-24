@@ -79,6 +79,8 @@ test('第 2 題：便利貼和二十天', () => {
   assert.match(page, /style="--d:9"><b>9 天<\/b>前四題/); assert.match(page, /style="--d:8"><b>8 天<\/b>後四題/);
   for (const m of c.modes) assert.ok(m.say.includes(String(calc.days(c.days, m.x).sum)), `${m.t}：${m.say}`);
   assert.match(yml, /二十天裡，寫程式只占三天。就算不花時間，也要十七天/);
+  const out = c.days.filter((d) => d.side !== 'code');
+  assert.ok(yml.includes(`這個案子的 ${out.reduce((x, d) => x + d.d, 0)} 天裡有 ${out.filter((d) => d.wait).reduce((x, d) => x + d.d, 0)} 天在等`));
 });
 
 test('第 3 題：照重要程度拿會斷在第三步，每步一張走得到底', () => {

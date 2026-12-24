@@ -25,9 +25,9 @@
 {%- assign bx = '2,72,142,212' | split: ',' -%}{%- assign by = '16,24,32,40' | split: ',' -%}{%- assign bw = '296,218,140,62' | split: ',' -%}{%- assign bh = '104,88,72,56' | split: ',' -%}
 {%- assign bc = '#f8e3a6,#cfddf9,#264b9d,#121b36' | split: ',' -%}{%- assign bs = '#c58d00,#6c8dd6,#8fb0f5,#e5a300' | split: ',' -%}
 {%- for a in t.map -%}{%- assign s = forloop.index0 -%}<rect x="{{ bx[s] }}" y="{{ by[s] }}" width="{{ bw[s] }}" height="{{ bh[s] }}" rx="11" fill="{% if lit %}none{% else %}{{ bc[s] }}{% endif %}" stroke="{% if lit %}var(--ln){% else %}{{ bs[s] }}{% endif %}" stroke-width="2.5"/>{%- endfor -%}
-{%- assign ix = '12,82,152,220' | split: ',' -%}{%- assign iy = '26,38,48,54' | split: ',' -%}{%- assign iw = '50,50,50,46' | split: ',' -%}{%- assign fills = '#8a5d00,#3d62b3,#dfe8fb,#e5a300' | split: ',' -%}
+{%- assign ix = '12,82,152,220' | split: ',' -%}{%- assign iy = '23,38,48,54' | split: ',' -%}{%- assign ig = '10.4,11,11,11' | split: ',' -%}{%- assign iw = '50,50,50,46' | split: ',' -%}{%- assign fills = '#8a5d00,#3d62b3,#dfe8fb,#e5a300' | split: ',' -%}
 <rect x="2" y="2" width="52" height="7" rx="3.5" fill="{% if lit %}{% if lit contains 'a:manifesto' %}var(--hl){% else %}var(--dim){% endif %}{% else %}#e5a300{% endif %}"/>
-{%- for a in t.map -%}{%- assign s = forloop.index0 -%}{%- for i in a.items -%}<rect x="{{ ix[s] }}" y="{{ forloop.index0 | times: 11 | plus: iy[s] }}" width="{{ iw[s] }}" height="7" rx="3.5" fill="{% if lit %}{% if lit contains i %}var(--hl){% else %}var(--dim){% endif %}{% else %}{{ fills[s] }}{% endif %}"/>{%- endfor -%}{%- endfor -%}
+{%- for a in t.map -%}{%- assign s = forloop.index0 -%}{%- for i in a.items -%}<rect x="{{ ix[s] }}" y="{{ forloop.index0 | times: ig[s] | plus: iy[s] }}" width="{{ iw[s] }}" height="7" rx="3.5" fill="{% if lit %}{% if lit contains i %}var(--hl){% else %}var(--dim){% endif %}{% else %}{{ fills[s] }}{% endif %}"/>{%- endfor -%}{%- endfor -%}
 {%- for i in t.roles -%}<rect x="{{ forloop.index0 | times: 62 | plus: 60 }}" y="128" width="52" height="7" rx="3.5" fill="{% if lit %}{% if lit contains i %}var(--hl){% else %}var(--dim){% endif %}{% else %}#e5a300{% endif %}"/>{%- endfor -%}
 </svg>
 {%- else -%}{%- assign picf = 'se-topic/pic-' | append: t.id | append: '.html' -%}{% include {{ picf }} %}
