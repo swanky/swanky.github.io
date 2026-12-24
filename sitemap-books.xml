@@ -6,12 +6,11 @@ sitemap: false
 <?xml version="1.0" encoding="UTF-8"?>
 {%- comment -%}
   只列古典小說區的網頁地圖。整站的在 /sitemap.xml（外掛自動產生），內容重疊沒有關係。
-  Search Console 裡那一份從 2026-11 起一直顯示「無法擷取」，另給一個新網址，讓 Google 有第二條路找到這些頁。
+  Search Console 裡那一份從 2026-07-24 第一次送出起一直顯示「無法擷取」，另給一個新網址，讓 Google 有第二條路找到這些頁。
   收錄範圍跟著 _data/books.yml 走，front matter 寫 sitemap: false 的不列。
 {%- endcomment %}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{%- assign works = site.data.books | where: 'status', 'published' -%}
-{%- assign sections = works | map: 'id' | push: 'books' -%}
+{%- assign sections = site.data.books | where: 'status', 'published' | map: 'id' | push: 'books' -%}
 {%- for p in site.pages -%}
   {%- assign top = p.url | split: '/' | slice: 1, 1 | first -%}
   {%- assign ext = p.url | split: '.' | last -%}
@@ -19,11 +18,11 @@ sitemap: false
 <url><loc>{{ p.url | absolute_url | xml_escape }}</loc></url>
   {%- endif -%}
 {%- endfor -%}
-{%- for w in works -%}
-  {%- if w.flagship_url -%}{%- assign chapters = site[w.id] -%}{%- else -%}{%- assign chapters = site.books | where: 'book_id', w.id -%}{%- endif -%}
-  {%- for c in chapters -%}
-    {%- if c.sitemap != false %}
-<url><loc>{{ c.url | absolute_url | xml_escape }}</loc></url>
+{%- for col in site.collections -%}
+  {%- for d in col.docs -%}
+    {%- assign top = d.url | split: '/' | slice: 1, 1 | first -%}
+    {%- if sections contains top and d.sitemap != false %}
+<url><loc>{{ d.url | absolute_url | xml_escape }}</loc></url>
     {%- endif -%}
   {%- endfor -%}
 {%- endfor %}
