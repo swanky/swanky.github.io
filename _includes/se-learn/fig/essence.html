@@ -1,0 +1,12 @@
+{%- comment -%} 兩種困難：石頭的核心和外殼。include.full＝圖解頁，多英文名和補充 {%- endcomment -%}
+{%- assign f = site.data.se_figs.essence -%}
+<div class="fg__side">
+  <img class="fg__pic" src="{{ '/assets/img/se-learn/fig-essence.webp' | relative_url }}" srcset="{{ '/assets/img/se-learn/fig-essence-720.webp' | relative_url }} 720w, {{ '/assets/img/se-learn/fig-essence.webp' | relative_url }} 1200w" sizes="(max-width: 900px) 92vw, 620px" width="1200" height="850" alt="{{ f.alt }}" loading="lazy" decoding="async">
+  <div class="fg__pair">
+    <section class="fg__box is-core"><h4>{% include education/kt.html t=f.core.h %}{% if include.full %}<small lang="en">{{ f.core.en }}</small>{% endif %}</h4><p>{{ f.core.sub }}</p>
+      <ul class="fg__ics">{% for x in f.core.items %}<li>{% include se-learn/k.html n=x.i %}<span><b>{{ x.b }}</b>{{ x.t }}</span></li>{% endfor %}</ul>{% if include.full %}<p class="fg__say">{{ f.core.more }}</p>{% endif %}</section>
+    <section class="fg__box is-shell"><h4>{% include education/kt.html t=f.shell.h %}{% if include.full %}<small lang="en">{{ f.shell.en }}</small>{% endif %}</h4><p>{{ f.shell.sub }}</p>
+      <ul class="fg__ics">{% for x in f.shell.items %}<li>{% include se-learn/k.html n=x.i %}<span><b>{{ x.b }}</b>{% if include.full and x.t_full %}{{ x.t_full }}{% else %}{{ x.t }}{% endif %}{% if x.by %}<em>{% include se-learn/k.html n="hammer" %}{% if include.full %}{{ x.by_full }}{% else %}{{ x.by }}{% endif %}</em>{% endif %}</span></li>{% endfor %}</ul><p class="fg__say">{{ f.shell.mark }}</p>{% if include.full %}<p class="fg__say">{{ f.shell.more }}</p>{% endif %}</section>
+  </div>
+</div>
+{% if include.full %}<p class="fg__foot">{{ f.now }}</p>{% endif %}

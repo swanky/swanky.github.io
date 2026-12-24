@@ -23,7 +23,8 @@ breadcrumbs:
 {% assign entry = site.data.se_entry %}{% assign lib = site.data.se_library.index %}
 {% assign all = lib.events | concat: lib.people | concat: lib.techniques | concat: lib.books | concat: lib.articles | concat: lib.play %}
 {% assign base = '/education/software-engineering/' %}
-<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261224-9">
+<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261225-1">
+<link rel="stylesheet" href="{{ '/assets/css/se-fig.css' | relative_url }}?v=20261225-1">
 <link rel="stylesheet" href="{{ '/assets/css/se-play.css' | relative_url }}?v=20261223-1">
 {% assign ax = tl.axis %}
 {% assign allnodes = tl.acts[0].nodes | concat: tl.acts[1].nodes %}
@@ -40,13 +41,13 @@ breadcrumbs:
         <ul class="bks8">{% for x in site.data.se_topics.index %}{% assign img = '/assets/img/se-topic/cover-' | append: x.id %}
           <li><a class="bk{% if x.light %} bk--l{% endif %}" style="--c:{{ x.c }}" href="{{ base | append: x.id | append: '/' | relative_url }}" onclick="if(window.gtag){gtag('event','se_topic_click',{topic:'{{ x.id }}',cta_position:'hero'});}"><span class="bk__c"><img src="{{ img | append: '-480.webp' | relative_url }}" srcset="{{ img | append: '-480.webp' | relative_url }} 480w, {{ img | append: '.webp' | relative_url }} 900w" sizes="(max-width: 760px) 46vw, 24vw" width="900" height="1260" alt=""{% if forloop.index > 4 %} loading="lazy"{% endif %} decoding="async"><span class="bk__t"><small lang="en">{{ x.en }}</small><b>{% include education/kt.html t=x.b %}</b></span></span><span class="bk__s"><i>{{ x.n }} {{ x.unit }}</i>{{ x.one }}</span></a></li>{% endfor %}
         </ul>
-        <a class="tl-after" href="{{ '/education/software-engineering/superintelligence/' | relative_url }}" onclick="if(window.gtag){gtag('event','se_after_ai_click',{cta_position:'hero'});}"><span class="tl-after__t"><small lang="en">Software Engineering in the Age of Superintelligence</small><b><span class="kt">超級智慧時代的</span><span class="kt">軟體工程</span></b><span><i>8 課</i>程式交給 AI 之後，還有八個問題要由人決定。每一課先懂三個道理，再學一種做法。</span></span><img src="{{ '/assets/img/se-topic/fig-course.webp' | relative_url }}" width="706" height="520" alt="" loading="lazy" decoding="async"></a>
+        <a class="tl-after" href="{{ '/education/software-engineering/superintelligence/' | relative_url }}" onclick="if(window.gtag){gtag('event','se_after_ai_click',{cta_position:'hero'});}"><span class="tl-after__t"><small lang="en">Software Engineering in the Age of Superintelligence</small><b><span class="kt">超級智慧時代的</span><span class="kt">軟體工程</span></b><span><i>8 課</i>AI 會寫程式以後，人要學的八件事。每一課先懂三個道理，再學一種做法。</span></span><img src="{{ '/assets/img/se-topic/fig-course.webp' | relative_url }}" width="706" height="520" alt="" loading="lazy" decoding="async"></a>
       </nav>
 
       <nav class="ax ax--hero" aria-label="五格軸與十個年份">
         <p class="ax__cap">{{ ax.title }}<span>金點＝現在最卡的那一格</span></p>
         <ol class="ax__cells">
-          {% for c in ax.cells %}<li{% if c.state == 'current' %} class="is-current"{% endif %}><i>{{ c.n }}</i><b>{% include education/kt.html t=c.name %}</b>{% if c.state == 'current' %}<em>現在卡在這裡</em>{% endif %}</li>{% endfor %}
+          {% for c in ax.cells %}{% assign ci = 'c' | append: c.n %}<li{% if c.state == 'current' %} class="is-current"{% endif %}>{% include se-learn/k.html n=ci %}<i>{{ c.n }}</i><b>{% include education/kt.html t=c.name %}</b>{% if c.state == 'current' %}<em>現在卡在這裡</em>{% endif %}</li>{% endfor %}
         </ol>
         {% for act in tl.acts %}
         <div class="ax__row">
@@ -129,7 +130,7 @@ breadcrumbs:
           <p class="tl-node__label">{{ n.label }}</p>
           <div class="tl-mini">
             <ol class="ax-mini{% if n.cell == 'none' %} is-none{% elsif n.cell == 'all' %} is-all{% endif %}" aria-hidden="true">{% for c in ax.cells %}{% assign cs = c.n | append: "" %}<li class="{% if n.cell == c.n or n.cell == 'all' %}is-here{% elsif seen contains cs %}is-past{% endif %}"><span>{{ c.short }}</span></li>{% endfor %}</ol>
-            <p><span>這一站，要解決的是</span>{{ n.stuck }}</p>
+            <p>{% if n.cell == 'none' or n.cell == 'all' %}{% else %}{% assign ci = 'c' | append: n.cell %}{% include se-learn/k.html n=ci %}{% endif %}<span>這一站，要解決的是</span>{{ n.stuck }}</p>
             {% assign haspast = false %}{% for c in ax.cells %}{% assign cs = c.n | append: "" %}{% if seen contains cs and n.cell != c.n %}{% assign haspast = true %}{% endif %}{% endfor %}<small class="tl-mini__key">{% if n.cell == 'all' %}<i class="is-all"></i>五格都卡，還沒有哪一格先解開{% elsif n.cell == 'none' %}<i class="is-none"></i>AI 還幫不上這五格{% else %}<i></i>這一站{% if haspast %}<i class="is-past"></i>前面走過的格{% endif %}{% endif %}</small>
           </div>
           {% include se-learn/node-viz.html year=n.year %}
@@ -149,18 +150,10 @@ breadcrumbs:
         </div>
         {% assign st = entry.stories | where: "y", n.year | first %}{% if st %}{% assign ld = all | where: "key", st.lead | first %}{% include se-learn/true.html st=st lead=ld all=all %}{% endif %}
         {% if n.quote %}<blockquote class="tl-node__quote"><p lang="en">{{ n.quote.text }}</p>{% if n.quote.zh %}<p class="tl-node__quotezh">{{ n.quote.zh }}</p>{% endif %}<footer>{{ n.quote.by }}</footer></blockquote>{% endif %}
-        {% if n.fig %}{% assign f = tl.figs[n.fig] %}{% assign dg = diagrams | where: "slug", n.diagram | first %}
-        <figure class="tl-fig tl-fig--{{ f.kind }}" data-dg>
-          <figcaption class="tl-fig__h">{{ f.title }}</figcaption>
-          {% if f.kind == 'cols' %}
-          <div class="tl-fig__cols">{% for c in f.cols %}<section><h4>{{ c.h }}</h4><p>{{ c.sub }}</p><ul>{% for it in c.items %}<li>{{ it }}</li>{% endfor %}</ul>{% if c.mark %}<p class="tl-fig__mark">{{ c.mark }}</p>{% endif %}</section>{% endfor %}</div>
-          {% if f.foot %}<p class="tl-fig__foot">{{ f.foot }}</p>{% endif %}
-          {% elsif f.kind == 'stack' %}
-          <ol class="tl-fig__stack">{% for l in f.layers %}<li style="--w: {{ l.w }}%"><div><b>{{ l.h }}</b><span>{{ l.d }}</span></div><i>{{ l.m }}</i></li>{% endfor %}</ol>
-          {% elsif f.kind == 'steps' %}
-          <p class="tl-fig__scale"><span>{{ f.scale[0] }}</span><span>{{ f.scale[1] }}</span></p>
-          <ol class="tl-fig__steps">{% for st in f.steps %}<li><i>第 {{ forloop.index }} 關</i><b>{{ st.h }}</b><span>{{ st.d }}</span></li>{% endfor %}</ol>
-          {% endif %}
+        {% if n.fig %}{% assign f = site.data.se_figs[n.fig] %}{% assign dg = diagrams | where: "slug", n.diagram | first %}{% capture fp %}se-learn/fig/{{ n.fig }}.html{% endcapture %}
+        <figure class="tl-fig fg" data-dg>
+          <figcaption class="tl-fig__h">{% include education/kt.html t=f.title %}</figcaption>
+          {% include {{ fp }} %}
           <p class="tl-fig__note">{{ f.note }}</p>
           {% if dg %}<a class="tl-fig__art" href="{{ dg.url | relative_url }}"><img src="{{ '/assets/img/se-learn/' | append: dg.slug | append: '-768.webp' | relative_url }}" alt="" width="768" height="512" loading="lazy" decoding="async"><span><small>{{ dg.topic }}</small><b>{{ dg.title }}</b><i>看完整圖解與說明 →</i></span></a>{% endif %}
         </figure>
@@ -178,12 +171,10 @@ breadcrumbs:
         <h2 id="tl-gap-h">{% include education/kt.html t=tl.gap.title %}</h2>
         <p class="tl-shrink__lead">{{ tl.gap.p }}</p>
       </header>
-      <ol class="ax-mini ax-mini--wide" aria-label="第一幕停過的格子">{% for c in ax.cells %}<li class="{% if tl.acts[0].gap_cell == c.n %}is-gap{% else %}is-past{% endif %}"><span>{{ c.short }}</span><b>{% for n in tl.acts[0].nodes %}{% if n.cell == c.n %}{{ n.year }}{% endif %}{% endfor %}{% if tl.acts[0].gap_cell == c.n %}沒人停過{% endif %}</b></li>{% endfor %}</ol>
-      <figure class="tl-shrink__chart" data-dg>
-        <figcaption class="tl-fig__h">{{ tl.shrink.title }}<span>{{ tl.shrink.lead }}</span></figcaption>
-        <ol>
-          {% for s in tl.shrink.steps %}<li style="--w: {{ s.w }}%"><b>{{ s.t }}</b><div><i></i><span>{{ s.d }}</span></div></li>{% endfor %}
-        </ol>
+      <ol class="ax-mini ax-mini--wide" aria-label="第一幕停過的格子">{% for c in ax.cells %}{% assign ci = 'c' | append: c.n %}<li class="{% if tl.acts[0].gap_cell == c.n %}is-gap{% else %}is-past{% endif %}">{% include se-learn/k.html n=ci %}<span>{{ c.short }}</span><b>{% for n in tl.acts[0].nodes %}{% if n.cell == c.n %}{{ n.year }}{% endif %}{% endfor %}{% if tl.acts[0].gap_cell == c.n %}沒人停過{% endif %}</b></li>{% endfor %}</ol>
+      <figure class="tl-shrink__chart fg" data-dg>
+        <figcaption class="tl-fig__h">{% include education/kt.html t=tl.shrink.title %}<span>{{ tl.shrink.lead }}</span></figcaption>
+        {% include se-learn/fig/shrink.html steps=tl.shrink.steps %}
         <p class="tl-shrink__chartnote">{{ tl.shrink.note }}</p>
       </figure>
       <p class="tl-shrink__take">{% include education/kt.html t=tl.shrink.take %}</p>
@@ -202,14 +193,11 @@ breadcrumbs:
           <p><b>{{ r.n1 }}</b>{% if r.l1 %}<span>{{ r.l1 }}</span>{% endif %}</p>
           {% if r.n2 %}<p class="is-2"><b>{{ r.n2 }}</b><span>{{ r.l2 }}</span></p>{% endif %}
         </div>
-        {% if r.bars %}
-        <figure class="tl-bars tl-bars--{{ r.bars.kind }}" data-dg>
-          <figcaption class="tl-fig__h">{{ r.bars.title }}</figcaption>
-          {% if r.bars.scale %}<p class="tl-bars__scale" aria-hidden="true"><span>← {{ r.bars.scale[0] }}</span><span>{{ r.bars.scale[1] }}</span><span>{{ r.bars.scale[2] }} →</span></p>{% endif %}
-          <ol>
-            {% for it in r.bars.items %}<li class="{% if it.side %}is-{{ it.side }}{% endif %}{% if it.soft %} is-soft{% endif %}"><b>{{ it.l }}</b><div class="tl-bars__track"><i style="--w: {% if r.bars.kind == 'diverge' %}{{ it.w | times: 100 | divided_by: 30.0 }}{% else %}{{ it.w }}{% endif %}%"></i></div><span>{{ it.v }}</span></li>{% endfor %}
-          </ol>
-          <p class="tl-shrink__chartnote">{{ r.bars.note }}</p>
+        {% if r.chart %}
+        <figure class="tl-bars fg" data-dg>
+          <figcaption class="tl-fig__h">{% include education/kt.html t=r.chart.title %}</figcaption>
+          {% include se-learn/fig/count.html c=r.chart %}
+          <p class="tl-shrink__chartnote">{{ r.chart.note }}</p>
         </figure>
         {% endif %}
         <div class="tl-reality__txt"><h3>{% include education/kt.html t=r.h %}</h3><p>{{ r.p }}</p><small>{{ r.by }}</small></div>
@@ -225,7 +213,7 @@ breadcrumbs:
         <h2 id="tl-now-h"><span class="kt">金點回到</span><span class="kt">「知道對不對」</span><br><span class="kt">下一站是</span><span class="kt">「送上線」</span></h2>
       </header>
       <ol class="ax-now" data-dg aria-label="五格軸：金點現在停在「知道對不對」，下一站是「送上線」；每一格寫著現在由誰做與明天可以做的一件事">
-        {% for c in ax.cells %}<li class="{% if c.state %}is-{{ c.state }}{% endif %}"><i>{% if c.state == 'current' %}多數團隊現在卡在這裡{% elsif c.state == 'next' %}下一站{% else %}第 {{ c.n }} 格{% endif %}</i><b>{{ c.name | replace: "｜", "" }}</b><em><span>現在由誰做</span>{{ c.who }}</em><p>{{ c.now }}</p><p class="ax-now__do"><span>明天可以做的一件事</span>{{ c.do }}</p></li>{% endfor %}
+        {% for c in ax.cells %}{% assign ci = 'c' | append: c.n %}<li class="{% if c.state %}is-{{ c.state }}{% endif %}">{% include se-learn/k.html n=ci %}<i>{% if c.state == 'current' %}多數團隊現在卡在這裡{% elsif c.state == 'next' %}下一站{% else %}第 {{ c.n }} 格{% endif %}</i><b>{{ c.name | replace: "｜", "" }}</b><em><span>現在由誰做</span>{{ c.who }}</em><p>{{ c.now }}</p><p class="ax-now__do"><span>明天可以做的一件事</span>{{ c.do }}</p></li>{% endfor %}
       </ol>
       <p class="ax__note">「現在由誰做」是示意，不是量測數據。</p>
       <div class="tl-quiz">
@@ -239,7 +227,7 @@ breadcrumbs:
         <p>做到哪些事，別人一看就知道你在用先進的方式做軟體？沒有一件需要特定的工具。每一件都顧著五格裡的某一格。</p>
         <figure class="tl-bmap" data-dg>
           <figcaption>六個行為，各顧五格裡的哪一格</figcaption>
-          <ol>{% for c in ax.cells %}<li><span>第 {{ c.n }} 格</span><b>{{ c.name | replace: "｜", "" }}</b><ul>{% for b in tl.behaviours %}{% if b.cell == c.n %}<li>{{ b.h }}</li>{% endif %}{% endfor %}</ul></li>{% endfor %}</ol>
+          <ol>{% for c in ax.cells %}{% assign ci = 'c' | append: c.n %}<li>{% include se-learn/k.html n=ci %}<span>第 {{ c.n }} 格</span><b>{{ c.name | replace: "｜", "" }}</b><ul>{% for b in tl.behaviours %}{% if b.cell == c.n %}<li>{% include se-learn/k.html n=b.i %}{{ b.h }}</li>{% endif %}{% endfor %}</ul></li>{% endfor %}</ol>
         </figure>
         <ol class="tl-now__list">
           {% assign prevc = 0 %}{% for b in tl.behaviours %}{% assign bc = ax.cells | where: "n", b.cell | first %}<li{% if b.cell == prevc %} class="is-same"{% endif %}>{% assign prevc = b.cell %}<i>顧第 {{ b.cell }} 格<span>{{ bc.name | replace: "｜", "" }}</span></i><b>{{ b.h }}</b><p>{{ b.p }}</p></li>{% endfor %}

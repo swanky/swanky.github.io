@@ -1,0 +1,6 @@
+{%- comment -%} 四道關卡：四張圖併起來是同一條輸送帶。手機上每一格的圖跟著自己的說明 {%- endcomment -%}
+{%- assign f = site.data.se_figs.pipeline -%}
+<p class="fg__scale"><span>{% include se-learn/k.html n="watch-1" %}{{ f.scale[0] }}</span><i aria-hidden="true"></i><span>{% include se-learn/k.html n="watch-3" %}{{ f.scale[1] }}</span></p>
+<ol class="fg__strip">{% for x in f.steps %}
+  <li><img src="{{ '/assets/img/se-learn/fig-pipeline-' | append: forloop.index | append: '.webp' | relative_url }}" width="480" height="580" alt="{{ x.alt }}" loading="lazy" decoding="async"><div><small>第 {{ forloop.index }} 關</small><h4>{{ x.h }}</h4><p>{% if include.full and x.d_full %}{{ x.d_full }}{% else %}{% include education/kt.html t=x.d %}{% endif %}</p>{% if include.full %}<p class="fg__eg">{{ x.more }}</p>{% endif %}</div></li>{% endfor %}
+</ol>

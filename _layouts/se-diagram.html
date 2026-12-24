@@ -7,7 +7,7 @@ layout: home
     se_slug   對應 _data/se_learn.yml 的 diagrams[].slug（上一張／下一張由資料檔順序決定）
     lead      首屏一段話：這件事為什麼跟讀者有關
     define    一句白話定義
-    fig       { src, src_mobile, width, height, alt, caption }  桌機橫式＋手機直式兩張 SVG
+    fig       { name, caption }  name＝_data/se_figs.yml 的鍵，圖在 _includes/se-learn/fig/<name>.html，和首頁時間軸同一份
     illus     （選用）{ src, alt, width, height }  首屏插畫，webp 需附 -768.webp
     takeaways 三到四條帶走的重點
     sources   [{ title, by, url, note }]  出處，url 必須是實際開過的原始來源
@@ -20,11 +20,15 @@ layout: home
   {% if d.slug == page.se_slug %}{% assign found = true %}{% endif %}
   {% unless found %}{% assign prev_item = d %}{% endunless %}
 {% endfor %}
+<link rel="stylesheet" href="{{ '/assets/css/se-fig.css' | relative_url }}?v=20261225-1">
 <style>
 .se-diagram { max-width: 1000px; margin: 0 auto; }
 .se-diagram .ae-prose { max-width: 760px; margin: 0 auto; }
 .se-diagram .ae-prose h2 { font-size: 1.45rem; line-height: 1.5; margin: 2.4rem 0 .9rem; color: #10253d; font-weight: 800; }
-.se-diagram .ae-fig { margin: 0 0 2rem; }
+.se-diagram .se-main { margin: 0 0 2.4rem; }
+@media (min-width: 900px) { .se-diagram .se-main { width: min(1180px, 100vw - 48px); margin-left: calc(50% - min(1180px, 100vw - 48px) / 2); } }
+.se-main .se-main__h { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 800; line-height: 1.4; color: #10253d; }
+.se-main .se-main__cap { margin-top: 14px; font-size: .88rem; line-height: 1.75; color: #6b6459; }
 .se-define { max-width: 760px; margin: 0 auto 2rem; padding: 1.1rem 1.3rem; border-left: 5px solid #E5A300; background: #fff8e6; border-radius: 0 14px 14px 0; font-size: 1.1rem; line-height: 1.85; color: #10253d; }
 .se-define b { display: block; font-size: .82rem; letter-spacing: .08em; color: #7a5200; margin-bottom: .25rem; }
 .se-box { max-width: 760px; margin: 2.4rem auto 0; padding: 1.3rem 1.4rem; border: 1px solid #e7e2d8; border-radius: 16px; background: #fff; }
@@ -62,58 +66,80 @@ layout: home
 .sd-dg p { margin: 0; }
 .sd-dg .sd-dg__cap { margin: 0 0 1rem; font-weight: 800; font-size: 1.06rem; line-height: 1.5; color: #10253d; }
 .sd-dg .sd-dg__note { margin: 1rem 0 0; font-size: .86rem; line-height: 1.7; color: #6b6459; }
-.sd-lane { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: .9rem; align-items: center; padding: .9rem 0; border-top: 1px solid #e7e2d8; }
-.sd-lane > b { font-size: 1.05rem; color: #10253d; }
-.sd-steps { display: flex; align-items: stretch; gap: 1.7rem; }
-.sd-steps > span { position: relative; flex: 1 1 0; min-width: 0; display: grid; align-content: center; gap: .15rem; padding: .65rem .75rem; border: 2px solid #10253d; border-radius: 10px; background: #fff; font-size: .92rem; line-height: 1.55; color: #3b4654; }
-.sd-steps > span b { color: #10253d; font-size: 1rem; }
-.sd-steps > span + span::before { content: "→"; position: absolute; left: -1.4rem; top: 50%; transform: translateY(-50%); font-weight: 800; font-size: 1.1rem; color: #10253d; }
-.sd-steps > .is-key { flex-grow: 1.6; border-color: #E5A300; background: #fff8e6; }
-.sd-tally { display: flex; gap: 4px; }
-.sd-tally span { padding: .7rem .8rem; border-radius: 8px; font-weight: 800; font-size: .95rem; white-space: nowrap; }
-.sd-tally .is-ok { flex: 1 1 auto; background: #e7f3ea; color: #1d5a2e; }
-.sd-tally .is-bad { flex: none; background: #8c2415; color: #fff; }
-.sd-dg .sd-verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 .7rem; align-items: baseline; margin: .5rem 0 0; padding: .7rem .9rem; border: 2px solid #8c2415; border-radius: 10px; background: #fbe9e6; font-size: .93rem; line-height: 1.6; color: #3b4654; }
-.sd-verdict b { color: #8c2415; font-size: 1.1rem; }
-.sd-down { text-align: right; padding-right: 1.6rem; font-weight: 800; color: #8c2415; line-height: 1.2; }
-.sd-pairs { display: grid; gap: .6rem; margin-top: 1rem; }
-.sd-pairs > p { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) 1.4rem minmax(0, 1fr); gap: .3rem .6rem; align-items: center; padding: .7rem .8rem; border: 1px solid #e7e2d8; border-radius: 10px; background: #fbf8f1; font-size: .93rem; line-height: 1.6; color: #3b4654; }
-.sd-pairs .bi { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: #10253d; color: #fff; font-size: 1.05rem; }
-.sd-pairs b { display: block; color: #10253d; }
-.sd-pairs small { font-size: .8rem; color: #6b6459; }
-.sd-pairs u { text-decoration: none; font-weight: 800; color: #8c2415; text-align: center; }
+.sd-dg .k { --k: 54px; }
+.sd-dg b { color: #1b1a17; }
+.sd-dg :is(p, li, span) { font-size: .94rem; line-height: 1.6; color: #3b4654; }
+/* 一小段對三天 */
+.sd-race { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 10px; }
+.sd-race p { display: grid; align-content: space-between; justify-items: center; gap: 8px; padding: 14px 10px; border: 2.5px solid #1b1a17; border-radius: 12px; background: #dfe8fb; text-align: center; }
+.sd-race p.is-long { grid-template-columns: repeat(3, minmax(0, 1fr)); background: #fbe4df; }
+.sd-race p.is-long b { grid-column: 1 / -1; color: #8c2415; }
+.sd-race .k { --k: clamp(48px, 8vw, 72px); }
+/* 三種輪廓：用積木排 */
+.sd-shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.sd-shape { display: grid; grid-template-rows: auto auto 1fr; gap: .7rem; padding: 1rem; border: 2.5px solid #1b1a17; border-radius: 12px; background: #dfe8fb; }
+.sd-shape + .sd-shape { background: #fbe4df; }   /* 後兩種是走偏 */
+.sd-shape > b { font-size: 1.08rem; }
+.sd-shape > b small { display: block; font-weight: 400; font-size: .88rem; color: #3b4654; }
+.sd-cubes { display: grid; align-content: center; min-height: 138px; }
+.sd-dg .sd-cubes p { display: flex; justify-content: center; }
+.sd-dg .sd-cubes .k { --k: 42px; margin: -1px -3px; }
+/* 一千個點 */
+.sd-1000 { position: relative; aspect-ratio: 50 / 21; background: radial-gradient(circle closest-side, #1c6b4d 74%, transparent 80%) 0 0 / 2% 5%; }
+.sd-1000 i { position: absolute; left: 66%; top: 55%; width: 2%; height: 5%; border-radius: 50%; background: #d8281b; box-shadow: 0 0 0 3px #fff, 0 0 0 7px #d8281b; }
+@media (max-width: 720px) { .sd-1000 { aspect-ratio: 40 / 25.6; background-size: 2.5% 4%; } .sd-1000 i { left: 65%; top: 56%; width: 2.5%; height: 4%; box-shadow: 0 0 0 2px #fff, 0 0 0 5px #d8281b; } }
+.sd-key { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-top: 10px !important; font-weight: 700; }
+.sd-key span::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .4em; border-radius: 50%; background: #1c6b4d; }
+.sd-key .is-bad::before { background: #d8281b; }
+.sd-dg .sd-verdict { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 10px 16px; border: 2.5px solid #a72a1c; border-radius: 12px; background: #fbe4df; }
+.sd-verdict .k { --k: 72px; }
+.sd-verdict b { display: block; font-size: 1.2rem; color: #8c2415; }
+/* 左邊是做法，右邊是後果 */
+.sd-pairs { display: grid; gap: .7rem; margin-top: 1rem; }
+.sd-dg .sd-pairs > p { display: grid; grid-template-columns: auto minmax(0, 1fr) 40px auto minmax(0, 1fr); gap: 0 12px; align-items: center; padding: 10px 14px; border: 2.5px solid #1b1a17; border-radius: 12px; background: linear-gradient(90deg, #dfe8fb 50%, #fbe4df 50%); }
+.sd-pairs b { display: block; font-size: 1.02rem; }
+.sd-pairs small { font-size: .84rem; color: #57524a; }
+.sd-pairs u { height: 16px; background: linear-gradient(#1b1a17, #1b1a17) left center / calc(100% - 12px) 4px no-repeat, conic-gradient(from 242deg at 100% 50%, #1b1a17 56deg, transparent 0) right center / 14px 16px no-repeat; }
 .sd-pairs em { font-style: normal; font-weight: 700; color: #8c2415; }
-.sd-split { display: inline-flex; align-items: center; gap: 4px; margin-right: .4rem; vertical-align: middle; }
-.sd-split i { display: inline-block; width: 1.5rem; height: .9rem; border: 2px solid #8c2415; border-radius: 3px; background: #fff; }
-.sd-split i.is-s { width: .55rem; }
+.sd-pairs > p > .sd-cut { display: grid; grid-template-columns: repeat(3, 18px); justify-content: center; width: 54px; }
+.sd-pairs .sd-cut .k { --k: 26px; margin: 0 -3px; }
+/* 兩條路 */
+.sd-roads { display: grid; gap: 12px; }
+.sd-roads > div { padding: 14px 16px 16px; border: 2.5px solid #1b1a17; border-radius: 12px; background: #fdf0c9; }
+.sd-roads > div + div { background: #dfe8fb; }
+.sd-roads h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 800; color: #1b1a17; }
+.sd-roads ol { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 2fr) minmax(0, .75fr); gap: 44px; margin: 0; padding: 0; list-style: none; }
+.sd-roads li { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; align-items: center; margin: 0; }
+.sd-roads li b { display: block; font-size: 1.04rem; }
+.sd-roads li + li::before { content: ""; position: absolute; left: -38px; top: 50%; width: 32px; height: 16px; margin-top: -8px; background: linear-gradient(#1b1a17, #1b1a17) left center / calc(100% - 12px) 4px no-repeat, conic-gradient(from 242deg at 100% 50%, #1b1a17 56deg, transparent 0) right center / 14px 16px no-repeat; }
+.sd-roads .is-key .k { --k: 72px; }
+/* 給機器、給人 */
 .sd-bins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.sd-bins > div { padding: .9rem 1rem 1rem; border: 2px solid var(--c, #10253d); border-radius: 12px; background: var(--b, #fff); }
-.sd-bins .is-machine { --c: #1f5f8b; --b: #eef5fa; }
-.sd-bins .is-human { --c: #8a5d00; --b: #fff8e6; }
-.sd-dg .sd-bins__h { display: flex; align-items: center; gap: .55rem; margin-bottom: .7rem; font-weight: 800; font-size: 1.1rem; color: #10253d; line-height: 1.35; }
-.sd-bins__h .bi { flex: none; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--c); color: #fff; }
-.sd-bins__h small { display: block; font-weight: 500; font-size: .82rem; color: #3b4654; }
-.sd-bins .sd-item { margin-top: .5rem; padding: .6rem .75rem; border-radius: 8px; background: #fff; border: 1px solid rgba(16, 37, 61, .18); font-size: .92rem; line-height: 1.6; color: #3b4654; }
-.sd-bins .sd-item b { display: block; color: #10253d; }
+.sd-bins > div { padding: 14px 16px 16px; border: 2.5px solid #1b1a17; border-radius: 12px; background: #dfe8fb; }
+.sd-bins > .is-human { background: #fdf0c9; }
+.sd-dg .sd-bins__h { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.sd-bins__h :is(img, .k) { --k: 72px; flex: none; width: 72px; height: 72px; }
+.sd-dg .sd-bins__h span { font-weight: 800; font-size: 1.2rem; line-height: 1.35; color: #1b1a17; }
+.sd-bins__h small { display: block; font-weight: 500; font-size: .88rem; color: #3b4654; }
+.sd-dg .sd-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; align-items: center; margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: #fff; }
+.sd-item b { display: block; }
 @media (max-width: 720px) {
-  .sd-lane { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
-  .sd-steps { flex-direction: column; gap: 1.6rem; }
-  .sd-steps > span + span::before { content: "↓"; left: 50%; top: -1.45rem; transform: translateX(-50%); }
-  .sd-pairs > p { grid-template-columns: 2.4rem minmax(0, 1fr); }
-  .sd-pairs u { grid-column: 1; }
-  .sd-pairs em { grid-column: 2; }
-  .sd-bins { grid-template-columns: minmax(0, 1fr); }
-  .sd-tally .is-ok { min-width: 0; }
+  .sd-dg { padding: 1rem .85rem 1.1rem; }
+  .sd-shapes, .sd-bins { grid-template-columns: minmax(0, 1fr); }
+  .sd-dg .sd-pairs > p { grid-template-columns: auto minmax(0, 1fr); gap: 0 12px; padding: 0; background: #fbe4df; overflow: hidden; }
+  .sd-pairs > p > :is(span:not(.sd-cut), em) { padding-block: 12px; }
+  .sd-pairs > p > :is(.k, .sd-cut) { margin-left: 12px; }
+  .sd-pairs > p > :is(span:not(.sd-cut), em) { padding-right: 12px; }
+  .sd-pairs > p::before { content: ""; grid-area: 1 / 1 / 2 / -1; align-self: stretch; margin-right: -12px; background: #dfe8fb; }
+  .sd-pairs > p > :nth-child(1) { grid-area: 1 / 1; }
+  .sd-pairs > p > :nth-child(2) { grid-area: 1 / 2; }
+  .sd-pairs > p > :nth-child(4) { grid-area: 3 / 1; }
+  .sd-pairs > p > :nth-child(5) { grid-area: 3 / 2; }
+  .sd-dg .sd-pairs u { grid-area: 2 / 1 / 3 / -1; height: 4px; background: #1b1a17; }
+  .sd-roads ol { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .sd-roads li + li::before { left: 20px; top: -26px; width: 16px; height: 22px; margin: 0; background: linear-gradient(#1b1a17, #1b1a17) center top / 4px 12px no-repeat, conic-gradient(from -31deg at 50% 100%, #1b1a17 62deg, transparent 0) center bottom / 16px 12px no-repeat; }
+  .sd-roads li .k, .sd-roads .is-key .k { --k: 56px; }
 }
-.sd-shapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
-.sd-shape { display: flex; flex-direction: column; gap: .7rem; padding: .9rem; border: 1px solid #e7e2d8; border-radius: 12px; background: #fff; }
-.sd-shape > b { color: #10253d; }
-.sd-shape > b small { display: block; font-weight: 400; font-size: .85rem; color: #5f5b53; }
-.sd-shape__stack { display: grid; gap: .35rem; justify-items: center; }
-.sd-shape__stack span { display: grid; place-items: center; width: var(--w); min-height: 2.6rem; padding: .35rem .4rem; border-radius: 8px; background: #10253d; color: #fff; font-size: .85rem; line-height: 1.35; text-align: center; }
-.sd-shape__stack span.is-thin { background: #fff; color: #10253d; border: 1.5px solid #10253d; }
-.sd-shape > p { margin: 0; font-size: .9rem; color: #4a463f; }
-@media (max-width: 720px) { .sd-shapes { grid-template-columns: 1fr; } }
 </style>
 <main id="main" class="education-page">
   <section class="edu-hero se-hero">
@@ -132,14 +158,11 @@ layout: home
     <div class="edu-container">
       <div class="se-diagram ae-page">
         <p class="se-define"><b>一句話</b>{{ page.define }}</p>
-        <figure class="ae-fig">
-          <a class="portfolio-lightbox" data-gallery="se-{{ page.se_slug }}" data-type="image" href="{{ page.fig.src | relative_url }}">
-            <picture>
-              <source media="(max-width: 767px)" srcset="{{ page.fig.src_mobile | relative_url }}">
-              <img src="{{ page.fig.src | relative_url }}" width="{{ page.fig.width }}" height="{{ page.fig.height }}" alt="{{ page.fig.alt }}"{% unless page.illus %} loading="eager" fetchpriority="high"{% else %} loading="lazy"{% endunless %} decoding="async">
-            </picture>
-          </a>
-          <figcaption>{{ page.fig.caption }} <span class="ae-fig__zoom">點圖放大</span></figcaption>
+        {% assign f = site.data.se_figs[page.fig.name] %}{% capture fp %}se-learn/fig/{{ page.fig.name }}.html{% endcapture %}
+        <figure class="se-main fg" data-dg>
+          <figcaption class="se-main__h">{% include education/kt.html t=f.title %}</figcaption>
+          {% include {{ fp }} full=true %}
+          <p class="se-main__cap">{{ page.fig.caption }}</p>
         </figure>
         <div class="ae-prose">
 {{ content }}

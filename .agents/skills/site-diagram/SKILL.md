@@ -15,6 +15,15 @@ description: 替 swanky.github.io 畫簡單明瞭又好看的教學圖解與技�
 | 插畫、人物出鏡、文章 Banner | `codex-image`（照 AGENTS.md「品牌角色形象」附參考圖） |
 | 數據圖表（長條、折線） | 本 skill 的 bar／line 圖型可用，但數字一定要有出處和日期 |
 
+## 本站的底線：把字遮掉，還看得出在講什麼
+
+只有框、字和長條的不算圖。2026-12-25 站主指著軟體工程首頁的「測試金字塔」（三條黑色長條配幾行字）說：「幫我改善這種簡略的圖示」。錯因是把頁內圖當成「精簡版」、自訂只能用墨色，驗收又只查溢出和字級，沒有人問看不看得懂。
+
+- **數量**畫成數得出來的東西：積木、人像、時鐘、箱子。一個代表多少寫在圖下面，塊數和旁邊文字要一樣。
+- **動作**畫成有人在做的場景；**名詞**配小圖示；顏色有固定意思（快、便宜＝鈷藍；中間＝綠；慢、貴＝金；出錯＝紅；對＝綠勾）。
+- 現成可用：小圖示 `{% include se-learn/k.html n="名字" %}`（清單在 `tools/se-covers/kit.py`）、場景圖 `tools/se-covers/figs.py`、版型 `_includes/se-learn/fig/`、樣式 `assets/css/se-fig.css`。
+- `tests/se-figs.test.mjs` 會擋軟體工程區沒有圖形的 `data-dg`，也會比對圖上數量和文字。
+
 ## 檔案
 
 | 要用到 | 位置 |
@@ -60,7 +69,8 @@ description: 替 swanky.github.io 畫簡單明瞭又好看的教學圖解與技�
   python -X utf8 .agents/skills/site-diagram/scripts/shot.py <產出.html> <輸出.png> 1440
   python -X utf8 .agents/skills/site-diagram/scripts/shot.py <產出.html> <輸出.png> 390
   ```
-  看：中文有沒有超框、重疊、被裁；手機上最小字是否 ≥ 13px 實際顯示；整張是否一眼看懂主訊息。截圖存 scratchpad，不進 repo。
+  先做遮字檢查：把圖上的字遮掉，還看得出在講什麼嗎？看不出來就回第 4 步重畫。
+  再看：中文有沒有超框、重疊、被裁；手機上最小字是否 ≥ 13px 實際顯示；整張是否一眼看懂主訊息。截圖存 scratchpad，不進 repo。
 - [ ] **7. 嵌入頁面**：照 `references/site-zh.md` §6，把兩個 `<svg>` 放進頁面（或存成 `assets/img/diagrams/*.svg` 用 `<picture>` 切換），再跑一次 `site-verify` 的桌機／390px 檢查。
 
 ## 產出放哪

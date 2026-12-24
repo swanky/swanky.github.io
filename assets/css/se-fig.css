@@ -1,0 +1,148 @@
+/* 軟體工程的圖解：場景圖＋旁邊的說明。首頁時間軸（se-timeline.css）和五篇圖解頁（_layouts/se-diagram.html）共用。
+   場景圖和小圖示由 tools/se-covers/figs.py、kit.py 產生；文字在 _data/se_figs.yml。
+   判準：把字遮掉，還看得出這張圖在講什麼。只有框和字的不算圖。 */
+.fg { --ink: #1b1a17; --paper: #fffdf9; --soft: #57524a; --line: #dfd4bb; --gold: #e5a300; --cob: #264b9d; --grn: #1c6b4d; --red: #a72a1c; --cream: #fdf0c9; --sky: #dfe8fb; --navy: #121b36; }
+.fg :where(h4, h5, p, ol, ul, li, section, header) { margin: 0; padding: 0; }   /* 全站的 section 預設上下各留 60px */
+.fg :where(ol, ul) { list-style: none; }
+.fg img { display: block; max-width: none; }
+.fg .k { display: block; flex: none; width: var(--k, 58px); height: var(--k, 58px); overflow: visible; }
+.fg .kt { display: inline-block; }
+.fg h4, .fg h5 { font-family: var(--font-display, inherit); font-weight: 700; line-height: 1.35; color: var(--ink); }
+.fg h4 { font-size: clamp(1.16rem, 1.5vw, 1.36rem); }
+.fg h5 { font-size: 1.12rem; }
+.fg h4 small, .fg h5 small { display: block; font-family: var(--font-sans, inherit); font-weight: 500; font-size: .84rem; line-height: 1.5; letter-spacing: 0; color: var(--soft); }
+.fg .fg__eg { color: var(--soft); }
+
+/* 左圖右文：兩種困難、金字塔 */
+.fg__side { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 26px); align-items: center; margin-top: clamp(18px, 2.2vw, 28px); }
+.fg__pic { width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 18px; }
+.fg__rows, .fg__pair { display: grid; gap: 12px; }
+.fg__rows li, .fg__box { border: 2.5px solid var(--ink); border-radius: 14px; background: var(--paper); color: var(--ink); }
+.fg__rows li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 12px 14px; }
+.fg__rows li > .k { --k: 66px; }
+.fg__rows h4 small { display: inline; margin-left: .6em; white-space: nowrap; }
+.fg__rows p { font-size: .97rem; line-height: 1.6; }
+.fg .fg__cost { display: grid; grid-template-columns: auto auto; justify-items: center; gap: 0 2px; }
+.fg__cost .k { --k: 40px; }
+.fg__cost b { grid-column: 1 / -1; font-size: .88rem; line-height: 1.4; }
+.fg .fg__loop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 14px; padding: 10px 18px; border: 2.5px dashed var(--ink); border-radius: 14px; background: var(--cream); font-size: 1rem; line-height: 1.6; color: var(--ink); }
+.fg__loop .k { --k: 48px; }
+.fg__loop i { flex: none; width: 42px; height: 14px; background: linear-gradient(var(--ink), var(--ink)) left center / calc(100% - 11px) 4px no-repeat, conic-gradient(from 242deg at 100% 50%, var(--ink) 56deg, transparent 0) right center / 13px 14px no-repeat; }
+.fg__box { padding: 14px 16px 16px; }
+.fg__box.is-core { background: var(--sky); }
+.fg__box.is-shell { background: #f7efdc; }
+.fg__box > p { margin-top: 2px; font-size: .97rem; line-height: 1.6; }
+.fg__ics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; margin-top: 12px !important; }
+.fg__ics li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; font-size: .92rem; line-height: 1.5; color: var(--ink); }
+.fg__ics b { display: block; font-size: 1.02rem; }
+.fg__ics em { display: flex; align-items: center; gap: 3px; margin-top: 2px; font-style: normal; font-weight: 700; font-size: .84rem; line-height: 1.35; color: var(--grn); }
+.fg__ics em .k { --k: 20px; }
+.fg .fg__say { margin-top: 12px; padding-top: 10px; border-top: 2px solid rgba(27, 26, 23, .16); font-weight: 700; }
+.fg .fg__say + .fg__say { margin-top: 6px; padding-top: 0; border-top: 0; font-weight: 400; }
+.fg .fg__foot { margin-top: 16px; font-family: var(--font-display, inherit); font-weight: 700; font-size: clamp(1.08rem, 1.5vw, 1.3rem); line-height: 1.6; }
+.fg__foot small { display: block; margin-top: 4px; font-family: var(--font-body, system-ui, sans-serif); font-weight: 400; font-size: 1rem; }
+
+/* 一條四格：關卡、縮短 */
+.fg .fg__scale { display: flex; align-items: center; gap: 14px; margin-top: clamp(16px, 2vw, 24px); font-size: .95rem; line-height: 1.5; }
+.fg__scale span { display: flex; align-items: center; gap: 8px; }
+.fg__scale .k { --k: 44px; }
+.fg__scale i { flex: 1 1 20px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #4f78d6, #dfe8fb 40%, #f3c850); }
+.fg .fg__strip { display: grid; grid-template: auto 1fr / repeat(4, minmax(0, 1fr)); gap: 0 3px; margin-top: 12px; border: 3px solid var(--ink); border-radius: 18px; overflow: hidden; background: var(--ink); color: var(--ink); }
+.fg__strip li { display: grid; grid-row: 1 / 3; grid-template-rows: subgrid; background: var(--paper); }
+.fg__strip img { width: 100%; height: 100%; object-fit: cover; border-bottom: 3px solid var(--ink); }
+.fg__strip div { padding: 12px 16px 16px; }
+.fg__strip small { font-weight: 700; font-size: .86rem; color: var(--soft); }
+.fg__strip p { margin-top: 4px; font-size: .97rem; line-height: 1.65; }
+.fg__strip--short { margin-top: clamp(18px, 2.2vw, 28px) !important; }
+.fg__strip--short h4 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
+
+/* DORA：一列一組 */
+.fg__dora { display: grid; gap: 16px; margin-top: clamp(18px, 2.2vw, 28px); }
+.fg__dora section { display: grid; grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 3fr); gap: 0 3px; border: 3px solid var(--ink); border-radius: 18px; overflow: hidden; background: var(--ink); color: var(--ink); }
+.fg__dora :is(header, ol, li) { display: grid; grid-row: 1 / 3; grid-template-rows: subgrid; }
+.fg__dora section:first-child header { background: var(--cob); color: var(--paper); }
+.fg__dora section:first-child header :is(h4, small) { color: inherit; }
+.fg__dora section:last-child header { background: var(--gold); }
+.fg__dora section:last-child header small { color: var(--ink); }
+.fg__dora ol { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0 3px; }
+.fg__dora li { background: var(--paper); }
+.fg__dora img { width: 100%; height: 100%; object-fit: cover; }
+.fg__dora li img { border-bottom: 3px solid var(--ink); }
+.fg__dora header h4 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.fg__dora :is(header, li) > div { padding: 10px 16px 16px; }
+.fg__dora p { margin-top: 2px; font-size: .96rem; line-height: 1.6; }
+
+/* 檢查和測試：亮的一半、暗的一半 */
+.fg__half { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(18px, 2.2vw, 28px); border: 3px solid var(--ink); border-radius: 18px; overflow: hidden; }
+.tl-act--dark .fg__half, .tl-act--dark .fg__strip { border-color: var(--paper); }
+.fg__half section { display: grid; grid-template-rows: auto 1fr; background: var(--cream); color: var(--ink); }
+.fg__half section + section { background: var(--navy); color: var(--paper); }
+.fg__half section + section :is(h4, small) { color: var(--paper); }
+.fg__half img { width: 100%; height: auto; }
+.fg__half div { padding: 16px clamp(16px, 2vw, 26px) 22px; }
+.fg__half h4 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.fg__half p { font-size: 1rem; line-height: 1.6; }
+.fg .fg__q { font-weight: 700; }
+.fg__half ul { display: grid; gap: 10px; margin-top: 14px; }
+.fg__half li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; font-size: 1rem; line-height: 1.55; }
+.fg__half li .k { --k: 48px; padding: 4px; border-radius: 12px; background: var(--paper); }
+
+/* 數得出來的圖：時鐘（一個 10 分鐘）、人（100 個） */
+.fg__time { display: grid; gap: 14px; margin-top: clamp(16px, 2vw, 24px) !important; }
+.fg__time li { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr) 5.4em; gap: 6px clamp(12px, 1.6vw, 22px); align-items: center; }
+.fg__time b { font-size: 1rem; line-height: 1.45; }
+.fg__time div { position: relative; border-radius: 10px; background: linear-gradient(90deg, transparent calc(83.333% - 2px), var(--ink) 0, var(--ink) calc(83.333% + 1px), transparent 0); }
+.fg__time i { display: block; aspect-ratio: auto; height: auto; padding-bottom: 0; }
+.fg__time div::before { content: ""; display: block; padding-top: 8.333%; }
+.fg__time i { position: absolute; inset: 0 auto 0 0; background: url(../img/se-learn/unit-clock-blue.svg) left center / auto 100% repeat-x; }
+.fg__time .is-base i { background-image: url(../img/se-learn/unit-clock-base.svg); }
+.fg__time .is-more i { background-image: url(../img/se-learn/unit-clock-red.svg); }
+.fg__time li > span { font-family: var(--font-display, inherit); font-weight: 700; font-size: clamp(1.1rem, 1.6vw, 1.4rem); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.fg__time .is-more > span { color: var(--red); }
+.fg__ppl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(24px, 3.4vw, 52px); margin-top: clamp(16px, 2vw, 24px) !important; }
+.fg__ppl > li > div { position: relative; margin-top: 10px; aspect-ratio: 20 / 6.4; background: url(../img/se-learn/unit-man-rest.svg) 0 0 / 5% 20%; }
+.fg__ppl i { position: absolute; inset: 0; background: url(../img/se-learn/unit-man-blue.svg) 0 0 / 5% 20%; }
+.fg__ppl i.is-green { background-image: url(../img/se-learn/unit-man-green.svg); }
+.fg__ppl i.is-red { background-image: url(../img/se-learn/unit-man-red.svg); }
+.fg__ppl p { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 10px; font-size: .98rem; line-height: 1.6; }
+.fg__ppl p span::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-right: .4em; border: 2px solid var(--ink); border-radius: 50%; background: #efe6d2; }
+.fg__ppl .is-blue::before { background: #4f78d6 !important; }
+.fg__ppl .is-green::before { background: #3aa57c !important; }
+.fg__ppl .is-red::before { background: #c8372d !important; }
+
+@media (max-width: 900px) {
+  .fg__side { grid-template-columns: minmax(0, 1fr); }
+  .fg__ppl { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .fg__half { grid-template-columns: minmax(0, 1fr); }
+  .fg .fg__strip { grid-template: none / minmax(0, 1fr); gap: 3px; }
+  .fg__strip li { grid-row: auto; grid-template: auto / 40% minmax(0, 1fr); }
+  .fg__strip img { border-bottom: 0; border-right: 3px solid var(--ink); object-fit: contain; object-position: top; background: var(--navy); }   /* 列比圖高時，圖不裁，下面接同色的地板 */
+  .fg .fg__scale { flex-wrap: wrap; gap: 4px 18px; }
+  .fg__scale i { display: none; }
+  .fg__scale .k { --k: 34px; }
+  .fg__strip div { align-self: center; padding: 12px 14px; }
+  .fg__dora section, .fg__dora ol { grid-template: none / minmax(0, 1fr); gap: 3px; }
+  .fg__dora :is(header, ol, li) { grid-row: auto; }
+  .fg__dora :is(header, li) { grid-template: auto / 40% minmax(0, 1fr); align-items: center; }
+  .fg__dora li img { border-bottom: 0; border-right: 3px solid var(--ink); object-fit: contain; background: var(--sky); }
+  /* 十個箱子要數得出來：整排寬，不縮成一小格 */
+  .fg__dora section:last-child li { grid-template: auto / minmax(0, 1fr); }
+  .fg__dora section:last-child li img { height: auto; border-right: 0; border-bottom: 3px solid var(--ink); }
+  .fg__dora :is(header, li) > div { padding: 10px 14px; }
+  .fg__rows li { grid-template-columns: auto minmax(0, 1fr); }
+  .fg__rows li > .k { --k: 58px; align-self: start; }
+  .fg .fg__cost { grid-column: 2; grid-template-columns: auto auto 1fr; align-items: center; justify-items: start; }
+  .fg__cost .k { --k: 32px; }
+  .fg__cost b { grid-column: auto; margin-left: 6px; }
+  .fg__time li { grid-template-columns: minmax(0, 1fr) auto; }
+  .fg__time div { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 460px) {
+  .fg__box { padding: 12px 12px 14px; }
+  .fg__ics { gap: 12px 10px; }
+  .fg__ics li { grid-template-columns: minmax(0, 1fr); gap: 4px; align-content: start; }
+  .fg__ics .k { --k: 52px; }
+  .fg__ics em .k { --k: 20px; }
+}

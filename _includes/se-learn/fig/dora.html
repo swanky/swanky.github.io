@@ -1,0 +1,7 @@
+{%- comment -%} DORA 五項：快不快三張、穩不穩兩張。第 2、4、5 張畫的是同一組 10 次部署 {%- endcomment -%}
+{%- assign f = site.data.se_figs.dora -%}
+<div class="fg__dora">{% for gr in f.groups %}
+  <section style="--n:{{ gr.items | size }}"><header><img src="{{ '/assets/img/se-learn/fig-' | append: gr.img | append: '.webp' | relative_url }}" width="480" height="380" alt="{{ gr.alt }}" loading="lazy" decoding="async"><div><h4>{{ gr.h }}{% if include.full %}<small lang="en">{{ gr.en }}</small>{% endif %}</h4><p>{{ gr.sub }}</p></div></header>
+    <ol>{% for x in gr.items %}<li><img src="{{ '/assets/img/se-learn/fig-' | append: x.img | append: '.webp' | relative_url }}" width="{% if gr.items.size == 2 %}720{% else %}480{% endif %}" height="380" alt="{{ x.alt }}" loading="lazy" decoding="async"><div><h5>{{ x.h }}{% if include.full %}<small lang="en">{{ x.en }}</small>{% endif %}</h5><p>{% if include.full and x.d_full %}{{ x.d_full }}{% else %}{{ x.d }}{% endif %}</p>{% if x.ex %}<p class="fg__eg">{{ x.ex }}</p>{% endif %}</div></li>{% endfor %}</ol></section>{% endfor %}
+</div>
+{% if include.full %}<p class="fg__foot">{{ f.more }}</p>{% endif %}

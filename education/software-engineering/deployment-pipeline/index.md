@@ -21,12 +21,8 @@ breadcrumbs:
 lead: 你推了一個小改動，十分鐘後收到紅燈通知，心想才一個測試沒過而已。或是功能早就做完，卻遲遲沒上線，不知道卡在誰。這兩件事，其實是同一條管線上的事。
 define: 部署管線就是把「從提交程式到上線」切成幾道關卡，每個變更依序通過；前面的關卡快、全自動，後面的慢，但查得更徹底。
 fig:
-  src: /assets/img/se-learn/deployment-pipeline.svg
-  src_mobile: /assets/img/se-learn/deployment-pipeline-m.svg
-  width: 1000
-  height: 492
-  alt: 部署管線的四道關卡，由左到右依序是：第 1 關提交階段，編譯並跑自動測試，常見目標是十分鐘內跑完，只要一個測試沒過，整個建置就算失敗；第 2 關後段自動測試，比較慢，但查得更深、更完整，因為前一關已擋下大部分問題；第 3 關人工檢查，自動化做不到的測試交給人，管線允許這一關放在後段；第 4 關上線，一鍵部署到任何環境，上不上、何時上可以另外決定。上方標示越前面回饋越快，越後面越慢、越徹底。下方對照兩種做法：持續交付是隨時都能上線，但可以選擇不上，常見原因是業務想放慢節奏；持續部署是每個通過全部關卡的變更都自動上線，要先做到持續交付才辦得到。
-  caption: 圖 1：部署管線的四道關卡。依據 Martin Fowler〈DeploymentPipeline〉〈ContinuousDelivery〉（2013）與〈Continuous Integration〉（2024 修訂版）；四關的切法是本頁的整理，實際關卡數因團隊而異。
+  name: pipeline
+  caption: 圖 1：部署管線的四道關卡。依據 Martin Fowler〈DeploymentPipeline〉〈ContinuousDelivery〉（2013）與〈Continuous Integration〉（2024 修訂版）；四關的切法是本頁的整理，實際關卡數因團隊而異；碼錶走多少是示意。
 illus:
   src: /assets/img/se-learn/deployment-pipeline.webp
   alt: AI 生成插畫：包裹在輸送帶上依序通過三道亮著綠勾的檢查閘門，史旺姬站在最後的金色按鈕旁；戴白色笑臉大帽的老師在旁邊看
@@ -70,14 +66,14 @@ Martin Fowler 的解法是把建置（把程式組裝起來並跑過檢查的那
 
 Fowler 在〈Continuous Integration〉的標準很硬：任何一個測試失敗，就足以讓建置失敗，99.9% 綠燈還是紅燈。建置壞了要馬上修。
 
-<figure class="sd-dg" data-dg>
+<figure class="sd-dg fg" data-dg>
 <figcaption class="sd-dg__cap">1,000 個測試，1 個失敗：這次建置算失敗</figcaption>
-<div class="sd-tally"><span class="is-ok">999 個通過</span><span class="is-bad">1 個失敗</span></div>
-<p class="sd-down" aria-hidden="true">↓</p>
-<p class="sd-verdict"><b>建置失敗</b><span>99.9% 綠燈還是紅燈。建置壞了要馬上修。</span></p>
+<div class="sd-1000" role="img" aria-label="一千個小點，999 個綠色，1 個紅色"><i></i></div>
+<p class="sd-key"><span>999 個通過</span><span class="is-bad">1 個失敗</span></p>
+<p class="sd-verdict">{% include se-learn/k.html n="light" %}<span><b>建置失敗</b>99.9% 綠燈還是紅燈。建置壞了要馬上修。</span></p>
 <div class="sd-pairs">
-<p><i class="bi bi-arrow-repeat" aria-hidden="true"></i><span><b>走偏一</b>把那一個失敗當雜訊，重跑到過為止</span><u aria-hidden="true">→</u><em>問題沒消失，只是你不再看它</em></p>
-<p><i class="bi bi-wind" aria-hidden="true"></i><span><b>走偏二</b>裝了持續整合（CI）工具，卻沒有自動測試</span><u aria-hidden="true">→</u><em>一條很快的輸送帶，上面沒有任何檢查站</em></p>
+<p>{% include se-learn/k.html n="repeat" %}<span><b>走偏一</b>把那一個失敗當雜訊，重跑到過為止</span><u aria-hidden="true"></u>{% include se-learn/k.html n="unseen" %}<em>問題沒消失，只是你不再看它</em></p>
+<p>{% include se-learn/k.html n="run" %}<span><b>走偏二</b>裝了持續整合（CI）工具，卻沒有自動測試</span><u aria-hidden="true"></u>{% include se-learn/k.html n="belt" %}<em>一條很快的輸送帶，上面沒有任何檢查站</em></p>
 </div>
 </figure>
 
@@ -87,10 +83,12 @@ Fowler 在〈Continuous Integration〉的標準很硬：任何一個測試失敗
 
 這兩個詞常被混用，但 Fowler 分得很清楚。持續交付是軟體隨時都能上線，可以一鍵把任何版本部署到任何環境，但可以選擇不上，通常是因為業務端想放慢上線節奏。持續部署是每個變更只要通過管線，就自動上線。要做持續部署，得先做到持續交付。
 
-<figure class="sd-dg" data-dg>
+<figure class="sd-dg fg" data-dg>
 <figcaption class="sd-dg__cap">兩條路只差最後一步：誰按按鈕</figcaption>
-<div class="sd-lane"><b>持續交付</b><div class="sd-steps"><span>變更通過管線</span><span>隨時都能上線</span><span class="is-key"><b>人決定上不上</b>可以選擇不上，通常是因為業務端想放慢上線節奏</span></div></div>
-<div class="sd-lane"><b>持續部署</b><div class="sd-steps"><span>變更通過管線</span><span class="is-key"><b>自動上線</b>每個變更只要通過管線，就自動上線</span></div></div>
+<div class="sd-roads">
+<div><h3>持續交付</h3><ol><li>{% include se-learn/k.html n="box-ok" %}<span>變更通過管線，隨時都能上線</span></li><li class="is-key">{% include se-learn/k.html n="button" %}<span><b>人決定上不上</b>可以選擇不上，通常是因為業務端想放慢上線節奏</span></li><li>{% include se-learn/k.html n="site" %}<span>上線</span></li></ol></div>
+<div><h3>持續部署</h3><ol><li>{% include se-learn/k.html n="box-ok" %}<span>變更通過管線</span></li><li class="is-key">{% include se-learn/k.html n="repeat" %}<span><b>自動上線</b><span class="kt">每個變更只要通過管線，</span><span class="kt">就自動上線</span></span></li><li>{% include se-learn/k.html n="site" %}<span>上線</span></li></ol></div>
+</div>
 <p class="sd-dg__note">要做持續部署，得先做到持續交付。</p>
 </figure>
 

@@ -1,0 +1,10 @@
+{%- comment -%} 測試金字塔：20 塊積木。塊數要跟 tools/se-covers/figs.py 的 pyramid() 一致（2／4／14） {%- endcomment -%}
+{%- assign f = site.data.se_figs.pyramid -%}
+<div class="fg__side">
+  <img class="fg__pic" src="{{ '/assets/img/se-learn/fig-pyramid.webp' | relative_url }}" srcset="{{ '/assets/img/se-learn/fig-pyramid-720.webp' | relative_url }} 720w, {{ '/assets/img/se-learn/fig-pyramid.webp' | relative_url }} 1200w" sizes="(max-width: 900px) 92vw, 620px" width="1200" height="850" alt="{{ f.alt }}" loading="lazy" decoding="async">
+  <ol class="fg__rows">{% for l in f.layers %}
+    <li>{% include se-learn/k.html n=l.i %}<div><h4>{{ l.h }}<small>{{ l.n }}</small></h4><p>{{ l.d }}</p><p class="fg__eg">例：{% if include.full %}{{ l.eg_full }}{% else %}{{ l.eg }}{% endif %}</p></div><p class="fg__cost">{% include se-learn/k.html n=l.w %}{% include se-learn/k.html n=l.m %}<b>{{ l.t }}</b></p></li>{% endfor %}
+  </ol>
+</div>
+<p class="fg__loop">{% include se-learn/k.html n="cube-bad" %}<b>{{ f.loop[0] }}</b><i aria-hidden="true"></i>{% include se-learn/k.html n="cube-add" %}<span>{{ f.loop[1] }}</span></p>
+{% if include.full %}<p class="fg__foot">{% include education/kt.html t=f.rule %}</p>{% endif %}

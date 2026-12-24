@@ -21,12 +21,8 @@ breadcrumbs:
 lead: "每次上線前，有人照著清單把功能點一遍，全部打勾，大家就說「測過了」。可是上線後出事的，往往是清單上根本沒寫的那一種情況。問題不在點得不夠認真，而在把兩件不同的事混成一件。"
 define: 檢查是確認我們已經相信的事，結果能明確判定，適合交給機器；測試是去找還不知道的事，要靠人的好奇心和判斷。
 fig:
-  src: /assets/img/se-learn/checking-vs-testing.svg
-  src_mobile: /assets/img/se-learn/checking-vs-testing-m.svg
-  width: 1000
-  height: 540
-  alt: "檢查和測試的對照圖。左邊是檢查（checking）：確認我們已經相信的事；回答「結果跟預期一樣嗎？」；判定方式是有或沒有，能寫成規則；交給機器，每次變更都跑；例子是「登入後應該看到首頁」。右邊是測試（testing）：找出我們還不知道的事；回答「還有什麼我們沒想到？」；靠人觀察，再下判斷；由人來做，AI 可以幫忙擴大範圍；例子是「連按兩次會怎樣？」「提示看得懂嗎？」。底部寫著：檢查全部通過，只代表還在預期之內，不代表沒問題。"
-  caption: "圖 1：檢查與測試的對照。區分依 Michael Bolton〈Testing vs. Checking〉（2009）；圖中例子與「AI 可以幫忙擴大範圍」為本頁補充，不是 Bolton 原文。"
+  name: checking
+  caption: "圖 1：檢查與測試的對照。區分依 Michael Bolton〈Testing vs. Checking〉（2009）；兩句問句是本頁的白話改寫，圖中例子與「AI 可以幫忙擴大範圍」為本頁補充，不是 Bolton 原文。"
 illus:
   src: /assets/img/se-learn/checking-vs-testing.webp
   alt: AI 生成插畫：左邊一隻機械手臂停在清單板旁，板上每一格都打了綠勾，右邊史旺姬拿著放大鏡往半開的木箱裡探看；戴白色笑臉大帽的老師站在中間
@@ -62,11 +58,11 @@ Michael Bolton 在 2009 年提過一個好用的區分：檢查（checking）和
 
 Bolton 在文中指出，這類簡單的判定多半機器就能做（machine-decidable）。所以分工的原則很直接：能重複、能明確判定對錯的，寫成自動化，每次改動都跑。
 
-<figure class="sd-dg" data-dg>
+<figure class="sd-dg fg" data-dg>
 <figcaption class="sd-dg__cap">常見的分法：四類工作，兩類給機器，兩類留給人</figcaption>
 <div class="sd-bins">
-<div class="is-machine"><p class="sd-bins__h"><i class="bi bi-cpu" aria-hidden="true"></i><span>交給機器<small>能重複、能明確判定對錯</small></span></p><p class="sd-item"><b>每一版都要重跑的主流程</b>例如登入：接進每次改動都會跑的自動流程</p><p class="sd-item"><b>計算規則和邊界值</b>例如欄位剛好填到上限：用單元測試，最快也最便宜</p></div>
-<div class="is-human"><p class="sd-bins__h"><i class="bi bi-person" aria-hidden="true"></i><span>留給人<small>要有人去試、去看、去想</small></span></p><p class="sd-item"><b>新功能第一次驗收、試用體驗</b></p><p class="sd-item"><b>要不要接受上線</b>由業務負責人決定；這是判斷，不是規則</p></div>
+<div class="is-machine"><p class="sd-bins__h">{% include se-learn/k.html n="bot" %}<span>交給機器<small>能重複、能明確判定對錯</small></span></p><p class="sd-item">{% include se-learn/k.html n="repeat" %}<span><b>每一版都要重跑的主流程</b>例如登入：接進每次改動都會跑的自動流程</span></p><p class="sd-item">{% include se-learn/k.html n="cube-unit" %}<span><b>計算規則和邊界值</b>例如欄位剛好填到上限：用單元測試，最快也最便宜</span></p></div>
+<div class="is-human"><p class="sd-bins__h"><img src="{{ '/assets/img/after-ai/avatar-17152.webp' | relative_url }}" alt="" width="168" height="168" loading="lazy" decoding="async"><span>留給人<small>要有人去試、去看、去想</small></span></p><p class="sd-item">{% include se-learn/k.html n="eye" %}<span><b>新功能第一次驗收、試用體驗</b></span></p><p class="sd-item">{% include se-learn/k.html n="stamp" %}<span><b>要不要接受上線</b>由業務負責人決定；這是判斷，不是規則</span></p></div>
 </div>
 </figure>
 

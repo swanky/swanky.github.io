@@ -21,11 +21,7 @@ breadcrumbs:
 lead: 每個人都很忙，提交紀錄一大串，功能卻還是上線得慢、一上線就出事。這時候該看的不是誰比較努力，而是整條交付流程順不順。DORA 的五項指標，就是拿來回答這件事的一把尺。
 define: DORA 五項指標是一組看軟體交付的數字：三項問變更送上正式環境快不快，兩項問部署穩不穩，量的是一個服務的交付流程。
 fig:
-  src: /assets/img/se-learn/dora-metrics.svg
-  src_mobile: /assets/img/se-learn/dora-metrics-m.svg
-  width: 1000
-  height: 676
-  alt: DORA 五項軟體交付指標分成兩組。快不快，也就是吞吐量（Throughput）：一、變更前置時間（Change lead time），程式提交進版本控制後，多久部署到正式環境；二、部署頻率（Deployment frequency），一段時間內部署幾次，或兩次部署隔多久；三、失敗部署復原時間（Failed deployment recovery time），部署失敗、需要立刻處理時，多久恢復。穩不穩，也就是不穩定度（Instability）：四、變更失敗率（Change fail rate），部署後需要立刻處理的部署占全部部署的比例；五、部署重工率（Deployment rework rate），沒排進計畫、因正式環境出事而做的部署比例。圖上另外提醒：快和穩要一起看；比較的對象是自己的過去，目標是讓團隊隨時間進步，不是跟別的團隊比。
+  name: dora
   caption: 圖 1：DORA 五項交付指標與兩組分法。名稱、定義與分組依據 DORA〈DORA’s software delivery performance metrics〉（頁面標示 2026-01-05 更新，2026-12-06 查閱）；中文定義為本頁白話改寫。
 illus:
   src: /assets/img/se-learn/dora-metrics.webp
@@ -64,22 +60,22 @@ DORA（網站是 dora.dev）整理出的軟體交付指標，把這件事拆成�
 
 ## 常見走偏
 
-<figure class="sd-dg" data-dg>
-<figcaption class="sd-dg__cap">四種常見走偏，和它帶來的問題</figcaption>
+<figure class="sd-dg fg" data-dg>
+<figcaption class="sd-dg__cap">四種常見走偏，各錯在哪裡</figcaption>
 <div class="sd-pairs">
-<p><i class="bi bi-people" aria-hidden="true"></i><span><b>拿來比團隊</b>跟其他團隊或組織競爭<small>（另外提醒：性質差很多的系統硬比，容易誤導）</small></span><u aria-hidden="true">→</u><em>目標是讓自己的團隊隨時間進步</em></p>
-<p><i class="bi bi-person-badge" aria-hidden="true"></i><span><b>拿來評個人</b>數字跟考績綁在一起<small>（這一條是本頁的建議，不是 DORA 指南的原話）</small></span><u aria-hidden="true">→</u><em>大家會去衝數字，而不是改善工作</em></p>
-<p><i class="bi bi-bullseye" aria-hidden="true"></i><span><b>設成目標</b>「年底前每個應用程式都要一天部署好幾次」</span><u aria-hidden="true">→</u><em><span class="sd-split" aria-hidden="true"><i></i>→<i class="is-s"></i><i class="is-s"></i><i class="is-s"></i></span>常見例子：把一次部署拆成三次，部署頻率變好看，交付沒有變好</em></p>
-<p><i class="bi bi-eye" aria-hidden="true"></i><span><b>只盯一個</b>只衝快、不管穩</span><u aria-hidden="true">→</u><em>問題只是被推到正式環境</em></p>
+<p>{% include se-learn/k.html n="podium" %}<span><b>拿來比團隊</b>跟其他團隊或組織競爭</span><u aria-hidden="true"></u>{% include se-learn/k.html n="unlike" %}<em>手機 App 和大型主機系統的數字放在一起，容易誤導</em></p>
+<p>{% include se-learn/k.html n="badge" %}<span><b>拿來評個人</b>數字跟考績綁在一起<small>（這一條是本頁的建議，不是 DORA 指南的原話）</small></span><u aria-hidden="true"></u>{% include se-learn/k.html n="c5" %}<em>大家會去衝數字，而不是改善工作</em></p>
+<p>{% include se-learn/k.html n="target" %}<span><b>設成目標</b>「年底前每個應用程式都要一天部署好幾次」</span><u aria-hidden="true"></u><span class="sd-cut" aria-hidden="true">{% include se-learn/k.html n="box" %}{% include se-learn/k.html n="box" %}{% include se-learn/k.html n="box" %}</span><em>同一版重複部署三次，次數變多，使用者拿到的東西沒變<small>（本頁舉的例子）</small></em></p>
+<p>{% include se-learn/k.html n="watch-1" %}<span><b>只盯一個</b>只衝快、不管穩</span><u aria-hidden="true"></u>{% include se-learn/k.html n="site-bug" %}<em>問題只是被推到正式環境</em></p>
 </div>
-<p class="sd-dg__note">官方建議挑幾個彼此會互相拉扯的指標一起看。</p>
+<p class="sd-dg__note">該怎麼用：跟自己團隊的過去比，挑幾個彼此會互相拉扯的指標一起看。</p>
 </figure>
 
 第一種：拿來比團隊。DORA 指南寫得很直接，目標是讓自己的團隊隨時間進步，不是跟其他團隊或組織競爭。它另外提醒，性質差很多的系統不要硬比：手機 App 和大型主機系統的數字放在一起，容易誤導。
 
 第二種：拿來評個人。這一條不是 DORA 指南的原話，是我的建議：數字一旦跟考績綁在一起，大家會去衝數字，而不是改善工作。
 
-第三種：設成目標。DORA 把它列為常見陷阱，還點名了 Goodhart 定律：喊出「年底前每個應用程式都要一天部署好幾次」，只會讓人想辦法做漂亮數字。常見例子是把一次部署拆成三次，部署頻率變好看，交付沒有變好。
+第三種：設成目標。DORA 把它列為常見陷阱，還點名了 Goodhart 定律：喊出「年底前每個應用程式都要一天部署好幾次」，只會讓人想辦法做漂亮數字。舉個例子：同一版重複部署三次，次數變多了，使用者拿到的東西一點都沒變。（把大改動切成小批、分次上線不一樣，那是 DORA 建議的做法。）
 
 第四種：只盯一個。只衝快、不管穩，問題只是被推到正式環境。官方建議挑幾個彼此會互相拉扯的指標一起看。
 

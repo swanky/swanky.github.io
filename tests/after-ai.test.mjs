@@ -295,7 +295,7 @@ test('頁面：樣式版本一致、沒有不該出現的字、標點用全形',
   assert.doesNotMatch(text, /待補|整理中|TODO|真實世界資產|SI 時代/);
   assert.deepEqual(text.replace(/= '[^']*' \| split/g, '').match(/[\u4e00-\u9fff][,;?!](?=[\u4e00-\u9fff])/g) ?? [], [], '中文之間要用全形標點');
   assert.deepEqual(text.match(/第 ?[0-9]+ ?題提過|八題的|前四題|後四題/g) ?? [], [], '一樣東西一個名字：第幾課、八個問題');
-  assert.match(page.replace(/<\/?span[^>]*>/g, ''), /<h1>超級智慧時代的軟體工程<\/h1><p class="hdb__s">程式交給 AI 之後<\/p>/, '主標題和副標題（站主 2026-12-24 指定）');
+  assert.match(page.replace(/<\/?span[^>]*>/g, ''), /<h1>超級智慧時代的軟體工程<\/h1><p class="hdb__s">AI 會寫程式以後，人要學的八件事<\/p>/, '主標題（站主 2026-12-24 指定）和副標題（12-25 核可）');
 });
 
 test('拆頁以後，互動只在有那一塊的頁面執行，資料也只給用得到的', () => {

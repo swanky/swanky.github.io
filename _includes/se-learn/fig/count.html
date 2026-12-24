@@ -1,0 +1,6 @@
+{%- comment -%} 數得出來的圖。time：一個時鐘 10 分鐘，全長 120 分鐘；people：100 個人，一列 20 個。c＝_data/se_timeline.yml 的 reality[].chart {%- endcomment -%}
+{%- assign c = include.c -%}
+{% if c.kind == 'time' %}<ol class="fg__time">{% for x in c.items %}<li class="is-{{ x.c }}"><b>{{ x.l }}</b><div role="img" aria-label="{{ x.l }}：{{ x.v }}"><i style="width:{{ x.n | times: 100 | divided_by: 120.0 }}%"></i></div><span>{{ x.v }}</span></li>{% endfor %}</ol>
+{% else %}<ol class="fg__ppl">{% for x in c.items %}<li><h4>{{ x.l }}</h4>{% assign sum = 0 %}{% for p in x.parts %}{% assign sum = sum | plus: p.n %}{% endfor %}
+  <div role="img" aria-label="{% for p in x.parts %}{{ p.t }}；{% endfor %}{{ x.rest }}">{% assign at = sum %}{% for p in x.parts reversed %}{% assign full = at | divided_by: 20 | times: 20 %}{% assign part = at | modulo: 20 | times: 5 %}<i class="is-{{ p.c }}" style="clip-path:polygon(0 0,100% 0,100% {{ full }}%,{{ part }}% {{ full }}%,{{ part }}% {{ full | plus: 20 }}%,0 {{ full | plus: 20 }}%)"></i>{% assign at = at | minus: p.n %}{% endfor %}</div>
+  <p>{% for p in x.parts %}<span class="is-{{ p.c }}">{{ p.t }}</span>{% endfor %}<span>{{ x.rest }}</span></p></li>{% endfor %}</ol>{% endif %}
