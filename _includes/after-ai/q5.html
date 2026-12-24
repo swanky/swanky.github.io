@@ -4,5 +4,6 @@
 <div class="ln" id="ln">{% for l in lanes %}{% assign z = l | split: '|' %}{% assign zi = z[1] %}{% assign sum = 0 %}{% capture li %}{% for h in cs.hands %}{% assign at = 'do' %}{% if h.back == false %}{% assign at = 'ask' %}{% elsif h.out %}{% assign at = 'tell' %}{% endif %}{% if at == z[0] %}{% assign sum = sum | plus: h.n %}<li data-h="{{ forloop.index0 }}" style="--n:{{ h.n }}"{% unless h.back %} class="hard"{% endunless %}><b>{{ h.t }}</b><span>{{ h.n }} 次</span>{% unless h.back %}<em>收不回來</em>{% endunless %}</li>{% endif %}{% endfor %}{% endcapture %}
   <div class="ln__c ln__c--{{ z[0] }}"><h4>{% include se-topic/ic.html n=zi %}{{ z[2] }}<span><b data-sum="{{ z[0] }}">{{ sum }}</b> 次</span></h4><ul data-lane="{{ z[0] }}">{{ li }}</ul></div>{% endfor %}
 </div>
-<div class="act act--3"><p class="fh2">加兩道保險，收不回來的就變成收得回來</p><div class="act__c">{% for h in cs.hands %}{% if h.safe %}<label class="ck"><input type="checkbox" data-safe="{{ forloop.index0 }}"><i class="sw" aria-hidden="true"></i><span>{{ h.t }}：{{ h.safe }}</span></label>{% endif %}{% endfor %}</div></div>
+<div class="act act--3"><p class="fh2">加兩道保險：一道收得回來，一道賠得起</p><div class="act__c">{% for h in cs.hands %}{% if h.safe %}<label class="ck"><input type="checkbox" data-safe="{{ forloop.index0 }}"><i class="sw" aria-hidden="true"></i><span>{{ h.t }}：{{ h.safe }}</span></label>{% endif %}{% endfor %}</div></div>
 <p class="src2">做錯了收得回來、又只影響到自己的，直接做。收得回來但別人也看得到的，做完說一聲。收不回來的，先問。</p>
+<p class="src2">這裡管的是寫程式的 AI。上線以後，候補簡訊由系統照第 4 題的八格自己傳，靠第 6 題的證據和第 7 題的停止鈕把關。</p>

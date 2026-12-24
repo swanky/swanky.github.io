@@ -8,9 +8,11 @@
   <pre hidden id="brA">【交給 AI 的一張紙】
 {% for r in b.rows %}{{ r.k }}：{{ r.v }}
 {% endfor %}
-【附：八格決策表】
-{% for x in cs.rules.cells %}{% assign c1 = x.c | slice: 0, 1 %}{% assign c2 = x.c | slice: 1, 1 %}{% assign c3 = x.c | slice: 2, 1 %}{% if c1 == 'y' %}超過一天{% else %}不到一天{% endif %}、{% if c2 == 'y' %}位子夠{% else %}位子不夠{% endif %}、{% if c3 == 'y' %}白天{% else %}晚上{% endif %}：{{ x.say | default: x.fix }}
-{% endfor %}{{ cs.rules.note }}</pre><pre hidden id="brE">【交給 AI 的一張紙】
+【附：有人取消、空出位子以後，怎麼通知候補】
+{% for x in cs.rules.cells %}{% assign c1 = x.c | slice: 0, 1 %}{% assign c2 = x.c | slice: 1, 1 %}{% assign c3 = x.c | slice: 2, 1 %}離活動{% if c1 == 'y' %}超過一天{% else %}不到一天{% endif %}、{% if c2 == 'y' %}位子夠{% else %}位子不夠{% endif %}、{% if c3 == 'y' %}白天{% else %}晚上{% endif %}：{{ x.say | default: x.fix }}
+{% endfor %}
+{% for x in cs.rules.read %}「{{ x.k }}」：{{ x.v }}
+{% endfor %}</pre><pre hidden id="brE">【交給 AI 的一張紙】
 {% for r in b.rows %}{{ r.k }}：
 {% endfor %}</pre>
 </div></section>

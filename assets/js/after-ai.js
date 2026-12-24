@@ -27,7 +27,7 @@ export const calc = {
     const n = { do: 0, tell: 0, ask: 0 }, at = list.map((h, i) => { const l = calc.lane(h, how, safe.has(i)); n[l] += h.n; return l; });
     return { at, n, blind: list.filter((h, i) => !h.back && !safe.has(i) && at[i] !== 'ask').length };
   },
-  /* 第 6 題：挑了哪幾樣，證明了哪幾件 */
+  /* 第 6 題：挑了哪幾樣，哪幾件事有了證據 */
   proof(m, picks) { return m.claims.filter((c) => m.items.some((x) => picks.has(x.id) && x.ok.includes(c.id))).map((c) => c.id); },
   /* 第 7 題：第幾分鐘看到、第幾分鐘停下來、寄出幾封 */
   sent(m, alarm, button) {
@@ -106,13 +106,13 @@ const start = () => {
     items.sort((a, b) => a.dataset.h - b.dataset.h).forEach((li) => {
       const i = +li.dataset.h, hard = !c.hands[i].back && !safe.has(i);
       box5.querySelector(`[data-lane="${r.at[i]}"]`).append(li); li.classList.toggle('hard', hard); li.classList.toggle('bad', hard && r.at[i] !== 'ask');
-      const em = li.querySelector('em'); if (em) em.textContent = hard ? r.at[i] === 'ask' ? '收不回來' : '收不回來，沒有人看' : '收得回來了';
+      const em = li.querySelector('em'); if (em) em.textContent = hard ? r.at[i] === 'ask' ? '收不回來' : '收不回來，沒有人看' : c.hands[i].then;
     });
     Object.keys(r.n).forEach((k) => { box5.querySelector(`[data-sum="${k}"]`).textContent = r.n[k]; });
     const left = hardAll.length - safe.size;
     put('hdS', how === 'ask' ? `一天要按 ${r.n.ask} 次同意。問太多，人就不看了。`
       : how === 'free' ? `一次都不用按。可是收不回來的 ${r.blind} 件事，沒有人看過就做了。`
-        : safe.size ? `一天只剩 ${r.n.ask} 次要問${r.n.ask === 1 ? '：傳簡訊給里民。收不回來，也沒有保險可以加' : ''}。` : `一天只問 ${r.n.ask} 次，另外 ${r.n.tell} 次做完說一聲。收不回來的事，都經過你點頭。`);
+        : safe.size ? `一天只剩 ${r.n.ask} 次要問${r.n.ask === 1 ? '：傳簡訊給里民。寄出去就收不回來，所以先寄一封給自己看，再按同意' : ''}。` : `一天只問 ${r.n.ask} 次，另外 ${r.n.tell} 次做完說一聲。收不回來的事，都經過你點頭。`);
     box5.dataset.left = left;
   };
   seg('hand', (v) => { how = v; hands(); }); safes.forEach((s) => s.addEventListener('change', hands));
@@ -124,9 +124,9 @@ const start = () => {
     evs.forEach((e) => e.closest('.ev').classList.toggle('on', e.checked));
     all('[data-cl]').forEach((li) => li.classList.toggle('on', ok.includes(li.dataset.cl)));
     const more = c.proof.max - picks.size;
-    put('pfS', full3 ? '時間只夠看三樣。先放掉一樣，再換。' : !picks.size ? '24 條測試全過，四件事一件也還沒證明。'
-      : !miss.length ? '四件事都有證據了。剩下的風險你願意擔，就可以上線。'
-        : `${ok.length ? `證明了 ${ok.length} 件，還差 ${miss.length} 件。` : '一件也還沒證明。'}${more ? `還可以挑 ${more} 樣。` : '放掉一樣，換別的試試。'}`);
+    put('pfS', full3 ? '時間只夠看三樣。先放掉一樣，再換。' : !picks.size ? '24 條測試全過，四件事一件也還沒有證據。'
+      : !miss.length ? '四件事都有證據了。再看一眼這次改了哪些檔案，確定測試沒有被動過。剩下的風險你願意擔，就可以上線。'
+        : `${ok.length ? `${ok.length} 件有證據，還差 ${miss.length} 件。` : '一件也還沒有證據。'}${more ? `還可以挑 ${more} 樣。` : '放掉一樣，換別的試試。'}`);
   };
   evs.forEach((e) => e.addEventListener('change', () => { const over = evs.filter((q) => q.checked).length > c.proof.max; if (over) e.checked = false; proof(over); }));
   $('pfB').addEventListener('click', () => { evs.forEach((e) => { e.checked = best.includes(e.dataset.ev); }); proof(); }); proof();

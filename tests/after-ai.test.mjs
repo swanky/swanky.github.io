@@ -100,7 +100,7 @@ test('第 4 題：八種組合剛好寫滿，三格在半夜發簡訊', () => {
   assert.equal(gaps.length, 5);
   assert.equal(gaps.filter((x) => x.never).length, 3);
   assert.ok(gaps.filter((x) => x.never).every((x) => x.c[2] === 'n'), '半夜發簡訊的都在晚上那幾格');
-  assert.match(inc['q4.html'], /五格裡，三格會在半夜發簡訊，一格等不到回覆活動就開始了，一格跳過排第一的人/);
+  assert.match(inc['q4.html'], /五格裡，三格會在半夜發簡訊；另外兩格，一格等不到回覆活動就開始了，一格跳過排第一的人/);
   // 談完以後：八格都有答案，而且沒有一格違反「絕對不能發生」
   const say = Object.fromEntries(cells.map((x) => [x.c, x.say ?? x.fix]));
   assert.ok(Object.values(say).every(Boolean), '八格都要有答案');
@@ -108,10 +108,13 @@ test('第 4 題：八種組合剛好寫滿，三格在半夜發簡訊', () => {
     if (k[2] === 'n') assert.match(v, /早上八點/, `${k} 在晚上，要等到早上八點`);
     if (k[0] === 'n') { assert.match(v, /打電話/, `${k} 不到一天，要打電話`); assert.doesNotMatch(v, /簡訊|24 小時/); }
     else assert.match(v, /24 小時/, `${k} 超過一天，留 24 小時`);
-    if (k[1] === 'n') assert.match(v, /問第一位/, `${k} 位子不夠，要先問排第一的人`);
+    if (k[0] === 'n') assert.match(v, /沒接到就問下一位/, `${k} 不到一天，等不了回覆`);
+    if (k[1] === 'n') assert.match(v, /問第一位，剩的位子要不要/, `${k} 位子不夠，要先問排第一的人要不要剩的`);
   }
-  assert.match(inc['q4.html'], /不到一天又碰到晚上，等到八點已經很趕，就不等兩小時，沒接到直接問下一位/);
-  for (const k of ['nyn', 'nnn']) assert.match(say[k], /沒接到就問下一位/);
+  // 「只多談了兩件事」要成立：把那兩件事套到談過的三格上，就推得出其餘五格
+  assert.match(inc['q4.html'], /五格其實只多談了兩件事：晚上空出來的，一律等到早上八點；位子不夠，先問第一位要不要剩的/);
+  assert.ok(cells.filter((x) => x.fix).every((x) => x.c[1] === 'n' || x.c[2] === 'n'));
+  assert.deepEqual(c.rules.read.map((x) => x.k), ['晚上', '離活動', '位子', '換下一位']);
   assert.deepEqual(all(inc['q4.html'], /data-fill="(\w+)" aria-pressed/g), ['none', 'ai', 'us']);
   assert.equal(cells.filter((x) => x.c[2] === 'n').length, 4);
   assert.match(c.proof.items.find((x) => x.id === 'cells').say, /八格裡有四格在晚上/);
@@ -119,23 +122,24 @@ test('第 4 題：八種組合剛好寫滿，三格在半夜發簡訊', () => {
 
 test('第 5 題：三種管法的次數，和加了保險以後', () => {
   const h = c.hands, total = h.reduce((a, x) => a + x.n, 0);
-  assert.equal(total, 110); assert.match(yml, new RegExp(`它一天要做 ${total} 個動作`));
+  assert.equal(total, 110); assert.match(yml, new RegExp(`寫程式的 AI 一天做 ${total} 個動作`));
   assert.deepEqual(calc.hands(h, 'risk').n, { do: 98, tell: 9, ask: 3 });
   assert.match(inc['q5.html'], /一天只問 3 次，另外 9 次做完說一聲/);
   assert.equal(calc.hands(h, 'risk').blind, 0);
   assert.deepEqual([calc.hands(h, 'ask').n.ask, calc.hands(h, 'free').blind], [110, 3]);
   const safe = new Set(h.map((x, i) => (x.safe ? i : -1)).filter((i) => i >= 0));
   assert.equal(safe.size, 2);
+  assert.ok(h.every((x) => !x.safe === !x.then), '加了保險的，要寫出加了以後變成怎樣');
   assert.deepEqual(calc.hands(h, 'risk', safe).n, { do: 98, tell: 11, ask: 1 });
 });
 
-test('第 6 題：最少三樣才能證明四件事，而且只有一種挑法', () => {
+test('第 6 題：四件事都要有證據，最少三樣，而且只有一種挑法', () => {
   const m = c.proof, ids = m.items.map((x) => x.id).filter((x) => x !== 'pass');
   const picks = Array.from({ length: 1 << ids.length }, (_, k) => ids.filter((_, i) => k >> i & 1)).filter((p) => p.length <= m.max);
   const full = picks.filter((p) => calc.proof(m, new Set(p)).length === m.claims.length);
   assert.deepEqual(full, [['cells', 'race', 'view']]);
   assert.match(js, /best = \['cells', 'race', 'view'\]/);
-  assert.equal(calc.proof(m, on('pass')).length, 0, '「全部通過」的畫面什麼也沒證明');
+  assert.equal(calc.proof(m, on('pass')).length, 0, '「全部通過」的畫面不算任何一件事的證據');
 });
 
 test('第 7 題：警報和停止鈕少一樣，三百封都會寄完', () => {
@@ -144,6 +148,13 @@ test('第 7 題：警報和停止鈕少一樣，三百封都會寄完', () => {
   assert.deepEqual([calc.clock(r(true, true).see), calc.clock(r(true, true).stop), calc.clock(r(true, false).stop), calc.clock(r(false, true).see), calc.clock(s.total / s.rate)], ['8:03', '8:05', '8:48', '11:10', '8:30']);
   assert.match(inc['q7.html'], /8:03 警報響，8:05 停下來。50 個人收到錯的日期，另外 250 個人不會收到/);
   assert.equal(s.total / s.rate, 30); assert.match(inc['q7.html'], /for i in \(1\.\.30\)/);
+});
+
+test('第 1 題和第 7 題：空白範本的每一行，頁面上都有填好的範例', () => {
+  const tpl = (id) => all(qs.find((q) => q.startsWith(`- id: ${id}\n`)).split('\n  tpl: |\n')[1].split('\n  more:')[0], /^ {4}([^【\s].*?)(?:（[^）]*）)?：$/gm);
+  assert.deepEqual(c.launch.map((x) => x.k), tpl('q7'));
+  assert.deepEqual(['目標', '誰', '他現在怎麼做', '希望他改成怎麼做', '我們做什麼', '誰會擋住這件事', '最可能猜錯的一步', '多久以後回來看'], tpl('q1'));
+  assert.ok(c.impact.more.every((x) => tpl('q1').includes(x.k)) && c.impact.more.length === 4);
 });
 
 test('練習：八份各對一題，放行三份、退回五份', () => {
@@ -159,9 +170,11 @@ test('交給 AI 的那張紙，和前四題的答案對得上', () => {
   const b = part('brief'), six = calc.pick(c.story, 'map').got.length;
   assert.match(b, new RegExp(`從 ${c.impact.gap} 個降到 ${c.impact.target} 個以下`));
   assert.equal(six, 6); assert.match(b, /六張卡片/);
+  for (const f of [b, JSON.stringify(c)]) assert.match(f, /三天前傳簡訊/, '要留 24 小時給候補的人，提醒就得早一點寄');
   for (const n of c.rules.never) assert.ok(b.includes(n), `那張紙漏了「${n}」`);
   assert.match(b, /八格決策表/);
   assert.match(inc['brief.html'], /for x in cs\.rules\.cells[\s\S]*x\.say \| default: x\.fix/, '複製的時候要附上談完的八格');
+  assert.match(inc['brief.html'], /for x in cs\.rules\.read/, '複製的時候要附上這張表怎麼讀');
 });
 
 test('頁面：樣式版本一致、閱讀時間照字數算、沒有不該出現的字', () => {
