@@ -1,0 +1,309 @@
+# 主題頁「軟體架構」：/education/software-engineering/architecture/，版型 _layouts/se-topic.html。共用欄位說明見 testing.yml 開頭。
+# houses、tries 是全貌圖上半部的兩棟房子：同一個報名系統的兩版程式，真的寫在 assets/js/se-topic-architecture.js。
+# tries 的 a、b＝兩邊要動的房間，g＝要約幾組人；tests/se-topic-architecture.test.mjs 會跑程式核對，改這裡之前先改那邊。
+id: architecture
+name: 軟體架構
+own: true
+h: 牆放在哪裡，｜決定下次改要動幾間
+lead: 同一個報名系統，我們真的寫了兩版，一樣隔成八間。選一件要改的事，看兩邊各要動幾間。下面五個房間，收著 36 件做好架構用得到的事，點任何一項看它怎麼開始。
+hint: 牆放得好，常改的事只動一間
+note: 上面兩棟是真的兩版程式，做的事一模一樣。每一次「動幾間」都實際換掉程式再跑測試，少改任何一間就會出事。拿同一個程式用兩種切法比較，是 <a href="https://www.win.tue.nl/~wstomv/edu/2ip30/references/criteria_for_modularization.pdf" target="_blank" rel="noopener">David Parnas 1972 年論文</a>的做法，右邊那棟用的就是他主張的切法；他比的另一種是照處理步驟切，這裡換成常見的一個功能一間。報名系統、六個改變和五個房間的分法是本站整理。哪一間歸哪一組顧，是假設的。為了看得清楚，兩版都省略了登入，也沒有處理欄位裡的逗號，每次都從還沒有人報名開始算。
+views:
+- id: map
+  t: 五個房間
+- id: lv
+  t: 三個程度
+- id: sit
+  t: 手上的事
+- id: who
+  t: 誰能開始
+- id: inc
+  t: 真實事故
+houses:
+- id: a
+  t: 照功能隔
+  d: 一個功能一間，從頭做到尾
+  rooms:
+  - {n: 報名, o: 網站組}
+  - {n: 取消, o: 網站組}
+  - {n: 查報名, o: 網站組}
+  - {n: 剩幾位, o: 網站組}
+  - {n: 前一天提醒, o: 通知組}
+  - {n: 改期通知, o: 通知組}
+  - {n: 報到名單, o: 現場組}
+  - {n: 主辦人後台, o: 現場組}
+- id: b
+  t: 照會變的事隔
+  d: 會改的決定，一間關一個
+  rooms:
+  - {n: 名單怎麼存, o: 現場組}
+  - {n: 名額怎麼算, o: 網站組}
+  - {n: 信怎麼寄, o: 通知組}
+  - {n: 誰看得到什麼, o: 現場組}
+  - {n: 報名和取消, o: 網站組}
+  - {n: 提醒和改期, o: 通知組}
+  - {n: 報名者的畫面, o: 網站組}
+  - {n: 主辦人的畫面, o: 現場組}
+tries:
+- id: mail
+  t: 換一家寄信廠商
+  a: [報名, 取消, 前一天提醒, 改期通知]
+  b: [信怎麼寄]
+  g: [2, 1]
+  say: 左邊有四間各自寄信，都認得廠商的格式，全部要換。右邊只有「信怎麼寄」認得。
+- id: store
+  t: 名單從檔案搬進資料庫
+  a: [報名, 取消, 查報名, 剩幾位, 前一天提醒, 改期通知, 報到名單, 主辦人後台]
+  b: [名單怎麼存]
+  g: [3, 1]
+  say: 左邊八間都直接讀那個檔案，一間也躲不掉。右邊只有「名單怎麼存」知道名單放在哪裡。
+- id: seat
+  t: 留 3 個名額給現場
+  a: [報名, 剩幾位, 主辦人後台]
+  b: [名額怎麼算]
+  g: [2, 1]
+  say: 左邊的「30」寫了三次。漏改一間，首頁說還有 3 個名額，按下去卻額滿。右邊只寫在一個地方。
+- id: phone
+  t: 完整電話只給主辦人看
+  a: [查報名, 報到名單]
+  b: [誰看得到什麼]
+  g: [2, 1]
+  say: 左邊要改兩間，漏掉一間，電話還是看得到。右邊的畫面都先問同一間：這個人能看什麼？
+- id: veg
+  t: 報名多問一題：吃素嗎
+  a: [報名, 報到名單, 主辦人後台]
+  b: [名單怎麼存, 報名者的畫面, 主辦人的畫面]
+  g: [2, 2]
+  say: 平手。多問一題，存的、問的、看的都要跟著變，這兩種隔法都躲不掉。
+- id: why
+  t: 取消時問原因，寄給主辦人
+  a: [取消]
+  b: [報名者的畫面, 報名和取消]
+  g: [1, 1]
+  say: 這次左邊贏。「取消」從頭到尾在同一間，改那一間就好；右邊要改畫面，也要改規則。
+- id: read
+  t: 都不改，只想看懂報名怎麼跑
+  a: [報名]
+  b: [報名者的畫面, 報名和取消, 名額怎麼算, 名單怎麼存, 信怎麼寄]
+  g: [1, 3]
+  say: 隔開的代價在這裡。左邊看一間就懂了；右邊想追到每一步怎麼做，要照順序走五間。
+map:
+- name: 圖紙
+  sub: 先想好再動手
+  items: ['r:changes', 'r:quality', 'r:doors', 'r:yagni', 'r:boring', 't:adr', 'r:pictures', 'r:skeleton']
+- name: 隔間
+  sub: 哪些東西放同一間
+  items: ['t:information-hiding', 'r:cohesion', 'r:deep', 'r:dry', 'r:wrong-abstraction', 't:bounded-context', 't:patterns']
+- name: 門
+  sub: 兩間之間怎麼來往
+  items: ['r:contract', 'r:layers', 't:di', 't:hexagonal', 'r:notify', 'r:translate']
+- name: 幾棟
+  sub: 拆不拆，誰來顧
+  items: ['r:modular', 't:microservices', 'r:conway', 'r:owners', 'r:own-data', 't:fallacies', 'r:breaker']
+- name: 整修
+  sub: 住著人，怎麼改
+  items: ['r:hotspots', 'r:debt', 'r:snapshot', 'r:seam', 't:refactoring', 'r:parallel', 't:strangler-fig', 'r:fitness']
+levels:
+- who: 聽過架構，說不出它和自己每天改的程式有什麼關係。
+  goal: 先認得 11 項，看得出一個小改動為什麼會牽動那麼多地方。
+  read:
+  - k: 零基礎課
+    t: 軟體是什麼：報名頁背後的三樣東西
+    u: learn/from-zero/what-is-software/
+  - k: 做法
+    t: 資訊隱藏與模組化
+    u: techniques/information-hiding/
+  - k: 人物
+    t: Melvin Conway
+    u: people/conway/
+  do: 挑一個最近的改動，數它動了幾個檔案，每個各寫一句「為什麼非動不可」。手上沒有專案，就用上面左邊那棟，選「留 3 個名額給現場」，打開程式看那三間。
+  out: 一個改動、動了幾個地方，和其中哪幾個本來可以不用動
+  items: ['r:changes', 'r:yagni', 'r:pictures', 't:information-hiding', 'r:cohesion', 'r:dry', 'r:contract', 'r:modular', 'r:conway', 'r:debt', 't:refactoring']
+- who: 寫得出功能，但改一個地方，常常牽動別的地方。
+  goal: 再會用 14 項，把常改的事關進一間，也敢動舊的程式。
+  read:
+  - k: 做法
+    t: 六角架構
+    u: techniques/hexagonal/
+  - k: 做法
+    t: 重構
+    u: techniques/refactoring/
+  - k: 書
+    t: A Philosophy of Software Design
+    u: books/aposd/
+  do: 從版本紀錄找出半年來最常改的檔案，看它總是和誰一起改。挑一組，把兩邊都知道的那件事收到一個地方。
+  out: 整理前後各要動幾個檔案，和一組證明結果沒有走樣的測試
+  items: ['t:adr', 'r:skeleton', 'r:deep', 'r:wrong-abstraction', 't:patterns', 'r:layers', 't:di', 't:hexagonal', 'r:translate', 'r:owners', 'r:hotspots', 'r:snapshot', 'r:seam', 'r:parallel']
+- who: 要決定拆不拆、選哪個技術，還要讓別人聽得懂為什麼。
+  goal: 最後 11 項講取捨，每一種選擇都要付出什麼。
+  read:
+  - k: 做法
+    t: 先單體，再談微服務
+    u: techniques/microservices/
+  - k: 做法
+    t: 架構決策紀錄
+    u: techniques/adr/
+  - k: 書
+    t: Team Topologies
+    u: books/team-topologies/
+  do: 寫下系統最怕的三件事，每件補上數字，拿去問負責產品的人和隔壁組，順序一樣嗎？不一樣的先談完，再畫圖。
+  out: 三句大家同意先後的話，和一頁決定紀錄
+  items: ['r:quality', 'r:doors', 'r:boring', 't:bounded-context', 'r:notify', 't:microservices', 'r:own-data', 't:fallacies', 'r:breaker', 't:strangler-fig', 'r:fitness']
+jobs:
+- group: 程式越改越難
+  list:
+  - t: 改一個地方，好幾個檔案都要跟著改
+    why: 先看它們為什麼總是一起動。是同一條規則寫了好幾次，還是大家都知道同一個細節？找到那件事，把它收進一間。
+    items: ['r:hotspots', 't:information-hiding', 'r:dry']
+    add:
+    - w: 那個細節是別家公司的格式
+      i: ['r:translate']
+    stop: 同樣的改動再來一次，只動一個地方。
+  - t: AI 交來的程式能跑，但越改越亂
+    why: 先守住門，再管裡面。每一塊對外答應什麼、誰可以用誰，先寫清楚，寫成會擋人的檢查。裡面寫得普通，之後還能整間換掉。
+    items: ['r:contract', 'r:layers', 'r:fitness']
+    add:
+    - w: 每次都要把半個專案塞給它
+      i: ['t:information-hiding', 'r:deep']
+    stop: 違反約定的改動，還沒併進大家共用的那一份程式，就先被擋下來。
+  - t: 兩段程式很像，想抽成共用的
+    why: 先問一句：以後它們會為了同一個理由改嗎？會，就合成一份。說不出來，就先讓它們各自一份。
+    items: ['r:dry', 'r:wrong-abstraction']
+    add:
+    - w: 真的是同一件事，準備要抽了
+      i: ['r:deep']
+    stop: 說得出這兩段為什麼一定要一起改，或決定了先不合。
+- group: 要做決定
+  list:
+  - t: 該不該拆成微服務
+    why: 先說出現在痛在哪裡。好幾個團隊互相等著上線，拆開有幫助；程式亂，拆開只會變成隔著網路亂。
+    items: ['r:modular', 'r:conway', 't:microservices', 'r:own-data']
+    add:
+    - w: 真的要拆，或已經拆了。先想好隔壁停掉的時候怎麼辦
+      i: ['t:fallacies', 'r:breaker']
+    stop: 寫得出拆開要解決哪一個痛。寫不出來，就先在一棟裡隔好。
+  - t: 要選一個新的技術或框架
+    why: 先看這個選擇回不回得了頭。隨時能換的，今天就決定；換一次要好幾個月的，才值得慢慢比。
+    items: ['r:doors', 'r:boring', 't:adr']
+    add:
+    - w: 沒有人用過，不知道接不接得起來
+      i: ['r:skeleton']
+    stop: 一頁紀錄寫著選了什麼、放棄了什麼、什麼情況要重選。
+  - t: 兩個方案，吵不出結果
+    why: 兩邊說的「好」多半不是同一件事。先把最怕的事寫成有數字的句子，排出先後，再拿它去量兩個方案。
+    items: ['r:quality', 'r:doors', 't:adr']
+    stop: 大家同意哪一件事最重要，也寫下了這次讓掉什麼。
+  - t: 怕以後要改，想先留彈性
+    why: 把「以後可能」列出來，逐一問有沒有發生過、有沒有人已經在談。有的才值得先隔開，沒有的先不做，寫下什麼情況再做。
+    items: ['r:changes', 'r:yagni']
+    add:
+    - w: 有一件雖然沒發生過，但真的發生就回不了頭
+      i: ['r:doors']
+    stop: 一張「現在不做」的清單，每一件都寫了什麼情況再拿出來。
+  - t: 要接別人的系統，怕以後被綁住
+    why: 對方的格式只讓一間知道。先寫好我們自己要什麼，再由那一間去翻譯。
+    items: ['r:contract', 'r:translate', 't:hexagonal']
+    add:
+    - w: 對方有時候很慢，或整個停掉
+      i: ['r:breaker']
+    stop: 換掉對方的時候，只要改一間。
+- group: 接手舊的
+  list:
+  - t: 沒有人敢動的舊系統，現在非改不可
+    why: 先不要整理，也不要急著改。先找到能下刀的地方，把會真的寄信、扣款的那一段換成假的，再用測試記下它現在怎麼做，然後一次改一點。
+    items: ['r:seam', 'r:snapshot', 't:refactoring']
+    add:
+    - w: 會動到大家都在用的格式
+      i: ['r:parallel']
+    stop: 這次要改的那一小塊有測試了，其他的先不碰。
+  - t: 想整個砍掉重寫
+    why: 重寫的期間，舊的還要有人顧，需求也不會停。先算出痛在哪幾塊，多半不是全部。
+    items: ['r:hotspots', 'r:debt', 't:strangler-fig']
+    stop: 第一塊走新的，也真的切回舊的試過一次、資料沒有少。確認沒問題，舊的那一塊也拆掉了。
+  - t: 誰都能改，出事卻沒有人負責
+    why: 先替每一塊找到一個名字，再談規矩。找不到人的那幾塊，就是現在最危險的地方。
+    items: ['r:owners', 'r:conway']
+    add:
+    - w: 有負責人了，還是常常被繞過去
+      i: ['r:fitness']
+    stop: 改到誰的地方，那個人會自動收到通知。最要緊的那幾塊，要他點頭才放行，也試過真的擋得住。
+  - t: 新人看不懂系統是怎麼長成這樣的
+    why: 他缺兩樣東西：現在長什麼樣子，和當初為什麼。各給一頁就好，太長的沒有人看，也沒有人更新。
+    items: ['r:pictures', 't:adr']
+    add:
+    - w: 看了圖，還是不知道該問誰
+      i: ['r:owners']
+    stop: 新人照著圖，說得出一次報名經過哪幾塊。
+end: 半年後回來看：同一種改動，現在要動幾個地方？沒有變少，就再看一次牆放在哪裡。
+stories_note: 這些說法是誰提出來的，牆放錯了會怎樣。按鈕上的，是可以接著看的那一項。
+stories:
+- key: person-parnas
+  'on':
+  - item: t:information-hiding
+    text: 同一個小程式，他用兩種切法比給大家看：照處理的步驟切，或照以後可能會改的決定切。結論是，從流程圖開始切幾乎總是錯的。上面右邊那棟，用的就是他的切法。
+- key: person-dijkstra
+  y: 1968
+  'on':
+  - item: r:layers
+    text: 他和同事寫作業系統，一層一層往上疊。下面那層測過了，才疊下一層。
+  src:
+  - t: Dijkstra：The Structure of the “THE”-Multiprogramming System（EWD196）
+    u: https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD196.html
+- key: person-conway
+  'on':
+  - item: r:conway
+    text: 三個小組合做一套系統，最後往往就有三大塊，接縫剛好落在小組之間。
+- key: person-cockburn
+  y: 2005
+  'on':
+  - item: t:hexagonal
+    text: 把核心規則放中間，資料庫和畫面都只是插頭。
+- key: event-y2k
+  'on':
+  - item: r:changes
+    text: 年份只存兩位數，寫進程式和檔案，也寫進系統之間交換資料的格式。到了要改的那一天，到處都是。
+- key: event-ariane
+  'on':
+  - item: r:contract
+    text: 從舊火箭搬來的程式有個前提：這個數字不會超過 32,767。理由埋在大量文件裡，沒寫在程式旁邊。
+- key: event-mco
+  'on':
+  - item: r:fitness
+    text: 規格寫明用公制，地面的軟體卻給了英制，導航照公制算下去。一路上，沒有一道檢查抓到單位不對。
+- key: event-knight
+  'on':
+  - item: r:parallel
+    text: 停用多年的舊程式沒有拆掉，開關還被拿來重用。新版漏裝了八台裡的一台，開關一打開，那一台的舊程式就醒了。
+- key: event-fb21
+  'on':
+  - item: t:fallacies
+    text: 一道指令切斷了資料中心之間的網路，連平常用來修它的工具也連不上。
+- key: event-awsoct
+  'on':
+  - item: r:breaker
+    text: 一個資料庫的地址被清空，靠它的服務跟著出事。先弄清楚：它停了，你的哪些功能還撐得住？
+- key: person-evans
+  'on':
+  - item: t:bounded-context
+    text: 業務說的「客戶」是簽約的公司，客服說的「客戶」是打電話來的人。硬要共用一個，誰都不敢改。
+- key: person-ousterhout
+  y: 2018
+  'on':
+  - item: r:deep
+    text: 好的模組，門很小，裡面很大。
+- key: person-dhh
+  y: 2016
+  'on':
+  - item: r:modular
+    text: 他主張小團隊用一個完整的程式就好，不必急著拆成很多服務。
+- key: person-cunningham
+  'on':
+  - item: r:debt
+    text: 先交出去像借錢，借了要還。
+books:
+- book-aposd
+- book-modern-se
+- book-ddd
+- book-refactoring
+- book-legacy-code
+- book-team-topologies

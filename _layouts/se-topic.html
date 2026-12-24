@@ -2,10 +2,11 @@
 layout: default
 ---
 {%- comment -%}
-軟體工程主題頁（測試、DevOps、敏捷開發）共用的版型。頁面檔只要寫 topic: <代號>。
+軟體工程主題頁共用的版型，有哪些主題看 _data/se_topics/index.yml。頁面檔只要寫 topic: <代號>。
 順序照站主訂的：先一張很大的全貌圖 → 照程度讀 → 照興趣讀 → 逐項說明。
 內容全部來自 _data/se_topics/，做法和故事直接讀 _se_library 與 _data/se_library/index.json，不另外抄一份。
-互動在 assets/js/se-topic.js；沒有 JavaScript 時，圖上每一項會連到頁尾的完整說明，其他內容全部攤開。
+共用的互動在 assets/js/se-topic.js；資料檔寫 own: true 的主題，另外載入自己的 se-topic-<代號>.css 和 .js。
+沒有 JavaScript 時，圖上每一項會連到頁尾的完整說明，其他內容全部攤開。
 {%- endcomment -%}
 {%- assign tps = site.data.se_topics.index -%}
 {%- assign t = site.data.se_topics[page.topic] -%}
@@ -15,6 +16,7 @@ layout: default
 {%- assign all = lib.events | concat: lib.people | concat: lib.techniques | concat: lib.books | concat: lib.articles | concat: lib.play -%}
 {%- assign techs = site.se_library | where: 'kind', 'tech' -%}
 {%- assign base = '/education/software-engineering/' -%}
+{%- assign ver = '20261224-2' -%}
 {%- assign hasai = false -%}{%- for v in t.views -%}{%- if v.id == 'ai' -%}{%- assign hasai = true -%}{%- endif -%}{%- endfor -%}
 {% include breadcrumbs-jsonld.html %}
 <script type="application/ld+json">
@@ -32,7 +34,8 @@ layout: default
   "author": {"@type": "Person", "name": "史旺基", "url": "{{ '/' | absolute_url }}"}
 }
 </script>
-<link rel="stylesheet" href="{{ '/assets/css/se-topic.css' | relative_url }}?v=20261224-1">
+<link rel="stylesheet" href="{{ '/assets/css/se-topic.css' | relative_url }}?v={{ ver }}">{% if t.own %}
+<link rel="stylesheet" href="{{ '/assets/css/se-topic-' | append: t.id | append: '.css' | relative_url }}?v={{ ver }}">{% endif %}
 <main id="main" class="tpc tpc--{{ t.id }}" data-topic="{{ t.id }}">
 <script>{%- comment -%} 先標記有 JavaScript；網址帶項目代號時先收起來，等互動載入再打開那一項，畫面才不會先跳到頁尾 {%- endcomment -%}
 document.documentElement.classList.add('tpjs');if(/^#[a-z]/.test(location.hash)&&!/^#(map|levels|ways|items|main|tp-|job-)/.test(location.hash)){window.tpHash=location.hash.slice(1);history.replaceState(history.state,'',location.pathname+location.search)}
@@ -40,7 +43,7 @@ document.documentElement.classList.add('tpjs');if(/^#[a-z]/.test(location.hash)&
 
 <div class="top"><div class="wide top__g">
   <nav class="crumb" aria-label="所在位置"><a href="{{ '/education/' | relative_url }}">教育訓練</a><span aria-hidden="true">›</span><a href="{{ base | relative_url }}">軟體工程學習分享</a></nav>
-  <nav class="tp" aria-label="選主題">{% for x in tps %}<a href="{{ base | append: x.id | append: '/' | relative_url }}"{% if x.id == t.id %} aria-current="page"{% endif %}>{{ x.t }}</a>{% endfor %}</nav>
+  <nav class="tp" aria-label="選主題">{% for x in tps %}<a href="{{ base | append: x.id | append: '/' | relative_url }}"{% if x.id == t.id %} aria-current="page"{% endif %}>{{ x.s | default: x.t }}</a>{% endfor %}</nav>
   <nav class="jump" aria-label="這一頁的四段"><a href="#map">先看全貌</a><a href="#levels">照程度讀</a><a href="#ways">照興趣讀</a><a href="#items">逐項查</a></nav>
 </div></div>
 
@@ -50,7 +53,7 @@ document.documentElement.classList.add('tpjs');if(/^#[a-z]/.test(location.hash)&
   <div class="vb"><div class="wide vb__g"><p class="vb__l" id="vbl">換個角度看</p><div class="segw"><div class="seg" role="group" aria-labelledby="vbl">{% for v in t.views %}<button type="button" data-view="{{ v.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ v.t }}</button>{% endfor %}</div></div><div class="lg" id="lg" role="group" aria-label="只看其中一類"><span>{{ t.hint }}</span></div></div></div>
   <div id="mapbox" class="mapbox--{{ t.id }}">
 {% include se-topic/glance.html %}
-{%- case t.id -%}{%- when 'testing' -%}{% include se-topic/map-testing.html %}{%- when 'devops' -%}{% include se-topic/map-devops.html %}{%- when 'agile' -%}{% include se-topic/map-agile.html %}{%- endcase %}
+{%- assign mapf = 'se-topic/map-' | append: t.id | append: '.html' -%}{% include {{ mapf }} %}
   </div>
   {%- assign root = '/' | relative_url | prepend: 'href="' %}
   <p class="src wide">{{ t.note | replace: 'href="/', root }}</p>
@@ -77,10 +80,10 @@ document.documentElement.classList.add('tpjs');if(/^#[a-z]/.test(location.hash)&
   <div class="way" data-panel="story"><h3 class="way__h">{{ ui.ways.story }}</h3>
     <p class="sec__l">{{ t.stories_note }}</p>
     <ol class="sto">{% for st in t.stories %}{% assign r = all | where: 'key', st.key | first %}
-      <li><img src="{{ r.img.s | relative_url }}" alt="{{ r.img.alt | escape }}" width="{{ r.img.sw }}" height="{{ r.img.sh }}" loading="lazy" decoding="async"{% if r.img.pos %} style="object-position:{{ r.img.pos }}"{% endif %}><div><h4><small>{{ r.y }}</small><a href="{{ r.u | relative_url }}">{{ r.t | escape }}</a></h4>{% if st.on %}{% for o in st.on %}<p>{{ o.text | escape }}</p>{% endfor %}{% for o in st.on %}{% include se-topic/get.html ref=o.item %}<a class="tag" href="#{{ aid }}" data-it="{{ aid }}">{% include se-topic/ic.html n=x.icon %}{{ nm | escape }}</a>{% endfor %}{% else %}<p>{{ st.text | escape }}</p>{% endif %}</div></li>{% endfor %}
+      <li><img src="{{ r.img.s | relative_url }}" alt="{{ r.img.alt | escape }}" width="{{ r.img.sw }}" height="{{ r.img.sh }}" loading="lazy" decoding="async"{% if r.img.pos %} style="object-position:{{ r.img.pos }}"{% endif %}><div><h4><small>{{ st.y | default: r.y }}</small><a href="{{ r.u | relative_url }}">{{ r.t | escape }}</a></h4>{% if st.on %}{% for o in st.on %}<p>{{ o.text | escape }}</p>{% endfor %}{% for o in st.on %}{% include se-topic/get.html ref=o.item %}<a class="tag" href="#{{ aid }}" data-it="{{ aid }}">{% include se-topic/ic.html n=x.icon %}{{ nm | escape }}</a>{% endfor %}{% else %}<p>{{ st.text | escape }}</p>{% endif %}</div></li>{% endfor %}
     </ol></div>
 
-  <div class="way" data-panel="play"><h3 class="way__h">{{ ui.ways.play }}</h3>{% case t.id %}{% when 'testing' %}{% include se-topic/play-testing.html %}{% when 'devops' %}{% include se-topic/play-devops.html %}{% when 'agile' %}{% include se-topic/play-agile.html %}{% endcase %}</div>
+  <div class="way" data-panel="play"><h3 class="way__h">{{ ui.ways.play }}</h3>{% assign playf = 'se-topic/play-' | append: t.id | append: '.html' %}{% include {{ playf }} %}</div>
 {% if hasai %}
   <div class="way" data-panel="ai"><h3 class="way__h">{{ ui.ways.ai }}</h3>
     <div class="ais">{% for g in ui.ai %}{% assign k = forloop.index0 %}{% assign n = 0 %}{% capture li %}{% for c in site.data.se_topics.checks %}{% if c[1].ai == k %}{% assign n = n | plus: 1 %}<li><a href="#t-{{ c[0] }}" data-it="t-{{ c[0] }}">{{ c[1].t | escape }}</a></li>{% endif %}{% endfor %}{% endcapture %}<div class="ai{{ k }}"><b class="n">{{ n }}</b><h3>{{ g.t }}</h3><p>{{ g.d }}</p><ul>{{ li }}</ul></div>{% endfor %}</div>
@@ -96,7 +99,7 @@ document.documentElement.classList.add('tpjs');if(/^#[a-z]/.test(location.hash)&
   {% if t.values %}<div class="itg"><h3>四個圈的出發點</h3><div class="itg__l">{% include se-topic/item.html ref="a:manifesto" seg=4 at="四個圈的出發點" %}</div></div>{% endif %}
   {% for a in t.map %}{% assign sg = forloop.index0 %}<div class="itg"><h3>{% if t.id == 'devops' %}第 {{ forloop.index }} 站，{% endif %}{{ a.name }}</h3><div class="itg__l">
     {% if a.cols %}{% for c in a.cols %}{% for g in c %}{% assign at = a.name | append: '，' | append: g.q %}{% for i in g.items %}{% include se-topic/item.html ref=i seg=sg at=at %}{% endfor %}{% endfor %}{% endfor %}
-    {% else %}{% if a.every %}{% assign at = a.name | append: '，' | append: a.every %}{% else %}{% assign at = '第 ' | append: forloop.index | append: ' 站，' | append: a.name %}{% endif %}{% for i in a.items %}{% include se-topic/item.html ref=i seg=sg at=at %}{% endfor %}{% endif %}
+    {% else %}{% assign q = a.every | default: a.sub %}{% if t.id != 'devops' %}{% assign at = a.name | append: '，' | append: q %}{% else %}{% assign at = '第 ' | append: forloop.index | append: ' 站，' | append: a.name %}{% endif %}{% for i in a.items %}{% include se-topic/item.html ref=i seg=sg at=at %}{% endfor %}{% endif %}
   </div></div>{% endfor %}
   {% if t.roles %}<div class="itg"><h3>誰來做</h3><div class="itg__l">{% for i in t.roles %}{% include se-topic/item.html ref=i seg=4 at="三種職責" %}{% endfor %}</div></div>{% endif %}
 </div></section>
@@ -104,7 +107,7 @@ document.documentElement.classList.add('tpjs');if(/^#[a-z]/.test(location.hash)&
 {% assign nx = nil %}{% for x in tps %}{% if x.id == t.id %}{% assign ni = forloop.index | modulo: tps.size %}{% assign nx = tps[ni] %}{% endif %}{% endfor %}
 <div class="next"><a class="wide" href="{{ base | append: nx.id | append: '/' | relative_url }}"><span>下一個主題：{{ nx.t }}</span>{% include se-topic/ic.html n="arrow-right" %}</a></div>
 <div class="fin"><div class="wide">
-  <p>{% if t.id == 'agile' %}做法{% else %}42 種檢查的說明，原本寫在專欄<a href="{{ '/technical/all-code-is-slop-verification-evidence/' | relative_url }}">〈AI 交來的程式看不完，那要看什麼？〉</a>。做法{% endif %}、故事、書和圖解，都來自<a href="{{ base | relative_url }}">軟體工程學習分享</a>，每一頁有自己的出處。</p>
+  <p>{% unless t.checks %}做法{% else %}42 種檢查的說明，原本寫在專欄<a href="{{ '/technical/all-code-is-slop-verification-evidence/' | relative_url }}">〈AI 交來的程式看不完，那要看什麼？〉</a>。做法{% endunless %}、故事、書和圖解，都來自<a href="{{ base | relative_url }}">軟體工程學習分享</a>，每一頁有自己的出處。</p>
   <p>照片的作者和授權，寫在每一則故事的頁面。圖示：<a href="https://lucide.dev/license" target="_blank" rel="noopener license">Lucide，ISC 授權</a>。最後查核：{{ page.updated | date: '%Y-%m-%d' }}</p>
 </div></div>
 </main>
@@ -114,5 +117,6 @@ document.documentElement.classList.add('tpjs');if(/^#[a-z]/.test(location.hash)&
   <div class="pn__b bd" id="pnB"></div>
   <div class="pn__f"><button type="button" id="pnP">{% include se-topic/ic.html n="arrow-left" %}<span></span></button><button type="button" id="pnN"><span></span>{% include se-topic/ic.html n="arrow-right" %}</button></div>
 </dialog>
-<script type="application/json" id="tp-ui">{"levels":{{ ui.levels | jsonify }},"ai":{{ ui.ai | map: 't' | jsonify }},"org":{{ ui.org | jsonify }},"tips":{{ ui.tips | jsonify }},"hint":{{ t.hint | jsonify }},"end":{{ t.end | jsonify }}}</script>
-<script type="module" src="{{ '/assets/js/se-topic.js' | relative_url }}?v=20261224-1"></script>
+<script type="application/json" id="tp-ui">{"levels":{{ ui.levels | jsonify }},"ai":{{ ui.ai | map: 't' | jsonify }},"org":{{ ui.org | jsonify }},"who":{{ ui.who | jsonify }},"tips":{{ ui.tips | jsonify }},"hint":{{ t.hint | jsonify }},"end":{{ t.end | jsonify }}}</script>
+<script type="module" src="{{ '/assets/js/se-topic.js' | relative_url }}?v={{ ver }}"></script>{% if t.own %}
+<script type="module" src="{{ '/assets/js/se-topic-' | append: t.id | append: '.js' | relative_url }}?v={{ ver }}"></script>{% endif %}

@@ -10,12 +10,12 @@ data-f 是「複製這一項的交代」要讀的欄位。at＝它在全貌圖�
 <div class="itm__b bd">
 <p class="bd-e"><b>{% if doc %}打個比方{% else %}舉個例子{% endif %}</b>{% if doc %}{{ doc.like[0] | escape }}{% else %}{{ x.eg | escape }}{% endif %}</p>
 {%- for s in t.stories -%}{%- for o in s.on -%}{%- if o.item == ref -%}{%- assign r = all | where: 'key', s.key | first -%}
-<div class="bd-i"><img src="{{ r.img.s | relative_url }}" alt="" width="{{ r.img.sw }}" height="{{ r.img.sh }}" loading="lazy" decoding="async"{% if r.img.pos %} style="object-position:{{ r.img.pos }}"{% endif %}><div><small>{{ r.y }}</small><a href="{{ r.u | relative_url }}">{{ r.t | escape }}</a><p>{{ o.text | escape }}</p>{% if s.src %}<p class="bd-src">出處：{% for z in s.src %}<a href="{{ z.u }}"{{ ex }}>{{ z.t | escape }}</a>{% unless forloop.last %}、{% endunless %}{% endfor %}</p>{% endif %}</div></div>
+<div class="bd-i"><img src="{{ r.img.s | relative_url }}" alt="" width="{{ r.img.sw }}" height="{{ r.img.sh }}" loading="lazy" decoding="async"{% if r.img.pos %} style="object-position:{{ r.img.pos }}"{% endif %}><div><small>{{ s.y | default: r.y }}</small><a href="{{ r.u | relative_url }}">{{ r.t | escape }}</a><p>{{ o.text | escape }}</p>{% if s.src %}<p class="bd-src">出處：{% for z in s.src %}<a href="{{ z.u }}"{{ ex }}>{{ z.t | escape }}</a>{% unless forloop.last %}、{% endunless %}{% endfor %}</p>{% endif %}</div></div>
 {%- endif -%}{%- endfor -%}{%- endfor -%}
 <h3>要用的時候</h3>
 <dl>
 <div><dt>什麼時候用</dt><dd>{% if doc %}{{ doc.when[0] | escape }}{% else %}{{ x.when | escape }}{% endif %}</dd></div>
-<div><dt>從哪裡開始</dt><dd data-f="start">{{ x.start | escape }}</dd></div>
+<div><dt>從哪裡開始</dt><dd data-f="start">{{ x.start | escape }}{% if x.cmd %} <code>{{ x.cmd | escape }}</code>{% endif %}</dd></div>
 <div><dt>做完要有</dt><dd data-f="proof">{{ x.proof | escape }}</dd></div>
 {% if x.human %}<div><dt>要人把關</dt><dd data-f="human">{{ x.human | escape }}</dd></div>{% endif %}
 {% if doc.myth[0] %}<div><dt>容易誤會的地方</dt><dd>{{ doc.myth[0] | escape }}</dd></div>{% elsif x.myth %}<div><dt>容易誤會的地方</dt><dd>{{ x.myth | escape }}</dd></div>{% endif %}

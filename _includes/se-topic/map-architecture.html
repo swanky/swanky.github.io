@@ -1,0 +1,21 @@
+{%- comment -%}
+軟體架構的全貌圖。上面兩棟房子：同一個報名系統的兩種隔法，選一個改變，要動的房間變金色（互動在 assets/js/se-topic-architecture.js）；
+下面五個房間：36 項。沒有 JavaScript 時，兩棟房子停在第一個改變，每個改變的結果直接寫在按鈕下面。
+{%- endcomment -%}
+{%- assign c0 = t.tries[0] -%}
+<div class="duo"><div class="wide duo__g">
+  <div class="duo__q"><h2>同一個系統，兩種隔法</h2><p>都是八間，做的事一樣。選一件要改的事</p>
+    <ol class="duo__l">{% for c in t.tries %}<li><button type="button" data-try="{{ c.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ c.t }}</button><p>左邊 {{ c.a.size }} 間，右邊 {{ c.b.size }} 間。{{ c.say }}</p></li>{% endfor %}</ol></div>
+  {% for h in t.houses %}<section class="duo__x" data-house="{{ h.id }}" aria-label="{{ h.t }}"><header><h3>{{ h.t }}<small>{{ h.d }}</small></h3><p class="duo__n{% if h.id == 'b' %} win{% endif %}"><b>{{ c0[h.id].size }}</b><span><i data-verb>間要動</i><small data-g>要約 {{ c0.g[forloop.index0] }} 組人</small></span></p></header>
+    <ul class="pl">{% for r in h.rooms %}<li data-room="{{ r.n }}"{% if c0[h.id] contains r.n %} class="on"{% endif %}><b>{{ r.n }}</b><small>{{ r.o }}</small></li>{% endfor %}</ul></section>
+  {% endfor %}<div class="duo__s"><p class="duo__t" id="say" aria-live="polite">{{ c0.say }}</p><p class="duo__m">沒有一種隔法每次都贏。先想哪些事會變，再放牆。</p><details class="duo__d" id="diff"><summary>看真的改了哪幾行程式</summary><div></div></details></div>
+</div></div>
+<div class="rm wide">{% for a in t.map %}{% assign s = forloop.index0 %}<section class="rm__r" id="tp-s{{ s }}" data-seg="{{ s }}" aria-label="{{ a.name }}"><header><h2>{{ a.name }}</h2><p>{{ a.sub }}</p>
+{%- case s -%}
+{%- when 0 %}<svg viewBox="0 0 104 70" aria-hidden="true"><path d="M3 9h80v56H3z" fill="#fffdf9" stroke="none"/><path d="M12 18h62v38H12zM36 18v15M36 45v11"/><path d="M54 18v38" stroke-dasharray="4 5"/><g class="mv"><path d="M99 6 66 45l-3 10 9-4 33-39z" fill="#e5a300"/><path d="m66 45 6 6"/></g></svg>
+{%- when 1 %}<svg viewBox="0 0 104 70" aria-hidden="true"><path d="M4 5h40v60H4zM60 5h40v60H60z" fill="#fffdf9"/><path d="M14 18c30-4 40 30 76 34M14 34h76M16 52C44 54 58 18 88 18" stroke="#b23a22" stroke-width="1.8" class="gone"/><path d="m16 18 14 14-14 18M88 18 74 34l14 18" stroke-width="1.8" class="come"/><g fill="currentColor" stroke="none"><circle cx="16" cy="18" r="5"/><circle cx="30" cy="34" r="5"/><circle cx="16" cy="52" r="5"/><circle cx="88" cy="18" r="5"/><circle cx="74" cy="34" r="5"/><circle cx="88" cy="52" r="5"/></g></svg>
+{%- when 2 %}<svg viewBox="0 0 104 70" aria-hidden="true"><path d="M3 5h36v60H3zM65 5h36v60H65z" fill="#fffdf9"/><path d="M39 26v20M65 26v20" stroke="#fffdf9" stroke-width="5"/><path d="M12 36h72m-9-9 10 9-10 9" stroke-width="3.4"/><path d="M44 8h16v13H44z" fill="#fffdf9" stroke-width="1.8"/><path d="M47 12h10M47 16h7" stroke-width="1.6"/></svg>
+{%- when 3 %}<svg viewBox="0 0 104 70" aria-hidden="true"><path d="M3 65V25L21 9l18 16v40z" fill="#fffdf9"/><path d="M21 26v39M3 45h36"/><path d="M60 30V17l8-7 8 7v13zM84 46V33l8-7 8 7v13zM60 65V52l8-7 8 7v13z" fill="#fffdf9"/><path d="m78 25 6 8M68 32v10M78 56l8-8" stroke="#b23a22" stroke-dasharray="3 4"/><path d="M45 38h9" stroke-width="3"/></svg>
+{%- when 4 %}<svg viewBox="0 0 104 70" aria-hidden="true"><path d="M3 65V24h44v41z" fill="#fffdf9" stroke-dasharray="4 5"/><path d="M47 65V12h54v53z" fill="#e5a300"/><path d="M58 24h12v11H58zM79 24h12v11H79zM70 65V46h12v19" fill="#fffdf9"/><path d="M12 34h10v10H12zM30 34h10v10H30z"/><g class="mv" stroke="none" fill="#264b9d"><circle cx="24" cy="51" r="4"/><path d="M18 65v-3a6 6 0 0 1 12 0v3z"/></g></svg>
+{%- endcase -%}
+</header><div class="rm__i">{% for i in a.items %}{% include se-topic/it.html ref=i %}{% endfor %}</div></section>{% endfor %}</div>

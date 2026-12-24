@@ -1,5 +1,6 @@
 {%- comment -%}
 全貌圖的縮圖。t＝主題資料（呼叫前設好）；level 有給的話，只亮起那個程度的項目（單色，用在「照程度讀」）；沒給就是彩色版（入口頁）。
+前三個主題畫在這裡，之後的主題各自一檔：pic-<代號>.html，直接用這裡算好的 lit。
 {%- endcomment -%}
 {%- assign lit = nil -%}{%- if include.level -%}{%- assign lit = t.levels[include.level].items -%}{%- endif -%}
 {%- case t.id -%}
@@ -29,4 +30,5 @@
 {%- for a in t.map -%}{%- assign s = forloop.index0 -%}{%- for i in a.items -%}<rect x="{{ ix[s] }}" y="{{ forloop.index0 | times: 11 | plus: iy[s] }}" width="{{ iw[s] }}" height="7" rx="3.5" fill="{% if lit %}{% if lit contains i %}var(--hl){% else %}var(--dim){% endif %}{% else %}{{ fills[s] }}{% endif %}"/>{%- endfor -%}{%- endfor -%}
 {%- for i in t.roles -%}<rect x="{{ forloop.index0 | times: 62 | plus: 60 }}" y="128" width="52" height="7" rx="3.5" fill="{% if lit %}{% if lit contains i %}var(--hl){% else %}var(--dim){% endif %}{% else %}#e5a300{% endif %}"/>{%- endfor -%}
 </svg>
+{%- else -%}{%- assign picf = 'se-topic/pic-' | append: t.id | append: '.html' -%}{% include {{ picf }} %}
 {%- endcase -%}

@@ -1,5 +1,5 @@
-// 軟體工程主題頁（測試、DevOps、敏捷開發）：全貌圖、三個程度、手上的事、故事和專欄總表，彼此要對得起來
-// npm test 不裝套件，資料檔用規則直接抓：項目代號只有兩種樣子，'01' 或 t:／g:／a: 開頭。
+// 軟體工程主題頁（_data/se_topics/index.yml 列的每一頁）：全貌圖、三個程度、手上的事、故事和專欄總表，彼此要對得起來
+// npm test 不裝套件，資料檔用規則直接抓：項目代號只有兩種樣子，'01' 或一個字母加冒號開頭（t: 做法、g: DevOps、a: 敏捷、r: 架構）。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -11,7 +11,7 @@ const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const read = (p) => readFileSync(join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
 const DATA = '_data/se_topics/';
 const BASE = '/education/software-engineering/';
-const REF = /'(\d\d)'|(?<![\w:/])([tga]:[a-z][a-z-]*)/g;
+const REF = /'(\d\d)'|(?<![\w:/])([a-z]:[a-z][a-z-]*)/g;
 const refs = (s) => [...s.matchAll(REF)].map((m) => m[1] ?? m[2]);
 const all = (s, re) => [...s.matchAll(re)].map((m) => m[1]);
 /* 最外層的一段，例如 levels: 到下一個最外層欄位之前 */
@@ -28,7 +28,7 @@ const topics = read(`${DATA}index.yml`).split(/\n(?=- id: )/).slice(1).map((x) =
 const checks = read(`${DATA}checks.yml`);
 const checkIds = all(checks, /^'(\d\d)':/gm);
 const items = read(`${DATA}items.yml`);
-const itemIds = all(items, /^([tga]:[a-z-]+):$/gm);
+const itemIds = all(items, /^([a-z]:[a-z-]+):$/gm);
 const lib = Object.values(JSON.parse(read('_data/se_library/index.json'))).flat();
 const keys = new Set(lib.map((r) => r.key));
 const urls = new Set(lib.map((r) => r.u));
@@ -36,8 +36,8 @@ const urls = new Set(lib.map((r) => r.u));
 const parts = ['_layouts/se-topic.html', ...readdirSync(join(ROOT, '_includes/se-topic')).map((f) => `_includes/se-topic/${f}`)].flatMap((f) => all(read(f), /\sid="([\w-]+)"/g));
 const column = read('_posts/2026-11-15-all-code-is-slop-verification-evidence.md');
 
-test('有三個主題，項數和全貌圖一致，沒有重複', () => {
-  assert.deepEqual(topics.map((x) => x.id), ['testing', 'devops', 'agile']);
+test('主題照做一件事的先後排，項數和全貌圖一致，沒有重複', () => {
+  assert.deepEqual(topics.map((x) => x.id), ['agile', 'architecture', 'testing', 'devops']);
   for (const x of topics) {
     assert.equal(x.map.length, x.n, `${x.id} 的全貌圖有 ${x.map.length} 項，index.yml 寫 ${x.n}`);
     assert.equal(new Set(x.map.map(anchor)).size, x.n, `${x.id} 有兩項用到同一個網址代號`);
@@ -69,7 +69,15 @@ test('用到的項目、條目、圖示和閱讀連結都存在', () => {
 });
 
 test('欄位不取名 first、last、size：在 Liquid 裡會變成取第一個、最後一個、數量', () => {
-  for (const f of ['index', 'ui', 'checks', 'items', 'testing', 'devops', 'agile']) assert.doesNotMatch(read(`${DATA}${f}.yml`), /^[ -]*(first|last|size):/m, `${f}.yml`);
+  for (const f of readdirSync(join(ROOT, DATA))) assert.doesNotMatch(read(DATA + f), /^[ -]*(first|last|size):/m, f);
+});
+
+test('圖上每一項該有的說明都寫了；有「誰能開始」這個角度的頁，每一項都分好了', () => {
+  const body = (r) => (/^\d/.test(r) ? checks : items).split(/\n(?=\S)/).find((b) => b.startsWith(/^\d/.test(r) ? `'${r}':` : `${r}:\n`)) ?? '';
+  for (const x of topics.filter((y) => /\n- id: who\n/.test(y.yml))) for (const r of x.map) {
+    assert.match(body(r), /\n {2}who: [012](\n|$)/, `${x.id} 的 ${r} 沒有寫誰能開始`);
+    if (!/^(t:|\d)/.test(r)) for (const f of ['what', 'eg', 'when', 'start', 'proof', 'myth', 'sources']) assert.match(body(r), new RegExp(`\n {2}${f}:`), `${r} 少了 ${f}`);
+  }
 });
 
 test('每一種情況都寫了怎麼判斷、先做哪幾項、做到哪裡可以停', () => {

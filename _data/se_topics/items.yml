@@ -1,6 +1,7 @@
-# DevOps、敏捷兩個主題用到、但不在 42 種檢查裡的項目。
+# 主題頁用到、但不在 42 種檢查裡的項目。
 # t: 開頭＝做法條目（_se_library/techniques/），說明文字直接讀條目，這裡只補圖示、「從哪裡開始」「做完要有」；
-# g: 開頭＝圖解頁；a: 開頭＝敏捷的項目，說明都在這裡。org＝0 Scrum、1 極限程式設計、2 看板、3 更早或別的地方。
+# g: 開頭＝圖解頁；其他開頭的說明都在這裡：a: 敏捷、r: 架構。同一項可以放在好幾個主題頁。
+# org＝0 Scrum、1 極限程式設計、2 看板、3 更早或別的地方；who＝誰能開始，0 自己、1 要和別組談好、2 要主管一起決定（分法是本站建議）。
 # 網址錨點＝去掉前兩個字：t:ci → #ci、a:backlog → #backlog。
 t:version-control:
   icon: git-branch
@@ -20,6 +21,7 @@ t:ci:
   org: 1
 t:supply-chain:
   icon: package-search
+  who: 0
   start: 列出用了哪些套件、哪一版，套件裡面又帶進來的也算。鎖定版本，再讓工具定期掃描。
   proof: 一份查得到套件和版本的清單
   more: ['t:supply-chain']
@@ -67,6 +69,7 @@ t:refactoring:
   proof: 一次只有整理的修改，和前後一樣的測試結果
   more: ['t:refactoring']
   org: 1
+  who: 0
 t:example-mapping:
   icon: message-circle-question
   start: 拿一張需求，找管產品的人、寫程式的人和測試的人坐下來，各說一個例子。答不出來的，另外記一張。
@@ -395,3 +398,461 @@ a:dev:
   sources:
   - t: Scrum Guide 2020
     u: https://scrumguides.org/scrum-guide.html
+
+# ── 軟體架構 ──
+t:adr:
+  icon: notebook-pen
+  who: 1
+  start: 挑最近一個以後改起來會痛的決定，寫一頁：當時的情況、選了什麼、放棄什麼、會有什麼後果。
+  proof: 一頁放在專案裡的紀錄，半年後才來的人也看得懂
+  more: ['t:adr']
+t:information-hiding:
+  icon: vault
+  who: 0
+  start: 挑一件會變的事，例如寄信廠商，搜尋有幾個檔案知道它的細節，再把知道的減到一個。
+  proof: 那件事再改一次，只動一個地方
+  more: ['t:information-hiding', 'p:parnas']
+t:bounded-context:
+  icon: split
+  who: 1
+  start: 找三組人，各問一次「客戶是什麼」。答案不同的地方，多半就是該分開的地方。
+  proof: 一份詞彙表，寫著同一個詞在哪一塊是什麼意思
+  more: ['t:bounded-context', 'p:evans']
+t:patterns:
+  icon: puzzle
+  who: 0
+  start: 同樣的麻煩第二次出現時，先翻一下模式的目錄，看有沒有人已經替它取過名字。
+  proof: 程式裡和討論時，用的是同一個名字
+  more: ['t:patterns', 'b:design-patterns']
+t:di:
+  icon: plug
+  who: 0
+  start: 找一段一測就會真的寄信或扣款的程式，把那個工具改成從外面交進來。
+  proof: 測試時換得成假的，正式環境用真的
+  more: ['t:di']
+t:hexagonal:
+  icon: hexagon
+  who: 1
+  start: 挑一條規則問自己：不開資料庫、不開畫面，測得了它嗎？測不了，就先把規則搬出來。
+  proof: 一條不連資料庫也測得完的規則
+  more: ['t:hexagonal', 'p:cockburn']
+t:microservices:
+  icon: boxes
+  who: 2
+  what: 單體是整套做成一個程式、一起上線。先這樣做，等到不同團隊真的需要各自上線，再拆開。
+  start: 數一下過去三個月，有幾次是因為要等別的團隊才不能上線。沒有幾次，也沒有哪一塊流量特別大、或資料特別敏感要單獨隔開，就先不拆。
+  proof: 一個拆開的理由，和拆開以後半夜由誰起來處理
+  more: ['t:microservices']
+t:fallacies:
+  icon: wifi-off
+  who: 0
+  start: 挑一次對外的呼叫，問三件事：它慢了、斷了、做完卻沒有回話，程式各會怎麼做？
+  proof: 三種情況各試過一次的結果
+  more: ['t:fallacies']
+t:strangler-fig:
+  icon: tree-deciduous
+  who: 2
+  start: 挑一個有人在用、又最容易單獨拿出來的功能。先在舊系統前面放一道門，再把這一個導到新的。
+  proof: 一個功能走新的，也真的切回舊的試過一次、資料沒有少；確認沒問題以後，舊的那一塊拆掉了
+  more: ['t:strangler-fig']
+r:changes:
+  t: 列出會變的事
+  en: Likely changes
+  icon: shuffle
+  who: 0
+  what: 動手隔間以前，先寫下哪些決定以後可能會改。
+  eg: 報名系統先列五件：找誰寄信、名單存哪裡、名額怎麼算、電話給誰看、要問哪些問題。
+  when: 要開一個新系統，或要大改一塊舊的之前。
+  start: 翻最近半年的需求和修改紀錄，挑出改過兩次以上的事，再補上大家已經聽到風聲的。全新的系統，就翻現在用表格、電話做的時候改過什麼。
+  proof: 一張清單，每件寫著可能怎麼變、為什麼會變
+  myth: 可能會變的事列不完。先留最可能的三到五件，其他的等真的發生再說。
+  sources:
+  - t: Parnas：On the Criteria To Be Used in Decomposing Systems into Modules（1972）
+    u: https://www.win.tue.nl/~wstomv/edu/2ip30/references/criteria_for_modularization.pdf
+  more: ['p:parnas']
+r:quality:
+  t: 先說最怕什麼
+  en: Quality attribute scenario
+  icon: shield-alert
+  who: 2
+  what: 把「要穩、要快、要好改」，寫成一句一句驗得出來的情況。
+  eg: 不寫「要承受很多人」，寫「開放報名的第一分鐘湧進一千人，每個人三秒內看得到結果」。
+  when: 幾個方案各有優點，大家說的「好」卻不是同一件事的時候。
+  start: 請每個人寫一件最不想看到的事，補上三樣：發生什麼、系統要怎樣、怎樣才算過關，例如幾秒內、幾分鐘內恢復、幾天改得完。再一起挑出最怕的三件。
+  proof: 三句驗得出來的話，排好先後
+  human: 先一起排先後。排不出來的，由負責產品的人決定。
+  myth: 「又快、又穩、又便宜、又好改」等於沒有選。排出先後，遇到衝突才知道讓哪一個。
+  sources:
+  - t: SEI：Reasoning About Software Quality Attributes
+    u: https://www.sei.cmu.edu/library/reasoning-about-software-quality-attributes/
+  - t: SEI：Quality Attribute Workshop
+    u: https://www.sei.cmu.edu/library/quality-attribute-workshop-collection/
+r:doors:
+  t: 單向門、雙向門
+  en: One-way and two-way doors
+  icon: door-open
+  who: 0
+  what: 先分清楚這個決定回不回得了頭。回得了頭的快點做，回不了的慢慢想。
+  eg: 報名按鈕放左邊還是右邊，隨時改得回來，今天就決定。名單要放哪一家的雲端，程式也許只改一間，搬資料、改權限、安排停機卻要好幾個月，先找人一起想。
+  when: 一個決定開了三次會還沒有結論，或一件大事五分鐘就拍板的時候。
+  start: 問一句：三個月後發現選錯，要花多少時間和錢才回得來？
+  proof: 手上每個決定，旁邊都標了回不回得了頭
+  myth: 大部分的決定是雙向門。Amazon 2015 年的股東信提醒，公司變大以後，容易拿慢慢想的那一套對付每件事，結果就是慢。
+  sources:
+  - t: Amazon：2015 年致股東信
+    u: https://www.sec.gov/Archives/edgar/data/1018724/000119312516530910/d168744dex991.htm
+r:yagni:
+  t: 現在用不到，先不蓋
+  en: YAGNI（You Aren’t Gonna Need It）
+  zh: YAGNI
+  icon: hand
+  who: 0
+  what: 以後才用得到的功能，現在先不做。等真的要用了再加。
+  eg: 有人說以後可能要收費，想先把付款的欄位做好。現在的活動都免費，就等第一場收費活動定下來再加。
+  when: 聽到「反正以後一定會用到」的時候。
+  start: 問兩件事：晚一點再加，會貴多少？現在先加，以後每次改都要多顧它，划得來嗎？
+  proof: 一張「現在不做」的清單，寫著什麼情況再拿出來
+  myth: 半年後確定要用的功能、為以後先留的彈性，也都算「現在用不到」。它不是叫你別整理程式：程式好改，晚一點再加才便宜。
+  sources:
+  - t: Martin Fowler：Yagni（2015）
+    u: https://martinfowler.com/bliki/Yagni.html
+r:boring:
+  t: 選無聊的技術
+  en: Choose boring technology
+  icon: turtle
+  who: 2
+  what: 大部分用大家都熟、也知道它會怎麼壞的工具。新鮮的，手上同時只養兩三樣。
+  eg: 名單存在團隊用了五年的資料庫。這次唯一的新東西，是手機上的電子票券。
+  when: 有人想趁新專案，把語言、資料庫和平台一次全部換掉的時候。
+  start: 列出公司正在養、還沒養熟的東西，加上這次想用的。超過三樣，就先拿掉最不需要的。三樣是原作者抓的大概數字。
+  proof: 一張表，寫著哪幾樣是新的、為什麼值得、出事找誰
+  myth: 無聊不等於老舊。重點在它壞掉的樣子，大家都見過了。
+  sources:
+  - t: Dan McKinley：Choose Boring Technology（2015）
+    u: https://mcfunley.com/choose-boring-technology
+r:pictures:
+  t: 畫給人看得懂的圖
+  en: C4 model
+  icon: pencil-ruler
+  who: 0
+  what: 像地圖分遠近。第一張畫整個系統和誰在用，第二張再放大，看裡面有哪幾大塊。
+  eg: 第一張：里民、主辦人、報名系統、寄信廠商，誰連到誰。第二張：報名系統裡面有網站、資料庫和每天定時跑的提醒。
+  when: 每個新人來都要從頭講一次，或兩個人爭了半天，心裡想的是不同一張圖的時候。
+  start: 拿一張紙，中間畫你的系統，外面畫用它的人和它靠的系統，每條線寫上「做什麼」。
+  proof: 兩張圖，沒參與的人看完，說得出一次報名經過哪裡
+  myth: 不用四層都畫。C4 的作者寫明，對大多數團隊，前兩張就夠了。
+  sources:
+  - t: C4 model：Diagrams
+    u: https://c4model.com/diagrams
+r:skeleton:
+  t: 先走通一條路
+  en: Walking skeleton
+  icon: footprints
+  who: 1
+  what: 先做一條最小、但從頭走到尾的路，把主要的幾塊都接起來，再慢慢長肉。
+  eg: 第一週只做到：填一個名字，存進去，寄出一封信，真的放上網站。還不會額滿、不能取消，但每一塊都接通了。
+  when: 幾個人各做一塊，要等到最後才接起來的時候。
+  start: 挑一件最簡單的事，讓它經過畫面、規則、資料和外部服務，放到真的環境跑一次。
+  proof: 一條在真的環境走得通的路，和接起來才發現的問題
+  myth: 它不是用完就丟的試作。這條路會留著，後面的功能都長在上面。
+  sources:
+  - t: Alistair Cockburn 的定義（C2 Wiki 收錄）
+    u: https://wiki.c2.com/?WalkingSkeleton
+r:cohesion:
+  t: 會一起改的，放一起
+  en: Cohesion and coupling
+  icon: combine
+  who: 0
+  what: 為了同一個理由改的東西放同一間，不相干的分開。這一間改了，別間不用動。
+  eg: 「不到 30 人才收」和「還剩幾個名額」都在算名額，放同一間。信要寫什麼是另一回事，放別間。
+  when: 每一次要決定一段程式該放在哪裡的時候。
+  start: 拿最近一次改動，看動了哪幾個檔案，一個一個問：它非跟著改不可嗎？
+  proof: 同樣的改動，下一次動到的地方變少
+  myth: 完全不相連做不到，也不用追求。兩間總要來往，要管的是哪些地方連得沒有必要。
+  sources:
+  - t: Martin Fowler：Reducing Coupling（2001，PDF）
+    u: https://martinfowler.com/ieeeSoftware/coupling.pdf
+  - t: IEEE 計算機學會：Larry L. Constantine
+    u: https://history.computer.org/pioneers/constantine.html
+r:deep:
+  t: 門小，房間深
+  en: Deep module
+  icon: door-closed
+  who: 0
+  what: 一塊程式替你做很多事，你要知道的卻很少，這種最划算。
+  eg: 上面右邊的「信怎麼寄」，現在只有一行。以後重試、格式都收進來，門還是那一個：寄給誰、標題、內容。
+  when: 寫了一個共用的東西，別人卻要先讀完裡面才會用的時候。
+  start: 列出用它的人一定要知道的事，一件一件問：能不能讓它自己決定？
+  proof: 一份比裡面短很多的使用說明
+  myth: 拆得越小不一定越好。每一塊都只做一點點，又各有各的用法，讀的人反而要記更多。
+  sources:
+  - t: John Ousterhout 與 Robert Martin 的討論
+    u: https://github.com/johnousterhout/aposd-vs-clean-code
+  more: ['b:aposd', 'p:ousterhout']
+r:dry:
+  t: 同一條規則只寫一次
+  en: DRY（Don’t Repeat Yourself）
+  zh: DRY
+  icon: copy-minus
+  who: 0
+  what: 一條規則，在系統裡只有一個地方說了算。要改，就改那裡。
+  eg: 上面左邊那棟，「30」寫了三次。留 3 個名額給現場時漏改一間，首頁說還有 3 個名額，按下去卻額滿。
+  when: 同一個數字、算法或格式，在兩個以上的地方各寫了一份的時候。
+  start: 挑一條常改的規則，搜尋它出現在幾個地方。留下一個，其他的都改成去問它。
+  proof: 改一個地方，全部一起變
+  myth: 長得一樣，不等於同一條規則。「年齡要大於 0」和「數量要大於 0」現在寫法一樣，以後會各自改，不用硬合。
+  sources:
+  - t: The Pragmatic Programmer：DRY 那一節（PDF）
+    u: https://media.pragprog.com/titles/tpp20/dry.pdf
+  more: ['b:pragmatic-programmer']
+r:wrong-abstraction:
+  t: 寧可先重複
+  en: The wrong abstraction
+  icon: copy
+  who: 0
+  what: 還看不出兩段程式是不是同一件事，就先各寫一份。抽錯了，比重複更難收拾。
+  eg: 報名和候補的畫面很像，抽成一個共用的。三個月後，裡面多了七個「如果是候補就……」，兩邊都不敢動。
+  when: 想把兩段很像的程式合成一段，或一段共用的程式，開關越加越多的時候。
+  start: 已經抽錯的，先把共用的那段抄回每個用它的地方，各自刪掉用不到的部分，再看剩下哪些真的一樣。
+  proof: 少掉的開關，和少掉的「如果」
+  myth: 這不是叫你一直複製貼上。等看得出共同的是什麼，再抽也不遲。
+  sources:
+  - t: Sandi Metz：The Wrong Abstraction（2016）
+    u: https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction
+r:contract:
+  t: 把約定寫清楚
+  en: Design by Contract
+  icon: handshake
+  who: 1
+  what: 兩間之間先講好：你要先給我什麼，我保證還你什麼。
+  eg: 「報名」的約定：一定要有姓名和信箱。成功就存起來、寄一封信；額滿就什麼都不做，回一句「額滿了」。
+  when: 兩個人各寫一邊，或一段程式要搬去別的地方用的時候。
+  start: 挑一個大家都在用的功能，寫三行：要先給什麼、做完保證什麼、做不到時會怎樣。
+  proof: 一份約定，和照著它寫的測試
+  myth: 只寫欄位名稱還不夠。單位、範圍、什麼時候不能用，常常才是出事的地方。
+  sources:
+  - t: Bertrand Meyer：Applying “Design by Contract”（1992，PDF）
+    u: https://se.inf.ethz.ch/~meyer/publications/computer/contract.pdf
+r:layers:
+  t: 只往一個方向依賴
+  en: Layers, no cycles
+  icon: layers
+  who: 1
+  what: 分出上下層。上面可以用下面的，下面不知道上面的存在，誰也不繞圈。
+  eg: 報名的畫面會去問「名額還有幾個」。算名額的那一間不知道有畫面，之後多做一個手機 App，也不用改它。
+  when: 改了畫面，算名額的規則卻跟著壞掉；或兩塊互相呼叫，誰都沒辦法單獨測的時候。
+  start: 把幾大塊畫出來，誰用到誰就畫一個箭頭。先剪從下面繞回上面的那一條；同一層裡兩塊互相用的，可以晚一點。
+  proof: 一張圖，沒有一條線從下面指回上面
+  myth: 「下面」不一定是資料庫。六角架構這一派把規則放在最裡面，資料庫和畫面都在外圈，由它們來配合規則。層數也不是越多越好，每一層都只把話往下傳，讀的人只是多走幾步。
+  sources:
+  - t: Dijkstra：The Structure of the “THE”-Multiprogramming System（EWD196）
+    u: https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD196.html
+  - t: Robert C. Martin：The Clean Architecture（2012）
+    u: https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
+r:notify:
+  t: 廣播就好
+  en: Event notification
+  icon: megaphone
+  who: 1
+  what: 事情發生了就喊一聲，誰要接著做事，自己來聽。
+  eg: 喊一聲「有人取消了」，候補那一間遞補下一位，通知那一間寄信。取消那一間，不用知道後面有誰。
+  when: 一件事發生後要跟著做的越來越多，每加一件都得回頭改源頭的時候。
+  start: 挑一個改過很多次的源頭，先把後面跟著的其中一件，改成「聽到才做」。
+  proof: 再加一件後續的事，源頭一行都沒改
+  myth: 代價是光看程式，看不出全部的流程，常常要看跑起來的紀錄才知道。同一聲也可能聽到兩次，聽的人要認得出這一筆已經處理過了。
+  sources:
+  - t: Martin Fowler：What do you mean by “Event-Driven”?（2017）
+    u: https://martinfowler.com/articles/201701-event-driven.html
+r:translate:
+  t: 翻譯層
+  en: Anti-corruption layer
+  icon: languages
+  who: 1
+  what: 在自己和別人的系統之間放一間，專門把對方的格式換成自己的說法。
+  eg: 寄信廠商把收件地址叫 recipient，我們叫「信箱」。只有翻譯的那一間，兩種說法都懂。
+  when: 要接舊系統、別家公司或別組的服務，兩邊的詞和格式又對不起來的時候。
+  start: 找出對方的欄位名稱散落在哪幾個檔案，先集中到一間。
+  proof: 對方改格式的時候，只動這一間
+  myth: 它也要有人顧，每次來往也會慢一點點。兩邊的說法本來就差不多，就不用多這一層。
+  sources:
+  - t: Microsoft：Anti-corruption Layer pattern
+    u: https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer
+  more: ['b:ddd']
+r:modular:
+  t: 一棟裡先隔好
+  en: Modular monolith
+  icon: building
+  who: 1
+  what: 還是同一個程式、一次上線，但裡面分成幾大塊，塊與塊之間只走講好的門。
+  eg: 報名、通知、現場報到分成三塊，放在同一個專案。現場組要改報到，不會碰到報名的程式。
+  when: 程式大到看不完，又還不想多養好幾個服務的時候。
+  start: 照「誰在改、為什麼改」分出三到五塊，每塊一個資料夾，寫下哪些東西可以給外面用。
+  proof: 一份清單，寫著每塊對外開放什麼，其他的都不能直接拿
+  myth: 只分資料夾不夠，日子久了又會纏在一起。要有工具，在併進大家共用的那一份程式之前擋下來。
+  sources:
+  - t: Shopify：Deconstructing the Monolith（2019）
+    u: https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity
+  - t: Shopify：Under Deconstruction（2020）
+    u: https://shopify.engineering/shopify-monolith
+r:conway:
+  t: 康威定律
+  en: Conway’s law
+  icon: network
+  who: 2
+  what: 系統會長得像做它的那群人。誰跟誰講得上話，程式就接在那裡。
+  eg: 網站組和通知組只靠一個窗口聯絡，做出來的系統，兩邊之間也只有一個交換檔案的地方。
+  when: 要拆系統、要拆團隊，或兩塊程式老是接不起來的時候。
+  start: 把系統的幾大塊和負責的人畫在同一張紙上。接不好的地方，看那兩群人多久講一次話。
+  proof: 一張圖，每一塊都寫著誰負責、要找誰談
+  myth: 不是在怪團隊。五個人的小組也適用，只是溝通順，系統也跟著順。
+  sources:
+  - t: Melvin Conway：How Do Committees Invent?（1968）
+    u: https://www.melconway.com/Home/Committees_Paper.html
+  more: ['p:conway', 'b:team-topologies']
+r:owners:
+  t: 每一間都有人負責
+  en: Code ownership
+  icon: id-card
+  who: 2
+  what: 每一塊都寫得出負責的人或小組。別人可以直接改，負責的人盯著每一次改動；要大改，先找他談。
+  eg: 「算名額」歸網站組。現場組想留 3 個名額，可以自己改；網站組會自動收到通知，看得到改了什麼。
+  when: 一塊程式誰都改過，出事卻沒有人說得出它為什麼長這樣的時候。
+  start: 列出最近三個月改過的資料夾，每個寫上一個名字。寫不出來的，先從那裡開始。
+  proof: 一份放在專案裡的負責人清單，有人改到，就自動請他來看
+  myth: 不是別人都不准碰。Martin Fowler 分成三種：只有負責人能改、別人能改但負責人要盯著、誰都能改。本站建議先從第二種開始。
+  sources:
+  - t: Martin Fowler：Code Ownership（2006）
+    u: https://martinfowler.com/bliki/CodeOwnership.html
+  - t: GitHub：About code owners
+    u: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+r:own-data:
+  t: 資料各管各的
+  en: Database per service
+  icon: database
+  who: 1
+  what: 一塊程式的資料只有它自己碰。別人要，就來問，不能直接翻它的資料庫。
+  eg: 報到那一塊想知道誰報名了，就去問「名單」，不自己連進資料庫讀。名單換了存法，報到不用改。
+  when: 改一個欄位，好幾個程式一起壞掉的時候。
+  start: 挑一張最常用的資料表，查有幾個程式直接讀它、幾個直接寫它。先把寫的收成一個，再收讀的。
+  proof: 每張表，只有一塊程式直接讀寫，其他的都來問它
+  myth: 代價不小。要一次查兩邊的資料會變麻煩，兩邊要一起成功也會變難。還在同一棟裡，先做到「不直接翻」就好，不必真的分成好幾個資料庫。
+  sources:
+  - t: Chris Richardson：Database per service
+    u: https://microservices.io/patterns/data/database-per-service.html
+  more: ['t:saga']
+r:breaker:
+  t: 逾時和斷路器
+  en: Timeouts and circuit breakers
+  icon: zap-off
+  who: 1
+  what: 對方太久沒回，就不等了；一直失敗，就先別再打過去，改走備案，過一陣子放一次過去試，通了再恢復。
+  eg: 寄信廠商停了。報名照收，信先記下來、晚點再寄，不讓每個人都卡在「處理中」。
+  when: 你的系統要等別人的系統回話的時候。
+  start: 列出每一次對外的呼叫，各寫兩件事：等幾秒就放棄，放棄以後給使用者看什麼。
+  proof: 一張表，和真的把對方關掉、試過一次的結果
+  myth: 沒等到回覆，不代表對方沒做。先確定同一件事送兩次也只算一次，才可以重試；重試要越隔越久，也要有次數上限，不然會把快撐不住的那一邊壓垮。
+  sources:
+  - t: Martin Fowler：Circuit Breaker（2014）
+    u: https://martinfowler.com/bliki/CircuitBreaker.html
+  - t: AWS：Timeouts, retries, and backoff with jitter
+    u: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+  more: ['b:release-it', 't:idempotency']
+r:hotspots:
+  t: 找出一直在改的地方
+  en: Hotspots, change coupling
+  icon: flame
+  who: 0
+  what: 從版本紀錄看哪些檔案最常改、哪些總是一起改。要蓋牆，先從那裡找。
+  eg: 過去半年，「額滿」的規則改了九次，每次都動到同樣三個檔案。
+  when: 整個系統看起來都該整理，不知道從哪裡下手的時候。
+  start: 在專案最上層的資料夾打開終端機（Windows 用 Git Bash），執行第一行，列出半年來改最多次的 20 個檔案。跳過說明文件、套件清單和自動產生的檔案，把最上面的程式檔放進第二行，看它最常和誰一起改（第一名會是它自己）。
+  cmd: |-
+    git -c core.quotepath=false log --since="6 months ago" --name-only --format= | sort | uniq -c | sort -rn | head -20
+    git -c core.quotepath=false log --since="6 months ago" --full-diff --name-only --format= -- "檔名" | sort | uniq -c | sort -rn | head
+  proof: 一張常改的檔案清單，和兩三組總是一起改的檔案
+  myth: 總是一起改，不一定就要蓋牆，先問它們是不是為了同一件事。三年沒有人碰的地方，再醜也幾乎不花時間，可以先放著。
+  sources:
+  - t: CodeScene：Change Coupling
+    u: https://docs.enterprise.codescene.io/latest/guides/technical/change-coupling.html
+  - t: Adam Tornhill：Code Maat
+    u: https://github.com/adamtornhill/code-maat
+r:debt:
+  t: 技術債
+  en: Technical debt
+  icon: hand-coins
+  who: 1
+  what: 先求交出去、之後再整理，就像借錢。利息是以後每次改這裡，都要多花的時間。
+  eg: 為了趕上週五開放報名，先當成一個人只報一場。開放以後發現很多人一次報三場，下一週就照新的理解，把報名那一塊改寫過。
+  when: 想停下來整理，卻說不出為什麼現在要花這個時間的時候。
+  start: 挑一個每次改都很痛的地方，估三個數字：整理要幾天、每次多花多久、一個月改幾次。
+  proof: 一張清單，寫著欠了什麼、利息多少、什麼時候還
+  myth: 它不是「寫得爛」的客氣說法。Ward Cunningham 說的是：先照現在懂的寫好，學到更多以後，很快用重寫把它還掉。
+  sources:
+  - t: Ward Cunningham：The WyCash Portfolio Management System（1992）
+    u: https://c2.com/doc/oopsla92.html
+  - t: Martin Fowler：Technical Debt Quadrant（2009）
+    u: https://martinfowler.com/bliki/TechnicalDebtQuadrant.html
+  more: ['p:cunningham']
+r:snapshot:
+  t: 先拍照存證
+  en: Characterization test
+  icon: camera
+  who: 0
+  what: 改舊程式以前，先用測試記下它「現在怎麼做」。先不管對不對，只確定改完沒有走樣。
+  eg: 舊程式把取消過的人也算進人數。先照這樣寫成測試，整理完結果還是一樣；要不要改這條規則，另外問。
+  when: 要動一段沒有人說得清楚、也沒有測試的程式的時候。
+  start: 挑一個功能，例如「取消報名」。先確定跑它不會真的寄信、扣款或改到正式資料；會的話，先做「找接縫」。再餵它五種真的出現過的情況，個資換成假的，把結果原封不動存成測試的答案。
+  proof: 一組測試，改之前會過，整理之後也會過
+  human: 看到奇怪的結果，先問人再改。可能已經有人靠它在做事。
+  myth: 答案不是從規格書抄來的，是從現在的程式跑出來的。發現像是錯的，先記下來，不要順手改掉。
+  sources:
+  - t: Michael Feathers：Characterization Testing（2016）
+    u: https://michaelfeathers.silvrback.com/characterization-testing
+  more: ['b:legacy-code']
+r:seam:
+  t: 找接縫
+  en: Seam
+  icon: scissors
+  who: 0
+  what: 找一個地方，不用改它本身，也能換掉它做的事。舊程式從那裡下刀。
+  eg: 舊程式自己寄信。改成由外面把「寄信」交進去，測試時交一個假的，正式環境交真的。
+  when: 舊程式一跑，就真的寄信、扣款、寫進資料庫，沒辦法測的時候。
+  start: 圈出那段程式碰到外面的地方，例如寄信、時間、資料庫。先挑一個，改成由呼叫它的人交進來。
+  proof: 一段舊程式，在你的電腦上跑得完，一封信都沒有真的寄出去
+  myth: 第一刀不求漂亮，先讓它能測。這一刀還沒有測試保護，所以只改把東西交進來的那幾行，別的先不動。
+  sources:
+  - t: Michael Feathers：Seams（書摘）
+    u: https://www.informit.com/articles/article.aspx?p=359417&seqNum=2
+  - t: Martin Fowler：Legacy Seam（2024）
+    u: https://martinfowler.com/bliki/LegacySeam.html
+  more: ['b:legacy-code', 't:di']
+r:parallel:
+  t: 先加新的，再拆舊的
+  en: Parallel change
+  icon: arrow-right-left
+  who: 1
+  what: 要改大家都在用的東西，分三步。先把新的加上去，再一個一個搬過去，沒有人用了，才拆舊的。
+  eg: 「電話」要改叫「手機」。先兩個欄位都寫，也把舊資料補過去，再讓三個程式改讀新的，最後才拿掉舊的。
+  when: 要改幾個程式講好的格式，用它的人又沒辦法同一天一起改的時候。
+  start: 列出誰還在用舊的。新的加上去以後，替還在讀舊欄位的地方加一個計數，歸零了才停寫、再拆掉。
+  proof: 舊的已經沒有人用，也真的拆掉了
+  myth: 容易漏掉的是最後一步。只加不拆，可能比改之前更糟，以後每次都要顧兩份。
+  sources:
+  - t: Danilo Sato：Parallel Change（2014）
+    u: https://martinfowler.com/bliki/ParallelChange.html
+r:fitness:
+  t: 讓機器守規矩
+  en: Architectural fitness function
+  icon: shield-check
+  who: 1
+  what: 把想守住的要求寫成自動檢查，例如「不可以這樣接」「首頁三秒內要打開」。每次改動都跑，違反就擋下來。
+  eg: 加一條檢查：除了「信怎麼寄」，誰都不能提到寄信廠商的網址。有人圖方便直接寄，檢查就會失敗，改動也就進不來。
+  when: 規矩寫在文件裡沒有人記得，或 AI 寫得比人看得快的時候。
+  start: 挑一條最常被違反的規矩，寫成會失敗的測試。現在已經違反的先列成例外，只准變少。
+  proof: 一條真的會擋人的檢查，和一張越來越短的例外清單
+  myth: 一次加二十條，大家會想辦法繞過去。先從一條開始。
+  sources:
+  - t: Thoughtworks 技術雷達：Architectural fitness function
+    u: https://www.thoughtworks.com/radar/techniques/architectural-fitness-function
+  - t: ArchUnit（Java 用）
+    u: https://www.archunit.org/

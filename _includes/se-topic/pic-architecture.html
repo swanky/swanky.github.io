@@ -1,0 +1,7 @@
+{%- comment -%} 軟體架構的縮圖：五個房間的平面圖，見 pic.html {%- endcomment -%}
+<svg class="pic" viewBox="0 0 316 138" aria-hidden="true">
+{%- assign fc = '#264b9d,#fdf0c9,#f9dc88,#cfddf9,#eeb427' | split: ',' -%}{%- assign bc = '#cfddf9,#8a5d00,#8a5d00,#264b9d,#1c1a17' | split: ',' -%}
+{%- if lit -%}<path d="M2.5 2.5h311v124h-311zM65 2v124M127 2v124M189 2v124M251 2v124" fill="none" stroke="var(--ln)" stroke-width="4"/>
+{%- else -%}<path d="M0 0h316v131H0z" fill="#e5a300"/>{%- for c in fc -%}<path d="M{{ forloop.index0 | times: 62 | plus: 5 }} 5h58v121h-58z" fill="{{ c }}"/>{%- endfor -%}{%- endif -%}
+{%- for a in t.map -%}{%- assign s = forloop.index0 -%}{%- assign x0 = s | times: 62 | plus: 11 -%}{%- for i in a.items -%}<rect x="{{ x0 }}" y="{{ forloop.index0 | times: 13 | plus: 14 }}" width="46" height="7" rx="3.5" fill="{% if lit %}{% if lit contains i %}var(--hl){% else %}var(--dim){% endif %}{% else %}{{ bc[s] }}{% endif %}"/>{%- endfor -%}{%- endfor -%}
+</svg>

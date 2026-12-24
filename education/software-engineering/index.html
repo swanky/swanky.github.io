@@ -23,7 +23,7 @@ breadcrumbs:
 {% assign entry = site.data.se_entry %}{% assign lib = site.data.se_library.index %}
 {% assign all = lib.events | concat: lib.people | concat: lib.techniques | concat: lib.books | concat: lib.articles | concat: lib.play %}
 {% assign base = '/education/software-engineering/' %}
-<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261224-1">
+<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261224-2">
 <link rel="stylesheet" href="{{ '/assets/css/se-play.css' | relative_url }}?v=20261223-1">
 {% assign ax = tl.axis %}
 {% assign allnodes = tl.acts[0].nodes | concat: tl.acts[1].nodes %}
@@ -37,7 +37,7 @@ breadcrumbs:
 
       <nav class="tl-topics" aria-labelledby="tl-topics-h">
         <h2 id="tl-topics-h">想專心學一個主題？<span class="kt">先看它的全貌圖</span></h2>
-        <ul>{% for x in site.data.se_topics.index %}{% assign t = site.data.se_topics[x.id] %}
+        <ul style="--n:{% case site.data.se_topics.index.size %}{% when 5 %}5{% when 6 %}3{% else %}4{% endcase %}">{% for x in site.data.se_topics.index %}{% assign t = site.data.se_topics[x.id] %}
           <li><a href="{{ base | append: x.id | append: '/' | relative_url }}" onclick="if(window.gtag){gtag('event','se_topic_click',{topic:'{{ x.id }}',cta_position:'hero'});}">{% include se-topic/pic.html %}<b>{{ x.t }}</b><i>{{ x.n }} {{ x.unit }}</i><span>{{ x.one }}</span></a></li>{% endfor %}
         </ul>
       </nav>

@@ -1,5 +1,5 @@
-/* 軟體工程主題頁（測試、DevOps、敏捷開發）的互動，版型 _layouts/se-topic.html。
-   文字都在 HTML 裡，這裡只做：換角度上色、側邊說明、複製交代、三題練習、記住勾選。
+/* 軟體工程主題頁共用的互動，版型 _layouts/se-topic.html。各主題自己的大圖和練習，寫在 se-topic-<代號>.js。
+   文字都在 HTML 裡，這裡只做：換角度上色、側邊說明、複製交代、前三個主題的練習、記住勾選。
    calc 是純計算，tests/se-topics.test.mjs 會核對畫面上寫出來的數字；改規則前先跑測試。 */
 
 /* ── 計算 ── */
@@ -66,24 +66,28 @@ const start = () => {
   const small = matchMedia('(max-width: 960px)');
 
   /* 換個角度看 */
-  const AIC = ['#1c7a55', '#264b9d', '#b23a22'], AII = ['bot', 'mouse-pointer-click', 'user-round'], LVC = [['#1c1a17', '#ffcf4d'], ['#264b9d', '#fff'], ['#fff', '#1c1a17']];
+  const AIC = ['#1c7a55', '#264b9d', '#b23a22'], AII = ['bot', 'mouse-pointer-click', 'user-round'], WHI = ['user-round', 'users', 'briefcase'], LVC = [['#1c1a17', '#ffcf4d'], ['#264b9d', '#fff'], ['#fff', '#1c1a17']];
   let view = 'map', filt = '';
-  const key = (b) => view === 'map' ? '1' : view === 'inc' ? (b.dataset.inc ? '1' : '') : b.dataset[view];
-  const hue = (k) => view === 'lv' ? LVC[k] : view === 'ai' ? [AIC[k], '#fff'] : view === 'inc' && k ? ['#b23a22', '#fff'] : null;
-  const label = (b) => ({ lv: () => ui.levels[b.dataset.lv], ai: () => ui.ai[b.dataset.ai], role: () => b.dataset.role, org: () => ui.org[b.dataset.org], inc: () => b.dataset.inc }[view] || (() => ''))();
+  /* 手上的事：直接讀交代單。數字＝先後，＋＝遇到再加 */
+  const jobs = all('.slip').map((s) => ({ ids: s.dataset.ids.split(','), add: all('[data-add]', s).flatMap((l) => l.dataset.add.split(',')) }));
+  const step = (id) => { const j = jobs[filt - 1], k = j.ids.indexOf(id); return k >= 0 ? String(k + 1) : j.add.includes(id) ? '＋' : ''; };
+  const key = (b) => view === 'map' ? '1' : view === 'inc' ? (b.dataset.inc ? '1' : '') : view === 'sit' ? step(b.dataset.it) : b.dataset[view];
+  const hue = (k) => view === 'lv' ? LVC[k] : view === 'ai' || view === 'who' ? [AIC[k], '#fff'] : view === 'inc' && k ? ['#b23a22', '#fff'] : view === 'sit' && k ? (k === '＋' ? ['#fff', '#1c1a17'] : ['#1c1a17', '#ffcf4d']) : null;
+  const label = (b) => ({ lv: () => ui.levels[b.dataset.lv], ai: () => ui.ai[b.dataset.ai], role: () => b.dataset.role, org: () => ui.org[b.dataset.org], who: () => ui.who[b.dataset.who], inc: () => b.dataset.inc }[view] || (() => ''))();
   const paint = () => {
-    const dim = (k) => view === 'inc' ? !k : !!filt && k !== filt;
+    const dim = (k) => view === 'inc' || view === 'sit' ? !k : !!filt && k !== filt;
     dots.forEach((e) => { const k = key(byId.get(e.dataset.c)), c = hue(k); e.classList.toggle('off', dim(k)); e.style.background = c ? c[0] : ''; });
     cells.forEach((b) => {
       const k = key(b), c = hue(k), o = orig.get(b), s = b.querySelector('small'), text = label(b);
       b.classList.toggle('off', dim(k)); b.classList.toggle('hc', !!c);
       if (c) { b.style.setProperty('--hc', c[0]); b.style.setProperty('--ht', c[1]); }
-      b.firstElementChild.innerHTML = view === 'lv' ? +k + 1 : view === 'ai' ? ic(AII[k]) : o.ic;
+      b.firstElementChild.innerHTML = view === 'lv' ? +k + 1 : view === 'ai' ? ic(AII[k]) : view === 'who' ? ic(WHI[k]) : view === 'sit' && k ? k : o.ic;
       s.textContent = text || o.s; if (text) s.removeAttribute('lang'); else s.lang = o.lang;
     });
   };
   const count = (f) => cells.filter(f).length;
   const chip = (k, text, n, icon = '', css = '') => `<button type="button" data-filt="${esc(k)}" aria-pressed="${filt === String(k)}"${css ? ` style="${css}"` : ''}>${icon}${esc(text)}<b>${n}</b></button>`;
+  const pickJob = () => `<select data-sit aria-label="你手上是哪一種事">${all('.job__l > *').reduce((h, e) => h + (e.dataset.job ? `<option value="${e.dataset.job}"${e.dataset.job === filt ? ' selected' : ''}>${esc(e.textContent)}</option>` : `${h ? '</optgroup>' : ''}<optgroup label="${esc(e.textContent)}">`), '')}</optgroup></select><button type="button" data-slipto="${filt}">看整張交代單</button>`;
   const legend = () => {
     const by = (d) => (l, k) => count((b) => b.dataset[d] === String(k));
     const draw = {
@@ -91,6 +95,8 @@ const start = () => {
       lv: () => ui.levels.map((l, k) => chip(k, l, by('lv')(l, k), `<i>${k + 1}</i>`, `--hc:${LVC[k][0]};--ht:${LVC[k][1]}`)).join(''),
       ai: () => ui.ai.map((l, k) => chip(k, l, by('ai')(l, k), `<i>${ic(AII[k])}</i>`, `--hc:${AIC[k]}`)).join(''),
       org: () => ui.org.map((l, k) => chip(k, l, by('org')(l, k))).join(''),
+      who: () => ui.who.map((l, k) => chip(k, l, by('who')(l, k), `<i>${ic(WHI[k])}</i>`, `--hc:${AIC[k]}`)).join(''),
+      sit: pickJob,
       role: () => Object.entries(cells.reduce((o, b) => (o[b.dataset.role] = (o[b.dataset.role] || 0) + 1, o), {})).sort((a, b) => b[1] - a[1]).map(([l, n]) => chip(l, l.slice(0, 2), n)).join(''),
       inc: () => '',
     };
@@ -223,8 +229,9 @@ const start = () => {
       if (cur === d.it && b.closest('#mapbox')) pn.close(); else show(d.it, b);
     } else if (d.to) fill(d.to), history.replaceState(history.state, '', `#${cur}`);
     else if ('x' in d) pn.close();
-    else if (d.view) { look(d.view); ga('se_topic_view', { view: d.view }); }
+    else if (d.view) { look(d.view, d.view === 'sit' ? '1' : ''); ga('se_topic_view', { view: d.view }); }
     else if (d.filt !== undefined) again(`[data-filt="${CSS.escape(d.filt)}"]`, () => look(view, filt === d.filt ? '' : d.filt));
+    else if (d.slipto) { document.querySelector('[data-way="sit"]').click(); document.querySelector(`[data-job="${d.slipto}"]`).click(); $(`job-${d.slipto}`).scrollIntoView(); }
     else if (d.level) { e.preventDefault(); look('lv', d.level); $('map').scrollIntoView(); ga('se_topic_view', { view: `level_${d.level}` }); }
     else if (d.way) { all('[data-way]').forEach((x) => x.setAttribute('aria-pressed', x === b)); all('.way').forEach((x) => x.classList.toggle('on', x.dataset.panel === d.way)); ga('se_topic_way', { way: d.way }); }
     else if (d.job) {
@@ -246,7 +253,10 @@ const start = () => {
       copy(text).then((ok) => { s.textContent = ok ? '已複製' : '不能直接複製，請選取下面的文字'; if (!ok && !b.nextElementSibling.matches('pre')) b.insertAdjacentHTML('afterend', `<pre tabindex="0">${esc(text)}</pre>`); });
     }
   });
+  document.addEventListener('change', (e) => { if ('sit' in e.target.dataset) { again('[data-sit]', () => look('sit', e.target.value)); ga('se_topic_view', { view: `sit_${filt}` }); } });
   all('.itms [data-copy]').forEach((b) => { b.hidden = false; });
+  /* 主題多，手機上切換列要橫著捲：把目前這一個捲到看得見的地方 */
+  const now = document.querySelector('.tp [aria-current]'); now.parentElement.scrollLeft = now.offsetLeft - (now.parentElement.clientWidth - now.offsetWidth) / 2;
 
   /* 「做完要有」的勾選只存在這台裝置 */
   let have = {};

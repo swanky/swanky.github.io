@@ -1,0 +1,43 @@
+/* 主題頁「軟體架構」：藍圖上的兩棟房子、五個房間、牆的練習。共用樣式在 se-topic.css */
+.tpc--architecture [data-seg="0"], .tpc--architecture[data-seg="0"] { --c: #264b9d; --ct: #fff; }
+.tpc--architecture [data-seg="1"], .tpc--architecture[data-seg="1"] { --c: #fdf0c9; --ct: #1c1a17; }
+.tpc--architecture [data-seg="2"], .tpc--architecture[data-seg="2"] { --c: #f9dc88; --ct: #1c1a17; }
+.tpc--architecture [data-seg="3"], .tpc--architecture[data-seg="3"] { --c: #cfddf9; --ct: #14234d; }
+.tpc--architecture [data-seg="4"], .tpc--architecture[data-seg="4"] { --c: #eeb427; --ct: #1c1a17; }
+
+/* ── 兩棟房子 ── */
+.tpc--architecture .duo { --bp: #8fb0f5; background: linear-gradient(rgba(143, 176, 245, .1) 1px, transparent 1px) 0 0 / 26px 26px, linear-gradient(90deg, rgba(143, 176, 245, .1) 1px, transparent 1px) 0 0 / 26px 26px, var(--navy); }
+/* 平面圖：四間、走廊、四間；門開在走廊那一邊 */
+.pl { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(76px, 1fr) minmax(76px, 1fr); gap: 34px 0; border: 5px solid var(--bp); background: rgba(38, 75, 157, .38); }
+.pl li { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 6px 6px 8px 10px; transition: background .25s, color .25s; }
+.pl li:not(:nth-child(4n)) { border-right: 3px solid var(--bp); } .pl li:nth-child(-n + 4) { border-bottom: 3px solid var(--bp); } .pl li:nth-child(n + 5) { border-top: 3px solid var(--bp); }
+.pl li::before { content: ""; position: absolute; left: 12px; width: 22px; height: 3px; background: #1a2f5c; } .pl li::after { content: ""; position: absolute; left: 12px; width: 22px; height: 22px; border: 1.6px solid var(--bp); }
+.pl li:nth-child(-n + 4)::before { bottom: -3px; } .pl li:nth-child(-n + 4)::after { top: calc(100% + 3px); border-top: 0; border-radius: 0 0 22px 0; }
+.pl li:nth-child(n + 5)::before { left: auto; right: 14px; top: -3px; } .pl li:nth-child(n + 5)::after { left: auto; right: 14px; bottom: calc(100% + 3px); border-bottom: 0; border-radius: 0 22px 0 0; }
+.pl b { font: 600 1.08rem/1.3 var(--font-display); } .pl small { margin-top: 2px; font-size: .86rem; line-height: 1.3; color: #bccdf2; }
+.pl .on { background: var(--gold); color: var(--ink); } .pl .on small { color: #3d2b00; } .pl .on::before { background: var(--gold); }
+.pl b[data-k]::before { content: attr(data-k); position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--ink); color: var(--gold); font: 700 .86rem/1 var(--font-sans); }
+
+/* ── 五個房間 ── */
+.rm { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 22px; margin-bottom: 40px; border: 8px solid var(--ink); background: var(--ink); gap: 8px; }
+.rm__r { position: relative; padding: 14px 10px 12px 12px; background: var(--c); color: var(--ct); }
+.rm__r[data-seg="0"] .it { --tile: rgba(255, 255, 255, .16); --tc: #fff; --sub: rgba(255, 255, 255, .84); } .rm__r[data-seg="0"] .it:hover { background: rgba(255, 255, 255, .16); } .rm__r[data-seg="0"] .it.hc > i { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .6); }
+.rm__r header { display: grid; grid-template-columns: minmax(0, 1fr) 104px; align-items: center; min-height: 78px; margin-bottom: 8px; padding-left: 5px; }
+.rm__r h2 { align-self: end; font-size: 1.9rem; line-height: 1.1; } .rm__r header p { align-self: start; margin-top: 4px; font-size: .94rem; line-height: 1.4; }
+.rm__r header svg { grid-column: 2; grid-row: 1 / 3; width: 104px; height: 70px; fill: none; stroke: #1c1a17; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; color: #1c1a17; }
+/* 每一間的門：開在下面的外牆，門往外開 */
+.rm__r::before { content: ""; position: absolute; left: 24px; bottom: -8px; width: 34px; height: 8px; background: var(--paper); }
+.rm__r::after { content: ""; position: absolute; left: 24px; bottom: -44px; width: 34px; height: 34px; border: solid var(--ink); border-width: 0 1.6px 1.6px 0; border-radius: 0 0 34px 0; border-left: 4px solid var(--ink); }
+.rm__r .come, .rm__r .gone { transition: opacity .4s; }
+@media (hover: hover) { .rm__r .mv { transition: transform .5s cubic-bezier(.2, .8, .2, 1); } .rm__r:hover .mv { transform: translate(-6px, -4px); } }
+
+/* ── 練習：牆先蓋在哪裡 ── */
+.yrs { display: flex; margin-top: 16px; border: 2px solid var(--blue); border-radius: 10px; overflow: hidden; } .yrs button { flex: 1; min-height: 46px; border: 0; background: #fff; font-weight: 700; } .yrs button + button { border-left: 1px solid var(--edge); } .yrs button:hover { background: var(--edge); } .yrs [aria-pressed="true"], .yrs [aria-pressed="true"]:hover { background: var(--blue); color: #fff; }
+
+@media (max-width: 1239px) {
+  .rm { grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); } .rm__r { scroll-margin-top: 66px; padding: 16px 14px 18px; } .rm__i { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 0 8px; }
+  .rm__r:nth-child(-n + 4)::after, .rm__r:nth-child(-n + 4)::before { display: none; }
+}
+@media (max-width: 759px) {
+  .pl { grid-template-rows: repeat(2, minmax(70px, auto)); } .pl li { padding-left: 7px; } .pl b { font-size: 1rem; }
+}
