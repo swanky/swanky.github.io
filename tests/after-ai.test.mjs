@@ -31,11 +31,14 @@ test('八題各有完整的內容，前四題在交給 AI 之前、後四題在�
   assert.deepEqual(qs.map((q) => q.match(/\n {2}side: (\S+)/)[1]), ['a', 'a', 'a', 'a', 'b', 'b', 'b', 'b']);
   const icons = new Set(all(read('assets/img/se-topic/icons.svg'), /<symbol id="([^"]+)"/g));
   for (const q of qs) {
-    const id = q.match(/id: (\S+)/)[1];
-    for (const k of ['s', 'd', 'how', 'icon', 'h', 'a', 'fig', 'ai', 'me', 'real', 'old', 'tpl', 'more']) assert.match(q, new RegExp(`\\n {2}${k}:`), `${id} 少了 ${k}`);
+    const id = q.match(/id: (\S+)/)[1], { slug } = les.lessons.find((x) => x.id === id);
+    for (const k of ['t', 'en', 'alt', 'w', 's', 'd', 'how', 'icon', 'h', 'a', 'fig', 'ai', 'me', 'real', 'old', 'tpl', 'more']) assert.match(q, new RegExp(`\\n {2}${k}:`), `${id} 少了 ${k}`);
     assert.ok(icons.has(q.match(/icon: (\S+)/)[1]), `${id} 的圖示不存在`);
     assert.ok(inc[`${id}.html`], `${id} 沒有互動圖`);
-    assert.match(inc['pic.html'], new RegExp(`when '${id}'`), `${id} 沒有插圖`);
+    /* 站主 2026-12-24：「整區新加入的圖示我覺得看不出有我個人品牌的風格，其他區都有我的CloneX 17152與史旺姬」 */
+    for (const f of [`fig-${slug}.webp`, `fig-${slug}-s.webp`, `og-${slug}.jpg`]) assert.ok(existsSync(join(ROOT, 'assets/img/after-ai', f)), `${id} 少了 ${f}，做法在 tools/se-covers/README.md`);
+    const fig = readFileSync(join(ROOT, `assets/img/after-ai/fig-${slug}.webp`)); assert.equal(+q.match(/\n {2}w: (\d+)/)[1], 1 + fig.readUIntLE(24, 3), `${id} 的 w 和 fig-${slug}.webp 的寬不一樣`);
+    const alt = q.match(/\n {2}alt: (.+)/)[1]; assert.ok(alt.includes('史旺基的化身') && alt.includes('史旺姬'), `${id} 的首圖要兩個人都在，說明也要寫到`);
   }
   for (const [f, s] of [...Object.entries(inc), ...Object.entries(th), ['index.html', page], ['si-lesson.html', layout]]) for (const n of all(s, /ic\.html n="([a-z0-9-]+)"/g)) assert.ok(icons.has(n), `${f} 用了不存在的圖示 ${n}`);
   for (const n of ['door-open', 'megaphone', 'hand']) assert.ok(icons.has(n) && inc['q5.html'].includes(n));
@@ -46,6 +49,7 @@ test('每一課先教道理：三個都有定義、為什麼、換成 AI、不�
   assert.deepEqual(les.lessons.map((x) => x.id), qs.map((q) => q.match(/id: (\S+)/)[1]));
   for (const x of les.lessons) {
     assert.equal(x.cs.length, 3, `${x.id} 要剛好三個道理`); assert.equal(x.can.length, 3); assert.match(x.link, /①.+②.+③/, `${x.id} 要說三個道理各管什麼`);
+    assert.ok(x.back.q && x.back.a.length === 3 && x.back.a.every((a) => han(a) >= 15), `${x.id} 走完案子，要回頭連到三個道理`);
     x.cs.forEach((c, i) => {
       const at = `${x.id} 的第 ${i + 1} 個道理`;
       for (const k of ['t', 's', 'en', 'def', 'ai', 'limit', 'one']) assert.ok(c[k]?.trim(), `${at}少了 ${k}`);
@@ -60,8 +64,8 @@ test('每一課先教道理：三個都有定義、為什麼、換成 AI、不�
   assert.equal(Object.keys(th).length, 27, '_includes/after-ai/th/ 是 24 張加總覽的 3 張，沒有用到的要刪');
 });
 
-test('順序固定：題目、道理、做法、案子、小測驗、帶走，道理排在例子前面', () => {
-  const at = ['class="can"', 'id="ideas"', 'c.def', 'c.why', 'c.limit', 'id="method"', 'id="case"', 'include {{ figf }}', 'id="quiz"', 'id="take"'].map((x) => [x, layout.indexOf(x)]);
+test('順序固定：題目、道理、做法、案子、回頭看道理、小測驗、帶走，道理排在例子前面', () => {
+  const at = ['class="can"', 'id="ideas"', 'c.def', 'c.why', 'c.limit', 'id="method"', 'id="case"', 'include {{ figf }}', 'L.back.a', 'id="quiz"', 'id="take"'].map((x) => [x, layout.indexOf(x)]);
   for (const [x, i] of at) assert.ok(i > 0, `版型裡找不到 ${x}`);
   assert.deepEqual(at.map((x) => x[0]), [...at].sort((a, b) => a[1] - b[1]).map((x) => x[0]));
   const home = ['id="map"', 'class="sup"', 'id="why"', 'id="lessons"', 'after-ai/try.html'].map((x) => page.indexOf(x));
@@ -84,21 +88,27 @@ test('道理裡寫出來的數字，重算一次都一樣', () => {
   const c_ = Object.fromEntries(les.lessons.map((x) => [x.id, x])), text = (id, i) => JSON.stringify(c_[id].cs[i]);
   const p1 = JSON.stringify(les.pr.rows[0]), code = c.days.find((d) => d.side === 'code').d, sum = calc.days(c.days).sum;
   assert.ok(p1.includes(`要 ${sum} 天，寫程式只占 ${code} 天`) && p1.includes(`${calc.days(c.days, 10).sum} 天；完全不花時間，也還要 ${calc.days(c.days, 0).sum} 天`));
+  const rest = sum - code; assert.deepEqual([rest / sum * 100, Math.round(rest / calc.days(c.days, 10).sum * 100)], [85, 98]); assert.ok(p1.includes('從八成五變成九成八')); assert.match(th['p1.html'], new RegExp(`${sum} 天的事，還要 ${rest} 天`));
   assert.equal(calc.speedup(code / sum), 1.18); assert.match(th['p1.html'], new RegExp(`value="${code / sum * 100}"`)); assert.match(th['p1.html'], />1\.18<\/em>/);
-  assert.ok(text('q1', 1).includes('0.7 × 0.7 ＝ 0.49')); assert.equal(Math.round(0.7 * 0.7 * 100), 49);
+  assert.ok(text('q1', 1).includes('0.7 × 0.7 ＝ 0.49')); assert.equal(Math.round(0.7 * 0.7 * 100), 49); assert.ok(c_.q1.quiz[1].w.includes('0.8 × 0.8 ＝ 0.64') && c_.q1.quiz[1].o[c_.q1.quiz[1].a].startsWith('六成四')); assert.equal(Math.round(0.8 * 0.8 * 100), 64); assert.equal(Math.round((1 - 0.2 * 0.2) * 100), 96, '錯的選項「九成六」是至少猜對一個');
   assert.deepEqual(['g', 'f', 'r'].map((k) => all(th['q1b.html'], /kinds = '([^']+)'/g)[0].split(',').filter((x) => x === k).length), [3, 3, 3]);
   const lane = (k) => all(th['q2a.html'], new RegExp(`assign ${k} = '([^']+)'`, 'g'))[0].split(',');
   assert.deepEqual([lane('paper').length, lane('real').length], [3, 8]); assert.deepEqual(lane('real').filter((x) => !x.startsWith('+')), lane('paper'), '實際八步裡，有三步和紙上一樣'); assert.match(th['q2a.html'], /<small>3 步<\/small>[\s\S]*<small>8 步<\/small>/);
   const know = all(th['q2b.html'], /ks = '([^']+)'/g)[0].split(',').map((k) => k.split('|')[1]); assert.deepEqual([know.length, know.filter((k) => k === '系統').length], [12, 3]); assert.match(th['q2b.html'], /AI 讀得到的：3 塊[\s\S]*只在人的腦袋裡：9 塊/);
-  assert.ok(text('q2', 2).includes('手上 12 件、每週做完 3 件，平均一件要 4 週')); assert.equal(calc.wait(12, 3), 4); assert.match(th['q2c.html'], />12 ÷ 3 ＝ 4</);
-  assert.ok(c_.q2.quiz[2].w.includes('24 ÷ 3 ＝ 8')); assert.equal(calc.wait(24, 3), 8); assert.equal(c_.q2.quiz[2].o[c_.q2.quiz[2].a], '8 週');
+  assert.ok(text('q2', 2).includes('手上 12 件、每週做完 3 件，平均一件要 4 週')); assert.equal(calc.wait(12, 3), 4); assert.ok(5 / 3 < 2, '一週五天做完 3 件，每件動手不到兩天'); assert.match(th['q2c.html'], />12 ÷ 3 ＝ 4<[\s\S]*平均一件要 4 週才做完/);
+  assert.ok(c_.q2.quiz[2].w.includes('6 ÷ 3 ＝ 2')); assert.equal(calc.wait(6, 3), 2); assert.match(c_.q2.quiz[2].o[c_.q2.quiz[2].a], /降到 6 件/);
   assert.ok(text('q4', 1).includes(`2 × 2 × 2 ＝ ${calc.combos(3)} 種，五個 ${calc.combos(5)} 種，十個 ${calc.combos(10).toLocaleString('en-US')} 種`) && text('q4', 1).includes(`3 × 2 × 5 ＝ ${3 * 2 * 5} 種`));
   assert.equal(c_.q4.quiz[1].o[c_.q4.quiz[1].a], `${calc.combos(5)} 種`); assert.match(th['q4b.html'], new RegExp(`>${calc.combos(3)}</b>種情況`));
   assert.ok(text('q5', 2).includes('一百次裡有 93 次')); assert.match(th['q5c.html'], /if i > 93/); assert.equal(all(th['q5b.html'], /lv = '([^']+)'/g)[0].split(',').length, 9);
   const p = (n) => 1 - 0.05 ** (1 / n); assert.ok(Math.abs(p(100) - 0.03) < 0.001 && Math.abs(p(3000) - 0.001) < 0.00001); assert.ok(text('q6', 1).includes('試 100 次沒事，上限還有大約 3%；想壓到千分之一，要連續 3,000 次沒事'));
-  assert.match(th['q7a.html'], /自己就少了 6 通[\s\S]*一共少了 12 通[\s\S]*功勞是 6 通/); assert.equal((30 - 18) - (30 - 24), 6); assert.equal((30 - 18) / 30, 0.4, '課一開始說的「少了四成」');
-  assert.match(th['q7b.html'], /if i > 21[\s\S]*空位 9 個<\/b>來了 21 個人/); assert.equal(30 - 21, c.impact.gap);
-  assert.deepEqual([calc.harm(10, 60, 30), calc.harm(10, 3, 2), calc.harm(10, 5, 10)], [900, 50, 150]); assert.match(th['q7c.html'], /<b>900<\/b>[\s\S]*<b>50<\/b>/); assert.ok(c_.q7.quiz[2].w.includes('10 ×（5 ＋ 10）＝ 150') && c_.q7.quiz[2].o[c_.q7.quiz[2].a] === '150 封');
+  // Knight、Leveson 1986 論文表 1：27 份程式各跑一百萬次，各自錯了幾次
+  const fail = [2, 0, 2297, 0, 0, 1149, 71, 323, 53, 0, 554, 427, 4, 1368, 0, 62, 269, 115, 264, 936, 92, 9656, 80, 260, 97, 883, 0].map((x) => x / 1e6), none = fail.reduce((a, x) => a * (1 - x), 1), both = 1e6 * (1 - none - fail.reduce((a, x) => a + none * x / (1 - x), 0));
+  assert.equal(fail.length, 27); assert.equal(Math.round(both), 127); assert.ok(1255 / both > 9.5 && 1255 / both < 10); assert.ok(text('q6', 2).includes('大約是 127 次；實際是 1,255 次，將近十倍')); assert.equal(fail.filter((x) => x < 0.001).length, 23);
+  assert.match(th['q7a.html'], /自己就少了 60 通[\s\S]*一共少了 120 通[\s\S]*功勞是 60 通/); assert.equal((300 - 180) - (300 - 240), 60); assert.equal((300 - 180) / 300, 0.4, '課一開始說的「少了四成」'); for (const [n, y] of [[300, 50], [240, 86], [180, 122]]) assert.equal(230 - 0.6 * n, y);
+  const luck = (a, b) => { const n = a + b; let p = 0.5 ** n * 1, s = 0; for (let k = 0; k <= n; k += 1) { if (k >= a) s += p; p *= (n - k) / (k + 1); } return 2 * s; }; assert.ok(luck(24, 18) > 0.4 && luck(24, 18) < 0.5 && luck(240, 180) < 0.01, `碰巧的機會：${luck(24, 18)}、${luck(240, 180)}`); assert.ok(text('q7', 0).includes('四成多') && text('q7', 0).includes('不到百分之一'));
+  assert.ok(c_.q7.quiz[0].w.includes('60 − 40 ＝ 20') && c_.q7.quiz[0].o[c_.q7.quiz[0].a] === '20 個');
+  assert.match(th['q7b.html'], /開放 30 個名額[\s\S]*if i > 21[\s\S]*空位 9 個<\/b>來了 21 個人[\s\S]*只開放 21 個名額/); assert.equal(30 - 21, c.impact.gap);
+  assert.deepEqual([calc.harm(10, 60, 30), calc.harm(10, 3, 2), calc.harm(10, 5, 10)], [900, 50, 150]); assert.match(th['q7c.html'], /<b>900<\/b>[\s\S]*<b>50<\/b>/); assert.deepEqual([calc.harm(10, 5, 2), calc.harm(10, 2, 10), calc.harm(8, 5, 10)], [70, 120, 120]); assert.ok(c_.q7.quiz[2].w.includes('10 ×（5 ＋ 10）＝ 150') && c_.q7.quiz[2].w.includes('剩 70 封；發現得快、寄慢一點，都還有 120 封') && c_.q7.quiz[2].o[c_.q7.quiz[2].a].startsWith('停下來'));
   for (const [v, y] of [[81, 46], [54, 154], [42, 202], [75, 70], [68, 98], [56, 146]]) { assert.equal(250 - (v - 30) * 4, y); assert.ok(th['q8c.html'].includes(`>${v}%</text>`) && new RegExp(`cy="${y}"`).test(th['q8c.html']), `第 8 課的圖，${v}% 畫錯高度`); }
   assert.ok(text('q8', 2).includes('寫過的記得 56%，重讀的剩 42%')); assert.match(th['q8c.html'], new RegExp(`多記得 ${56 - 42} 個百分點`));
 });
@@ -108,13 +118,13 @@ test('八課各有一頁，題目、課號和總覽對得上', () => {
   les.lessons.forEach((x, i) => {
     const s = lesson[x.slug];
     assert.equal(fm(s, 'layout'), 'si-lesson'); assert.equal(fm(s, 'q'), x.id); assert.equal(fm(s, 'permalink'), `${URL_}${x.slug}/`);
-    assert.equal(fm(s, 'title'), qs[i].match(/\n {2}h: (.+)/)[1].replaceAll('｜', ''), `${x.slug} 的標題要和總覽的問題一樣`);
+    assert.equal(fm(s, 'title'), qs[i].match(/\n {2}t: (.+)/)[1].replaceAll('｜', ''), `${x.slug} 的標題要和總覽的課名一樣`);
     assert.ok(fm(s, 'description').length <= 80 && fm(s, 'seo_title').length <= 40); assert.match(s, new RegExp(`name: 第 ${i + 1} 課, url: ${URL_}${x.slug}/`));
     assert.ok(read('llms.txt').includes(`[第 ${i + 1} 課：${fm(s, 'title')}](https://swanky.github.io${URL_}${x.slug}/): ${fm(s, 'description')}`), `llms.txt 少了第 ${i + 1} 課，或說明不一樣`);
     const q = qs[i].replace(/ {2}tpl: \|\n(?: {4}.*\n|\n)+/g, ''), min = (han(JSON.stringify(x)) + han(q) + han(inc[`${x.id}.html`])) / 400;
-    assert.ok(min > 3.5 && min < 6.5, `${x.slug} 照字數要 ${min.toFixed(1)} 分鐘，總覽寫一課大約 5 分鐘`);
+    assert.ok(min > 4 && min < 8, `${x.slug} 光讀字要 ${min.toFixed(1)} 分鐘，加上動手和小測驗，總覽寫一課大約 10 分鐘`);
   });
-  assert.match(page, /一課大約 5 分鐘/);
+  assert.match(page, /一課大約 10 分鐘/);
 });
 
 test('站內連結都有對應的頁面和項目', () => {
@@ -188,7 +198,7 @@ test('第 4 題：八種組合剛好寫滿，三格在半夜發簡訊', () => {
   const say = Object.fromEntries(cells.map((x) => [x.c, x.say ?? x.fix]));
   assert.ok(Object.values(say).every(Boolean), '八格都要有答案');
   for (const [k, v] of Object.entries(say)) {
-    if (k[2] === 'n') assert.match(v, /早上八點/, `${k} 在晚上，要等到早上八點`);
+    if (k[2] === 'n') assert.match(v, /早上八點/, `${k} 在晚上，要等到早上八點`); else assert.match(v, /^十分鐘內/, `${k} 在白天，要寫上期限（道理③）`);
     if (k[0] === 'n') { assert.match(v, /打電話/, `${k} 不到一天，要打電話`); assert.doesNotMatch(v, /簡訊|24 小時/); }
     else assert.match(v, /24 小時/, `${k} 超過一天，留 24 小時`);
     if (k[0] === 'n') assert.match(v, /沒接到就問下一位/, `${k} 不到一天，等不了回覆`);
@@ -197,6 +207,7 @@ test('第 4 題：八種組合剛好寫滿，三格在半夜發簡訊', () => {
   // 「只多談了兩件事」要成立：把那兩件事套到談過的三格上，就推得出其餘五格
   assert.match(inc['q4.html'], /五格其實只多談了兩件事：晚上空出來的，一律等到早上八點；位子不夠，先問第一位要不要剩下的位子/);
   assert.ok(cells.filter((x) => x.fix).every((x) => x.c[1] === 'n' || x.c[2] === 'n'));
+  assert.equal(2 ** c.rules.examples.length, cells.length, '一個例子問出一個條件，三個條件就是八格');
   assert.deepEqual(c.rules.read.map((x) => x.k), ['晚上', '離活動', '位子', '第一位', '問下一位']);
   for (const x of c.rules.read.slice(-2)) assert.ok(Object.values(say).some((v) => v.includes(x.k)), `表上沒有用到「${x.k}」，就不用解釋`);
   assert.deepEqual(all(inc['q4.html'], /data-fill="(\w+)" aria-pressed/g), ['none', 'ai', 'us']);
@@ -217,13 +228,14 @@ test('第 5 題：三種管法的次數，和加了保險以後', () => {
   assert.deepEqual(calc.hands(h, 'risk', safe).n, { do: 98, tell: 11, ask: 1 });
 });
 
-test('第 6 題：四件事都要有證據，最少三樣，而且只有一種挑法', () => {
+test('第 6 題：四件事要有證據，最少三樣，而且只有一種挑法；第五件要請人試', () => {
   const m = c.proof, ids = m.items.map((x) => x.id).filter((x) => x !== 'pass');
   const picks = Array.from({ length: 1 << ids.length }, (_, k) => ids.filter((_, i) => k >> i & 1)).filter((p) => p.length <= m.max);
   const full = picks.filter((p) => calc.proof(m, new Set(p)).length === m.claims.length);
   assert.deepEqual(full, [['cells', 'race', 'view']]);
   assert.match(js, /best = \['cells', 'race', 'view'\]/);
   assert.equal(calc.proof(m, on('pass')).length, 0, '「全部通過」的畫面不算任何一件事的證據');
+  assert.equal(m.claims.length + 1, 5); assert.match(inc['q6.html'], /要有證據的五件事[\s\S]*id="pfM"/); assert.match(m.human.say, /AI 附不出這一件/); for (const s of [js, inc['q6.html']]) assert.ok(s.includes('24 條測試全過，五件事一件也還沒有證據。')); assert.match(js, /還差 \$\{miss\.length \+ 1\} 件/);
 });
 
 test('第 7 題：警報和停止鈕少一樣，三百封都會寄完', () => {
@@ -257,6 +269,8 @@ test('交給 AI 的那張紙，和前四題的答案對得上', () => {
   for (const f of [b, JSON.stringify(c)]) assert.match(f, /三天前早上傳簡訊/, '要留 24 小時給候補的人，提醒就得早一點寄');
   for (const n of c.rules.never) assert.ok(b.includes(n), `那張紙漏了「${n}」`);
   assert.match(b, /八格決策表/);
+  const rows = all(b, /\n {2}- k: (.+)/g); assert.equal(rows.length, 7); assert.match(b, /寫成七行/); assert.match(page, /七行，有填好的/); assert.deepEqual(rows.slice(-2), ['要先問我', '做完要附']); assert.match(b, /先別交出去。最後兩行還沒教：「要先問我」在第 5 課，「做完要附」在第 6 課/);
+  assert.ok(b.includes(`要先問我\n    v: ${c.hands.filter((h) => !h.back).map((h) => h.t).join('、')}。`), '要先問的，就是第 5 課收不回來的那幾件');
   assert.match(inc['brief.html'], /for x in cs\.rules\.cells[\s\S]*x\.say \| default: x\.fix/, '複製的時候要附上談完的八格');
   assert.match(inc['brief.html'], /for x in cs\.rules\.read/, '複製的時候要附上這張表怎麼讀');
 });
@@ -270,7 +284,7 @@ test('頁面：樣式版本一致、沒有不該出現的字、標點用全形',
   assert.doesNotMatch(text, /待補|整理中|TODO|真實世界資產|SI 時代/);
   assert.deepEqual(text.replace(/= '[^']*' \| split/g, '').match(/[\u4e00-\u9fff][,;?!](?=[\u4e00-\u9fff])/g) ?? [], [], '中文之間要用全形標點');
   assert.deepEqual(text.match(/第 ?[0-9]+ ?題提過|八題的|前四題|後四題/g) ?? [], [], '一樣東西一個名字：第幾課、八個問題');
-  assert.match(page.replace(/<\/?span[^>]*>/g, ''), /<h1>超級智慧時代的軟體工程<small>/, '主標題（站主 2026-12-24 指定）');
+  assert.match(page.replace(/<\/?span[^>]*>/g, ''), /<h1>超級智慧時代的軟體工程<\/h1><p class="hdb__s">程式交給 AI 之後<\/p>/, '主標題和副標題（站主 2026-12-24 指定）');
 });
 
 test('拆頁以後，互動只在有那一塊的頁面執行，資料也只給用得到的', () => {
@@ -296,5 +310,5 @@ test('入口都接上了', () => {
   assert.match(read('_layouts/se-item.html'), /after_ai\.lessons\.lessons\[forloop\.index0\]/, '做法條目要連到那一課，不是總覽');
   assert.match(read('assets/data/site-pages.json'), /item\.layout == 'si-lesson'/, '站內搜尋的標題要帶課程名稱');
   for (const f of ['map.html', 'try.html']) assert.ok(inc[f].includes('ls.lessons[k].slug'), `${f} 要連到單課頁`);
-  for (const f of ['og.jpg', 'map.webp']) assert.ok(existsSync(join(ROOT, 'assets/img/after-ai', f)));
+  for (const f of ['og.jpg', 'course.webp', 'belt-ai.webp', 'belt-self.webp', 'avatar-17152.webp', 'avatar-ji.webp']) assert.ok(existsSync(join(ROOT, 'assets/img/after-ai', f)), f); assert.ok(read('education/ai/index.html').includes('/assets/img/after-ai/course.webp'));
 });

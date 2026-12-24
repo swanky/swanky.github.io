@@ -23,7 +23,7 @@ breadcrumbs:
 {% assign entry = site.data.se_entry %}{% assign lib = site.data.se_library.index %}
 {% assign all = lib.events | concat: lib.people | concat: lib.techniques | concat: lib.books | concat: lib.articles | concat: lib.play %}
 {% assign base = '/education/software-engineering/' %}
-<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261224-4">
+<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261224-9">
 <link rel="stylesheet" href="{{ '/assets/css/se-play.css' | relative_url }}?v=20261223-1">
 {% assign ax = tl.axis %}
 {% assign allnodes = tl.acts[0].nodes | concat: tl.acts[1].nodes %}
@@ -36,11 +36,11 @@ breadcrumbs:
       <p class="tl-hero__lead">最先進不是工具名單。把一件工作拆成五格來看：從 1968 到今天，每一次進步，都在回應當時最卡的那一格。<a class="tl-hero__start" href="{{ '/education/software-engineering/learn/from-zero/' | relative_url }}" onclick="if(window.gtag){gtag('event','se_start_click',{cta_position:'hero'});}">沒碰過程式？先從這裡開始 →</a></p>
 
       <nav class="tl-topics" aria-labelledby="tl-topics-h">
-        <h2 id="tl-topics-h">想專心學一個主題？<span class="kt">先看它的全貌圖</span></h2>
-        <ul style="--n:{% case site.data.se_topics.index.size %}{% when 5 %}5{% when 6 %}3{% else %}4{% endcase %}">{% for x in site.data.se_topics.index %}{% assign t = site.data.se_topics[x.id] %}
-          <li><a href="{{ base | append: x.id | append: '/' | relative_url }}" onclick="if(window.gtag){gtag('event','se_topic_click',{topic:'{{ x.id }}',cta_position:'hero'});}">{% include se-topic/pic.html %}<b>{{ x.t }}</b><i>{{ x.n }} {{ x.unit }}</i><span>{{ x.one }}</span></a></li>{% endfor %}
+        <h2 id="tl-topics-h">軟體工程八大主題<small><span class="kt">每個主題先給你一張全貌圖，</span><span class="kt">再照程度或興趣往下讀</span></small></h2>
+        <ul class="bks8">{% for x in site.data.se_topics.index %}{% assign img = '/assets/img/se-topic/cover-' | append: x.id %}
+          <li><a class="bk{% if x.light %} bk--l{% endif %}" style="--c:{{ x.c }}" href="{{ base | append: x.id | append: '/' | relative_url }}" onclick="if(window.gtag){gtag('event','se_topic_click',{topic:'{{ x.id }}',cta_position:'hero'});}"><span class="bk__c"><img src="{{ img | append: '-480.webp' | relative_url }}" srcset="{{ img | append: '-480.webp' | relative_url }} 480w, {{ img | append: '.webp' | relative_url }} 900w" sizes="(max-width: 760px) 46vw, 24vw" width="900" height="1260" alt=""{% if forloop.index > 4 %} loading="lazy"{% endif %} decoding="async"><span class="bk__t"><small lang="en">{{ x.en }}</small><b>{% include education/kt.html t=x.b %}</b></span></span><span class="bk__s"><i>{{ x.n }} {{ x.unit }}</i>{{ x.one }}</span></a></li>{% endfor %}
         </ul>
-        <a class="tl-after" href="{{ '/education/software-engineering/superintelligence/' | relative_url }}" onclick="if(window.gtag){gtag('event','se_after_ai_click',{cta_position:'hero'});}">{% include after-ai/mini.html %}<span><small>程式交給 AI 之後，還剩下什麼</small><b>超級智慧時代的軟體工程</b><span>就算 AI 寫得比所有人都好，還有八個問題要由人決定。一共八課，先懂道理，再學做法。</span></span></a>
+        <a class="tl-after" href="{{ '/education/software-engineering/superintelligence/' | relative_url }}" onclick="if(window.gtag){gtag('event','se_after_ai_click',{cta_position:'hero'});}"><span class="tl-after__t"><small lang="en">Software Engineering in the Age of Superintelligence</small><b><span class="kt">超級智慧時代的</span><span class="kt">軟體工程</span></b><span><i>8 課</i>程式交給 AI 之後，還有八個問題要由人決定。每一課先懂三個道理，再學一種做法。</span></span><img src="{{ '/assets/img/se-topic/fig-course.webp' | relative_url }}" width="706" height="520" alt="" loading="lazy" decoding="async"></a>
       </nav>
 
       <nav class="ax ax--hero" aria-label="五格軸與十個年份">

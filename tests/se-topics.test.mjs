@@ -34,6 +34,8 @@ const keys = new Set(lib.map((r) => r.key));
 const urls = new Set(lib.map((r) => r.u));
 /* 版面自己用掉的代號，不能和項目的網址代號一樣 */
 const parts = ['_layouts/se-topic.html', ...readdirSync(join(ROOT, '_includes/se-topic')).map((f) => `_includes/se-topic/${f}`)].flatMap((f) => all(read(f), /\sid="([\w-]+)"/g));
+/* 去背圖的寬。圖換過、index.yml 的 w 沒跟著改，頁面載入時會跳一下 */
+const webpWidth = (f) => { const b = readFileSync(join(ROOT, f)); assert.equal(b.toString('latin1', 12, 16), 'VP8X', `${f} 不是有透明底的 WebP`); return 1 + b.readUIntLE(24, 3); };
 const column = read('_posts/2026-11-15-all-code-is-slop-verification-evidence.md');
 
 test('主題照做一件事的先後排，項數和全貌圖一致，沒有重複', () => {
@@ -43,6 +45,18 @@ test('主題照做一件事的先後排，項數和全貌圖一致，沒有重�
     assert.equal(new Set(x.map.map(anchor)).size, x.n, `${x.id} 有兩項用到同一個網址代號`);
     const taken = parts.filter((id) => x.map.map(anchor).includes(id));
     assert.deepEqual(taken, [], `${x.id} 的版面用了和項目一樣的代號，網址 # 會跳錯地方`);
+  }
+});
+
+test('每個主題都有書封、去背圖和分享圖，兩個人都在，名稱和說明對得上', () => {
+  /* 站主 2026-12-24：名稱要像教科書的標題；圖要看得出個人品牌（CloneX 17152 和史旺姬）。圖用 tools/se-covers/build.py 畫 */
+  for (const x of read(`${DATA}index.yml`).split(/\n(?=- id: )/).slice(1)) {
+    const g = (k) => (x.match(new RegExp(`\\n {2}${k}: (.+)`)) ?? [])[1], id = x.match(/id: (\S+)/)[1], dir = 'assets/img/se-topic/';
+    for (const f of [`cover-${id}.webp`, `cover-${id}-480.webp`, `fig-${id}.webp`, `og-${id}.jpg`]) assert.ok(existsSync(join(ROOT, dir + f)), `少了 ${dir + f}，做法在 tools/se-covers/README.md`);
+    assert.equal(g('b').replaceAll('｜', ''), g('t'), `${id} 封面上的書名和名稱不一樣`);
+    assert.ok(g('en') && g('one'), `${id} 少了英文名或副標`);
+    assert.ok(g('alt').startsWith(`${g('t')}：`) && g('alt').includes('史旺基的化身') && g('alt').includes('史旺姬'), `${id} 的圖片說明要寫到兩個人`);
+    assert.equal(+g('w'), webpWidth(`${dir}fig-${id}.webp`), `${id} 的 w 和 fig-${id}.webp 的寬不一樣`);
   }
 });
 

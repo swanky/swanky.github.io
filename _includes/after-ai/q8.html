@@ -1,3 +1,8 @@
-{%- comment -%} 第 8 課：先自己想，再翻開。用 details，沒有 JavaScript 也能翻 {%- endcomment -%}
-<div class="dk">{% for x in cs.check %}<details><summary><i>{{ forloop.index }}</i><b>{{ x.q }}</b><span>先自己說一次，再翻開</span></summary><div><p>{{ x.a }}</p><p class="dk__b">{% include se-topic/ic.html n="stamp" %}{{ x.by }}</p>{% if x.src %}<p class="dk__s"><a href="{{ x.src.u }}" target="_blank" rel="noopener">{{ x.src.t }}</a></p>{% endif %}</div></details>{% endfor %}</div>
+{%- comment -%} 第 8 課：談一次設計（四格）、每週抽一題（用 details，沒有 JavaScript 也能翻）、手動跑一場 {%- endcomment -%}
+<h4 class="fh fh--0">談設計：{% include after-ai/cl.html t=cs.talk.q %}</h4>
+<ol class="tk">{% for x in cs.talk.rows %}{% case x.who %}{% when 'ji' %}{% assign im = 'avatar-ji' %}{% when 'ki' %}{% assign im = 'avatar-17152' %}{% else %}{% assign im = 'belt-ai' %}{% endcase %}<li class="tk--{{ x.who }}"><img src="{{ '/assets/img/after-ai/' | append: im | append: '.webp' | relative_url }}" alt="" width="84" height="84" loading="lazy" decoding="async"><b>{{ x.k }}</b><p>{{ x.t }}</p></li>{% endfor %}</ol>
+<h4 class="fh">每週抽一題：說得出為什麼嗎</h4>
+<div class="dk">{% for x in cs.check %}<details><summary><i>{{ forloop.index }}</i><b>{% include after-ai/cl.html t=x.q %}</b><span>先自己說一次，再翻開</span></summary><div><p>{{ x.a }}</p><p class="dk__b">{% include se-topic/ic.html n="stamp" %}{{ x.by }}</p>{% if x.src %}<p class="dk__s"><a href="{{ x.src.u }}" target="_blank" rel="noopener">{{ x.src.t }}</a></p>{% endif %}</div></details>{% endfor %}</div>
 <p class="src2">日期和人都是案子裡編的。真的在用的時候，寫上你們自己的。</p>
+<h4 class="fh">每辦四場，手動跑一場</h4>
+<p class="lead2">{{ cs.drill }}</p>

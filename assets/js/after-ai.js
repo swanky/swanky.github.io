@@ -69,7 +69,7 @@ const start = () => {
       });
     },
     /* 總覽的第一個道理：寫程式占幾成，最多快幾倍 */
-    amd() { drag(['amR'], (p) => { put('amP', `${p}%`); put('amX', calc.speedup(p / 100)); $('amd').style.setProperty('--p', p); }); },
+    amd() { drag(['amR'], (p) => { put('amP', `${p}%`); put('amX', calc.speedup(p / 100)); put('amD', `20 天的事，還要 ${round(20 * (1 - p / 100))} 天`); $('amd').style.setProperty('--p', p); }); },
 
     /* 第 2 課的 Little 定律 */
     lt() {
@@ -77,7 +77,7 @@ const start = () => {
       drag(['ltw', 'ltr'], (w, r) => {
         const t = calc.wait(w, r), eq = w % r && t * r !== w ? '約' : '＝';
         put('ltW', w); put('ltR', r); $('ltQ').style.setProperty('--r', r); cells.forEach((x, i) => x.classList.toggle('off', i >= w));
-        put('ltF', `${w} ÷ ${r} ${eq} ${t}`); put('ltS', `平均一件要等 ${t} 週`);
+        put('ltF', `${w} ÷ ${r} ${eq} ${t}`); put('ltS', `平均一件要 ${t} 週才做完`);
       });
     },
     /* 第 4 課：多一個條件，情況多一倍 */
@@ -161,13 +161,13 @@ const start = () => {
     pf() {
       const evs = all('[data-ev]'), best = ['cells', 'race', 'view'];
       const proof = (full3) => {
-        const picks = new Set(evs.filter((e) => e.checked).map((e) => e.dataset.ev)), ok = calc.proof(c.proof, picks), miss = c.proof.claims.filter((k) => !ok.includes(k.id));
+        const picks = new Set(evs.filter((e) => e.checked).map((e) => e.dataset.ev)), ok = calc.proof(c.proof, picks), miss = c.proof.claims.filter((k) => !ok.includes(k.id)); /* 第五件要請人試，AI 附不出來 */
         evs.forEach((e) => e.closest('.ev').classList.toggle('on', e.checked));
         all('[data-cl]').forEach((li) => li.classList.toggle('on', ok.includes(li.dataset.cl)));
-        const more = c.proof.max - picks.size;
-        put('pfS', full3 ? '時間只夠看三樣。先放掉一樣，再換。' : !picks.size ? '24 條測試全過，四件事一件也還沒有證據。'
-          : !miss.length ? '四件事都有證據了。上線前再花一分鐘，看它改了哪些檔案，確定測試沒有被動過。剩下的風險你願意擔，就可以上線。'
-            : `${ok.length ? `${ok.length} 件有證據，還差 ${miss.length} 件。` : '一件也還沒有證據。'}${more ? `還可以挑 ${more} 樣。` : '放掉一樣，換別的試試。'}`);
+        const more = c.proof.max - picks.size; $('pfM').classList.toggle('now', !miss.length);
+        put('pfS', full3 ? '時間只夠看三樣。先放掉一樣，再換。' : !picks.size ? '24 條測試全過，五件事一件也還沒有證據。'
+          : !miss.length ? '前四件有證據了，說明它照做了。再看一眼它改了哪些檔案，確定測試沒有被動過。最後一件它附不出來：請一位長輩自己報一次名，用得起來，再決定要不要上線。'
+            : `${ok.length ? `${ok.length} 件有證據，還差 ${miss.length + 1} 件。` : '一件也還沒有證據。'}${more ? `還可以挑 ${more} 樣。` : '放掉一樣，換別的試試。'}`);
       };
       evs.forEach((e) => e.addEventListener('change', () => { const over = evs.filter((q) => q.checked).length > c.proof.max; if (over) e.checked = false; proof(over); }));
       $('pfB').addEventListener('click', () => { evs.forEach((e) => { e.checked = best.includes(e.dataset.ev); }); proof(); }); proof();

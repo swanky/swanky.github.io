@@ -16,7 +16,7 @@ layout: default
 {%- assign all = lib.events | concat: lib.people | concat: lib.techniques | concat: lib.books | concat: lib.articles | concat: lib.play -%}
 {%- assign techs = site.se_library | where: 'kind', 'tech' -%}
 {%- assign base = '/education/software-engineering/' -%}
-{%- assign ver = '20261224-8' -%}
+{%- assign ver = '20261224-9' -%}
 {%- assign hasai = false -%}{%- for v in t.views -%}{%- if v.id == 'ai' -%}{%- assign hasai = true -%}{%- endif -%}{%- endfor -%}
 {% include breadcrumbs-jsonld.html %}
 <script type="application/ld+json">
@@ -47,7 +47,11 @@ document.documentElement.classList.add('tpjs');if(/^#[a-z]/.test(location.hash)&
   <nav class="jump" aria-label="這一頁的四段"><a href="#map">先看全貌</a><a href="#levels">照程度讀</a><a href="#ways">照興趣讀</a><a href="#items">逐項查</a></nav>
 </div></div>
 
-<div class="wide intro"><h1>{% include education/kt.html t=t.h %}</h1><p class="intro__l">{{ t.lead }}</p></div>
+<div class="hdb{% if me.light %} hdb--l{% endif %}" style="--c:{{ me.c }}"><div class="wide hdb__g">
+  <div class="hdb__t"><p class="hdb__en" lang="en">{{ me.en }}</p><h1>{% include education/kt.html t=me.b %}</h1><p class="hdb__s">{% include education/kt.html t=t.h %}</p></div>
+  <img class="hdb__f" src="{{ '/assets/img/se-topic/fig-' | append: t.id | append: '.webp' | relative_url }}" alt="{{ me.alt | escape }}" width="{{ me.w }}" height="520" decoding="async">
+  <p class="hdb__l">{{ t.lead }}</p>
+</div></div>
 
 <section id="map" aria-label="全貌圖">
   <div class="vb"><div class="wide vb__g"><p class="vb__l" id="vbl">換個角度看</p><div class="segw"><div class="seg" role="group" aria-labelledby="vbl">{% for v in t.views %}<button type="button" data-view="{{ v.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ v.t }}</button>{% endfor %}</div></div><div class="lg" id="lg" role="group" aria-label="只看其中一類"><span>{{ t.hint }}</span></div></div></div>
