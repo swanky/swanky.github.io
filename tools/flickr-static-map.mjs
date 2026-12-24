@@ -109,8 +109,16 @@ if (failures.length) process.exitCode = 1;
 // 部署產物曾達 1653MB、超過 GitHub Pages 1GB 準則而部署逾時）；沒有 -960 才取最大的本地副本；同條件取路徑排序第一個。
 // 2026-12-09：寫真集的 -960 備援圖也不隨主站部署了（主站 1049MB、超過 Pages 的 1GB 上限，這批佔 344MB）。圖檔仍留在本 repo，
 // 由 tools/sync-photo-fallbacks.mjs 同步到 swanky/photo-fallbacks（https://swanky.github.io/photo-fallbacks/，同網域），
-// 這裡把對照值加上 /photo-fallbacks 前綴。下面兩條規則必須與 _config.yml exclude 的兩條 -960 glob 一致（tests/deploy-size.test.mjs 會擋）。
-const HOSTED_ELSEWHERE = [/^\/assets\/img\/photography\/[^/]+\/[0-9]{2}-960\.webp$/, /^\/assets\/img\/photography\/[^/]+\/[A-Z]{3}-[0-9]{2}-960\.webp$/];
+// 這裡把對照值加上 /photo-fallbacks 前綴。下面的規則必須與 _config.yml exclude 的 glob 一致（tests/deploy-size.test.mjs 會擋）。
+const HOSTED_ELSEWHERE = [
+  /^\/assets\/img\/photography\/[^/]+\/[0-9]{2}-960\.webp$/,
+  /^\/assets\/img\/photography\/[^/]+\/[A-Z]{3}-[0-9]{2}-960\.webp$/,
+  // 2026-12-25：兩篇 2016 年的攝影文與李瓶兒兩本寫真集。img_00001 是那兩篇的封面，頁面直接用，留在主站
+  /^\/assets\/img\/old\/2016-0[23]-10\/img_000[1-9][0-9]\.jpg$/,
+  /^\/assets\/img\/old\/2016-0[23]-10\/img_0000[2-9]\.jpg$/,
+  /^\/jinpingmei\/photobook\/li-pinger-no-hurry\/images\/LP36-[0-9]{2}\.webp$/,
+  /^\/jinpingmei\/photobook\/li-pinger-vessel-of-light\/images\/VL20-[0-9]{2}\.webp$/,
+];
 const localCopies = {};
 const previewOnly = new Set(JSON.parse(readFileSync(join(root, '_data/photography_books_2026_10.json'), 'utf8')).flatMap(b => JSON.parse(readFileSync(join(root, '_data', b.data + '.json'), 'utf8')).photos.map(p => p.image)));
 for (const [path, id] of Object.entries(paths)) (localCopies[String(id)] ||= []).push(path);

@@ -5,6 +5,7 @@
  * 為什麼：GitHub Pages 單一網站上限 1GB。備援圖只在 Flickr 載不到時才用，卻佔了主站三分之一（2026-12-09：2,490 檔／344MB，
  * 每加一冊 +5MB）。圖檔仍留在本 repo（接收新寫真集的流程不變），但 _config.yml 把它們排除、不隨主站上線；
  * 改由 photo-fallbacks 這個 repo 的 Pages 提供，路徑相同、前面多一段 /photo-fallbacks。
+ * 2026-12-25 起也放兩篇 2016 年攝影文的照片與李瓶兒兩本寫真集的備援圖（同一套規則，見 tools/flickr-static-map.mjs 的 HOSTED_ELSEWHERE）。
  *
  * 哪些檔：assets/data/flickr-fallbacks.json 裡以 /photo-fallbacks/ 開頭的值（由 tools/flickr-static-map.mjs 產生）。
  *

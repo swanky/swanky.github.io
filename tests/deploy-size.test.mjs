@@ -20,6 +20,11 @@ const HOSTED_PREFIX = '/photo-fallbacks';
 const HOSTED_ELSEWHERE = [
   /^\/assets\/img\/photography\/[^/]+\/[0-9]{2}-960\.webp$/,
   /^\/assets\/img\/photography\/[^/]+\/[A-Z]{3}-[0-9]{2}-960\.webp$/,
+  // 2026-12-25：兩篇 2016 年的攝影文與李瓶兒兩本寫真集。img_00001 是那兩篇的封面，頁面直接用，留在主站
+  /^\/assets\/img\/old\/2016-0[23]-10\/img_000[1-9][0-9]\.jpg$/,
+  /^\/assets\/img\/old\/2016-0[23]-10\/img_0000[2-9]\.jpg$/,
+  /^\/jinpingmei\/photobook\/li-pinger-no-hurry\/images\/LP36-[0-9]{2}\.webp$/,
+  /^\/jinpingmei\/photobook\/li-pinger-vessel-of-light\/images\/VL20-[0-9]{2}\.webp$/,
 ];
 const localPath = (p) => (p.startsWith(HOSTED_PREFIX + '/') ? p.slice(HOSTED_PREFIX.length) : p);
 const SYNC_HINT = '先跑 node tools/flickr-static-map.mjs，再跑 node tools/sync-photo-fallbacks.mjs（把備援圖推到 swanky/photo-fallbacks 並更新 tools/photo-fallbacks-hosted.json）';
@@ -73,6 +78,7 @@ test('960px fallbacks excluded from the deploy are hosted in swanky/photo-fallba
   const config = read('_config.yml');
   assert.match(config, /- "assets\/img\/photography\/\*\/\[0-9\]\[0-9\]-960\.webp"/);
   assert.match(config, /- "assets\/img\/photography\/\*\/\[A-Z\]\[A-Z\]\[A-Z\]-\[0-9\]\[0-9\]-960\.webp"/);
+  for (const glob of ['assets/img/old/2016-0[23]-10/img_000[1-9][0-9].jpg', 'assets/img/old/2016-0[23]-10/img_0000[2-9].jpg', 'jinpingmei/photobook/li-pinger-no-hurry/images/LP36-[0-9][0-9].webp', 'jinpingmei/photobook/li-pinger-vessel-of-light/images/VL20-[0-9][0-9].webp']) assert.ok(config.includes(`- "${glob}"`), `_config.yml 少了 ${glob}`);
   const values = Object.values(JSON.parse(read('assets/data/flickr-fallbacks.json')));
   // 被排除的檔一定要帶前綴（否則正式站 404）；帶前綴的一定是被排除的那批（否則主站白白多部署一份）。
   const unprefixed = values.filter((p) => !p.startsWith(HOSTED_PREFIX + '/') && HOSTED_ELSEWHERE.some((re) => re.test(p)));
@@ -86,7 +92,7 @@ test('960px fallbacks excluded from the deploy are hosted in swanky/photo-fallba
   const notHosted = paths.filter((p) => !hosted[p]);
   assert.deepEqual(notHosted, [], `還沒放到 photo-fallbacks：${notHosted.slice(0, 5).join(', ')}。${SYNC_HINT}`);
   // 已追蹤的檔直接讀 git 索引的雜湊（不必重算 344MB）；剛收進來還沒 git add 的檔才現算。
-  const index = new Map(execFileSync('git', ['ls-files', '-s', '--', 'assets/img/photography'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 })
+  const index = new Map(execFileSync('git', ['ls-files', '-s', '--', 'assets/img/photography', 'assets/img/old', 'jinpingmei/photobook'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 })
     .trim().split('\n').map((line) => { const m = /^\d+ ([0-9a-f]+) \d+\t(.+)$/.exec(line); return [m[2], m[1]]; }));
   const untracked = paths.filter((p) => !index.has(p));
   if (untracked.length) {
@@ -97,11 +103,18 @@ test('960px fallbacks excluded from the deploy are hosted in swanky/photo-fallba
   assert.deepEqual(changed, [], `本機圖檔與 photo-fallbacks 上的不同：${changed.slice(0, 5).join(', ')}。${SYNC_HINT}`);
 });
 
-test('no page links straight to a 960px fallback that is not deployed', () => {
+test('no page links straight to a fallback that is not deployed', () => {
   // 2026-12-09：這批圖主站不上線，頁面直接寫它的路徑會破圖（曾有一頁的放大圖連到 14-960.webp）。圖片請走 flickr/source.html／flickr/url.html。
   const files = execFileSync('git', ['ls-files', '--', '*.html', '*.md', '*.liquid'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 }).trim().split('\n');
   // 只抓「直接當網址輸出」的寫法（src／href 等屬性值，或接 relative_url／absolute_url）；當成 flickr/source.html 的 image= 參數傳入是正常用法。
   const direct = /(?:(?:src|srcset|href|content)=["'](?:\{\{-?\s*["'])?\/assets\/img\/photography\/[^/"'\s]+\/(?:[A-Z]{3}-)?[0-9]{2}-960\.webp|\/assets\/img\/photography\/[^/"'\s]+\/(?:[A-Z]{3}-)?[0-9]{2}-960\.webp["']\s*\|\s*(?:relative|absolute)_url)/;
-  const bad = files.filter((f) => !f.startsWith('docs/') && existsSync(join(ROOT, f)) && direct.test(read(f)));
-  assert.deepEqual(bad, [], `直接引用了主站不部署的 -960 備援圖：${bad.slice(0, 5).join(', ')}`);
+  // 2026-12-25 搬走的四批：同樣只擋直接當網址輸出的寫法，也擋 front matter 的封面欄位。
+  const name = '\\/(?:assets\\/img\\/old\\/2016-0[23]-10\\/img_000(?:[1-9][0-9]|0[2-9])\\.jpg|jinpingmei\\/photobook\\/li-pinger-(?:no-hurry\\/images\\/LP36|vessel-of-light\\/images\\/VL20)-[0-9]{2}\\.webp)';
+  const moved = new RegExp(`(?:(?:src|srcset|href|content)=["'](?:\\{\\{-?\\s*["'])?|^(?:cover_image|og_image|image):\\s*["']?)${name}|${name}["']\\s*\\|\\s*(?:relative|absolute)_url`, 'm');
+  const bad = files.filter((f) => {
+    if (f.startsWith('docs/') || !existsSync(join(ROOT, f))) return false;
+    const src = read(f); // 先用純文字找，找到才跑規則：四千多個檔直接跑要十幾秒
+    return (src.includes('-960.webp') && direct.test(src)) || (/\/(?:img_000|LP36-|VL20-)/.test(src) && moved.test(src));
+  });
+  assert.deepEqual(bad, [], `直接引用了主站不部署的備援圖：${bad.slice(0, 5).join(', ')}`);
 });
