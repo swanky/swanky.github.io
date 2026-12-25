@@ -2,20 +2,11 @@
 layout: home
 title: Web3 知識庫
 seo_title: Web3 知識庫：區塊鏈、穩定幣、AI 代理付款與預測市場的白話解釋｜史旺基
-description: 史旺基的 Web3 知識庫。不用先懂任何東西：從你遇到的一件事開始讀，或直接查名詞。區塊鏈、錢包、穩定幣、AI 代理付款、預測市場都用白話和生活比喻解釋，每條附出處與最後查核日期。
+description: 史旺基的 Web3 知識庫。不用先懂任何東西：從你遇到的一件事開始讀，或直接查名詞。區塊鏈、錢包、穩定幣、AI 代理付款、預測市場都用白話和生活比喻解釋，名詞和觀念附出處，每一條都寫最後查核日期。
 keywords: Web3 知識庫,區塊鏈名詞解釋,區塊鏈是什麼,錢包,穩定幣,AI 代理付款,x402,預測市場,Brier 分數,預言機,史旺基
 permalink: /education/crypto/wiki/
 nav_active: education
 hero_alt: "AI 生成插畫：一面發光的知識卡片牆，卡片之間用金色光線連成一張知識地圖；戴白色笑臉大帽的老師指著其中一張卡片，實習生史旺姬從牆上抽出一張發光卡片。"
-breadcrumbs:
-  - name: 主頁
-    url: /
-  - name: 教育訓練
-    url: /education/
-  - name: Web3 學習分享
-    url: /education/crypto/
-  - name: Web3 知識庫
-    url: /education/crypto/wiki/
 ---
 {%- assign wiki = site.data.web3_wiki -%}
 {%- assign entries = site.web3_wiki -%}
@@ -78,6 +69,8 @@ breadcrumbs:
   </section>
   {% endif %}
 
+  {% include education/team-band.html %}
+
   <section class="edu-section wk-zone" id="{{ k_concept.anchor }}">
     <div class="edu-container">
       <header class="wk-zone__head"><span class="edu-eyebrow">Concepts</span><h2>想懂為什麼</h2><p>{{ k_concept.lead }}標著「適合先讀」的幾條，不用任何基礎。</p></header>
@@ -125,7 +118,7 @@ breadcrumbs:
 
   <section class="edu-section">
     <div class="edu-container">
-      <div class="edu-callout edu-callout--blue"><strong>這份知識庫怎麼來的？</strong>是我備課、演講和寫專欄時累積的筆記，和 AI 一起整理成條目，再由我核對定稿。每條都附出處與最後查核日期；只有媒體報導、沒有原始文件的地方會直接寫明。內容是教學整理，不構成投資、法律或稅務建議。</div>
+      <div class="edu-callout edu-callout--blue"><strong>這份知識庫怎麼來的？</strong>是我備課、演講和寫專欄時累積的筆記，和 AI 一起整理成條目，再由我核對定稿。名詞和觀念附出處，每一條都寫最後查核日期；只有媒體報導、沒有原始文件的地方會直接寫明。內容是教學整理，不構成投資、法律或稅務建議。</div>
       {% assign recent = entries | sort: "verified" | reverse %}
       <h2 class="wk-recent__h">最近查核過的條目</h2>
       <ul class="wk-recent">
@@ -150,5 +143,7 @@ breadcrumbs:
     groups.forEach(function(c){c.classList.toggle('wk-hide',!!k&&!c.querySelector('[data-wk]:not(.wk-hide)'));});
     count.textContent=k?(n?'找到 '+n+' 筆':'沒有符合的條目，換個說法試試'):'';
   });
+  // 從 Web3 大廳的搜尋框過來：?q= 帶著要查的字
+  var asked=new URLSearchParams(location.search).get('q'); if(asked){ q.value=asked.slice(0,60); q.dispatchEvent(new Event('input')); q.scrollIntoView({block:'center'}); }
 })();
 </script>

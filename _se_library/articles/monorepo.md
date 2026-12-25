@@ -2,7 +2,7 @@
 kind: "art"
 key: "art-monorepo"
 title: "為什麼 Google 把幾十億行放在同一個倉庫"
-kt: "為什麼 Google ｜把幾十億行放在同一個倉庫"
+kt: "為什麼 Google ｜把幾十億行｜放在同一個倉庫"
 seo_title: "〈為什麼 Google 把幾十億行放在同一個倉庫〉這篇在講什麼"
 description: "一個倉庫，全公司看得到同一份真相。說明單一倉庫的好處和代價：改共用程式時能一次改完所有使用者，但需要自己做一整套工具。"
 year: "2016"

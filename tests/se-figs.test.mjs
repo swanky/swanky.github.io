@@ -31,7 +31,7 @@ test('時間軸主圖和五篇圖解頁用同一份場景圖', () => {
   for (const n of names) assert.match(read(`_includes/se-learn/fig/${n}.html`), /<img/, `${n} 沒有場景圖`);
   const used = pages.filter((p) => /\/index\.md$/.test(p)).map((p) => read(p).match(/^fig:\n {2}name: (\w+)$/m)?.[1]).filter(Boolean);
   assert.deepEqual(used.sort(), [...names].sort());
-  assert.match(read('education/software-engineering/index.html'), /site\.data\.se_figs\[n\.fig\]/); assert.match(read('_layouts/se-diagram.html'), /site\.data\.se_figs\[page\.fig\.name\]/);
+  assert.match(read('education/software-engineering/timeline/index.html'), /site\.data\.se_figs\[n\.fig\]/); assert.match(read('_layouts/se-diagram.html'), /site\.data\.se_figs\[page\.fig\.name\]/);
 });
 
 test('用到的小圖示都在 kit.svg 裡', () => {

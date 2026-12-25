@@ -2,7 +2,7 @@
 kind: "art"
 key: "art-leaky"
 title: "The Law of Leaky Abstractions"
-seo_title: "〈The Law of Leaky Abstractions〉：抽象省下你工作的時間"
+seo_title: "〈The Law of Leaky Abstractions〉：抽象省不下你學習的時間"
 description: "抽象省下你工作的時間，省不下你學習的時間。所有稍微複雜的抽象都會漏：平常不用管底層，一出事就得懂。"
 year: "2002"
 group: "老手的判斷"

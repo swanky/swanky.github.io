@@ -4,6 +4,7 @@ wiki: web3
 wiki_id: depin
 kind: term
 title: DePIN（去中心化實體基礎設施網路）
+kt: DePIN｜（去中心化｜實體基礎設施網路）
 summary: 不靠一家大公司出錢蓋，改用網路上的點數當獎勵，請各地的人自己裝設備，一起拼出無線網路這類實體服務。
 description: 從一間店在牆上裝無線基地台的例子，認識 DePIN 怎麼用代幣獎勵請大家出設備，以及獎勵的價格為什麼沒有保證。
 aliases: [DePIN, DePINs, 去中心化實體基礎設施網路, 去中心化實體基礎設施, 去中心化物理基礎設施網路, Decentralized Physical Infrastructure Networks, Decentralized Physical Infrastructure Network, Depin, DEPIN, Helium, HNT]

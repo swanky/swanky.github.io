@@ -21,19 +21,6 @@ layout: default
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "主頁", "item": "{{ '/' | absolute_url }}"},
-    {"@type": "ListItem", "position": 2, "name": "教育訓練", "item": "{{ '/education/' | absolute_url }}"},
-    {"@type": "ListItem", "position": 3, "name": "軟體工程學習分享", "item": "{{ base | absolute_url }}"},
-    {"@type": "ListItem", "position": 4, "name": {{ sec | jsonify }}, "item": "{{ base | append: secu | absolute_url }}"},
-    {"@type": "ListItem", "position": 5, "name": {{ page.title | jsonify }}, "item": "{{ page.url | absolute_url }}"}
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
   "@type": "LearningResource",
   "name": {{ page.title | jsonify }},
   "description": {{ page.description | jsonify }},
@@ -46,14 +33,13 @@ layout: default
   "author": {"@type": "Person", "name": "史旺基", "url": "{{ '/' | absolute_url }}"}
 }
 </script>
-<link rel="stylesheet" href="{{ '/assets/css/se-library.css' | relative_url }}?v=20261223-1">
+<link rel="stylesheet" href="{{ '/assets/css/se-library.css' | relative_url }}?v=20261225-1">
 {% if k == "play" %}<link rel="stylesheet" href="{{ '/assets/css/se-play.css' | relative_url }}?v=20261223-1">{% endif %}
 <main id="main" class="education-page sel sel--{{ k }}">
 <article>
 
   <header class="sel-hero{% if k == 'play' %} sel-hero--play{% endif %}">
     <div class="sel-wrap">
-      <nav class="sel-crumb" aria-label="所在位置"><a href="{{ base | relative_url }}">軟體工程學習分享</a><span aria-hidden="true">›</span><a href="{{ base | append: secu | relative_url }}">{{ sec }}</a></nav>
       <div class="sel-hero__grid">
         <div class="sel-hero__txt">
           {% if k != "play" %}<p class="sel-meta"><b>{{ page.year | escape }}</b><span>{{ page.group | escape }}</span></p>{% endif %}
@@ -187,6 +173,8 @@ layout: default
       {% unless side %}{% include se-lib/src.html %}{% endunless %}
     </aside>
   </div>
+
+  <div class="sel-wrap">{% include education/team-band.html %}</div>
 
   {% if page.related %}
   <section class="sel-next" aria-labelledby="rel-h">

@@ -9,11 +9,6 @@ og_image_width: 1200
 og_image_height: 630
 og_image_alt: 圖書館的木製卡片目錄抽屜
 nav_active: education
-breadcrumbs:
-  - {name: 主頁, url: /}
-  - {name: 教育訓練, url: /education/}
-  - {name: 軟體工程學習分享, url: /education/software-engineering/}
-  - {name: 名詞, url: /education/software-engineering/glossary/}
 ---
 {% assign L = site.data.se_library.glossary %}
 {% include se-lib/index-assets.html %}
@@ -23,7 +18,6 @@ breadcrumbs:
 <main id="main" class="education-page sel sel--tech sei" data-list>
   <header class="sei-hero sei-hero--find">
     <div class="sel-wrap">
-      {% include se-lib/crumb.html %}
       <h1><span class="kt">看不懂的詞，</span><span class="kt">先查這裡</span></h1>
       <p class="sei-lead">{{ L | size }} 個詞，每個用一兩句白話講清楚，再告訴你它出現在哪個故事裡。最常遇到的排在前面。</p>
       <div class="sel-tools" hidden>
@@ -38,6 +32,7 @@ breadcrumbs:
       <div{% if forloop.index > 60 %} class="is-rest"{% endif %} data-g="詞" data-s="{{ r.t | escape }} {{ r.d | escape }}" id="t{{ forloop.index }}"><dt>{{ r.t | escape }}</dt><dd>{{ r.d | escape }}</dd>{% if r.at.size > 0 %}<dd class="sei-gl__at">{% for x in r.at %}<a href="{{ x.u | relative_url }}">{{ x.t | escape }}</a>{% endfor %}</dd>{% endif %}</div>
     {% endfor %}</dl>
   </div>
+  <div class="sel-wrap">{% include education/team-band.html %}</div>
   {% include se-lib/more.html now="glossary" %}
 </main>
 <script src="{{ '/assets/js/se-library.js' | relative_url }}?v=20261223-1" defer></script>

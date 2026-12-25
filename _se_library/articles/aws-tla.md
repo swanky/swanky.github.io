@@ -2,7 +2,7 @@
 kind: "art"
 key: "art-aws-tla"
 title: "Use of Formal Methods at Amazon Web Services"
-seo_title: "〈Use of Formal Methods at Amazon Web Services〉：測試抓不到的 bug"
+seo_title: "〈Use of Formal Methods at Amazon Web Services〉：寫規格抓 bug"
 description: "測試抓不到的 bug，用寫規格的方式抓到了。AWS 工程師用 TLA+ 描述 DynamoDB、S3 等系統的設計，讓電腦走遍各種順序，找出設計上的錯。"
 year: "2014"
 group: "大系統怎麼做"

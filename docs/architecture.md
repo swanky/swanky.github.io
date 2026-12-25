@@ -30,7 +30,8 @@ default.html  →  head.html + header.html + {{ content }} + footer.html + scrip
 技術顧問      /technical/    → articles/ ai-agent-consulting/ (AI Agent 導入顧問 offer page, homepage-funnel CTA target) web3-consulting/ ai-visual-production/ agentic-engineering/ (Agentic 系列策展頁) rwa/
 教育訓練      /education/    → agentic-engineering/ (AI 企業培訓正式商品頁，含 #ai-research 應用情境模組) ai/ (免費 AI 學習入口) → learn/ai-basics/ (AI 入門自學教材：總覽＋history/ llm/ prompt/ mcp/ skill/ agent/ 六幕)
                              modeling/ crypto/ (enterprise soochow trading defi nft web3-essentials/)
-                             software-engineering/ (軟體工程學習分享：時間軸入口＋九區總覽 events people techniques books play ai-views industry generations glossary、單則頁、五張圖解、learn/from-zero/ 六幕)
+                             software-engineering/ (軟體工程學習分享：大廳、timeline/ 五十多年的時間軸、八大主題 testing…security、superintelligence/ 八課、九區總覽 events people techniques books play ai-views industry generations glossary、單則頁、五張圖解、learn/from-zero/ 六幕)
+                             llms.txt (整區頁面清單，給 AI 檢索用，由 _data/edu_zone.yml 的 llms 分組產生)
                              claude-code/ → 轉址 agentic-engineering/（ADR 0003）；ai-crypto-research/ → 轉址 agentic-engineering/#ai-research（ADR 0005）
 洽詢          /contact/      ← 全站單一洽詢表單；?service=<topic>&from=<page> 預選主題並帶 GA4 來源（option value 是 GA4 連續性鍵，改名只改顯示文字）
 人類圖        /human-design/ ← client-side tool (see Human Design Generator below)
@@ -76,6 +77,7 @@ NFT策展       /nft/          ← separate mini-site, copied as-is (no layouts 
 - `use_bazi_daily` — Loads the daily-wuxing tool (`bazi-daily.js`, day-pillar arithmetic only, no astronomy engine) via `scripts.html`.
 - `use_iching` — Loads the I Ching tool (`iching-ui.js` → `iching-cast`/`iching-hexagrams`(64 King Wen)/`iching-data-texts`/`iching-svg` + `core-rng`) via `scripts.html`. Coins/plum-number/plum-time casting → primary + moving lines + resulting hexagram.
 - `hero_image` — Opt-in top banner on single article pages (requires `cover_image`; default off). Site convention: synced LinkedIn/X articles set it `true`; `cover_image` alone still drives list cards / og:image / JSON-LD.
+- **教育訓練區專用**（`/education/` 底下）：`art`（首屏插畫的代號，對 `_data/edu_art.yml`，寫了就載入大廳樣式）、`kt`（大標斷點，`前半｜後半`）、`crumb`（麵包屑短名）、`zone_end`（`false` 不放頁尾兩段、`next` 只放相鄰主題）。說明見下方「Education — 整區共用」。
 - **SEO / structured-data fields**: `seo_title` (`<title>` override), `keywords` (meta keywords), `breadcrumbs` (array of `{name, url}` → visible breadcrumb + `BreadcrumbList` JSON-LD via `breadcrumbs-jsonld.html`). See `_includes/head.html` for the full set of SEO/OpenGraph fields.
 
 ## Asset Paths
@@ -135,12 +137,29 @@ A client-side tool framed as a **workplace reflection** aid (not fortune-telling
 - **Nav**: 「自我探索」dropdown（`_includes/header.html` 頂部 `explore_navs` 清單控制父層高亮）收 總覽/人類圖/塔羅/奇門策略地圖；行動儀式類（今日一牌等）不進主導航。首頁 services 區下方有 `.explore-home-cta` banner 導入 hub。
 - **Styles**: 共用樣式集中在 `assets/css/style.css` 末尾（「自我探索實驗室」＋「奇門」兩個 section）；daily 頁翻牌 CSS 走頁面 `extra_css`。調色板沿用塔羅頁（金 `#E5A300` / 暖底 `#fffaf0→#fdf3e0`）。
 
+## Education — 整區共用（`/education/` 底下每一頁，2026-12-25 改版）
+
+麵包屑、區內導覽、結尾、結構化資料都由 `_layouts/default.html` 自動放，頁面自己不用寫。規則由 `tests/edu-zone.test.mjs` 把關，漏了會說是哪一頁、該改哪個檔。
+
+| 要改什麼 | 改哪裡 |
+|---|---|
+| 區名、中間層名稱、培訓帶那一句話、哪些頁是清單或教材、`education/llms.txt` 的分組 | `_data/edu_zone.yml`（`zones`、`names`、`band`、`lists`、`resources`、`llms`） |
+| 頁尾「和這一頁有關的其他主題」 | `_data/edu_links.yml`（`titles` 給名字、`links` 給去處和理由） |
+| 首屏插畫、取景中心、光線座標 | `_data/edu_art.yml`；圖在 `assets/img/edu/`（原圖、`-960`、`-depth` 景深圖） |
+| 分享圖 | `python -X utf8 tools/build-edu-og.py`（產圖到 `assets/img/edu/og/`，對照寫進 `_data/edu_og.json`，`_includes/head.html` 自動套用） |
+| 總入口「用課堂上教的方法做的」九份證據、企業培訓頁四份檔案 | `_data/edu_proof.yml`、`_data/edu_files.yml`（引文會到原檔逐句比對） |
+
+- **版型元件**（`_includes/education/`）：大廳用 `hall-hero`、`living`（會動的插畫）、`station`（一站）、`bubbles`（問題泡泡＋搜尋）、`articles`（文章列）；每頁共用 `zone-nav`、`team-band`（中段培訓帶）、`zone-end`、`zone-jsonld`；企業培訓頁用 `line`（關掉一道檢查的互動）、`files`、`talks`、`ask`、`who-photo`；`kt` 處理大標斷行。**元件裡的變數一律加自己的前綴**：Jekyll 的 include 和頁面共用變數，同名會互相蓋掉而且不報錯。
+- **樣式**：`edu-zone.css`（整區）、`edu-hall.css`（有 `art` 的頁）、`edu-course.css`（兩個企業培訓頁）。
+- **程式**：`edu-zone.js`（整區：事件紀錄、複製）、`edu-hall.js`＋`living-art.js`（大廳）、`edu-hub.js`（總入口的地圖與課程建議單）、`edu-line.js`（企業培訓頁）。新增互動元件時，在 `edu-zone.js` 的 `MAP` 加一列，才會記到有沒有人用。
+- **課程建議單與「談這一種」**：內容存進瀏覽器這個分頁的 `sessionStorage.edu_brief`，`/contact/` 只在 `from=edu_planner` 或 `from=edu_format` 時帶進訊息欄，不進網址。
+
 ## Education — AI 路徑（`/education/agentic-engineering/`, `/education/ai/`）
 
 決策紀錄在私有 `docs/adr/`（0001–0005）。
 
-- **Agentic Engineering 企業培訓**（`education/agentic-engineering/index.html`，`layout: home`）：AI 企業培訓唯一的正式商品頁，資料源 `_data/courses/agentic_engineering.yml`（formats / principles / lessons / outcomes / faq / stats / `applications`）。`applications` 是「應用情境模組」清單，每筆渲染成一個 `id={{ app.id }}` 的段落（目前只有 `ai-research`＝AI 研究流程應用模組，由舊 AI × Crypto 合作課併入，ADR 0005）；洽詢連結走 `/contact/?service=…&from=agentic_engineering_page`，點擊送 `contact_cta_click`（`service` 沿用洽詢表單 option value）。共用元件在 `_includes/education/`（hero / cta / instructor）＋ `assets/css/education.css`（`edu-` 前綴）。
+- **Agentic Engineering 企業培訓**（`education/agentic-engineering/index.html`，`layout: home`）：AI 企業培訓唯一的正式商品頁，資料源 `_data/courses/agentic_engineering.yml`（formats / gates / lessons / faq / `applications`；`plain`、`plain_take` 是給非工程背景看的說法，培訓帶、建議單和這一頁的主句都用它）。`applications` 是「應用情境模組」清單，每筆渲染成一個 `id={{ app.id }}` 的段落（目前只有 `ai-research`＝AI 研究流程應用模組，由舊 AI × Crypto 合作課併入，ADR 0005）；洽詢連結走 `/contact/?service=…&from=agentic_engineering_page`（「談這一種」用 `edu_format`，會把選的那一種帶進訊息欄），點擊送 `contact_cta_click`（`service` 沿用洽詢表單 option value）。模特兒頁與舊課程頁仍用 `_includes/education/`（hero / instructor）＋ `assets/css/education.css`（`edu-` 前綴）。
 - **轉址頁**：`education/claude-code/`（ADR 0003）與 `education/ai-crypto-research/`（ADR 0005）都是 `layout: null` + `redirect_to` + `sitemap: false`（jekyll-redirect-from；`redirect_to` 經 `absolute_url`，`#fragment` 會保留）。舊網址不刪，保留外部連結與搜尋累積。
-- **免費 AI 學習入口**（`education/ai/index.html`）：文章入口，與付費商品頁分開（ADR 0003）。
+- **免費 AI 學習入口**（`education/ai/index.html`）：四站自學教材、知識庫、提示詞小抄與文章的大廳，與付費商品頁分開（ADR 0003）。
 - **AI 自學教材**（`education/ai/learn/<module>/`，目前 `ai-basics`）：資料源 `_data/ai_learn.yml`（`modules[]` → `chapters[]`：slug／act／title／summary／color／status，各章 `further` 延伸學習連結：official／extra／column）。總覽頁 `education/ai/learn/ai-basics/index.html`；六幕章節頁用 `layout: ai-learn-chapter`（front matter `ai_module`、`ai_chapter`；章序、上下章、識別色都由 yml 決定）。元件 `_includes/ai-learn/*`（`illus`＝插畫位／`.webp` 須有 `-768.webp` 小圖，`chref`＝章節互連，`rail`）。樣式 `use_ai_learn: true` 載 `assets/css/ai-learn.css`，`chapter_css: true` 另載 `assets/css/ai-learn/<module>/<chapter>.css`。插畫在 `assets/img/ai-learn/<module>/`。測試 `tests/ai-learn.test.mjs`（yml 結構、章節頁對得到 yml、chref slug、誤會卡指向）。新增單元：yml 加一筆 module＋建對應頁面，並同步 `llms.txt`。
 - `_data/courses/claude_code.yml` 目前無頁面引用（`/education/claude-code/` 轉址後遺留）。

@@ -2,7 +2,7 @@
 kind: "art"
 key: "art-rewrite"
 title: "Things You Should Never Do, Part I"
-seo_title: "〈Things You Should Never Do, Part I〉：舊程式裡醜醜的那幾行"
+seo_title: "〈Things You Should Never Do, Part I〉：醜程式是修過的 bug"
 description: "舊程式裡醜醜的那幾行，是以前修過的 bug。以 Netscape 重寫瀏覽器為例，說從零重寫是軟體公司最嚴重的策略錯誤。"
 year: "2000"
 group: "老手的判斷"

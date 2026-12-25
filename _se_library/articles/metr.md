@@ -2,7 +2,7 @@
 kind: "art"
 key: "art-metr"
 title: "METR：AI 讓老手變快了嗎"
-seo_title: "〈METR：AI 讓老手變快了嗎〉：開發者覺得省了兩成時間"
+seo_title: "〈METR：AI 讓老手變快了嗎〉：覺得省兩成，量出來多花一成九"
 description: "開發者覺得省了兩成時間，量出來卻多花了一成九。16 位老手，在自己很熟的專案裡挑出 246 件真的要做的工作，每一件用抽籤決定能不能用 AI。"
 year: "2025；2026 更新"
 group: "AI 與工程"

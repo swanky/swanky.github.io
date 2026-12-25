@@ -150,6 +150,8 @@ extra_css: |
         applyHint(service);
       }
     }
+    // 從教育首頁的課程建議單、企業培訓頁的「談這一種」過來：把那一段先填進訊息欄，訪客可以改（只存在這個分頁，不放進網址）
+    try { var brief = sessionStorage.getItem('edu_brief'); if (brief && /^edu_(planner|format)$/.test(position)) document.getElementById('cf-message').value = brief; } catch (e) {}
     // 訪客自己改下拉時，提示跟著換
     var topicSel = document.getElementById('cf-topic');
     if (topicSel) topicSel.addEventListener('change', function () { applyHint(topicSel.value); });

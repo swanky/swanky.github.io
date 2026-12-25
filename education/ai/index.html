@@ -1,120 +1,80 @@
 ---
 layout: home
+art: ai
 title: AI 學習分享
-seo_title: Agentic Engineering 與 AI 開發實戰文章
-description: 史旺基的 AI 學習分享，整理 Agentic Engineering、coding agent、規格、測試、治理與 Claude Code 實戰。這裡是免費內容入口，企業培訓另有獨立商品頁。
-keywords: Agentic Engineering,AI開發,coding agent,Claude Code,Codex,規格驅動,AI學習,史旺基
+seo_title: AI 免費自學：入門教材、AI 知識庫與提示詞小抄
+description: 四站免費教材共 19 幕，從 LLM、Prompt、MCP、Skill 講到請 AI 幫忙寫程式；另有 12 題 AI 知識庫、76 個名詞、17 段提示詞小抄，以及 Agentic Engineering 與 Claude Code 實戰文章。
+keywords: AI 自學,AI 入門,提示詞,AI 知識庫,Agentic Engineering,Claude Code,coding agent,史旺基
 nav_active: education
 # 11 篇文章的網址前綴是 /claude-code/，但那層沒有索引頁；把它導來這裡當落地頁
 redirect_from:
   - /ai-tutorial/
   - /claude-code/
-breadcrumbs:
-  - name: 主頁
-    url: /
-  - name: 教育訓練
-    url: /education/
-  - name: AI 學習分享
-    url: /education/ai/
 ---
-<main id="main" class="education-page">
-  {% include education/hero.html eyebrow="Free Learning" status="免費自學資源" title="AI 學習分享" lead="我不太想再做一份工具快捷鍵大全。這裡整理的是規格、驗證、治理與交付：工具換了，仍然能留下來的那套方法。" banner="/assets/img/ai-learn/ai-basics/h1.webp" banner_width="1536" banner_height="1024" banner_alt="AI 生成插畫：科技教室裡，戴白色笑臉大帽的老師一手按著控制台講解，實習生史旺姬伸手碰觸發光的對話框；中央浮著代表 LLM、Prompt、MCP、Skill、Agent 的五個發光物件：藍色光球、青色對話框、綠色連接線、紅色手冊和深藍色循環箭頭" primary_href="/technical/agentic-engineering/" primary_label="從 Agentic Engineering 系列開始" secondary_href="#latest" secondary_label="看最新文章" %}
+{%- assign mods = site.data.ai_learn.modules | where: 'status', 'published' -%}
+{%- assign acts = 0 -%}{%- assign n = 0 -%}{%- for m in mods -%}{%- if m.url contains '/education/ai/' -%}{%- assign acts = acts | plus: m.chapters.size -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- assign tasks = site.data.prompt_tasks | concat: site.data.prompt_classics -%}
+{%- assign terms = site.data.ai_wiki_terms -%}
+{%- assign questions = site.pages | where: 'layout', 'ai-wiki' | sort: 'order' -%}
+{%- comment -%}
+收錄規則：分類是 claude-code，或標籤含 claude-code／ai-agent／agentic-engineering（新的 AI 文一律用 technical 分類，靠標籤進來）。
+site.posts 已是新到舊、每篇只走一次，所以不會重複。
+排除 cta_context 為 ai-visual（AI 影像創作，如角色設計、舞蹈影片實驗）或 web3（NFT、鏈上錢包）的文章：讀者是另一群人，各有自己的專區入口。
+{%- endcomment -%}
+{%- assign ai_articles = '' | split: '' -%}
+{%- for post in site.posts -%}
+  {%- if post.cta_context == 'ai-visual' or post.cta_context == 'web3' -%}{%- continue -%}{%- endif -%}
+  {%- if post.categories contains 'claude-code' or post.tags contains 'claude-code' or post.tags contains 'ai-agent' or post.tags contains 'agentic-engineering' -%}{%- assign ai_articles = ai_articles | push: post -%}{%- endif -%}
+{%- endfor -%}
+{%- assign wiki = '/education/ai/wiki/' | relative_url -%}{%- assign sheet = '/education/ai/prompt-cheatsheet/' | relative_url -%}
+<main id="main" class="education-page hall" data-hall="ai" style="--z:#3f8cff;--zi:#1f5fd0;--night:{{ site.data.edu_art.ai.night }}">
+{%- capture facts -%}
+<li><a href="#stations"><b data-up>{{ acts }}</b><span>幕自學教材</span></a></li><li><a href="#wiki"><b data-up>{{ questions.size | plus: terms.size }}</b><span>條問題與名詞</span></a></li><li><a href="#prompts"><b data-up>{{ tasks.size }}</b><span>段提示詞小抄</span></a></li><li><a href="#latest"><b data-up>{{ ai_articles.size }}</b><span>篇實戰文章</span></a></li>
+{%- endcapture -%}
+{%- assign start = '/education/ai/learn/ai-basics/' | relative_url -%}
+{% include education/hall-hero.html art="ai" zone="AI 學習分享" title="先會問，｜再學會驗收" lead="從弄懂 LLM、寫好一段交辦，到把做事的方法寫成 AI 會照著做的說明書。不用先懂技術，每一幕都有圖，也有練習。" a_href=start a_label="從第 1 站開始" b_href="#wiki" b_label="查一個問題" facts=facts %}
 
-  <section class="edu-section edu-section--compact">
-    <div class="edu-container"><div class="edu-callout edu-callout--blue"><strong>免費內容與企業培訓分開。</strong>這一頁讓你先讀我的方法與限制；要替團隊安排 2–3 小時、半天或 9 堂培訓，再前往 Agentic Engineering 商品頁。</div></div>
-  </section>
+<section id="stations" class="h-sec"><div class="h-in"><span id="self-study"></span>
+  <header class="h-hd"><i class="nd" data-ln aria-hidden="true"><i class="bi bi-signpost-2"></i></i><h2>{% include education/kt.html t="四站，從弄懂名詞，｜到驗收成果" %}</h2><p>照順序讀最順。已經在用 AI 的人，看哪一站寫的像你，直接跳過去。每一份都免費，讀完可以做自我檢核。</p></header>
+  {%- assign qs = "聽過 LLM、Prompt、Agent，要解釋卻說不清楚的人，從這裡開始。不需要任何技術背景。|已經會用 AI 聊天，同一件事卻每次都要從頭講一遍。|手上有幾段常用的交辦，想寫成 AI 會自己翻開的說明書。|已經請 AI 幫忙寫程式，常常不知道它有沒有驗過，換一場對話又接不下去。" | split: '|' -%}
+  {%- assign k = 0 -%}
+  {%- assign order = 'ai-basics,prompt-writing,skill-tour,coding-agent-basics' | split: ',' -%}
+  {%- for id in order -%}{%- assign m = mods | where: 'slug', id | first -%}{%- if m -%}{%- assign q = qs[k] -%}{%- assign k = k | plus: 1 -%}{%- assign odd = k | modulo: 2 -%}{%- assign flip = false -%}{%- if odd == 0 -%}{%- assign flip = true -%}{%- endif -%}
+  {%- capture extra -%}{%- if m.slug == 'ai-basics' -%}<a class="hb" href="{{ '/education/ai/learn/ai-basics/history/' | relative_url }}#try">先玩：用單車照練習認圖</a>{%- elsif m.slug == 'coding-agent-basics' -%}<a class="hb" href="{{ '/education/ai/learn/coding-agent-basics/handoff/' | relative_url }}#try">先玩：驗收一個報名連結</a>{%- endif -%}{%- endcapture -%}
+  {% include education/station.html m=m n=k q=q flip=flip extra=extra %}
+  {%- endif -%}{%- endfor -%}
+  <article class="st" data-st style="--z:#ffc23a;--zi:#8a5d00">
+    <div class="st__t"><i class="nd" data-ln data-c="#ffc23a" aria-hidden="true"><i class="bi bi-arrow-left-right"></i></i>
+      <p class="st__k">轉到軟體工程線<span>8 課</span></p>
+      <h3>超級智慧時代的軟體工程</h3>
+      <p class="st__q">工具會用了，還有八個問題要由人決定：為什麼做、哪些事可以放手、憑什麼相信它做對了、出事誰停得下來。要開會談需求、要決定哪些事能交給 AI 的人適合讀，不寫程式也看得懂。</p>
+      <p class="st__a"><a class="hb" href="{{ '/education/software-engineering/superintelligence/why/' | relative_url }}">從第 1 課開始</a><a class="hb" href="{{ '/education/software-engineering/superintelligence/' | relative_url }}">先看八課的全貌</a></p></div>
+    <a class="st__p" href="{{ '/education/software-engineering/superintelligence/' | relative_url }}" aria-hidden="true" tabindex="-1"><img src="{{ '/assets/img/edu/si-course-768.webp' | relative_url }}" srcset="{{ '/assets/img/edu/si-course-768.webp' | relative_url }} 768w, {{ '/assets/img/edu/si-course.webp' | relative_url }} 1536w" sizes="(max-width: 900px) 92vw, 620px" width="1536" height="1024" alt="" loading="lazy" decoding="async"></a>
+  </article>
+</div></section>
 
-  <section id="self-study" class="edu-section">
-    <div class="edu-container"><div class="edu-callout"><strong>追問三次還是不對？</strong> 到 <a href="{{ '/education/ai/wiki/' | relative_url }}">AI 知識庫</a> 查做法和名詞。想直接複製一句，打開 <a href="{{ '/education/ai/prompt-cheatsheet/' | relative_url }}">台灣版提示詞小抄</a></div></div>
-    <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">Start Here</span><h2>完全沒碰過？先從自學教材開始</h2><p>四份免費教材，排成四站：前三站給非工程背景的人，用故事和比喻從基本名詞講到自己寫說明書，每一段都有小測驗；第 4 站給已經開始讓 AI 幫忙寫程式的人。照順序讀最順，也可以看每一站的「適合誰」直接跳。</p></header>
-      {%- comment -%}每個已上線單元一列大圖橫幅；左側用單元 mosaic 指定的六張插畫小圖拼排（各幕開場插畫），避免重複頁首 hero 那張圖（拼圖為裝飾，alt 留空）{%- endcomment -%}
-      <div class="edu-course-rows">
-        {% for m in site.data.ai_learn.modules %}{% if m.status == 'published' and m.zone == nil %}
-        {% assign live = m.chapters | where: "status", "published" %}
-        <article class="edu-course-row">
-          <div class="edu-course-row__media edu-course-row__media--mosaic{% if m.mosaic.size == 2 %} edu-course-row__media--mosaic-2{% endif %}">{% for k in m.mosaic %}{% capture m_cover %}/assets/img/ai-learn/{{ m.slug }}/{{ k }}-768.webp{% endcapture %}<img src="{{ m_cover | relative_url }}" alt="" width="768" height="512" loading="lazy" decoding="async">{% endfor %}<span class="edu-media-label">AI 生成插畫</span></div>
-          <div class="edu-course-row__body">
-            <div class="edu-badges">{% if m.station %}<span class="edu-badge">第 {{ m.station }} 站</span>{% endif %}<span class="edu-badge edu-badge--muted">免費自學</span><span class="edu-badge edu-badge--muted">已上線 {{ live.size }}／{{ m.chapters.size }} 幕</span></div>
-            <h3>{{ m.title }}</h3><p>{{ m.description }}{% if m.audience %}<br><strong>適合誰：</strong>{{ m.audience }}{% endif %}</p>
-            <a class="edu-btn" href="{{ m.url | relative_url }}">開始學習</a>
-            {% if m.slug == 'ai-basics' %}
-            <a class="edu-btn edu-btn--ghost" href="{{ '/education/ai/learn/ai-basics/history/' | relative_url }}#try">用單車照練習認圖</a>
-            {% elsif m.slug == 'coding-agent-basics' %}
-            <a class="edu-btn edu-btn--ghost" href="{{ '/education/ai/learn/coding-agent-basics/handoff/' | relative_url }}#try">試著驗收報名連結</a>
-            {% endif %}
-          </div>
-        </article>
-        {% endif %}{% endfor %}
-        <article class="edu-course-row">
-          <div class="edu-course-row__media edu-course-row__media--diagrams" style="grid-template-columns:minmax(0,1fr)"><img src="{{ '/assets/img/after-ai/course.webp' | relative_url }}" alt="史旺姬把一本書交給機器人，史旺基的化身拿著核可章站在後面" width="1200" height="800" loading="lazy" decoding="async"></div>
-          <div class="edu-course-row__body">
-            <div class="edu-badges"><span class="edu-badge">四站之後，換到軟體工程區</span><span class="edu-badge edu-badge--muted">免費自學</span></div>
-            <h3>超級智慧時代的軟體工程</h3><p>工具會用了，還有八個問題要由人決定：為什麼做、哪些事可以放手、憑什麼相信它做對了、出事誰停得下來。一課回答一個：先懂三個道理，再學一種做法，拿同一個案子走一次，附小測驗和空白範本。<br><strong>適合誰：</strong>明天要開會談需求的人、要決定哪些事能交給 AI 的人；不寫程式也讀得懂。</p>
-            <a class="edu-btn" href="{{ '/education/software-engineering/superintelligence/why/' | relative_url }}">從第 1 課開始</a>
-            <a class="edu-btn edu-btn--ghost" href="{{ '/education/software-engineering/superintelligence/' | relative_url }}">先看全貌</a>
-            <a class="edu-btn edu-btn--ghost" href="{{ '/education/software-engineering/superintelligence/' | relative_url }}#try">先練八份「放不放行」</a>
-          </div>
-        </article>
-      </div>
+<section id="wiki" class="h-sec h-sec--cream">
+  <div class="h-in"><header class="h-hd"><i class="nd" data-ln data-c="#3f8cff" aria-hidden="true"><i class="bi bi-search"></i></i><h2>{% include education/kt.html t="用到一半卡住，｜先看有沒有人問過" %}</h2><p>{{ questions.size }} 題各有三步做法、圖解、反例和練習，{{ terms.size }} 個名詞用白話講完。打你遇到的狀況就好，例如「忘記」「週報」「權限」。</p>
+  <form class="fd" action="{{ wiki }}" role="search" data-ez-search="ai_wiki_hall"><label class="visually-hidden" for="hq">查問題或名詞</label><input id="hq" name="q" type="search" maxlength="100" autocomplete="off" enterkeyhint="search" placeholder="例如 Token、週報"><button type="submit">查</button></form></header></div>
+  {% include education/bubbles.html items=questions rows=2 copies=4 %}
+  <div class="h-in"><p class="h-hd" style="margin:0"><a class="hb" href="{{ wiki }}">打開 AI 知識庫，照四條路線讀</a></p></div>
+  <div class="h-in pp" id="prompts">
+    <header class="h-hd"><i class="nd" data-ln aria-hidden="true"><i class="bi bi-clipboard-check"></i></i><h2>{% include education/kt.html t="要現成的，｜抄一段走" %}</h2><p>台灣版提示詞小抄有 {{ tasks.size }} 段，貼在你的任務後面就能用。每一段都告訴你，拿到答案先查哪裡。</p></header>
+    <div class="pp__l">
+    {%- assign pick = "taiwan-rewrite,meeting-actions,polish,verify-quotes,clarify-needs" | split: ',' -%}
+    {%- for id in pick -%}{%- assign t = tasks | where: 'id', id | first -%}{%- if t -%}
+    <details name="pp"{% if forloop.first %} open{% endif %} data-ez-widget="prompt_teaser"><summary><b>{{ t.title }}</b><span>{{ t.hint }}</span></summary>
+      <div class="pp__b"><p class="pp__q" id="pp-{{ t.id }}">{{ t.quick }}</p><p class="pp__c"><b>拿到答案先查</b>{{ t.inspect }}</p><p class="pp__a"><button type="button" class="ez-btn" data-ez-copy="pp-{{ t.id }}">複製這一段</button><a class="hb" href="{{ sheet }}#pick={{ t.id }}">換成我的任務</a></p></div></details>
+    {%- endif -%}{%- endfor -%}
     </div>
-  </section>
+    <p class="h-hd" style="margin:22px 0 0"><a class="hb" href="{{ sheet }}">看全部 {{ tasks.size }} 段小抄</a></p>
+  </div>
+</section>
 
-  <section class="edu-section edu-section--tint">
-    <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">Learning Map</span><h2>先看結構，再追工具</h2><p>文章分成三層：心智模型、工程方法、實戰工作流。Claude Code 是重要案例，但不是全部。</p></header>
-      <div class="edu-card-grid">
-        <article class="edu-card"><div class="edu-badges"><span class="edu-badge">01</span></div><h3>心智模型</h3><p>AI 放大的不只是速度，也放大需求拆解、品質判斷與管理方式的差異。</p></article>
-        <article class="edu-card"><div class="edu-badges"><span class="edu-badge">02</span></div><h3>工程方法</h3><p>規格、設計邊界、測試與文件，讓「生成得快」不至於變成「收拾得久」。</p></article>
-        <article class="edu-card"><div class="edu-badges"><span class="edu-badge">03</span></div><h3>實戰工作流</h3><p>Claude Code、Codex、Skills、MCP 與多 Agent 協作，放回完整交付流程裡理解。</p></article>
-      </div>
-    </div>
-  </section>
+{% include education/team-band.html %}
 
-  <section id="latest" class="edu-section">
-    <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">Latest</span><h2>近期 AI 實戰文章</h2><p>先讀一篇真的遇過的問題，再決定要不要接受工具商替你定義工作方式。想看 AI Agent、Web3 與 RWA 的深度文章，另有 <a href="{{ '/technical/articles/' | relative_url }}">技術專欄</a>。</p></header>
-      {%- comment -%}
-      收錄規則：分類是 claude-code，或標籤含 claude-code／ai-agent／agentic-engineering（新的 AI 文一律用 technical 分類，靠標籤進來）。
-      site.posts 已是新到舊、每篇只走一次，所以不會重複。
-      排除 cta_context 為 ai-visual（AI 影像創作，如角色設計、舞蹈影片實驗）或 web3（NFT、鏈上錢包）的文章：讀者是另一群人，各有自己的專區入口。
-      前 12 篇用卡片，其餘收在下方「看全部」清單裡（技術專欄列表只收 technical 分類，不能把讀者導過去找 claude-code 分類的舊文）。
-      {%- endcomment -%}
-      {% assign ai_articles = '' | split: '' %}
-      {% for post in site.posts %}
-        {% if post.cta_context == 'ai-visual' or post.cta_context == 'web3' %}{% continue %}{% endif %}
-        {% if post.categories contains 'claude-code' or post.tags contains 'claude-code' or post.tags contains 'ai-agent' or post.tags contains 'agentic-engineering' %}
-          {% assign ai_articles = ai_articles | push: post %}
-        {% endif %}
-      {% endfor %}
-      {% assign sorted_articles = ai_articles | slice: 0, 12 %}
-      {%- comment -%} 列表卡片用 640px 的 -card.jpg 縮圖（有就用、沒有退回原圖），做法同 _includes/article-card-grid.html {%- endcomment -%}
-      {% assign card_thumbs = site.static_files | where_exp: "f", "f.path contains '-card.jpg'" | map: "path" %}
-      <div class="edu-card-grid">
-        {% for article in sorted_articles %}
-        <article class="edu-card">
-          {% if article.cover_image %}{% assign card_src = article.cover_image %}{% assign card_thumb = card_src | replace: '.jpg', '-card.jpg' | replace: '.jpeg', '-card.jpg' | replace: '.JPG', '-card.jpg' %}{% if card_thumb != card_src and card_thumbs contains card_thumb %}{% assign card_src = card_thumb %}{% endif %}{% assign card_dims = site.data.image_dims[card_src] %}<img class="edu-card__image" src="{{ card_src | relative_url }}" alt="{{ article.cover_alt | default: article.title }}"{% if card_dims %} width="{{ card_dims[0] }}" height="{{ card_dims[1] }}"{% endif %} loading="lazy" decoding="async">{% endif %}
-          <div class="edu-badges"><span class="edu-badge edu-badge--muted">{{ article.date | date: "%Y-%m-%d" }}</span></div>
-          <h3>{{ article.title }}</h3>
-          {% if article.description %}<p>{{ article.description }}</p>{% endif %}
-          <a class="edu-card__link" href="{{ article.url | relative_url }}">閱讀文章 →</a>
-        </article>
-        {% endfor %}
-      </div>
-      {% if ai_articles.size > 12 %}
-      <details class="edu-details edu-all-articles">
-        <summary>看全部 AI 文章（另有 {{ ai_articles.size | minus: 12 }} 篇較早的文章）</summary>
-        <div class="edu-details__body">
-          <ul class="edu-article-list">
-            {% for article in ai_articles offset: 12 %}
-            <li><span class="edu-article-list__date">{{ article.date | date: "%Y-%m-%d" }}</span><a href="{{ article.url | relative_url }}">{{ article.title }}</a></li>
-            {% endfor %}
-          </ul>
-        </div>
-      </details>
-      {% endif %}
-    </div>
-  </section>
-
-  <section class="edu-section edu-section--dark"><div class="edu-container"><header class="edu-section-head"><span class="edu-eyebrow">For Teams</span><h2>想把方法帶進團隊？</h2><p>Agentic Engineering 企業培訓目前以試辦方案開放洽詢。方法跨工具，Claude Code 作主要示範環境。</p></header><a class="edu-btn edu-btn--light" href="{{ '/education/agentic-engineering/' | relative_url }}">查看企業試辦方案</a></div></section>
+<section id="latest" class="h-sec"><div class="h-in">
+  <header class="h-hd"><i class="nd" data-ln aria-hidden="true"><i class="bi bi-journal-text"></i></i><h2>{% include education/kt.html t="做過的、讀過的，｜寫成 AI 實戰文章" %}</h2><p>規格、驗證、治理和交付都有。有的是自己做專案碰到的，有的是讀完別人的演講和文章整理的。想看 AI Agent、Web3 與 RWA 的長文，另有<a href="{{ '/technical/articles/' | relative_url }}">技術專欄</a>。</p></header>
+  {% include education/articles.html list=ai_articles %}
+</div></section>
 </main>

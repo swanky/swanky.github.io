@@ -801,11 +801,11 @@ a.ae-chapter-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px r
 .ae-flip__face--back .ae-flip__toggle:hover { background: rgba(255, 255, 255, .12); }
 
 /* 沒有 JS：藏起按了沒反應的控制項、攤開答案與分頁 */
-.ae-page:not(.ae-js) :is([data-sample], [data-sample-clear], [data-add], [data-summarize], [data-clear], [data-step], [data-mode], [data-chat-next], [data-ae-flip-all], [data-ae-done], [data-ae-quiz-reset], .ae-sort__choices, .ae-progress, .ae-check__score, .ae-desk__meter, .ae-gloss__tools, .ae-range, .ae-range-labels) { display: none !important; }
-.ae-page:not(.ae-js) .ae-sort__feedback[hidden], .ae-page:not(.ae-js) [role="tabpanel"][hidden], .ae-page:not(.ae-js) .ae-quiz__result[hidden] { display: block !important; }
-.ae-page:not(.ae-js) .ae-flip__inner { display: block; transform: none !important; }
-.ae-page:not(.ae-js) .ae-flip__face { position: relative; transform: none; backface-visibility: visible; margin-bottom: .75rem; }
-.ae-page:not(.ae-js) .ae-flip__hint { display: none; }
+html:not(.ae-js) .ae-page:not(.ae-js) :is([data-sample], [data-sample-clear], [data-add], [data-summarize], [data-clear], [data-step], [data-mode], [data-chat-next], [data-ae-flip-all], [data-ae-done], [data-ae-quiz-reset], .ae-sort__choices, .ae-progress, .ae-check__score, .ae-desk__meter, .ae-gloss__tools, .ae-range, .ae-range-labels) { display: none !important; }
+html:not(.ae-js) .ae-page:not(.ae-js) .ae-sort__feedback[hidden], html:not(.ae-js) .ae-page:not(.ae-js) [role="tabpanel"][hidden], html:not(.ae-js) .ae-page:not(.ae-js) .ae-quiz__result[hidden] { display: block !important; }
+html:not(.ae-js) .ae-page:not(.ae-js) .ae-flip__inner { display: block; transform: none !important; }
+html:not(.ae-js) .ae-page:not(.ae-js) .ae-flip__face { position: relative; transform: none; backface-visibility: visible; margin-bottom: .75rem; }
+html:not(.ae-js) .ae-page:not(.ae-js) .ae-flip__hint { display: none; }
 
 /* ===== 14. 插畫滿版（2026-10-08 站主：插畫放到整頁寬度） ===== */
 /* hero：文字在上、插畫在下滿版；內文插畫獨立一列、撐滿內容寬度 */
@@ -813,6 +813,26 @@ a.ae-chapter-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px r
 .ae-page .edu-hero__grid { grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 3.5vw, 2.75rem); }
 .ae-hero__grid > .ae-illus,
 .ae-page .edu-hero__grid > .ae-illus { width: 100%; }
+/* 教材總覽：首屏右邊放幕次目錄，進來就能直接挑一幕；插畫照舊整頁寬 */
+.ae-hc { display: none; }
+@media (max-width: 767.98px) { .ae-page .edu-hero__grid--hc h1 { font-size: clamp(2rem, 9vw, 2.9rem); line-height: 1.22; } }
+@media (min-width: 1100px) {
+  .ae-page .edu-hero__grid--hc { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: clamp(44px, 6vw, 96px); align-items: center; }
+  .ae-page .edu-hero__grid--hc > .ae-illus { grid-column: 1 / -1; }
+  .ae-page .edu-hero__grid--hc h1 { font-size: clamp(2.3rem, 3.6vw, 3.25rem); line-height: 1.2; }
+  .ae-hc { display: block; }
+  .ae-hc ol { list-style: none; margin: 0; padding: 0; }
+  .ae-hc li { position: relative; }
+  .ae-hc li + li::before { content: ""; position: absolute; left: 18px; top: calc(-50% + 19px); height: calc(100% - 38px); width: 3px; background: #dcd5c4; }
+  .ae-hc a { position: relative; display: grid; grid-template-columns: 39px minmax(0, 1fr); align-items: center; column-gap: 18px; min-height: 72px; padding: 10px 16px 10px 0; border-radius: 14px; color: var(--ae-ink, #10253d); text-decoration: none !important; transition: background .2s; }
+  .ae-hc i { grid-row: 1 / 3; display: grid; place-items: center; width: 39px; height: 39px; border: 3px solid var(--dot); border-radius: 50%; background: #fffdf9; color: var(--dot-ink); font: 800 1.02rem/1 var(--font-sans); transition: background .2s, color .2s; }
+  .ae-hc b { align-self: end; font: 600 1.32rem/1.4 var(--font-display); }
+  .ae-hc b:nth-last-child(2) { grid-row: 1 / 3; align-self: center; }
+  .ae-hc a > span:not(.visually-hidden) { align-self: start; color: var(--ae-muted, #5b6573); font-size: 1rem; line-height: 1.55; }
+  .ae-hc a:hover, .ae-hc a:focus-visible { background: linear-gradient(90deg, transparent 20px, color-mix(in srgb, var(--dot) 16%, transparent) 70px); }
+  .ae-hc a:hover i, .ae-hc a:focus-visible i, .ae-hc a.is-done i { background: var(--dot-ink); border-color: var(--dot-ink); color: #fff; }
+  .ae-hc a.is-done i { font-size: 0; } .ae-hc a.is-done i::after { content: "✓"; font-size: 1.05rem; }
+}
 .ae-question { max-width: 46rem; }
 .ae-lesson .edu-container > .ae-illus { margin: clamp(1.75rem, 3.5vw, 2.5rem) 0 0; }
 .ae-illus img { border-radius: clamp(12px, 1.6vw, 22px); }
@@ -829,14 +849,7 @@ a.ae-chapter-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px r
 .ae-further__meta { color: var(--ae-muted, #5b6573); font-size: .85rem; }
 .ae-further__note { color: var(--ae-body, #33404f); line-height: 1.75; font-size: .95rem; }
 .ae-further__item--feature { max-width: 46rem; margin-top: 1.25rem; }
-.ae-teamcta { padding: clamp(2rem, 5vw, 3.5rem) 0; }
-.ae-teamcta__box { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 2.5rem; align-items: center; padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: 20px; background: #fff8e6; border: 2px solid #e5a300; }
-.ae-teamcta__box h2 { font-size: clamp(1.35rem, 2.6vw, 1.8rem); margin: .4rem 0 .6rem; }
-.ae-teamcta__box p { margin: 0; line-height: 1.8; max-width: 40rem; }
-.ae-teamcta__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-@media (max-width: 767.98px) { .ae-teamcta__box { grid-template-columns: 1fr; } .ae-teamcta__actions .edu-btn { width: 100%; justify-content: center; } }
 .ae-further__title { color: #10253d; }
-.ae-further + .ae-teamcta { padding-top: 0; }
 
 /* ===== 16. 觸控、對比與長頁導覽（2026-10-08 網站體驗修正） ===== */
 /* 文字用深色變體：裝飾（底色塊、邊框、圖示）仍用品牌原色 */

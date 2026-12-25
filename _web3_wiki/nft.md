@@ -4,6 +4,7 @@ wiki: web3
 wiki_id: nft
 kind: term
 title: NFT
+seo_title: NFT 是什麼？和圖片、作品授權差在哪
 summary: NFT 是記在共用帳本上、每一枚都有自己編號的數位憑證，可以查到某一枚現在記在誰名下。
 description: 兩張卡面一樣的數位紀念卡，為什麼可以分開收藏？用編號看懂 NFT、圖片與作品授權的差別。
 aliases: [非同質化代幣, 非同質代幣, 非同質化通證, NFT, non-fungible token, 數位收藏品, 數字藏品, ERC-721]

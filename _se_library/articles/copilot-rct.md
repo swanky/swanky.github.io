@@ -2,7 +2,7 @@
 kind: "art"
 key: "art-copilot-rct"
 title: "GitHub Copilot 對照實驗"
-seo_title: "〈GitHub Copilot 對照實驗〉：同一題從零寫起，寫完的人裡"
+seo_title: "〈GitHub Copilot 對照實驗〉：寫完的人，平均少花 56% 的時間"
 description: "同一題從零寫起，寫完的人裡，用 Copilot 的平均少花 56% 的時間。研究招募 95 位專業開發者，隨機分組完成 JavaScript 程式設計任務。"
 year: "2023"
 group: "AI 與工程"

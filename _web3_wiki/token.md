@@ -4,6 +4,7 @@ wiki: web3
 wiki_id: token
 kind: term
 title: 代幣
+seo_title: 代幣是什麼？查得到數量，不等於換得到東西
 summary: 代幣是記在很多電腦共用的帳本上的一種單位，可以代表點數、票券等東西；每種能拿來做什麼，要看發行它的人訂的規則。
 description: 用園遊會餐券算一次代幣餘額，分清楚帳本能查的持有數量，以及要看活動辦法才知道的兌換條件。
 aliases: [代幣, token, tokens, 通證, 通証, 代币, 數位代幣]

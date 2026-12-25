@@ -2,7 +2,7 @@
 kind: "person"
 key: "person-stallman-raymond"
 title: "Richard Stallman 與 Eric S. Raymond"
-seo_title: "Richard Stallman 與 Eric S. Raymond：同一份程式碼公開"
+seo_title: "Richard Stallman 與 Eric S. Raymond：一個談權利，一個談效率"
 description: "Stallman 1985 年發表〈GNU 宣言〉，主張使用者有執行、研究、修改、分享的自由。Raymond 1997 年寫〈大教堂與市集〉…"
 year: "1985、1997"
 group: "推動開放原始碼的人"

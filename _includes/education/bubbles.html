@@ -1,0 +1,10 @@
+{%- comment -%}
+知識庫的問題排成幾列緩緩流動的對話泡泡，指到就停。參數：items（頁面陣列）、rows（幾列）、copies（同一排放幾份，預設 2；題目少、一排比螢幕短的時候要多放，不然會露白）。
+接在後面的每一份都 aria-hidden 且跳過 Tab。使用者要求減少動態時改成一般換行、不顯示複製的那份。
+{%- endcomment -%}
+{%- assign bbc = include.copies | default: 2 -%}{%- assign bbn = include.items.size | divided_by: include.rows -%}{%- assign bbr = include.items.size | modulo: include.rows -%}{%- if bbr > 0 -%}{%- assign bbn = bbn | plus: 1 -%}{%- endif -%}
+<div class="bb">
+{%- for bbi in (1..include.rows) -%}{%- assign bbo = bbi | minus: 1 | times: bbn -%}{%- assign bbx = include.items | slice: bbo, bbn -%}{%- if bbx.size > 0 -%}
+<div class="bb__r" style="--s:{{ bbi | modulo: 2 | times: 16 | plus: 64 }}s;--n:{{ bbc }}">{%- for q in bbx -%}<a href="{{ q.url | relative_url }}">{{ q.plain_title | default: q.title }}</a>{%- endfor -%}{%- for bbk in (2..bbc) -%}{%- for q in bbx -%}<a href="{{ q.url | relative_url }}" aria-hidden="true" tabindex="-1">{{ q.plain_title | default: q.title }}</a>{%- endfor -%}{%- endfor -%}</div>
+{%- endif -%}{%- endfor -%}
+</div>

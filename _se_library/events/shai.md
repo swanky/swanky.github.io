@@ -2,7 +2,7 @@
 kind: "event"
 key: "event-shai"
 title: "Shai-Hulud：會自己散播的套件"
-seo_title: "Shai-Hulud：會自己散播的套件（2025）：偷到一個人的鑰匙"
+seo_title: "Shai-Hulud：會自己散播的套件（2025）：偷到鑰匙，再毒下一個"
 description: "2025 年 9 月，美國的資安機關 CISA 警告，一支會自己複製、自己散播的程式（蠕蟲）入侵了超過 500 個 npm 套件。它先在開發者的電腦裡找鑰匙。"
 year: "2025"
 group: "被入侵的那幾次"

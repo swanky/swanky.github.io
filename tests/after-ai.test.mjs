@@ -120,7 +120,7 @@ test('八課各有一頁，題目、課號和總覽對得上', () => {
     const s = lesson[x.slug];
     assert.equal(fm(s, 'layout'), 'si-lesson'); assert.equal(fm(s, 'q'), x.id); assert.equal(fm(s, 'permalink'), `${URL_}${x.slug}/`);
     assert.equal(fm(s, 'title'), qs[i].match(/\n {2}t: (.+)/)[1].replaceAll('｜', ''), `${x.slug} 的標題要和總覽的課名一樣`);
-    assert.ok(fm(s, 'description').length <= 80 && fm(s, 'seo_title').length <= 40); assert.match(s, new RegExp(`name: 第 ${i + 1} 課, url: ${URL_}${x.slug}/`));
+    assert.ok(fm(s, 'description').length <= 80 && fm(s, 'seo_title').length <= 40); assert.equal(fm(s, 'crumb').replaceAll('"', ''), `第 ${i + 1} 課：${fm(s, 'title')}`, `${x.slug} 麵包屑最後一層要帶課號`);
     assert.ok(read('llms.txt').includes(`[第 ${i + 1} 課：${fm(s, 'title')}](https://swanky.github.io${URL_}${x.slug}/): ${fm(s, 'description')}`), `llms.txt 少了第 ${i + 1} 課，或說明不一樣`);
     const q = qs[i].replace(/ {2}tpl: \|\n(?: {4}.*\n|\n)+/g, ''), min = (han(JSON.stringify(x)) + han(q) + han(inc[`${x.id}.html`])) / 400;
     assert.ok(min > 4 && min < 8, `${x.slug} 光讀字要 ${min.toFixed(1)} 分鐘，加上動手和小測驗，總覽寫一課大約 10 到 15 分鐘`);
@@ -316,10 +316,10 @@ test('入口都接上了', () => {
   assert.equal(head.split(`'${URL_}'`).length - 1, 2, '導覽列和總覽面板各一條');
   const sub = head.slice(head.indexOf('<span>軟體工程學習分享</span>')); assert.ok(sub.slice(0, sub.indexOf('</ul>')).includes(`'${URL_}'`), '導覽列要放在「軟體工程學習分享」下面一層');
   assert.match(page, /^redirect_from:\n  - \/education\/after-ai\/$/m, '舊網址要轉過來');
-  for (const f of ['education/index.html', 'education/ai/index.html', 'education/software-engineering/index.html', '_includes/se-lib/more.html', '_layouts/se-topic.html', '_layouts/se-item.html']) { assert.ok(read(f).includes(URL_), `${f} 沒有連到這一頁`); assert.ok(!read(f).includes('/education/after-ai/'), `${f} 還連到舊網址`); }
+  for (const f of ['education/index.html', 'education/ai/index.html', 'education/software-engineering/index.html', '_includes/se-lib/more.html', '_layouts/se-topic.html', '_layouts/se-item.html']) { assert.ok(read(f).replaceAll('{{ S }}', '/education/software-engineering/').includes(URL_), `${f} 沒有連到這一頁`); assert.ok(!read(f).includes('/education/after-ai/'), `${f} 還連到舊網址`); }
   assert.ok(read('llms.txt').includes(`(https://swanky.github.io${URL_}): ${fm(page, 'description')}`));
   assert.match(read('_layouts/se-item.html'), /after_ai\.lessons\.lessons\[forloop\.index0\]/, '做法條目要連到那一課，不是總覽');
   assert.match(read('assets/data/site-pages.json'), /item\.layout == 'si-lesson'/, '站內搜尋的標題要帶課程名稱');
   for (const f of ['map.html', 'try.html']) assert.ok(inc[f].includes('ls.lessons[k].slug'), `${f} 要連到單課頁`);
-  for (const f of ['og.jpg', 'course.webp', 'belt-ai.webp', 'belt-self.webp', 'avatar-17152.webp', 'avatar-ji.webp']) assert.ok(existsSync(join(ROOT, 'assets/img/after-ai', f)), f); assert.ok(read('education/ai/index.html').includes('/assets/img/after-ai/course.webp'));
+  for (const f of ['og.jpg', 'course.webp', 'belt-ai.webp', 'belt-self.webp', 'avatar-17152.webp', 'avatar-ji.webp']) assert.ok(existsSync(join(ROOT, 'assets/img/after-ai', f)), f); assert.ok(read('education/ai/index.html').includes('/assets/img/edu/si-course')); // 2026-12-25 起大廳主圖用整張插畫，不放大去背拼貼
 });

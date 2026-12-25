@@ -1,0 +1,7 @@
+{%- comment -%}
+文章封面的 src／srcset／寬高。小卡片載 -card.jpg（640 寬，tools/make-cover-thumbs.ps1 產生），顯示得更大或高解析螢幕才載原圖；原圖不動、不壓縮。
+參數：image（封面路徑）、sizes（顯示寬度；手機寫 213px，兩倍和三倍螢幕才都會選到 640 寬的小卡片圖）。寬高取自 _data/image_dims.json；沒有小圖就只用原圖。
+{%- endcomment -%}
+{%- assign cv_d = site.data.image_dims[include.image] -%}{%- assign cv_c = include.image | replace: '.jpeg', '.jpg' | replace: '.jpg', '-card.jpg' -%}{%- assign cv_s = site.data.image_dims[cv_c] -%}
+src="{{ include.image | relative_url }}"{% if cv_s and cv_d and cv_d[0] > cv_s[0] %} srcset="{{ cv_c | relative_url }} {{ cv_s[0] }}w, {{ include.image | relative_url }} {{ cv_d[0] }}w" sizes="{{ include.sizes }}"{% endif %} width="{{ cv_d[0] | default: 1600 }}" height="{{ cv_d[1] | default: 900 }}"
+{%- comment -%}{%- endcomment -%}

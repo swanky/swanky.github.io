@@ -15,25 +15,16 @@ course_name: AI 入門：四個關鍵詞（免費自學教材）
 course_free: true
 course_workload: PT2H
 course_module: ai-basics
-breadcrumbs:
-  - name: 主頁
-    url: /
-  - name: 教育訓練
-    url: /education/
-  - name: AI 學習分享
-    url: /education/ai/
-  - name: AI 入門：四個關鍵詞
-    url: /education/ai/learn/ai-basics/
 ---
 {% assign mod = site.data.ai_learn.modules | where: "slug", "ai-basics" | first %}
 {% capture progress_keys %}{% for ch in mod.chapters %}{% if ch.status == 'published' %}{{ mod.slug }}/{{ ch.slug }},{% endif %}{% endfor %}{% endcapture %}
 <main id="main" class="education-page ae-page">
   <section class="edu-hero">
-    <div class="edu-container edu-hero__grid">
+    <div class="edu-container edu-hero__grid edu-hero__grid--hc">
       <div class="edu-hero__content">
         <span class="edu-hero__status">免費自學教材・第 1 站・給非工程背景・約 1.5–2 小時，可分幕讀</span>
         <span class="edu-eyebrow">AI Basics</span>
-        <h1>{{ mod.title }}</h1>
+        <h1>{% include education/kt.html t=mod.kt %}</h1>
         <p class="edu-hero__lead">{{ mod.subtitle }}。不用背名詞，跟著六幕故事走：每一幕先遇到一個問題，再由一個新名詞接住。</p>
         <div class="ae-legend" style="margin:1.25rem 0 0" role="img" aria-label="顏色就是名詞：LLM 藍、Prompt 青、MCP 綠、Skill 紅、Agent 深藍">
           <span data-c="llm">LLM</span><span data-c="prompt">Prompt</span><span data-c="mcp">MCP</span><span data-c="skill">Skill</span><span data-c="agent">Agent</span>
@@ -44,6 +35,7 @@ breadcrumbs:
           <a class="edu-btn edu-btn--ghost" href="#chapters">直接選一幕開始</a>
         </div>
       </div>
+      {% include ai-learn/hero-chapters.html m=mod %}
       {% include ai-learn/illus.html src="/assets/img/ai-learn/ai-basics/h1.webp" width="1536" height="1024" eager=true code="H1" alt="AI 生成插畫：科技教室裡，戴白色笑臉大帽的老師一手按著控制台講解，實習生史旺姬伸手碰觸發光的對話框；中央浮著代表 LLM、Prompt、MCP、Skill、Agent 的五個發光物件：藍色光球、青色對話框、綠色連接線、紅色手冊和深藍色循環箭頭" %}
     </div>
   </section>
@@ -130,6 +122,8 @@ breadcrumbs:
       </ol>
     </div>
   </section>
+
+  {% include education/team-band.html %}
 
   <section id="myths" class="edu-section">
     <div class="edu-container">
@@ -269,16 +263,6 @@ breadcrumbs:
       </a>
       {% assign pw_next = site.data.ai_learn.modules | where: "slug", "prompt-writing" | first %}
       {% include ai-learn/next-station.html module=pw_next note="學會六塊積木之後的下一步：框架要不要背、官方教的四個原則、網路咒語有沒有用，最後把常做的事寫成可以重複用的模板。" %}
-    </div>
-  </section>
-
-  <section class="edu-section edu-section--dark">
-    <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">For Teams</span><h2>想讓團隊一起建立 AI 的共同語言？</h2><p>這份教材來自一場企業內部分享。若你想替團隊安排 AI 導入課程，可以先看企業培訓的做法與時數。</p></header>
-      <div class="edu-hero__actions">
-        <a class="edu-btn edu-btn--light" href="{{ '/education/agentic-engineering/' | relative_url }}" onclick="if(window.gtag){gtag('event','service_page_click',{service:'agentic_engineering_training',cta_position:'ai_learn_hub',from_page:'{{ page.url }}'});}">查看企業培訓方案</a>
-        <a class="edu-btn edu-btn--outline-light" href="{{ '/contact/' | relative_url }}?service=agentic_engineering_training&amp;from=ai_learn" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'ai_learn',service:'agentic_engineering_training',cta_position:'ai_learn_hub',from_page:'{{ page.url }}'});}">直接留下需求</a>
-      </div>
     </div>
   </section>
 </main>

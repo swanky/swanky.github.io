@@ -1,0 +1,19 @@
+{%- comment -%}
+替這一頁挑一堂課（_data/edu_zone.yml 的 band，網址寫得越長越優先），算出 zb（那一條設定）、zb_label、zb_text、zb_href、zb_service、zb_go。
+team-band.html 和 zone-end.html 共用。會在別人的迴圈裡被 include，所以變數一律 zb 開頭，不用 x、n 這種短名。
+{%- endcomment -%}
+{%- assign zb = nil -%}{%- assign zb_n = 0 -%}
+{%- for zbi in site.data.edu_zone.band -%}{%- if page.url contains zbi.u -%}{%- assign zbs = zbi.u | size -%}{%- if zbs > zb_n -%}{%- assign zb_n = zbs -%}{%- assign zb = zbi -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+{%- if zb.p -%}
+  {%- assign zbx = site.data.courses.web3_enterprise.paths | where: 'id', zb.p | first -%}{%- assign zbk = zbx.id | downcase -%}
+  {%- capture zb_label -%}Web3 企業培訓｜{{ zbx.name }}{%- endcapture -%}{%- capture zb_text -%}{{ zbx.duration }}。{{ zbx.outcome }}{%- endcapture -%}
+  {%- assign zb_href = '/education/crypto/enterprise/#path-' | append: zbk -%}{%- assign zb_service = 'web3_training' -%}{%- assign zb_go = '看這條路徑' -%}
+{%- elsif zb.l -%}
+  {%- assign zbx = site.data.courses.agentic_engineering.lessons | where: 'id', zb.l | first -%}{%- assign zbk = zbx.id | plus: 0 -%}
+  {%- capture zb_label -%}企業培訓第 {{ zbk }} 堂（試辦）｜{{ zbx.name | remove: 'Capstone：' }}{%- endcapture -%}{%- capture zb_text -%}{{ zbx.plain }}。帶走{{ zbx.plain_take }}。{%- endcapture -%}
+  {%- assign zb_href = '/education/agentic-engineering/#lesson-' | append: zbx.id -%}{%- assign zb_service = 'agentic_engineering_training' -%}{%- assign zb_go = '看這一堂' -%}
+{%- elsif zb -%}
+  {%- assign zbx = site.data.courses.agentic_engineering.formats[zb.f] -%}
+  {%- capture zb_label -%}企業培訓{% if zb.f == 2 %}（試辦）{% endif %}｜{{ zbx.plain_name | default: zbx.name }}，{{ zbx.duration }}{%- endcapture -%}{%- assign zb_text = zbx.plain -%}
+  {%- assign zb_href = '/education/agentic-engineering/#formats' -%}{%- assign zb_service = 'agentic_engineering_training' -%}{%- assign zb_go = '看怎麼上' -%}
+{%- endif -%}

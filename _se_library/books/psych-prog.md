@@ -2,7 +2,7 @@
 kind: "book"
 key: "book-psych-prog"
 title: "The Psychology of Computer Programming"
-seo_title: "《The Psychology of Computer Programming》：五十年前就在談"
+seo_title: "《The Psychology of Computer Programming》：為什麼不敢給人看程式"
 description: "五十年前就在談，為什麼大家不敢給別人看程式。用觀察和故事談寫程式的人怎麼想、怎麼合作。"
 year: "1971"
 group: "人和社群的故事"

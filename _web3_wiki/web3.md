@@ -4,6 +4,7 @@ wiki: web3
 wiki_id: web3
 kind: term
 title: Web3
+seo_title: Web3 是什麼？和比特幣、區塊鏈差在哪
 plain_title: Web3（第三代網路）
 summary: Web3 是一種對網路的主張：服務不由少數大公司獨自掌管，改用區塊鏈這種很多台電腦共同保管的帳本，讓使用者自己持有帳上的東西。
 description: Web3 是什麼？和比特幣、區塊鏈是同一件事嗎？用「帳號是平台借你的，還是你自己的」分清 Web1、Web2、Web3，並交代它目前做不到的事。

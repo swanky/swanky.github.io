@@ -1,6 +1,7 @@
 ---
 layout: se-diagram
 title: 程式上線前要過哪幾關，部署管線一張圖看懂
+kt: 程式上線前要過哪幾關，｜部署管線｜一張圖看懂
 seo_title: "部署管線圖解：CI/CD、持續交付與持續部署差在哪"
 description: 看懂程式從提交到上線的四道關卡：為什麼前面要快、人工檢查為什麼放後面、一個測試沒過為什麼就算失敗，以及持續交付和持續部署差在哪。
 keywords: 部署管線, Deployment Pipeline, 持續整合, Continuous Integration, 持續交付, Continuous Delivery, 持續部署, Continuous Deployment, CI/CD, Martin Fowler
@@ -9,15 +10,6 @@ nav_active: education
 use_ai_learn: true
 use_glightbox: true
 se_slug: deployment-pipeline
-breadcrumbs:
-  - name: 主頁
-    url: /
-  - name: 教育訓練
-    url: /education/
-  - name: 軟體工程學習分享
-    url: /education/software-engineering/
-  - name: 程式上線前要過哪幾關，部署管線一張圖看懂
-    url: /education/software-engineering/deployment-pipeline/
 lead: 你推了一個小改動，十分鐘後收到紅燈通知，心想才一個測試沒過而已。或是功能早就做完，卻遲遲沒上線，不知道卡在誰。這兩件事，其實是同一條管線上的事。
 define: 部署管線就是把「從提交程式到上線」切成幾道關卡，每個變更依序通過；前面的關卡快、全自動，後面的慢，但查得更徹底。
 fig:

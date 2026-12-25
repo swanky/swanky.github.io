@@ -1,0 +1,26 @@
+{%- comment -%}
+教育訓練區的區內導覽＋麵包屑。畫面上的路徑和 BreadcrumbList 用同一份計算，兩邊不會對不上。
+由 _layouts/default.html 在網址是 /education/ 底下時載入；各版型不要再自己輸出麵包屑。
+中間層名稱：_data/edu_zone.yml 的 names → _data/ai_learn.yml 的單元 → _data/se_topics/index.yml 的主題。這一頁的短名用 front matter 的 crumb，沒寫就用 title。
+首屏是活的插畫的頁面，front matter 寫 art: 代號（_data/edu_art.yml），導覽會換成同一片夜色。
+{%- endcomment -%}
+{%- assign Z = site.data.edu_zone -%}{%- assign zid = '' -%}{%- assign hall = false -%}{%- if page.url == "/education/" or page.url == Z.team.u -%}{%- assign hall = true -%}{%- endif -%}
+{%- for z in Z.zones -%}{%- if page.url contains z.u -%}{%- assign zid = z.id -%}{%- if page.url == z.u -%}{%- assign hall = true -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+{%- if page.url contains Z.team.u or page.url contains '/education/crypto/enterprise/' -%}{%- assign zteam = true -%}{%- endif -%}
+{%- assign bn = '主頁' | split: '|' -%}{%- assign bu = '/' | split: '|' -%}
+{%- assign seg = page.url | split: '/' -%}{%- assign path = '/' -%}
+{%- for s in seg offset: 1 -%}
+  {%- assign path = path | append: s | append: '/' -%}
+  {%- if path == page.url -%}{%- break -%}{%- endif -%}
+  {%- assign nm = Z.names[path] -%}
+  {%- unless nm -%}{%- assign md = site.data.ai_learn.modules | where: 'url', path | first -%}{%- if md -%}{%- assign nm = md.title | split: '：' | first -%}{%- endif -%}{%- endunless -%}
+  {%- if nm -%}{%- assign pu = Z.alias[path] | default: path -%}{%- assign bn = bn | push: nm -%}{%- assign bu = bu | push: pu -%}{%- endif -%}
+{%- endfor -%}
+{%- assign leaf = page.crumb | default: Z.names[page.url] | default: page.title -%}
+<nav class="ez-nav{% if page.art %} ez-nav--dark{% endif %}{% if hall %} ez-nav--hall{% endif %}" aria-label="教育訓練區導覽"{% if page.art %} style="--ez-dark:{{ site.data.edu_art[page.art].night }}"{% endif %}><div class="ez-nav__in">
+<ol class="ez-crumb">{% for n in bn %}<li><a href="{{ bu[forloop.index0] | relative_url }}">{{ n }}</a></li>{% endfor %}<li aria-current="page"><span>{{ leaf | escape }}</span></li></ol>
+<ul class="ez-tabs">{% for z in Z.zones %}<li><a href="{{ z.u | relative_url }}" style="--z:{{ z.c }}"{% if z.id == zid %}{% if page.url == z.u %} aria-current="page"{% else %} aria-current="true"{% endif %}{% endif %}>{{ z.t }}</a></li>{% endfor %}<li class="ez-tabs__team"><a href="{{ Z.team.u | relative_url }}"{% if zteam %} aria-current="{% if page.url == Z.team.u %}page{% else %}true{% endif %}"{% endif %} data-ez-ga="service_page_click" data-ez-pos="zone_nav" data-ez-service="agentic_engineering_training">{{ Z.team.t }}</a></li></ul>
+</div></nav>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{% for n in bn %}{"@type":"ListItem","position":{{ forloop.index }},"name":{{ n | jsonify }},"item":{{ bu[forloop.index0] | absolute_url | jsonify }}},{% endfor %}{"@type":"ListItem","position":{{ bn.size | plus: 1 }},"name":{{ leaf | jsonify }},"item":{{ page.url | absolute_url | jsonify }}}]}
+</script>

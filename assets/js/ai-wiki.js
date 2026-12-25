@@ -114,8 +114,12 @@ function setup(root) {
     if (input.value) update();
     revealHash();
   });
+  // 從 AI 大廳的搜尋框過來：?q= 帶著要查的字
+  const asked = new URLSearchParams(location.search).get('q');
+  if (asked) input.value = asked.slice(0, 100);
   if (input.value) update();
   revealHash();
+  if (asked) results.scrollIntoView();
 }
 
 if (typeof document !== 'undefined') {

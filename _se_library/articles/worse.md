@@ -2,7 +2,7 @@
 kind: "art"
 key: "art-worse"
 title: "The Rise of Worse Is Better"
-seo_title: "〈The Rise of Worse Is Better〉：簡單、好搬的系統"
+seo_title: "〈The Rise of Worse Is Better〉：簡單、好搬的系統更早普及"
 description: "簡單、好搬的系統，常比完整的對手更早普及。比較兩種設計哲學：一種要求介面正確完整，另一種要求實作簡單，寧可讓使用者多處理一點。作者認為後者像病毒，更容易散播。"
 year: "1991"
 group: "想法從哪裡來"

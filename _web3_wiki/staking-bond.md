@@ -4,6 +4,7 @@ wiki: web3
 wiki_id: staking-bond
 kind: term
 title: 保證金與質押
+seo_title: 保證金與質押是什麼？為什麼要先押錢
 summary: 保證金是為某個承諾先押的一筆錢，守約才拿得回來；質押是把自己的一部分財物先鎖住，擔保會照規則做事。
 description: 用校際接力賽的成績爭議，看懂報答案的人為什麼要押保證金，以及負責裁決的人為什麼也要押上自己的財物。
 aliases: [押金, 押幣, 質押金, 抵押, bond, staking, stake, slashing, dispute bond]

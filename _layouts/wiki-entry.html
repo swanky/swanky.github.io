@@ -24,19 +24,6 @@ layout: default
 {%- assign kind_meta = wiki.kinds | where: "id", kind | first -%}
 {%- assign terms = entries | where: "kind", "term" -%}
 {%- assign minutes = content | strip_html | strip_newlines | size | divided_by: 420 | plus: 1 -%}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "主頁", "item": "{{ '/' | absolute_url }}"},
-    {"@type": "ListItem", "position": 2, "name": "教育訓練", "item": "{{ '/education/' | absolute_url }}"},
-    {"@type": "ListItem", "position": 3, "name": "Web3 學習分享", "item": "{{ '/education/crypto/' | absolute_url }}"},
-    {"@type": "ListItem", "position": 4, "name": {{ wiki.title | jsonify }}, "item": "{{ wiki.url | absolute_url }}"},
-    {"@type": "ListItem", "position": 5, "name": {{ page.title | jsonify }}, "item": "{{ page.url | absolute_url }}"}
-  ]
-}
-</script>
 {% if kind == "term" %}
 <script type="application/ld+json">
 {
@@ -66,14 +53,12 @@ layout: default
   {% include wiki/style.html %}
   <article class="wk-entry wk-entry--{{ kind }}">
     <div class="wk-narrow">
-      <nav class="wk-crumb" aria-label="所在位置"><a href="{{ '/education/crypto/' | relative_url }}">Web3 學習分享</a> › <a href="{{ wiki.url | relative_url }}">{{ wiki.title }}</a>{% if kind_meta %} › <a href="{{ wiki.url | relative_url }}#{{ kind_meta.anchor }}">{{ kind_meta.name }}</a>{% endif %}</nav>
-
       <p class="wk-tags">
-        {% if kind_meta %}<span class="wk-tag wk-tag--{{ kind }}"><i class="bi {{ kind_meta.icon }}" aria-hidden="true"></i>{{ kind_meta.name }}</span>{% endif %}
+        {% if kind_meta %}<a class="wk-tag wk-tag--{{ kind }}" href="{{ wiki.url | relative_url }}#{{ kind_meta.anchor }}"><i class="bi {{ kind_meta.icon }}" aria-hidden="true"></i>{{ kind_meta.name }}</a>{% endif %}
         {% if kind != "path" %}<span class="wk-tag">約 {{ minutes }} 分鐘</span>{% endif %}
         {% if page.needs %}<span class="wk-tag">{{ page.needs }}</span>{% endif %}
       </p>
-      <h1>{{ page.title }}</h1>
+      <h1>{% include education/kt.html t=page.kt plain=page.title %}</h1>
       <p class="wk-summary">{% if kind == "term" %}<b>一句話</b>{% endif %}{{ page.summary }}</p>
 
       {% if page.prereq %}
@@ -94,7 +79,7 @@ layout: default
 
       {% if page.illus %}
       {% assign iw = page.illus.width | default: 1536 %}{% assign ih = page.illus.height | default: 1024 %}
-      {% include education/illus.html class="edu-illus wk-illus" src=page.illus.src alt=page.illus.alt width=iw height=ih eager=true label="AI 生成情境示意圖" %}
+      {% include education/illus.html class="edu-illus wk-illus" src=page.illus.src alt=page.illus.alt width=iw height=ih eager=true label="情境示意圖" %}
       {% endif %}
 
       {% if page.analogy %}
@@ -156,6 +141,8 @@ layout: default
         </ul>
       </section>
       {% endif %}
+
+      {% include education/team-band.html %}
 
       {% if page.related %}
       <section class="wk-block" aria-labelledby="wk-related">

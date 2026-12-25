@@ -2,6 +2,7 @@
 kind: "play"
 key: "play-next"
 title: "AI 怎麼決定下一個字？"
+kt: "AI 怎麼決定｜下一個字？"
 widget: "next"
 seo_title: "AI 怎麼決定下一個字？抽十次看看"
 description: "ChatGPT 一次只往下接一小段，每一段都是抽出來的。調一調溫度、抽十次，看它為什麼每次答得不一樣。"

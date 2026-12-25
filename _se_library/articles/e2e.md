@@ -2,7 +2,7 @@
 kind: "art"
 key: "art-e2e"
 title: "End-to-End Arguments in System Design"
-seo_title: "〈End-to-End Arguments in System Design〉：中間每一站都說好"
+seo_title: "〈End-to-End Arguments in System Design〉：收到的人打開看才算數"
 description: "中間每一站都說好，也要收到的人打開看才算數。傳檔案時，中間每一段都檢查過，還是不能保證檔案正確，因為錯誤可能發生在讀寫磁碟那一刻。最後仍要在兩端核對。"
 year: "1984"
 group: "想法從哪裡來"

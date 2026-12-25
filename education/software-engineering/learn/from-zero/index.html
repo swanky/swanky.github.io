@@ -15,15 +15,6 @@ course_name: 從零開始：一個報名頁是怎麼做出來的（免費自學�
 course_free: true
 course_workload: PT90M
 course_module: from-zero
-breadcrumbs:
-  - name: 主頁
-    url: /
-  - name: 教育訓練
-    url: /education/
-  - name: 軟體工程學習分享
-    url: /education/software-engineering/
-  - name: 從零開始：一個報名頁是怎麼做出來的
-    url: /education/software-engineering/learn/from-zero/
 ---
 {% assign mod = site.data.ai_learn.modules | where: "slug", "from-zero" | first %}
 {% capture progress_keys %}{% for ch in mod.chapters %}{% if ch.status == 'published' %}{{ mod.slug }}/{{ ch.slug }},{% endif %}{% endfor %}{% endcapture %}
@@ -34,7 +25,7 @@ breadcrumbs:
       <div class="edu-hero__content">
         <span class="edu-hero__status">免費自學教材・不需要任何程式基礎・六幕，每幕約 15 分鐘</span>
         <span class="edu-eyebrow">Software Engineering from Zero</span>
-        <h1>{{ mod.title | replace: '：', '：<br>' | replace: '一個報名頁', '<span style="white-space:nowrap">一個報名頁</span>' | replace: '是怎麼做出來的', '<span style="white-space:nowrap">是怎麼做出來的</span>' }}</h1>
+        <h1>{% include education/kt.html t=mod.kt %}</h1>
         <p class="edu-hero__lead">{{ mod.subtitle }}。</p>
         <div class="ae-progress" data-ae-progress-bar="{{ progress_keys }}"><span class="ae-progress__track"><span class="ae-progress__fill"></span></span><span class="ae-progress__text">已讀完 0 幕</span></div>
         <div class="edu-hero__actions">
@@ -98,7 +89,7 @@ breadcrumbs:
 
   <section id="chapters" class="edu-section edu-section--tint">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">Six Acts</span><h2>六幕：先看懂軟體是什麼，再走過做一件事的五個階段</h2><p>做一件事會經過五個階段：想清楚、寫出來、知道對不對、送上線、知道有沒有變好。這五個階段，教材裡叫「五格」。</p></header>
+      <header class="edu-section-head"><span class="edu-eyebrow">Six Acts</span><h2>{% include education/kt.html t="六幕：｜先看懂軟體是什麼，｜再走過做一件事的｜五個階段" %}</h2><p>做一件事會經過五個階段：想清楚、寫出來、知道對不對、送上線、知道有沒有變好。接下來每一幕都會標出現在走到哪個階段。</p></header>
       <ol class="ae-chapters">
         {% for ch in mod.chapters %}
         <li>
@@ -116,6 +107,8 @@ breadcrumbs:
       </ol>
     </div>
   </section>
+
+  {% include education/team-band.html %}
 
   <section id="self-check" class="edu-section">
     <div class="edu-container">
@@ -137,7 +130,7 @@ breadcrumbs:
         <li><label><input type="checkbox"><span>同事說「我電腦上是好的」。為什麼這句話不代表訪客看到的是好的？</span></label>
           <p class="ae-check__back">回去看 → {% include ai-learn/chref.html module=mod slug="shipping" label="第五幕：送上線" %}</p>
           <details class="ae-reveal"><summary>參考答案</summary><div>他電腦上的是開發環境，訪客用的是正式環境，是兩份不同的東西。新版本要經過部署才會到正式環境；上線之後，要用訪客的身分實際打開來看一眼。</div></details></li>
-        <li><label><input type="checkbox"><span>AI 幫忙把程式寫得很快之後，五格裡哪兩格反而更需要人花力氣？</span></label>
+        <li><label><input type="checkbox"><span>AI 幫忙把程式寫得很快之後，五個階段裡哪兩個反而更需要人花力氣？</span></label>
           <p class="ae-check__back">回去看 → {% include ai-learn/chref.html module=mod slug="after-launch" label="第六幕：上線之後" %}</p>
           <details class="ae-reveal"><summary>參考答案</summary><div>「想清楚要做什麼」和「知道對不對」。AI 不知道主辦人沒講出口的規則；它說做完了，也需要測試結果當證據。</div></details></li>
       </ol>
@@ -176,7 +169,7 @@ breadcrumbs:
     <div class="edu-container">
       <header class="edu-section-head"><span class="edu-eyebrow">What's Next</span><h2>六幕讀完，接著可以看</h2></header>
       <div class="ae-grid" style="--cols:3">
-        <a class="ae-card ae-card--link" data-c="history" href="{{ '/education/software-engineering/' | relative_url }}"><div class="ae-card__icon"><i class="bi bi-hourglass-split" aria-hidden="true"></i></div><h3>軟體工程時間軸</h3><p>同一組五格，從 1968 年看到 AI agent。讀完六幕再看，會知道每一站在解決哪一格的問題。</p><p class="ae-term__link">看時間軸 →</p></a>
+        <a class="ae-card ae-card--link" data-c="history" href="{{ '/education/software-engineering/timeline/' | relative_url }}"><div class="ae-card__icon"><i class="bi bi-hourglass-split" aria-hidden="true"></i></div><h3>軟體工程時間軸</h3><p>同一組五個階段，從 1968 年看到 AI agent。讀完六幕再看，會知道每一站在解決哪個階段的問題。</p><p class="ae-term__link">看時間軸 →</p></a>
         <a class="ae-card ae-card--link" data-c="mcp" href="{{ '/education/software-engineering/#diagrams' | relative_url }}"><div class="ae-card__icon"><i class="bi bi-images" aria-hidden="true"></i></div><h3>一個概念一張圖</h3><p>測試金字塔、部署管線、交付指標這幾個概念，各用一張圖講清楚，每張約 3 分鐘。</p><p class="ae-term__link">看圖解 →</p></a>
         <a class="ae-card ae-card--link" data-c="agent" href="{{ '/education/ai/learn/coding-agent-basics/' | relative_url }}"><div class="ae-card__icon"><i class="bi bi-terminal" aria-hidden="true"></i></div><h3>AI 寫程式上手</h3><p>已經開始用 AI 寫程式工具的人：怎麼讓它記得專案的規矩，怎麼讓長任務接得回來。</p><p class="ae-term__link">讀 AI 教材第 4 站 →</p></a>
         <a class="ae-card ae-card--link" data-c="tip" href="{{ '/education/software-engineering/play/' | relative_url }}"><div class="ae-card__icon"><i class="bi bi-hand-index-thumb" aria-hidden="true"></i></div><h3>先猜，再動手</h3><p>報名頁只剩一個名額，兩個人同時按下送出，會發生什麼事？{{ site.data.se_library.index.play | size }} 題都可以自己動手試。</p><p class="ae-term__link">玩一題 →</p></a>

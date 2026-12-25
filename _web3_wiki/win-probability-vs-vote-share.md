@@ -3,6 +3,7 @@ layout: wiki-entry
 wiki: web3
 wiki_id: win-probability-vs-vote-share
 title: 勝率九成，為什麼得票可能只有五成多？
+kt: 勝率九成，｜為什麼得票｜可能只有五成多？
 summary: 勝率問的是一個人有多大機會拿第一，得票率數的是有效票裡有多少投給他；領先不必多，只要夠穩，勝率就高。
 description: 市場說九成四，開票只拿五成二，兩個數字都沒錯。用一場冰淇淋票選和一條鐘形曲線，分清勝率和得票率各自在數什麼，並附上可以自己動手算的算式與查證方法。
 aliases: [勝選機率, 得票率, Win probability, Vote share]

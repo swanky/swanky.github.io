@@ -1,0 +1,28 @@
+{%- comment -%}
+企業培訓頁的交付線：左邊的 AI 一直把東西放上輸送帶，中間五道檢查（畫成拱門）各對應一堂課，關掉哪一道，那一種問題就一路流到客戶手上。
+檢查的文字在 _data/courses/agentic_engineering.yml 的 gates；動畫在 assets/js/edu-line.js，圖是 assets/img/edu/line.webp（1672×700，五道門的位置寫死在腳本和下面的 dl_x）。
+沒有 JavaScript 時顯示 <noscript> 那一份清單；使用者要求減少動態時是一張靜止的圖，按鈕照樣能關。
+{%- endcomment -%}
+{%- assign dl_x = '28.47,39.2,49.94,60.65,71.29' | split: ',' -%}
+<section class="h-sec h-sec--night dl" id="line" data-dl><div class="h-in">
+  <header class="h-hd"><i class="nd" data-ln aria-hidden="true"><i class="bi bi-shield-check"></i></i><h2>{% include education/kt.html t="關掉一道檢查，｜看看客戶收到什麼" %}</h2><p>AI 交出來的東西，看起來都一樣好。有問題的，不是半路被攔下來，就是讓客戶先發現。</p></header>
+</div>
+<div class="dl__b">
+  <div class="dl__s"><div class="dl__w">
+    <img src="{{ '/assets/img/edu/line-1100.webp' | relative_url }}" srcset="{{ '/assets/img/edu/line-1100.webp' | relative_url }} 1100w, {{ '/assets/img/edu/line.webp' | relative_url }} 1672w" sizes="(max-width: 900px) 640px, 100vw" width="1672" height="700" alt="插畫：一條輸送帶穿過五道金色拱門。左邊老師和小機器人把方塊放上去，右邊史旺姬扮演客戶，伸出雙手等著收東西" loading="lazy" decoding="async">
+    <canvas aria-hidden="true" data-cubes="{{ '/assets/img/edu/line-cubes.webp' | relative_url }}"></canvas>
+    <span class="dl__k" aria-hidden="true">AI 做的</span><span class="dl__k dl__k--b" aria-hidden="true">客戶收到的</span>
+    <p class="dl__say" aria-hidden="true"></p>
+  </div></div>
+  <ul class="dl__g" aria-label="五道檢查，按一下關掉或打開">{% for g in include.gates %}{% assign dl_l = include.lessons | where: 'id', g.l | first %}<li style="--x:{{ dl_x[forloop.index0] }}%"><button type="button" aria-pressed="true" data-say="{{ g.say }}" data-l="{{ g.l }}" data-do="{{ dl_l.plain }}"><b>{% include education/kt.html t=g.name %}</b><span>{{ g.miss }}</span><i aria-hidden="true"></i></button></li>{% endfor %}</ul>
+</div>
+<div class="h-in">
+  <div class="dl__c h-pad"><p class="dl__m" aria-live="polite"><b>五道檢查都開著。</b><span>前四道在交出去之前把問題攔下來，最後一道在上線後盯著數字。點一道，把它關掉。</span></p><p class="dl__a"><a class="hb" href="#lessons">每一道檢查，都有一堂課在教</a><button type="button" class="dl__r" hidden>把檢查都打開</button><small>示意動畫，不是統計數字</small></p></div>
+  <noscript><style>.dl__g, .dl__c { display: none; }</style><ol class="dl__n h-pad">{% for g in include.gates %}<li><b>{{ g.name | remove: '｜' }}</b>少了它：{{ g.miss }}。<a href="#lesson-{{ g.l }}">第 {{ g.l | plus: 0 }} 堂</a></li>{% endfor %}</ol></noscript>
+  <ul class="cr h-pad">
+    <li><a href="{{ '/education/crypto/soochow/' | relative_url }}"><b>8 年</b><span>大學區塊鏈授課</span></a></li>
+    <li><a href="{{ '/education/crypto/enterprise/' | relative_url }}"><b>7 場</b><span>Web3 企業內訓講座</span></a></li>
+    <li><a href="#talks"><b>3 屆</b><span>技術年會講者</span></a></li>
+    <li><a href="{{ '/education/ai/learn/ai-basics/' | relative_url }}"><b>全文公開</b><span>AI 入門教材，先看我怎麼教</span></a></li>
+  </ul>
+</div></section>

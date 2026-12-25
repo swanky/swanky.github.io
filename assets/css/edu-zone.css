@@ -1,0 +1,124 @@
+/* 教育訓練區每一頁都載入：區內導覽與麵包屑、企業培訓帶、相關主題、頁尾、洽詢鈕。
+   大廳才用得到的（活的插畫首屏、發光的線、站點列）放在 edu-hall.css。 */
+:root { --ez-night: #060b28; --ez-gold: #ffd257; --ez-line: #e6dcc8; }
+
+/* 頂端選單：全站是半透明的墨色，疊在亮底上會變灰。這一區每一頁用同一個深色 */
+#header::after, #header.header-scrolled::after { background: rgb(33, 30, 29); -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* 段落最後一行不要只剩一個字；標題兩行盡量一樣長 */
+#main, .ez-next, .ez-end { text-wrap: pretty; } #footer p { text-wrap: balance; } #footer .footer-tagline { word-break: keep-all; }
+
+/* ---------- 區內導覽 ---------- */
+.ez-nav { margin-top: var(--header-h); background: #fffdf9; border-bottom: 1px solid var(--ez-line); color: #574f44; font-size: .92rem; position: relative; z-index: 5; }
+.ez-nav ~ #main { margin-top: 0; }
+.ez-nav__in { display: flex; align-items: center; gap: 20px; max-width: 1360px; min-height: 47px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px); }
+.ez-nav ol, .ez-nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; }
+.ez-crumb { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; }
+.ez-crumb li { display: flex; align-items: center; flex: 0 0 auto; }
+.ez-crumb li + li::before { content: ""; width: 6px; height: 6px; margin: 0 11px 0 8px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); opacity: .45; }
+.ez-crumb li:last-child { flex: 0 1 auto; min-width: 0; }
+.ez-crumb li:last-child span { overflow: hidden; text-overflow: ellipsis; color: #232020; font-weight: 700; }
+.ez-nav a { color: inherit; text-decoration: none; }
+.ez-crumb a { padding: 12px 0; }
+.ez-crumb a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ez-tabs { flex: none; gap: 2px; }
+.ez-tabs a { display: block; position: relative; padding: 12px 13px 13px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.ez-tabs a::after { content: ""; position: absolute; inset: auto 13px -1px; height: 3px; border-radius: 3px; background: var(--z); transform: scaleX(0); transform-origin: 0 50%; transition: transform .38s var(--ease-out); }
+.ez-tabs a:hover::after, .ez-tabs a[aria-current]::after { transform: none; }
+.ez-tabs a[aria-current] { color: #232020; }
+.ez-tabs__team { margin-left: 12px; }
+.ez-tabs__team a { padding: 6px 17px; border-radius: 999px; background: var(--ez-gold); color: #232020; transition: background .2s, box-shadow .2s; }
+.ez-tabs__team a::after { content: none; }
+.ez-tabs__team a:hover { background: #ffdf85; box-shadow: 0 4px 18px rgba(200, 150, 30, .35); }
+.ez-tabs__team a[aria-current], .ez-tabs__team a[aria-current]:hover { --z: var(--ez-gold); background: none; box-shadow: none; } .ez-tabs__team a[aria-current]::after { content: ""; inset: auto 17px -8px; }
+.ez-nav a:focus-visible, .ez-btn:focus-visible, .ez-next a:focus-visible { outline: 3px solid #3f8cff; outline-offset: 2px; border-radius: 6px; }
+/* 深色插畫首屏的頁面：導覽和首屏是同一片夜色 */
+.ez-nav--dark { background: var(--ez-dark, #0a1033); border-color: rgba(190, 205, 255, .16); color: #bcc6ec; }
+.ez-nav--dark .ez-crumb li:last-child span, .ez-nav--dark .ez-tabs a[aria-current] { color: #fff; }
+.ez-nav--dark .ez-tabs__team a:not([aria-current]) { color: #232020; }
+@media (max-width: 900px) {
+  .ez-nav__in { gap: 12px; min-height: 46px; }
+  /* 內頁：只留「回上一層」和企業培訓；大廳：換成分頁 */
+  .ez-nav:not(.ez-nav--hall) .ez-tabs li:not(.ez-tabs__team), .ez-nav--hall .ez-crumb, .ez-crumb li:not(:nth-last-child(2)) { display: none; }
+  .ez-crumb li:nth-last-child(2) { flex: 0 1 auto; min-width: 0; }
+  .ez-crumb li:nth-last-child(2) a { overflow: hidden; text-overflow: ellipsis; color: inherit; font-weight: 700; }
+  .ez-crumb li:nth-last-child(2)::before { transform: rotate(-135deg); margin: 0 9px 0 3px; opacity: .7; }
+  .ez-nav--hall .ez-nav__in { padding: 0; }
+  .ez-nav--hall .ez-tabs { width: 100%; justify-content: space-between; overflow-x: auto; scrollbar-width: none; padding: 0 12px; }
+  .ez-nav--hall .ez-tabs a { padding-inline: 8px; } .ez-nav--hall .ez-tabs a::after { inset-inline: 8px; }
+  .ez-tabs__team { margin-left: 4px; } .ez-tabs__team a, .ez-nav--hall .ez-tabs__team a { padding: 7px 13px; } .ez-tabs__team a[aria-current]::after, .ez-nav--hall .ez-tabs__team a[aria-current]::after { inset: auto 13px -5px; }
+}
+
+/* ---------- 洽詢鈕 ---------- */
+.ez-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 26px; border: 1.5px solid var(--ez-gold); border-radius: 999px; background: var(--ez-gold); color: #232020; font-weight: 700; line-height: 1.35; text-decoration: none; text-align: center; transition: background .2s, border-color .2s, box-shadow .25s, transform .25s var(--ease-out); }
+.ez-btn:hover { background: #ffdf85; border-color: #ffdf85; color: #232020; box-shadow: 0 8px 28px rgba(255, 200, 70, .34); transform: translateY(-2px); }
+.ez-btn--line { background: transparent; border-color: currentColor; color: inherit; }
+.ez-btn--line:hover { background: rgba(255, 255, 255, .1); border-color: currentColor; color: inherit; box-shadow: none; }
+.ez-wide { width: min(1180px, 100% - clamp(40px, 6vw, 96px)); margin-inline: auto; }
+
+/* 中文標題：先在標點處換行，不把詞拆開；一段比一行還長才從中間斷。要指定斷點就用 kt.html */
+main :is(h1, h2) { word-break: keep-all; overflow-wrap: break-word; }
+.kt { display: inline-block; max-width: 100%; }
+
+/* ---------- 長頁中段的企業培訓帶 ---------- */
+.ez-band { position: relative; margin: clamp(36px, 5vw, 64px) 0; background: var(--ez-night); color: #dfe6ff; overflow: hidden; }
+.ez-band::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, rgba(255, 210, 87, .28), rgba(255, 210, 87, .28)), linear-gradient(90deg, transparent, #fff3c9 45%, #ffd257 60%, transparent) -40% 0 / 38% 100% no-repeat; }
+.ez-band.is-in::before { animation: ez-run 2.6s .15s var(--ease-out, ease-out) both; }
+@keyframes ez-run { to { background-position: 0 0, 165% 0; } }
+.ez-band { container-type: inline-size; } .ez-band__in { position: relative; z-index: 2; display: flex; align-items: center; width: min(1180px, 100%); min-height: 264px; margin: 0 auto; padding: clamp(26px, 3cqw, 40px) clamp(20px, 3.4cqw, 48px); }
+.ez-band__i { position: absolute; top: 3px; right: 0; width: auto; height: calc(100% - 3px); max-width: 52%; aspect-ratio: 2.42; object-fit: cover; object-position: 62% 12%; -webkit-mask: linear-gradient(90deg, transparent, #000 46%); mask: linear-gradient(90deg, transparent, #000 46%); }
+.ez-band__t { width: min(58%, 600px); min-width: 0; }
+.ez-band p { margin: 0; }
+.ez-band__h { color: #fff; font-family: var(--font-display); font-size: clamp(1.4rem, 1rem + 1.35cqw, 2rem); font-weight: 600; line-height: 1.42; text-wrap: balance; word-break: keep-all; }
+.ez-band__p { margin-top: 10px !important; font-size: 1rem; line-height: 1.75; color: #cbd5fb; text-shadow: 0 1px 10px var(--ez-night); }
+/* 「哪一堂｜課名」：排得下就用細線隔開，排不下換行時細線跟著消失（落在框外被裁掉） */
+.ez-band__p b, .ez-end__c > b { display: flex; flex-wrap: wrap; column-gap: 1.3em; overflow: hidden; color: var(--ez-gold); font-weight: 700; }
+:is(.ez-band__p, .ez-end__c) .kt { position: relative; }
+:is(.ez-band__p, .ez-end__c) .kt + .kt::before { content: ""; position: absolute; left: -.68em; top: .48em; bottom: .42em; border-left: 1.5px solid; opacity: .65; }
+.ez-band__a { margin-top: 18px !important; }
+a.ez-btn:not(.ez-btn--line), a.ez-btn:not(.ez-btn--line):hover { color: #232020; text-decoration: none; }
+.ez-end a.ez-btn--line, .ez-end a.ez-btn--line:hover { color: #fff; }
+/* 放在窄欄裡（知識庫、圖書館、圖解）：收成一塊圓角 */
+.pc-wrap > .ez-band, .wk-narrow > .ez-band, .aiw-reader .ez-band, .se-diagram > .ez-band, .sel-wrap > .ez-band { border-radius: 16px; }
+/* 深色底的頁（事故、動手玩）：加一圈細邊，才看得出這是另一件事 */
+.sei--dark .ez-band { box-shadow: inset 0 0 0 1px rgba(190, 205, 255, .2); }
+/* 帶子本身窄於 640px（手機、窄欄）：圖放上面 */
+@container (max-width: 640px) { .ez-band__i { position: static; display: block; width: 100%; max-width: none; height: 172px; -webkit-mask: linear-gradient(180deg, #000 58%, transparent); mask: linear-gradient(180deg, #000 58%, transparent); } .ez-band__in { min-height: 0; padding-block: 2px 26px; } .ez-band__t, .ez-band__a .ez-btn { width: 100%; } }
+
+/* ---------- 和這一頁有關的其他主題 ---------- */
+.ez-next { background: #fffdf9; padding: clamp(48px, 6vw, 84px) 0; color: #232020; }
+.ez-next h2 { margin: 0 0 clamp(14px, 2vw, 22px); font-family: var(--font-display); font-size: clamp(1.45rem, 1.1rem + 1.1vw, 2rem); font-weight: 600; line-height: 1.4; }
+.ez-next ul { list-style: none; margin: 0; padding: 0; }
+.ez-next li { border-bottom: 1px solid var(--ez-line); } .ez-next li:first-child { border-top: 1px solid var(--ez-line); }
+.ez-next a { position: relative; display: grid; grid-template-columns: 116px minmax(0, 1fr) minmax(0, 1.25fr) 34px; align-items: baseline; gap: 4px 22px; padding: 19px 4px; color: inherit; text-decoration: none; }
+.ez-next a::before { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: var(--z); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--ease-out); }
+.ez-next a:hover::before { transform: none; }
+.ez-next small { display: flex; align-items: center; gap: 9px; font-size: .92rem; font-weight: 700; color: var(--zi); }
+.ez-next small::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--z); box-shadow: 0 0 0 4px color-mix(in srgb, var(--z) 24%, transparent); }
+.ez-next b { font-size: 1.12rem; line-height: 1.55; font-weight: 700; }
+.ez-next span { color: #574f44; line-height: 1.7; }
+.ez-next a::after { content: ""; justify-self: end; align-self: center; width: 11px; height: 11px; border: solid var(--zi); border-width: 2px 2px 0 0; transform: rotate(45deg); transition: transform .35s var(--ease-out); }
+.ez-next a:hover::after { transform: translateX(6px) rotate(45deg); }
+@media (max-width: 760px) { .ez-next a { grid-template-columns: minmax(0, 1fr) 24px; padding: 17px 2px; } .ez-next small, .ez-next b, .ez-next span { grid-column: 1; } .ez-next a::after { grid-column: 2; grid-row: 1 / 4; } }
+
+/* ---------- 頁尾的企業培訓 ---------- */
+.ez-end { position: relative; background: var(--ez-night); color: #dfe6ff; overflow: hidden; }
+.ez-end__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 60% 42%); }
+.ez-end::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #060b28 6%, rgba(6, 11, 40, .82) 36%, rgba(6, 11, 40, .08) 66%), linear-gradient(0deg, #060b28, transparent 26%); }
+.ez-end__in { position: relative; z-index: 2; display: flex; align-items: center; min-height: clamp(480px, 46vw, 640px); padding-block: clamp(48px, 6vw, 88px); }
+.ez-end__t { width: min(30rem, 100%); }
+.ez-end h2 { margin: 0 0 14px; color: #fff; font-family: var(--font-display); font-size: clamp(2rem, 1.3rem + 2.5vw, 3.3rem); font-weight: 600; line-height: 1.28; }
+.ez-end p { margin: 0; line-height: 1.85; }
+.ez-end p a:not(.ez-btn) { color: var(--ez-gold); font-weight: 700; text-underline-offset: 4px; }
+.ez-end__c { margin-top: 20px !important; padding-left: 18px; border-left: 3px solid var(--ez-gold); }
+.ez-end__c > span { display: block; }
+.ez-end__a { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px !important; }
+.ez-end__w { margin-top: 22px !important; color: #aab6e2; font-size: .94rem; } .ez-end .contact-fallback { margin-top: 16px; font-size: .98rem; text-align: left; opacity: 1; }
+@media (max-width: 900px) {
+  .ez-end__img { position: relative; height: auto; aspect-ratio: 390 / 330; object-position: var(--pos-m, 66% 50%); }
+  .ez-end::before { inset: 0 0 auto; height: auto; aspect-ratio: 390 / 330; background: linear-gradient(0deg, #060b28 2%, transparent 42%); }
+  .ez-end__in { min-height: 0; padding-block: 0 56px; margin-top: -18px; } .ez-end__t { width: 100%; }
+}
+@media (max-width: 480px) { .ez-end__a .ez-btn { width: 100%; } }
+
+@media (prefers-reduced-motion: reduce) { .ez-band.is-in::before { animation: none; } .ez-tabs a::after, .ez-next a::before, .ez-next a::after, .ez-btn { transition: none; } .ez-btn:hover { transform: none; } }
+@media print { .ez-nav, .ez-band, .ez-next, .ez-end { display: none; } }

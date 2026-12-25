@@ -2,7 +2,7 @@
 kind: "event"
 key: "event-therac"
 title: "Therac-25 放射治療機"
-seo_title: "Therac-25 放射治療機（1985至1987）：原本由硬體擋下的危險"
+seo_title: "Therac-25 放射治療機（1985至1987）：軟體沒擋住的危險"
 description: "這台由電腦控制的放射治療機，至少發生六次過量照射，有病人因此死亡。後來查出兩個程式錯誤。第一個：操作員打錯一個設定，馬上改回來。"
 year: "1985 至 1987"
 group: "人命關天"

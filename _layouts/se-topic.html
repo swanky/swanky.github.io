@@ -16,9 +16,8 @@ layout: default
 {%- assign all = lib.events | concat: lib.people | concat: lib.techniques | concat: lib.books | concat: lib.articles | concat: lib.play -%}
 {%- assign techs = site.se_library | where: 'kind', 'tech' -%}
 {%- assign base = '/education/software-engineering/' -%}
-{%- assign ver = '20261224-9' -%}
+{%- assign ver = '20261225-1' -%}
 {%- assign hasai = false -%}{%- for v in t.views -%}{%- if v.id == 'ai' -%}{%- assign hasai = true -%}{%- endif -%}{%- endfor -%}
-{% include breadcrumbs-jsonld.html %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,7 +41,6 @@ document.documentElement.classList.add('tpjs');if(/^#[a-z]/.test(location.hash)&
 </script>
 
 <div class="top"><div class="wide top__g">
-  <nav class="crumb" aria-label="所在位置"><a href="{{ '/education/' | relative_url }}">教育訓練</a><span aria-hidden="true">›</span><a href="{{ base | relative_url }}">軟體工程學習分享</a></nav>
   <nav class="tp" aria-label="選主題">{% for x in tps %}<a href="{{ base | append: x.id | append: '/' | relative_url }}"{% if x.id == t.id %} aria-current="page"{% endif %}>{{ x.s | default: x.t }}</a>{% endfor %}</nav>
   <nav class="jump" aria-label="這一頁的四段"><a href="#map">先看全貌</a><a href="#levels">照程度讀</a><a href="#ways">照興趣讀</a><a href="#items">逐項查</a></nav>
 </div></div>
@@ -96,6 +94,8 @@ document.documentElement.classList.add('tpjs');if(/^#[a-z]/.test(location.hash)&
   <div class="way" data-panel="book"><h3 class="way__h">{{ ui.ways.book }}</h3>
     {% assign nb = t.books | size | modulo: 3 %}<div class="bks" style="--n:{% if nb == 0 %}3{% else %}2{% endif %}">{% for b in t.books %}{% assign r = all | where: 'key', b | first %}{% assign k = forloop.index0 | modulo: 6 %}<a href="{{ r.u | relative_url }}"><i class="bk{{ k }}" aria-hidden="true"><b>{{ r.m }}</b>{{ r.t | escape }}</i><span><b class="bks__t">{{ r.t | escape }}</b><small>{{ r.by | escape }}，{{ r.y }}</small><span class="bks__l">{{ r.l | escape }}</span></span></a>{% endfor %}</div></div>
 </div></section>
+
+{% include education/team-band.html %}
 
 <section class="sec itms" id="items" aria-labelledby="ih"><div class="wide">
   <h2 class="big" id="ih"><span class="kt">逐項查：</span><span class="kt">{{ me.n }} {{ me.unit }}的完整說明</span></h2>

@@ -4,6 +4,7 @@ wiki: web3
 wiki_id: blockchain
 kind: term
 title: 區塊鏈
+seo_title: 區塊鏈是什麼？用班費帳本白話解釋
 plain_title: 區塊鏈（鏈上、上鏈）
 summary: 區塊鏈是一本由很多台電腦各自保管、互相核對的帳本；新的紀錄一批一批接在後面，寫進去之後很難偷改。
 description: 區塊鏈是什麼？用班費帳本的比喻，白話解釋區塊鏈、鏈上、上鏈與鏈下：一本很多人各自保管、互相核對的帳，能證明什麼、不能證明什麼。

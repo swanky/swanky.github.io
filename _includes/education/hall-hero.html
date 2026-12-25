@@ -1,0 +1,14 @@
+{%- comment -%}
+大廳首屏。參數：art（_data/edu_art.yml 的代號）、zone（區名，和大標放在同一個 h1）、title（用｜標可以斷行的地方）、lead、
+a_href／a_label（金色鈕）、b_href／b_label（白框鈕）、a_attr（選填，追蹤屬性）、facts（底部那一排，先用 capture 組好 <li>）、cls（選填，多加的 class）。
+頁面 front matter 要寫 art: <代號>，區內導覽、樣式和腳本才會一起換成深色版。
+{%- endcomment -%}
+<section class="hh{% if include.cls %} {{ include.cls }}{% endif %}" data-hh>
+  {% include education/living.html id=include.art %}
+  <div class="hh__in ez-wide"><div class="hh__t">
+    <h1><small>{{ include.zone }}</small><span class="hh__h">{% include education/kt.html t=include.title %}</span></h1>
+    <p class="hh__l">{{ include.lead }}</p>
+    <p class="hh__a"><a class="ez-btn" href="{{ include.a_href }}" {{ include.a_attr }}>{{ include.a_label }}</a><a class="ez-btn ez-btn--line" href="{{ include.b_href }}" {{ include.b_attr }}>{{ include.b_label }}</a></p>
+  </div></div>
+  {% if include.facts %}<ul class="hh__f ez-wide">{{ include.facts }}</ul>{% endif %}
+</section>

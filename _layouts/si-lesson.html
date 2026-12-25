@@ -12,7 +12,7 @@ layout: default
 {%- assign ls = site.data.after_ai.lessons -%}
 {%- assign base = '/education/software-engineering/' -%}
 {%- assign home = '/education/software-engineering/superintelligence/' -%}
-{%- assign ver = '20261224-9' -%}
+{%- assign ver = '20261225-1' -%}
 {%- assign tints = '#fdf0c9,#f9dc88,#f3c850,#eeb427,#dfe8fb,#c6d6f9,#a9c1f5,#8aabf0' | split: ',' -%}
 {%- assign abc = 'a,b,c' | split: ',' -%}
 {%- for x in ls.lessons -%}{%- if x.id == page.q -%}{%- assign L = x -%}{%- assign qi = forloop.index0 -%}{%- endif -%}{%- endfor -%}
@@ -20,7 +20,6 @@ layout: default
 {%- assign figf = 'after-ai/' | append: q.id | append: '.html' -%}
 {%- capture ji -%}<img src="{{ '/assets/img/after-ai/avatar-ji.webp' | relative_url }}" alt="史旺姬問：" width="84" height="84" loading="lazy" decoding="async">{%- endcapture -%}
 {%- capture ki -%}<img src="{{ '/assets/img/after-ai/avatar-17152.webp' | relative_url }}" alt="史旺基的化身答：" width="84" height="84" loading="lazy" decoding="async">{%- endcapture -%}
-{% include breadcrumbs-jsonld.html %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,7 +44,6 @@ layout: default
 <script>document.documentElement.classList.add('tpjs')</script>
 
 <div class="top"><div class="wide top__g">
-  <nav class="crumb" aria-label="所在位置"><a href="{{ base | relative_url }}">軟體工程學習分享</a><span aria-hidden="true">›</span><a href="{{ home | relative_url }}">超級智慧時代的軟體工程</a></nav>
   <nav class="jump" aria-label="這一課的四段"><a href="#ideas">三個道理</a><a href="#method">怎麼做</a><a href="#case">走一次</a><a href="#quiz">考考自己</a></nav>
 </div></div>
 <nav class="qn" aria-label="八課"><div class="wide">{% for x in pg.qs %}{% assign k = forloop.index0 %}<a href="{{ home | append: ls.lessons[k].slug | append: '/' | relative_url }}" style="--c:{{ tints[k] }}"{% if k == qi %} aria-current="page"{% endif %} aria-label="第 {{ forloop.index }} 課：{{ x.s }}"><b>{{ forloop.index }}</b><span>{{ x.s }}</span></a>{% endfor %}</div></nav>
@@ -97,6 +95,7 @@ layout: default
   </div>
 </div></section>
 {% if q.id == 'q4' %}{% include after-ai/brief.html %}{% endif %}
+{% include education/team-band.html %}
 <section class="quz" id="quiz" aria-labelledby="quzh"><div class="wide">
   <h2 id="quzh">考考自己</h2><p>三題各考一個道理。先選，再看為什麼。</p>
   <ol>{% for z in L.quiz %}<li data-a="{{ z.a }}"><h3><i>{{ forloop.index }}</i><span>{% include after-ai/cl.html t=z.q %}</span></h3><div class="quz__o" role="group" aria-label="第 {{ forloop.index }} 題的選項">{% for o in z.o %}<button type="button" data-o="{{ forloop.index0 }}">{{ o }}</button>{% endfor %}</div><div class="quz__w" tabindex="-1"><b>答案：{{ z.o[z.a] }}</b><p>{{ z.w }}</p><a href="#c{{ z.by }}">回去看道理 {{ z.by }}</a></div></li>{% endfor %}</ol>

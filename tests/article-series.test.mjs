@@ -129,12 +129,15 @@ test('延伸閱讀：手動指定優先，未指定時先用共同標籤再用�
   assert.ok(manualAt > -1 && tagsAt > manualAt && categoryAt > tagsAt, '延伸閱讀的優先順序不對');
 });
 
-test('AI 學習分享頁依分類或標籤收錄文章，超過 12 篇收進「看全部」', () => {
+test('AI 學習分享頁依分類或標籤收錄文章，前七篇以外收進「看全部」', () => {
   const page = read('education/ai/index.html');
   for (const tag of ['claude-code', 'ai-agent', 'agentic-engineering']) {
     assert.match(page, new RegExp(`post\\.tags contains '${tag}'`), `未依標籤 ${tag} 收錄`);
   }
   assert.match(page, /post\.categories contains 'claude-code'/);
-  assert.match(page, /slice: 0, 12/);
-  assert.match(page, /看全部 AI 文章/);
+  assert.match(page, /include education\/articles\.html list=/, '三個大廳共用同一個文章區塊');
+  const block = read('_includes/education/articles.html');
+  assert.match(block, /offset: 1 limit: 6/);
+  assert.match(block, /看全部 {{ include\.list\.size }} 篇/);
+  assert.match(block, /offset: 7/, '「看全部」要從第八篇接下去，不重複也不漏');
 });

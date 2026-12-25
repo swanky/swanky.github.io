@@ -4,6 +4,7 @@ wiki: web3
 wiki_id: wallet
 kind: term
 title: 錢包
+seo_title: 加密貨幣錢包是什麼？手機壞了，錢還拿得回來嗎
 summary: 錢包是用來查看、轉出比特幣這類幣的工具，可以是手機程式；幣記在很多電腦共用的帳本上，不放在錢包裡。
 description: 加密貨幣錢包是什麼？從手機壞掉以後還能不能用錢，分清楚錢包、帳戶，以及能讓你重新取得控制權的備份。
 aliases: [錢包, wallet, crypto wallet, 加密貨幣錢包, 加密錢包, 電子錢包, 數位錢包, 皮夾]

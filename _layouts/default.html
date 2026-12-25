@@ -17,9 +17,14 @@
 
   <a class="skip-link" href="#main">跳至主要內容</a>
   {% include header.html %}
+  {%- assign url_top = page.url | split: '/' -%}
+  {%- if url_top[1] == 'education' %}
+  {% include education/zone-nav.html %}
+  {%- endif %}
 
   {{ content }}
 
+  {% if url_top[1] == 'education' %}{% include education/zone-end.html %}{% include education/zone-jsonld.html %}{% endif %}
   {% include footer.html %}
 
   {% include scripts.html %}

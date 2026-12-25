@@ -2,7 +2,7 @@
 kind: "art"
 key: "art-raft"
 title: "Raft：好懂的共識演算法"
-seo_title: "〈Raft：好懂的共識演算法〉：原本的方法太難懂"
+seo_title: "〈Raft：好懂的共識演算法〉：幾台機器怎麼同意同一份順序"
 description: "原本的方法太難懂，他們重新設計了一個好懂的。幾台機器要同意同一份順序，過去大家讀 Paxos，很難懂。Raft 把問題拆成選領導者、複製日誌、安全性三塊。"
 year: "2014"
 group: "大系統怎麼做"

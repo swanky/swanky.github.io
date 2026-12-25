@@ -1,6 +1,7 @@
 ---
 layout: se-diagram
 title: 測試金字塔，看懂自動測試為什麼要分三層
+kt: 測試金字塔，｜看懂自動測試｜為什麼要分三層
 seo_title: "測試金字塔 Test Pyramid：單元、服務、介面三層怎麼分"
 description: "看懂測試金字塔：單元、服務、介面三層各測什麼、為什麼下層要最多，以及把金字塔做反的常見走偏。"
 keywords: 測試金字塔, Test Pyramid, 單元測試, 端到端測試, 自動化測試, 冰淇淋甜筒, 軟體測試入門
@@ -9,15 +10,6 @@ nav_active: education
 use_ai_learn: true
 use_glightbox: true
 se_slug: test-pyramid
-breadcrumbs:
-  - name: 主頁
-    url: /
-  - name: 教育訓練
-    url: /education/
-  - name: 軟體工程學習分享
-    url: /education/software-engineering/
-  - name: 測試金字塔，看懂自動測試為什麼要分三層
-    url: /education/software-engineering/test-pyramid/
 lead: "自動測試跑一次要一小時，還三天兩頭紅燈，最後大家只好說「自動測試不可靠」。問題通常不在寫得不夠多，而在測試放錯了層。測試金字塔就是用來回答「這個問題該在哪一層抓」。"
 define: "測試金字塔是把自動測試分成單元、服務、介面三層的做法：越下層數量越多、跑得越快、成本越低，越上層越少。"
 fig:

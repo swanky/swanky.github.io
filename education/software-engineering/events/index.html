@@ -9,11 +9,6 @@ og_image_width: 1200
 og_image_height: 630
 og_image_alt: 軟體工程的事故與故事：飛蛾、阿波羅、火箭等六張真實照片
 nav_active: education
-breadcrumbs:
-  - {name: 主頁, url: /}
-  - {name: 教育訓練, url: /education/}
-  - {name: 軟體工程學習分享, url: /education/software-engineering/}
-  - {name: 事故與故事, url: /education/software-engineering/events/}
 ---
 {% assign L = site.data.se_library.index.events %}{% assign first = L | first %}
 {% include se-lib/index-assets.html list=L %}
@@ -21,7 +16,6 @@ breadcrumbs:
   <header class="sei-hero">
     <div class="sel-wrap sei-hero__grid">
       <div>
-        {% include se-lib/crumb.html %}
         <h1><span class="kt">從一隻飛蛾</span><span class="kt">開始</span></h1>
         <p class="sei-lead">一條漏抄的橫線，讓飛往金星的探測器升空不到五分鐘就被引爆。一個 11 行的小套件下架，好幾千個專案做不出成品。這裡有 {{ L | size }} 件真的發生過的事。</p>
         <p class="sei-lead sei-lead--s">先看照片下面的大字，猜猜出了什麼事，再點進去。</p>
@@ -37,7 +31,7 @@ breadcrumbs:
     </div>
     {% assign dec = "" %}
     {% for r in L %}{% assign d = r.y | slice: 0, 3 %}
-    {% if d != dec %}{% unless forloop.first %}</ol></section>{% endunless %}{% assign dec = d %}
+    {% if d != dec %}{% unless forloop.first %}</ol></section>{% endunless %}{% if forloop.index > 17 and midb != 1 %}{% assign midb = 1 %}{% include education/team-band.html %}{% endif %}{% assign dec = d %}
     <section class="sei-dec{% if forloop.first %} sei-dec--first{% endif %}" data-group aria-label="{{ d }}0 年代"><h2>{{ d }}0<small>年代</small></h2><ol class="sei-ev">{% endif %}
       <li data-g="{{ r.g }}"{% if r.lead %} class="is-lead"{% endif %}><a href="{{ r.u | relative_url }}">
         <span class="sei-ev__img">{% if r.img %}<img src="{{ r.img.s | relative_url }}" srcset="{{ r.img.s | relative_url }} {{ r.img.sw }}w{% unless r.img.fit %}, {{ r.img.l | relative_url }} {{ r.img.lw }}w{% endunless %}" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 44vw, 460px"{% if r.img.lp %} style="object-position:{{ r.img.lp }}"{% endif %} width="{{ r.img.sw }}" height="{{ r.img.sh }}" alt="{{ r.img.alt | escape }}" loading="lazy" decoding="async">{% endif %}</span>

@@ -2,6 +2,7 @@
 kind: "tech"
 key: "tech-containers-iac"
 title: "容器與基礎設施即程式碼"
+kt: "容器與基礎設施｜即程式碼"
 seo_title: "容器與基礎設施即程式碼：環境寫成檔案，別人才重做得出來"
 description: "環境寫成檔案，別人才重做得出來。Docker 在 2013 年公開原始碼，讓人把程式和它要用的東西包成一份「映像檔」。"
 year: "2013 起"

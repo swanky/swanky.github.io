@@ -2,7 +2,7 @@
 kind: "art"
 key: "art-attention"
 title: "Attention Is All You Need"
-seo_title: "〈Attention Is All You Need〉：ChatGPT 的 T"
+seo_title: "〈Attention Is All You Need〉：ChatGPT 的 T 從這篇來"
 description: "ChatGPT 的 T，就是 2017 年這篇論文取的名字。模型讀一句話時，讓每個字去看同一句裡的其他字，越有關的看得越重，再把看到的意思合起來。"
 year: "2017"
 group: "AI 與工程"

@@ -1,6 +1,7 @@
 ---
 layout: se-diagram
 title: 分清檢查和測試，才知道哪些該交給機器
+kt: 分清檢查和測試，｜才知道哪些｜該交給機器
 seo_title: "Checking vs. Testing：檢查與測試的差別，哪些該自動化"
 description: "看懂「檢查」和「測試」的差別：能明確判定的交給機器每次跑，需要判斷與探索的留給人，自動測試全綠也不再等於測過了。"
 keywords: 檢查與測試, checking vs testing, Michael Bolton, 自動化測試, 探索式測試, 回歸測試, 軟體測試入門
@@ -9,15 +10,6 @@ nav_active: education
 use_ai_learn: true
 use_glightbox: true
 se_slug: checking-vs-testing
-breadcrumbs:
-  - name: 主頁
-    url: /
-  - name: 教育訓練
-    url: /education/
-  - name: 軟體工程學習分享
-    url: /education/software-engineering/
-  - name: 分清檢查和測試，才知道哪些該交給機器
-    url: /education/software-engineering/checking-vs-testing/
 lead: "每次上線前，有人照著清單把功能點一遍，全部打勾，大家就說「測過了」。可是上線後出事的，往往是清單上根本沒寫的那一種情況。問題不在點得不夠認真，而在把兩件不同的事混成一件。"
 define: 檢查是確認我們已經相信的事，結果能明確判定，適合交給機器；測試是去找還不知道的事，要靠人的好奇心和判斷。
 fig:

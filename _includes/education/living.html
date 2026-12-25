@@ -1,0 +1,6 @@
+{%- comment -%}
+活的插畫：<img> 永遠在，assets/js/living-art.js 載入後才在上面疊一層會動的畫布（跟著滑鼠有遠近、光沿著畫裡的線流動、往下捲時鏡頭往前推）。
+沒有 WebGL、使用者要求減少動態、省流量模式時，就是一張普通的圖。參數：id（_data/edu_art.yml 的代號）、dolly（往下捲時推進的幅度）。
+{%- endcomment -%}
+{%- assign la = site.data.edu_art[include.id] -%}{%- assign lb = '/assets/img/edu/' | append: include.id -%}
+<figure class="la" data-la data-dolly="{{ include.dolly | default: '.16' }}" data-depth="{{ lb | append: '-depth.webp' | relative_url }}" data-focus="{{ la.focus }}" data-focus-small="{{ la.small }}" data-exit="{{ la.exit }}" data-lines='{{ la.lines | jsonify }}' style="--px:{{ la.small_pos }}"><img src="{{ lb | append: '.webp' | relative_url }}" srcset="{{ lb | append: '-960.webp' | relative_url }} 960w, {{ lb | append: '.webp' | relative_url }} 1672w" sizes="(max-width: 900px) 480px, 100vw" width="1672" height="{{ la.h }}" alt="{{ la.alt | escape }}" fetchpriority="high" decoding="async"></figure>

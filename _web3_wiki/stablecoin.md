@@ -4,6 +4,7 @@ wiki: web3
 wiki_id: stablecoin
 kind: term
 title: 穩定幣
+seo_title: 穩定幣是什麼？目標價和實際價格差在哪
 summary: 穩定幣是一種網路上的幣，發行的人設法讓它的價格貼近某個目標，例如一枚貼近一美元；實際能換到的錢仍可能有差。
 description: 用十枚美元穩定幣的假設報價試算，分清目標價和實際價格，並認識法定貨幣與發行商的兌回條件。
 aliases: [穩定幣, stablecoin, stable coin, 美元穩定幣, 穩定币, 錨定, 脫鉤, 法定貨幣, 法幣, fiat money]

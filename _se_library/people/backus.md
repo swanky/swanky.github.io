@@ -2,7 +2,7 @@
 kind: "person"
 key: "person-backus"
 title: "John Backus"
-seo_title: "John Backus：高階語言第一次要贏的"
+seo_title: "John Backus：高階語言一定比較慢嗎？"
 description: "Backus 在 IBM 帶隊開發 FORTRAN。團隊認定，翻譯出來的程式要是只有手寫的一半快，就很難有人肯用，所以把編譯器當成真正的難題…"
 year: "1957、1959、1977"
 group: "開路的人"

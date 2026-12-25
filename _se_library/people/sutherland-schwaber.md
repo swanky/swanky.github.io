@@ -2,7 +2,7 @@
 kind: "person"
 key: "person-sutherland-schwaber"
 title: "Jeff Sutherland 與 Ken Schwaber"
-seo_title: "Jeff Sutherland 與 Ken Schwaber做了什麼"
+seo_title: "Jeff Sutherland 與 Ken Schwaber：提出並維護 Scrum 的兩個人"
 description: "兩人提出並持續維護 Scrum，用固定長度的短週期、少數幾個角色和會議，讓進度和問題定期攤開來看。官方的《Scrum Guide》全文免費。"
 year: "1995 起"
 group: "想出做事方法的人"

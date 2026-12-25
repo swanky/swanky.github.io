@@ -3,6 +3,7 @@ layout: wiki-entry
 wiki: web3
 wiki_id: defi-how-it-works
 title: 沒有銀行行員，鏈上的借錢和換幣是誰在處理？
+kt: 沒有銀行行員，｜鏈上的借錢和換幣｜是誰在處理？
 summary: 換幣靠一池兩種代幣和一條算價公式，借錢靠先押上價值更高的擔保品；利率跟著池子被借走的比例變，擔保不夠時別人可以替你還一部分債、折價拿走擔保品。
 description: 從換幣與借錢兩件事，讀懂去中心化金融的三個機制：流動性池與自動造市、超額抵押與清算、隨使用率變動的利率，以及合約漏洞、擔保品被清算、價格來源出錯、放錢進池子可能虧損幾種風險。只講機制，不談收益與平台選擇。
 aliases: [DeFi 怎麼運作, 去中心化金融怎麼運作, 流動性池, liquidity pool, 自動造市, 自動化做市商, AMM, automated market maker, 流動性提供者, LP, 超額抵押, over-collateralized, 清算, liquidation, 使用率, utilization, 健康因子, Health Factor, Uniswap, Aave, Compound]

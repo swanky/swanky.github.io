@@ -2,7 +2,7 @@
 kind: "art"
 key: "art-end-prog"
 title: "The End of Programming as We Know It"
-seo_title: "〈The End of Programming as We Know It〉：每次有人說程式設計要結束"
+seo_title: "〈The End of Programming as We Know It〉：寫程式的人反而變多"
 description: "每次有人說程式設計要結束，程式設計師都變多了。從機器碼、高階語言到網頁，回顧每一次「不用再寫程式了」的預言，以及後來發生的事。"
 year: "2025"
 group: "AI 與工程"

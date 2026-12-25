@@ -1,0 +1,16 @@
+{%- comment -%}
+大廳的一站：一份自學教材。左邊是站號、給誰、每一幕的連結，右邊一張大圖，指到哪一幕就換成那一幕的開場插畫（assets/js/edu-hall.js）。
+參數：m（_data/ai_learn.yml 的單元）、n（站號）、q（一句話，讀者會怎麼說自己的情況）、flip（圖放左邊）、label／icon（選填，換掉「第幾站」和站號）、extra（選填，第二顆連結）。
+{%- endcomment -%}
+{%- assign stm = include.m -%}{%- assign stc = stm.chapters | where: 'status', 'published' -%}{%- assign st1 = stc | first -%}
+<article class="st{% if include.flip %} st--flip{% endif %}" data-st>
+  <div class="st__t">
+    <i class="nd" data-ln aria-hidden="true">{{ include.icon | default: include.n }}</i>
+    <p class="st__k">{% if include.label %}{{ include.label }}{% else %}第 {{ include.n }} 站{% endif %}<span>{{ stc.size }} 幕</span></p>
+    <h3>{% include education/kt.html t=stm.kt %}</h3>
+    <p class="st__q">{{ include.q }}</p>
+    <ol class="st__c">{% for stx in stc %}<li><a href="{{ stm.url | append: stx.slug | append: '/' | relative_url }}" data-img="{{ stx.img | append: '-768.webp' | relative_url }}"><i aria-hidden="true">{{ forloop.index }}</i><b>{{ stx.title | split: '：' | first }}</b><span>{{ stx.title | split: '：' | last }}</span></a></li>{% endfor %}</ol>
+    <p class="st__a"><a class="hb" href="{{ stm.url | relative_url }}">看這一站在教什麼</a>{{ include.extra }}</p>
+  </div>
+  <a class="st__p" href="{{ stm.url | append: st1.slug | append: '/' | relative_url }}" aria-hidden="true" tabindex="-1"><img src="{{ st1.img | append: '-768.webp' | relative_url }}" srcset="{{ st1.img | append: '-768.webp' | relative_url }} 768w, {{ st1.img | append: '.webp' | relative_url }} 1536w" sizes="(max-width: 900px) 92vw, 620px" width="1536" height="1024" alt="" loading="lazy" decoding="async"></a>
+</article>

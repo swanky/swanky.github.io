@@ -4,6 +4,7 @@ wiki: web3
 wiki_id: oracle
 kind: term
 title: 預言機
+seo_title: 預言機是什麼？鏈上的程式怎麼知道外面的事
 summary: 預言機是把外面世界的消息送進共用帳本的管道，例如一場球賽的結果，讓帳本上的程式有資料可用。
 description: 用班際接力賽的成績公告說明預言機從哪裡取資料、帳本上的程式為什麼不能自己上網查，以及資料送到了為什麼還可能出錯。
 aliases: [預言機, oracle, blockchain oracle, 區塊鏈預言機, 神諭機, 樂觀預言機]

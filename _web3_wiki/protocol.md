@@ -4,6 +4,7 @@ wiki: web3
 wiki_id: protocol
 kind: term
 title: 協定與規格書
+seo_title: 協定與規格書是什麼？404、402 在說什麼
 summary: 協定是不同程式彼此傳話時遵守的規則，規格書把規則寫下來，讓雙方知道怎麼問、怎麼答。
 description: 從網購時打開商品照片，認識瀏覽器與網站怎麼用 HTTP 傳話、404 與 402 這類數字能告訴你什麼，以及規格書是誰寫的。
 aliases: [協定, 通訊協定, 協議, 規格, 規格書, 標準, protocol, specification, spec, HTTP, 超文字傳輸協定, 狀態碼, 404, 402, RFC]

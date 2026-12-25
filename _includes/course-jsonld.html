@@ -1,4 +1,4 @@
-{% if page.course_name %}
+{% if page.course_name %}{%- assign cj_og = page.og_image | default: site.data.edu_og[page.url].i -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -17,8 +17,8 @@
   "isAccessibleForFree": true,
   "offers": {"@type": "Offer", "price": 0, "priceCurrency": "TWD", "category": "Free", "availability": "https://schema.org/InStock"},
   "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": {{ page.course_workload | default: "PT2H" | jsonify }}},
-{%- if page.og_image %}
-  "image": {{ page.og_image | absolute_url | jsonify }},
+{%- if cj_og %}
+  "image": {{ cj_og | absolute_url | jsonify }},
 {%- endif %}
 {%- if page.course_module %}
 {%- assign cm = site.data.ai_learn.modules | where: "slug", page.course_module | first %}
@@ -32,8 +32,8 @@
 {%- endif %}
 {%- if page.course_mode and page.course_free != true %}
   "inLanguage": "zh-TW",
-{%- if page.og_image %}
-  "image": {{ page.og_image | absolute_url | jsonify }},
+{%- if cj_og %}
+  "image": {{ cj_og | absolute_url | jsonify }},
 {%- endif %}
 {%- if page.course_teaches %}
   "teaches": {{ page.course_teaches | jsonify }},

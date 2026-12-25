@@ -4,6 +4,7 @@ wiki: web3
 wiki_id: smart-contract
 kind: term
 title: 智能合約
+seo_title: 智能合約是什麼？規則放上去為什麼很難改
 summary: 智能合約是放在一份大家能一起核對的帳本上的程式，收到指令就照事先寫好的規則辦事。
 description: 用社團合印明信片說明智能合約怎麼保管錢、檢查條件，為什麼規則放上去就很難改，以及湊足印費和收到成品之間的差別。
 aliases: [智能合約, 智慧合約, 智能合約程式, 合約程式, smart contract, smart contracts]

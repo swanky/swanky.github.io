@@ -1,0 +1,5 @@
+{%- comment -%}
+教材總覽首屏右邊的幕次目錄：進來就能直接挑一幕。只在桌機寬度顯示（1100px 以上），手機往下就是完整的章節列表。
+參數：m（_data/ai_learn.yml 的單元）。放在 .edu-hero__content 後面，外層加 edu-hero__grid--hc；插畫照舊整頁寬。
+{%- endcomment -%}
+<nav class="ae-hc" aria-label="直接選一幕"><ol>{% for ch in include.m.chapters %}{% if ch.status == 'published' %}{% assign hc = ch.title | split: '：' %}<li><a href="{{ include.m.url | append: ch.slug | append: '/' | relative_url }}" data-ae-progress-key="{{ include.m.slug }}/{{ ch.slug }}" style="--dot:var(--ae-{{ ch.color }});--dot-ink:var(--ae-{{ ch.color }}-ink)"><i aria-hidden="true">{{ forloop.index }}</i><b>{{ hc[0] }}</b>{% if hc.size > 1 %}<span>{{ hc | last }}</span>{% endif %}<span class="ae-sr-done visually-hidden"></span></a></li>{% endif %}{% endfor %}</ol></nav>

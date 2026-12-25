@@ -9,19 +9,13 @@ og_image_width: 1200
 og_image_height: 630
 og_image_alt: 軟體工程的重要人物，十六張本人照片排成一面牆
 nav_active: education
-breadcrumbs:
-  - {name: 主頁, url: /}
-  - {name: 教育訓練, url: /education/}
-  - {name: 軟體工程學習分享, url: /education/software-engineering/}
-  - {name: 人物, url: /education/software-engineering/people/}
 ---
 {% assign L = site.data.se_library.index.people %}
 {% include se-lib/index-assets.html list=L %}
 <main id="main" class="education-page sel sel--person sei">
   <header class="sei-hero sei-hero--wall">
-    <img class="sei-wall" src="{{ '/assets/img/se-library/people-wall.webp' | relative_url }}" width="1600" height="1000" alt="" fetchpriority="high" decoding="async">
+    <img class="sei-wall" src="{{ '/assets/img/se-library/people-wall.webp' | relative_url }}" srcset="{{ '/assets/img/se-library/people-wall-960.webp' | relative_url }} 960w, {{ '/assets/img/se-library/people-wall.webp' | relative_url }} 1600w" sizes="(max-width: 991px) 100vw, 900px" width="1600" height="1000" alt="" fetchpriority="high" decoding="async">
     <div class="sel-wrap">
-      {% include se-lib/crumb.html %}
       <h1><span class="kt">他們當時</span><span class="kt">也卡住了</span></h1>
       <p class="sei-lead">電梯當機，他爬樓梯回到家，打開電腦開始設計一個新語言。只想知道誰看過履歷，結果做出 PHP。這裡有 {{ L | size }} 則人物故事，都從「當時卡在哪」講起。</p>
     </div>
@@ -39,7 +33,7 @@ breadcrumbs:
       <ul class="sei-pp">{% for r in P %}
         <li data-g="{{ g }}" data-s="{{ r.t | escape }} {{ r.find | escape }} {{ r.tag | escape }} {{ r.l | escape }}"><a href="{{ r.u | relative_url }}">{% if r.img %}<img src="{{ r.img.s | relative_url }}" width="{{ r.img.sw }}" height="{{ r.img.sh }}" alt="{{ r.img.alt | escape }}" loading="lazy" decoding="async"{% if r.img.pos %} style="object-position:{{ r.img.pos }}"{% endif %}>{% else %}<span class="sei-pp__no" aria-hidden="true">{{ r.t | slice: 0 }}</span>{% endif %}{% if r.obj %}<em class="sei-pp__obj">示意照片</em>{% endif %}<span><b>{{ r.t | escape }}</b><small>{{ r.tag | escape }}</small><i>{{ r.l | escape }}</i></span></a></li>
       {% endfor %}</ul>
-    </section>
+    </section>{% assign h2 = forloop.length | divided_by: 2 %}{% if forloop.index == h2 %}{% include education/team-band.html %}{% endif %}
     {% endfor %}
   </div>
   {% include se-lib/more.html now="people" note="照片都是真實照片，作者與授權寫在每個人的頁面。標「示意照片」的，是找不到可以合法使用的本人照片，改放一件和他的故事有關的東西。" %}

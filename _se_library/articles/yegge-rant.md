@@ -2,7 +2,7 @@
 kind: "art"
 key: "art-yegge-rant"
 title: "Google 平台長文"
-seo_title: "〈Google 平台長文〉：一篇只想給同事看的貼文，不小心公開"
+seo_title: "〈Google 平台長文〉：不小心公開的貼文，成了講平台的教材"
 description: "一篇只想給同事看的貼文，不小心公開，成了講平台的教材。2011 年，Steve Yegge 在 Google+ 寫了一篇長文，本來只想給同事看，卻意外公開。"
 year: "2011"
 group: "老手的判斷"

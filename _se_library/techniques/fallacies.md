@@ -2,6 +2,7 @@
 kind: "tech"
 key: "tech-fallacies"
 title: "分散式計算的八個錯誤假設"
+kt: "分散式計算的｜八個錯誤假設"
 seo_title: "分散式計算的八個錯誤假設：網路不可靠、不快、不安全，也不免費"
 description: "網路不可靠、不快、不安全，也不免費。1994 年，Sun 的 Peter Deutsch 列出新手最常偷偷假設的事…"
 year: "1990 年代"

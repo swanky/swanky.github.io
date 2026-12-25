@@ -2,7 +2,7 @@
 kind: "book"
 key: "book-nand2tetris"
 title: "The Elements of Computing Systems"
-seo_title: "《The Elements of Computing Systems》：從一個小小的邏輯閘"
+seo_title: "《The Elements of Computing Systems》：從邏輯閘做到一台電腦"
 description: "從一個小小的邏輯閘，一路做到能玩遊戲的電腦。一章做一塊，共十二個專案：邏輯閘、處理器、組合語言、虛擬機器、編譯器、作業系統。"
 year: "2005；第二版 2021"
 group: "基本功"

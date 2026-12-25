@@ -2,7 +2,7 @@
 kind: "event"
 key: "event-oracle-google"
 title: "Google 對 Oracle：Java API 之爭"
-seo_title: "Google 對 Oracle：Java API 之爭（2021）：一萬一千五百行宣告"
+seo_title: "Google 對 Oracle：Java API 之爭（2021）：打了十多年的官司"
 description: "Google 做 Android 時，照抄了 Java 約 11,500 行的「目錄」（有哪些功能、怎麼呼叫），讓會 Java 的工程師直接上手。"
 year: "2021"
 group: "改變做法的時刻"

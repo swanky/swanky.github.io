@@ -14,7 +14,7 @@
   <div class="container d-flex justify-content-between align-items-center">
 
     <div class="logo">
-      <a class="d-inline-flex align-items-center text-nowrap" aria-label="史旺基工作室首頁" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/Swanky_Logo_w.svg' | relative_url }}" alt="史旺基工作室" class="img-fluid">{% unless page.show_home_return %}<span class="d-lg-none ms-2 text-white small">首頁</span>{% endunless %}</a>
+      <a class="d-inline-flex align-items-center text-nowrap" aria-label="史旺基工作室首頁" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/Swanky_Logo_w.svg' | relative_url }}" alt="史旺基工作室" class="img-fluid">{% unless page.show_home_return %}<span class="d-lg-none ms-2 text-white small">主頁</span>{% endunless %}</a>
     </div>
 
     <nav id="navbar" class="navbar" aria-label="主選單">
@@ -65,20 +65,34 @@
             <li><a href="{{ '/education/' | relative_url }}">總覽</a></li>
             <li><a href="{{ '/education/agentic-engineering/' | relative_url }}">Agentic Engineering 企業培訓</a></li>
             <li><a href="{{ '/education/crypto/enterprise/' | relative_url }}">Web3 企業培訓</a></li>
-            <li><a href="{{ '/education/modeling/' | relative_url }}">模特兒鏡頭表現一對一</a></li>
-            <li><a href="{{ '/education/ai/' | relative_url }}">AI 學習分享</a></li>
-            <li><a href="{{ '/education/ai/wiki/' | relative_url }}">AI 知識庫</a></li>
-            <li><a href="{{ '/education/ai/prompt-cheatsheet/' | relative_url }}">台灣版提示詞小抄</a></li>
-            <li><a href="{{ '/education/crypto/' | relative_url }}">Web3 學習分享</a></li>
-            <li><a href="{{ '/education/crypto/wiki/' | relative_url }}">Web3 知識庫</a></li>
+            <li class="dropdown"><a href="{{ '/education/ai/' | relative_url }}"><span>AI 學習分享</span> <i class="bi bi-chevron-right"></i></a>
+              <ul>
+                <li><a href="{{ '/education/ai/' | relative_url }}">總覽</a></li>
+                {% for m in site.data.ai_learn.modules %}{% if m.status == 'published' and m.url contains '/education/ai/' %}<li><a href="{{ m.url | relative_url }}">{{ m.title | split: '：' | first }}</a></li>
+                {% endif %}{% endfor %}
+                <li><a href="{{ '/education/ai/wiki/' | relative_url }}">AI 知識庫</a></li>
+                <li><a href="{{ '/education/ai/prompt-cheatsheet/' | relative_url }}">台灣版提示詞小抄</a></li>
+              </ul>
+            </li>
             <li class="dropdown"><a href="{{ '/education/software-engineering/' | relative_url }}"><span>軟體工程學習分享</span> <i class="bi bi-chevron-right"></i></a>
               <ul>
                 <li><a href="{{ '/education/software-engineering/' | relative_url }}">總覽</a></li>
+                <li><a href="{{ '/education/software-engineering/timeline/' | relative_url }}">軟體工程時間軸</a></li>
                 <li><a href="{{ '/education/software-engineering/superintelligence/' | relative_url }}">超級智慧時代的軟體工程</a></li>
                 {% for x in site.data.se_topics.index %}<li><a href="{{ x.id | prepend: '/education/software-engineering/' | append: '/' | relative_url }}">{{ x.t }}</a></li>
                 {% endfor %}
               </ul>
             </li>
+            <li class="dropdown"><a href="{{ '/education/crypto/' | relative_url }}"><span>Web3 學習分享</span> <i class="bi bi-chevron-right"></i></a>
+              <ul>
+                <li><a href="{{ '/education/crypto/' | relative_url }}">總覽</a></li>
+                {% assign web3_units = site.data.ai_learn.modules | where_exp: 'm', "m.url contains '/education/crypto/'" | sort: 'station' %}{% for m in web3_units %}{% if m.status == 'published' %}<li><a href="{{ m.url | relative_url }}">{{ m.title | split: '：' | first }}</a></li>
+                {% endif %}{% endfor %}
+                <li><a href="{{ '/education/crypto/bitcoin-atlas/' | relative_url }}">比特幣人物與作品</a></li>
+                <li><a href="{{ '/education/crypto/wiki/' | relative_url }}">Web3 知識庫</a></li>
+              </ul>
+            </li>
+            <li><a href="{{ '/education/modeling/' | relative_url }}">模特兒鏡頭表現一對一</a></li>
           </ul>
         </li>
         <li class="dropdown"><a href="{{ '/explore/' | relative_url }}"{% if explore_navs contains nav_active %} class="active" aria-current="true"{% endif %}><span>自我探索</span> <i class="bi bi-chevron-down"></i></a>
@@ -207,17 +221,18 @@
         <a href="{{ '/education/' | relative_url }}">總覽</a>
         <a href="{{ '/education/agentic-engineering/' | relative_url }}">Agentic Engineering 企業培訓</a>
         <a href="{{ '/education/crypto/enterprise/' | relative_url }}">Web3 企業培訓</a>
-        <a href="{{ '/education/modeling/' | relative_url }}">模特兒鏡頭表現一對一</a>
         <a href="{{ '/education/ai/' | relative_url }}">AI 學習分享</a>
         <a href="{{ '/education/ai/wiki/' | relative_url }}">AI 知識庫</a>
         <a href="{{ '/education/ai/prompt-cheatsheet/' | relative_url }}">台灣版提示詞小抄</a>
-        <a href="{{ '/education/crypto/' | relative_url }}">Web3 學習分享</a>
-        <a href="{{ '/education/crypto/bitcoin-atlas/' | relative_url }}">比特幣人物與作品</a>
-        <a href="{{ '/education/crypto/wiki/' | relative_url }}">Web3 知識庫</a>
         <a href="{{ '/education/software-engineering/' | relative_url }}">軟體工程學習分享</a>
+        <a href="{{ '/education/software-engineering/timeline/' | relative_url }}">軟體工程時間軸</a>
         <a href="{{ '/education/software-engineering/superintelligence/' | relative_url }}">超級智慧時代的軟體工程</a>
         {% for x in site.data.se_topics.index %}<a href="{{ x.id | prepend: '/education/software-engineering/' | append: '/' | relative_url }}">{{ x.t }}</a>
         {% endfor %}
+        <a href="{{ '/education/crypto/' | relative_url }}">Web3 學習分享</a>
+        <a href="{{ '/education/crypto/bitcoin-atlas/' | relative_url }}">比特幣人物與作品</a>
+        <a href="{{ '/education/crypto/wiki/' | relative_url }}">Web3 知識庫</a>
+        <a href="{{ '/education/modeling/' | relative_url }}">模特兒鏡頭表現一對一</a>
       </div>
     </section>
 

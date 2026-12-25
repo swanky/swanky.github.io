@@ -4,6 +4,7 @@ wiki: web3
 wiki_id: private-key-signature
 kind: term
 title: 私鑰與簽名
+seo_title: 私鑰與簽名是什麼？簽名前要核對什麼
 summary: 私鑰是一串只有你知道的秘密資料；用它替一筆轉帳算出來的證明叫簽名，別人不用看到私鑰就能核對。
 description: 同意付兩枚幣，金額被改成二十枚還算數嗎？從這筆轉帳分清私鑰、簽名和簽名前要核對的內容。
 aliases: [私鑰與簽名, 私鑰, 私鑰簽章, 私钥, 簽名, 數位簽章, 數位簽名, 公開金鑰, 公鑰, private key, public key, digital signature, signing]

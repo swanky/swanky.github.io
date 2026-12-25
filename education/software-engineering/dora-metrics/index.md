@@ -1,6 +1,7 @@
 ---
 layout: se-diagram
 title: 用 DORA 五項指標看團隊交付快不快、穩不穩
+kt: 用 DORA 五項指標｜看團隊交付｜快不快、穩不穩
 seo_title: DORA 五項指標（DORA Metrics）白話圖解：快不快、穩不穩
 description: 一張圖看懂 DORA 五項軟體交付指標各量什麼、分成哪兩組，以及為什麼拿來看團隊趨勢，而不是拿來比人、比團隊。
 keywords: DORA, DORA metrics, 交付指標, 變更前置時間, 部署頻率, 失敗部署復原時間, 變更失敗率, 部署重工率, Goodhart 定律, 軟體工程
@@ -9,15 +10,6 @@ nav_active: education
 use_ai_learn: true
 use_glightbox: true
 se_slug: dora-metrics
-breadcrumbs:
-  - name: 主頁
-    url: /
-  - name: 教育訓練
-    url: /education/
-  - name: 軟體工程學習分享
-    url: /education/software-engineering/
-  - name: 用 DORA 五項指標看團隊交付快不快、穩不穩
-    url: /education/software-engineering/dora-metrics/
 lead: 每個人都很忙，提交紀錄一大串，功能卻還是上線得慢、一上線就出事。這時候該看的不是誰比較努力，而是整條交付流程順不順。DORA 的五項指標，就是拿來回答這件事的一把尺。
 define: DORA 五項指標是一組看軟體交付的數字：三項問變更送上正式環境快不快，兩項問部署穩不穩，量的是一個服務的交付流程。
 fig:

@@ -9,11 +9,6 @@ og_image_width: 1200
 og_image_height: 630
 og_image_alt: 磚地上攤開幾片磁片
 nav_active: education
-breadcrumbs:
-  - {name: 主頁, url: /}
-  - {name: 教育訓練, url: /education/}
-  - {name: 軟體工程學習分享, url: /education/software-engineering/}
-  - {name: 你是哪一代, url: /education/software-engineering/generations/}
 ---
 {% assign G = site.data.se_library.generations %}
 {% include se-lib/index-assets.html %}
@@ -21,7 +16,6 @@ breadcrumbs:
   <header class="sei-hero">
     <div class="sel-wrap sei-hero__grid">
       <div>
-        {% include se-lib/crumb.html %}
         <h1><span class="kt">你開始用電腦時，</span><span class="kt">手上有什麼？</span></h1>
         <p class="sei-lead">有人從軟碟開始，有人從手機開始，有人一開口電腦就會回話。每一代手上有的東西不一樣，該補的也不一樣。</p>
       </div>
@@ -46,7 +40,7 @@ breadcrumbs:
         <h3>先看這幾則</h3>
         <ul class="sel-rel">{% for r in g.read %}<li><a href="{{ r.u | relative_url }}">{% include se-lib/thumb.html i=r.img k=r.k t=r.t m=r.m w=r.w %}<span><small>{{ r.k }}</small><b>{{ r.t | escape }}</b><i>{{ r.d | escape }}</i></span></a></li>{% endfor %}</ul>
       </div>
-    </section>
+    </section>{% assign h2 = forloop.length | divided_by: 2 %}{% if forloop.index == h2 %}{% include education/team-band.html %}{% endif %}
     {% endfor %}
     <section class="sel-think sei-ask" aria-labelledby="same-h"><h2 id="same-h">不管哪一代，都可以問的三題</h2>
       <ol>{% for p in G.patterns %}<li><b>{{ p.t }}</b><span>{{ p.d }}</span></li>{% endfor %}</ol></section>

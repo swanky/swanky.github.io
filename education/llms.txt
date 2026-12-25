@@ -1,0 +1,14 @@
+---
+layout: null
+permalink: /education/llms.txt
+sitemap: false
+---
+{%- assign H = 'https://swanky.github.io' -%}
+# 教育訓練區完整清單 — 史旺基 Swanky Hsiao
+
+> 史旺基（大型電信業技術主管、師大資工博士、東吳大學區塊鏈課程兼任助理教授）的免費教材與企業培訓。教材全部公開免費，企業培訓依需求報價。全站說明見 {{ H }}/llms.txt。
+{% assign ps = site.pages | concat: site.se_library | concat: site.web3_wiki | sort: 'url' %}{% assign done = '' %}
+{%- for g in site.data.edu_zone.llms %}
+## {{ g.t }}
+{% for p in ps %}{% if p.description and p.title and p.noindex != true and p.redirect_to == nil %}{% assign hit = false %}{% for a in g.in %}{% if p.url contains a %}{% assign hit = true %}{% endif %}{% endfor %}{% for a in g.not %}{% if p.url contains a %}{% assign hit = false %}{% endif %}{% endfor %}{% if hit %}- [{{ p.title | strip_html | strip }}]({{ H }}{{ p.url }}): {{ p.description | strip_newlines | strip }}
+{% endif %}{% endif %}{% endfor %}{% endfor %}

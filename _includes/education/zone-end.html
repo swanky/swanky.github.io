@@ -1,0 +1,27 @@
+{%- comment -%}
+教育訓練區每一頁最後的兩段：① 接著往哪走（相鄰主題，_data/edu_links.yml）② 企業培訓。由 _layouts/default.html 在頁尾前載入。
+企業培訓兩頁有自己的洽詢區，front matter 寫 zone_end: false，兩段都不放；模特兒頁寫 zone_end: next，只放①。
+{%- endcomment -%}
+{%- if page.zone_end != false -%}
+{%- assign EL = site.data.edu_links -%}{%- assign ln = nil -%}{%- assign ln_n = 0 -%}
+{%- for lnk in EL.links -%}{%- for lnf in lnk.for -%}{%- if page.url contains lnf -%}{%- assign lns = lnf | size -%}{%- if lns > ln_n -%}{%- assign ln_n = lns -%}{%- assign ln = lnk -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- if ln -%}
+<nav class="ez-next" aria-labelledby="ez-next-h"><div class="ez-wide">{% if page.art %}<i class="nd" data-ln aria-hidden="true"><i class="bi bi-shuffle"></i></i>{% endif %}<h2 id="ez-next-h">和這一頁有關的其他主題</h2><ul>
+{%- for x in ln.to -%}{%- assign xu = x[0] -%}{%- if xu != page.url -%}{%- assign zc = nil -%}{%- for z in site.data.edu_zone.zones -%}{%- if x[0] contains z.u -%}{%- assign zc = z -%}{%- endif -%}{%- endfor -%}{%- unless zc -%}{%- assign zc = site.data.edu_zone.photo -%}{%- endunless -%}
+<li style="--z:{{ zc.c }};--zi:{{ zc.ink }}"><a href="{{ x[0] | relative_url }}" data-ez-ga="edu_next_click" data-ez-pos="zone_end"><small>{{ zc.t }}</small><b>{{ EL.titles[xu] }}</b><span>{{ x[1] }}</span></a></li>
+{%- endif -%}{%- endfor -%}
+</ul></div></nav>
+{%- endif -%}
+{%- include education/band-pick.html -%}
+{%- if zb and page.zone_end != "next" -%}
+<aside class="ez-end" data-ez-band="end" aria-labelledby="ez-end-h">
+<img class="ez-end__img" src="{{ '/assets/img/edu/team-960.webp' | relative_url }}" srcset="{{ '/assets/img/edu/team-960.webp' | relative_url }} 960w, {{ '/assets/img/edu/team.webp' | relative_url }} 1672w" sizes="(max-width: 900px) 480px, 100vw" width="1672" height="941" alt="" loading="lazy" decoding="async">
+<div class="ez-wide ez-end__in"><div class="ez-end__t">{% if page.art %}<i class="nd" data-ln="end" data-c="#ffc23a" aria-hidden="true"><i class="bi bi-people"></i></i>{% endif %}
+<h2 id="ez-end-h">{% include education/kt.html t="帶著團隊，｜一起做一次" %}</h2>
+<p>這一區的教材都免費，可以自己照順序讀。{% if zb_service == 'web3_training' %}要讓主管、法務、財務和技術一起判斷 Web3 值不值得做，可以找我替團隊上課。{% else %}要讓主管、PM 和工程師用同一套做法，可以找我替團隊上課。{% endif %}</p>
+<p class="ez-end__c"><b>{{ zb_label | replace: '｜', '</span><span class="kt">' | prepend: '<span class="kt">' | append: '</span>' }}</b><span>{{ zb_text }}</span></p>
+<p class="ez-end__a"><a class="ez-btn" href="{{ '/contact/' | relative_url }}?service={{ zb_service }}&amp;from=edu_zone" data-ez-ga="contact_cta_click" data-ez-pos="end_band" data-ez-service="{{ zb_service }}">說說你的團隊</a><a class="ez-btn ez-btn--line" href="{{ zb_href | relative_url }}" data-ez-ga="service_page_click" data-ez-pos="end_band" data-ez-service="{{ zb_service }}">{{ zb_go }}</a></p>
+<p class="ez-end__w">講師史旺基：師大資工博士、大型電信業技術主管、東吳大學區塊鏈課程兼任助理教授</p>
+</div></div></aside>
+{%- endif -%}
+{%- endif -%}

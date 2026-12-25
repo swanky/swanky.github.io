@@ -1,0 +1,10 @@
+{%- comment -%}
+大廳的文章段：最新一篇放大圖，接著六篇只列標題，其餘收在「看全部」裡。參數：list（新到舊的文章陣列）。
+大圖用原本的封面圖，不裁檔案、不壓縮原檔（小螢幕載 -card.jpg，見 education/cover.html）；CSS 只把顯示比例固定成 16:9。
+{%- endcomment -%}
+{%- assign arf = include.list | first -%}
+<div class="ar">
+  <a class="ar__f" href="{{ arf.url | relative_url }}">{% if arf.cover_image %}<img {% include education/cover.html image=arf.cover_image sizes="(max-width: 480px) 213px, (max-width: 900px) 90vw, 560px" %} alt="{{ arf.cover_alt | default: '' | escape }}" loading="lazy" decoding="async">{% endif %}<time datetime="{{ arf.date | date: '%Y-%m-%d' }}">{{ arf.date | date: "%Y-%m-%d" }}</time><b>{{ arf.title }}</b>{% if arf.description %}<span>{{ arf.description }}</span>{% endif %}</a>
+  <ul class="ar__l">{% for a in include.list offset: 1 limit: 6 %}<li><a href="{{ a.url | relative_url }}"><time datetime="{{ a.date | date: '%Y-%m-%d' }}">{{ a.date | date: "%Y-%m-%d" }}</time><b>{{ a.title }}</b></a></li>{% endfor %}</ul>
+</div>
+{% if include.list.size > 7 %}<details class="ar__m" data-ez-widget="all_articles"><summary>看全部 {{ include.list.size }} 篇</summary><ul class="ar__l">{% for a in include.list offset: 7 %}<li><a href="{{ a.url | relative_url }}"><time datetime="{{ a.date | date: '%Y-%m-%d' }}">{{ a.date | date: "%Y-%m-%d" }}</time><b>{{ a.title }}</b></a></li>{% endfor %}</ul></details>{% endif %}

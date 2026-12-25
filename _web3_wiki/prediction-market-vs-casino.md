@@ -3,6 +3,7 @@ layout: wiki-entry
 wiki: web3
 wiki_id: prediction-market-vs-casino
 title: 預測市場跟賭場輪盤差在哪裡？
+kt: 預測市場｜跟賭場輪盤｜差在哪裡？
 summary: 兩邊都有人輸錢贏錢，差別在輪盤的賠率寫死在規則裡，預測市場的價格會跟著場外的消息動，旁觀者讀得到也驗得了。
 description: 從輪盤的固定賠率與颱風天是否停班停課，比較賭場遊戲和預測市場各自留下什麼資訊，動手算一題輪盤的期望值，再看清楚為什麼「價格有資訊」不等於「下注合法」，在台灣讀選舉行情仍要分清觀察和下注。
 aliases: [預測市場與賭博, 賭場輪盤, 莊家優勢, Prediction Markets and Gambling]

@@ -4,6 +4,7 @@ wiki: web3
 wiki_id: address
 kind: term
 title: 地址
+seo_title: 區塊鏈地址是什麼？收款時該給對方哪一串
 summary: 地址是一串可以公開給別人的收款代號，對方照著它把幣轉給你；帳本不只一本，收款時還要說好用哪一本。
 description: 同學要退你活動費時，該給他哪一串字？用收款情境看懂地址、網路名稱及能公開的資料。
 aliases: [地址, address, wallet address, receiving address, 錢包地址, 收款地址, 錢包位址, 收款位址, 位址]

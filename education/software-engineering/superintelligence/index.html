@@ -14,11 +14,6 @@ og_image_height: 630
 og_image_alt: 超級智慧時代的軟體工程。史旺姬把一本書交給機器人，史旺基的化身拿著核可章站在後面
 nav_active: education
 updated: 2026-12-24
-breadcrumbs:
-  - {name: 主頁, url: /}
-  - {name: 教育訓練, url: /education/}
-  - {name: 軟體工程學習分享, url: /education/software-engineering/}
-  - {name: 超級智慧時代的軟體工程, url: /education/software-engineering/superintelligence/}
 ---
 {%- comment -%}
 超級智慧時代的軟體工程（副標題：AI 會寫程式以後，人要學的八件事），放在軟體工程學習分享底下。文字在 _data/after_ai/page.yml，示範案子的人物和數字在 _data/after_ai/case.json。
@@ -30,9 +25,8 @@ breadcrumbs:
 {%- assign ls = site.data.after_ai.lessons -%}
 {%- assign base = '/education/software-engineering/' -%}
 {%- assign home = '/education/software-engineering/superintelligence/' -%}
-{%- assign ver = '20261224-9' -%}
+{%- assign ver = '20261225-1' -%}
 {%- assign tints = '#fdf0c9,#f9dc88,#f3c850,#eeb427,#dfe8fb,#c6d6f9,#a9c1f5,#8aabf0' | split: ',' -%}
-{% include breadcrumbs-jsonld.html %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,7 +49,6 @@ breadcrumbs:
 <script>document.documentElement.classList.add('tpjs')</script>
 
 <div class="top"><div class="wide top__g">
-  <nav class="crumb" aria-label="所在位置"><a href="{{ '/education/' | relative_url }}">教育訓練</a><span aria-hidden="true">›</span><a href="{{ base | relative_url }}">軟體工程學習分享</a></nav>
   <nav class="jump" aria-label="這一頁的四段"><a href="#map">先看全貌</a><a href="#why">為什麼是這八個</a><a href="#lessons">八課</a><a href="#try">練放不放行</a></nav>
 </div></div>
 
@@ -98,6 +91,8 @@ breadcrumbs:
   <p class="crs__h" aria-hidden="true"><span>課名和問題</span><span>三個道理</span><span>學會的做法</span></p>
   <ol>{% for x in ls.lessons %}{% assign k = forloop.index0 %}{% assign q = pg.qs[k] %}{% if k == 4 %}<li class="crs__b"><a href="{{ home | append: 'rules/#brief' | relative_url }}">{% include se-topic/ic.html n="bot" %}<b>前四課的答案，寫成交給 AI 的一張紙</b><span>七行，有填好的，也有空白的</span>{% include se-topic/ic.html n="arrow-right" %}</a></li>{% endif %}<li id="{{ q.id }}" style="--c:{{ tints[k] }}"><a href="{{ home | append: x.slug | append: '/' | relative_url }}"><i aria-hidden="true">{{ forloop.index }}</i><span class="crs__q"><b><span class="sr">第 {{ forloop.index }} 課：</span>{% include education/kt.html t=q.t %}</b><small>{% include education/kt.html t=q.h %}</small></span><span class="crs__c"><small class="sr">三個道理：</small>{% for c in x.cs %}<span>{{ c.s }}</span>{% endfor %}</span><span class="crs__w"><small>學會的做法：</small>{{ x.way.t }}</span>{% include se-topic/ic.html n="arrow-right" %}</a></li>{% endfor %}</ol>
 </div></section>
+
+{% include education/team-band.html %}
 
 <section class="who" aria-labelledby="whh"><div class="wide"><h2 id="whh">你是哪一種？從這裡開始</h2><ul>{% for p in pg.paths %}{% assign g0 = p.go | first %}<li><h3>{{ p.t }}</h3><p>{{ p.d }}</p><p class="who__o"><b>帶走</b>{{ p.out }}</p><p class="who__g">{% if g0 == 'try' %}<a class="wd" href="#try">先做八份練習</a>{% else %}{% for g in p.go %}{% assign gn = g | remove: 'q' %}{% assign gi = gn | minus: 1 %}<a href="{{ home | append: ls.lessons[gi].slug | append: '/' | relative_url }}" aria-label="第 {{ gn }} 課">{{ gn }}</a>{% endfor %}{% endif %}</p></li>{% endfor %}</ul></div></section>
 

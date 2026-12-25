@@ -16,16 +16,13 @@ layout: home
 {% assign before = site.data.ai_wiki_terms | where: 'id', unit.before | first %}
 {% assign before_lesson = site.data.ai_learn.glossary | where: 'term', before.term | first %}
 {% assign entry_lesson = site.data.ai_learn.glossary | where: 'term', entry.term | first %}
-<link rel="stylesheet" href="{{ '/assets/css/ai-wiki.css' | relative_url }}?v=20261217-2">
+<link rel="stylesheet" href="{{ '/assets/css/ai-wiki.css' | relative_url }}?v=20261225-1">
 <main id="main" class="education-page aiw">
   <article>
     <header class="aiw-banner">
       <div class="edu-container">
-        <nav aria-label="目前位置" class="aiw-trail">
-          <a href="{{ '/education/ai/' | relative_url }}">AI 學習分享</a><span aria-hidden="true">／</span><a href="{{ hub }}">AI 知識庫</a>
-        </nav>
         <div class="aiw-tag">{{ page.topic }}　／　問題 {{ page.order | prepend: '0' | slice: -2, 2 }}　／　約 2 分鐘</div>
-        <h1>{{ page.title }}</h1>
+        <h1>{% include education/kt.html t=page.kt plain=page.title %}</h1>
         <p class="aiw-lead">{{ page.description }}</p>
         <nav class="aiw-jump" aria-label="這一題的讀法">
           <a href="#action">先看做法</a><a href="#why">看圖懂原因</a><a href="#practice">做練習</a><a href="#source">查出處</a>
@@ -54,6 +51,7 @@ layout: home
           </figure>
           <p>{{ unit.detail }}</p>
         </section>
+        {% include education/team-band.html %}
         <section class="aiw-exception">
           <h2>換個情況想想</h2>
           <p>{{ page.counter }}</p>

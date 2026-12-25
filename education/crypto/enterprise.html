@@ -1,84 +1,59 @@
 ---
 layout: home
+art: web3
 title: Web3 企業培訓
 seo_title: Web3 企業培訓：主管決策、RWA 風險與鏈上實務
-description: Web3 企業培訓依角色分成主管決策、RWA／穩定幣／風險與合規、產品與技術團隊鏈上實務三條路徑，從 13 個成熟模組依需求組合。
+description: Web3 企業培訓依角色分成主管決策、穩定幣與現實世界資產（RWA）的風險與合規、產品與技術團隊鏈上實務三條路徑，從 13 個成熟模組依需求組合。
 keywords: Web3企業培訓,區塊鏈企業內訓,RWA課程,穩定幣,DeFi風險,鏈上實務,史旺基
+last_modified_at: 2026-12-25
 course_name: Web3 企業培訓
 nav_active: education
-breadcrumbs:
-  - name: 主頁
-    url: /
-  - name: 教育訓練
-    url: /education/
-  - name: Web3 學習分享
-    url: /education/crypto/
-  - name: Web3 企業培訓
-    url: /education/crypto/enterprise/
+zone_end: false
 ---
-{% assign c = site.data.courses.web3_enterprise %}
-{% capture inquiry_href %}{{ '/contact/' | relative_url }}?service=web3_training&from=web3_enterprise_page{% endcapture %}
-<main id="main" class="education-page">
-  {% include education/hero.html eyebrow="Enterprise Web3 Training" title=c.name lead=c.tagline banner="/assets/img/education/web3-onchain-asset-map.webp" banner_width="1536" banner_height="1024" banner_alt="AI 生成插畫：全息桌上投影出鏈上資產地圖，錢包、代幣、房屋與債券用光線相連；史旺姬拿放大鏡檢查一枚閃紅光的可疑代幣，戴笑臉大帽的老師站在有盾牌與天平圖示的合規閘門旁，伸手準備攔下" primary_href=inquiry_href primary_label="索取培訓建議" secondary_href="#paths" secondary_label="比較三條路徑" analytics="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'web3_enterprise',service:'web3_training',cta_position:'hero',from_page:window.location.pathname});}" %}
+{%- assign c = site.data.courses.web3_enterprise -%}
+{%- capture inquiry_href -%}{{ '/contact/' | relative_url }}?service=web3_training&amp;from=web3_enterprise_page{%- endcapture -%}
+<main id="main" class="education-page hall" data-hall="web3-team" style="--z:#1fe0a4;--zi:#0b7a58;--night:{{ site.data.edu_art.web3.night }}">
+{%- capture facts -%}<li><span>誰來上</span><b>主管、金融法務、產品技術</b></li><li><span>上多久</span><b>2–3 小時到 39 小時</b></li><li><span>誰來教</span><b>史旺基，8 年大學授課</b></li><li><span>多久回信</span><b>2 個工作天內</b></li>{%- endcapture -%}
+{% include education/hall-hero.html art="web3" zone=c.name title="公司要不要｜碰 Web3？" lead=c.tagline a_href=inquiry_href a_label="說說你的團隊" a_attr='data-ez-ga="contact_cta_click" data-ez-pos="hero" data-ez-service="web3_training"' b_href="#paths" b_label="看三條路徑" facts=facts cls="hh--ask" %}
 
-  <section class="edu-section edu-section--compact"><div class="edu-container"><div class="edu-callout edu-callout--blue"><strong>13 個模組是能力庫，不是必修清單。</strong>企業先選要改善的判斷或工作情境，再決定需要哪些模組與時數。價格在需求確認後提供。</div></div></section>
+<section class="h-sec" id="paths"><div class="h-in">
+  <header class="h-hd"><i class="nd" data-ln aria-hidden="true"><i class="bi bi-signpost-2"></i></i><h2>{% include education/kt.html t="三條路徑，｜先看你們是誰" %}</h2><p>主管、法務與工程團隊需要的深度不一樣。每條路徑都寫了要處理的問題、上完會什麼、建議上哪幾個模組，不用 13 個全上。</p></header>
+  <ol class="ls ls--p">{% for p in c.paths %}<li id="path-{{ p.id | downcase }}"><i class="nd" data-ln aria-hidden="true">{{ p.id }}</i><div><small>{{ p.duration }}</small><h3>{{ p.name }}</h3><span>{{ p.audience }}</span></div><p><small>處理</small>{{ p.problem }}</p><p><small>帶走</small>{{ p.outcome }}</p><span class="ls__p">建議模組：{% assign p_ms = p.modules | split: '・' %}{% for x in p_ms %}{% assign m = c.modules | where: 'id', x | first %}{{ m.name }}{% unless forloop.last %}、{% endunless %}{% endfor %}</span></li>{% endfor %}</ol>
+</div></section>
 
-  <section id="paths" class="edu-section edu-section--tint">
-    <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">Three Paths</span><h2>先看角色，再看課表</h2><p>主管、法務與工程團隊需要的 Web3 深度不一樣。三條路徑各自有問題、成果與建議模組，不用從 M01 一路念到 M13。</p></header>
-      <div class="edu-card-grid">
-        {% for path in c.paths %}
-        <article class="edu-card{% if forloop.index == 2 %} edu-card--featured{% endif %}">
-          <div class="edu-badges"><span class="edu-badge">路徑 {{ path.id }}</span><span class="edu-badge edu-badge--blue">{{ path.duration }}</span></div>
-          <h3>{{ path.name }}</h3>
-          <p><strong>適合：</strong>{{ path.audience }}</p>
-          <p><strong>處理：</strong>{{ path.problem }}</p>
-          <p><strong>帶走：</strong>{{ path.outcome }}</p>
-          <p class="edu-card__link">建議模組：{{ path.modules }}</p>
-        </article>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
+<section class="h-sec h-sec--night"><div class="h-in">
+  <header class="h-hd"><i class="nd" data-ln aria-hidden="true"><i class="bi bi-clock-history"></i></i><h2>{% include education/kt.html t="先挑主題，｜再決定上多久" %}</h2><p>先確認團隊要做決策、建立共同語言，還是真的要進到操作與系統細節，再決定時數。價格在需求確認後提供。</p></header>
+  <ul class="fm">{% for f in c.formats %}<li><p class="fm__d">{{ f.duration }}</p><h3>{{ f.name }}</h3><p>{{ f.text }}</p><p class="fm__m">{{ f.modules }}</p>
+    <p class="fm__a"><a class="ez-btn" href="{{ '/contact/' | relative_url }}?service=web3_training&amp;from=edu_format" data-brief="想談：Web3 {{ f.name }}（{{ f.duration }}）" data-ez-ga="contact_cta_click" data-ez-pos="format_{{ forloop.index }}" data-ez-service="web3_training">談這一種</a></p></li>{% endfor %}</ul>
+</div></section>
 
-  <section class="edu-section">
-    <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">Depth</span><h2>同一條路徑，也可以有不同深度</h2><p>時數不是越長越好。先確認團隊要做決策、建立共同語言，還是真的要進入操作與系統細節。</p></header>
-      <div class="edu-timeline edu-timeline--depth">
-        {% for format in c.formats %}<div class="edu-timeline__item"><span class="edu-timeline__step">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><div><h3>{{ format.name }}</h3><p class="edu-timeline__meta">{{ format.duration }}・{{ format.modules }}</p><p>{{ format.text }}</p></div></div>{% endfor %}
-      </div>
-    </div>
-  </section>
+<section class="h-sec" id="modules"><div class="h-in">
+  <header class="h-hd"><i class="nd" data-ln aria-hidden="true"><i class="bi bi-grid-3x3-gap"></i></i><h2>{% include education/kt.html t="13 個模組，｜挑需要的組起來" %}</h2><p>這是能力庫，不是必修清單。重點放在 RWA、穩定幣和風險；元宇宙、迷因與 GameFi 當作產業案例和風險教材。</p></header>
+  <ol class="md h-pad">{% for m in c.modules %}<li><i>{{ m.id }}</i><b>{{ m.name }}</b><span>{{ m.keywords }}</span><small>{{ m.audience }}</small></li>{% endfor %}</ol>
+</div></section>
 
-  <section class="edu-section edu-section--tint">
-    <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">Module Library</span><h2>13 個模組，保留完整組合彈性</h2><p>元宇宙、迷因與 GameFi 不再和 RWA、穩定幣同權重主打，但仍保留作為產業案例與風險教材。</p></header>
-      <details class="edu-details">
-        <summary>展開 13 模組能力庫</summary>
-        <div class="edu-details__body">
-          <div class="edu-table-wrap"><table class="edu-table"><thead><tr><th>模組</th><th>主題</th><th>關鍵字</th><th>建議對象</th></tr></thead><tbody>{% for module in c.modules %}<tr><td>{{ module.id }}</td><td><strong>{{ module.name }}</strong></td><td>{{ module.keywords }}</td><td>{{ module.audience }}</td></tr>{% endfor %}</tbody></table></div>
-        </div>
-      </details>
-    </div>
-  </section>
+<section class="h-sec h-sec--cream" id="evidence"><div class="h-in">
+  <article class="who">{% include education/who-photo.html %}
+    <div class="who__t"><i class="nd" data-ln aria-hidden="true"><i class="bi bi-person-lines-fill"></i></i><h2>講師史旺基</h2><p>師大資工博士、大型電信業技術主管、東吳大學區塊鏈課程兼任助理教授。我自己做過 NFT、參與過 Web3 專案，也看過熱潮退掉以後留下的問題。企業要知道的，是哪裡值得做、哪裡該停。</p>
+      <ul class="who__l">{% for r in site.data.enterprise_evidence.rows %}{% if r.id != 'role' %}<li><small>{{ r.kicker }}</small>{% if r.id == 'jcconf' %}<a href="#talks"><b>{{ r.title }}</b></a>{% elsif r.url and r.url != page.url %}<a href="{{ r.url | relative_url }}"><b>{{ r.title }}</b></a>{% else %}<b>{{ r.title }}</b>{% endif %}<span>{{ r.desc }}</span></li>{% endif %}{% endfor %}</ul></div></article>
+  {% include education/talks.html %}
+  {% include education/ask.html t="想請我到團隊裡講？先說說你們的情況。" href=inquiry_href service="web3_training" pos="after_instructor" %}
+</div></section>
 
-  <section class="edu-section edu-section--dark">
-    <div class="edu-container">
-      <header class="edu-section-head edu-section-head--center"><span class="edu-eyebrow">Evidence</span><h2>教材會更新，判斷框架要能留下來</h2><p>Web3 題材會過時，所以課程同時保留技術原理、商業結構、成功案例與失敗案例。不替任何敘事站台。</p></header>
-      <div class="edu-metrics">
-        <div class="edu-metric"><strong>2019</strong><span>起持續於東吳授課</span></div>
-        <div class="edu-metric"><strong>7 場以上</strong><span>企業內訓</span></div>
-        <div class="edu-metric"><strong>13 模組</strong><span>可組合能力庫</span></div>
-        <div class="edu-metric"><strong>800+ 頁</strong><span>既有教材</span></div>
-      </div>
-    </div>
-  </section>
+<section class="h-sec" id="faq"><div class="h-in pp" style="margin-top:0">
+  <header class="h-hd"><i class="nd" data-ln aria-hidden="true"><i class="bi bi-chat-dots"></i></i><h2>常見問題</h2></header>
+  <div class="pp__l">{% for item in c.faq %}<details name="faq" data-ez-widget="faq"><summary class="is-q"><b>{{ item.q }}</b></summary><p class="pp__f">{{ item.a }}</p></details>{% endfor %}</div>
+</div>{% include faq-jsonld.html faq=c.faq %}</section>
 
-  {% include education/instructor.html extra="我自己做過 NFT、參與過 Web3 專案，也看過敘事退潮後留下的問題。企業需要的不是被說服，而是知道哪裡值得做、哪裡該停。" %}
-
-  <section class="edu-section">
-    <div class="edu-container"><header class="edu-section-head"><span class="edu-eyebrow">FAQ</span><h2>常見問題</h2></header>{% for item in c.faq %}<details class="edu-details"><summary>{{ item.q }}</summary><div class="edu-details__body">{{ item.a }}</div></details>{% endfor %}</div>
-  </section>
-
-  {% include education/cta.html title="先說明團隊要判斷什麼" text="來信提供團隊角色、人數、希望時數與目前想釐清的議題。我會從三條路徑與 13 模組中提出建議，不先推完整大全。" href=inquiry_href label="索取 Web3 培訓建議" analytics="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'web3_enterprise_bottom',service:'web3_training',cta_position:'bottom',from_page:window.location.pathname});}" secondary_href="/education/crypto/web3-essentials/" secondary_label="先讀 Web3 入門精選" %}
+<aside class="ez-end" data-ez-band="end" aria-labelledby="ez-end-h" style="--ez-night:{{ site.data.edu_art.team.night }}">
+<img class="ez-end__img" src="{{ '/assets/img/edu/team-960.webp' | relative_url }}" srcset="{{ '/assets/img/edu/team-960.webp' | relative_url }} 960w, {{ '/assets/img/edu/team.webp' | relative_url }} 1672w" sizes="(max-width: 900px) 480px, 100vw" width="1672" height="941" alt="" loading="lazy" decoding="async">
+<div class="ez-wide ez-end__in"><div class="ez-end__t"><i class="nd" data-ln="end" data-c="#ffc23a" aria-hidden="true"><i class="bi bi-envelope"></i></i>
+<h2 id="ez-end-h">{% include education/kt.html t="先說明｜團隊要判斷什麼" %}</h2>
+<p>來信寫團隊角色、人數、希望的時數，還有想先釐清哪件事。我會從三條路徑裡建議一條，再挑需要的模組。2 個工作天內回信，第一封信不收費。</p>
+<p class="ez-end__a"><a class="ez-btn" href="{{ inquiry_href }}" data-ez-ga="contact_cta_click" data-ez-pos="bottom" data-ez-service="web3_training">說說你的團隊</a><a class="ez-btn ez-btn--line" href="{{ '/education/' | relative_url }}#enterprise">排一張課程建議單</a></p>
+{% include contact-fallback.html service="web3_training" position="web3_page_bottom" %}
+<p class="ez-end__w">講師史旺基：師大資工博士、大型電信業技術主管、東吳大學區塊鏈課程兼任助理教授</p>
+</div></div></aside>
+<a class="ask-bar" data-ask href="{{ inquiry_href }}" data-ez-ga="contact_cta_click" data-ez-pos="sticky" data-ez-service="web3_training">說說你的團隊</a>
 </main>
+<script src="{{ '/assets/js/edu-line.js' | relative_url }}?v=20261225-1" defer></script>

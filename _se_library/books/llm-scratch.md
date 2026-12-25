@@ -2,7 +2,7 @@
 kind: "book"
 key: "book-llm-scratch"
 title: "Build a Large Language Model (From Scratch)"
-seo_title: "《Build a Large Language Model (From Scratch)》：自己做一個小的"
+seo_title: "《Build a Large Language Model (From Scratch)》：自己做小模型"
 description: "自己做一個小的，就不會覺得它是魔法。用 Python 和 PyTorch 做出一個小型 GPT：切字、注意力、訓練、微調，一步一步來。"
 year: "2024"
 group: "AI 時代"

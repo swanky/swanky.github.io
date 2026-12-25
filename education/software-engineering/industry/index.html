@@ -9,11 +9,6 @@ og_image_width: 1200
 og_image_height: 630
 og_image_alt: 飛機上的雷達螢幕
 nav_active: education
-breadcrumbs:
-  - {name: 主頁, url: /}
-  - {name: 教育訓練, url: /education/}
-  - {name: 軟體工程學習分享, url: /education/software-engineering/}
-  - {name: 業界怎麼做, url: /education/software-engineering/industry/}
 ---
 {% assign D = site.data.se_library.industry %}{% assign R = D.radar %}
 {% include se-lib/index-assets.html %}
@@ -22,7 +17,6 @@ breadcrumbs:
   <header class="sei-hero">
     <div class="sel-wrap sei-hero__grid">
       <div>
-      {% include se-lib/crumb.html %}
       <h1><span class="kt">別家公司怎麼做，</span><span class="kt">很多都公開了</span></h1>
       <p class="sei-lead">有一家顧問公司，每半年把各地專案學到的事收成一張圖；有公司把整本員工手冊放上網。這裡挑出值得翻的，寫清楚那是誰的經驗、適合什麼時候看。</p>
       <p class="sei-jump"><a href="#radar">技術雷達怎麼讀</a><a href="#own">做一張自己的</a><a href="#firms">把經驗公開的公司</a>{% for g in D.groups %}<a href="#{{ g.id }}">{{ g.title }}</a>{% endfor %}</p>
@@ -51,7 +45,9 @@ breadcrumbs:
       <p class="sel-note">{{ R.own_note }}</p>
       <ul class="sei-links">{% for t in R.own_tools %}<li><a href="{{ t.u }}" target="_blank" rel="noopener">{{ t.t }}</a></li>{% endfor %}{% for t in R.src %}<li><a href="{{ t.u }}" target="_blank" rel="noopener">Thoughtworks：{{ t.t }}</a></li>{% endfor %}</ul>
     </section>
-    <section class="sei-grp" id="firms" aria-labelledby="firms-h">
+    {% include education/team-band.html %}
+
+<section class="sei-grp" id="firms" aria-labelledby="firms-h">
       <h2 id="firms-h">把經驗公開的公司</h2>
       <p class="sei-grp__lead">{{ D.firms_intro }}</p>
       <ul class="sei-firms">{% for f in D.firms %}<li><header><h3>{{ f.name }}</h3><small>{{ f.where }}</small></header><div><p class="sei-firms__line">{{ f.line }}</p><p>{{ f.p }}</p><p class="sei-firms__take"><b>帶得走的</b>{{ f.take }}</p><small>公開的東西：{{ f.pub }}。{% for s in f.src %}<a href="{{ s.u }}" target="_blank" rel="noopener">{{ s.t }}</a>{% unless forloop.last %}、{% endunless %}{% endfor %}</small></div></li>{% endfor %}</ul>

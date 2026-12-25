@@ -4,6 +4,7 @@ wiki: web3
 wiki_id: settlement
 kind: term
 title: 結算
+seo_title: 結算是什麼？算出差額和付清款項差在哪
 summary: 本條目用「結算」指付清款項的那一步。光是算出誰欠誰多少，還沒付清。
 description: 從社團墊款與刷卡通知，分清「算出差額」和「付清款項」，並對照台灣中央銀行對結算、清算兩個詞的用法。
 aliases: [結算, settlement, settle, 鏈上結算, onchain settlement, 支付清算, 清算, clearing, 款項交割]

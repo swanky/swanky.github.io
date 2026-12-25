@@ -1,0 +1,214 @@
+---
+layout: home
+title: 軟體工程時間軸
+seo_title: 軟體工程時間軸：從 1968 到 AI agent，瓶頸一直在搬家
+description: 一條時間軸看懂軟體工程五十多年：1968 年的軟體危機、敏捷、DevOps，到 AI agent。每一站講清楚當時最難的是哪個階段、後來怎麼解，還有現在多數團隊卡在哪裡。
+keywords: 最先進的軟體工程,軟體工程歷史,軟體工程時間軸,沒有銀彈,敏捷,DevOps,DORA 指標,AI agent,史旺基
+permalink: /education/software-engineering/timeline/
+og_image: /assets/img/se-learn/h1-og.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: 史旺基的化身與實習生史旺姬沿著一條時間軸看軟體工程的演進
+nav_active: education
+---
+{% assign tl = site.data.se_timeline %}{% assign diagrams = site.data.se_learn.diagrams | where: 'status', 'published' %}
+{% assign entry = site.data.se_entry %}{% assign lib = site.data.se_library.index %}
+{% assign all = lib.events | concat: lib.people | concat: lib.techniques | concat: lib.books | concat: lib.articles | concat: lib.play %}
+<link rel="stylesheet" href="{{ '/assets/css/se-timeline.css' | relative_url }}?v=20261225-2">
+<link rel="stylesheet" href="{{ '/assets/css/se-fig.css' | relative_url }}?v=20261225-1">
+{% assign ax = tl.axis %}
+{% assign allnodes = tl.acts[0].nodes | concat: tl.acts[1].nodes %}
+<main id="main" class="education-page se-tl">
+  <div class="tl-front">
+
+  <section class="tl-hero" aria-labelledby="tl-h1">
+    <div class="tl-wrap">
+      <h1 id="tl-h1"><small>軟體工程時間軸</small><span class="kt">從 1968 到 AI&nbsp;agent，</span><span class="kt">瓶頸一直在搬家</span></h1>
+      <p class="tl-hero__lead">把一件工作拆成五個階段：想清楚、寫出來、知道對不對、送上線、知道有沒有變好。五十多年來，每一次進步都在解當時最難的那一段。</p>
+
+      <nav class="ax ax--hero" aria-label="五個階段與十個年份">
+        <p class="ax__cap">{{ ax.title }}<span>標成金色的，是多數團隊現在卡住的階段</span></p>
+        <ol class="ax__cells">
+          {% for c in ax.cells %}{% assign ci = 'c' | append: c.n %}<li{% if c.state == 'current' %} class="is-current"{% endif %}>{% include se-learn/k.html n=ci %}<i>{{ c.n }}</i><b>{% include education/kt.html t=c.name %}</b>{% if c.state == 'current' %}<em>現在卡在這裡</em>{% endif %}</li>{% endfor %}
+        </ol>
+        {% for act in tl.acts %}
+        <div class="ax__row">
+          <p class="ax__rowname"><b>第{{ act.ord }}幕</b>{{ act.years }}</p>
+          {% for n in act.nodes %}{% if n.cell == 'all' %}<a class="ax__span ax__span--all" href="#y{{ n.year }}" data-y="{{ n.year }}"><b>{{ n.year }}</b><span>{{ n.label }}：整條都卡</span></a>{% elsif n.cell == 'none' %}<a class="ax__span ax__span--none" href="#y{{ n.year }}" data-y="{{ n.year }}"><b>{{ n.year }}</b><span>{{ n.label }}：{{ n.stuck }}</span></a>{% endif %}{% endfor %}
+          <ol class="ax__years">
+            {% for c in ax.cells %}<li>{% for n in act.nodes %}{% if n.cell == c.n %}<a href="#y{{ n.year }}" data-y="{{ n.year }}"{% if n.now %} class="is-now"{% endif %}><b>{{ n.year }}</b><span>{{ n.label }}</span></a>{% endif %}{% endfor %}{% if act.gap_cell == c.n %}<em>這五十年的<br>難關不在這裡</em>{% endif %}</li>{% endfor %}
+          </ol>
+        </div>
+        {% endfor %}
+        <p class="ax__note">{{ ax.note }}{{ ax.note_order }}</p>
+      </nav>
+    </div>
+  </section>
+
+  </div>
+
+  <nav class="tl-spy" aria-label="目前讀到的年份" hidden>
+    <div class="tl-wrap"><ol>{% for act in tl.acts %}<li class="tl-spy__act">第{{ act.ord }}幕</li>{% for n in act.nodes %}<li><a href="#y{{ n.year }}" data-y="{{ n.year }}"><b>{{ n.year }}</b></a></li>{% endfor %}{% endfor %}<li class="tl-spy__act">現在</li><li><a href="#now" data-y="now"><b>卡在哪</b></a></li></ol></div>
+  </nav>
+
+  {% for act in tl.acts %}
+  <section class="tl-act{% if act.dark %} tl-act--dark{% endif %}" id="{{ act.id }}">
+    <div class="tl-wrap">
+      <header class="tl-act__head{% if forloop.first %} tl-act__head--fig{% endif %}" data-y="{{ act.nodes.first.year }}">
+        <div>
+          <p class="tl-act__no">第{{ act.ord }}幕<span>{{ act.kicker }}</span></p>
+          <h2>{% include education/kt.html t=act.title %}</h2>
+        </div>
+        {% if forloop.first %}<img src="{{ '/assets/img/se-learn/h1.webp' | relative_url }}" srcset="{{ '/assets/img/se-learn/h1-768.webp' | relative_url }} 768w, {{ '/assets/img/se-learn/h1.webp' | relative_url }} 1536w" sizes="(max-width: 860px) 92vw, 640px" width="1536" height="1024" alt="{{ site.data.se_learn.hero.alt }}" decoding="async">{% endif %}
+      </header>
+      {% for n in act.nodes %}
+      {% assign seen = "" %}{% assign reached = false %}
+      {% for m in allnodes %}{% if m.year == n.year %}{% assign reached = true %}{% endif %}{% unless reached %}{% assign seen = seen | append: m.cell | append: "," %}{% endunless %}{% endfor %}
+      <article class="tl-node" id="y{{ n.year }}" data-y="{{ n.year }}">
+        {%- comment -%} 年份欄與內文包成一組：左欄只在這一組裡跟著捲，不會壓到下面滿版的引言與圖表。 {%- endcomment -%}
+        <div class="tl-node__main">
+        <div class="tl-node__when">
+          <p class="tl-node__year">{{ n.year }}</p>
+          <p class="tl-node__label">{{ n.label }}</p>
+          <div class="tl-mini">
+            <ol class="ax-mini{% if n.cell == 'none' %} is-none{% elsif n.cell == 'all' %} is-all{% endif %}" aria-hidden="true">{% for c in ax.cells %}{% assign cs = c.n | append: "" %}<li class="{% if n.cell == c.n or n.cell == 'all' %}is-here{% elsif seen contains cs %}is-past{% endif %}"><span>{{ c.short }}</span></li>{% endfor %}</ol>
+            <p>{% if n.cell == 'none' or n.cell == 'all' %}{% else %}{% assign ci = 'c' | append: n.cell %}{% include se-learn/k.html n=ci %}{% endif %}<span>這一站，要解決的是</span>{{ n.stuck }}</p>
+            {% assign haspast = false %}{% for c in ax.cells %}{% assign cs = c.n | append: "" %}{% if seen contains cs and n.cell != c.n %}{% assign haspast = true %}{% endif %}{% endfor %}<small class="tl-mini__key">{% if n.cell == 'all' %}<i class="is-all"></i>五個階段都卡，還沒有哪個階段先解開{% elsif n.cell == 'none' %}<i class="is-none"></i>AI 還幫不上這五個階段{% else %}<i></i>這一站{% if haspast %}<i class="is-past"></i>前面走過的階段{% endif %}{% endif %}</small>
+          </div>
+          {% include se-learn/node-viz.html year=n.year %}
+        </div>
+        <div class="tl-node__body">
+          <h3>{% include education/kt.html t=n.title %}</h3>
+          <dl>
+            <div><dt>之前卡在哪</dt><dd>{{ n.before }}</dd></div>
+            <div><dt>那一年出現什麼</dt><dd>{{ n.what }}</dd></div>
+            <div><dt>留下什麼做法</dt><dd>{{ n.left }}</dd></div>
+            {% for pt in n.more %}<div><dt>{{ pt.h }}</dt><dd>{{ pt.p }}</dd></div>{% endfor %}
+          </dl>
+          {% if n.eg %}<aside class="tl-eg"><b>{{ tl.eg_label }}</b><p>{{ n.eg }}</p>{% if forloop.first and act.id == 'act1' %}<a href="{{ '/education/software-engineering/learn/from-zero/' | relative_url }}">這個報名頁的完整故事，寫在六幕的入門教材裡 →</a>{% endif %}</aside>{% endif %}
+          <p class="tl-node__take">{% include education/kt.html t=n.take %}</p>
+          {% assign nsrc = site.data.se_learn.timeline_sources | where: "y", n.year %}{% if nsrc.size > 0 %}<p class="tl-node__src">出處：{% for x in nsrc %}<a href="{{ x.url }}" target="_blank" rel="noopener">{{ x.title }}</a>{% unless forloop.last %}、{% endunless %}{% endfor %}</p>{% endif %}
+        </div>
+        </div>
+        {% assign st = entry.stories | where: "y", n.year | first %}{% if st %}{% assign ld = all | where: "key", st.lead | first %}{% include se-learn/true.html st=st lead=ld all=all %}{% endif %}
+        {% if n.quote %}<blockquote class="tl-node__quote"><p lang="en">{{ n.quote.text }}</p>{% if n.quote.zh %}<p class="tl-node__quotezh">{{ n.quote.zh }}</p>{% endif %}<footer>{{ n.quote.by }}</footer></blockquote>{% endif %}
+        {% if n.fig %}{% assign f = site.data.se_figs[n.fig] %}{% assign dg = diagrams | where: "slug", n.diagram | first %}{% capture fp %}se-learn/fig/{{ n.fig }}.html{% endcapture %}
+        <figure class="tl-fig fg" data-dg>
+          <figcaption class="tl-fig__h">{% include education/kt.html t=f.title %}</figcaption>
+          {% include {{ fp }} %}
+          <p class="tl-fig__note">{{ f.note }}</p>
+          {% if dg %}{% assign dg_p = site.pages | where: "url", dg.url | first %}<a class="tl-fig__art" href="{{ dg.url | relative_url }}"><img src="{{ '/assets/img/se-learn/' | append: dg.slug | append: '-768.webp' | relative_url }}" alt="" width="768" height="512" loading="lazy" decoding="async"><span><small>{{ dg.topic }}</small><b>{% include education/kt.html t=dg_p.kt plain=dg.title %}</b><i>看完整圖解與說明 →</i></span></a>{% endif %}
+        </figure>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if forloop.first %}
+  <section class="tl-shrink" data-y="" aria-labelledby="tl-gap-h">
+    <div class="tl-wrap">
+      <header class="tl-act__head">
+        <p class="tl-act__no">兩段歷史之間</p>
+        <h2 id="tl-gap-h">{% include education/kt.html t=tl.gap.title %}</h2>
+        <p class="tl-shrink__lead">{{ tl.gap.p }}</p>
+      </header>
+      <ol class="ax-mini ax-mini--wide" aria-label="前五十年的五次轉折，各在解哪個階段">{% for c in ax.cells %}{% assign ci = 'c' | append: c.n %}<li class="{% if tl.acts[0].gap_cell == c.n %}is-gap{% else %}is-past{% endif %}">{% include se-learn/k.html n=ci %}<span>{{ c.short }}</span><b>{% for n in tl.acts[0].nodes %}{% if n.cell == c.n %}{{ n.year }}{% endif %}{% endfor %}{% if tl.acts[0].gap_cell == c.n %}一次都沒有{% endif %}</b></li>{% endfor %}</ol>
+      <figure class="tl-shrink__chart fg" data-dg>
+        <figcaption class="tl-fig__h">{% include education/kt.html t=tl.shrink.title %}<span>{{ tl.shrink.lead }}</span></figcaption>
+        {% include se-learn/fig/shrink.html steps=tl.shrink.steps %}
+        <p class="tl-shrink__chartnote">{{ tl.shrink.note }}</p>
+      </figure>
+      <p class="tl-shrink__take">{% include education/kt.html t=tl.shrink.take %}</p>
+    </div>
+  </section>
+  {% include education/team-band.html %}
+  {% endif %}
+  {% endfor %}
+
+  <section class="tl-reality" data-y="" aria-labelledby="tl-reality-h">
+    <div class="tl-wrap">
+      <h2 id="tl-reality-h" class="tl-reality__h"><span class="kt">寫變快之後，</span><span class="kt">量到了什麼</span></h2>
+      {% for r in tl.reality %}
+      <article class="tl-reality__row tl-reality__row--{{ r.kind }}">
+        {% if r.k %}<p class="tl-reality__k">{{ r.k }}</p>{% endif %}
+        <div class="tl-reality__nums">
+          <p><b>{{ r.n1 }}</b>{% if r.l1 %}<span>{{ r.l1 }}</span>{% endif %}</p>
+          {% if r.n2 %}<p class="is-2"><b>{{ r.n2 }}</b><span>{{ r.l2 }}</span></p>{% endif %}
+        </div>
+        {% if r.chart %}
+        <figure class="tl-bars fg" data-dg>
+          <figcaption class="tl-fig__h">{% include education/kt.html t=r.chart.title %}</figcaption>
+          {% include se-learn/fig/count.html c=r.chart %}
+          <p class="tl-shrink__chartnote">{{ r.chart.note }}</p>
+        </figure>
+        {% endif %}
+        <div class="tl-reality__txt"><h3>{% include education/kt.html t=r.h %}</h3><p>{{ r.p }}</p><small>{{ r.by }}</small></div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="tl-now tl-act--dark" id="now" data-y="now" aria-labelledby="tl-now-h">
+    <div class="tl-wrap">
+      <header class="tl-act__head">
+        <p class="tl-act__no">現在</p>
+        <h2 id="tl-now-h"><span class="kt">多數團隊現在卡在</span><span class="kt">「知道對不對」，</span><br><span class="kt">下一個難關是</span><span class="kt">「送上線」</span></h2>
+      </header>
+      <ol class="ax-now" data-dg aria-label="一件工作的五個階段：多數團隊現在卡在「知道對不對」，下一個難關是「送上線」；每個階段寫著現在由誰做，和明天可以做的一件事">
+        {% for c in ax.cells %}{% assign ci = 'c' | append: c.n %}<li class="{% if c.state %}is-{{ c.state }}{% endif %}">{% include se-learn/k.html n=ci %}<i>{% if c.state == 'current' %}多數團隊現在卡在這裡{% elsif c.state == 'next' %}下一站{% else %}第 {{ c.n }} 階段{% endif %}</i><b>{{ c.name | replace: "｜", "" }}</b><em><span>現在由誰做</span>{{ c.who }}</em><p>{{ c.now }}</p><p class="ax-now__do"><span>明天可以做的一件事</span>{{ c.do }}</p></li>{% endfor %}
+      </ol>
+      <p class="ax__note">「現在由誰做」是示意，不是量測數據。</p>
+      <div class="tl-quiz">
+        <h3><span class="kt">考考自己：</span><span class="kt">這四個情況，各卡在哪個階段？</span></h3>
+        <ol>
+          {% for z in tl.quiz %}{% assign zc = ax.cells | where: "n", z.cell | first %}<li><p>{{ z.q }}</p><details><summary>看答案</summary><p><b>第 {{ z.cell }} 階段｜{{ zc.name | replace: "｜", "" }}</b>{{ z.a }}</p></details></li>{% endfor %}
+        </ol>
+      </div>
+      <div class="tl-now__do">
+        <h3><span class="kt">做到這六件事，</span><span class="kt">別人就看得出來</span></h3>
+        <p>用先進的方式做軟體，看得出來。下面六件事沒有一件需要特定的工具，每一件都顧著其中一個階段。</p>
+        <figure class="tl-bmap" data-dg>
+          <figcaption>六個行為，各顧哪一個階段</figcaption>
+          <ol>{% for c in ax.cells %}{% assign ci = 'c' | append: c.n %}<li>{% include se-learn/k.html n=ci %}<span>第 {{ c.n }} 階段</span><b>{{ c.name | replace: "｜", "" }}</b><ul>{% for b in tl.behaviours %}{% if b.cell == c.n %}<li>{% include se-learn/k.html n=b.i %}{{ b.h }}</li>{% endif %}{% endfor %}</ul></li>{% endfor %}</ol>
+        </figure>
+        <ol class="tl-now__list">
+          {% assign prevc = 0 %}{% for b in tl.behaviours %}{% assign bc = ax.cells | where: "n", b.cell | first %}<li{% if b.cell == prevc %} class="is-same"{% endif %}>{% assign prevc = b.cell %}<i>顧第 {{ b.cell }} 階段<span>{{ bc.name | replace: "｜", "" }}</span></i><b>{{ b.h }}</b><p>{{ b.p }}</p></li>{% endfor %}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="tl-more tl-act--dark" data-y="" aria-labelledby="tl-more-h">
+    <div class="tl-wrap">
+      <h2 id="tl-more-h" class="tl-more__sub">接著學：AI 教材裡的三個單元</h2>
+      <ol class="tl-next">
+        {% for x in tl.next %}<li><a href="{{ x.url | relative_url }}">{% if x.img %}<span class="tl-posts__img"><img src="{{ x.img | relative_url }}" alt="" width="768" height="512" loading="lazy" decoding="async"></span>{% endif %}<span class="tl-posts__txt"><time>{{ x.label }}</time><b>{{ x.title }}</b></span></a></li>{% endfor %}
+      </ol>
+      <div class="tl-sources">
+        <h3>這條時間軸怎麼來的</h3>
+        <p>內容整理自史旺基準備軟體工程分享時做的研究筆記。年份、數字與掛在作者或機構名下的說法，都對過原始來源；例子和「現在卡在哪」的歸納是本頁加的。真實故事、人物和做法的出處，寫在各自的頁面。</p>
+        {% assign tsrc = site.data.se_learn.timeline_sources %}<details><summary>時間軸用到的 {{ tsrc | size }} 份原始資料</summary>
+        <ul>{% for s in tsrc %}<li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a>{% if s.by %}，{{ s.by }}{% endif %}</li>{% endfor %}</ul></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script>
+(function(){
+  var spy=document.querySelector('.tl-spy'); if(!spy||!('IntersectionObserver' in window)) return;
+  spy.hidden=false;
+  var root=document.documentElement, links=[].slice.call(document.querySelectorAll('a[data-y]'));
+  function set(y){ links.forEach(function(a){ a.classList.toggle('is-on', a.getAttribute('data-y')===y); });
+    var ol=spy.querySelector('ol'), on=spy.querySelector('a.is-on'); if(on&&ol.scrollWidth>ol.clientWidth){ ol.scrollTo({left:on.offsetLeft-ol.clientWidth/2+on.offsetWidth/2,behavior:'smooth'}); } }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) set(e.target.getAttribute('data-y')); }); },{rootMargin:'-30% 0px -60% 0px'});
+  [].forEach.call(document.querySelectorAll('.tl-node,.tl-act__head[data-y],#now,.tl-shrink,.tl-reality,.tl-lib,.tl-more'),function(n){ io.observe(n); });
+  new IntersectionObserver(function(es){ var past=!es[0].isIntersecting; spy.classList.toggle('is-show', past); root.classList.toggle('tl-past-hero', past); },{rootMargin:'-80px 0px 0px 0px'}).observe(document.querySelector('.tl-front'));
+  var last=window.scrollY; window.addEventListener('scroll',function(){ var y=window.scrollY; if(Math.abs(y-last)<6) return; root.classList.toggle('tl-up', y<last); last=y; },{passive:true});
+  set('1968');
+  var tk=document.querySelector('.tl-viz__tokens');
+  if(tk){ var arc=function(){ var a=tk.querySelector('.is-a'), b=tk.querySelector('.is-b'), i=tk.querySelector('i'); if(!a||!b||!i) return; var l=a.offsetLeft+a.offsetWidth/2, r=b.offsetLeft+b.offsetWidth/2; i.style.left=l+'px'; i.style.right=(tk.clientWidth-r)+'px'; }; arc(); window.addEventListener('resize',arc); if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(arc); } }
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){ root.classList.add('tl-anim'); var rv=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); rv.unobserve(e.target); } }); },{rootMargin:'0px 0px -12% 0px'}); [].forEach.call(document.querySelectorAll('.tl-node__when,.tl-node__body,.tl-node__quote,.tl-fig,.tl-bars,.tl-bmap,.tl-reality__row,.ax-now li,.tl-true,.tl-five li,.tl-posts li,.tl-next li,.tl-shrink__chart'),function(n){ rv.observe(n); }); }
+})();
+</script>

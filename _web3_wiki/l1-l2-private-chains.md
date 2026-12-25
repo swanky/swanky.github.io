@@ -3,6 +3,7 @@ layout: wiki-entry
 wiki: web3
 wiki_id: l1-l2-private-chains
 title: 第一層、第二層與私有鏈：Layer 1、Layer 2（rollup）和許可制區塊鏈差在哪
+seo_title: Layer 1、Layer 2（rollup）與私有鏈差在哪？
 summary: 第一層是自己記帳、自己維護安全的公開區塊鏈；第二層把很多筆交易打包，把資料送回第一層；許可制區塊鏈只讓認識的成員參與記帳。差別在誰能參與、費用怎麼算、要信任誰。
 description: 為什麼有這麼多條鏈？從誰能參與記帳、手續費、要信任誰三個問題，分清公開的第一層、疊在上面的第二層（rollup），以及公司或聯盟自己架的許可制區塊鏈。不推薦任何一條鏈。
 aliases: [第一層, 第二層, Layer 1, Layer 2, L1, L2, rollup, rollups, 卷疊, 擴容, 私有鏈, 私鏈, 聯盟鏈, 許可制區塊鏈, 許可鏈, permissioned blockchain, permissionless blockchain, 無須許可, Hyperledger Fabric]

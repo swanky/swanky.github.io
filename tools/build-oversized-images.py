@@ -11,6 +11,7 @@ kind="thumb"（版面上只是小縮圖的格狀圖）：只產 480／960 webp �
 原圖保留在 git，不動。
 
 執行：python -X utf8 tools/build-oversized-images.py   （需 Pillow，含 WebP 支援；可重跑，會覆寫）
+      python -X utf8 tools/build-oversized-images.py --only assets/img/education   只處理路徑含這段字的，結果併進現有清單，其他圖不重編碼
 輸出檔要一起 commit。
 """
 from __future__ import annotations
@@ -18,6 +19,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 from pathlib import Path
 
 from PIL import Image
@@ -110,6 +112,17 @@ SOURCES += [(p, False, "thumb") for p in [
 ] + [f"assets/img/old/ug3/sjpg/girls_{i}.jpg" for i in range(1, 7)]
   + [f"assets/img/old/cal_2016/cal_2016_{i:02d}.jpg" for i in range(1, 13)]]
 
+# 教育訓練區：版面上顯示很小、原圖卻有一兩千像素寬的照片（2026-12-25）。原圖留著，案例頁仍用原圖。
+_EDU = "assets/img/education/"
+SOURCES += [(p, False, "thumb") for p in [
+    _EDU + "modeling/cases/selfie-to-camera/case-0252.jpg",
+    _EDU + "modeling/cases/selfie-to-camera/case-0146.jpg",
+    _EDU + "modeling/cases/selfie-to-camera/case-0524.jpg",
+    _EDU + "community-agile-taipei.jpg", _EDU + "community-jcconf-2017-a.jpg", _EDU + "community-jcconf-2017-b.jpg",
+    "assets/img/About_r.jpg", "assets/img/se-library/people-wall.webp",
+    "education/modeling/img/model_class_1.jpg", "education/crypto/img/swanky_crypto_class.jpg",
+]]
+
 # 其他頁面超過 500KB 的圖（文章 banner、卡片、遊戲截圖……）：full，供 <picture>／hero_srcset 使用
 SOURCES += [(p, False, "full") for p in EXTRA_FULL]
 
@@ -180,9 +193,13 @@ def emit_lightbox(im: Image.Image, stem: Path) -> None:
 
 
 def main() -> None:
-    manifest: dict = {}
+    out = ROOT / "_data" / "oversized_images.json"
+    only = sys.argv[sys.argv.index("--only") + 1:] if "--only" in sys.argv else []
+    manifest: dict = json.loads(out.read_text(encoding="utf-8")) if only else {}
     covers = post_covers()
     for rel, lightbox, kind in SOURCES:
+        if only and not any(o in rel for o in only):
+            continue
         if is_banner(rel, covers):
             print(f"skip banner (keep original): {rel}")
             continue
@@ -210,7 +227,6 @@ def main() -> None:
         if lightbox:
             emit_lightbox(im, stem)
         record(manifest, rel, stem, sizes, top, im)
-    out = ROOT / "_data" / "oversized_images.json"
     out.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"_data/oversized_images.json  {len(manifest)} entries")
 

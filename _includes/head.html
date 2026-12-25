@@ -7,13 +7,17 @@
 
 {% include gtag.html %}
 
+{% assign edu_og = site.data.edu_og[page.url] %}
 {% assign seo_title = page.seo_title | default: page.title %}
 {%- comment -%}
   完整標題：搜尋結果約只顯示 30 個中文字。標題本身已有「史旺基」或「Swanky」時不再接站名，
   避免重複品牌把關鍵字擠出顯示範圍（2026-11-03 整站健檢：標題中位數 52 字）。站名仍由 WebSite 結構化資料提供。
+  教育訓練區頁數多、標題長，後綴只接「｜史旺基」（2026-12-25），省下的字留給關鍵字。
 {%- endcomment -%}
+{%- assign edu_top = page.url | split: '/' -%}
 {%- if seo_title -%}
   {%- if seo_title contains "史旺基" or seo_title contains "Swanky" -%}{%- assign full_title = seo_title -%}
+  {%- elsif edu_top[1] == 'education' -%}{%- capture full_title -%}{{ seo_title }}｜史旺基{%- endcapture -%}
   {%- else -%}{%- capture full_title -%}{{ seo_title }} | {{ site.title }}{%- endcapture -%}{%- endif -%}
 {%- else -%}{%- assign full_title = site.title -%}{%- endif %}
 <title>{{ full_title }}</title>
@@ -31,6 +35,11 @@
 {% assign og_alt = page.og_image_alt | default: page.hero_illus.alt %}{% if og_alt %}<meta property="og:image:alt" content="{{ og_alt | escape }}">{% endif %}
 {% elsif page.cover_image %}
 <meta property="og:image" content="{{ page.cover_image | absolute_url }}">
+{% elsif edu_og %}{% comment %}教育訓練區的分享圖：tools/build-edu-og.py 產生，對照在 _data/edu_og.json{% endcomment %}
+<meta property="og:image" content="{{ edu_og.i | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ edu_og.a | escape }}">
 {% else %}
 <meta property="og:image" content="{{ '/assets/img/og-default.jpg' | absolute_url }}">
 <meta property="og:image:width" content="1200">
@@ -49,6 +58,8 @@
 <meta name="twitter:image" content="{{ page.og_image | absolute_url }}">
 {% elsif page.cover_image %}
 <meta name="twitter:image" content="{{ page.cover_image | absolute_url }}">
+{% elsif edu_og %}
+<meta name="twitter:image" content="{{ edu_og.i | absolute_url }}">
 {% else %}
 <meta name="twitter:image" content="{{ '/assets/img/og-default.jpg' | absolute_url }}">
 {% endif %}
@@ -65,7 +76,8 @@
 <!-- Atom feed autodiscovery：讓閱讀器與 AI 檢索器自動找到 /feed.xml -->
 {% feed_meta %}
 
-<!-- Preconnect for performance -->
+{% if page.use_ai_learn or page.learn_kit %}{%- comment -%}先標記有 JavaScript，翻牌卡第一次畫出來就是疊好的樣子；等 ai-learn.js 才標會整頁跳一下（2026-12-25 桌機 CLS .29）。放在樣式表之前，不用等它們載完。{%- endcomment -%}<script>document.documentElement.classList.add('ae-js')</script>
+{% endif %}<!-- Preconnect for performance -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -95,9 +107,10 @@
 <!-- Template Main CSS File -->
 <link href="{{ '/assets/css/style.css' | relative_url }}?v=20261213-1" rel="stylesheet">
 <link href="{{ '/assets/css/site-overview.css' | relative_url }}?v=20261218" rel="stylesheet">
-{% if page.nav_active == 'education' %}<link href="{{ '/assets/css/education.css' | relative_url }}?v=20261209-1" rel="stylesheet">{% endif %}
+{% if page.nav_active == 'education' %}<link href="{{ '/assets/css/education.css' | relative_url }}?v=20261225-1" rel="stylesheet">{% endif %}
+{% if edu_top[1] == 'education' %}<link href="{{ '/assets/css/edu-zone.css' | relative_url }}?v=20261225-1" rel="stylesheet">{% if page.art %}<link href="{{ '/assets/css/edu-hall.css' | relative_url }}?v=20261225-1" rel="stylesheet">{% if page.course_name %}<link href="{{ '/assets/css/edu-course.css' | relative_url }}?v=20261225-1" rel="stylesheet">{% endif %}{% endif %}{% endif %}
 {% if page.nav_active == 'technical' %}<link href="{{ '/assets/css/technical.css' | relative_url }}?v=20261009-3" rel="stylesheet">{% endif %}
-{% if page.bitcoin_atlas %}<link href="{{ '/assets/css/bitcoin-atlas.css' | relative_url }}?v=20261219-2" rel="stylesheet">{% endif %}
+{% if page.bitcoin_atlas %}<link href="{{ '/assets/css/bitcoin-atlas.css' | relative_url }}?v=20261225-1" rel="stylesheet">{% endif %}
 {% if page.reader_atlas or page.practice %}
 <link href="{{ '/assets/css/work-reader.css' | relative_url }}?v=20261219-4" rel="stylesheet">
 {% endif %}
@@ -109,7 +122,7 @@
 {% if page.use_ai_visual %}<link href="{{ '/assets/css/ai-visual.css' | relative_url }}?v=20261007-1" rel="stylesheet">{% endif %}
 {% if page.use_models %}<link href="{{ '/assets/css/models.css' | relative_url }}?v=20261213-1" rel="stylesheet">{% endif %}
 {% if page.use_tarot_lab %}<link href="{{ '/assets/css/tarot-lab.css' | relative_url }}?v=20260714-4" rel="stylesheet">{% endif %}
-{% if page.use_ai_learn or page.learn_kit %}<link href="{{ '/assets/css/ai-learn.css' | relative_url }}?v=20261209-2" rel="stylesheet">{% endif %}{% if page.learn_kit %}<link href="{{ '/assets/css/learn-kit.css' | relative_url }}?v=20261009-3" rel="stylesheet">{% endif %}
+{% if page.use_ai_learn or page.learn_kit %}<link href="{{ '/assets/css/ai-learn.css' | relative_url }}?v=20261225-1" rel="stylesheet">{% endif %}{% if page.learn_kit %}<link href="{{ '/assets/css/learn-kit.css' | relative_url }}?v=20261009-3" rel="stylesheet">{% endif %}
 {% if page.chapter_css %}<link href="{{ '/assets/css/ai-learn/' | append: page.ai_module | append: '/' | append: page.ai_chapter | append: '.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" rel="stylesheet">{% endif %}
 {% if page.use_tools_css %}<link href="{{ '/assets/css/tools.css' | relative_url }}?v=20261121" rel="stylesheet">{% endif %}
 

@@ -9,18 +9,12 @@ og_image_width: 1200
 og_image_height: 630
 og_image_alt: 路邊三座木書架，擺滿舊書
 nav_active: education
-breadcrumbs:
-  - {name: 主頁, url: /}
-  - {name: 教育訓練, url: /education/}
-  - {name: 軟體工程學習分享, url: /education/software-engineering/}
-  - {name: 書與文章, url: /education/software-engineering/books/}
 ---
 {% assign L = site.data.se_library.index.books %}{% assign A = site.data.se_library.index.articles %}{% assign F = L | where: "free", true %}
 {% include se-lib/index-assets.html list=L %}
 <main id="main" class="education-page sel sel--book sei">
   <header class="sei-hero sei-hero--shelf">
     <div class="sel-wrap">
-      {% include se-lib/crumb.html %}
       <h1><span class="kt">抽一本，</span><span class="kt">看它在回答什麼</span></h1>
       <p class="sei-lead">{{ L | size }} 本書，{{ A | size }} 篇文章和論文。點書背，先看它在回答什麼問題、最值得帶走什麼，再決定要不要花時間讀完。</p>
     </div>
@@ -40,7 +34,7 @@ breadcrumbs:
       <ul class="sei-bk">{% for r in P %}
         <li data-g="{{ r.level }}{% if r.free %}|免費{% endif %}"><a href="{{ r.u | relative_url }}">{% include se-lib/thumb.html i=nil k="書" t=r.t %}<span><b>{{ r.t | escape }}</b>{% if r.orig %}<small class="is-zh" lang="en">{{ r.orig | escape }}</small>{% elsif r.zh %}<small class="is-zh">{{ r.zh | escape }}</small>{% endif %}<small>{{ r.by | escape }}</small><i>{{ r.l | escape }}</i>{% if r.free or r.level %}<em>{% if r.level == "零基礎" %}<u>沒寫過程式也讀得下去</u>{% elsif r.level == "入門" %}<u>適合剛入行</u>{% elsif r.level == "進階" %}<u>想做得更穩</u>{% elsif r.level == "主管" %}<u>開始帶人</u>{% endif %}{% if r.free %}<u class="is-free">有免費內容</u>{% endif %}</em>{% endif %}</span></a></li>
       {% endfor %}</ul>
-    </section>
+    </section>{% assign h2 = forloop.length | divided_by: 2 %}{% if forloop.index == h2 %}{% include education/team-band.html %}{% endif %}
     {% endfor %}
   </div>
   <div class="sei-arts" id="articles"><div class="sel-wrap">

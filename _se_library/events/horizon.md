@@ -2,7 +2,7 @@
 kind: "event"
 key: "event-horizon"
 title: "英國郵局 Horizon 冤案"
-seo_title: "英國郵局 Horizon 冤案（1999至2015）：帳務系統說少了錢"
+seo_title: "英國郵局 Horizon 冤案（1999至2015）：分局經理查不出差額"
 description: "1999 至 2015 年間，英國數百名郵局分局經理因為帳上短少，被起訴或定罪，有人入獄、破產。"
 year: "1999 至 2015"
 group: "人命關天"

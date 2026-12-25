@@ -1,6 +1,7 @@
 ---
 layout: se-diagram
 title: 打字變快之後，難的那一半為什麼還在
+kt: 打字變快之後，｜難的那一半｜為什麼還在
 seo_title: "沒有銀彈：本質困難與附帶困難（Brooks, No Silver Bullet）"
 description: 看懂 Brooks 把軟體困難分成本質與附帶兩種，知道工具和 AI 削掉的是哪一邊，下次卡關先分辨自己卡在哪一種。
 keywords: 沒有銀彈, No Silver Bullet, Brooks, 本質困難, 附帶困難, essence, accidents, 軟體工程, AI 寫程式
@@ -9,15 +10,6 @@ nav_active: education
 use_ai_learn: true
 use_glightbox: true
 se_slug: essence-and-accident
-breadcrumbs:
-  - name: 主頁
-    url: /
-  - name: 教育訓練
-    url: /education/
-  - name: 軟體工程學習分享
-    url: /education/software-engineering/
-  - name: 打字變快之後，難的那一半為什麼還在
-    url: /education/software-engineering/essence-and-accident/
 lead: AI 幾秒就寫完一個功能，你卻花了一下午才發現它做的不是你要的東西。這不是 AI 特別笨，而是 1986 年就有人講過的事：寫程式的困難有兩種，過去的工具多半只削得動其中一種。
 define: 本質的困難是想清楚要做什麼、怎麼設計、怎樣才算對；附帶的困難是把想法寫成程式、讓機器跑起來時多出來的麻煩。
 fig:

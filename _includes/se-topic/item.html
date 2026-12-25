@@ -12,7 +12,7 @@ data-f 是「複製這一項的交代」要讀的欄位。at＝它在全貌圖�
 {%- for s in t.stories -%}{%- for o in s.on -%}{%- if o.item == ref -%}{%- assign r = all | where: 'key', s.key | first -%}
 <div class="bd-i"><img src="{{ r.img.s | relative_url }}" alt="" width="{{ r.img.sw }}" height="{{ r.img.sh }}" loading="lazy" decoding="async"{% if r.img.pos %} style="object-position:{{ r.img.pos }}"{% endif %}><div><small>{{ s.y | default: r.y }}</small><a href="{{ r.u | relative_url }}">{{ r.t | escape }}</a><p>{{ o.text | escape }}</p>{% if s.src %}<p class="bd-src">出處：{% for z in s.src %}<a href="{{ z.u }}"{{ ex }}>{{ z.t | escape }}</a>{% unless forloop.last %}、{% endunless %}{% endfor %}</p>{% endif %}</div></div>
 {%- endif -%}{%- endfor -%}{%- endfor -%}
-<h3>要用的時候</h3>
+<p class="bd-h">要用的時候</p>
 <dl>
 <div><dt>什麼時候用</dt><dd>{% if doc %}{{ doc.when[0] | escape }}{% else %}{{ x.when | escape }}{% endif %}</dd></div>
 <div><dt>從哪裡開始</dt><dd data-f="start">{{ x.start | escape }}{% if x.cmd %} <code>{{ x.cmd | escape }}</code>{% endif %}</dd></div>
@@ -37,6 +37,6 @@ data-f 是「複製這一項的交代」要讀的欄位。at＝它在全貌圖�
 {% elsif x.sources %}<div><dt>出處</dt><dd>{% for z in x.sources %}<a href="{{ z.u }}"{{ ex }}>{{ z.t | escape }}</a>{% unless forloop.last %}、{% endunless %}{% endfor %}</dd></div>{% endif %}
 </dl></details>
 {%- endif %}
-{% if x.more %}<h3>站內再讀</h3><ul class="bd-m">{% include se-topic/more.html refs=x.more %}</ul>{% endif %}
+{% if x.more %}<p class="bd-h">站內再讀</p><ul class="bd-m">{% include se-topic/more.html refs=x.more %}</ul>{% endif %}
 </div>
 </details>
