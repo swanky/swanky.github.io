@@ -1280,9 +1280,8 @@ window.comicChapters[63] = {
             "review": "checked",
             "quotes": {
               "wanli": "大妗子",
-              "chongzhen": "六妗子"
-            },
-            "note": "同一盤茶，兩版說要茶的人不同。"
+              "chongzhen": "大妗子"
+            }
           }
         }
       ]

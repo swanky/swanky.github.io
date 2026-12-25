@@ -16,8 +16,7 @@ window.comicChapters[99] = {
             "chongzhen": [
               "p-099-0005"
             ],
-            "review": "checked",
-            "note": "經濟的生日，詞話本寫五月二十五，崇禎本寫五月二十。這格依詞話本。"
+            "review": "checked"
           },
           "width": 756,
           "height": 500
@@ -720,10 +719,10 @@ window.comicChapters[99] = {
               "p-099-0016"
             ],
             "review": "checked",
-            "note": "門外還有誰？詞話本作「見無丫鬟跟隨」，本站崇禎本錄文作「見丫鬟跟隨」，少了一個「無」字。",
+            "note": "門外還有誰？兩版都寫「見無丫鬟跟隨」。",
             "quotes": {
               "wanli": "見無丫鬟跟隨",
-              "chongzhen": "見丫鬟跟隨"
+              "chongzhen": "見無丫鬟跟隨"
             }
           },
           "width": 756,

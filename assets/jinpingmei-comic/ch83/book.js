@@ -1006,8 +1006,7 @@ window.comicChapters[83] = {
             "chongzhen": [
               "p-083-0018"
             ],
-            "review": "checked",
-            "note": "到底叫誰代守？詞話本是平安兒，崇禎本是來安兒。"
+            "review": "checked"
           },
           "width": 756,
           "height": 500

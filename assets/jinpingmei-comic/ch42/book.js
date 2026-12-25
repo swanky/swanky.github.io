@@ -889,10 +889,10 @@ window.comicChapters[42] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "最高處一雙仙鶴",
+              "wanli": "最高處一隻仙鶴",
               "chongzhen": "最高處一隻仙鶴"
             },
-            "note": "看花樁最高處。畫面依詞話本，一雙。崇禎本站本只寫一隻。"
+            "note": "看花樁最高處。兩版刻本都寫一隻仙鶴，畫面畫成一對。"
           }
         }
       ]

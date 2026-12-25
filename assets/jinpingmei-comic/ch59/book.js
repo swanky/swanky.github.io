@@ -1150,8 +1150,7 @@ window.comicChapters[59] = {
           "sources": {
             "wanli": ["p-059-0034"],
             "chongzhen": ["p-059-0029"],
-            "review": "checked",
-            "note": "地名在詞話本作袞州，崇禎本作兗州。"
+            "review": "checked"
           }
         }
       ]
@@ -1289,7 +1288,7 @@ window.comicChapters[59] = {
             "wanli": ["p-059-0037"],
             "chongzhen": ["p-059-0032"],
             "review": "checked",
-            "note": "本站詞話本作「西門塚男之柩」，崇禎本作「西門冢男之樞」。末字是否為轉錄差異，還要對照版影。"
+            "note": "詞話本作「西門塚男之柩」，崇禎本作「西門冢男之柩」。塚、冢是同一個字的兩種寫法。"
           }
         },
         {

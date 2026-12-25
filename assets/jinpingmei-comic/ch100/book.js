@@ -263,10 +263,10 @@ window.comicChapters[100] = {
               "p-100-0009"
             ],
             "review": "checked",
-            "note": "周統制在東昌領多少兵？詞話本寫「一萬二千」，崇禎本寫「一萬三千」。",
+            "note": "周統制在東昌領多少兵？兩版都寫「一萬二千」。",
             "quotes": {
               "wanli": "一萬二千",
-              "chongzhen": "一萬三千"
+              "chongzhen": "一萬二千"
             }
           },
           "width": 756,

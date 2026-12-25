@@ -32,9 +32,9 @@ window.comicChapters[2] = {
             "wanli": ["p-002-0006"],
             "chongzhen": ["p-002-0010"],
             "review": "checked",
-            "note": "知縣提到的東京親戚，本站詞話本作「姓朱名勉」，崇禎本作「姓朱名勔」。",
+            "note": "知縣提到的東京親戚，兩版刻本都印「姓朱名勔」。",
             "quotes": {
-              "wanli": "姓朱名勉",
+              "wanli": "姓朱名勔",
               "chongzhen": "姓朱名勔"
             }
           }

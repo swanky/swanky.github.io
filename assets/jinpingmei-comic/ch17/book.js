@@ -272,8 +272,7 @@ window.comicChapters[17] = {
           "sources": {
             "wanli": ["p-017-0018"],
             "chongzhen": ["p-017-0016"],
-            "review": "checked",
-            "note": "詞話本作「親黨」，崇禎本作「親家」。"
+            "review": "checked"
           }
         }
       ]

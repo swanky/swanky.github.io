@@ -30,7 +30,10 @@ test('意思會跑掉的那些錯字，兩個版本都不再出現', () => {
     assert.ok(paragraph(m.edition, +m.chapter, m.anchor).includes(m.now), `${m.now} 不在第 ${m.chapter} 回 ${m.anchor}`);
     for (const ed of ['wanli', 'chongzhen']) assert.ok(!all[ed].includes(m.was), `${ed} 又出現「${m.was}」`);
   }
-  // 姓氏與店名最容易被程式換錯
+  // 12-25 對過刻本改掉的形近錯字，和姓氏、店名這類最容易被程式換錯的字
+  for (const w of ['面門慶', '微宗', '傳夥計', '盂玉樓', '自虎', '聯明', '貧曾', '碳火', '袈娑', '一尾鮮血', '家彥', '嘎飯', '唱路', '寶霄宮', '米曲', '彤雪', '朱勉', '專一打磨']) {
+    for (const ed of ['wanli', 'chongzhen']) assert.ok(!all[ed].includes(w), `${ed} 又出現「${w}」`);
+  }
   for (const w of ['範千戶', '範綱', '種師道', '種師中', '鬱大姐', '灑家店', '周採', '王採', '餘深', '餘制', '醜時', '醜末', '子醜']) {
     for (const ed of ['wanli', 'chongzhen']) assert.ok(!all[ed].includes(w), `${ed} 又出現「${w}」`);
   }

@@ -1994,7 +1994,6 @@ window.comicChapters[69] = {
               "p-069-0023"
             ],
             "review": "checked",
-            "note": "王三官的拜帖上，本站詞話本作「王寀」，崇禎本作「王寀」。",
             "quotes": {
               "wanli": "眷晚生王寀頓首百拜。"
             }
