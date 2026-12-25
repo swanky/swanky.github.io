@@ -284,3 +284,8 @@ test('對外文字不寫價格、不寫公司名，照品牌規則', () => {
   assert.doesNotMatch(src, /真實世界資產|整理中|待補|TODO|SI 時代|橙皮書/);
   assert.doesNotMatch(read('_includes/education/zone-jsonld.html'), /worksFor/);
 });
+
+test('句子中間用的小元件，檔尾不能多一個換行', () => {
+  // 檔尾的換行會變成連結後面的空格，手機上「，」「。」就會掉到下一行行首（2026-12-25 全區 117 處）
+  for (const f of ['_includes/ai-learn/chref.html', '_includes/education/kt.html']) assert.match(read(f), /-%\}\s*$/, `${f}：最後一個標籤要寫成 -%}`);
+});
