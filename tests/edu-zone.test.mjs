@@ -201,6 +201,18 @@ test('企業培訓頁那四份檔案，每一行都在原檔裡', () => {
   }
 });
 
+test('給客人看的頁面不連到規則檔 AGENTS.md（站主 2026-12-25 決定：裡面有內部規則）', () => {
+  const at = ['_data/edu_proof.yml', '_data/edu_files.yml', 'enterprise/index.html', 'technical/ai-agent-consulting/index.html', ...walk('education'), ...walk('_includes/education')].filter((f) => /\.(html|yml|md)$/.test(f) && /swanky\.github\.io\/blob\/[^"'\s]*(AGENTS|CLAUDE)\.md/.test(read(f)));
+  assert.deepEqual(at, []);
+  for (const it of read('_data/edu_proof.yml').split(/\n(?= {2}- l: )/).slice(1)) assert.ok(/^ {4}u: /m.test(it) !== /^ {4}from: /m.test(it), `有連結就寫 u、沒有就寫 from：${it.slice(0, 40)}`);
+});
+
+test('兩個企業培訓頁都寫了能不能到公司上課，也都有高通競賽', () => {
+  const PLACE = '可以到公司上課，雙北為主，外縣市另外談。';
+  for (const [page, data] of [['education/agentic-engineering/index.html', agentic], ['education/crypto/enterprise.html', read('_data/courses/web3_enterprise.yml')]]) { assert.ok(read(page).includes(PLACE), page); assert.ok(data.includes(`a: "${PLACE}"`), `${page} 的常見問題`); assert.match(read(page), /include education\/who-award\.html/); }
+  const ev = read('_data/enterprise_evidence.yml'); assert.match(ev, /title: 高通台灣創新競賽 2019 第二名（團隊）\n {2}desc: 把資料上鏈做進晶片層級的物聯網應用。/); assert.ok(read('technical/index.html').includes('高通台灣創新競賽'), '技術頁的出處不見了');
+});
+
 /* yml 裡「  - key: 值」這種清單，一列一個物件 */
 const rowsOf = (yml, key) => part(yml, key).split(/\n(?= {2}- )/).slice(1).map((r) => Object.fromEntries([...r.matchAll(/^ {2}(?:- | {2})(\w+): "?(.*?)"?$/gm)].map((m) => [m[1], m[2]])));
 

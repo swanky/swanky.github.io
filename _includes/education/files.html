@@ -1,13 +1,13 @@
-{%- comment -%}「東西留在團隊裡」：左邊插畫、右邊四份公開的真檔案，點哪一件翻開哪一件。內容在 _data/edu_files.yml，圖上的熱點用同一份座標。沒有 JavaScript 時四份全部攤開。變數一律 tf_ 開頭：include 和頁面共用變數，取短名會蓋掉頁面的資料。{%- endcomment -%}
+{%- comment -%}「東西留在團隊裡」：左邊插畫、右邊四份真的在用的檔案，點哪一件翻開哪一件。內容在 _data/edu_files.yml，圖上的熱點用同一份座標。沒有 JavaScript 時四份全部攤開。變數一律 tf_ 開頭：include 和頁面共用變數，取短名會蓋掉頁面的資料。{%- endcomment -%}
 {%- assign tf_all = site.data.edu_files -%}
 <div class="tf h-pad" data-tf>
   <div class="tf__p"><img src="{{ '/assets/img/edu/take-home-768.webp' | relative_url }}" srcset="{{ '/assets/img/edu/take-home-768.webp' | relative_url }} 768w, {{ '/assets/img/edu/take-home.webp' | relative_url }} 1536w" sizes="(max-width: 900px) 92vw, 620px" width="1536" height="1024" alt="插畫：打開的皮箱裡升起四樣發光的東西，手冊、檢查板、一排綠燈和一卷紀錄；老師遞出手冊，學習者史旺姬舉著檢查板，三位同事圍過來看" loading="lazy" decoding="async">{% for f in tf_all %}<button type="button" class="tf__h" style="--x:{{ f.x }}%;--y:{{ f.y }}%" data-i="{{ forloop.index0 }}" tabindex="-1" aria-hidden="true"></button>{% endfor %}</div>
   <div class="tf__s">
-    <div class="tf__t" role="tablist" aria-label="四份公開的檔案">{% for f in tf_all %}<button type="button" role="tab" id="tf-t{{ forloop.index0 }}" aria-controls="tf-{{ forloop.index0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ f.name }}</button>{% endfor %}</div>
+    <div class="tf__t" role="tablist" aria-label="這個網站的四份檔案">{% for f in tf_all %}<button type="button" role="tab" id="tf-t{{ forloop.index0 }}" aria-controls="tf-{{ forloop.index0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ f.name }}</button>{% endfor %}</div>
     {% for f in tf_all %}{% assign tf_l = include.lessons | where: 'id', f.l | first %}<div class="tf__b{% if forloop.first %} is-on{% endif %}" role="tabpanel" id="tf-{{ forloop.index0 }}" aria-labelledby="tf-t{{ forloop.index0 }}">
       <p class="tf__q">{{ f.say }}</p>
       <div class="tf__f"><p class="tf__n">{% if f.file %}{{ f.file }}{% else %}更新紀錄{% endif %}</p><ol>{% for x in f.lines %}{% assign tf_c = x | split: '｜' %}<li style="--i:{{ forloop.index0 }}">{% if tf_c.size == 3 %}<time>{{ tf_c[0] }}</time>{{ tf_c[2] }}{% elsif tf_c.size == 2 %}<b>{{ tf_c[0] }}</b>{{ tf_c[1] }}{% else %}{{ x }}{% endif %}</li>{% endfor %}</ol></div>
-      <p class="tf__a"><a class="hb" href="{{ f.u }}" target="_blank" rel="noopener">{{ f.go }}</a><a class="tf__l" href="#lesson-{{ f.l }}">第 {{ f.l | plus: 0 }} 堂帶走的：{{ tf_l.plain_take }}</a></p>
+      <p class="tf__a">{% if f.u %}<a class="hb" href="{{ f.u }}" target="_blank" rel="noopener">{{ f.go }}</a>{% endif %}<a class="tf__l" href="#lesson-{{ f.l }}">第 {{ f.l | plus: 0 }} 堂帶走的：{{ tf_l.plain_take }}</a></p>
     </div>{% endfor %}
   </div>
 </div>

@@ -22,3 +22,11 @@ test('送出攔截與成功事件都在', () => {
   assert.match(src, /form\.addEventListener\('submit'/);
   assert.match(src, /gtag\('event', 'contact_form_submit'/);
 });
+
+test('每一種服務都有自己的開頭；兩種企業培訓和課程頁結尾的邀請一字不差', () => {
+  const LEADS = new Function(`${src.match(/var LEADS = \{[\s\S]*?\n {4}\};/)[0]} return LEADS;`)(), read = (p) => readFileSync(fileURLToPath(new URL(`../${p}`, import.meta.url)), 'utf8');
+  const keys = [...src.matchAll(/<option value="([a-z0-9_]+)"/g)].map((m) => m[1]).filter((k) => k !== 'general');
+  assert.deepEqual(Object.keys(LEADS).sort(), keys.sort());
+  for (const [k, [h, p]] of Object.entries(LEADS)) { assert.ok(h.length <= 16 && p.includes('2 個工作天內回信'), k); assert.doesNotMatch(p, /元|NT|報價單/, k); }
+  assert.ok(read('education/agentic-engineering/index.html').includes(`來信${LEADS.agentic_engineering_training[1]}`)); assert.ok(read('education/crypto/enterprise.html').includes(`來信${LEADS.web3_training[1]}`));
+});

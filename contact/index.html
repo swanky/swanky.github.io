@@ -137,9 +137,27 @@ extra_css: |
       photography: '想嘗試的主題／風格：\n可配合時段：\n公開作品或社群連結（模特兒合作請附）：\n其他想先確認的事情：'
     };
 
+    // 每一種服務自己的標題和開頭（2026-12-25 站主決定：訪客看到的第一段話，要和剛才那一頁有關）。
+    // 兩種企業培訓逐字沿用各自課程頁結尾的邀請，其他照各服務頁原本說的寫；沒選服務或沒有 JavaScript，就維持頁面上原本那一段。
+    var LEADS = {
+      ai_agent_consulting: ['洽詢 AI Agent 導入顧問', '簡單說明目前遇到的問題和預計時程，不用先準備完整需求，也不要附上程式碼、帳密或其他機密資料。我會先確認幫不幫得上忙，再回覆建議的下一步。2 個工作天內回信，第一封信不收費。'],
+      web3_consulting: ['洽詢 Web3 技術顧問', '簡單說明想評估什麼、目前走到哪一步和預計時程，不用先準備完整架構，也不要附上錢包、帳密或其他機密資料。我會先確認幫不幫得上忙，再回覆建議的下一步。2 個工作天內回信，第一封信不收費。'],
+      technical: ['洽詢技術顧問', '不確定該找哪一種顧問也沒關係。簡單說明目前遇到的問題和預計時程，不用先交敏感資料。我會先確認幫不幫得上忙，再回覆建議的下一步。2 個工作天內回信，第一封信不收費。'],
+      agentic_engineering_training: ['洽詢企業培訓', '寫團隊角色、人數、希望的時數，還有現在卡在哪裡。我會先確認幫不幫得上忙，再建議從哪一種開始。2 個工作天內回信，第一封信不收費。'],
+      web3_training: ['洽詢 Web3 企業培訓', '寫團隊角色、人數、希望的時數，還有想先釐清哪件事。我會從三條路徑裡建議一條，再挑需要的模組。2 個工作天內回信，第一封信不收費。'],
+      ai_crypto_research: ['洽談合作主辦講座', '寫主辦單位、主要受眾、預估人數、希望的形式和預計日期。我會先確認適不適合一起辦，2 個工作天內回信。'],
+      model_coaching: ['洽詢模特兒課程', '寫幾句就好：最怕鏡頭裡的哪一件事、喜歡什麼感覺、什麼時候方便，還有是否已滿 18 歲。我會在 2 個工作天內回信。'],
+      commission_photography: ['洽詢委託拍攝', '寫用途、日期、地點、預計公開範圍和需要的影像，不用先寫企劃。我會先確認這個案子適不適合一起做，再報價。2 個工作天內回信。'],
+      photography: ['洽詢攝影或模特兒合作', '寫想嘗試的主題或風格，還有可以配合的時間；模特兒合作請附上公開作品或社群連結。2 個工作天內回信。']
+    };
+    var headEl = document.querySelector('.contact-wrap h1'), leadEl = document.querySelector('.contact-lead');
+    var LEAD0 = [headEl.textContent, leadEl.textContent];
+
     function applyHint(key) {
-      var box = document.getElementById('cf-message');
+      var box = document.getElementById('cf-message'), lead = LEADS[key] || LEAD0;
       if (box && HINTS[key]) box.placeholder = HINTS[key];
+      headEl.textContent = lead[0];
+      leadEl.textContent = lead[1].replace(/(\d) (?=[個歲])/g, '$1\u00a0');
     }
 
     // 從按鈕帶過來的服務別，預先選好，訪客少填一步
@@ -152,7 +170,7 @@ extra_css: |
     }
     // 從教育首頁的課程建議單、企業培訓頁的「談這一種」過來：把那一段先填進訊息欄，訪客可以改（只存在這個分頁，不放進網址）
     try { var brief = sessionStorage.getItem('edu_brief'); if (brief && /^(edu_(planner|format)|model_coaching_card)$/.test(position)) document.getElementById('cf-message').value = brief; } catch (e) {}
-    // 訪客自己改下拉時，提示跟著換
+    // 訪客自己改下拉時，開頭和提示跟著換
     var topicSel = document.getElementById('cf-topic');
     if (topicSel) topicSel.addEventListener('change', function () { applyHint(topicSel.value); });
 
