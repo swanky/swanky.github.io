@@ -115,7 +115,7 @@ window.comicChapters[57] = {
         },
         {
           "image": "ch57/08.jpg",
-          "text": "一轉眼，孩子已跪在她跟前。\n「娘，你還未睡炕哩，咱已到遼東找著哥兒，討的平安家信來也。」",
+          "text": "一轉眼，孩子已跪在她跟前。\n「娘，你還未睡炕哩，咱已到遼東抓著哥兒，討的平安家信來也。」",
           "alt": "孩子背著個衣包，跪在母親面前仰頭笑。",
           "width": 760,
           "height": 504,
@@ -251,7 +251,8 @@ window.comicChapters[57] = {
           "sources": {
             "wanli": ["p-057-0008"],
             "chongzhen": ["p-057-0010"],
-            "review": "checked"
+            "review": "checked",
+            "note": "餞行的客人，詞話本這裡印的是宋西廉御史，崇禎本作蔡御史。"
           }
         }
       ]
@@ -281,8 +282,7 @@ window.comicChapters[57] = {
           "sources": {
             "wanli": ["p-057-0010"],
             "chongzhen": ["p-057-0011"],
-            "review": "checked",
-            "note": "詞話本寫胡珠，崇禎本寫明珠。"
+            "review": "checked"
           }
         }
       ]
@@ -364,7 +364,7 @@ window.comicChapters[57] = {
         },
         {
           "image": "ch57/24.jpg",
-          "text": "月娘接過來抱著，逗他。\n「兒長大起來，怎地奉養老娘哩？」",
+          "text": "月娘接過來抱著，逗他。\n「兒長大起來，恁地奉養老娘哩？」",
           "alt": "月娘坐下來，雙手抱著笑盈盈的官哥兒。",
           "width": 760,
           "height": 504,

@@ -1,6 +1,6 @@
 window.comicChapters = window.comicChapters || {};
 window.comicChapters[26] = {
-  "title": "來旺兒遞解徐州　宋惠連含羞自縊",
+  "title": "來旺兒遞解徐州　宋惠蓮含羞自縊",
   "pages": [
     {
       "panels": [

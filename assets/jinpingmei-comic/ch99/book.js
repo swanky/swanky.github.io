@@ -420,7 +420,7 @@ window.comicChapters[99] = {
         },
         {
           "image": "ch99/20.jpg",
-          "text": "「那裡嚷亂？」",
+          "text": "「那裡攘亂？」",
           "alt": "樓上，經濟聽到吵聲坐起來。",
           "id": "jpm-099-0020",
           "sources": {
@@ -432,7 +432,7 @@ window.comicChapters[99] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "那裡嚷亂？"
+              "wanli": "那裡攘亂？"
             }
           },
           "width": 756,
@@ -837,7 +837,7 @@ window.comicChapters[99] = {
       "panels": [
         {
           "image": "ch99/39.jpg",
-          "text": "張勝心想，「比是教他算計我們，我先算計了他罷！」\n他撇下手鈴，往前頭去了。",
+          "text": "張勝心想，「此時教他算計我們，我先算計了他罷！」\n他撇下手鈴，往前頭去了。",
           "alt": "石階旁，張勝的手鈴落在地上。",
           "id": "jpm-099-0039",
           "sources": {
@@ -849,7 +849,7 @@ window.comicChapters[99] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "比是教他算計我們，我先算計了他罷！"
+              "wanli": "此時教他算計我們，我先算計了他罷！"
             }
           },
           "width": 756,

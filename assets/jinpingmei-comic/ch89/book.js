@@ -146,7 +146,7 @@ window.comicChapters[89] = {
       "panels": [
         {
           "image": "ch89/07.jpg",
-          "text": "「隔水不知誰院落，鞦韆高掛綠楊蔭。」",
+          "text": "「隔水不知誰院落，鞦韆高掛綠楊煙。」",
           "alt": "春風拂水，隔岸楊樹下高掛鞦韆。",
           "id": "jpm-089-0007",
           "sources": {
@@ -157,9 +157,9 @@ window.comicChapters[89] = {
               "p-089-0011"
             ],
             "review": "checked",
-            "note": "清明郊遊同寫鞦韆，末三字詞話本作「綠楊蔭」，崇禎本作「綠楊煙」。",
             "quotes": {
-              "wanli": "隔水不知誰院落，鞦韆高掛綠楊蔭。"
+              "wanli": "隔水不知誰院落，鞦韆高掛綠楊煙。",
+              "chongzhen": "隔水不知誰院落，鞦韆高掛綠楊煙。"
             }
           },
           "width": 756,
@@ -729,7 +729,7 @@ window.comicChapters[89] = {
       "panels": [
         {
           "image": "ch89/35.jpg",
-          "text": "春梅給兩人磕了四個頭。「不知娘們在這裡，早知也請出來相見。」",
+          "text": "春梅給兩人磕了四個頭。「不知是娘們在這裡，早知也請出來相見。」",
           "alt": "月娘和玉樓要還禮，春梅伸手扶住。",
           "id": "jpm-089-0035",
           "sources": {
@@ -741,7 +741,7 @@ window.comicChapters[89] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "不知娘們在這裡，早知也請出來相見。"
+              "wanli": "不知是娘們在這裡，早知也請出來相見。"
             }
           },
           "width": 756,

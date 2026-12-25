@@ -1,11 +1,11 @@
 ---
 layout: null
 title: 原文用字怎麼校的｜金瓶梅兩個版本對照明代刻本
-description: 站上《金瓶梅》兩個版本改正了一萬多處用字。這一頁放出明代刻本的字樣、改了哪些字、憑什麼判斷，也寫明還沒校完的部分。
+description: 站上《金瓶梅》兩個版本拿明代刻本的影像從頭到尾比過，改正了一萬六千多處。這一頁放出刻本上的字、說明憑什麼判斷，也列出刻本自己刻錯的地方和還看不清的字。
 permalink: /jinpingmei/text/collation/
 ---
 {%- assign co = site.data.jinpingmei_collation -%}
-{%- assign co_total = co.changed.wanli | plus: co.changed.chongzhen -%}
+{%- assign co_total = co.edits.total -%}
 {%- assign commons = 'https://commons.wikimedia.org/w/index.php?title=File:' -%}
 <!doctype html>
 <html lang="zh-TW">
@@ -33,10 +33,21 @@ permalink: /jinpingmei/text/collation/
     .co-main .act-title { text-wrap: balance; }
     .co-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 1.4rem; }
     .co-card { display: flex; gap: 16px; padding: 14px; border: 1px solid var(--jpm-line); background: var(--jpm-panel); }
-    .co-card img { flex: 0 0 auto; width: auto; height: 190px; max-width: 78px; object-fit: contain; object-position: top; background: #eceae4; }
+    .co-card img { flex: 0 0 auto; align-self: flex-start; width: 54px; height: auto; max-height: 390px; object-fit: contain; object-position: top; background: #eceae4; }
+    .co-card.is-wide img { width: 108px; }
     .co-card div { min-width: 0; }
     .co-card .co-glyph { margin: 0; font-family: var(--jpm-serif); font-size: 2.1rem; font-weight: 900; line-height: 1.2; color: var(--jpm-gold-bright); }
     .co-glyph del { margin-right: .3em; font-size: .62em; font-weight: 700; color: var(--jpm-muted); text-decoration-color: var(--jpm-red); }
+    .co-glyph small { margin-right: .5em; font-family: var(--jpm-sans, inherit); font-size: .82rem; font-weight: 500; color: var(--jpm-muted); vertical-align: .2em; }
+    .co-card .co-glyph { font-size: 1.7rem; }
+    .co-split { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+    .co-split li { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--jpm-line); background: var(--jpm-panel); }
+    .co-split img { width: 40px; height: auto; background: #eceae4; }
+    .co-split b { display: block; font-family: var(--jpm-serif); font-size: 1.1rem; color: var(--jpm-gold-bright); }
+    .co-split a { font-size: .86rem; }
+    .co-nb { display: inline-block; }
+    .co-num { font-variant-numeric: tabular-nums; }
+    .co-table.co-num td:nth-child(2) { color: inherit; }
     .co-card p { margin: .35rem 0 0; font-size: .9rem; line-height: 1.75; color: var(--jpm-muted); }
     .co-card .co-quote { color: var(--jpm-paper); font-family: var(--jpm-serif); font-size: 1rem; }
     .co-text { max-width: 46em; }
@@ -77,28 +88,41 @@ permalink: /jinpingmei/text/collation/
   <main id="collation-main" class="jpm-shell co-main">
     <section class="jpm-section" style="padding-bottom: 0">
       <p class="act-no"><b>原文書房</b><span>用字說明</span></p>
-      <h1 class="act-title">這些字，明代刻本這樣印<small>兩個版本一共改正 {{ co_total | divided_by: 1000 }},{{ co_total | modulo: 1000 | prepend: '000' | slice: -3, 3 }} 處用字</small></h1>
-      <p class="act-lead">書房裡的原文來自維基文庫的整理稿。當初抄回來的是網站自動轉換過的繁體版，不少字被程式換掉了：<b>丑時變成「醜時」，范千戶變成「範千戶」，种師道變成「種師道」</b>。2026 年 12 月，兩個版本都和整理稿的原稿逐字比過，有疑問的再翻明代刻本的影像，把字改回來。</p>
-      <p class="act-lead" style="margin-top: .8rem">這次只改字，小說的文句沒有刪。崇禎本有幾處現代人寫的校註混進正文，順便拿掉了。</p>
+      <h1 class="act-title">這些字，<span class="co-nb">明代刻本這樣印</span><small>兩個版本一共改正 {% include jinpingmei/num.html n=co_total %} 處</small></h1>
+      <p class="act-lead">書房裡的原文來自維基文庫的整理稿，是後人照著古書打成的電子檔。打字會看錯、會漏掉，網站又把字自動換過一輪，有些句子還被整理的人改順了。2026 年 12 月，兩個版本都拿明代刻本的影像從頭到尾比過一遍，把字改回書上印的樣子。</p>
+      <p class="act-lead" style="margin-top: .8rem"><b>崇禎本第 78 回就看得出差別。</b>原本寫西門慶約了「四位」，名字卻只列出三個。翻開刻本，少的那個人是應伯爵。</p>
     </section>
 
-    <section class="jpm-section" style="padding-top: clamp(32px, 5vw, 52px); padding-bottom: 0" aria-labelledby="co-evidence">
-      <h2 class="jpm-h2" id="co-evidence">刻本上的字</h2>
-      <p class="act-lead" style="margin-top: .8rem">下面的字都從刻本影像裁下來。點「看刻本這一頁」，可以打開整頁自己對。</p>
+    <section class="jpm-section" style="padding-top: clamp(32px, 5vw, 52px); padding-bottom: 0" aria-labelledby="co-typo">
+      <h2 class="jpm-h2" id="co-typo">打字時看錯、漏掉的字</h2>
+      <p class="act-lead" style="margin-top: .8rem">下面的字都從刻本影像裁下來，有些字外面的圓圈是影像上原本就有的。點「看刻本這一頁」，可以打開整頁自己對。</p>
       <div class="co-grid">
-        {%- for ev in co.evidence -%}
-        {%- assign n3 = ev.chapter | prepend: '00' | slice: -3, 3 -%}
-        {%- if ev.edition == 'wanli' -%}{%- assign ed_name = '詞話本' -%}{%- assign ed_path = '/jinpingmei/text/' -%}{%- else -%}{%- assign ed_name = '崇禎本' -%}{%- assign ed_path = '/jinpingmei/text/chongzhen/' -%}{%- endif %}
-        <article class="co-card">
-          <img src="{{ '/assets/img/jinpingmei/collation/' | append: ev.img | append: '.webp' | relative_url }}" width="{{ ev.size[0] }}" height="{{ ev.size[1] }}" alt="{{ ed_name }}第 {{ ev.chapter }} 回刻本影像：{{ ev.quote }}" loading="lazy" decoding="async">
-          <div>
-            <p class="co-glyph">{% if ev.was %}<del>{{ ev.was }}</del>{% endif %}{{ ev.now }}</p>
-            <p class="co-quote">「<a href="{{ ed_path | append: n3 | append: '/#' | append: ev.anchor | relative_url }}">{{ ev.quote }}</a>」</p>
-            <p>{{ ed_name }}第 {{ ev.chapter }} 回{% if ev.why %}<br>{{ ev.why }}{% endif %}</p>
-            <p><a href="{{ commons }}{{ ev.file | replace: ' ', '_' | url_encode }}&amp;page={{ ev.page }}" target="_blank" rel="noopener noreferrer">看刻本這一頁 ↗</a></p>
-          </div>
-        </article>
-        {%- endfor %}
+        {%- for ev in co.evidence -%}{%- if ev.kind == 'typo' or ev.kind == 'miss' -%}{% include jinpingmei/collation-card.html ev=ev commons=commons %}{%- endif -%}{%- endfor %}
+      </div>
+    </section>
+
+    <section class="jpm-section" style="padding-top: clamp(40px, 6vw, 64px); padding-bottom: 0" aria-labelledby="co-edit">
+      <h2 class="jpm-h2" id="co-edit">整理稿換過的字，改回刻本</h2>
+      <p class="act-lead" style="margin-top: .8rem">這幾處刻本讀得通，整理稿卻是另一種說法。從改法推測，是整理的人想把句子改順，或換成比較文雅的詞。</p>
+      <div class="co-grid">
+        {%- for ev in co.evidence -%}{%- if ev.kind == 'edit' -%}{% include jinpingmei/collation-card.html ev=ev commons=commons %}{%- endif -%}{%- endfor %}
+      </div>
+      <p class="act-lead" style="margin-top: 1.4rem">詞話本第 31、48、65、77、80 回，還有幾段被搬到別的位置，也照刻本搬回去了。崇禎本第 6 回和第 17 回多出四段詩句，詞話本才有，刻本沒印，已經拿掉。</p>
+    </section>
+
+    <section class="jpm-section" style="padding-top: clamp(40px, 6vw, 64px); padding-bottom: 0" aria-labelledby="co-auto">
+      <h2 class="jpm-h2" id="co-auto">網站自動換掉的字</h2>
+      <p class="act-lead" style="margin-top: .8rem">當初抄回來的是維基文庫自動轉成的繁體版。程式分不出姓氏、時辰和一般用字，丑時就變成「醜時」，范千戶變成「範千戶」。</p>
+      <div class="co-grid">
+        {%- for ev in co.evidence -%}{%- if ev.kind == 'auto' -%}{% include jinpingmei/collation-card.html ev=ev commons=commons %}{%- endif -%}{%- endfor %}
+      </div>
+    </section>
+
+    <section class="jpm-section" style="padding-top: clamp(40px, 6vw, 64px); padding-bottom: 0" aria-labelledby="co-block">
+      <h2 class="jpm-h2" id="co-block">刻本自己也會刻錯</h2>
+      <p class="act-lead" style="margin-top: .8rem">人名刻成別人、同一句印兩遍、句子排錯位置，明代刻本裡都找得到。照刻本反而讀不通，上下文或另一個版本又支持整理稿，站上就不照刻本改。</p>
+      <div class="co-grid">
+        {%- for ev in co.evidence -%}{%- if ev.kind == 'block' -%}{% include jinpingmei/collation-card.html ev=ev commons=commons %}{%- endif -%}{%- endfor %}
       </div>
     </section>
 
@@ -120,10 +144,11 @@ permalink: /jinpingmei/text/collation/
       <h2 class="jpm-h2" id="co-how">怎麼判斷哪個字才對</h2>
       <div class="co-text">
         <ol>
-          <li><b>先看整理稿的原稿。</b>原稿沒經過自動轉換，站上多數錯字在原稿裡都是對的，照原稿改回。</li>
-          <li><b>再看刻本。</b>翻到的地方，整理稿和刻本不一樣，就照刻本。第 35 回「沒稍幹的人」，整理稿寫「乾」，刻本印「幹」，站上就用「幹」。</li>
-          <li><b>兩個版本互相對。</b>詞話本和崇禎本有很多句子一樣。同一句兩邊寫法不同，就挑出來查。崇禎本兩千多處「喫」改回「吃」，靠的就是這一步：同樣的句子，詞話本整理稿有 1,518 處寫「吃」，只有 41 處寫「喫」；看過的刻本頁也都印「吃」。</li>
-          <li><b>兩版不一樣，也可能是整理稿打錯。</b><a href="{{ '/jinpingmei/text/chongzhen/098/#p-098-0006' | relative_url }}">第 98 回</a>有人勸陳敬濟開酒店，崇禎本整理稿說一個月能賺「四十兩」，詞話本說「百十兩」。翻開刻本，兩邊都印「百十兩」。這種差在數字、時辰、人名的地方，也一處一處翻刻本。</li>
+          <li><b>先讓程式從頭比到尾。</b>程式把影像上的字一個個切開來認，再和站上的原文對齊。詞話本約 72 萬字，崇禎本約 63 萬字，九成七以上都對得到刻本上的位置。</li>
+          <li><b>程式說不一樣，先懷疑程式。</b>它認錯的字，比真正的錯字多得多。所以先拿同一部書裡別處的同一個字來比，再讀上下文；還拿不定，就把刻本上那個字裁下來看。</li>
+          <li><b>刻本講得通，就照刻本。</b>整理稿讀起來比較順，不算理由。第 6 回王婆等何九，刻本只印「等的久哩」，站上就用「等的久哩」。</li>
+          <li><b>請另一個版本作證。</b>兩個版本有很多句子一樣。李瓶兒的棺木，詞話本第 64 回整理稿寫三百二十兩，兩部刻本都印三百七十兩，錯的就是整理稿。站上的漫畫原本有約四十條註解寫「兩版不同」，翻了刻本才知道兩版一樣，那些註解也改了。</li>
+          <li><b>改完回頭查自己。</b>改字也會改錯。第一輪複查抓出約七十處，不是改到隔壁的字，就是多刪了一個字。後來隨機抽 44 行、1,140 個字對照影像，沒有看到該改的字；可是把條件放寬再比，又找出上百處。所以抽樣只能說錯字已經很少，不能說沒有了。</li>
         </ol>
       </div>
     </section>
@@ -134,34 +159,60 @@ permalink: /jinpingmei/text/collation/
         <ul>
           <li><b>夥計、傅夥計</b>：今天多寫「伙計」，刻本印「夥」。</li>
           <li><b>剛纔、方纔</b>：今天寫「才」。刻本把「纔」和「奴才」的「才」分開用。</li>
-          <li><b>我每、咱每</b>：就是我們、咱們。</li>
-          <li><b>裡、裏、里</b>：刻本三種混著印。站上照兩份整理稿，詞話本多作「裏」，崇禎本多作「裡」。</li>
+          <li><b>俺每、我每</b>：就是俺們、我們。崇禎本留著兩百多處「俺每」，詞話本的整理稿多半改成了「們」。</li>
+          <li><b>裡、裏、里</b>：刻本三種混著印，站上照兩份整理稿。詞話本「裡」「裏」都有，崇禎本只用「裡」。</li>
           <li><b>駐馬廳</b>：曲牌名通常寫〈駐馬聽〉，<a href="{{ '/jinpingmei/text/067/#p-067-0017' | relative_url }}">詞話本第 67 回</a>印「廳」。影像上看得到有人在旁邊手寫，改成「聽」。</li>
-          <li><b>挑花燒賣</b>：<a href="{{ '/jinpingmei/text/042/#p-042-0019' | relative_url }}">詞話本第 42 回</a>印「挑」，不是桃花的「桃」。</li>
+          <li><b>挑花燒賣</b>：<a href="{{ '/jinpingmei/text/042/#p-042-0019' | relative_url }}">詞話本第 42 回</a>印「挑」，崇禎本同一句印「桃花」。</li>
           <li><b>硫璃</b>：<a href="{{ '/jinpingmei/text/chongzhen/100/#p-100-0033' | relative_url }}">崇禎本第 100 回</a>的琉璃，印成石字旁。</li>
         </ul>
       </div>
+      <div class="co-grid">
+        {%- for ev in co.evidence -%}{%- if ev.kind == 'keep' -%}{% include jinpingmei/collation-card.html ev=ev commons=commons %}{%- endif -%}{%- endfor %}
+      </div>
+    </section>
+
+    <section class="jpm-section" style="padding-top: clamp(40px, 6vw, 64px); padding-bottom: 0" aria-labelledby="co-split">
+      <h2 class="jpm-h2" id="co-split">電腦打不出來的字</h2>
+      <p class="act-lead" style="margin-top: .8rem">刻本有些字，手機和電腦多半顯示不出來。正文就用括號把部件寫在一起，例如【虫冓】是一個字，左邊「虫」，右邊「冓」。崇禎本的【黃鶯兒】【尾聲】這一類是曲牌名，不算在內。下面列出全部 {{ co.split | size }} 個，附上刻本的樣子。</p>
+      <ul class="co-split">
+        {%- for s in co.split -%}
+        {%- assign n3 = s.chapter | prepend: '00' | slice: -3, 3 %}
+        <li>{% if s.img %}<img src="{{ '/assets/img/jinpingmei/collation/' | append: s.img | append: '.webp' | relative_url }}" width="{{ s.size[0] }}" height="{{ s.size[1] }}" alt="刻本影像：{{ s.context }}" loading="lazy" decoding="async">{% endif %}<span><b>【{{ s.parts }}】</b><a href="{{ '/jinpingmei/text/' | append: n3 | append: '/#' | append: s.anchor | relative_url }}">{% if s.chapter == 0 %}詞話本卷首{% else %}{% if s.both %}兩版{% else %}詞話本{% endif %}第 {{ s.chapter }} 回{% endif %}</a></span></li>
+        {%- endfor %}
+      </ul>
     </section>
 
     <section class="jpm-section" style="padding-top: clamp(40px, 6vw, 64px); padding-bottom: 0" aria-labelledby="co-todo">
       <h2 class="jpm-h2" id="co-todo">還沒做到的</h2>
       <div class="co-text">
         <ul>
-          <li>兩份刻本影像合計 2,681 頁，到 12 月 25 日翻了約七百頁，都是有疑問的句子所在的那一頁。其餘的字以整理稿為準，還沒有逐頁對完。</li>
-          <li>崇禎本整理稿和這份刻本影像，不完全是同一個本子，少數回目連句子都不一樣。遇到這種地方只核對單字，句子照整理稿。</li>
-          <li>刻本裡的俗字和簡筆（例如「礼」「过」）沒有照搬，站上用整理稿的寫法。</li>
-          <li>崇禎本整理稿把「陞官」寫成「升官」，刻本第 30 回印「陞」。意思一樣，還沒改。</li>
-          <li>「收了傢伙」的「傢伙」，刻本第 46 回印「家火」。其他幾回還沒翻到，先照整理稿。</li>
-          <li>逐字比對靠程式，刻本影像由 AI 讀圖辨認，還沒有請學者看過。</li>
+          <li>崇禎本的影像，第 43 回和第 59 回各缺一處葉面，那幾句只能拿詞話本同一段來核對。</li>
+          <li>墨色太淡、糊掉的字，還有詞話本第 31 回和第 52 回的雙行小字，程式認不出來，影像也看不清，照整理稿。</li>
+          <li>整理稿比刻本多一兩個字、句子又讀得通的，約 1,160 處留著沒刪。其中約 700 處，另一個版本同一句也有那個字。</li>
+          <li>崇禎本整理稿的底本，和這份刻本影像可能不是同一次印的，有些句子影像上沒有。那些句子照整理稿留著。</li>
+          <li>意思一樣的不同寫法沒有統一。例如崇禎本第 30 回刻本印「陞」，站上寫「升官」；詞話本第 1 回刻本印「家火」，站上寫「傢伙」。刻本裡的俗字和簡筆（例如「礼」「过」）也沒有照搬。</li>
+          <li>認字和比對靠程式，拿不定的字由 AI 讀影像判斷，還沒有請學者看過。</li>
         </ul>
       </div>
     </section>
 
     <section class="jpm-section" style="padding-top: clamp(40px, 6vw, 64px); padding-bottom: 0" aria-labelledby="co-all">
       <h2 class="jpm-h2" id="co-all">改了哪些字</h2>
-      <p class="act-lead" style="margin: .8rem 0 1.1rem">詞話本 {{ co.changed.wanli | divided_by: 1000 }},{{ co.changed.wanli | modulo: 1000 | prepend: '000' | slice: -3, 3 }} 處，崇禎本 {{ co.changed.chongzhen | divided_by: 1000 }},{{ co.changed.chongzhen | modulo: 1000 | prepend: '000' | slice: -3, 3 }} 處，共 {{ co.changed.pairs }} 組。數字依序是詞話本、崇禎本改了幾處。</p>
+      <p class="act-lead" style="margin: .8rem 0 0">處數由程式拿改之前和改之後的全文逐字比出來。</p>
+      <table class="co-table co-num">
+        <thead><tr><th scope="col">怎麼改</th><th scope="col">詞話本</th><th scope="col">崇禎本</th></tr></thead>
+        <tbody>
+          {%- assign ew = co.edits.wanli -%}{%- assign ec = co.edits.chongzhen %}
+          <tr><td>換字</td><td>{% include jinpingmei/num.html n=ew.swap %} 處</td><td>{% include jinpingmei/num.html n=ec.swap %} 處</td></tr>
+          <tr><td>補回漏字</td><td>{% include jinpingmei/num.html n=ew.add %} 處</td><td>{% include jinpingmei/num.html n=ec.add %} 處</td></tr>
+          <tr><td>拿掉多的字</td><td>{% include jinpingmei/num.html n=ew.cut %} 處</td><td>{% include jinpingmei/num.html n=ec.cut %} 處</td></tr>
+          <tr><td>整句換掉</td><td>{% include jinpingmei/num.html n=ew.rewrite %} 處</td><td>{% include jinpingmei/num.html n=ec.rewrite %} 處</td></tr>
+          <tr><td>合計</td><td>{% include jinpingmei/num.html n=ew.total %} 處</td><td>{% include jinpingmei/num.html n=ec.total %} 處</td></tr>
+        </tbody>
+      </table>
+      <p class="act-lead" style="margin: 1.4rem 0 1.1rem">換字一共 {% include jinpingmei/num.html n=co.changed.pairs %} 組。出現兩次以上的列在下面，數字依序是詞話本、崇禎本改了幾處；其餘 {% include jinpingmei/num.html n=co.once.pairs %} 組各只改過一次。</p>
       <details class="jpm-guide">
-        <summary><b>全部 {{ co.changed.pairs }} 組</b><span>由多到少排列</span></summary>
+        <summary><b>出現兩次以上的 {{ co.pairs | size }} 組</b><span>由多到少排列</span></summary>
         <div class="jpm-guide-body">
           <ul class="co-pairs">
             {%- for p in co.pairs %}

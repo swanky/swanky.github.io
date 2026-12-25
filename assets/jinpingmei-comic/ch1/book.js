@@ -189,7 +189,7 @@ window.comicChapters[1] = {
             "review": "checked",
             "quotes": {
               "wanli": "每月會在一處",
-              "chongzhen": "娘叫小的接爹來了"
+              "chongzhen": "娘叫小的接爹來去"
             },
             "relation": "context",
             "contextEdition": "wanli",

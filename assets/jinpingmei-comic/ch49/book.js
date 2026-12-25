@@ -66,7 +66,7 @@ window.comicChapters[49] = {
       "panels": [
         {
           "image": "ch49/05.jpg",
-          "text": "蔡京大怒，奏告徽宗。曾孝序先貶到陝西慶州當知州。蔡京又暗中叫陝西巡按宋聖寵羅織罪名，終於把曾孝序革職，放逐嶺南。這是後話。",
+          "text": "蔡京大怒，奏告徽宗。曾孝序先貶到陝西慶州當知州。蔡京又暗中叫陝西巡按宋盤羅織罪名，終於把曾孝序革職，放逐嶺南。這是後話。",
           "alt": "蔡京坐在上首，俯身向一名官員交代。",
           "width": 760,
           "height": 504,
@@ -74,8 +74,7 @@ window.comicChapters[49] = {
           "sources": {
             "wanli": ["p-049-0006"],
             "chongzhen": ["p-049-0005"],
-            "review": "checked",
-            "note": "詞話本作宋聖寵，崇禎本作宋盤。"
+            "review": "checked"
           }
         }
       ]
@@ -347,9 +346,8 @@ window.comicChapters[49] = {
             "review": "checked",
             "quotes": {
               "wanli": "兩對金絲花",
-              "chongzhen": "兩封金絲花"
-            },
-            "note": "同一張禮單，金絲花在兩版用的量詞不同。"
+              "chongzhen": "兩對金絲花"
+            }
           }
         }
       ]
@@ -494,7 +492,7 @@ window.comicChapters[49] = {
             "wanli": ["p-049-0018"],
             "chongzhen": ["p-049-0011", "p-049-0012"],
             "review": "checked",
-            "note": "崇禎本這裡西門慶稱蔡御史為巡按，和前後稱呼不同。"
+            "note": "兩本在這裡都讓西門慶稱蔡御史為「巡按御史」，和前後說的巡鹽不同。"
           }
         },
         {

@@ -203,7 +203,8 @@ window.comicChapters[75] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "白米二百石"
+              "wanli": "白米二百石",
+              "chongzhen": "白米二百石"
             }
           },
           "width": 756,
@@ -402,7 +403,7 @@ window.comicChapters[75] = {
         },
         {
           "image": "ch75/20.jpg",
-          "text": "他說大姑娘有請。申二姐看看在座的西門大姐，反問「你大姑娘在這裡，又有個大姑娘出來了？」",
+          "text": "他說大姑娘有請。申二姐看看在座的西門大姐，反問「你大姑在這裡，又有個大姑娘出來了？」",
           "alt": "上房茶還喝著，春鴻掀簾叫人。",
           "id": "jpm-075-0020",
           "sources": {
@@ -414,7 +415,7 @@ window.comicChapters[75] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "你大姑娘在這裡，又有個大姑娘出來了？",
+              "wanli": "你大姑在這裡，又有個大姑娘出來了？",
               "chongzhen": "你大姑娘在這裡，又有個大姑娘出來了？"
             }
           },
@@ -1007,7 +1008,7 @@ window.comicChapters[75] = {
         },
         {
           "image": "ch75/48.jpg",
-          "text": "「姥姥起身往家去了，五娘便來也。」",
+          "text": "「姥姥起早往家去了，五娘便來也。」",
           "alt": "月娘請人吃點心，小玉回來稟報。",
           "id": "jpm-075-0048",
           "sources": {
@@ -1019,7 +1020,7 @@ window.comicChapters[75] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "姥姥起身往家去了，五娘便來也。"
+              "wanli": "姥姥起早往家去了，五娘便來也。"
             }
           },
           "width": 756,
@@ -1124,10 +1125,10 @@ window.comicChapters[75] = {
               "p-075-0021"
             ],
             "review": "checked",
-            "note": "崇禎本保留玉樓勸解，未錄月娘說「你害殺了一個」這句重話。",
-            "relation": "abridged",
+            "note": "兩版都有「你害殺了一個」。後半句詞話本印「只少我了」，崇禎本印「只多我了」。",
             "quotes": {
-              "wanli": "你害殺了一個，只少我了！"
+              "wanli": "你害殺了一個，只少我了！",
+              "chongzhen": "你害殺了一個，只多我了。"
             }
           },
           "width": 756,

@@ -100,7 +100,7 @@ window.comicChapters[85] = {
         },
         {
           "image": "ch85/06.jpg",
-          "text": "「我不要安胎，我今只用墮胎藥。」",
+          "text": "「我不要安胎，我今只用墜胎藥。」",
           "alt": "胡太醫還在說，經濟聽得笑了。",
           "id": "jpm-085-0006",
           "sources": {
@@ -112,7 +112,7 @@ window.comicChapters[85] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "我不要安胎，我今只用墮胎藥。"
+              "wanli": "我不要安胎，我今只用墜胎藥。"
             }
           },
           "width": 756,
@@ -124,7 +124,7 @@ window.comicChapters[85] = {
       "panels": [
         {
           "image": "ch85/07.jpg",
-          "text": "「人家十個九個，只要安胎的藥，你如何倒要墮胎？沒有沒有！」",
+          "text": "「人家十個九個，只要安胎的藥，你何如倒要墜胎？沒有沒有！」",
           "alt": "胡太醫連連搖頭。",
           "id": "jpm-085-0007",
           "sources": {
@@ -136,7 +136,7 @@ window.comicChapters[85] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "人家十個九個，只要安胎的藥，你如何倒要墮胎？沒有沒有！"
+              "wanli": "人家十個九個，只要安胎的藥，你何如倒要墜胎？沒有沒有！"
             }
           },
           "width": 756,
@@ -282,7 +282,7 @@ window.comicChapters[85] = {
       "panels": [
         {
           "image": "ch85/15.jpg",
-          "text": "「俺奶奶遠路來家，身子不快活，還未起來。趁早與我走，氣了他，倒値了多的！」",
+          "text": "「俺奶奶遠路來家，身子不快活，還未起來。趁早與我走，氣了他，倒値了多少的！」",
           "alt": "小玉擋在門前，秋菊低頭退回。",
           "id": "jpm-085-0015",
           "sources": {
@@ -294,7 +294,7 @@ window.comicChapters[85] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "俺奶奶遠路來家，身子不快活，還未起來。趁早與我走，氣了他，倒値了多的！"
+              "wanli": "俺奶奶遠路來家，身子不快活，還未起來。趁早與我走，氣了他，倒値了多少的！"
             }
           },
           "width": 756,
@@ -782,7 +782,7 @@ window.comicChapters[85] = {
       "panels": [
         {
           "image": "ch85/39.jpg",
-          "text": "「畢罷了終是染污，成就了倒是風流。不恁麼也道有！」",
+          "text": "「畢罷了終是染污，成就了倒是風流。不恁麼也是有！」",
           "alt": "金蓮低頭讀信，春梅在一邊等。",
           "id": "jpm-085-0039",
           "sources": {
@@ -794,7 +794,7 @@ window.comicChapters[85] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "畢罷了終是染污，成就了倒是風流。不恁麼也道有！"
+              "wanli": "畢罷了終是染污，成就了倒是風流。不恁麼也是有！"
             }
           },
           "width": 756,

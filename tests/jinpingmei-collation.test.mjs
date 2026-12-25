@@ -42,7 +42,41 @@ test('意思會跑掉的那些錯字，兩個版本都不再出現', () => {
 test('改了幾處、幾組，和逐組加總一致', () => {
   const pairs = [...yml.matchAll(/\{from: "(.+?)", to: "(.+?)", wanli: (\d+), chongzhen: (\d+)\}/g)];
   const head = yml.match(/changed: \{wanli: (\d+), chongzhen: (\d+), pairs: (\d+)\}/).slice(1).map(Number);
-  assert.deepEqual([pairs.reduce((s, p) => s + +p[3], 0), pairs.reduce((s, p) => s + +p[4], 0), pairs.length], head);
+  const once = yml.match(/once: \{wanli: (\d+), chongzhen: (\d+), pairs: (\d+)\}/).slice(1).map(Number);
+  assert.deepEqual([pairs.reduce((s, p) => s + +p[3], once[0]), pairs.reduce((s, p) => s + +p[4], once[1]), pairs.length + once[2]], head);
+  // 換字、改寫、補字、刪字加起來要等於頁首的總數
+  const rows = [...yml.matchAll(/^  (?:wanli|chongzhen): \{total: (\d+), swap: (\d+), rewrite: (\d+), add: (\d+), add_chars: \d+, cut: (\d+)/gm)].map((m) => m.slice(1).map(Number));
+  assert.equal(rows.length, 2);
+  for (const [total, ...parts] of rows) assert.equal(parts.reduce((a, b) => a + b, 0), total);
+  assert.deepEqual(rows.map((r) => r[1]), head.slice(0, 2));
+  assert.equal(+yml.match(/^  total: (\d+)/m)[1], rows[0][0] + rows[1][0]);
+});
+
+test('照刻本補回、改回的句子還在，刻本自己刻錯的地方沒有照抄', () => {
+  const has = [
+    ['wanli', 1, '臉上堆下笑'], ['wanli', 6, '王婆也等的久哩'], ['wanli', 24, '六月債兒熱'], ['wanli', 28, '三事兒'],
+    ['wanli', 30, '李嬌兒果然問了西門慶'], ['wanli', 31, '薛太監差了家人'], ['wanli', 40, '覆應郎再聚雲情，一時不肯即休'],
+    ['wanli', 59, '平昔好貓'], ['wanli', 61, '就使琴童同王經'], ['wanli', 64, '三百七十兩'], ['wanli', 71, '深悲庸主事荒淫'],
+    ['wanli', 74, '說鄭金、左順在後邊堂客席前'], ['chongzhen', 9, '如水晶盤內走明珠'],
+    ['chongzhen', 78, '約下吳大舅、應伯爵、謝希大、常峙節四位'], ['chongzhen', 100, '雲理守'],
+  ];
+  for (const [ed, n, s] of has) assert.ok(strip(body(FILE[ed](n))).includes(s), `${ed} 第 ${n} 回少了「${s}」`);
+  // 整理稿搬過位置的兩段，已經照刻本搬回來
+  const before = (n, a, b) => { const t = strip(body(FILE.wanli(n))); assert.ok(t.includes(a) && t.indexOf(a) < t.indexOf(b), `第 ${n} 回「${a}」應該在「${b}」前面`); };
+  before(31, '踹踹門檻兒', '這裏金蓮使性兒不題');
+  before(77, '卻說賁四娘子，自從他家長兒', '初九日，西門慶與安郎中');
+});
+
+test('正文沒有殘留的整理符號；【】只用來寫打不出來的字和曲牌名', () => {
+  const split = items('split').map((s) => s.parts);
+  assert.equal(split.length, 18);
+  const tunes = ['節節高', '尾聲', '黃鶯兒', '駐雲飛', '朝天子', '梁州序', '集賢賓', '雙聲疊韻', '簇御林', '琥珀貓兒墜', '普天樂'];
+  for (const [ed, text] of Object.entries(all)) {
+    const odd = text.match(/::|`|［|］|[\uE000-\uF8FF]|[\u{30000}-\u{3FFFF}]|[\u{F0000}-\u{10FFFF}]/u);
+    assert.ok(!odd, `${ed}：${text.slice(Math.max(0, (odd?.index ?? 0) - 15), (odd?.index ?? 0) + 15)}`);
+    for (const [, s] of text.matchAll(/【([^】]*)】/g)) assert.ok(split.includes(s) || tunes.includes(s), `${ed} 出現沒列在說明頁的【${s}】`);
+  }
+  for (const s of items('split')) assert.ok(paragraph('wanli', +s.chapter, s.anchor).includes(`【${s.parts}】`), `第 ${s.chapter} 回 ${s.anchor} 找不到【${s.parts}】`);
 });
 
 test('原文正文沒有混進網頁原始碼、圖檔標記或電子書版權尾巴', () => {

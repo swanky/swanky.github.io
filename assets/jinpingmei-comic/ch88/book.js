@@ -279,8 +279,8 @@ window.comicChapters[88] = {
       "panels": [
         {
           "image": "ch88/15.jpg",
-          "text": "守榜的人要抓他。經濟逃到石橋下，回頭才認出跟來的是朋友楊大郎。",
-          "alt": "楊大郎招呼經濟上酒樓。",
+          "text": "守榜的人要抓他。經濟逃到石橋下，回頭才認出跟來的是朋友楊二郎。",
+          "alt": "楊二郎招呼經濟上酒樓。",
           "id": "jpm-088-0015",
           "sources": {
             "wanli": [
@@ -289,7 +289,8 @@ window.comicChapters[88] = {
             "chongzhen": [
               "p-088-0008"
             ],
-            "review": "checked"
+            "review": "checked",
+            "note": "兩本在這裡都印「鐵指甲楊二郎」。到了第九十二回，綽號鐵指甲的卻是楊大郎。"
           },
           "width": 756,
           "height": 500
@@ -539,7 +540,7 @@ window.comicChapters[88] = {
         },
         {
           "image": "ch88/28.jpg",
-          "text": "張勝他們對長老說，「這是宅內小夫人親姐姐，要一塊地兒葬埋。」",
+          "text": "張勝他們對長老說，「這是宅內小夫人的姐姐，要一塊地兒葬埋。」",
           "alt": "寺後白楊樹下，兩人站在新墳前。",
           "id": "jpm-088-0028",
           "sources": {
@@ -551,7 +552,8 @@ window.comicChapters[88] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "這是宅內小夫人親姐姐，要一塊地兒葬埋。"
+              "wanli": "宅內小夫人親。",
+              "chongzhen": "這是宅內小夫人的姐姐，要一塊地兒葬埋。"
             }
           },
           "width": 756,

@@ -127,7 +127,7 @@ window.comicChapters[97] = {
       "panels": [
         {
           "image": "ch97/07.jpg",
-          "text": "「向日不知是賢弟，被下人隱瞞，誤有衝撞，賢弟休怪。」",
+          "text": "「向日不知是賢弟，被下人隱瞞，有誤衝撞，賢弟休怪。」",
           "alt": "周守備連忙把經濟扶起來。",
           "id": "jpm-097-0007",
           "sources": {
@@ -139,7 +139,7 @@ window.comicChapters[97] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "向日不知是賢弟，被下人隱瞞，誤有衝撞，賢弟休怪。"
+              "wanli": "向日不知是賢弟，被下人隱瞞，有誤衝撞，賢弟休怪。"
             }
           },
           "width": 756,
@@ -423,7 +423,7 @@ window.comicChapters[97] = {
       "panels": [
         {
           "image": "ch97/21.jpg",
-          "text": "收了禮總不好不請。「他若來時，你在那邊書院內，休出去見他。」",
+          "text": "收了禮總不好不請。「他若來時，你在那邊書院內，休出來見他。」",
           "alt": "春梅把帖放回他手裡。",
           "id": "jpm-097-0021",
           "sources": {
@@ -435,7 +435,7 @@ window.comicChapters[97] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "他若來時，你在那邊書院內，休出去見他。"
+              "wanli": "他若來時，你在那邊書院內，休出來見他。"
             }
           },
           "width": 756,

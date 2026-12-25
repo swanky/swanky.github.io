@@ -9,6 +9,8 @@ const book=JSON.parse(read('_data/jpm_desire.json'));
 const nn=n=>String(n).padStart(3,'0');
 const id=(n,p)=>'p-'+nn(n)+'-'+String(p).padStart(4,'0');
 const ab=r=>r.k==='A'||r.k==='B';
+// 崇禎本第 6、17 回的整理稿混進四段詞話本的詩句，2026-12-25 對過刻本後刪掉。段號不重編，所以中間會跳號。
+const removed=new Set(['崇-p-006-0021','崇-p-006-0022','崇-p-017-0008','崇-p-017-0009']);
 
 test('雙版逐回的六類紀錄、段落起訖、續接與公開欄位',()=>{
   assert.equal(data.length,1274);
@@ -34,6 +36,7 @@ test('雙版逐回的六類紀錄、段落起訖、續接與公開欄位',()=>{
         assert.ok(Number.isInteger(r.p)&&Number.isInteger(r.q)&&r.q>=r.p);
         let passage='';
         for(let p=r.p;p<=r.q;p++){
+          if(removed.has(ed+'-'+id(n,p))){assert.ok(!paras.has(id(n,p)));continue;}
           assert.ok(paras.has(id(n,p)));
           passage+=paras.get(id(n,p));
         }

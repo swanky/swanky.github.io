@@ -330,9 +330,9 @@ test('真實原文回歸值（與 T8 第一階段實測一致）', () => {
   const wanli = onDisk.get('jinpingmei-wanli');
   const big = { limit: Infinity };
   assert.equal(searchEdition(wanli, parseTerms('潘金蓮'), big).total, 239);
-  assert.equal(searchEdition(wanli, parseTerms('西門慶'), big).total, 1168);
-  assert.equal(searchEdition(wanli, parseTerms('西門慶 潘金蓮'), big).total, 171);
-  assert.equal(searchEdition(wanli, parseTerms('酒'), big).total, 966);
+  assert.equal(searchEdition(wanli, parseTerms('西門慶'), big).total, 1169);
+  assert.equal(searchEdition(wanli, parseTerms('西門慶 潘金蓮'), big).total, 172);
+  assert.equal(searchEdition(wanli, parseTerms('酒'), big).total, 964);
   assert.equal(searchEdition(wanli, parseTerms('碧霞宮'), big).total, 4);
   assert.equal(searchEdition(wanli, parseTerms('量子力學'), big).total, 0);
   // 版本用字本來就不統一，這是版本學事實不是資料錯誤（_data/books.yml 已載明

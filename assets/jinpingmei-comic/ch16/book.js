@@ -1,6 +1,6 @@
 window.comicChapters = window.comicChapters || {};
 window.comicChapters[16] = {
-  "title": "西門慶謀財娶婦　應伯爵慶喜追歡",
+  "title": "西門慶謀財娶婦　應伯爵喜慶追歡",
   "pages": [
     {
       "panels": [

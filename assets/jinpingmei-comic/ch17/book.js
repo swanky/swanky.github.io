@@ -223,9 +223,9 @@ window.comicChapters[17] = {
             "review": "checked",
             "quotes": {
               "wanli": "五兩銀子",
-              "chongzhen": "與他五百兩銀子"
+              "chongzhen": "與他五兩銀子"
             },
-            "note": "兩本都寫陳家交出五百兩。轉到吳主管手裡，詞話本寫五兩，去孔目房。崇禎本寫五百兩，去承行房。"
+            "note": "兩本都寫陳家交出五百兩，吳主管只拿到五兩。抄邸報的地方，詞話本寫孔目房，崇禎本寫承行房。"
           }
         }
       ]
@@ -428,7 +428,7 @@ window.comicChapters[17] = {
             "wanli": ["p-017-0024"],
             "chongzhen": ["p-017-0023"],
             "review": "checked",
-            "note": "夢醒時瓶兒喊的是誰？詞話本直呼「西門慶」，崇禎本說「西門他爹」。"
+            "note": "夢醒時瓶兒喊的是誰？詞話本直呼「西門慶」，崇禎本說「西門爹」。"
           }
         }
       ]
@@ -601,7 +601,7 @@ window.comicChapters[17] = {
             "review": "checked",
             "quotes": {
               "wanli": "使馮媽媽通信過去",
-              "chongzhen": "使馮媽媽遞信過去"
+              "chongzhen": "使馮媽媽通信過去"
             }
           }
         }

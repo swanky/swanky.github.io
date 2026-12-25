@@ -402,10 +402,9 @@ window.comicChapters[77] = {
               "p-077-0014"
             ],
             "review": "checked",
-            "relation": "abridged",
-            "note": "詞話本讓愛香開口討圍脖，崇禎本裡西門慶一開口便答應送兩個。",
             "quotes": {
-              "wanli": "爹只認的月姐，就不送與我一個兒！"
+              "wanli": "爹只認的月姐，就不送與我一個兒！",
+              "chongzhen": "爹只認的月姐，就不送與我一個兒？"
             }
           },
           "width": 756,
@@ -605,10 +604,10 @@ window.comicChapters[77] = {
             ],
             "review": "checked",
             "relation": "context",
-            "note": "詞話本在詩後另列落款。崇禎本寫完詩，從西門慶問王三官的別號才帶出「三泉主人」。",
+            "note": "兩版都在詩後列出落款。西門慶看見「三泉主人」，才問這是不是王三官的號。",
             "quotes": {
               "wanli": "三泉主人醉筆。",
-              "chongzhen": "三泉主人"
+              "chongzhen": "三泉主人醉筆"
             }
           },
           "width": 756,
@@ -823,13 +822,13 @@ window.comicChapters[77] = {
           "id": "jpm-077-0039",
           "sources": {
             "wanli": [
-              "p-077-0046"
+              "p-077-0047"
             ],
             "chongzhen": [
               "p-077-0023"
             ],
             "review": "checked",
-            "note": "詞話本先寫來爵妻子改名惠元，再轉到賁四娘子。崇禎本先寫賁四娘子，等來爵夫妻搬進來，才寫惠元得名。"
+            "note": "兩版都先寫下一格的賁四娘子，等來爵夫妻搬進來，才寫惠元得名。"
           },
           "width": 756,
           "height": 500
@@ -841,7 +840,7 @@ window.comicChapters[77] = {
           "id": "jpm-077-0040",
           "sources": {
             "wanli": [
-              "p-077-0047"
+              "p-077-0046"
             ],
             "chongzhen": [
               "p-077-0022"

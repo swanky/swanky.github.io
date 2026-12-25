@@ -1,6 +1,6 @@
 window.comicChapters = window.comicChapters || {};
 window.comicChapters[15] = {
-  "title": "佳人笑賞翫燈樓　狎客幫嫖麗春院",
+  "title": "佳人笑賞翫月樓　狎客幫嫖麗春院",
   "pages": [
     {
       "panels": [
@@ -310,7 +310,7 @@ window.comicChapters[15] = {
       "panels": [
         {
           "image": "ch15/19.jpg",
-          "text": "月娘臨走，把金蓮和玉樓叫到身邊。等她同嬌兒下樓，月亮才從屋脊後升起。\n吳月娘：「我回去便使小廝拏燈籠來接你們，也就來罷。」",
+          "text": "月娘臨走，把金蓮和玉樓叫到身邊。等她同嬌兒下樓，月亮才從屋脊後升起。\n吳月娘：「我去便使小廝拏燈籠來接你們，也就來罷。」",
           "alt": "兩頂轎子離開，樓上開始點燈。",
           "width": 763,
           "height": 507,

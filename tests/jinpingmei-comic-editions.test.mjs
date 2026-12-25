@@ -242,7 +242,7 @@ test('百回兩本只在有漫畫、專繪或補畫的段落插圖',()=>{
         count++;
       }
     }
-    assert.deepEqual([count,plates,plain],edition==='wanli'?[3731,28,1424]:[2652,24,733]);
+    assert.deepEqual([count,plates,plain],edition==='wanli'?[3731,28,1424]:[2648,24,729]);
   }
   assert.equal(verse('wanli','p-013-0021').file,verse('chongzhen','p-013-0016').file);
   assert.equal(verse('chongzhen','p-013-0021'),null);

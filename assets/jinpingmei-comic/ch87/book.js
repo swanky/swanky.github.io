@@ -441,8 +441,7 @@ window.comicChapters[87] = {
             "chongzhen": [
               "p-087-0010"
             ],
-            "review": "checked",
-            "note": "迎兒十九歲，兩版相同。上鄰姚家的排行，詞話本寫二郎，崇禎本寫一郎。"
+            "review": "checked"
           },
           "width": 756,
           "height": 500

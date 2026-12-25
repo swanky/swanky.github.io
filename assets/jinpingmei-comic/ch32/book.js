@@ -299,9 +299,8 @@ window.comicChapters[32] = {
             "review": "checked",
             "quotes": {
               "wanli": "韓玉釧兒撥板",
-              "chongzhen": "韓金釧兒撥板"
-            },
-            "note": "撥板的是誰？崇禎本這裡作金釧兒，下一段敬酒又作玉釧兒。只憑這一字，還不能斷定席間換了人。"
+              "chongzhen": "韓玉釧兒撥板"
+            }
           }
         },
         {

@@ -492,8 +492,7 @@ window.comicChapters[42] = {
             "chongzhen": [
               "p-042-0010"
             ],
-            "review": "checked",
-            "note": "詞話本先稱韓金釧兒，這裡又寫韓玉釧兒。崇禎本兩處都作玉釧。"
+            "review": "checked"
           }
         },
         {

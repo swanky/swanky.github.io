@@ -798,7 +798,7 @@ window.comicChapters[71] = {
       "panels": [
         {
           "image": "ch71/39.jpg",
-          "text": "「我已尋了房兒了，今特來見你一面，早晚便搬去也。」",
+          "text": "「我已尋了房兒了，今特來見你一面，早晚便搬取也。」",
           "alt": "瓶兒含淚望著他。",
           "id": "jpm-071-0039",
           "sources": {
@@ -810,7 +810,7 @@ window.comicChapters[71] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "我已尋了房兒了，今特來見你一面，早晚便搬去也。"
+              "wanli": "我已尋了房兒了，今特來見你一面，早晚便搬取也。"
             }
           },
           "width": 756,
@@ -864,7 +864,7 @@ window.comicChapters[71] = {
         },
         {
           "image": "ch71/42.jpg",
-          "text": "她還叮囑了一句。「那廝不時伺害於你，千萬勿忘奴言，是必記於心者！」",
+          "text": "她還叮囑了一句。「那廝不時伺害於你，千萬勿忘言，是必記於心者！」",
           "alt": "月光照著街道，瓶兒和西門慶並肩走過。",
           "id": "jpm-071-0042",
           "sources": {
@@ -876,7 +876,7 @@ window.comicChapters[71] = {
             ],
             "review": "checked",
             "quotes": {
-              "wanli": "那廝不時伺害於你，千萬勿忘奴言，是必記於心者！"
+              "wanli": "那廝不時伺害於你，千萬勿忘言，是必記於心者！"
             }
           },
           "width": 756,

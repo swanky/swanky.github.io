@@ -1,0 +1,18 @@
+{%- assign ev = include.ev -%}
+{%- assign n3 = ev.chapter | prepend: '00' | slice: -3, 3 -%}
+{%- if ev.edition == 'wanli' -%}{%- assign ed_name = '詞話本' -%}{%- assign ed_path = '/jinpingmei/text/' -%}{%- else -%}{%- assign ed_name = '崇禎本' -%}{%- assign ed_path = '/jinpingmei/text/chongzhen/' -%}{%- endif %}
+        <article class="co-card{% if ev.size[0] > 400 %} is-wide{% endif %}">
+          <img src="{{ '/assets/img/jinpingmei/collation/' | append: ev.img | append: '.webp' | relative_url }}" width="{{ ev.size[0] }}" height="{{ ev.size[1] }}" alt="{{ ed_name }}第 {{ ev.chapter }} 回刻本影像：{% if ev.kind == 'block' %}站上寫「{{ ev.quote }}」，刻本印「{{ ev.was }}」{% else %}{{ ev.quote }}{% endif %}" loading="lazy" decoding="async">
+          <div>
+            <p class="co-glyph">
+              {%- case ev.kind -%}
+              {%- when 'miss' -%}<small>補回</small>{{ ev.now }}
+              {%- when 'block' -%}<small>刻本印</small>{{ ev.was }}<br><small>站上用</small>{{ ev.now }}
+              {%- else -%}{% if ev.was %}<del>{{ ev.was }}</del>{% endif %}{{ ev.now }}
+              {%- endcase -%}
+            </p>
+            <p class="co-quote">「<a href="{{ ed_path | append: n3 | append: '/#' | append: ev.anchor | relative_url }}">{{ ev.quote }}</a>」</p>
+            <p>{{ ed_name }}第 {{ ev.chapter }} 回{% if ev.why %}<br>{{ ev.why }}{% endif %}</p>
+            <p><a href="{{ include.commons }}{{ ev.file | replace: ' ', '_' | url_encode }}&amp;page={{ ev.page }}" target="_blank" rel="noopener noreferrer">看刻本這一頁 ↗</a></p>
+          </div>
+        </article>

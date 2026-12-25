@@ -1,6 +1,6 @@
 window.comicChapters = window.comicChapters || {};
 window.comicChapters[62] = {
-  "title": "潘道士解禳祭燈壇　西門慶大哭李瓶兒",
+  "title": "潘道士解禳祭燈法　西門慶大哭李瓶兒",
   "pages": [
     {
       "panels": [
@@ -212,7 +212,7 @@ window.comicChapters[62] = {
       "panels": [
         {
           "image": "ch62/12.jpg",
-          "text": "迎春拿筷，如意兒端碗，餵了半天，只喝了兩三口粥，咬了點乳餅。王姑子勸她再吃點，瓶兒搖頭說，\n「也得我吃的下去是的。」",
+          "text": "迎春拿筷，如意兒端碗，餵了半天，只喝了兩三口粥，咬了點乳餅。王姑子勸她再吃點，瓶兒搖頭說，\n「也得我吃的下去是怎的。」",
           "alt": "瓶兒輕輕搖頭，如意兒把碗收回。",
           "width": 760,
           "height": 504,
@@ -222,7 +222,7 @@ window.comicChapters[62] = {
             "chongzhen": ["p-062-0008"],
             "review": "checked",
             "quotes": {
-              "wanli": "也得我吃的下去是的",
+              "wanli": "也得我吃的下去是怎的",
               "chongzhen": "也得我吃得下去是"
             }
           }
@@ -1120,7 +1120,7 @@ window.comicChapters[62] = {
         },
         {
           "image": "ch62/68.jpg",
-          "text": "臉色沒變，身子還有一點溫。西門慶捧著她的臉哭喊。\n「我的沒救星的姐姐，有仁義好性兒的姐姐！你怎的閃了我去了，寧可教我西門慶死了罷。」",
+          "text": "臉色沒變，身子還有一點溫。西門慶捧著她的臉哭喊。\n「我的沒救的姐姐，有仁義好性兒的姐姐！你怎的閃了我去了，寧可教我西門慶死了罷。」",
           "alt": "西門慶俯下身去，失聲痛哭。",
           "width": 760,
           "height": 504,
@@ -1291,9 +1291,8 @@ window.comicChapters[62] = {
             "review": "checked",
             "quotes": {
               "wanli": "九月十七日",
-              "chongzhen": "九月十六日"
-            },
-            "note": "兩本寫的時辰相同，日期卻差一天。下一回的二十二日，也要按各本原句讀。"
+              "chongzhen": "九月十七日"
+            }
           }
         }
       ]
