@@ -51,10 +51,10 @@ node .agents/skills/site-verify/scripts/verify-page.mjs \
 cat <工作目錄>/verify.log
 ```
 
-- 每個路徑跑桌機 1280px 與手機 390px 兩次，每次一張整頁截圖。
+- 每個路徑跑桌機 1280px 與手機 390px 兩次，每次一張整頁截圖；加 `--tablet` 多跑一次 820px 平板。
 - Git Bash 會把 `/technical/` 這類參數改寫成 `C:/Program Files/Git/technical/`；腳本會自動還原，也可以在指令前加 `MSYS_NO_PATHCONV=1`，或省略開頭的 `/`。
 - 腳本已處理的已知陷阱：關掉 AOS 進場動畫、lazy 圖改 eager 並等 `decode()`、等字型載入、擋 GA 請求不污染數據。
-- 判 FAIL 的條件：非 200、pageerror、`scrollWidth > innerWidth`、破圖、H1 不是剛好一個、表格欄位被擠到不到 3.5 個字寬（表格放在可橫捲的框裡時，頁面不會溢出，只有這項抓得到）。`console.error` 只記數字不判 FAIL，數字大於 0 時打開 `report.json` 看內容。
+- 判 FAIL 的條件：非 200、pageerror、`scrollWidth > innerWidth`、破圖、H1 不是剛好一個、表格欄位被擠到不到 3.5 個字寬（表格放在可橫捲的框裡時，頁面不會溢出，只有這項抓得到）、一段話被擠成直條（共用樣式套到別頁時會這樣，頁寬同樣不會溢出）、字被外框切掉（標題不換行又放在會裁切的框裡時會這樣）。`console.error` 只記數字不判 FAIL，數字大於 0 時打開 `report.json` 看內容。
 - 腳本找不到 playwright 或瀏覽器時 exit 2，訊息會列出試過的路徑；可用環境變數 `PLAYWRIGHT_MODULE`、`CHROME_PATH` 指定。不要用 `msedge` channel，會靜默卡死。
 - 互動流程（點按鈕、填表、下載、lightbox）不在腳本範圍：用 Playwright 在真實頁面上跑 `page.evaluate`。在 Claude Code 用 Playwright MCP 時，要用 `browser_run_code_unsafe`，`browser_evaluate` 跑在 about:blank 上。
 
@@ -63,6 +63,8 @@ cat <工作目錄>/verify.log
 | 改了什麼 | 除了上面，還要驗 |
 |---|---|
 | 共用版型、include、CSS | 用到它的**每一種**頁面類型都要驗，先用 `blast-radius` 列出波及範圍 |
+| 有滿版圖、漸層遮罩、多欄卡片的頁面（教育區五個大廳、首頁） | 加 `--tablet` 看 820px：桌機和手機都正常，中間寬度仍可能露出遮罩的直邊或把三欄擠成一團（2026-12-25 五個大廳的首屏右側露邊，桌機與手機截圖都看不到） |
+| 大標（h1、h2）改字或改欄寬 | 桌機與手機都看斷行：不斷在詞中間、行首沒有標點、最後一行不只一兩個字。教育區用 front matter `kt` 或 `_includes/education/kt.html` 指定斷點 |
 | models 子站 | 子站首頁與所有受影響頁都截圖；`models.css` 要換版本號 |
 | Isotope 格線頁（攝影） | 圖片不得有 `loading="lazy"`，版面不塌 |
 | 文章 | H1、30 秒結論、大綱、封面、內文圖、參考資料連結；`-card.jpg` 存在 |
