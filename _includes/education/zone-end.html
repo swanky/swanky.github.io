@@ -6,7 +6,7 @@
 {%- assign EL = site.data.edu_links -%}{%- assign ln = nil -%}{%- assign ln_n = 0 -%}
 {%- for lnk in EL.links -%}{%- for lnf in lnk.for -%}{%- if page.url contains lnf -%}{%- assign lns = lnf | size -%}{%- if lns > ln_n -%}{%- assign ln_n = lns -%}{%- assign ln = lnk -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
 {%- if ln -%}
-<nav class="ez-next" aria-labelledby="ez-next-h"><div class="ez-wide">{% if page.art %}<i class="nd" data-ln aria-hidden="true"><i class="bi bi-shuffle"></i></i>{% endif %}<h2 id="ez-next-h">和這一頁有關的其他主題</h2><ul>
+<nav class="ez-next" aria-labelledby="ez-next-h"><div class="ez-wide">{% if page.art or page.skin %}<i class="nd" data-ln{% if page.skin %}="end"{% endif %} aria-hidden="true">{% if page.skin %}<svg class="pn" viewBox="0 0 40 40"><use href="#pn-more"/></svg>{% else %}<i class="bi bi-shuffle"></i>{% endif %}</i>{% endif %}<h2 id="ez-next-h">和這一頁有關的其他主題</h2><ul>
 {%- for x in ln.to -%}{%- assign xu = x[0] -%}{%- if xu != page.url -%}{%- assign zc = nil -%}{%- for z in site.data.edu_zone.zones -%}{%- if x[0] contains z.u -%}{%- assign zc = z -%}{%- endif -%}{%- endfor -%}{%- unless zc -%}{%- assign zc = site.data.edu_zone.photo -%}{%- endunless -%}
 <li style="--z:{{ zc.c }};--zi:{{ zc.ink }}"><a href="{{ x[0] | relative_url }}" data-ez-ga="edu_next_click" data-ez-pos="zone_end"><small>{{ zc.t }}</small><b>{{ EL.titles[xu] }}</b><span>{{ x[1] }}</span></a></li>
 {%- endif -%}{%- endfor -%}

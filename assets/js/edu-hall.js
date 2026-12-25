@@ -1,7 +1,7 @@
 /* 教育訓練區的大廳：
    1) 發光的線：從首屏插畫裡流出來的那條線接著往下走，依序經過每個 [data-ln] 節點，捲到哪裡亮到哪裡。
       兩個節點之間一小段 <svg>，只有正在畫的那一段會重畫；線和內容一起捲動，不會晃。
-      data-c 從這個節點起換顏色；data-ln="end" 是終點。
+      data-c 從這個節點起換顏色；data-ln="end" 是終點。主元素有 data-pen 時，線改成手畫的筆觸（模特兒課兩頁）。
    2) 站點：指到哪一幕，大圖就換成那一幕的開場插畫。
    3) 數字進場時跑一次、段落淡入、對話泡泡在畫面外時停下來。
    使用者要求減少動態時：線直接全亮，其他原樣顯示。沒有 JavaScript 時內容都在，只是少了線。 */
@@ -11,8 +11,8 @@
   const NS = 'http://www.w3.org/2000/svg', zone = getComputedStyle(main).getPropertyValue('--z').trim() || '#3f8cff';
 
   /* ---- 線 ---- */
-  const nodes = $$('[data-ln]'), hero = main.querySelector('.hh'), art = hero && hero.querySelector('[data-la]');
-  const root = document.createElement('div'); root.className = 'ln'; root.setAttribute('aria-hidden', 'true'); document.body.append(root);
+  const nodes = $$('[data-ln]'), hero = main.querySelector('.hh, [data-hero]'), art = hero && hero.querySelector('[data-la]'), pen = main.hasAttribute('data-pen');
+  const root = document.createElement('div'); root.className = pen ? 'ln ln--pen' : 'ln'; root.setAttribute('aria-hidden', 'true'); document.body.append(root);
   const head = document.createElement('i'); head.className = 'ln__h'; if (!still) root.append(head);
   let segs = [], lastY = -1;
   /* 插畫裡的線從圖的哪裡流出去：和 living-art.js 同一套裁切 */
@@ -28,15 +28,21 @@
     const turn = b.turn ? b.turn - a.y : dy / 2, r = Math.min(44, Math.abs(dx) / 2, turn, dy - turn), s = Math.sign(dx), y = a.y + turn;
     return `M${a.x} ${a.y}V${y - r}Q${a.x} ${y} ${a.x + s * r} ${y}H${b.x - s * r}Q${b.x} ${y} ${b.x} ${y + r}V${b.y}`;
   };
+  /* 手畫的線：沿著同一條路，每隔一小段偏一點點；亂數固定，重畫時形狀不會跳 */
+  const hand = (d, seed) => {
+    const q = document.createElementNS(NS, 'path'); q.setAttribute('d', d); const len = q.getTotalLength(), n = Math.max(2, Math.round(len / 44)); let s = seed * 7919 + 17; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647 - 0.5;
+    const p = Array.from({ length: n + 1 }, (_, i) => { const t = q.getPointAtLength((len * i) / n), k = i && i < n ? 4.2 : 0; return [t.x + rnd() * k, t.y + rnd() * k]; }); let o = `M${p[0]}`;
+    for (let i = 1; i < n; i++) o += `Q${p[i]} ${(p[i][0] + p[i + 1][0]) / 2} ${(p[i][1] + p[i + 1][1]) / 2}`; return `${o}L${p[n]}`;
+  };
   const build = () => {
     segs.forEach((s) => s.el.remove()); segs = []; const oy = scrollY; let color = zone;
     const pts = nodes.filter((n) => n.offsetParent !== null || n.getClientRects().length).map((n) => { const r = n.getBoundingClientRect(), box = n.closest('.st, .h-in, .ez-wide, section') || n, t = box.getBoundingClientRect(); return { n, x: Math.round(r.left + r.width / 2), y: Math.round(r.top + oy + r.height / 2), half: r.height / 2, turn: Math.round(t.top + oy - Math.min(60, innerWidth * 0.045)) }; });
     if (!pts.length) return;
-    if (hero) { const r = hero.getBoundingClientRect(), x = exitX(); pts.unshift({ x: Math.round(x ?? pts[0].x), y: Math.round(r.bottom + oy) - 34, half: 0, first: true }); }
+    if (art) { const r = hero.getBoundingClientRect(), x = exitX(); pts.unshift({ x: Math.round(x ?? pts[0].x), y: Math.round(r.bottom + oy) - 34, half: 0, first: true }); }
     pts.forEach((p, i) => {
       if (p.n && p.n.dataset.c) color = p.n.dataset.c; p.c = color; if (p.n) p.n.style.setProperty('--c', color); if (!i) return;
       const a = pts[i - 1], A = { x: a.x, y: a.y + a.half }, B = { x: p.x, y: p.y - p.half, turn: p.turn }; if (B.turn < A.y + 50 || B.turn > B.y - 6) B.turn = 0;
-      const el = document.createElementNS(NS, 'svg'); el.setAttribute('width', '1'); el.setAttribute('height', '1'); el.style.left = el.style.top = '0'; const d = route(A, B);
+      const el = document.createElementNS(NS, 'svg'); el.setAttribute('width', '1'); el.setAttribute('height', '1'); el.style.left = el.style.top = '0'; const d = pen ? hand(route(A, B), i) : route(A, B);
       const mk = (c, col) => { const q = document.createElementNS(NS, 'path'); q.setAttribute('d', d); q.setAttribute('class', c); if (col) q.style.stroke = col; el.append(q); return q; };
       mk('b'); const g = mk('g', a.c), l = mk('l', a.c), len = l.getTotalLength(); root.append(el);
       if (!still) [g, l].forEach((q) => { q.style.strokeDasharray = `${len} ${len}`; q.style.strokeDashoffset = len; });

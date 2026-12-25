@@ -118,6 +118,8 @@ SOURCES += [(p, False, "thumb") for p in [
     _EDU + "modeling/cases/selfie-to-camera/case-0252.jpg",
     _EDU + "modeling/cases/selfie-to-camera/case-0146.jpg",
     _EDU + "modeling/cases/selfie-to-camera/case-0524.jpg",
+    _EDU + "modeling/cases/selfie-to-camera/case-0232.jpg",
+    _EDU + "modeling/cases/selfie-to-camera/case-0561.jpg",
     _EDU + "community-agile-taipei.jpg", _EDU + "community-jcconf-2017-a.jpg", _EDU + "community-jcconf-2017-b.jpg",
     "assets/img/About_r.jpg", "assets/img/se-library/people-wall.webp",
     "education/modeling/img/model_class_1.jpg", "education/crypto/img/swanky_crypto_class.jpg",

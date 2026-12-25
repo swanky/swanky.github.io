@@ -1,0 +1,11 @@
+{%- comment -%}整排底片：五張照片、四個原則，紅筆標出要看哪裡。文字與座標在 _data/modeling.yml。手機上改成左右滑。{%- endcomment -%}
+{%- assign lxm = site.data.modeling -%}{%- assign lxn = 0 -%}
+<div class="lx-fl" data-lx="film" role="region" aria-label="五張照片和四個練習重點" tabindex="0"><ol>
+{%- for p in lxm.points -%}
+<li class="lx-fr" style="--n:{{ p.p.size }}"><div class="lx-fr__p">
+{%- for k in p.p -%}{%- assign lxs = lxm.dir | append: k -%}{%- assign lxn = lxn | plus: 1 -%}
+<figure data-ink><img src="{{ lxs | append: '-480.jpg' | relative_url }}" srcset="{{ lxs | append: '-480.webp' | relative_url }} 480w, {{ lxs | append: '-960.webp' | relative_url }} 960w" sizes="(max-width: 900px) 68vw, 20vw" width="1367" height="2048" alt="{{ lxm.photos[k].alt }}" loading="lazy" decoding="async"><svg class="pn" viewBox="0 0 100 150" aria-hidden="true">{% for d in lxm.photos[k].ink %}<path pathLength="1" d="{{ d }}"/>{% endfor %}</svg><i aria-hidden="true">{{ lxn }}</i></figure>
+{%- endfor -%}
+</div><div class="lx-fr__t"><b aria-hidden="true">{{ p.n }}</b><h3>{{ p.t }}</h3><p>{{ p.d }}</p></div></li>
+{%- endfor -%}
+</ol></div>

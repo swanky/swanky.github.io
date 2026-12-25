@@ -1,0 +1,11 @@
+{%- comment -%}案例頁的大張照片：五張照片、四個原則，紅筆標出要看哪裡，每個原則配一句在家可以練的口令。文字、座標、口令編號都在 _data/modeling.yml。{%- endcomment -%}
+{%- assign lxm = site.data.modeling -%}
+<ol class="lx-sp" data-ez-widget="case_cue" data-ez-kind="practice">
+{%- for p in lxm.points -%}{%- assign lxc = lxm.cues | where: "n", p.cue | first -%}
+<li class="lx-sp__i"><div class="lx-sp__p">
+{%- for k in p.p -%}{%- assign lxs = lxm.dir | append: k -%}
+<figure data-ink><img src="{{ lxs | append: '-480.jpg' | relative_url }}" srcset="{{ lxs | append: '-480.webp' | relative_url }} 480w, {{ lxs | append: '-960.webp' | relative_url }} 960w" sizes="(max-width: 900px) {% if p.p.size > 1 %}50vw{% else %}100vw{% endif %}, 32vw" width="1367" height="2048" alt="{{ lxm.photos[k].alt }}" loading="lazy" decoding="async"><svg class="pn" viewBox="0 0 100 150" aria-hidden="true">{% for d in lxm.photos[k].ink %}<path pathLength="1" d="{{ d }}"/>{% endfor %}</svg></figure>
+{%- endfor -%}
+</div><div class="lx-sp__t"><b aria-hidden="true">{{ p.n }}</b><h3>{{ p.t }}</h3><p>{{ p.d }}</p><details><summary><span><small>在家練這一點</small>{{ lxc.t }}</span></summary><p class="lx-sp__q">「{{ lxc.say }}」</p><p><b>這時候，鏡頭會看到</b>{{ lxc.see }}</p></details></div></li>
+{%- endfor -%}
+</ol>

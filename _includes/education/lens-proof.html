@@ -1,0 +1,10 @@
+{%- comment -%}一張大照片＋五格底片，點哪一格紅圈就圈哪一格。參數：pick（一開始圈哪一張，_data/modeling.yml 的 photos 代號）。沒有 JavaScript 時就是一張照片和五張小圖。{%- endcomment -%}
+{%- assign lxm = site.data.modeling -%}{%- assign lxb = lxm.dir | append: include.pick -%}
+<div class="lx-pf" data-lx="proof" data-ez-widget="proof_sheet" data-ez-kind="practice">
+<figure class="lx-pt"><span class="lx-pt__b"><img src="{{ lxb | append: '-480.jpg' | relative_url }}" srcset="{{ lxb | append: '-480.webp' | relative_url }} 480w, {{ lxb | append: '-960.webp' | relative_url }} 960w" sizes="(max-width: 900px) 62vw, 420px" width="1367" height="2048" alt="{{ lxm.photos[include.pick].alt }}" fetchpriority="high" decoding="async"></span><figcaption><span>{% include education/kt.html t="學員從當天的拍攝裡，｜自己挑的五張" %}</span></figcaption></figure>
+<ul class="lx-st" aria-label="學員自選的五張照片">
+{%- for x in lxm.photos -%}{%- assign lxs = lxm.dir | append: x[0] -%}
+<li><button type="button" aria-pressed="{% if x[0] == include.pick %}true{% else %}false{% endif %}" aria-label="看大圖：{{ x[1].t }}" data-src="{{ lxs | append: '-960.webp' | relative_url }}" data-alt="{{ x[1].alt }}"><img src="{{ lxs | append: '-480.webp' | relative_url }}" width="480" height="719" alt="" decoding="async"><svg class="pn" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"><use href="#pn-ring-t"/></svg></button></li>
+{%- endfor -%}
+</ul>
+</div>
