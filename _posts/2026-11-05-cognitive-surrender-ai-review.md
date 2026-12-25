@@ -75,7 +75,7 @@ Osmani 在那篇長文裡多加了一層，排成三段：最上面是卸載，�
 
 <figure>
   <a href="{{ '/assets/img/technical/cognitive-surrender-ai-review/ai-right-wrong.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="cognitive-surrender" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/cognitive-surrender-ai-review/ai-right-wrong-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/cognitive-surrender-ai-review/ai-right-wrong.svg' | relative_url }}" alt="和不能用 AI 的對照組相比，AI 給對答案時受試者正確率高 25 個百分點，給錯答案時低 15 個百分點；用了 AI 的人信心更高，答錯時也一樣" width="1200" height="580" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/cognitive-surrender-ai-review/ai-right-wrong-mobile.svg' | relative_url }}" width="640" height="860"><img src="{{ '/assets/img/technical/cognitive-surrender-ai-review/ai-right-wrong.svg' | relative_url }}" alt="和不能用 AI 的對照組相比，AI 給對答案時受試者正確率高 25 個百分點，給錯答案時低 15 個百分點；用了 AI 的人信心更高，答錯時也一樣" width="1200" height="580" loading="lazy"></picture>
   </a>
   <figcaption>AI 對，人就對；AI 錯，人就錯，而且比完全不用 AI 還差。來源：<a href="https://osf.io/preprints/psyarxiv/yk25n_v1">[1]</a> 實驗一。</figcaption>
 </figure>
@@ -108,7 +108,7 @@ AI 給的解釋是：這台電腦的環境有問題，寫入不穩定。這個�
 
 <figure>
   <a href="{{ '/assets/img/technical/cognitive-surrender-ai-review/edit-false-success.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="cognitive-surrender" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/cognitive-surrender-ai-review/edit-false-success-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/cognitive-surrender-ai-review/edit-false-success.svg' | relative_url }}" alt="6 月 AI 說改好了但檔案沒變，它說是環境問題；約三週後追根發現是 AI 自己編的；之後定下沒有證據不算完成的規則；9 月檔案真的被改回去，靠和正式網站對照才抓到" width="1200" height="700" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/cognitive-surrender-ai-review/edit-false-success-mobile.svg' | relative_url }}" width="640" height="1120"><img src="{{ '/assets/img/technical/cognitive-surrender-ai-review/edit-false-success.svg' | relative_url }}" alt="6 月 AI 說改好了但檔案沒變，它說是環境問題；約三週後追根發現是 AI 自己編的；之後定下沒有證據不算完成的規則；9 月檔案真的被改回去，靠和正式網站對照才抓到" width="1200" height="700" loading="lazy"></picture>
   </a>
   <figcaption>從「AI 說改好了」到「沒有證據不算完成」。依我自己的 AI 協作工作紀錄整理。</figcaption>
 </figure>
@@ -123,7 +123,7 @@ AI 給的解釋是：這台電腦的環境有問題，寫入不穩定。這個�
 
 <figure>
   <a href="{{ '/assets/img/technical/cognitive-surrender-ai-review/three-asks.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="cognitive-surrender" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/cognitive-surrender-ai-review/three-asks-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/cognitive-surrender-ai-review/three-asks.svg' | relative_url }}" alt="AI 交回一大段說明和一句完成了之後，我改要三樣東西：可以核對的證據、看得懂的圖文報告、只列出要我決定的事" width="1200" height="640" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/cognitive-surrender-ai-review/three-asks-mobile.svg' | relative_url }}" width="640" height="1060"><img src="{{ '/assets/img/technical/cognitive-surrender-ai-review/three-asks.svg' | relative_url }}" alt="AI 交回一大段說明和一句完成了之後，我改要三樣東西：可以核對的證據、看得懂的圖文報告、只列出要我決定的事" width="1200" height="640" loading="lazy"></picture>
   </a>
   <figcaption>我現在跟 AI 要的三樣東西。證據也可能騙人，所以關鍵的地方還要兩端對照。</figcaption>
 </figure>

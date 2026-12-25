@@ -180,7 +180,7 @@ Artificial Analysis 在 X 上公布的成績，Claude Fable 5.2 以 65 比 64 �
 
 <figure class="av-visual">
   <picture>
-    <source media="(max-width: 640px)" srcset="{{ '/assets/img/technical/astra-codex-video/ranking-mobile.svg' | relative_url }}">
+    <source media="(max-width: 640px)" srcset="{{ '/assets/img/technical/astra-codex-video/ranking-mobile.svg' | relative_url }}" width="400" height="584">
     <img src="{{ '/assets/img/technical/astra-codex-video/ranking.svg' | relative_url }}" alt="Artificial Analysis 綜合指數依序為 Fable 65、Astra 64、Neon 62，每題分別為 26.54、6.13、6.44 美元。Vals Index 依序為 Astra 71.74%、Fable 70.35%、Neon 69.76%，每題分別為 19.70、17.93、7.36 美元。">
   </picture>
   <figcaption>兩邊都按各自的總分排序，金額是各自每題的美元成本。第一組採 Artificial Analysis 標示 12 月 11 日的首發報告，第二組採台灣時間 12 月 12 日查到的 Vals 總榜。兩榜的分數單位和題目都不同。</figcaption>
@@ -436,7 +436,7 @@ token 是模型處理文字的計量單位。Artificial Analysis 讓各家模型
 
 <figure class="av-visual">
   <picture>
-    <source media="(max-width: 640px)" srcset="{{ '/assets/img/technical/astra-codex-video/cache-mobile.svg' | relative_url }}">
+    <source media="(max-width: 640px)" srcset="{{ '/assets/img/technical/astra-codex-video/cache-mobile.svg' | relative_url }}" width="400" height="286">
     <img src="{{ '/assets/img/technical/astra-codex-video/cache.svg' | relative_url }}" alt="相同用量，按實際快取比例估算 7.23 美元，全部輸入按一般價估算 88.34 美元。">
   </picture>
   <figcaption>只改輸入計價方式，輸出維持 40,038 個 token。兩根長條都從零開始。</figcaption>

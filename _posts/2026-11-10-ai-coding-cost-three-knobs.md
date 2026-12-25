@@ -78,7 +78,7 @@ keywords: AI coding 成本, Claude Fable 5.2, Claude Opus 5.5, effort, 推理強
 
 <figure>
   <a href="{{ '/assets/img/technical/ai-coding-cost-three-knobs/effort-same-prompt.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="ai-coding-cost" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/ai-coding-cost-three-knobs/effort-same-prompt-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/ai-coding-cost-three-knobs/effort-same-prompt.svg' | relative_url }}" alt="同一個 prompt、同一個 Fable 5.2，只改 effort：high 花 24.31 美元，高一級花 43.79 美元，max 花 87.99 美元，從 high 到 max 花費約 3.6 倍" width="1200" height="638" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/ai-coding-cost-three-knobs/effort-same-prompt-mobile.svg' | relative_url }}" width="640" height="790"><img src="{{ '/assets/img/technical/ai-coding-cost-three-knobs/effort-same-prompt.svg' | relative_url }}" alt="同一個 prompt、同一個 Fable 5.2，只改 effort：high 花 24.31 美元，高一級花 43.79 美元，max 花 87.99 美元，從 high 到 max 花費約 3.6 倍" width="1200" height="638" loading="lazy"></picture>
   </a>
   <figcaption>只改一個設定，花費就差三倍多。一位開發者的單次實驗，不代表平均。來源：<a href="https://x.com/0xRhinoX/status/2119915121698840587">[5]</a></figcaption>
 </figure>
@@ -99,7 +99,7 @@ AI by Aakash 的作者 Aakash Gupta 讓 Opus 5.5 在一個大型 Java 程式庫�
 
 <figure>
   <a href="{{ '/assets/img/technical/ai-coding-cost-three-knobs/where-money-goes.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="ai-coding-cost" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/ai-coding-cost-three-knobs/where-money-goes-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/ai-coding-cost-three-knobs/where-money-goes.svg' | relative_url }}" alt="帳單金額裡，寫入快取占 85%、讀取快取 9%、輸出只占 6%，讀的部分合計 94%；另一位開發者的長時間工作裡，98% 的 token 是模型在重讀自己的對話內容" width="1200" height="680" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/ai-coding-cost-three-knobs/where-money-goes-mobile.svg' | relative_url }}" width="640" height="806"><img src="{{ '/assets/img/technical/ai-coding-cost-three-knobs/where-money-goes.svg' | relative_url }}" alt="帳單金額裡，寫入快取占 85%、讀取快取 9%、輸出只占 6%，讀的部分合計 94%；另一位開發者的長時間工作裡，98% 的 token 是模型在重讀自己的對話內容" width="1200" height="680" loading="lazy"></picture>
   </a>
   <figcaption>寫出來的字單價最貴，但花最多錢的是讀。上下兩條口徑不同：上面算金額，下面算 token 數。來源：<a href="https://www.aibyaakash.com/p/spotifys-90-trick">[10]</a>、<a href="https://x.com/DrFreeman666/status/2119876371325620629">[11]</a></figcaption>
 </figure>
@@ -119,7 +119,7 @@ AI by Aakash 的作者 Aakash Gupta 讓 Opus 5.5 在一個大型 Java 程式庫�
 
 <figure>
   <a href="{{ '/assets/img/technical/ai-coding-cost-three-knobs/three-knobs-order.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="ai-coding-cost" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/ai-coding-cost-three-knobs/three-knobs-order-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/ai-coding-cost-three-knobs/three-knobs-order.svg' | relative_url }}" alt="調整順序：先讓模型能檢查自己的成果，再把 effort 調高一級，最後才換大一號的模型；官方測試裡，全部用 high 跑通過 95.3%、每題 0.29 美元，先用 low 跑、失敗再用 high 重跑，通過約 97%、每題約 0.17 美元" width="1200" height="704" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/ai-coding-cost-three-knobs/three-knobs-order-mobile.svg' | relative_url }}" width="640" height="1118"><img src="{{ '/assets/img/technical/ai-coding-cost-three-knobs/three-knobs-order.svg' | relative_url }}" alt="調整順序：先讓模型能檢查自己的成果，再把 effort 調高一級，最後才換大一號的模型；官方測試裡，全部用 high 跑通過 95.3%、每題 0.29 美元，先用 low 跑、失敗再用 high 重跑，通過約 97%、每題約 0.17 美元" width="1200" height="704" loading="lazy"></picture>
   </a>
   <figcaption>最便宜的一步排在最前面。下方數字是 Anthropic 在自家程式題子集的測試。來源：<a href="https://claude.dev/blog/which-claude-model-should-you-build-with/">[2]</a></figcaption>
 </figure>

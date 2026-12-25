@@ -107,7 +107,7 @@ HUMAN ONE 是同年 11 月的下一件，兩件除了作者和拍賣行相同，
 
 <figure class="ae-fig ae-fig--wide">
   <a class="portfolio-lightbox" data-gallery="human-one-five-years" data-type="image" href="{{ '/assets/img/technical/beeple-human-one-five-years/chapters-vs-venues.svg' | relative_url }}">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/beeple-human-one-five-years/chapters-vs-venues-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/beeple-human-one-five-years/chapters-vs-venues.svg' | relative_url }}" width="1200" height="1015" alt="七個章節的官方期間與館方展期對照：M+、Crystal Bridges、森美術館的館方展期都與官方章節期間不同，第二、第五章館方展期本輪未核對" loading="lazy" decoding="async"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/beeple-human-one-five-years/chapters-vs-venues-mobile.svg' | relative_url }}" width="640" height="1407"><img src="{{ '/assets/img/technical/beeple-human-one-five-years/chapters-vs-venues.svg' | relative_url }}" width="1200" height="1015" alt="七個章節的官方期間與館方展期對照：M+、Crystal Bridges、森美術館的館方展期都與官方章節期間不同，第二、第五章館方展期本輪未核對" loading="lazy" decoding="async"></picture>
   </a>
   <figcaption>圖 1：章節期間和館方展期是兩套日期。資料截點 2026-11-10，來源同上段。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
 </figure>
@@ -132,7 +132,7 @@ HUMAN ONE 就是這個結構，只是每一層都有人在管：
 
 <figure class="ae-fig ae-fig--wide">
   <a class="portfolio-lightbox" data-gallery="human-one-five-years" data-type="image" href="{{ '/assets/img/technical/beeple-human-one-five-years/pointer-chain.svg' | relative_url }}">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/beeple-human-one-five-years/pointer-chain-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/beeple-human-one-five-years/pointer-chain.svg' | relative_url }}" width="1200" height="1023" alt="從多簽錢包、合約持有紀錄、tokenURI、metadata 主機、影片主機到實體雕塑的六層路徑；持有人只控制第一層的轉移，tokenURI 由藝術家端設定，內容放在中心化主機" loading="lazy" decoding="async"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/beeple-human-one-five-years/pointer-chain-mobile.svg' | relative_url }}" width="640" height="1350"><img src="{{ '/assets/img/technical/beeple-human-one-five-years/pointer-chain.svg' | relative_url }}" width="1200" height="1023" alt="從多簽錢包、合約持有紀錄、tokenURI、metadata 主機、影片主機到實體雕塑的六層路徑；持有人只控制第一層的轉移，tokenURI 由藝術家端設定，內容放在中心化主機" loading="lazy" decoding="async"></picture>
   </a>
   <figcaption>圖 2：持有人決定 token 轉給誰，但決定不了 token 指向什麼。讀取時間 2026-11-10（台灣時間）。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
 </figure>
@@ -153,7 +153,7 @@ HUMAN ONE 就是這個結構，只是每一層都有人在管：
 
 <figure class="ae-fig ae-fig--wide">
   <a class="portfolio-lightbox" data-gallery="human-one-five-years" data-type="image" href="{{ '/assets/img/technical/beeple-human-one-five-years/onchain-timeline.svg' | relative_url }}">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/beeple-human-one-five-years/onchain-timeline-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/beeple-human-one-five-years/onchain-timeline.svg' | relative_url }}" width="1200" height="978" alt="HUMAN ONE token 時間軸：2021 年鑄造時指向 Arweave、同日改成 human-one.xyz，成交後經幾次轉手進入多簽錢包，2025 年 2 月改指向 beeple-collect.com" loading="lazy" decoding="async"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/beeple-human-one-five-years/onchain-timeline-mobile.svg' | relative_url }}" width="640" height="1417"><img src="{{ '/assets/img/technical/beeple-human-one-five-years/onchain-timeline.svg' | relative_url }}" width="1200" height="978" alt="HUMAN ONE token 時間軸：2021 年鑄造時指向 Arweave、同日改成 human-one.xyz，成交後經幾次轉手進入多簽錢包，2025 年 2 月改指向 beeple-collect.com" loading="lazy" decoding="async"></picture>
   </a>
   <figcaption>圖 3：網址換了兩次，都不經過持有人，兩條線互不相干。時間為台灣時間。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
 </figure>
@@ -176,7 +176,7 @@ HUMAN ONE 就是這個結構，只是每一層都有人在管：
 
 <figure class="ae-fig ae-fig--wide">
   <a class="portfolio-lightbox" data-gallery="human-one-five-years" data-type="image" href="{{ '/assets/img/technical/beeple-human-one-five-years/three-readers.svg' | relative_url }}">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/beeple-human-one-five-years/three-readers-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/beeple-human-one-five-years/three-readers.svg' | relative_url }}" width="1200" height="768" alt="同一顆 token 的五種讀法：今天問合約得到第七章、索引器快取仍是第二章、2021 年法律評析讀到 Crystal Night、舊網址查不到、鑄造時的 Arweave 網址讀不到" loading="lazy" decoding="async"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/beeple-human-one-five-years/three-readers-mobile.svg' | relative_url }}" width="640" height="1059"><img src="{{ '/assets/img/technical/beeple-human-one-five-years/three-readers.svg' | relative_url }}" width="1200" height="768" alt="同一顆 token 的五種讀法：今天問合約得到第七章、索引器快取仍是第二章、2021 年法律評析讀到 Crystal Night、舊網址查不到、鑄造時的 Arweave 網址讀不到" loading="lazy" decoding="async"></picture>
   </a>
   <figcaption>圖 4：作品長什麼樣子，取決於你問誰、什麼時候問。讀取時間 2026-11-10。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
 </figure>

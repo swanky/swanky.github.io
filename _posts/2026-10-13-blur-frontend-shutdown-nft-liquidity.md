@@ -71,7 +71,7 @@ Blur 要停用官方網站了。這個消息讓我想到的，不只是又一個
 
 <figure>
   <a href="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/exit-layers.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="blur-liquidity" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/exit-layers-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/exit-layers.svg' | relative_url }}" alt="11 月 12 日停止網站入口與新貸款撮合；鏈上交易協議保留，借款需處理，提取工具待提供" width="1200" height="605" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/exit-layers-mobile.svg' | relative_url }}" width="640" height="770"><img src="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/exit-layers.svg' | relative_url }}" alt="11 月 12 日停止網站入口與新貸款撮合；鏈上交易協議保留，借款需處理，提取工具待提供" width="1200" height="605" loading="lazy"></picture>
   </a>
   <figcaption>網站、撮合服務與鏈上協議是不同層。依報導整理的預定安排，截至 2026 年 10 月 13 日；不是提取工具已上線的保證。來源：<a href="https://www.theblock.co/news/ecosystems/2026-10-12-blur-nft-marketplace-shutting-down-frontend-blend-418363">[1]</a>。</figcaption>
 </figure>
@@ -104,7 +104,7 @@ Blur 自己的首頁就很直接：定位是專業交易者的市場，主打批
 
 <figure>
   <a href="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/three-prices.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="blur-liquidity" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/three-prices-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/three-prices.svg' | relative_url }}" alt="地板價是最低掛售，買方出價才表示有人願意買；收藏者對特徵與故事的估值又是另一件事" width="1200" height="605" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/three-prices-mobile.svg' | relative_url }}" width="640" height="770"><img src="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/three-prices.svg' | relative_url }}" alt="地板價是最低掛售，買方出價才表示有人願意買；收藏者對特徵與故事的估值又是另一件事" width="1200" height="605" loading="lazy"></picture>
   </a>
   <figcaption>這是概念比較，沒有填入即時行情。最低賣價、買方報價與個人收藏價值，不能互相代換。</figcaption>
 </figure>
@@ -127,7 +127,7 @@ Paradigm 在 2023 年 5 月 1 日發表的設計，採用逐筆配對借款人�
 
 <figure>
   <a href="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/blend-exit.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="blur-liquidity" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/blend-exit-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/blend-exit.svg' | relative_url }}" alt="貸方要求退出後，借款人可還款；有新貸方則接續借款，競價失敗且未還款則可能失去抵押品" width="1200" height="730" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/blend-exit-mobile.svg' | relative_url }}" width="640" height="950"><img src="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/blend-exit.svg' | relative_url }}" alt="貸方要求退出後，借款人可還款；有新貸方則接續借款，競價失敗且未還款則可能失去抵押品" width="1200" height="730" loading="lazy"></picture>
   </a>
   <figcaption>依 Blend 原始設計簡化。這是一般機制圖，不是我的四筆清算交易重建，也不是本次停止服務後的操作指南。來源：<a href="https://www.paradigm.xyz/writing/blend">[7]</a>。</figcaption>
 </figure>
@@ -168,7 +168,7 @@ Abstract 10 月 6 日更新的官方服務條款，也已加入停止營運與�
 
 <figure>
   <a href="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/retreat-deadlines.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="blur-liquidity" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/retreat-deadlines-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/retreat-deadlines.svg' | relative_url }}" alt="Blast 的 10 月 26 日是網站提取入口期限，Lisk 的 10 月 31 日與 Abstract 的 12 月 15 日是停鏈安排，Blur 則於 11 月 12 日停網站與新貸款撮合" width="1200" height="730" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/retreat-deadlines-mobile.svg' | relative_url }}" width="640" height="950"><img src="{{ '/assets/img/technical/blur-frontend-shutdown-nft-liquidity/retreat-deadlines.svg' | relative_url }}" alt="Blast 的 10 月 26 日是網站提取入口期限，Lisk 的 10 月 31 日與 Abstract 的 12 月 15 日是停鏈安排，Blur 則於 11 月 12 日停網站與新貸款撮合" width="1200" height="730" loading="lazy"></picture>
   </a>
   <figcaption>截至 2026 年 10 月 13 日的預定安排，依期限排序；不是四家公司的破產日期，也不是完整退場名單。個別服務可能有更早的操作期限，仍須核對後續公告。來源：<a href="https://www.theblock.co/news/business/2026-10-02-blast-ethereum-layer-2-shutting-down-417583">[11]</a>、<a href="https://lisk.com/blog/posts/introducing-the-new-lisk/">[13]</a>、<a href="https://www.theblock.co/news/ecosystems/2026-10-12-blur-nft-marketplace-shutting-down-frontend-blend-418363">[1]</a>、<a href="https://www.theblock.co/news/ecosystems/2026-10-06-abstract-ethereum-layer-2-shutting-down-pudgy-penguins-igloo-417855">[9]</a>。</figcaption>
 </figure>

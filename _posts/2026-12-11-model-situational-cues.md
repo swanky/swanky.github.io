@@ -126,7 +126,7 @@ extra_css: |
 <figure class="ae-fig ae-fig--wide">
   <a class="portfolio-lightbox" data-gallery="model-situational-cues" data-type="image" href="{{ '/assets/img/diagrams/model-situational-cues/muscle-vs-situation.svg' | relative_url }}">
     <picture>
-      <source media="(max-width: 767px)" srcset="{{ '/assets/img/diagrams/model-situational-cues/muscle-vs-situation-mobile.svg' | relative_url }}">
+      <source media="(max-width: 767px)" srcset="{{ '/assets/img/diagrams/model-situational-cues/muscle-vs-situation-mobile.svg' | relative_url }}" width="400" height="1014">
       <img src="{{ '/assets/img/diagrams/model-situational-cues/muscle-vs-situation.svg' | relative_url }}" width="1080" height="652" alt="肌肉指令讓對方把注意力放在檢查自己的身體，臉先緊了；情境口令給腦袋一件具體的事，肩膀掉下來、眼神收一點、手指自然彎曲是副產品" decoding="async">
     </picture>
   </a>
@@ -169,7 +169,7 @@ extra_css: |
 <figure class="ae-fig ae-fig--wide">
   <a class="portfolio-lightbox" data-gallery="model-situational-cues" data-type="image" href="{{ '/assets/img/diagrams/model-situational-cues/lens-by-group.svg' | relative_url }}">
     <picture>
-      <source media="(max-width: 767px)" srcset="{{ '/assets/img/diagrams/model-situational-cues/lens-by-group-mobile.svg' | relative_url }}">
+      <source media="(max-width: 767px)" srcset="{{ '/assets/img/diagrams/model-situational-cues/lens-by-group-mobile.svg' | relative_url }}" width="400" height="858">
       <img src="{{ '/assets/img/diagrams/model-situational-cues/lens-by-group.svg' | relative_url }}" width="1080" height="664" alt="五組口令的起手焦段（全片幅等效）：放鬆破冰 50 或 85mm 半身；眼神 85–135mm 胸上或近臉；手部 50–85mm，有桌子或道具時可用 35mm；身體線條 35–50mm 全身或四分之三身；情緒故事臉用 85–135mm、環境故事用 35–50mm" decoding="async">
     </picture>
   </a>

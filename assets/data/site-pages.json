@@ -31,6 +31,10 @@ sitemap: false
         {%- else -%}{%- assign shelf = '書與文章' -%}
       {%- endcase -%}
       {%- capture label -%}{{ label }}｜軟體工程{{ shelf }}{%- endcapture -%}
+    {%- elsif item.layout == 'honglou-comic' and item.chapter -%}
+      {%- comment -%}這十回的標題由版型組出來，front matter 沒有 title，這裡用同一個寫法{%- endcomment -%}
+      {%- assign num = item.chapter | prepend: '00' | slice: -3, 3 | prepend: 'c' -%}
+      {%- capture label -%}紅樓夢漫畫・{{ site.data.honglou_full[num].label }}｜{{ site.data.honglou_full[num].title }}{%- endcapture -%}
     {%- elsif item.layout == 'si-lesson' -%}
       {%- capture label -%}{{ label }}｜超級智慧時代的軟體工程{%- endcapture -%}
     {%- elsif item.sitemap == false -%}
@@ -51,6 +55,8 @@ sitemap: false
     {%- endif -%}
     ,[{{ item.url | relative_url | jsonify }},{{ label | jsonify }}
       {%- if item.wiki_id == 'token' -%},["代幣","Token","Web3 Token","Web3 代幣","通證"]
+      {%- elsif item.collection == 'jinpingmei_characters' -%}
+        {%- assign others = item.aliases | split: '、' -%}{%- if others.size > 0 -%},{{ others | jsonify }}{%- endif -%}
       {%- elsif item.aliases -%},{{ item.aliases | jsonify }}{% endif -%}]
   {%- endfor -%}
   {%- comment -%}讀者常從曲名或演奏者找錄音。只列公開條目，私人收藏留在裝置上。{%- endcomment -%}

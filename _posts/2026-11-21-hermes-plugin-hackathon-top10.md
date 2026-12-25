@@ -109,7 +109,7 @@ Nous Research 這次辦的 Hermes Agent 插件黑客松，前 10 名大多在處
 
 <figure>
   <a href="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p01-foreman.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="hermes-hackathon" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p01-foreman-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p01-foreman.svg' | relative_url }}" alt="流程圖：Foreman 在 commit、push、開 PR 前讀真正會被提交的程式差異，沒問題放行、動手腳就擋下；AI 自己合併一律擋下，只有人輸入 /foreman merge 才合併" width="840" height="722" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p01-foreman-mobile.svg' | relative_url }}" width="420" height="1279"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p01-foreman.svg' | relative_url }}" alt="流程圖：Foreman 在 commit、push、開 PR 前讀真正會被提交的程式差異，沒問題放行、動手腳就擋下；AI 自己合併一律擋下，只有人輸入 /foreman merge 才合併" width="840" height="722" loading="lazy"></picture>
   </a>
   <figcaption>自製圖解，依 Foreman README 與 gate.py；盲點為作者自列。<a href="https://github.com/PedValme/foreman/blob/f8d23a26f5dab94408f764bd347fe36f8e41c42a/plugin/README.md">[3]</a><a href="https://github.com/PedValme/foreman/blob/f8d23a26f5dab94408f764bd347fe36f8e41c42a/plugin/foreman/gate.py#L1116-L1119">[4]</a></figcaption>
 </figure>
@@ -120,7 +120,7 @@ Nous Research 這次辦的 Hermes Agent 插件黑客松，前 10 名大多在處
 
 <figure>
   <a href="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p03-plan-mode.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="hermes-hackathon" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p03-plan-mode-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p03-plan-mode.svg' | relative_url }}" alt="階段圖：Plan Mode 規劃期只放行唯讀工具，AI 只能送出計畫、不能核准，人核准綁住這一版後才進入可以改檔的執行期，而核准後擋 commit 只是盡力而為" width="840" height="662" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p03-plan-mode-mobile.svg' | relative_url }}" width="420" height="1062"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p03-plan-mode.svg' | relative_url }}" alt="階段圖：Plan Mode 規劃期只放行唯讀工具，AI 只能送出計畫、不能核准，人核准綁住這一版後才進入可以改檔的執行期，而核准後擋 commit 只是盡力而為" width="840" height="662" loading="lazy"></picture>
   </a>
   <figcaption>自製圖解，依 Plan Mode README 與 plugin.py。<a href="https://github.com/100yenadmin/hermes-plan-mode/blob/4619a8dca04451bf628f849897bddf0b90669eb2/README.md">[5]</a><a href="https://github.com/100yenadmin/hermes-plan-mode/blob/4619a8dca04451bf628f849897bddf0b90669eb2/plan_mode/plugin.py#L83">[31]</a></figcaption>
 </figure>
@@ -131,7 +131,7 @@ Nous Research 這次辦的 Hermes Agent 插件黑客松，前 10 名大多在處
 
 <figure>
   <a href="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p04-seedguard.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="hermes-hackathon" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p04-seedguard-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p04-seedguard.svg' | relative_url }}" alt="分區圖：Seedguard 在祕密送往模型供應商前換成代號，模型只看得到代號；工具要用真值時須人限時放行，否則在 pre_tool_call 擋下" width="840" height="686" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p04-seedguard-mobile.svg' | relative_url }}" width="420" height="983"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p04-seedguard.svg' | relative_url }}" alt="分區圖：Seedguard 在祕密送往模型供應商前換成代號，模型只看得到代號；工具要用真值時須人限時放行，否則在 pre_tool_call 擋下" width="840" height="686" loading="lazy"></picture>
   </a>
   <figcaption>自製圖解，依 Seedguard README 與 hooks.py。<a href="https://github.com/Investorquab/Seedguard/blob/889dcb03308571a7a39af050bfacf7518d2d6fce/hooks.py#L195-L210">[9]</a><a href="https://github.com/Investorquab/Seedguard/blob/889dcb03308571a7a39af050bfacf7518d2d6fce/README.md#L213-L214">[35]</a></figcaption>
 </figure>
@@ -142,7 +142,7 @@ Nous Research 這次辦的 Hermes Agent 插件黑客松，前 10 名大多在處
 
 <figure>
   <a href="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p06-mandate.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="hermes-hackathon" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p06-mandate-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p06-mandate.svg' | relative_url }}" alt="流程圖：Mandate 先觀察排程工作、整理成規則書、人核准後開始把關，每次呼叫比對規則書，範圍外、看不懂、規則書被改都擋下，排程時從不送人核准" width="840" height="636" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p06-mandate-mobile.svg' | relative_url }}" width="420" height="1195"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p06-mandate.svg' | relative_url }}" alt="流程圖：Mandate 先觀察排程工作、整理成規則書、人核准後開始把關，每次呼叫比對規則書，範圍外、看不懂、規則書被改都擋下，排程時從不送人核准" width="840" height="636" loading="lazy"></picture>
   </a>
   <figcaption>自製圖解，依 Mandate README。<a href="https://github.com/JoeProAI/mandate/blob/4313f6196b6b8f0ccf35fd3bf499182d7814a7bf/README.md">[8]</a></figcaption>
 </figure>
@@ -153,7 +153,7 @@ Nous Research 這次辦的 Hermes Agent 插件黑客松，前 10 名大多在處
 
 <figure>
   <a href="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p07-safe-swap.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="hermes-hackathon" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p07-safe-swap-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p07-safe-swap.svg' | relative_url }}" alt="對照圖：safe-swap 把 git push --force 換成 lease 版本、rm -r 換成搬進隔離區，git reset 等先拍快照再照跑，看不懂的照原樣跑並標明 NOT swapped，每一種都不擋" width="840" height="678" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p07-safe-swap-mobile.svg' | relative_url }}" width="420" height="1094"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p07-safe-swap.svg' | relative_url }}" alt="對照圖：safe-swap 把 git push --force 換成 lease 版本、rm -r 換成搬進隔離區，git reset 等先拍快照再照跑，看不懂的照原樣跑並標明 NOT swapped，每一種都不擋" width="840" height="678" loading="lazy"></picture>
   </a>
   <figcaption>自製圖解，依 safe-swap README、shellscan.py、runtime.py。<a href="https://github.com/itsolaph/hermes-safe-swap/blob/6e66f5fe6651e25951fcd3592a7ac2e75787e7f6/README.md">[13]</a><a href="https://github.com/itsolaph/hermes-safe-swap/blob/6e66f5fe6651e25951fcd3592a7ac2e75787e7f6/shellscan.py#L1-L7">[14]</a><a href="https://github.com/itsolaph/hermes-safe-swap/blob/6e66f5fe6651e25951fcd3592a7ac2e75787e7f6/runtime.py#L150-L176">[30]</a></figcaption>
 </figure>
@@ -164,7 +164,7 @@ Nous Research 這次辦的 Hermes Agent 插件黑客松，前 10 名大多在處
 
 <figure>
   <a href="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p08-promise-keeper.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="hermes-hackathon" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p08-promise-keeper-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p08-promise-keeper.svg' | relative_url }}" alt="流程圖：白話的「不要碰 prod」經固定規則轉成提案，人確認後才啟用；之後每次工具呼叫，只讀放行、寫進禁區或看不懂就擋、「先問我」交給人，另有一條保護自己的內建規則" width="840" height="688" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p08-promise-keeper-mobile.svg' | relative_url }}" width="420" height="1149"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p08-promise-keeper.svg' | relative_url }}" alt="流程圖：白話的「不要碰 prod」經固定規則轉成提案，人確認後才啟用；之後每次工具呼叫，只讀放行、寫進禁區或看不懂就擋、「先問我」交給人，另有一條保護自己的內建規則" width="840" height="688" loading="lazy"></picture>
   </a>
   <figcaption>自製圖解，依 Promise Keeper README、rules.py、detect.py。<a href="https://github.com/MokiMeow/promise-keeper/blob/ab91fee21f607d5515a8e007cf615fc285718dd0/README.md">[15]</a><a href="https://github.com/MokiMeow/promise-keeper/blob/ab91fee21f607d5515a8e007cf615fc285718dd0/__init__.py#L202-L221">[16]</a><a href="https://github.com/MokiMeow/promise-keeper/blob/ab91fee21f607d5515a8e007cf615fc285718dd0/promise_keeper/rules.py#L1">[32]</a><a href="https://github.com/MokiMeow/promise-keeper/blob/ab91fee21f607d5515a8e007cf615fc285718dd0/promise_keeper/detect.py#L1-L6">[33]</a></figcaption>
 </figure>
@@ -175,7 +175,7 @@ Nous Research 這次辦的 Hermes Agent 插件黑客松，前 10 名大多在處
 
 <figure>
   <a href="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p09-canvas.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="hermes-hackathon" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p09-canvas-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p09-canvas.svg' | relative_url }}" alt="示意圖：Hermes Canvas 的計畫盒子依真實寫檔與檢查指令的退出碼亮燈，檢查要一字不差才算，人刪掉的盒子不准再寫，收工前 pre_verify 最多催 3 次" width="840" height="646" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p09-canvas-mobile.svg' | relative_url }}" width="420" height="993"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p09-canvas.svg' | relative_url }}" alt="示意圖：Hermes Canvas 的計畫盒子依真實寫檔與檢查指令的退出碼亮燈，檢查要一字不差才算，人刪掉的盒子不准再寫，收工前 pre_verify 最多催 3 次" width="840" height="646" loading="lazy"></picture>
   </a>
   <figcaption>自製圖解，依 Hermes Canvas binding.py 與 Hermes 預設設定。<a href="https://github.com/0xbyt4/hermes-canvas/blob/d6eeff0d6f7ec653262537bdd7bb001cc6d3c7f8/canvas/binding.py#L369-L378">[17]</a><a href="https://github.com/NousResearch/hermes-agent/blob/8af19a9f30982abfaec61f9e62d660f4ab7d42f3/hermes_cli/config_defaults.py#L203-L204">[22]</a></figcaption>
 </figure>
@@ -186,7 +186,7 @@ Nous Research 這次辦的 Hermes Agent 插件黑客松，前 10 名大多在處
 
 <figure>
   <a href="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p05-ariadne.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="hermes-hackathon" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p05-ariadne-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p05-ariadne.svg' | relative_url }}" alt="流程圖：Ariadne 平常錄下真實對話，升級前在離線環境重播，模型回應與工具結果都用錄下的內容，只比對新版 Hermes 送出的請求有沒有變" width="840" height="634" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p05-ariadne-mobile.svg' | relative_url }}" width="420" height="1077"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p05-ariadne.svg' | relative_url }}" alt="流程圖：Ariadne 平常錄下真實對話，升級前在離線環境重播，模型回應與工具結果都用錄下的內容，只比對新版 Hermes 送出的請求有沒有變" width="840" height="634" loading="lazy"></picture>
   </a>
   <figcaption>自製圖解，依 Ariadne README；盲點第二行是本文推論。<a href="https://github.com/miracle352/hermes-ariadne/blob/128c95967a0761ad24d3d224441d1502c43bbb69/README.md">[21]</a></figcaption>
 </figure>
@@ -199,7 +199,7 @@ Nous Research 這次辦的 Hermes Agent 插件黑客松，前 10 名大多在處
 
 <figure>
   <a href="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p02-housemate.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="hermes-hackathon" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p02-housemate-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p02-housemate.svg' | relative_url }}" alt="資料流圖：房間裝置把聲音送到主機 hub、再交給 Hermes 回答；遇到危險指令，喇叭唸描述、螢幕顯示完整指令，人口頭說 approve 才算，含糊或沒回答就等 Hermes 逾時拒絕" width="840" height="702" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p02-housemate-mobile.svg' | relative_url }}" width="420" height="1333"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p02-housemate.svg' | relative_url }}" alt="資料流圖：房間裝置把聲音送到主機 hub、再交給 Hermes 回答；遇到危險指令，喇叭唸描述、螢幕顯示完整指令，人口頭說 approve 才算，含糊或沒回答就等 Hermes 逾時拒絕" width="840" height="702" loading="lazy"></picture>
   </a>
   <figcaption>自製圖解，依 Housemate 的 CLAIMS.md、answers.py 與 Hermes 安全文件。<a href="https://github.com/RaYYeR220/housemate/blob/09c1a1d0a88bfa8762cee6b3ccf94271b0f172c5/CLAIMS.md">[19]</a><a href="https://github.com/RaYYeR220/housemate/blob/09c1a1d0a88bfa8762cee6b3ccf94271b0f172c5/core/answers.py#L1-L15">[20]</a><a href="https://github.com/NousResearch/hermes-agent/blob/8af19a9f30982abfaec61f9e62d660f4ab7d42f3/website/docs/user-guide/security.md">[24]</a></figcaption>
 </figure>
@@ -210,7 +210,7 @@ Nous Research 這次辦的 Hermes Agent 插件黑客松，前 10 名大多在處
 
 <figure>
   <a href="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p10-gadget.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="hermes-hackathon" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p10-gadget-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p10-gadget.svg' | relative_url }}" alt="架構圖：小裝置經一條 WebSocket 連到主機上的 hub 與 Hermes；核准時按 TALK 只核准這一次、按 CANCEL 拒絕，指令顯示不全就只能拒絕或回主機核准" width="840" height="762" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p10-gadget-mobile.svg' | relative_url }}" width="420" height="1143"><img src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/p10-gadget.svg' | relative_url }}" alt="架構圖：小裝置經一條 WebSocket 連到主機上的 hub 與 Hermes；核准時按 TALK 只核准這一次、按 CANCEL 拒絕，指令顯示不全就只能拒絕或回主機核准" width="840" height="762" loading="lazy"></picture>
   </a>
   <figcaption>自製圖解，依 Hermes Gadget SDK 整合文件；裝置畫面為示意。<a href="https://github.com/Adolanium/hermes-gadget-sdk/blob/35dbae77f21c54519dde7fcd90ef5a92192c6f60/docs/hermes-integration.md">[23]</a></figcaption>
 </figure>
@@ -230,7 +230,7 @@ Hermes 有一組 hook，也就是讓插件在特定時刻插進來執行的掛�
 
 <figure>
   <a href="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/gate.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="hermes-hackathon" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/gate-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/gate.svg' | relative_url }}" alt="流程圖：模型決定呼叫工具後，先經過 pre_tool_call 關口，插件可以放行、改寫、擋下或交給人核准，之後工具才執行。下方列出關口看不到的四條路：Codex 原生執行、TUI 側邊 agent、輔助模型呼叫、腳本內部行為" width="840" height="464"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/gate-mobile.svg' | relative_url }}" width="420" height="836"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/gate.svg' | relative_url }}" alt="流程圖：模型決定呼叫工具後，先經過 pre_tool_call 關口，插件可以放行、改寫、擋下或交給人核准，之後工具才執行。下方列出關口看不到的四條路：Codex 原生執行、TUI 側邊 agent、輔助模型呼叫、腳本內部行為" width="840" height="464"></picture>
   </a>
   <figcaption>自製圖解。關口行為依 Hermes 官方 hook 文件<a href="https://github.com/NousResearch/hermes-agent/blob/8af19a9f30982abfaec61f9e62d660f4ab7d42f3/website/docs/user-guide/features/hooks.md#L556">[12]</a>；看不到的路依各作者 README 自述。</figcaption>
 </figure>
@@ -320,7 +320,7 @@ issue 裡請我至少比五件事：關口還是提示、人為核准、最小�
 
 <figure>
   <a href="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/deny-or-allow.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="hermes-hackathon" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/deny-or-allow-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/deny-or-allow.svg' | relative_url }}" alt="三欄對照：預設擋下的有 Plan Mode、Seedguard、Mandate、Promise Keeper；交給人的有 Foreman；預設放行的有 safe-swap 與 Hermes Canvas。下方註明平台本身也不一致：Hermes 的 pre_tool_call 出錯會擋，middleware 出錯會放行，Codex hook 回傳不支援的欄位時照樣執行" width="840" height="502"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/deny-or-allow-mobile.svg' | relative_url }}" width="420" height="854"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/deny-or-allow.svg' | relative_url }}" alt="三欄對照：預設擋下的有 Plan Mode、Seedguard、Mandate、Promise Keeper；交給人的有 Foreman；預設放行的有 safe-swap 與 Hermes Canvas。下方註明平台本身也不一致：Hermes 的 pre_tool_call 出錯會擋，middleware 出錯會放行，Codex hook 回傳不支援的欄位時照樣執行" width="840" height="502"></picture>
   </a>
   <figcaption>自製圖解。依各專案程式與 README、Hermes 與 Codex 官方文件整理。</figcaption>
 </figure>
@@ -468,7 +468,7 @@ Foreman 拿第一名，但 README 沒有任何效果數字，只有一個案例�
 
 <figure>
   <a href="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/check-order.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="hermes-hackathon" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/check-order-mobile.svg' | relative_url }}"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/check-order.svg' | relative_url }}" alt="流程圖：模型送出 rm -r build 後依序經過四步。第一步守門插件檢查，看到原始指令；第二步套用另一個插件的改寫；第三步 Hermes 內建核准規則，看到改寫後的指令；第四步工具執行。缺口 A：守門插件沒看到最後版本，Plan Mode 與 Promise Keeper 的 README 都列了這一點。缺口 B：內建規則沒看到原始指令，safe-swap 把 rm -r 改成搬移後，不再命中遞迴刪除要核准的規則" width="840" height="384"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/check-order-mobile.svg' | relative_url }}" width="420" height="800"><img loading="lazy" decoding="async" src="{{ '/assets/img/technical/hermes-plugin-hackathon-top10/check-order.svg' | relative_url }}" alt="流程圖：模型送出 rm -r build 後依序經過四步。第一步守門插件檢查，看到原始指令；第二步套用另一個插件的改寫；第三步 Hermes 內建核准規則，看到改寫後的指令；第四步工具執行。缺口 A：守門插件沒看到最後版本，Plan Mode 與 Promise Keeper 的 README 都列了這一點。缺口 B：內建規則沒看到原始指令，safe-swap 把 rm -r 改成搬移後，不再命中遞迴刪除要核准的規則" width="840" height="384"></picture>
   </a>
   <figcaption>自製圖解。四步的先後順序，是我把 Plan Mode<a href="https://github.com/100yenadmin/hermes-plan-mode/blob/4619a8dca04451bf628f849897bddf0b90669eb2/README.md#L762">[5]</a>、Promise Keeper<a href="https://github.com/MokiMeow/promise-keeper/blob/ab91fee21f607d5515a8e007cf615fc285718dd0/README.md#L39">[15]</a>、safe-swap<a href="https://github.com/itsolaph/hermes-safe-swap/blob/6e66f5fe6651e25951fcd3592a7ac2e75787e7f6/README.md">[13]</a> 三位作者的自述拼起來的，我沒有重跑。</figcaption>
 </figure>

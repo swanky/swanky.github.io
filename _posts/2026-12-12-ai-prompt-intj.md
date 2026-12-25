@@ -162,7 +162,7 @@ ChatGPT 把整段話拆成十項。**第三列剛好是我最想知道的，偏�
 ChatGPT 沒拿出能分出勝負的實測。不過，它把「最棒、最牛逼、最屌炸天」拆開來解釋，倒讓我想到，這三個詞可能各自代表一種期待。
 
 <figure class="ip-fig">
-  <picture><source media="(max-width: 640px)" srcset="{{ '/assets/img/diagrams/ai-prompt-intj-venn-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/diagrams/ai-prompt-intj-venn.svg' | relative_url }}" width="760" height="508" alt="最棒看整體品質，最牛逼看能力與競爭力，最屌炸天看創意與震撼感。三者都想要超越預期的作品。"></picture>
+  <picture><source media="(max-width: 640px)" srcset="{{ '/assets/img/diagrams/ai-prompt-intj-venn-mobile.svg' | relative_url }}" width="400" height="408"><img src="{{ '/assets/img/diagrams/ai-prompt-intj-venn.svg' | relative_url }}" width="760" height="508" alt="最棒看整體品質，最牛逼看能力與競爭力，最屌炸天看創意與震撼感。三者都想要超越預期的作品。"></picture>
   <figcaption>想把每個細節都做好，和想讓人第一眼就驚豔，可能會選不同的詞。三個圓交會的地方，是三種說法都想要的「超越預期」。</figcaption>
 </figure>
 
@@ -353,7 +353,7 @@ Dan 這一問正好問中我想知道的事。說「加了這個詞，效果很�
 假設你請 AI 做網站，下面三種做法，你最放心讓它在哪一步停下來？
 
 <figure class="ip-fig">
-  <a class="portfolio-lightbox" data-gallery="ai-prompt-intj" data-type="image" href="{{ '/assets/img/technical/ai-prompt-intj/three-paths.svg' | relative_url }}"><picture><source media="(max-width: 640px)" srcset="{{ '/assets/img/technical/ai-prompt-intj/three-paths-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/ai-prompt-intj/three-paths.svg' | relative_url }}" width="720" height="748" alt="第一條路做完就交付。第二條路多了美化和優化，卻不知道何時該停。第三條路先研究、實作，再測試，沒通過就回去改，通過才交付。"></picture></a>
+  <a class="portfolio-lightbox" data-gallery="ai-prompt-intj" data-type="image" href="{{ '/assets/img/technical/ai-prompt-intj/three-paths.svg' | relative_url }}"><picture><source media="(max-width: 640px)" srcset="{{ '/assets/img/technical/ai-prompt-intj/three-paths-mobile.svg' | relative_url }}" width="360" height="786"><img src="{{ '/assets/img/technical/ai-prompt-intj/three-paths.svg' | relative_url }}" width="720" height="748" alt="第一條路做完就交付。第二條路多了美化和優化，卻不知道何時該停。第三條路先研究、實作，再測試，沒通過就回去改，通過才交付。"></picture></a>
   <figcaption>看兩條虛線往哪裡走。第二條路還可以繼續改，第三條路則有明確的理由要回去改。這是工作方式的示意圖，點圖可放大。</figcaption>
 </figure>
 
@@ -478,7 +478,7 @@ lauren 的貼文比 xQc 那則晚三個多小時，舉的例子全是做遊戲�
 </tbody></table>
 
 <figure class="ip-fig">
-  <picture><source media="(max-width: 640px)" srcset="{{ '/assets/img/diagrams/ai-prompt-intj-rage-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/diagrams/ai-prompt-intj-rage.svg' | relative_url }}" width="1200" height="558" alt="強烈語氣只有期待。把期待寫成行動，變成工程化指令。再把完成寫成證據，才是實證交付。"></picture>
+  <picture><source media="(max-width: 640px)" srcset="{{ '/assets/img/diagrams/ai-prompt-intj-rage-mobile.svg' | relative_url }}" width="400" height="980"><img src="{{ '/assets/img/diagrams/ai-prompt-intj-rage.svg' | relative_url }}" width="1200" height="558" alt="強烈語氣只有期待。把期待寫成行動，變成工程化指令。再把完成寫成證據，才是實證交付。"></picture>
   <figcaption>從左到右，多的是 AI 能照著做的事，還有你能拿來核對的東西。</figcaption>
 </figure>
 

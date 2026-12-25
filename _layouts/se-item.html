@@ -33,7 +33,7 @@ layout: default
   "author": {"@type": "Person", "name": "史旺基", "url": "{{ '/' | absolute_url }}"}
 }
 </script>
-<link rel="stylesheet" href="{{ '/assets/css/se-library.css' | relative_url }}?v=20261225-1">
+<link rel="stylesheet" href="{{ '/assets/css/se-library.css' | relative_url }}?v=20261225-2">
 {% if k == "play" %}<link rel="stylesheet" href="{{ '/assets/css/se-play.css' | relative_url }}?v=20261223-1">{% endif %}
 <main id="main" class="education-page sel sel--{{ k }}">
 <article>
@@ -141,17 +141,17 @@ layout: default
       <details class="sel-pro" id="math">
         <summary><span>往深一層</span><b>{{ page.dig | escape }}</b></summary>
         <div class="sel-pro__in">
-          <h3>先用白話說一次</h3>{% for p in page.say %}<p>{{ p | escape }}</p>{% endfor %}
-          <h3>換成精確的說法</h3>{% for p in page.core %}<p class="sel-core">{{ p | escape }}</p>{% endfor %}
+          <h3>先用白話說一次</h3>{% for p in page.say %}{% include se-lib/p.html t=p %}{% endfor %}
+          <h3>換成精確的說法</h3>{% for p in page.core %}{% include se-lib/p.html t=p c="sel-core" %}{% endfor %}
           <h3>一步一步證明</h3><ol>{% for p in page.proof %}<li>{{ p | escape }}</li>{% endfor %}</ol>
-          <h3>再深一點</h3>{% for p in page.more %}<p>{{ p | escape }}</p>{% endfor %}
+          <h3>再深一點</h3>{% for p in page.more %}{% include se-lib/p.html t=p %}{% endfor %}
           <h3>研究的人還在想什麼</h3><ul class="sel-open">{% for o in page.open %}<li>{% if o.s %}<b>{{ o.s | escape }}</b>{% endif %}<span>{{ o.d | escape }}</span></li>{% endfor %}</ul>
         </div>
       </details>
       {% elsif page.pro %}
       <details class="sel-pro">
         <summary><span>往深一層</span><b>給想看公式、論文和反例的人</b></summary>
-        <div class="sel-pro__in">{% for p in page.pro %}<p>{{ p | escape }}</p>{% endfor %}</div>
+        <div class="sel-pro__in">{% for p in page.pro %}{% include se-lib/p.html t=p %}{% endfor %}</div>
       </details>
       {% endif %}
     </div>

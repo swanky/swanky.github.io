@@ -193,3 +193,11 @@ test('文章仍由 jekyll-sitemap 收錄並輸出 BlogPosting schema', () => {
   assert.match(read('_includes/post-jsonld.html'), /"@type": "BlogPosting"/);
   assert.match(read('_layouts/article.html'), /include post-jsonld\.html/);
 });
+
+test('文章裡手機版的圖都寫了寬高，而且和圖檔的比例一樣', () => {
+  // 沒寫的話，手機會先照桌機版的比例留位置，圖載入後整頁往下跳，帶 # 的連結就停錯地方
+  for (const file of postFiles.filter((f) => f.endsWith('.md'))) for (const [tag] of read(`_posts/${file}`).matchAll(/<source\b[^>]*-mobile\.svg[^>]*>/g)) {
+    const [w, h] = ['width', 'height'].map((k) => Number(tag.match(new RegExp(`\\b${k}="(\\d+)"`))?.[1])), path = tag.match(/'\/(assets\/[^']+-mobile\.svg)'/)[1]; assert.ok(w && h, `${file} 的 ${path} 沒寫 width、height`);
+    const [, vw, vh] = read(path).match(/<svg\b[^>]*viewBox="[\d.-]+[ ,]+[\d.-]+[ ,]+([\d.]+)[ ,]+([\d.]+)"/); assert.ok(Math.abs(w / h - vw / vh) < 0.01, `${file} 的 ${path} 寫 ${w}×${h}，實際是 ${vw}×${vh}`);
+  }
+});

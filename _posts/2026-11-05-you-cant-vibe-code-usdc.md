@@ -77,7 +77,7 @@ a16z 認為這個概念過去沒有紅起來，是因為實驗太貴。要懂合
 
 <figure>
   <a href="{{ '/assets/img/technical/you-cant-vibe-code-usdc/code-vs-state.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="vibe-code-usdc" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/you-cant-vibe-code-usdc/code-vs-state-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/you-cant-vibe-code-usdc/code-vs-state.svg' | relative_url }}" alt="錢包畫面、後端程式、合約原始碼，甚至一枚叫 USDC 的代幣，AI 都能重做；餘額、交易紀錄、準備金與願意收它的服務，AI 做不出來" width="1200" height="640" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/you-cant-vibe-code-usdc/code-vs-state-mobile.svg' | relative_url }}" width="640" height="1120"><img src="{{ '/assets/img/technical/you-cant-vibe-code-usdc/code-vs-state.svg' | relative_url }}" alt="錢包畫面、後端程式、合約原始碼，甚至一枚叫 USDC 的代幣，AI 都能重做；餘額、交易紀錄、準備金與願意收它的服務，AI 做不出來" width="1200" height="640" loading="lazy"></picture>
   </a>
   <figcaption>左欄是 AI 越做越便宜的東西，右欄要靠時間與責任累積。依 a16z 原文論點整理，右欄的「準備金、銀行與兌付承諾」是我加上的。來源：<a href="https://a16zfrontier.substack.com/p/when-software-stops-being-the-moat">[1]</a>。</figcaption>
 </figure>
@@ -104,7 +104,7 @@ a16z 認為這個概念過去沒有紅起來，是因為實驗太貴。要懂合
 
 <figure>
   <a href="{{ '/assets/img/technical/you-cant-vibe-code-usdc/usdc-stack.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="vibe-code-usdc" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/you-cant-vibe-code-usdc/usdc-stack-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/you-cant-vibe-code-usdc/usdc-stack.svg' | relative_url }}" alt="USDC 六層中，只有合約程式能被 AI 重做；鏈上餘額、準備金、銀行通道、法規與接受度都不能，其中準備金、銀行與法規在鏈下" width="1200" height="720" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/you-cant-vibe-code-usdc/usdc-stack-mobile.svg' | relative_url }}" width="640" height="1150"><img src="{{ '/assets/img/technical/you-cant-vibe-code-usdc/usdc-stack.svg' | relative_url }}" alt="USDC 六層中，只有合約程式能被 AI 重做；鏈上餘額、準備金、銀行通道、法規與接受度都不能，其中準備金、銀行與法規在鏈下" width="1200" height="720" loading="lazy"></picture>
   </a>
   <figcaption>只有合約程式這層 AI 能重做，而且重做出來的東西不是 USDC。準備金、銀行與法規三層都在鏈下。來源：<a href="https://www.circle.com/transparency">[5]</a>、<a href="https://web.archive.org/web/20230313023657/https://www.circle.com/blog/an-update-on-usdc-and-silicon-valley-bank">[6]</a>、<a href="https://www.whitehouse.gov/fact-sheets/2025/07/fact-sheet-president-donald-j-trump-signs-genius-act-into-law">[8]</a>。</figcaption>
 </figure>
@@ -147,7 +147,7 @@ POAP 是更完整的例子。這個鏈上出席證明服務，今年 3 月進入
 
 <figure>
   <a href="{{ '/assets/img/technical/you-cant-vibe-code-usdc/shutdown-test.svg' | relative_url }}" class="portfolio-lightbox" data-gallery="vibe-code-usdc" data-type="image">
-    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/you-cant-vibe-code-usdc/shutdown-test-mobile.svg' | relative_url }}"><img src="{{ '/assets/img/technical/you-cant-vibe-code-usdc/shutdown-test.svg' | relative_url }}" alt="公司收攤後，網站入口關閉、資料要有人備份、鏈上紀錄還在，但整合與社群不會自動跟到新平台" width="1200" height="660" loading="lazy"></picture>
+    <picture><source media="(max-width: 600px)" srcset="{{ '/assets/img/technical/you-cant-vibe-code-usdc/shutdown-test-mobile.svg' | relative_url }}" width="640" height="1010"><img src="{{ '/assets/img/technical/you-cant-vibe-code-usdc/shutdown-test.svg' | relative_url }}" alt="公司收攤後，網站入口關閉、資料要有人備份、鏈上紀錄還在，但整合與社群不會自動跟到新平台" width="1200" height="660" loading="lazy"></picture>
   </a>
   <figcaption>收攤後的四層。網站入口 AI 最容易重做；整合與社群只能重新累積。依 <a href="{{ '/technical/blur-frontend-shutdown-nft-liquidity/' | relative_url }}">Blur 關站整理</a>與 <a href="https://www.blocktrend.today/p/795">[9]</a> 整理。</figcaption>
 </figure>
