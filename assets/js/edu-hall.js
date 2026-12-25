@@ -101,7 +101,7 @@
   $$('[data-rv]', main).forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('rv'); io.observe(el); } });
   /* ---- 數字 ---- */
   $$('[data-up]', main).forEach((el) => {
-    const to = parseInt(el.textContent, 10); if (!(to > 9)) return; el.style.minWidth = `${el.offsetWidth}px`;
+    const to = parseInt(el.textContent, 10); if (!(to > 9)) return; el.style.minWidth = `${String(to).length}ch`;   // 用 ch：字型比這支程式晚到，先量好的 px 會太窄
     const o = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; o.disconnect(); const t0 = performance.now(), run = (t) => { const k = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }); o.observe(el);
   });
   $$('.bb', main).forEach((el) => new IntersectionObserver(([e]) => el.classList.toggle('is-off', !e.isIntersecting)).observe(el));

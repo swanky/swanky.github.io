@@ -13,12 +13,12 @@ zone_end: false
 {%- assign c = site.data.courses.web3_enterprise -%}
 {%- capture inquiry_href -%}{{ '/contact/' | relative_url }}?service=web3_training&amp;from=web3_enterprise_page{%- endcapture -%}
 <main id="main" class="education-page hall" data-hall="web3-team" style="--z:#1fe0a4;--zi:#0b7a58;--night:{{ site.data.edu_art.web3.night }}">
-{%- capture facts -%}<li><span>誰來上</span><b>主管、金融法務、產品技術</b></li><li><span>上多久</span><b>2–3 小時到 39 小時</b></li><li><span>誰來教</span><b>史旺基，8 年大學授課</b></li><li><span>多久回信</span><b>2 個工作天內</b></li>{%- endcapture -%}
+{%- capture facts -%}<li><span>誰來上</span><b>{% include education/kt.html t="主管、金融法務、｜產品技術" %}</b></li><li><span>上多久</span><b>{% include education/kt.html t="2–3 小時｜到 39 小時" %}</b></li><li><span>誰來教</span><b>{% include education/kt.html t="史旺基，｜8 年大學授課" %}</b></li><li><span>多久回信</span><b>2 個工作天內</b></li>{%- endcapture -%}
 {% include education/hall-hero.html art="web3" zone=c.name title="公司要不要｜碰 Web3？" lead=c.tagline a_href=inquiry_href a_label="說說你的團隊" a_attr='data-ez-ga="contact_cta_click" data-ez-pos="hero" data-ez-service="web3_training"' b_href="#paths" b_label="看三條路徑" facts=facts cls="hh--ask" %}
 
 <section class="h-sec" id="paths"><div class="h-in">
   <header class="h-hd"><i class="nd" data-ln aria-hidden="true"><i class="bi bi-signpost-2"></i></i><h2>{% include education/kt.html t="三條路徑，｜先看你們是誰" %}</h2><p>主管、法務與工程團隊需要的深度不一樣。每條路徑都寫了要處理的問題、上完會什麼、建議上哪幾個模組，不用 13 個全上。</p></header>
-  <ol class="ls ls--p">{% for p in c.paths %}<li id="path-{{ p.id | downcase }}"><i class="nd" data-ln aria-hidden="true">{{ p.id }}</i><div><small>{{ p.duration }}</small><h3>{{ p.name }}</h3><span>{{ p.audience }}</span></div><p><small>處理</small>{{ p.problem }}</p><p><small>帶走</small>{{ p.outcome }}</p><span class="ls__p">建議模組：{% assign p_ms = p.modules | split: '・' %}{% for x in p_ms %}{% assign m = c.modules | where: 'id', x | first %}{{ m.name }}{% unless forloop.last %}、{% endunless %}{% endfor %}</span></li>{% endfor %}</ol>
+  <ol class="ls ls--p">{% for p in c.paths %}<li id="path-{{ p.id | downcase }}"><i class="nd" data-ln aria-hidden="true">{{ p.id }}</i><div><small>{{ p.duration }}</small><h3>{{ p.name }}</h3><span>{{ p.audience }}</span></div><p><small>處理</small>{{ p.problem }}</p><p><small>帶走</small>{{ p.outcome }}</p><span class="ls__p">建議模組：{% assign p_ms = p.modules | split: '・' %}{% for x in p_ms %}{% assign m = c.modules | where: 'id', x | first %}<span class="kt">{{ m.name }}{% unless forloop.last %}、{% endunless %}</span>{% endfor %}</span></li>{% endfor %}</ol>
 </div></section>
 
 <section class="h-sec h-sec--night"><div class="h-in">
@@ -35,9 +35,9 @@ zone_end: false
 <section class="h-sec h-sec--cream" id="evidence"><div class="h-in">
   <article class="who">{% include education/who-photo.html %}
     <div class="who__t"><i class="nd" data-ln aria-hidden="true"><i class="bi bi-person-lines-fill"></i></i><h2>講師史旺基</h2><p>師大資工博士、大型電信業技術主管、東吳大學區塊鏈課程兼任助理教授。我自己做過 NFT、參與過 Web3 專案，也看過熱潮退掉以後留下的問題。企業要知道的，是哪裡值得做、哪裡該停。</p>
-      <ul class="who__l">{% for r in site.data.enterprise_evidence.rows %}{% if r.id != 'role' %}<li><small>{{ r.kicker }}</small>{% if r.id == 'jcconf' %}<a href="#talks"><b>{{ r.title }}</b></a>{% elsif r.url and r.url != page.url %}<a href="{{ r.url | relative_url }}"><b>{{ r.title }}</b></a>{% else %}<b>{{ r.title }}</b>{% endif %}<span>{{ r.desc }}</span></li>{% endif %}{% endfor %}</ul></div></article>
+      <ul class="who__l">{% for r in site.data.enterprise_evidence.rows %}{% assign ev_t = r.title | replace: ' 年', '&nbsp;年' %}{% if r.id != 'role' %}<li><small>{{ r.kicker }}</small>{% if r.id == 'jcconf' %}<a href="#talks"><b>{{ ev_t }}</b></a>{% elsif r.url and r.url != page.url %}<a href="{{ r.url | relative_url }}"><b>{{ ev_t }}</b></a>{% else %}<b>{{ ev_t }}</b>{% endif %}<span>{{ r.desc }}</span></li>{% endif %}{% endfor %}</ul></div></article>
   {% include education/talks.html %}
-  {% include education/ask.html t="想請我到團隊裡講？先說說你們的情況。" href=inquiry_href service="web3_training" pos="after_instructor" %}
+  {% include education/ask.html t="想請我到團隊裡講？｜先說說你們的情況。" href=inquiry_href service="web3_training" pos="after_instructor" %}
 </div></section>
 
 <section class="h-sec" id="faq"><div class="h-in pp" style="margin-top:0">

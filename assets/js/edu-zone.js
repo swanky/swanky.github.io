@@ -4,6 +4,7 @@
       edu_search 搜尋、edu_copy 複製、edu_progress 勾選與讀完、edu_next_click 相關主題、edu_band_view 看到企業培訓帶。
       參數只有 widget（哪一種元件）、zone、from_page；不記輸入的文字，也不記答案。
    2) 企業培訓帶的光、「複製這一段」。
+   3) 標題換行：一行放不下的長句，只在詞和詞中間斷。
    新增互動元件時，在 MAP 加一列；tests/edu-zone.test.mjs 會檢查每個元件都有人記。 */
 (() => {
   const url = location.pathname, zone = (url.match(/^\/education\/([a-z-]+)/) || [])[1] || 'hub', seen = new Set();
@@ -42,6 +43,40 @@
     const text = src.innerText.trim(), old = b.dataset.label || (b.dataset.label = b.textContent), done = (ok) => { b.textContent = ok ? '複製好了' : '請手動選取文字'; setTimeout(() => { b.textContent = old; }, 1800); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); else { const r = document.createRange(); r.selectNodeContents(src); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done(document.execCommand('copy')); }
   });
+
+  /* 標題照標點換行；一段比一行還長時，瀏覽器會隨便切，切出「授／權」或把逗號丟到行首。
+     這裡只處理真的被切開的那一段，在詞和詞中間補可以斷的位置；「第 1 題」「30 分鐘」的數字和單位也黏在一起。
+     內文不動，看得到的字也沒有變。要自己指定斷點，用 _includes/education/kt.html。 */
+  const dict = window.Intl && Intl.Segmenter ? new Intl.Segmenter('zh-TW', { granularity: 'word' }) : null;
+  const TERM = /(加密貨幣|區塊鏈|智能合約|量子電腦|預測市場|現實世界資產|提示詞|知識庫|程式碼|報名頁|工程師|助理教授|史旺[姬基])/;   // 字典不認得的站上用詞
+  const BACK = /^[的了嗎呢吧著過們地得裡上下中外前後人頁詞幣鏈卡機員者店表圖檔單號率額型式性化度量數法力板網端版碼庫師生\p{P}]/u;
+  const phrases = (text) => {   // 單獨一個字不自己站：「頁」「前」跟前面，「不」「在」跟後面，數字跟量詞（一美元）
+    const w = []; let glue = false;
+    for (const g of text.split(TERM).flatMap((s, i) => (i % 2 ? [s] : [...dict.segment(s)].map((x) => x.segment)))) {
+      const one = g.length === 1, back = BACK.test(g), tied = g === '\u00a0' || (w.length && w[w.length - 1].endsWith('\u00a0'));   // 不斷行的空格兩邊不拆
+      if (w.length && (glue || tied || (one && back) || /^\p{P}/u.test(g))) w[w.length - 1] += g; else w.push(g);
+      glue = one && !back && (w[w.length - 1].length === 1 || /[一二兩三四五六七八九十幾每各先]/.test(g));
+    }
+    if (w.length > 1 && w[w.length - 1].replace(/\p{P}/gu, '').length < 2) w.push(w.splice(-2).join(''));
+    return w;
+  };
+  const tidy = () => {
+    const cut = [];
+    document.querySelectorAll('main :is(h1, h2, h3, b, strong, em, .kt, .hh__l, .ls__p)').forEach((el) => {
+      const own = [...el.childNodes].filter((n) => n.nodeType === 3 && n.data.trim().length > 4); if (!own.length || getComputedStyle(el).wordBreak !== 'keep-all') return;
+      own.forEach((n) => {
+        const s = n.data.replace(/第 (?=\d)/g, '第\u00a0').replace(/(\d) (?=[年月日時分秒週天小堂幕件個頁場屆題種步條課人次本章站區張倍元萬億道套項層段集篇則行字級顆位歲成])/g, '$1\u00a0'); if (s !== n.data) n.data = s;
+        for (const m of s.matchAll(/[\p{L}\p{N}\u00a0]{5,}[\p{Pe}\p{Pf}\p{Po}]*/gu)) { const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); const q = r.getClientRects(); if (q.length > 1 && q[q.length - 1].top - q[0].top > 4) cut.push([n, m.index, m[0]]); }
+      });
+    });
+    cut.reverse().forEach(([n, at, text]) => {
+      // 前面還有字（例如「安全：」）就讓這一段自己另起一塊，本來也是排到下一行
+      const w = phrases(text), lead = n.data.slice(0, at).trim(), from = at ? n.splitText(at) : n; let end = text.length;
+      for (let i = w.length - 1; i > 0; i--) { end -= w[i].length; from.splitText(end).before(document.createElement('wbr')); }
+      if (lead) { const box = document.createElement('span'); box.className = 'kt kt--b'; from.before(box); while (box.nextSibling && (box.nextSibling.nodeType === 3 || box.nextSibling.nodeName === 'WBR')) box.append(box.nextSibling); }
+    });
+  };
+  if (dict) { tidy(); if (document.fonts) document.fonts.ready.then(tidy); }
 
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add('is-in'); send('edu_band_view', { cta_position: `${e.target.dataset.ezBand}_band` }); }), { threshold: 0.45 });

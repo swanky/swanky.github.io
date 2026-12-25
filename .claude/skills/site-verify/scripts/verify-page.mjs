@@ -3,7 +3,7 @@
 //   node verify-page.mjs --base http://127.0.0.1:8841 --out <證據目錄> [--tablet] /path/ [/path2/ ...]
 //   --tablet：多跑一次 820px 平板
 // 輸出：每頁每個 viewport 一張整頁截圖（<out>/<slug>-<寬>.png）＋ <out>/report.json；stdout 印摘要。
-// exit code：0＝全部通過；1＝有頁面失敗（非 200、pageerror、橫向溢出、破圖、缺 H1、文字被擠窄）；2＝參數或環境錯誤。
+// exit code：0＝全部通過；1＝有頁面失敗（非 200、pageerror、橫向溢出、破圖、缺 H1、文字被擠窄或切掉、標題的標點掉到行首）；2＝參數或環境錯誤。
 // 瀏覽器：預設用本機 Google Chrome；PLAYWRIGHT_MODULE、CHROME_PATH 環境變數可覆寫。
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -137,6 +137,28 @@ try {
               }
               return [];
             })),
+          // 標題斷得難看（2026-12-25：手機上逗號、問號掉到行首，或最後一行只剩一個字；前面幾項都抓不到，一眼就看得出來）
+          ...(() => {
+            const bad = [], lone = [];
+            document.querySelectorAll('main :is(h1, h2, h3, summary)').forEach((e) => {
+              if (e.closest('[aria-hidden=true]') || !e.checkVisibility() || parseFloat(getComputedStyle(e).fontSize) < 10) return;
+              const lines = [], walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+              while (walk.nextNode()) {
+                const n = walk.currentNode; if (n.parentElement.closest('svg, small, .visually-hidden, .sr-only')) continue;
+                for (let i = 0; i < n.data.length; i++) {
+                  if (/\s/.test(n.data[i])) continue;
+                  const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1);
+                  const c = r.getBoundingClientRect(); if (!c.width) continue;
+                  const mid = (c.top + c.bottom) / 2, last = lines[lines.length - 1];
+                  if (last && Math.abs(last.mid - mid) < c.height * 0.55) last.t += n.data[i]; else lines.push({ mid, t: n.data[i] });
+                }
+              }
+              const show = lines.slice(-2).map((l) => l.t.slice(-14)).join(' / ');
+              if (lines.slice(1).some((l) => /^[，。、；：！？）」』》】]/.test(l.t))) bad.push(`「${lines.map((l) => l.t).join(' / ').slice(0, 40)}」`);
+              else if (lines.length > 1 && /^[\u4e00-\u9fff][，。！？」）]*$/.test(lines[lines.length - 1].t)) lone.push(`「${show}」`);
+            });
+            return { badBreaks: bad, loneChars: lone };
+          })(),
         };
       });
       const slug = path.replace(/^\/|\/$/g, '').replace(/[^\w.-]+/g, '_') || 'home';
@@ -153,6 +175,7 @@ try {
       if (facts.squeezedCells.length) problems.push(`${facts.squeezedCells.length} 個表格欄位被擠窄：${facts.squeezedCells.slice(0, 3).join('、')}`);
       if (facts.thinText.length) problems.push(`${facts.thinText.length} 段文字被擠成直條：${facts.thinText.slice(0, 3).join('、')}`);
       if (facts.cutText.length) problems.push(`${facts.cutText.length} 段文字被外框切掉：${facts.cutText.slice(0, 3).join('、')}`);
+      if (facts.badBreaks.length) problems.push(`${facts.badBreaks.length} 個標題的標點掉到行首：${facts.badBreaks.slice(0, 3).join('、')}`);
       results.push({ url, viewport: vp.name, status, ...facts, pageErrors, consoleErrors, screenshot: shot, problems });
       await ctx.close();
     }
@@ -165,6 +188,7 @@ writeFileSync(join(opt.out, 'report.json'), JSON.stringify(results, null, 2));
 for (const r of results) {
   const mark = r.problems.length ? 'FAIL' : 'PASS';
   console.log(`${mark} ${r.viewport.padEnd(7)} ${r.url}  imgs=${r.images ?? '-'} console.error=${r.consoleErrors?.length ?? '-'}${r.problems.length ? '  ← ' + r.problems.join('；') : ''}`);
+  if (r.loneChars?.length) console.log(`     提醒：${r.loneChars.length} 個標題最後一行只剩一個字：${r.loneChars.slice(0, 3).join('、')}`);
 }
 console.log(`report: ${join(opt.out, 'report.json')}`);
 process.exit(results.some((r) => r.problems.length) ? 1 : 0);
