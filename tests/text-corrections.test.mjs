@@ -70,7 +70,7 @@ test('每一份更正清單都已套用，且每一條都寫了原因', () => {
 });
 
 // 來源頁本來就空著的字：封神第 20 回是電腦沒有的字（左典右頁）；庚辰本三處照來源留空；〈任氏傳〉是《太平廣記》原書缺字
-const GAPS = new Set(['fengshen/wikisource 020', 'honglou/gengchen-78 058', 'honglou/gengchen-78 062', 'honglou/gengchen-78 063', 'liaozhai/wikisource 332', 'tang-chuanqi/wikisource 003']);
+const GAPS = new Set(['liaozhai/wikisource 332', 'tang-chuanqi/wikisource 003']);
 
 test('正文沒有排版代碼、缺字說明、亂碼與現代整理者的話', () => {
   const bad = [
@@ -138,4 +138,27 @@ test('對過刻本才改好的人名、地名和詞，沒有回來', () => {
     }
   }
   assert.deepEqual(found, []);
+});
+
+test('庚辰本批語沒有亂碼、排版代碼與拆開的署名', () => {
+  const dir = 'content/honglou/editions/gengchen-78/annotations', bad = [];
+  for (const f of readdirSync(dir)) for (const l of readFileSync(join(dir, f), 'utf8').split('\n').filter((x) => x.trim())) {
+    const { id, note } = JSON.parse(l);
+    if (/[\ue000-\uf8ff]|::|\{\{|迴文字|孟憤|褊志惚|(?<!畸)笏叟/.test(note)) bad.push(`${id} ${note.slice(0, 60)}`);
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('版本說明裡寫的處數和更正清單一致', () => {
+  const books = readFileSync('_data/books.yml', 'utf8');
+  const count = (b, e, ...kinds) => { const { counts } = JSON.parse(readFileSync(`content/${b}/editions/${e}/corrections.json`, 'utf8')); return kinds.reduce((n, k) => n + (counts[k] || 0), 0); };
+  for (const [said, n] of [
+    ['漏抄了 17 處', count('sanguo', 'gutenberg-23950', '漏句')],
+    ['有 144 個簡體或轉錯的字', count('rulin', 'wikisource', '殘留簡體', '轉字錯誤')],
+    ['更正 45 個打錯的字', count('rulin', 'wikisource', '錯字')],
+    ['有 9,947 處沒有轉成正體', count('honglou', 'wikisource-120', '殘留簡體')],
+  ]) {
+    assert.ok(books.includes(said), `books.yml 找不到「${said}」`);
+    assert.equal(Number(said.match(/[\d,]+/)[0].replace(',', '')), n, said);
+  }
 });
