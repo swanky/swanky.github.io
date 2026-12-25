@@ -32,3 +32,6 @@ ray=lambda cx,cy:'<svg style="position:absolute;inset:0" width="1200" height="80
 if not only or 'course' in only:
     og('assets/img/after-ai/og.jpg',ray(900,360)+f'<p class="w">{WHERE}</p><div class="x"><p class="en" style="color:#f0b429">Software Engineering in the Age of Superintelligence</p><h1>{sp("超級智慧時代的｜軟體工程")}</h1><p class="s">八課，學 AI 會寫程式以後｜還要由人決定的事</p></div><img class="f" src="file:///{ROOT}/assets/img/se-topic/fig-course.webp">'.replace('以後｜還','以後，<br>還'),'#1b2a5e',PAPER)
     og('assets/img/after-ai/course.webp',ray(600,420)+f'<img style="position:absolute;left:0;right:0;bottom:0;margin:auto;height:720px" src="file:///{ROOT}/assets/img/se-topic/fig-course.webp">','#1b2a5e',PAPER,1200,800)
+if not only or 'idols' in only:   # 技術偶像圖鑑：人數讀資料檔，不寫死
+    n=len(re.findall(r'(?m)^  - id: \S+\r?\n    g: ',open(f'{ROOT}/_data/se_idols.yml',encoding='utf8').read()))
+    og('assets/img/se-library/og/idols.jpg',f'<div style="position:absolute;inset:0;background:radial-gradient(60% 90% at 76% 46%,#2a3c80,transparent 72%)"></div><p class="w">{WHERE}</p><div class="x"><p class="en" style="color:#f5c53b">現在，可以跟著誰學？</p><h1>{sp("技術偶像｜圖鑑")}</h1><p class="s">{sp(f"{n} 位工程師、研究者與老師，｜每位附一篇打得開的作品")}</p></div><img class="f" style="width:640px;right:26px" src="file:///{ROOT}/assets/img/se-topic/fig-idols.webp">','#10172f',PAPER)

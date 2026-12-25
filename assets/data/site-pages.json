@@ -64,6 +64,10 @@ sitemap: false
   {%- for card in site.data.atlas_music -%}
     ,[{{ '/readers/atlas/' | relative_url | append: '#music-' | append: card.id | jsonify }},{{ card.name | append: '｜古典音樂' | jsonify }},[{{ card.name | jsonify }},{{ card.alias | jsonify }},{{ card.work | jsonify }},{{ card.roles | join: '、' | jsonify }}]]
   {%- endfor -%}
+  {%- comment -%}技術偶像圖鑑：一頁裡的每一位都能直接搜尋。{%- endcomment -%}
+  {%- for p in site.data.se_idols.people -%}
+    ,[{{ '/education/software-engineering/idols/' | relative_url | append: '#' | append: p.id | jsonify }},{{ p.n | append: '｜技術偶像' | jsonify }},[{{ p.n | jsonify }},{{ p.s | jsonify }}{% for a in p.a %},{{ a | jsonify }}{% endfor %}]]
+  {%- endfor -%}
   {%- for word in site.data.ai_wiki_terms -%}
     {%- capture label -%}{{ word.term }}{% if word.id == 'token' %}（AI 用量）{% endif %}｜AI 知識庫{%- endcapture -%}
     ,[{{ '/education/ai/wiki/' | relative_url | append: '#' | append: word.id | jsonify }},{{ label | jsonify }},[{{ word.term | jsonify }}

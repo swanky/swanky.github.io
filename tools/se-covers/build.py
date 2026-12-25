@@ -19,7 +19,7 @@ for k,(fn,bg) in SCENES.items():
     png=f'{TMP}/{k}-cut.png'; render(fn(1)[1],1500,880,png,'transparent',True,box='-300 320 1500 880')
     if bg is None: cut(png,[(f'{TO}/after-ai/{n}.webp',h) for n,h in PART[k]]); continue
     cut(png,[(f'{TO}/se-topic/fig-{k}.webp',520)])
-    if k=='course': continue   # 課程沒有書封，首頁和課程頁首都用去背版
+    if k in ('course','idols'): continue   # 這兩張沒有書封，頁首都用去背版
     back,front=fn()
     fade=f'<linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{bg}" stop-opacity=".86"/><stop offset=".26" stop-color="{bg}" stop-opacity=".72"/><stop offset=".42" stop-color="{bg}" stop-opacity="0"/></linearGradient><rect y="-60" width="900" height="1260" fill="url(#fd)"/>'   # 上方淡掉，書名才讀得清楚
     c=f'{TMP}/{k}.png'; render(back+fade+front,900,1260,c,bg,box='0 -60 900 1260'); c=Image.open(c).convert('RGB')

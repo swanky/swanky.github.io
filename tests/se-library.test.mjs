@@ -113,9 +113,9 @@ test('互動題的頁面和程式一一對得上', () => {
   for (const r of index.play) assert.match(js, new RegExp(`(^|[^\\w])${r.w}\\s*[(:]`, 'm'), `se-play.js 沒有「${r.w}」`);
 });
 
-test('九個總覽頁都在，標題、說明和分享圖齊全，也寫進 llms.txt', () => {
+test('十個總覽頁都在，標題、說明和分享圖齊全，也寫進 llms.txt', () => {
   const llms = read('llms.txt');
-  assert.equal(sections.length, 9);
+  assert.equal(sections.length, 10);
   for (const id of sections) {
     const s = read(overview(id));
     const g = (k) => (s.match(new RegExp(`^${k}: (.*)$`, 'm')) || [])[1];
@@ -144,7 +144,7 @@ test('入口頁用到的條目都存在，照片帶每一則都有照片和數�
   const years = real.map((k) => parseInt(byKey.get(k).y, 10));
   assert.deepEqual(years, [...years].sort((a, b) => a - b), '照片帶要由早到晚');
   const doors = [...entryYml.matchAll(/^ {2}([a-z-]+): \{(.+)\}$/gm)];
-  assert.deepEqual(doors.map((m) => m[1]).sort(), [...sections].sort(), '九區入口和九區名單不一致');
+  assert.deepEqual(doors.map((m) => m[1]).sort(), [...sections].sort(), '各區入口和各區名單不一致');
   const extra = json('_data/se_library/doors.json');
   for (const [, id, body] of doors) {
     const img = body.match(/img: ([\w-]+)/)?.[1];
@@ -152,6 +152,33 @@ test('入口頁用到的條目都存在，照片帶每一則都有照片和數�
     if (img) assert.ok(extra[img] || byKey.get(img)?.img, `入口 ${id} 的照片 ${img} 不存在`);
     if (file) assert.ok(existsSync(join(ROOT, 'assets/img/se-library', file)), `入口 ${id} 缺檔 ${file}`);
   }
+});
+
+test('技術偶像：每一位的內容齊全，連到的頁面和照片都存在', () => {
+  const yml = read('_data/se_idols.yml').replace(/\r/g, ''), part = (k) => (yml.split(`\n${k}:\n`)[1] ?? '').split(/\n(?=\w+:)/)[0].split(/\n(?= {2}- id: )/).filter((x) => /^ {2}- id: /.test(x));
+  const val = (b, k) => b.match(new RegExp(`^ {4}${k}: (.+)$`, 'm'))?.[1], id = (b) => b.match(/^ {2}- id: (\S+)/)[1];
+  const people = part('people'), groups = part('groups'), routes = part('routes'), ids = new Set(people.map(id)), page = read('education/software-engineering/idols/index.html');
+  assert.equal(people.length, 54); assert.equal(ids.size, 54); assert.equal(groups.length, 7);
+  for (const b of people) {
+    const who = id(b);
+    for (const k of ['g', 'n', 's', 'r', 'l', 'w', 'go', 'vs', 'src', 'f', 'x', 'y', 'd']) assert.ok(val(b, k), `${who} 缺 ${k}`);
+    assert.match(val(b, 'go'), /u: "https?:\/\/[^"]+", d: /, `${who} 的「從這裡開始」沒有網址或說明`);
+    const T = '(?:"[^"]+"|[^,{}"][^,{}]*)'; assert.match(val(b, 'go'), new RegExp(`^\\{t: ${T}, u: "[^"]+", d: ${T}\\}$`), `${who} 的「從這裡開始」有沒加引號的半形逗號，會被切成兩半`);
+    for (const k of ['in', 'src']) if (val(b, k)) assert.match(val(b, k), new RegExp(`^\\[(?:\\{t: ${T}, u: (?:"[^"]+"|/[^,{}"]+)\\}(?:, )?)*\\]$`), `${who} 的 ${k} 有沒加引號的半形逗號，標題會被切成兩半`);
+    const [, kind, to] = val(b, 'vs').match(/^\{(k|p): ([\w-]+), w: (?:"[^"]+"|[^,{}"]+)\}$/) ?? []; assert.ok(kind === 'k' ? byKey.has(to) : ids.has(to) && to !== who, `${who} 對照的 ${to} 不存在`);
+    for (const [, u] of (val(b, 'in') ?? '').matchAll(/u: (\/[^}]+)\}/g)) {
+      const slug = u.match(/^\/technical\/([^/]+)\/$/)?.[1];
+      assert.ok(slug ? readdirSync(join(ROOT, '_posts')).some((f) => f.endsWith(`-${slug}.md`)) : urls.has(u) || existsSync(join(ROOT, u, 'index.html')), `${who} 連的 ${u} 不存在`);
+    }
+    const ph = val(b, 'ph');
+    if (ph) { for (const k of ['alt', 'by', 'lic', 'lu', 'page']) assert.match(ph, new RegExp(`${k}: `), `${who} 的照片缺 ${k}`); assert.ok(existsSync(join(ROOT, 'assets/img/se-library', `${ph.match(/s: ([\w-]+)/)[1]}.webp`)), `${who} 缺照片檔`); }
+  }
+  assert.deepEqual(people.filter((b) => /(?<![其吉])[他她]/.test(['l', 'w', 'vs'].map((k) => val(b, k)).join())).map(id), ['buolamwini'], '出處沒有寫的，不用「他」「她」');
+  for (const b of groups) { const n = people.filter((p) => val(p, 'g') === id(b)).length; assert.ok(n && JSON.parse(val(b, 'links')).flat().every((i) => i < n), `${id(b)} 的連線超出人數`); }
+  for (const b of routes) for (const [, p] of val(b, 'go').matchAll(/\{p: ([\w-]+),/g)) assert.ok(people.some((x) => id(x) === p && val(x, 'f').slice(1, -1).split(', ').includes(id(b))), `「${val(b, 't')}」推薦 ${p}，但那一位的 f 沒有寫 ${id(b)}`);
+  for (const [, p, m] of yml.split('\nread:\n')[1].split('\npeople:\n')[0].matchAll(/\{p: ([\w-]+), m: "(\d+)"/g)) assert.ok(ids.has(p) && /^[0-3]{5,12}$/.test(m), `五格尺的 ${p} 有問題`);
+  assert.match(page, /p\.ph\.by[\s\S]+p\.ph\.lic/, '照片要寫作者和授權');
+  assert.match(read('_layouts/se-item.html'), /in site\.data\.se_idols\.people[\s\S]+idols\//, '圖書館的單則頁要能走到有關的那幾位');
 });
 
 test('五張圖解結尾的「接著看」都連到存在的條目，每張三則', () => {

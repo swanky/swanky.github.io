@@ -1,0 +1,128 @@
+---
+layout: default
+title: 技術偶像圖鑑
+seo_title: 技術偶像圖鑑：54 位可以跟著學的工程師、研究者與老師
+description: 做工具的人、教書的人、研究者，還有 15 位台灣的老師和工程師。每位一句話、可以學什麼、從哪一篇開始，出處都附連結。
+permalink: /education/software-engineering/idols/
+og_image: /assets/img/se-library/og/idols.jpg
+og_image_width: 1200
+og_image_height: 630
+og_image_alt: 史旺姬彎身看望遠鏡，史旺基的化身拿著書指向北斗七星，旁邊寫著技術偶像圖鑑
+nav_active: education
+---
+{%- comment -%} 內容全部在 _data/se_idols.yml；星圖的互動在 assets/js/se-idols.js，沒有 JS 也看得到全部內容。 {%- endcomment -%}
+{%- assign D = site.data.se_idols -%}{%- assign total = D.people | size -%}
+{%- assign lib = site.data.se_library.index -%}{%- assign all = lib.events | concat: lib.people | concat: lib.techniques | concat: lib.books | concat: lib.articles | concat: lib.play -%}
+{%- assign tw = D.people | where: 'g', 'tw' | size -%}
+{% include se-lib/index-assets.html %}
+<link rel="stylesheet" href="{{ '/assets/css/se-idols.css' | relative_url }}?v=20261226-1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"url":"{{ page.url | absolute_url }}","inLanguage":"zh-TW","isAccessibleForFree":true,"dateModified":"{{ D.checked }}","isPartOf":{"@type":"CreativeWorkSeries","name":"軟體工程學習分享","url":"{{ '/education/software-engineering/' | absolute_url }}"},"author":{"@type":"Person","name":"史旺基","url":"{{ '/' | absolute_url }}"},"mainEntity":{"@type":"ItemList","numberOfItems":{{ total }},"itemListElement":[{% for p in D.people %}{"@type":"ListItem","position":{{ forloop.index }},"name":{{ p.n | jsonify }},"url":"{{ page.url | absolute_url }}#{{ p.id }}"}{% unless forloop.last %},{% endunless %}{% endfor %}]}}
+</script>
+<main id="main" class="education-page sel sel--idol sei">
+  <header class="sei-hero idh">
+    <div class="sel-wrap idh__g">
+      <div class="idh__t">
+        <h1>{% include education/kt.html t="技術偶像｜圖鑑" %}</h1>
+        <p class="sei-lead">2003 年，蔡學鏞在專欄文章〈偶像崇拜（四）〉裡，介紹了四位自己努力學習的對象。換成現在，可以跟著誰學？</p>
+        <p class="sei-lead">這裡有 {{ total }} 位：做工具的人、教書的人、研究者，還有 {{ tw }} 位台灣的老師和工程師。每一位都附一篇打得開的文章、影片或課程，今天就能開始。</p>
+        <p class="idh__a"><a class="sel-btn" href="#map">看星圖，選一位</a><a class="idh__b" href="#g-tw">想先看中文的，從台灣開始</a></p>
+      </div>
+      <figure class="idh__f"><img src="{{ '/assets/img/se-topic/fig-idols.webp' | relative_url }}" width="886" height="520" alt="史旺姬彎身看望遠鏡，史旺基的化身拿著一本發亮的書，指向北斗七星" fetchpriority="high" decoding="async"></figure>
+    </div>
+  </header>
+  {% include se-lib/nav.html now="idols" %}
+
+  <section class="idm" id="map" aria-labelledby="map-h"><script>document.currentScript.parentNode.classList.add('is-js')</script>
+    <div class="sel-wrap">
+      <header class="idm__h"><h2 id="map-h">{% include education/kt.html t="七個星座，｜七種可以學的人" %}</h2>
+        <p>先選你想學什麼，適合的星星會亮起來。點一顆星，就看得到可以跟那個人學什麼、從哪一篇開始。</p></header>
+      <div class="idm__p" data-ez-widget="idol_route" data-ez-kind="filter">
+        <p id="pick-h">你想學什麼？</p>
+        <div class="sei-chips" role="group" aria-labelledby="pick-h"><button type="button" data-r="" aria-pressed="true">全部 {{ total }} 位</button>{% for r in D.routes %}{% if r.id != 'start' %}<button type="button" data-r="{{ r.id }}" aria-pressed="false">{{ r.t }}</button>{% endif %}{% endfor %}</div>
+        <p class="idm__n" data-say aria-live="polite">還沒想好，就先認識這三位：</p>
+        <div class="idm__go">{% for r in D.routes %}
+          <section data-go="{{ r.id }}"><h3>{{ r.t }}</h3><ol>{% for s in r.go %}{% assign p = D.people | where: 'id', s.p | first %}<li><a href="#{{ p.id }}"><b>{{ p.n }}</b><span>{{ s.w }}</span></a></li>{% endfor %}</ol></section>
+        {% endfor %}</div>
+      </div>
+    </div>
+    <div class="idm__w">
+      <div class="idm__m">
+        {%- for g in D.groups -%}{%- assign ps = D.people | where: 'g', g.id -%}{%- assign h = g.h | default: 100 -%}
+        <section class="idm__g idm__g--{{ g.id }}" aria-labelledby="m-{{ g.id }}">
+          <h3 id="m-{{ g.id }}"><a href="#g-{{ g.id }}">{{ g.t }}</a><small>{{ ps | size }} 位</small></h3>
+          <div class="idm__sky"><svg viewBox="0 0 100 {{ h }}" aria-hidden="true"><path class="idm__a" d="{{ g.art }}"/>{% for l in g.links %}<path class="idm__l" pathLength="1" d="{% for i in l %}{% if forloop.first %}M{% else %}L{% endif %}{{ ps[i].x }} {{ ps[i].y | times: h | divided_by: 100.0 | round: 1 }}{% endfor %}"/>{% endfor %}</svg>
+          {%- for p in ps -%}<a class="idm__s is-{{ p.d }}{% if p.ph %} has-ph{% endif %}" href="#{{ p.id }}" style="--x:{{ p.x }}%;--y:{{ p.y }}%;--i:{{ forloop.index0 }}" data-f="{{ p.f | join: ' ' }}">{% if p.ph %}<img src="{{ '/assets/img/se-library/' | append: p.ph.s | append: '.webp' | relative_url }}" width="320" height="320" alt="" decoding="async">{% else %}<i></i>{% endif %}<b>{{ p.s }}</b></a>{%- endfor -%}
+          </div>
+        </section>
+        {%- endfor -%}
+        <div class="idm__tip" aria-hidden="true" hidden><b></b><small></small><span></span></div>
+      </div>
+      <p class="idm__f">台灣那一區的星星排成島的樣子，位置和本人在哪裡無關。</p>
+    </div>
+  </section>
+
+  <section class="idw" id="how" aria-labelledby="how-h">
+    <div class="sel-wrap">
+      <h2 id="how-h">{% include education/kt.html t="沒見過面的人，｜要怎麼跟著學？" %}</h2>
+      <p class="idw__i">從前學做衣服、做櫃子，站在旁邊就看得到師傅的手。寫程式、做決定不一樣，最要緊的一段在腦袋裡，站再近也看不見。1991 年，三位研究者寫了〈認知學徒制：讓思考看得見〉，談的就是這個難題。現在很多人肯把想的過程寫成文章、錄成影片，沒見過面也跟得上。<span class="idw__nb">照這三步走：</span></p>
+      <ol class="idw__s">
+        <li><svg class="idw__f" viewBox="0 0 320 200" aria-hidden="true"><path d="M118 112 84 190M118 112V190M118 112 152 190" stroke-width="8"/><path class="gd" d="M212 70 246 56"/><g transform="rotate(-22 118 108)"><rect x="38" y="93" width="36" height="30" rx="7" fill="#2b55b0"/><rect x="66" y="91" width="48" height="34" rx="5" fill="#e5a300"/><rect x="106" y="85" width="88" height="46" rx="7" fill="#f5c53b"/><rect x="186" y="78" width="22" height="60" rx="6" fill="#fdf0c2"/></g><circle cx="118" cy="110" r="10" fill="#d0392b"/><path class="tw" d="M278 12 284.8 37.2 310 44 284.8 50.8 278 76 271.2 50.8 246 44 271.2 37.2Z" fill="#f5c53b"/></svg>
+          <h3><b>看</b><span>先找改變主意的地方</span></h3><p>卡在哪裡、後來改了什麼、哪些辦法試過又放棄。結論到處都找得到，這三樣多半要當事人才講得出來。</p>
+          <p class="idw__e">拿一篇來示範：<a href="#hashimoto">Mitchell Hashimoto</a> 寫自己接受 AI 的過程，第五步是「AI 每犯一次錯，就花時間讓它不會再犯」。</p></li>
+        <li><svg class="idw__f" viewBox="0 0 320 200" aria-hidden="true"><rect x="58" y="14" width="176" height="172" rx="10" fill="#fff" transform="rotate(-3 146 100)"/><path d="M157 89 146 48 135 89 94 100 135 111 146 152 157 111Z" fill="#fbe6a6" stroke="none"/><path class="gd" d="M157 89 198 100 180 105"/><path class="dr" pathLength="1" d="M157 89 146 48 135 89 94 100 135 111 146 152 157 111 176 106"/><g transform="translate(176 106) rotate(38)"><path d="M0 0 22-10V10Z" fill="#f3dcb4"/><path d="M0 0 9-4V4Z" fill="#1c1a17"/><path d="M22-10H92V10H22Z" fill="#f5c53b"/><path d="M92-10H102V10H92Z" fill="#cfd4e0"/><rect x="102" y="-10" width="15" height="20" rx="4" fill="#d0392b"/></g></svg>
+          <h3><b>做</b><span>挑一件小事，自己做做看</span></h3><p>不用等全部讀完。挑今天就碰得到的事，做了馬上知道自己卡在哪。</p>
+          <p class="idw__e">今天 AI 又用錯一個指令？把正確的寫進給它看的規則檔，一行就好。</p></li>
+        <li><svg class="idw__f" viewBox="0 0 320 200" aria-hidden="true"><path class="gd" d="M88 48H232M88 152H232"/><path d="M88 48 99 89 140 100 99 111 88 152 77 111 36 100 77 89Z" fill="#f5c53b"/><path d="M232 74 243 89 284 100 243 111 232 152 221 111 180 100 221 89Z" fill="#fff"/><path class="rd" d="M223 84 232 48 241 84"/></svg>
+          <h3><b>比</b><span>兩份放一起，看差在哪</span></h3><p>在學校，這一步有老師講評。自己學，就拿自己的和那個人的對照，再多問一句：為什麼會差這樣？</p>
+          <p class="idw__e">那篇文章附了一份<a href="https://github.com/ghostty-org/ghostty/blob/ca07f8c3f775fe437d46722db80a755c2b6e6399/src/inspector/AGENTS.md" target="_blank" rel="noopener">真的規則檔</a>，每一行都來自 AI 犯過的錯。哪一種寫法是你沒想到的？</p></li>
+      </ol>
+      <p class="sel-note">原文替老師整理了六個方法：示範、指導、搭鷹架（先扶一把，再慢慢放手）、說出來、反思、探索。這裡挑出一個人也做得到的三個：看是示範，做是探索，比是反思；「說出來」留在這一頁最後。原文：<a href="https://www.aft.org/ae/winter1991/collins_brown_holum" target="_blank" rel="noopener">Collins、Brown、Holum，Cognitive Apprenticeship: Making Thinking Visible</a>，American Educator，1991 年冬季號。</p>
+    </div>
+  </section>
+
+  <section class="idr" id="read" aria-labelledby="read-h">
+    <div class="sel-wrap">
+      <h2 id="read-h">{% include education/kt.html t="AI 寫的程式，｜要讀到多細？" %}</h2>
+      <p class="idr__i">Podcast 主持人 Alex Volkov 這樣轉述 2026 年 AI Engineer 歐洲大會的兩場演講：Mario Zechner 勸大家慢一點，模型寫的每一行都要讀；Ryan Lopopolo 說，連平常寫程式用的軟體都不用打開。兩邊都有掌聲，聽完的人卻更糊塗了。Volkov 在回程的火車上，把這場爭論畫成一把五格的尺。下面借這個想法，放進五篇文章裡的說法。</p>
+      <ul class="idr__k" aria-label="圖例"><li><i class="m1"></i>人一行一行看</li><li><i class="m2"></i>人弄懂在做什麼</li><li><i class="m3"></i>交給另一個 AI 看</li><li><i class="m0"></i>先不看</li></ul>
+      <ol class="idr__s">{% for r in D.read %}{% assign p = D.people | where: 'id', r.p | first %}{% assign ms = r.m | split: '' %}
+        <li><div class="idr__pg" aria-hidden="true">{% for m in ms %}<i class="m{{ m }}"></i>{% endfor %}</div>
+          <div class="idr__t"><h3>{% include education/kt.html t=r.k %}</h3><p>{{ r.q | escape }}</p>
+          <small><a href="#{{ p.id }}">{{ p.n }}</a>：<a href="{{ r.u }}" target="_blank" rel="noopener">{{ r.t | escape }}</a>（{{ r.d }}）</small></div></li>
+      {% endfor %}</ol>
+      <div class="idr__e"><h3>那我該站在哪一格？</h3><p>Volkov 的答案是：位置跟著每一件工作走，不是跟著人走；而且模型越強，會有越多工作移到「不用看」那一頭。我們自己的例子：同一個人，改首頁的一個字和改付款流程，該站的格子就不一樣。動手前先問兩件事：做錯了，收不收得回來？會影響到誰？</p>
+        <p><a href="{{ '/education/software-engineering/techniques/risk-tiers/' | relative_url }}">怎麼照風險決定放手多少，圖書館裡有一步一步的做法</a></p></div>
+      <p class="sel-note">上面的小圖是示意，不是量出來的比例。誰放在哪一格是本站排的；五格尺的想法來自 <a href="https://ai.engineer/worldsfair/2026/schedule" target="_blank" rel="noopener">AI Engineer World’s Fair 2026 議程</a>裡 Alex Volkov 那一場的說明，原本叫 Z/L Continuum，Z 是 Zechner，L 是 Lopopolo。</p>
+    </div>
+  </section>
+
+  <div class="sel-wrap sei-body idl" id="all">
+    <header class="idl__t"><div><h2>{% include education/kt.html t="一位一位｜慢慢認識" %}</h2><p>每一列都可以點開：可以學什麼、從哪一篇開始、和誰對照著看。</p></div>
+      <p data-ez-widget="idol_all" data-ez-kind="expand"><button type="button" class="idl__all" aria-pressed="false" hidden>全部展開</button></p></header>
+    {% for g in D.groups %}{% assign ps = D.people | where: 'g', g.id %}
+    <section class="idg" id="g-{{ g.id }}" aria-labelledby="h-{{ g.id }}">
+      <header><h2 id="h-{{ g.id }}">{{ g.t }}</h2><p>{{ g.one }}</p><small>{{ ps | size }} 位</small></header>
+      <div class="idg__l" data-ez-widget="idol" data-ez-kind="expand">{% for p in ps %}
+        {%- if p.vs.k -%}{%- assign v = all | where: 'key', p.vs.k | first -%}{%- assign vu = v.u | relative_url -%}{%- assign vt = v.t -%}{%- else -%}{%- assign v = D.people | where: 'id', p.vs.p | first -%}{%- assign vu = v.id | prepend: '#' -%}{%- assign vt = v.n -%}{%- endif -%}
+        <details class="idp" id="{{ p.id }}"{% if p.id == D.people[0].id %} open{% endif %}>
+          <summary><span class="idp__f">{% if p.ph %}<img src="{{ '/assets/img/se-library/' | append: p.ph.s | append: '.webp' | relative_url }}" width="320" height="320" alt="{{ p.ph.alt | escape }}" loading="lazy" decoding="async">{% else %}<i aria-hidden="true"></i>{% endif %}</span>
+            <span class="idp__w"><b class="idp__n">{{ p.n | escape }}</b><small class="idp__r">{{ p.r | escape }}</small></span><span class="idp__l">{{ p.l | escape }}</span></summary>
+          <div class="idp__b">
+            <div><h3>可以學什麼</h3><p>{{ p.w | escape }}</p>
+              <h3>對照著看</h3><p><a href="{{ vu }}">{{ vt | escape }}</a>：{{ p.vs.w | escape }}</p></div>
+            <div><a class="idp__go" href="{{ p.go.u }}" target="_blank" rel="noopener"><small>從這裡開始</small><b>{{ p.go.t | escape }}</b><span>{{ p.go.d | escape }}</span></a>
+              {% if p.in %}<h3>本站也寫過</h3><ul>{% for x in p.in %}<li><a href="{{ x.u | relative_url }}">{{ x.t | escape }}</a></li>{% endfor %}</ul>{% endif %}
+              {% if p.src.size > 0 %}<p class="idp__s">其他出處：{% for x in p.src %}<a href="{{ x.u }}" target="_blank" rel="noopener">{{ x.t | escape }}</a>{% unless forloop.last %}、{% endunless %}{% endfor %}</p>{% endif %}
+              {% if p.ph %}<p class="idp__s">{% if p.ph.o %}照片：<a href="{{ p.ph.o.page }}" target="_blank" rel="noopener">{{ p.ph.o.by | escape }}</a>，<a href="{{ p.ph.o.lu }}" target="_blank" rel="noopener license">{{ p.ph.o.lic }}</a>；上色：{% else %}照片：{% endif %}<a href="{{ p.ph.page }}" target="_blank" rel="noopener">{{ p.ph.by | escape }}</a>，<a href="{{ p.ph.lu }}" target="_blank" rel="noopener license">{{ p.ph.lic }}</a>，裁成頭像大小</p>{% endif %}</div>
+          </div>
+        </details>{% endfor %}
+      </div>
+    </section>{% if forloop.index == 4 %}{% include education/team-band.html %}{% endif %}
+    {% endfor %}
+    <section class="sel-think sei-ask"><h2>換你想想</h2><p>這 {{ total }} 位裡面，哪一位做事的樣子，最像你三年後想變成的樣子？先挑那個人的一篇文章讀，再把學到的一件事，用自己的話講給同學或同事聽。講得出來，就知道自己懂了幾成。</p></section>
+    <p class="sel-note">這不是排名，漏掉的人一定很多。列進來的人有兩個共同點：有公開、打得開的文章、影片或課程，而且讀完帶得走一件事。職稱和連結在 {{ D.checked | date: '%Y 年 %-m 月 %-d 日' }}打開確認過，之後可能會變。照片只用授權清楚的，找不到的就用一顆星代表。</p>
+  </div>
+  {% include se-lib/more.html now="idols" %}
+</main>
+<script src="{{ '/assets/js/se-idols.js' | relative_url }}?v=20261226-1" defer></script>

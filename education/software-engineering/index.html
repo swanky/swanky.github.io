@@ -66,7 +66,17 @@ nav_active: education
   <div class="h-in"><div class="rl__f"><a class="hb" href="{{ base }}events/">看全部 {{ lib.events.size }} 件</a><p class="rl__b" hidden><button type="button" data-dir="-1" aria-label="往前看"></button><button type="button" data-dir="1" aria-label="往後看"></button></p><small>照片的作者與授權寫在各則頁面。</small></div></div>
   <div class="h-in" id="library">
     <header class="h-hd" style="margin-top:clamp(72px,8vw,118px)"><i class="nd" data-ln aria-hidden="true"><i class="bi bi-bookshelf"></i></i><h2>{% include education/kt.html t="想查一個人、一種做法，｜或一本書" %}</h2></header>
-    <ul class="ix">{% for d in site.data.se_sections %}{% if d.id != 'events' and d.id != 'play' %}<li><a href="{{ base }}{{ d.id }}/"><b>{{ d.t }}{% if d.k %}<i>{{ lib[d.k] | size }} {{ d.unit }}{% if d.also %}、{{ lib[d.also.k] | size }} {{ d.also.unit }}{% endif %}</i>{% endif %}</b><span>{{ d.one }}</span></a></li>{% endif %}{% endfor %}<li><a href="#diagrams"><b>圖解<i>{{ diagrams.size }} 張</i></b><span>常被說錯的概念，一張圖講清楚。每張約 3 分鐘。</span></a></li></ul>
+    <ul class="ix">{% for d in site.data.se_sections %}{% if d.id != 'events' and d.id != 'play' and d.id != 'idols' %}<li><a href="{{ base }}{{ d.id }}/"><b>{{ d.t }}{% if d.k %}<i>{{ lib[d.k] | size }} {{ d.unit }}{% if d.also %}、{{ lib[d.also.k] | size }} {{ d.also.unit }}{% endif %}</i>{% endif %}</b><span>{{ d.one }}</span></a></li>{% endif %}{% endfor %}<li><a href="#diagrams"><b>圖解<i>{{ diagrams.size }} 張</i></b><span>常被說錯的概念，一張圖講清楚。每張約 3 分鐘。</span></a></li></ul>
+    {%- assign idols = site.data.se_idols -%}
+    <article class="st" data-st id="idols">
+      <div class="st__t"><i class="nd" data-ln aria-hidden="true"><i class="bi bi-stars"></i></i>
+        <p class="st__k">技術偶像<span>{{ idols.people.size }} 位</span></p>
+        <h3>{% include education/kt.html t="現在，｜可以跟著誰學？" %}</h3>
+        <p class="st__q">做工具的人、教書的人、研究者，還有台灣的老師和工程師。一張星圖看完，每位都附一篇打得開的文章、影片或課程。</p>
+        <ol class="st__c st__c--q">{% for g in idols.groups %}{% assign gn = idols.people | where: 'g', g.id | size %}<li><a href="{{ base }}idols/#g-{{ g.id }}"><i aria-hidden="true">{{ gn }}</i><b>{{ g.t }}</b></a></li>{% endfor %}</ol>
+        <p class="st__a"><a class="hb" href="{{ base }}idols/">打開星圖</a></p></div>
+      <a class="st__p st__p--fig" href="{{ base }}idols/" aria-hidden="true" tabindex="-1" style="background:radial-gradient(60% 80% at 62% 42%,#2a3c80,transparent 72%),#10172f"><img src="{{ '/assets/img/se-topic/fig-idols.webp' | relative_url }}" width="886" height="520" alt="" loading="lazy" decoding="async"></a>
+    </article>
   </div>
 </section>
 

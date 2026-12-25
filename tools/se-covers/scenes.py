@@ -99,6 +99,22 @@ def course(c=0):
     b=rays(470,690,26,'#1d2a55',1)+dots(20,1190,900,860,44,'#33457e',9,1)
     sun=ell(486,690,318,f=GOLD,w=14)+ell(486,690,250,f=GOLD2,w=0)
     return b,sun+fig('17-g1',196,366,1010,cut=.735)+fig('bot-ct1',512,706,430)+fig('sj-ct1',-196,566,690)
+# —— 技術偶像圖鑑：看星星。七顆星是北斗，也是頁面上的七個分區
+def star(x,y,r,f=GOLD2): 
+    k=.24; d='M'+'L'.join(f'{x+(r if i%2==0 else r*k)*math.cos(math.radians(45*i-90)):.0f} {y+(r if i%2==0 else r*k)*math.sin(math.radians(45*i-90)):.0f}' for i in range(8))+'Z'
+    return ell(x,y,r*.62,f=f,w=0,x='opacity=".2"')+pth(d,f=f,s=f,w=6)
+def idols(c=0):
+    S=[(-206,404,44),(66,346,38),(486,362,40),(944,384,46),(1140,432,58),(1098,628,42),(958,580,36)]   # 柄三顆、勺四顆
+    ln=pth('M'+'L'.join(f'{x} {y}' for x,y,_ in S)+f'L{S[3][0]} {S[3][1]}',s=GOLD2,w=7,e='opacity=".62"')
+    st=ln+''.join(star(*v) for v in S)
+    leg=lambda w,col:''.join(pth(d,s=col,w=w) for d in ('M372 640L262 1230','M372 640L486 1230','M372 640V1230'))
+    tube=lambda o,ink:rct(-236,-27,70,54,10,NAVY,s=ink,sw=o)+rct(-176,-41,310,82,14,GOLD,s=ink,sw=o)+rct(118,-55,108,110,16,GOLD2,s=ink,sw=o)
+    eye=lambda o,ink:rct(-262,-24,46,50,8,NAVY,s=ink,sw=o)+g(rct(-20,-92,40,84,9,COB,s=ink,sw=o)+rct(-28,-112,56,28,8,NAVY,s=ink,sw=o),'translate(-240 -6) rotate(16)')
+    T='translate(378 588) rotate(-41)'
+    tel=leg(46,PAPER)+g(tube(30,PAPER)+eye(30,PAPER),T)+ell(372,640,46,f=PAPER,w=0)+leg(25,INK)+leg(11,'#5b6fae')+g(eye(10,INK)+tube(10,INK)+rct(-120,-41,26,82,0,NAVY,s='none',sw=0)+rct(78,-41,26,82,0,NAVY,s='none',sw=0)+pth('M-84 -22H62',s='#fff1bf',w=10)+pth('M140 -34H204',s=PAPER,w=10),T)+ell(372,640,33,f=RED,w=10)
+    B=[(-272,1152,206,54,COB),(-284,1100,196,52,RED),(-262,1048,188,52,GOLD),(-278,1000,170,48,CREAM)]   # 左下角一疊書，擋住裙子在原圖裡被裁掉的直邊
+    bk=''.join(rct(x,y,w,h,9,PAPER,s=PAPER,sw=30) for x,y,w,h,_ in B)+''.join(rct(x,y,w,h,9,f,sw=10)+rct(x+26,y+5,13,h-10,0,INK,s='none',sw=0,e='opacity=".28"') for x,y,w,h,f in B)
+    return '',st+fig('17-w3',566,376,900)+tel+fig('sj-z4',-284,462,800)+bk
 # —— 八課：只有去背版。中間的道具就是那一課在教的做法
 def person(x,y,c,s=1): return g(ell(0,-26,21,f=PAPER,w=9)+pth('M-37 42a37 40 0 0 1 74 0Z',f=PAPER,w=9),f'translate({x} {y}) scale({s})') if c is None else g(ell(0,0,66,f=c,w=12)+ell(0,-22,19,f=PAPER,w=8)+pth('M-32 36a32 34 0 0 1 64 0Z',f=PAPER,w=8),f'translate({x} {y}) scale({s})')
 def flag(x,y,s=1): return g(ell(0,0,112,f=GOLD,w=14)+ell(0,0,84,f=GOLD2,w=0)+pth('M-30 62V-62',w=13)+pth('M-26 -60C6 -78 26 -42 60 -58V8C26 24 6 -12 -26 6Z',f=RED,w=10),f'translate({x} {y}) scale({s})')
@@ -169,4 +185,4 @@ def m_self(c=1): return '',fig('sj-seh1',60,440,760,out=12,shadow=None)
 def av(name,x,y,h,bgc): return f'<clipPath id="av"><circle cx="450" cy="760" r="400"/></clipPath>'+ell(450,760,400,f=bgc,w=0)+f'<g clip-path="url(#av)">{fig(name,x,y,h,out=14,shadow=None)}</g>'+ell(450,760,400,w=26)
 def a_17(c=1): return '',av('17-z1',-196,392,1830,GOLD2)
 def a_sj(c=1): return '',av('sj-z5',-24,404,1760,SKY)
-SCENES={'m-ai':(m_ai,None),'m-self':(m_self,None),'a-17':(a_17,None),'a-sj':(a_sj,None),**{f'l{i}':(f,None) for i,f in enumerate((l1,l2,l3,l4,l5,l6,l7,l8),1)},'discovery':(discovery,GOLD),'agile':(agile,'#f8f1e2'),'architecture':(architecture,COB),'consistency':(consistency,'#a9c1f5'),'testing':(testing,'#c9d8fb'),'devops':(devops,NAVY),'performance':(performance,'#f5d05f'),'security':(security,COB),'course':(course,NAVY)}
+SCENES={'m-ai':(m_ai,None),'m-self':(m_self,None),'a-17':(a_17,None),'a-sj':(a_sj,None),**{f'l{i}':(f,None) for i,f in enumerate((l1,l2,l3,l4,l5,l6,l7,l8),1)},'discovery':(discovery,GOLD),'agile':(agile,'#f8f1e2'),'architecture':(architecture,COB),'consistency':(consistency,'#a9c1f5'),'testing':(testing,'#c9d8fb'),'devops':(devops,NAVY),'performance':(performance,'#f5d05f'),'security':(security,COB),'course':(course,NAVY),'idols':(idols,'#10172f')}
