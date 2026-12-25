@@ -126,7 +126,7 @@
       <p>原文照來源收錄，一字未刪。謄錄時打錯、轉錯的字，有把握的才更正，原本寫成什麼、改成什麼，都列在那一{{ book.unit | default: '回' }}的頁尾。各底本的用字狀況寫在上方。導讀、註解等站上另外整理的輔助內容一律分開存放，不混進原文。每一篇都存有校驗碼，只要有一個字被改動，重新產生頁面時就會對不上、建置直接失敗。</p>
       {%- for ed in book.editions %}
       {%- assign ed_texts = site.books | where: 'book_id', book.id | where: 'edition_id', ed.id %}
-      {%- assign fixed = 0 %}{% for c in ed_texts %}{% assign fixed = fixed | plus: c.corrections.size %}{% endfor %}
+      {%- assign fixed = 0 %}{% for c in ed_texts %}{% assign here = c.corrections_total | default: c.corrections.size %}{% assign fixed = fixed | plus: here %}{% endfor %}
       <dl>
         <dt>{{ ed.label }}</dt><dd><a href="{{ ed.source_page }}" target="_blank" rel="noopener noreferrer">{{ ed.source_page }}</a>／{{ ed.license }}{% if fixed > 0 %}。更正了 {{ fixed }} 處謄錄錯字{% endif %}</dd>
       </dl>

@@ -24,6 +24,13 @@ import { anchorFor } from './fetch_wikisource.mjs';
 const sha256 = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
 const paragraphs = (t) => t.replace(/\r\n/g, '\n').split(/\n\s*\n/).map((p) => p.replace(/\s+$/, '')).filter((p) => p.trim());
 
+/** 前後文相同的部分不算變動，只取真正換掉的那一小段。 */
+const core = (from, to) => {
+  let a = 0; while (a < from.length && a < to.length && from[a] === to[a]) a += 1;
+  let b = 0; while (b < from.length - a && b < to.length - a && from.at(-1 - b) === to.at(-1 - b)) b += 1;
+  return { a, b, cut: from.length - a - b, put: to.length - a - b };
+};
+
 /** 換掉一個片段；片段必須剛好出現一次，否則代表清單和原文對不上。 */
 export function replaceOnce(text, from, to, where = '') {
   const parts = text.split(from);
@@ -44,16 +51,73 @@ export function correctChapter(text, fixes, where = '') {
     const lead = p.length - p.trimStart().length;
     const r = replaceOnce(p, from, to, `${where}第 ${para} 段 `);
     paras[para - 1] = r.text;
-    // 前後文相同的部分不算變動，只記真正換掉的那一小段，批語位置才移得準
-    let a = 0; while (a < from.length && a < to.length && from[a] === to[a]) a += 1;
-    let b = 0; while (b < from.length - a && b < to.length - a && from.at(-1 - b) === to.at(-1 - b)) b += 1;
-    moved.push({ para, at: r.at + a, cut: from.length - a - b, delta: to.length - from.length, lead });
+    // 只記真正換掉的那一小段，批語位置才移得準
+    const { a, cut } = core(from, to);
+    moved.push({ para, at: r.at + a, cut, delta: to.length - from.length, lead });
   }
   const last = paras.length - 1;
   const kept = paras.filter((p, i) => p.trim() || i !== last);
   const blank = kept.findIndex((p) => !p.trim());
   if (blank !== -1) throw new Error(`${where}第 ${blank + 1} 段會變成空的，段落編號會跟著跑掉`);
   return { text: `${kept.join('\n\n')}\n`, moved };
+}
+
+/**
+ * 頁尾「原本寫成／改成」的對照：左邊是來源那一頁的字，右邊是現在站上的字。
+ * 清單一條接一條套用，兩處離得近時，後一條的原文已經帶著前一條改好的字，照列會變成來源沒有的寫法。
+ * 所以先從成品一條條退回來源，再往前走一遍，記住每個字原來在哪裡；前後文相疊的併成一列，附處數。
+ * @param {string} text 更正後的整回文字
+ * @param {(fix: Array) => boolean} want 哪些更正要列出來（其餘只用來算位置）
+ * @returns {[string, string, string, number][]} [原本寫成, 改成, 類別, 處數]
+ */
+export function shownPairs(text, fixes, want = () => true) {
+  const paras = paragraphs(text);
+  const rows = [];
+  for (const para of [...new Set(fixes.map((f) => f[0]))].sort((x, y) => x - y)) {
+    const own = fixes.filter((f) => f[0] === para);
+    // 整段話拿掉的沒有留下位置，照清單原樣列
+    for (const [, from, to, kind] of own.filter((f) => !f[2] && want(f))) rows.push([from, to, kind, 1]);
+    const steps = own.filter((f) => f[2]);
+    const final = paras[para - 1] ?? '';
+    // 更正後的片段可能不只一處，退錯地方後面就接不上，所以要能換一處再試
+    const undo = (k, now) => {
+      if (k < 0) return { source: now, at: [] };
+      const [, from, to] = steps[k];
+      for (let i = now.indexOf(to); i !== -1; i = now.indexOf(to, i + 1)) {
+        const back = now.slice(0, i) + from + now.slice(i + to.length);
+        const rest = back.split(from).length === 2 && undo(k - 1, back);
+        if (rest) return { source: rest.source, at: [...rest.at, i] };
+      }
+      return null;
+    };
+    const { source, at } = undo(steps.length - 1, final) ?? {};
+    if (source === undefined) throw new Error(`第 ${para} 段退不回來源的樣子`);
+    const cells = Array.from({ length: source.length }, (_, k) => [k, k + 1]);
+    const spans = [];
+    for (const [k, f] of steps.entries()) {
+      const { a, b, cut, put } = core(f[1], f[2]);
+      const p = at[k] + a;
+      const lo = cells[p]?.[0] ?? source.length;
+      const hi = cut ? cells[p + cut - 1][1] : lo;
+      if (cut !== put) cells.splice(p, cut, ...Array.from({ length: put }, (_, k) => (k ? [hi, hi] : [lo, hi])));
+      if (!put && a) cells[p - 1] = [cells[p - 1][0], hi];
+      else if (!put) cells[p] = [lo, cells[p][1]];
+      for (const s of spans) {
+        if (p >= s.end) continue;
+        if (p + cut <= s.start) s.start += put - cut; else s.start = Math.min(s.start, p);
+        s.end = Math.max(s.end, p + cut) + put - cut;
+      }
+      spans.push({ start: p - a, end: p + put + b, kinds: [f[3]], n: 1, shown: want(f) });
+    }
+    const merged = [];
+    for (const s of spans.filter((x) => x.shown).sort((x, y) => x.start - y.start)) {
+      const last = merged.at(-1);
+      if (last && s.start < last.end) Object.assign(last, { end: Math.max(last.end, s.end), kinds: [...last.kinds, ...s.kinds], n: last.n + 1 });
+      else merged.push(s);
+    }
+    for (const s of merged) rows.push([source.slice(cells[s.start][0], cells[s.end - 1][1]), final.slice(s.start, s.end), [...new Set(s.kinds)].join('、'), s.n]);
+  }
+  return rows;
 }
 
 /** 正文改過字之後，把批語的段內位置與引文跟著移。 */

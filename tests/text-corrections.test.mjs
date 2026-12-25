@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { applyEdition, correctChapter, replaceOnce, shiftNote } from '../tools/apply_text_corrections.mjs';
+import { applyEdition, correctChapter, replaceOnce, shiftNote, shownPairs } from '../tools/apply_text_corrections.mjs';
 import { parseFrontMatter } from '../tools/validate_content.mjs';
 
 const editions = readdirSync('content').flatMap((b) => readdirSync(`content/${b}/editions`)
@@ -19,6 +19,20 @@ test('更正只換指定的片段，段落編號不變，批語跟著移位', ()
   const fixes = [[2, '按：某。', '', '後人按語']];
   const cut = correctChapter('第一回\n\n按：某。正文在此。\n', fixes);
   assert.deepEqual(shiftNote({ para: 2, offset: 6, anchor: '正文' }, cut.moved, fixes), { para: 2, offset: 2, anchor: '正文' });
+});
+
+test('頁尾的對照：左邊是來源的字，右邊是現在的字，兩處離得近也不會列出改到一半的樣子', () => {
+  // 第二條的「原文」已經帶著第一條改好的「乙」；直接照清單列，讀者會看到來源沒有的「乙丙丁」
+  // （例子用甲乙丙丁，不用書裡的句子，引文同步工具才不會把故意寫錯的字改掉）
+  const fixes = [[2, '甲己丙', '甲乙丙', '錯字'], [2, '乙丙丁', '乙丙戊', '錯字'], [3, '子子丑', '子丑', '衍字'], [3, '寅辰', '寅卯辰', '漏字'], [3, '丑。', '丑，', '標點']];
+  const { text } = correctChapter('第一回\n\n甲己丙丁：好。\n\n一子子丑。二寅辰。\n', fixes);
+  assert.equal(text, '第一回\n\n甲乙丙戊：好。\n\n一子丑，二寅卯辰。\n');
+  assert.deepEqual(shownPairs(text, fixes, (f) => f[3] !== '標點'), [
+    ['甲己丙丁', '甲乙丙戊', '錯字', 2], ['子子丑', '子丑', '衍字', 1], ['寅辰', '寅卯辰', '漏字', 1]]);
+  // 同一句出現兩次時，更正後的片段也有兩處，退錯地方要能換一處再試
+  const twice = [[2, '甲曰：「愿往。」', '甲曰：「願往。」', '殘留簡體'], [2, '愿往', '願往', '殘留簡體']];
+  const done = correctChapter('第一回\n\n甲曰：「愿往。」乙曰：「愿往。」\n', twice).text;
+  assert.deepEqual(shownPairs(done, twice).map((r) => r.slice(0, 2)), [['甲曰：「愿往。」', '甲曰：「願往。」'], ['愿往', '願往']]);
 });
 
 test('每一份更正清單都已套用，且每一條都寫了原因', () => {
@@ -43,6 +57,12 @@ test('每一份更正清單都已套用，且每一條都寫了原因', () => {
       // 同一個字改很多次會併成一列，第四欄是處數
       const rows = words ? JSON.parse(data.corrections) : [];
       assert.equal(rows.reduce((n, r) => n + (r[3] || 1), 0), words, `${b}/${e} ${pad}`);
+      // 「改成」那一欄一定是站上現在的字
+      const page = paras.map((p) => p.replace(/\s+/g, ' ').trim()).join('\n');
+      for (const [from, to] of rows) {
+        assert.notEqual(from, to, `${b}/${e} ${pad} 改了又改回去`);
+        for (const part of to.split('……')) assert.ok(page.includes(part), `${b}/${e} ${pad} 找不到「${to}」`);
+      }
       assert.equal(Number(data.corrections_total ?? rows.length), words, `${b}/${e} ${pad}`);
       assert.equal(data.punctuation_fixes ?? 0, fixes.length - words, `${b}/${e} ${pad}`);
     }
@@ -101,6 +121,20 @@ test('一個簡體字對兩個以上正體字的常見轉錯，沒有回來', ()
     for (const f of readdirSync(join(dir, 'chapters'))) {
       const t = readFileSync(join(dir, 'chapters', f), 'utf8');
       for (const m of t.matchAll(new RegExp(bad, 'g'))) found.push(`${b}/${e} ${f.slice(0, 3)}：${t.slice(Math.max(0, m.index - 8), m.index + 8).replace(/\s+/g, ' ')}`);
+    }
+  }
+  assert.deepEqual(found, []);
+});
+
+// 2026-12-25 拿刻本辨識稿和另一份謄本逐字對照時抓到的：人名、地名打錯，漏字，詞被換成電腦用語
+test('對過刻本才改好的人名、地名和詞，沒有回來', () => {
+  // 碼位寫法同上；依序是：妲（已）、朝（延）、赤（免）、（彭）玘的三種錯法、（薜）霸、運算（元）、（樂）山泊、（睹）坊等
+  const bad = /\u59b2\u5df2|\u671d\u5ef6|\u671d\u9077|\u8d64\u514d|\u6797\u92b6|\u5f6d\u572f|\u5f6d\u572e|\u5f6d\u5c7a|\u859c\u9738|\u859c\u6c38|\u6590\u5ba3|\u904b\u7b97\u5143|\u5c0f\u9ebc\u5152|\u4e00\u5e79\u4eba|\u8a17\u5730|\u51c6\u5099|\u77ad\u5982|\u6a02\u5c71\u6cca|\u6881\u4e2d\u6cca|\u6881\u51fa\u6cca|\u6881\u5c71\u4f2f|\u7779\u574a|\u6025\u5148\u92d2\u8d85|\u5165\u96f2\u516c\u5b6b\u52dd/;
+  const found = [];
+  for (const { b, e, dir } of editions) {
+    for (const f of readdirSync(join(dir, 'chapters'))) {
+      const t = readFileSync(join(dir, 'chapters', f), 'utf8').replace(/\n/g, '');
+      for (const m of t.matchAll(new RegExp(bad, 'g'))) found.push(`${b}/${e} ${f.slice(0, 3)}：${t.slice(Math.max(0, m.index - 8), m.index + 8)}`);
     }
   }
   assert.deepEqual(found, []);

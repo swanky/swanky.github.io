@@ -13,6 +13,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseYamlSequence } from './lib/mini-yaml.mjs';
+import { shownPairs } from './apply_text_corrections.mjs';
 import { splitHeading, normalizeHeading } from './lib/heading.mjs';
 
 const [bookId, editionArg] = process.argv.slice(2);
@@ -88,28 +89,27 @@ const listFile = join(srcDir, 'corrections.json');
 const fixes = existsSync(listFile) ? JSON.parse(readFileSync(listFile, 'utf8')).chapters : {};
 const brief = (s) => {
   const t = Array.from(s.replace(/\s+/g, ' ').trim());
-  return t.length > 24 ? `${t.slice(0, 12).join('')}……${t.slice(-8).join('')}` : t.join('');
+  return t.length > 30 ? `${t.slice(0, 16).join('')}……${t.slice(-10).join('')}` : t.join('');
 };
 // 同一個字在一回裡改了三處以上（例如里→裡），頁尾併成一列寫處數；逐處的紀錄仍在清單正本
-const swapOf = ([from, to, kind]) => {
+const swapOf = ([, from, to, kind]) => {
   const a = Array.from(from), b = Array.from(to);
   const at = a.length === b.length ? a.flatMap((c, i) => (c === b[i] ? [] : [i])) : [];
   return at.length === 1 ? JSON.stringify([a[at[0]], b[at[0]], kind]) : '';
 };
-const mergeFixes = (words) => {
-  const times = new Map();
-  for (const w of words) times.set(swapOf(w), (times.get(swapOf(w)) || 0) + 1);
-  const many = [...times].filter(([k, n]) => k && n >= 3).sort((x, y) => y[1] - x[1]).map(([k, n]) => [...JSON.parse(k), n]);
-  return [...many, ...words.filter((w) => !swapOf(w) || times.get(swapOf(w)) < 3)];
-};
-const fixLines = (pad) => {
+const fixLines = (pad, text) => {
   const all = fixes[pad]?.fixes || [];
-  const raw = all.filter((f) => f[3] !== '標點').map(([, from, to, kind]) => [from, to, kind]);
-  const words = mergeFixes(raw).map(([from, to, ...rest]) => [brief(from), brief(to), ...rest]);
-  const marks = all.length - raw.length;
+  const words = all.filter((f) => f[3] !== '標點');
+  const times = new Map();
+  for (const f of words) times.set(swapOf(f), (times.get(swapOf(f)) || 0) + 1);
+  const many = [...times].filter(([k, n]) => k && n >= 3).sort((x, y) => y[1] - x[1]).map(([k, n]) => [...JSON.parse(k), n]);
+  const few = shownPairs(text, all, (f) => f[3] !== '標點' && (!swapOf(f) || times.get(swapOf(f)) < 3))
+    .map(([from, to, kind, n]) => [brief(from), brief(to), kind, ...(n > 1 ? [n] : [])]);
+  const rows = [...many, ...few];
+  const marks = all.length - words.length;
   return [
-    ...(words.length ? [`corrections: ${JSON.stringify(words)}`] : []),
-    ...(raw.length > words.length ? [`corrections_total: ${raw.length}`] : []),
+    ...(rows.length ? [`corrections: ${JSON.stringify(rows)}`] : []),
+    ...(words.length > rows.length ? [`corrections_total: ${words.length}`] : []),
     ...(marks ? [`punctuation_fixes: ${marks}`] : []),
   ];
 };
@@ -173,7 +173,7 @@ for (const entry of index) {
     ...(entry.author ? [`author: ${yq(entry.author)}`] : []),
     ...(entry.source_note ? [`source_note: ${yq(entry.source_note)}`] : []),
     ...(entry.order ? [`group: ${yq(entry.group)}`, `order: ${entry.order}`] : []),
-    ...fixLines(pad),
+    ...fixLines(pad, text),
     ...(guides[`c${entry.chapter}`] ? ['sitemap: true'] : []),
     '---',
   ].join('\n');
