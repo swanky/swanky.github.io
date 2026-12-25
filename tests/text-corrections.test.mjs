@@ -140,11 +140,11 @@ test('對過刻本才改好的人名、地名和詞，沒有回來', () => {
   assert.deepEqual(found, []);
 });
 
-test('庚辰本批語沒有亂碼、排版代碼與拆開的署名', () => {
-  const dir = 'content/honglou/editions/gengchen-78/annotations', bad = [];
-  for (const f of readdirSync(dir)) for (const l of readFileSync(join(dir, f), 'utf8').split('\n').filter((x) => x.trim())) {
-    const { id, note } = JSON.parse(l);
-    if (/[\ue000-\uf8ff]|::|\{\{|迴文字|孟憤|褊志惚|(?<!畸)笏叟/.test(note)) bad.push(`${id} ${note.slice(0, 60)}`);
+test('庚辰本正文與批語沒有亂碼、排版代碼與拆開的署名', () => {
+  const base = 'content/honglou/editions/gengchen-78', broken = /[\ue000-\uf8ff]|::|\{\{|迴文字|孟憤|褊志惚|(?<!畸)笏叟/, bad = [];
+  for (const kind of ['chapters', 'annotations']) for (const f of readdirSync(join(base, kind))) for (const l of readFileSync(join(base, kind, f), 'utf8').split('\n')) {
+    const m = l.match(broken);
+    if (m) bad.push(`${kind}/${f} ${l.slice(Math.max(0, m.index - 20), m.index + 20)}`);
   }
   assert.deepEqual(bad, []);
 });
