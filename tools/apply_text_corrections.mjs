@@ -13,6 +13,8 @@
  *
  * 用法：node tools/apply_text_corrections.mjs <book_id> <edition_id> [--check]
  *   可重跑：已經套過的回目會跳過。--check 只檢查，不寫檔。
+ *   --add 檔.json：補新的更正。檔案內容是 { "NNN": [[段號, 現在的片段, 更正後片段, 類別], …], "kinds": { 類別: 說明 }, "annotations": { 批語編號: [[現在的片段, 更正後片段], …] } }，
+ *   接在清單後面，只動新的這幾條；清單裡還沒有的類別要附說明。
  *   套用後要再跑 import_book_chapters.mjs（庚辰本還要補跑 append_chapter_annotations.mjs）。
  */
 import { createHash } from 'node:crypto';
@@ -137,12 +139,89 @@ export function shiftNote(note, moved, fixes) {
 export const listJson = (list) => `${JSON.stringify(list, null, 1)
   .replace(/\[\n\s+([^[\]{}]*?)\n\s+\]/g, (_, s) => `[${s.split(/\n\s+/).join(' ')}]`)}\n`;
 
-export function applyEdition(bookId, editionId, { check = false } = {}) {
+/** 改一回：回傳更正後的文字與要寫的檔案，並更新目錄上的段數與校驗碼。 */
+function correctFile(dir, row, text, fixes) {
+  const pad = String(row.chapter).padStart(3, '0');
+  const { text: next, moved } = correctChapter(text, fixes, `第 ${pad} 回`);
+  const paras = paragraphs(next);
+  const files = [[join(dir, row.path), next]];
+  Object.assign(row, { heading: paras[0].trim(), paragraph_count: paras.length, text_sha256: sha256(next) });
+  const notesPath = row.annotation_path && join(dir, row.annotation_path);
+  if (notesPath && existsSync(notesPath)) {
+    const notes = readFileSync(notesPath, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+    const shifted = notes.map((n) => shiftNote(n, moved, fixes));
+    const before = paragraphs(text);
+    const fits = (n, all) => (all[n.para - 1] || '').slice(0, n.offset).trimEnd().endsWith((n.anchor || '').replace(/^…/, ''));
+    shifted.forEach((n, i) => {
+      if (n.offset < 0 || !fits(notes[i], before) || fits(n, paras)) return;
+      // 引文裡的字剛好被更正：照抓取時的同一套規則重新切一次
+      const prev = shifted[i - 1];
+      n.anchor = anchorFor(paras[n.para - 1], n.offset, prev?.para === n.para ? prev.offset : 0);
+      if (!fits(n, paras)) throw new Error(`批語 ${n.id} 的引文「${n.anchor}」對不回第 ${n.para} 段`);
+    });
+    files.push([notesPath, `${shifted.map((n) => JSON.stringify(n)).join('\n')}\n`]);
+  }
+  return files;
+}
+
+function openEdition(bookId, editionId) {
   const dir = join('content', bookId, 'editions', editionId);
   const listPath = join(dir, 'corrections.json');
-  const list = JSON.parse(readFileSync(listPath, 'utf8'));
   const indexPath = join(dir, 'chapter_index.json');
-  const index = JSON.parse(readFileSync(indexPath, 'utf8'));
+  return { dir, listPath, indexPath, list: JSON.parse(readFileSync(listPath, 'utf8')), index: JSON.parse(readFileSync(indexPath, 'utf8')) };
+}
+
+/** 批語本身的錯字：清單裡有、批語裡還是舊寫法的才改。 */
+function correctNotes(dir, list) {
+  if (!list.annotations || !existsSync(join(dir, 'annotations'))) return;
+  for (const f of readdirSync(join(dir, 'annotations'))) {
+    const path = join(dir, 'annotations', f);
+    let touched = false;
+    const lines = readFileSync(path, 'utf8').trim().split('\n').map((l) => {
+      const n = JSON.parse(l);
+      for (const [from, to] of list.annotations[n.id] || []) {
+        if (!n.note.includes(from)) continue;
+        n.note = replaceOnce(n.note, from, to, n.id).text; touched = true;
+      }
+      return JSON.stringify(n);
+    });
+    if (touched) writeFileSync(path, `${lines.join('\n')}\n`, 'utf8');
+  }
+}
+
+/** 已經套用過的清單再補幾條：接在後面，只動新的這幾條。 */
+export function addFixes(bookId, editionId, { kinds = {}, annotations = {}, ...adds }) {
+  const { dir, listPath, indexPath, list, index } = openEdition(bookId, editionId);
+  const pending = [];
+  let count = 0;
+  for (const [pad, fixes] of Object.entries(adds)) {
+    if (!fixes.length) continue;
+    const row = index.find((e) => e.chapter === Number(pad));
+    if (!row) throw new Error(`${bookId}/${editionId} 沒有第 ${pad} 回`);
+    const text = readFileSync(join(dir, row.path), 'utf8').replace(/\r\n/g, '\n');
+    const entry = list.chapters[pad] ??= { source_sha256: sha256(text), fixes: [] };
+    if (sha256(text) !== (entry.text_sha256 ?? entry.source_sha256)) throw new Error(`第 ${pad} 回的校驗碼和清單對不上，先把清單套用完`);
+    pending.push(...correctFile(dir, row, text, fixes));
+    entry.fixes.push(...fixes);
+    entry.text_sha256 = row.text_sha256;
+    count += fixes.length;
+  }
+  Object.assign(list.kinds, kinds);
+  list.chapters = Object.fromEntries(Object.entries(list.chapters).sort(([a], [b]) => a - b));
+  const all = Object.values(list.chapters).flatMap((c) => c.fixes.map((f) => f[3]));
+  const missing = [...new Set(all)].filter((k) => !list.kinds[k]);
+  if (missing.length) throw new Error(`類別沒有說明：${missing.join('、')}`);
+  list.counts = Object.fromEntries([...new Set([...Object.keys(list.counts || {}), ...all])].map((k) => [k, all.filter((x) => x === k).length]).filter(([, n]) => n));
+  for (const [id, fixes] of Object.entries(annotations)) ((list.annotations ??= {})[id] ??= []).push(...fixes);
+  for (const [file, body] of pending) writeFileSync(file, body, 'utf8');
+  correctNotes(dir, list);
+  writeFileSync(listPath, listJson(list), 'utf8');
+  writeFileSync(indexPath, `${JSON.stringify(index, null, 2)}\n`, 'utf8');
+  return { count, total: all.length };
+}
+
+export function applyEdition(bookId, editionId, { check = false } = {}) {
+  const { dir, listPath, indexPath, list, index } = openEdition(bookId, editionId);
   let changed = 0;
   let count = 0;
   const pending = [];
@@ -155,45 +234,13 @@ export function applyEdition(bookId, editionId, { check = false } = {}) {
     count += entry.fixes.length;
     if (entry.text_sha256 && hash === entry.text_sha256) continue;
     if (hash !== entry.source_sha256) throw new Error(`第 ${pad} 回的校驗碼和清單對不上，先確認來源有沒有更新`);
-    const { text: next, moved } = correctChapter(text, entry.fixes, `第 ${pad} 回`);
-    const paras = paragraphs(next);
-    pending.push([file, next]);
-    entry.text_sha256 = sha256(next);
-    Object.assign(row, { heading: paras[0].trim(), paragraph_count: paras.length, text_sha256: entry.text_sha256 });
-    const notesPath = row.annotation_path && join(dir, row.annotation_path);
-    if (notesPath && existsSync(notesPath)) {
-      const notes = readFileSync(notesPath, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
-      const shifted = notes.map((n) => shiftNote(n, moved, entry.fixes));
-      const before = paragraphs(text);
-      const fits = (n, all) => (all[n.para - 1] || '').slice(0, n.offset).trimEnd().endsWith((n.anchor || '').replace(/^…/, ''));
-      shifted.forEach((n, i) => {
-        if (n.offset < 0 || !fits(notes[i], before) || fits(n, paras)) return;
-        // 引文裡的字剛好被更正：照抓取時的同一套規則重新切一次
-        const prev = shifted[i - 1];
-        n.anchor = anchorFor(paras[n.para - 1], n.offset, prev?.para === n.para ? prev.offset : 0);
-        if (!fits(n, paras)) throw new Error(`批語 ${n.id} 的引文「${n.anchor}」對不回第 ${n.para} 段`);
-      });
-      pending.push([notesPath, `${shifted.map((n) => JSON.stringify(n)).join('\n')}\n`]);
-    }
+    pending.push(...correctFile(dir, row, text, entry.fixes));
+    entry.text_sha256 = row.text_sha256;
     changed += 1;
   }
   if (check) return { changed, count, pending: pending.length };
   for (const [file, body] of pending) writeFileSync(file, body, 'utf8');
-  if (list.annotations && existsSync(join(dir, 'annotations'))) {
-    for (const f of readdirSync(join(dir, 'annotations'))) {
-      const path = join(dir, 'annotations', f);
-      let touched = false;
-      const lines = readFileSync(path, 'utf8').trim().split('\n').map((l) => {
-        const n = JSON.parse(l);
-        for (const [from, to] of list.annotations[n.id] || []) {
-          if (!n.note.includes(from)) continue;
-          n.note = replaceOnce(n.note, from, to, n.id).text; touched = true;
-        }
-        return JSON.stringify(n);
-      });
-      if (touched) writeFileSync(path, `${lines.join('\n')}\n`, 'utf8');
-    }
-  }
+  correctNotes(dir, list);
   if (changed) {
     writeFileSync(listPath, listJson(list), 'utf8');
     writeFileSync(indexPath, `${JSON.stringify(index, null, 2)}\n`, 'utf8');
@@ -205,6 +252,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const [bookId, editionId] = process.argv.slice(2);
   if (!bookId || !editionId) { console.error('用法：node tools/apply_text_corrections.mjs <book_id> <edition_id> [--check]'); process.exit(1); }
   const check = process.argv.includes('--check');
+  const add = process.argv.indexOf('--add');
+  if (add !== -1) {
+    const r = addFixes(bookId, editionId, JSON.parse(readFileSync(process.argv[add + 1], 'utf8')));
+    console.log(`${bookId}/${editionId}：補了 ${r.count} 處，清單共 ${r.total} 處`);
+    process.exit(0);
+  }
   const r = applyEdition(bookId, editionId, { check });
   console.log(`${bookId}/${editionId}：清單 ${r.count} 處，${check ? `還沒套用 ${r.changed} 回` : `這次改了 ${r.changed} 回`}`);
   if (check && r.changed) process.exit(1);

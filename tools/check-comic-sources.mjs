@@ -1,4 +1,5 @@
 // Run with --write only after reviewing text changes and their affected frames.
+import {SOFT_BREAK} from './lib/soft-breaks.mjs';
 import {readFileSync, writeFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {createHash} from 'node:crypto';
@@ -50,7 +51,8 @@ export function audit(write=false) {
             const paras=new Map();
             for(const [,p,t] of html.matchAll(/<p id="(p-\d+-\d+)">([\s\S]*?)<\/p>/g)) {
               assert.ok(!paras.has(p),key+p);
-              paras.set(p,t.trim());
+              // 長段落的換行標記只影響畫面，核對引文和指紋時拿掉
+              paras.set(p,t.split(SOFT_BREAK).join('').trim());
             }
             fingerprints[key]=createHash('sha256').update(JSON.stringify([...paras])).digest('hex');
             texts.set(key,paras);

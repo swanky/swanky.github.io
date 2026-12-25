@@ -195,6 +195,9 @@
         {% endif %}
         <dt>本篇校驗碼</dt><dd><code>{{ page.text_sha256 | slice: 0, 16 }}…</code>（{{ page.paragraph_count }} 段，含{% if unit == '篇' %}篇名{% else %}回目{% endif %}）</dd>
       </dl>
+      {%- if content contains 'bk-soft' %}
+      <p>這一{{ unit }}有特別長的段落，畫面上在句尾多留了一道空白，方便閱讀。段落編號、文字和標點都沒有動。</p>
+      {%- endif %}
       {%- if page.corrections %}
       <details class="bk-fixes">
         <summary>這一{{ unit }}更正了 {{ page.corrections_total | default: page.corrections.size }} 處謄錄錯字</summary>

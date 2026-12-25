@@ -15,6 +15,7 @@ import { join } from 'node:path';
 import { parseYamlSequence } from './lib/mini-yaml.mjs';
 import { shownPairs } from './apply_text_corrections.mjs';
 import { splitHeading, normalizeHeading } from './lib/heading.mjs';
+import { withSoftBreaks } from './lib/soft-breaks.mjs';
 
 const [bookId, editionArg] = process.argv.slice(2);
 if (!bookId) { console.error('用法：node tools/import_book_chapters.mjs <book_id> [edition_id]'); process.exit(1); }
@@ -138,7 +139,7 @@ for (const entry of index) {
   // 編號沿用素材包的正典序號，才對得回 content/ 與未來的段落級引用。
   const tags = paras.slice(1).map((p, i) => {
     const id = `p-${pad}-${String(i + 2).padStart(4, '0')}`;
-    return { id, html: `<p id="${id}">${logicalLines(p).map(esc).join('<br>')}</p>` };
+    return { id, html: `<p id="${id}">${withSoftBreaks(logicalLines(p).map(esc).join('<br>'))}</p>` };
   });
   const lines = [];
   for (let i = 0; i < tags.length; i++) {
@@ -154,7 +155,7 @@ for (const entry of index) {
   // 短篇集每篇有自己的網址代號（chapter_index.json 的 slug），不用回號
   const urlEd = isPrimary ? '' : `${editionId}/`;
   const permalink = entry.slug ? `/${bookId}/${entry.slug}/` : `/${bookId}/text/${urlEd}${pad}/`;
-  const desc = `《${book.title}》${entry.group && /^(卷|附錄)/.test(entry.group) ? entry.group : ''}${entry.slug ? `〈${label}〉` : label}原文全文（${edition.label}）${couplet ? `：${couplet}` : ''}。`;
+  const desc = `《${book.title}》${entry.group && /^(卷|附錄)/.test(entry.group) ? entry.group : ''}${entry.slug ? `〈${label}〉` : label}原文全文（${edition.label.replace(/（(.+)）$/, '，$1')}）${couplet ? `：${couplet}` : ''}。`;
 
   const fm = [
     '---',
