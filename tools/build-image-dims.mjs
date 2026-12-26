@@ -1,8 +1,7 @@
 #!/usr/bin/env node
-// 產生 _data/image_dims.json：版型用到的本地封面／首屏圖的實際寬高，給 <img width height> 用（避免版面跳動）。
+// 產生 _data/image_dims.json：文章封面的實際寬高，給 <img width height> 用（避免版面跳動）。
 // 收錄範圍（刻意只收版型會引用的圖，不掃整個 assets/）：
 //   - 所有 front matter 的 cover_image，以及同名 -card.jpg 縮圖（tools/make-cover-thumbs.ps1 產生）
-//   - {% include technical/hero.html image=… image_secondary=… %} 的首屏圖
 // 用法：node tools/build-image-dims.mjs        （寫檔）
 //       node tools/build-image-dims.mjs --check（只比對，有落差就 exit 1）
 // 只讀檔頭，不改圖、不新增圖檔。支援 jpg／png／webp／svg。
@@ -69,9 +68,6 @@ export function collectPaths() {
       set.add(cover[1]);
       const card = cover[1].replace(/\.(jpe?g|JPG)$/, '-card.jpg');
       if (card !== cover[1]) set.add(card);
-    }
-    if (txt.includes('technical/hero.html')) {
-      for (const m of txt.matchAll(/\bimage(?:_secondary)?="(\/[^"]+)"/g)) set.add(m[1]);
     }
   }
   return [...set].sort();

@@ -1,0 +1,272 @@
+# 技術顧問線共用資料：/technical/、/technical/ai-agent-consulting/、/technical/web3-consulting/、/enterprise/
+# 服務內容、範圍、交付物都沿用原本頁面的文字（2026-12-26 改版時逐條搬過來），改這裡，幾頁一起變。
+# 硬規則：
+# - 不寫價格數字（2026-12-09 站主決定）；不寫雇主名；「目前沒有公開的 AI 導入客戶案例」要保留。
+# - 兩段互動（quiz）是幫訪客先想一輪，不是評估結果；換掉題目要連出處一起換。
+# - ways 的順序＝首屏沙盤上的山頭順序（assets/js/survey/hub.js 的 PEAKS），要一起改。
+
+ai:
+  name: AI Agent 導入
+  url: /technical/ai-agent-consulting/
+  service: ai_agent_consulting
+  # 三種合作方式。stuck＝首屏「你現在卡在哪一題」；go＝從首屏帶過去的那一段
+  ways:
+    - id: assess
+      name: 導入評估
+      pin: 導入評估
+      stuck: 不知道先讓 AI 做哪件工作
+      text: 盤點角色、工作流程、品質風險與工具現況，找出值得先試的場景及不該碰的邊界。
+      tag: 先決定從哪裡開始
+      go: "#route"
+      go_label: 先用四題量一件你手上的工作
+    - id: pilot
+      name: 小範圍實際試行
+      pin: 小範圍試行
+      stuck: AI 寫得快，檢查卻跟不上
+      text: 選一段小而真實的工作流程，由你的團隊在自己的程式碼庫操作；我負責方法、帶跑、審查與驗證。
+      tag: 用一段真實流程驗證
+      go: "#starting-points"
+      go_label: 看三種合作方式
+    - id: rules
+      name: 建立團隊規範
+      pin: 團隊規範
+      stuck: 每個人各用各的，做法沒辦法複製
+      text: 把有效做法整理成可重複的規範、操作模組與範本、程式碼審查關卡與成效檢查方式。
+      tag: 從個人做法變成團隊能力
+      go: "#starting-points"
+      go_label: 看三種合作方式
+  handles: 把 Agent 納入可重複、可驗證、可交付的工程流程，不是教大家多裝一個工具。
+  gets:
+    - name: 導入評估與路線圖
+      text: 適用場景、優先順序、依賴、風險、成功條件與下一步。
+    - name: AI Agent 工作流程規範
+      text: 背景資訊、角色分工、工具權限、執行循環、停止條件與人工驗證點。
+    - name: 可重用的操作模組與範本
+      text: 把一次成功轉成團隊能複製、維護與持續改善的操作資產。
+    - name: 成效與風險檢查方式
+      text: 不只看速度，也觀察返工、程式碼審查負擔、缺陷、可理解性與風險。
+  never: 不是外包開發，不以完成多少功能計價，也不接手產品程式碼。
+  problems:
+    - name: 不知道從哪條工作流程開始
+      text: 工具很多，卻不知道該先從需求、開發、測試、程式碼審查還是維運開始。
+    - name: 產出變快，品質卻不可預測
+      text: 程式碼增加了，審查、回歸驗證與安全檢查沒有跟上，風險只是在後移。
+    - name: 每個人各用各的，無法複製
+      text: 個人高手有成果，但團隊沒有共同背景資訊、操作規範、停止條件與驗收方式。
+    - name: 權限、資料與責任邊界不清
+      text: Agent 能讀什麼、改什麼、誰負責驗證，以及哪些資料不能進模型，都需要先定義。
+  # 四題量一件工作：每題三格＝平地、小坡、大坡。前三題的依據見 sources；第四題（多久做一次）和分級是這一頁自己定的，
+  # 次數少不算風險，所以第四題最多只算小坡（routes.js 的 slopes）。tip＝題目底下的一行提醒。
+  quiz:
+    - id: check
+      short: 對不對
+      q: 做完之後，怎麼確認它做對了？
+      o:
+        - { t: 有標準答案可以對, s: 跑測試，或和事先確認過的答案比 }
+        - { t: 要有人看過才知道, s: 先排好誰來看、看哪幾點 }
+        - { t: 現在還沒有可靠的檢查方式, s: 先補一個看得出對錯的檢查 }
+    - id: undo
+      short: 收不收得回來
+      q: 萬一做錯，收得回來嗎？
+      o:
+        - { t: 馬上退回, s: 退回上一版，沒有別人受影響 }
+        - { t: 要花一番工夫, s: 先約好怎麼退回，再動手 }
+        - { t: 收不回來, s: 最後那一步留給人來按 }
+    - id: touch
+      short: 會碰到什麼
+      q: 它會讀到什麼、動到什麼？
+      tip: 符合好幾樣，就選最需要小心的那一個。
+      o:
+        - { t: 只讀公開或模擬資料，只寫草稿, s: 不寄信、不付款，也連不到正式系統 }
+        - { t: 公司內部的程式、文件或測試環境, s: 只給這件工作用得到的權限 }
+        - { t: 客戶資料、付款、對外寄送或正式系統, s: 先把權限關小、資料隔開，再談哪一步要人核准 }
+    - id: often
+      short: 多久一次
+      q: 多久做一次？
+      o:
+        - { t: 每天或每週, s: 很快就能比較前後差別 }
+        - { t: 每個月, s: 試行期要拉長，才看得出差別 }
+        - { t: 一年幾次, s: 拿過去的案例重做一次來比較，或先試更常做的工作 }
+  # 結論（assets/js/survey/routes.js 的 judgeWork 決定給哪一個）
+  verdicts:
+    go:
+      t: 可以當第一個試點
+      s: 做得對不對有答案可以對，錯了也收得回來。先挑一小段，讓 AI 做，你的團隊來檢查。
+    prep:
+      t: 可以試，動手前先講好
+      s: 路上有小坡，不難走，先把下面的事排好再出發。
+    fix:
+      t: 先處理最陡的這一段
+      s: 有一道坡太陡，就是下面第一件事。先把它處理好，再回來看要不要交給 AI 試。
+    skip:
+      t: 先別從這件開始
+      s: 大坡不只一道。先換一件低風險、驗收清楚的，例如補測試、可以重現的缺陷或小型重構，做法站穩了再回來。
+  # 常見的工作先幫忙填好（a＝四題各選第幾格，0 起算；as＝這樣填的前提），訪客可以自己改
+  jobs:
+    - { t: 補測試, a: [0, 0, 1, 0], as: 每個功能該有什麼結果，已經寫清楚了 }
+    - { t: 修可以重現的錯誤, a: [0, 0, 1, 0], as: 照著步驟做，每次都看得到同一個錯誤 }
+    - { t: 寫每週報告, a: [1, 0, 1, 0], as: 數字都在公司系統裡，寄出去之前主管會看過 }
+    - { t: 升級套件, a: [1, 1, 1, 1], as: 有測試可以跑，但畫面還是要人再看一次 }
+    - { t: 改正式環境的設定, a: [1, 1, 2, 1], as: 改之前有備份，改壞了要花時間還原 }
+    - { t: 回客戶的信, a: [1, 2, 2, 0], as: 讓 AI 直接寄出，寄出去就收不回來 }
+  sources:
+    - name: Anthropic〈Building effective agents〉
+      url: https://www.anthropic.com/engineering/building-effective-agents
+      say: Agent 最能幫上忙的工作，要有清楚的成功條件、能收到回饋，也讓人看得到、管得到。
+    - name: OpenAI〈A practical guide to building agents〉
+      url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+      say: 工具的風險看四件事：只讀還是會改、收不收得回來、要多大的權限、會不會動到錢。
+
+web3:
+  name: Web3 技術顧問
+  url: /technical/web3-consulting/
+  service: web3_consulting
+  ways:
+    - id: feasible
+      name: 可行性評估
+      pin: 可行性評估
+      stuck: 這件事到底該不該上鏈
+      text: 界定問題、角色與信任邊界，比較不上鏈與上鏈方案、架構選項、風險及下一步。
+      tag: 先回答該不該做
+      go: "#route"
+      go_label: 先走一遍六道關卡
+    - id: proto
+      name: 評估＋顧問原型
+      pin: 顧問原型
+      stuck: 想先做一個小的試試看
+      text: 用 AI 協作完成範圍明確的初期原型，驗證最關鍵的技術假設、整合點或使用流程。
+      tag: 高階選配，費用較高
+      go: "#prototype"
+      go_label: 看原型做到哪裡為止
+    - id: review
+      name: 架構審查與技術把關
+      pin: 架構審查
+      stuck: 廠商給的架構，看不出好壞
+      text: 針對既有方案或合作廠商，檢查架構、依賴、風險、PoC 範圍與驗收條件。
+      tag: 不接手整包開發
+      go: "#starting-points"
+      go_label: 看三種合作方式
+  handles: 接受廣義 Web3 問題，從是否適用、架構與供應商比較，到範圍明確的顧問原型。
+  gets:
+    - name: 問題與可行性判斷
+      text: 業務問題、參與角色、信任假設、適用性與不上鏈替代方案。
+    - name: 架構與選項比較
+      text: 技術組件、鏈、供應商、整合方式、依賴與主要取捨。
+    - name: 風險與責任清單
+      text: 技術、營運、安全、資料與外部專業依賴，以及誰負責處理。
+    - name: PoC 範圍與驗收條件
+      text: 要驗證的假設、最小範圍、成功／停止條件與後續行動路線。
+  never: 不承接整包開發、發幣上架或募資，也不提供法律、合規或投資意見。
+  topics:
+    - name: 區塊鏈是否真的適用
+      text: 釐清要解的信任、協作、權利或資料問題，避免把一般資料庫需求硬包成 Web3。
+    - name: 產品與技術架構比較
+      text: 公鏈、聯盟鏈、鏈下服務、錢包、身分、預言機與供應商如何組合。
+    - name: 多鏈與系統整合
+      text: 檢查跨鏈、既有服務、資料交換與營運流程之間的依賴及風險。
+    - name: 資料存證與可驗證性
+      text: 評估資料可信、數位指紋、履歷、權限與跨單位驗證情境。
+    - name: Token、NFT 與社群機制
+      text: 從權利、用途、生命週期與營運責任判斷設計，不做發幣募資或上架代辦。
+    - name: 現實世界資產（RWA）與資產上鏈
+      text: 可檢查資產權利與技術生命週期；法律、監管與合規意見需由對應專業者提供。
+  # 六道是非題：順序照美國國土安全部科技局的流程圖（收錄在 NIST IR 8202 第 42 頁），文字是自己寫的。
+  # 原圖每一格寫的是「CONSIDER（先考慮）」，不是「用它就夠」；第二格另外標了稽核的例外，所以併進題目裡。
+  # use＝答「不是」時先考慮什麼（不能叫 no，YAML 會讀成布林值）；why＝為什麼到這裡就能停
+  quiz:
+    - short: 共用一份
+      q: 需要一份大家共用、內容一致的紀錄嗎？
+      use: 共用文件、Email 或試算表
+      why: 各記各的就行得通，不必動到區塊鏈。
+    - short: 好幾方寫
+      q: 會有兩個以上的單位往裡面寫，或要讓外面的人獨立查核嗎？
+      use: 一般資料庫
+      why: 只有一個單位在寫，外面也不必查核，自己管就好。
+    - short: 只加不改
+      q: 資料有變動時，可以留著舊紀錄，另外加一筆更正嗎？
+      use: 一般資料庫
+      why: 鏈上的紀錄是一筆一筆往後加的。想直接蓋掉舊資料，放上去反而麻煩。
+    - short: 不放機密
+      q: 寫進去的內容，讓參與的單位都看得到、一直留著，也沒關係嗎？
+      use: 加密的資料庫
+      why: 個資和機密先別寫上去，就算加密過也不適合。改用資料庫時，一起設好誰能讀、誰能改，並留下查閱紀錄。
+    - short: 喬不攏誰管
+      q: 各方對「這份資料誰來管」喬不攏嗎？
+      use: 找一方代管的資料庫
+      why: 大家都信得過同一個人來管，傳統做法就夠用。
+    - short: 要能查核
+      q: 之後要能回頭查每一筆是什麼時候寫的，有人動過也看得出來嗎？
+      use: 一般資料庫
+      why: 不必回頭查發生過什麼，就不需要區塊鏈。
+  verdicts:
+    maybe:
+      t: 可能值得往下評估
+      s: 六關都過，只代表問題的樣子適合。鏈上的紀錄證明不了東西真的交到誰手上，真正的結論還要看業務問題、參與角色、信任邊界與既有系統。
+    stop:
+      t: 先考慮
+  # 常見情況先幫忙填好（stop＝第幾題答「不是」，0 起算；-1＝六題都「是」；as＝這樣答的前提）。第一個是頁面打開時的預設
+  jobs:
+    - { t: 跨公司的產品履歷, stop: -1, as: 好幾家公司各自登錄交接，只加不改、不放個資；沒有哪一家能讓大家都放心代管，事後又要能查核 }
+    - { t: 部門自己的活動報名表, stop: 0, as: 只有自己部門會用到 }
+    - { t: 公司內部簽核, stop: 1, as: 同一家公司自己寫、自己查 }
+    - { t: 供應商共用的庫存表, stop: 2, as: 大家只想看到最新的數量，舊數字直接蓋掉 }
+    - { t: 跨院所共享的病歷, stop: 3, as: 要把病歷內容本身寫上去 }
+    - { t: 同集團共用的合約紀錄, stop: 4, as: 只放合約編號和日期，而且大家都信得過總公司 }
+  sources:
+    - name: NIST IR 8202〈Blockchain Technology Overview〉第 42 頁
+      url: https://nvlpubs.nist.gov/nistpubs/ir/2018/NIST.IR.8202.pdf
+      say: 收錄美國國土安全部科技局的判斷流程，六題的順序照它走。下一頁檢視瑞士兩位學者畫的類似流程，發現大多數的路走到「不需要」，只有少數走到「可能」。
+    - name: Wüst、Gervais〈Do you need a Blockchain?〉
+      url: https://eprint.iacr.org/2017/375
+      say: 上面說的那篇論文。
+
+# 合作流程（三頁共用）
+process:
+  - name: 免費 Email 洽詢
+    price: 免費
+    text: 提供組織、目前情況、想解決的問題與預計時程。我會先確認是否在顧問服務範圍，並回覆建議的下一步。
+  - name: 需求分析與合作規劃
+    price: 付費服務
+    text: 透過付費會議釐清問題、限制、相關角色與成功條件，形成初步判斷及後續合作範圍。
+  - name: 顧問合作
+    price: 確認範圍後報價
+    text: 依需求分析結果，以固定專案、顧問時數或持續合作推進；範圍、交付物與資料邊界另行約定。
+
+# 公開成果（/technical/#ai-builds）
+builds:
+  - name: 人類圖引擎與合盤測試
+    text: 展示 AI Coding 在複雜規則、圖形繪製與回歸驗證上的實作深度。
+    img: /assets/img/human-design/og-relationship.jpg
+    w: 1200
+    h: 630
+    alt: 人類圖合盤工具與連結視覺化畫面
+    links:
+      - { t: 操作公開工具, u: /human-design/relationship/ }
+  - name: Hermes × OpenRouter 影片產線
+    text: 串接 Agent、外部服務、背景工作、下載與產物驗證，形成能實際執行的完整流程。
+    img: /assets/img/hermes-openrouter-video/hermes-openrouter-video-banner.jpg
+    w: 1600
+    h: 900
+    alt: Hermes Agent 串接 OpenRouter 影片生成流程封面
+    links:
+      - { t: 閱讀實作紀錄, u: /technical/hermes-agent-openrouter-video-generation/ }
+  - name: 兩套 78 張原創塔羅牌
+    text: 從墨線復古制服女孩，到 Cute Luxe Cyber Tarot，展示大型圖像系列如何維持角色一致、數量精準並逐項人工檢查。
+    img: /assets/img/tarot/uniform/major-03.jpg
+    w: 768
+    h: 1152
+    alt: 史旺基制服女孩塔羅牌皇后牌面
+    links:
+      - { t: 查看 AI 製作案例, u: /tarot/lab/ }
+      - { t: Stable Diffusion 實驗, u: /claude-code/stable-diffusion-photography-experiment/ }
+
+# Web3 與工程經歷（/technical/#web3-proof、/technical/web3-consulting/#evidence）。稱謂照站主規定：曾擔任計畫主持人、不寫年份。
+record:
+  - name: 數發部計畫、跨產業實證與 TBSI
+    text: 曾擔任區塊鏈創新產業計畫主持人，推動 NFT 藝文集章、安心建築履歷與藝術品數位指紋存證等實證，協助建立 TBSI，並共同主辦第九屆台灣區塊鏈愛好者年會。
+  - name: 區塊鏈新創研發與商業化
+    text: 以 Scrum 領導研發團隊設計區塊鏈存證、擴容方案與 IC 整合；團隊獲企業投資，以及高通台灣創新競賽第二名、Meet Taipei Neo Star 三獎與 TTA Award。
+  - name: 東吳大學自 2019 年起持續授課
+    text: 長期整理區塊鏈原理、錢包交易、Bitcoin、Ethereum、DeFi、NFT、GameFi 與預測市場等主題。
+  - name: Web3／現實世界資產（RWA）研究與 NFT 實作
+    text: 持續整理 Web3 與現實世界資產的技術及產業脈絡；NFT、UCX、GMF 與 OpenSea 紀錄呈現早期實作經驗。

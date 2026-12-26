@@ -1,0 +1,11 @@
+{%- comment -%}常見問題：畫面上的問答與 FAQPage 結構化資料共用頁面 front matter 的 faq。參數：title（標題）、more（選填，問答下面那一句，可放連結）。{%- endcomment -%}
+<section class="ss{% if include.cream %} ss--cream{% endif %}" id="faq">
+  <div class="s-in s2">
+    <div><h2 class="s-h">{{ include.title }}</h2>{% if include.more %}<p class="s-p">{{ include.more }}</p>{% endif %}</div>
+    <div class="sf">
+      {% for item in page.faq %}<details><summary>{{ item.q }}</summary><div><p>{{ item.a }}</p>{% if item.link_url %}<p><a class="sk" href="{{ item.link_url | relative_url }}">{{ item.link_label }}</a></p>{% endif %}</div></details>
+      {% endfor %}
+    </div>
+  </div>
+  {% include faq-jsonld.html faq=page.faq %}
+</section>

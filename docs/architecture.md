@@ -33,6 +33,7 @@ default.html  →  head.html + header.html + {{ content }} + footer.html + scrip
                              software-engineering/ (軟體工程學習分享：大廳、timeline/ 五十多年的時間軸、八大主題 testing…security、superintelligence/ 八課、九區總覽 events people techniques books play ai-views industry generations glossary、單則頁、五張圖解、learn/from-zero/ 六幕)
                              llms.txt (整區頁面清單，給 AI 檢索用，由 _data/edu_zone.yml 的 llms 分組產生)
                              claude-code/ → 轉址 agentic-engineering/（ADR 0003）；ai-crypto-research/ → 轉址 agentic-engineering/#ai-research（ADR 0005）
+給企業        /enterprise/   ← 可以轉寄給同事的一頁說明（和技術顧問線同一套樣式）
 洽詢          /contact/      ← 全站單一洽詢表單；?service=<topic>&from=<page> 預選主題並帶 GA4 來源（option value 是 GA4 連續性鍵，改名只改顯示文字）
 人類圖        /human-design/ ← client-side tool (see Human Design Generator below)
 職場塔羅      /tarot/        ← client-side tool (see Tarot Reflection Tool below); compare.html = 原版偉特對照頁; daily/ = 今日一牌
@@ -44,6 +45,15 @@ default.html  →  head.html + header.html + {{ content }} + footer.html + scrip
 媒體報導      /press/
 NFT策展       /nft/          ← separate mini-site, copied as-is (no layouts or front matter; files added here go live); index.html includes client-side wallet-connect CloneX gallery (publicnode RPC + Arweave, local-first images with on-chain fallback)
 ```
+
+## 技術顧問線（`/technical/`、`/technical/ai-agent-consulting/`、`/technical/web3-consulting/`、`/enterprise/`、`/contact/`；2026-12-26 改版）
+
+- **文字**：`_data/advisory.yml`（合作方式、交付物、不做什麼、兩段互動的題目與結論、流程、公開成果、經歷）；資歷列表讀 `_data/enterprise_evidence.yml`，工作坊與培訓讀 `_data/courses/agentic_engineering.yml`。`ways` 的順序＝首屏沙盤的山頭順序（`hub.js` 的 `PEAKS`）。
+- **片段**：`_includes/survey/`（`process` 流程、`faq` 問答＋FAQPage、`evidence` 資歷、`workshop` 工作坊）。
+- **程式**：`assets/js/survey/`。`terrain.js` 即時地形（WebGL2，JS 的 `height()` 和 GLSL 的 `land()` 是同一條式子，要一起改）；`routes.js` 兩段互動的判斷（純函式，測試直接載入）；`hub.js` 首頁沙盤；`walk.js` AI 與 Web3 兩頁走進地形；`flow.js` AI 頁的瓶頸示意動畫；`page.js` 影片、換圖、複製重點。
+- **帶去洽詢頁**：按下「帶著這個結果來信」才把答案存進 `sessionStorage` 的 `brief:ai_route`、`brief:web3_route`（各存各的，不和教育區的 `edu_brief` 共用，才不會帶到別門課的舊內容）。看的是例子就寫「我參考的例子」，訪客自己的那一行留空。洽詢頁左邊的圖跟著主題換（頁面最下面的 `PICS`，圖檔在 `survey.css` 的 `.ct[data-pic]`）。
+- **量測**：挑題目、按例子、作答都記 `advisory_decide`（`place`：`technical_hub`、`ai_route`、`web3_route`；`choice`：選了哪一題或得到哪個結論）。
+- **測試**：`tests/survey.test.mjs`。
 
 ## nav_active Values
 
@@ -157,7 +167,7 @@ A client-side tool framed as a **workplace reflection** aid (not fortune-telling
 - **版型元件**（`_includes/education/`）：大廳用 `hall-hero`、`living`（會動的插畫）、`station`（一站）、`bubbles`（問題泡泡＋搜尋）、`articles`（文章列）；每頁共用 `zone-nav`、`team-band`（中段培訓帶）、`zone-end`、`zone-jsonld`；企業培訓頁用 `line`（關掉一道檢查的互動）、`files`、`talks`、`ask`、`who-photo`；模特兒課兩頁用 `lens-pen`（紅蠟筆筆觸，頁首放一次）、`lens-proof`（印樣）、`lens-film`（整排底片）、`lens-spread`（大張照片＋在家練）、`lens-sky`（那天的三小時）、`lens-case-art`（手繪線稿）；`kt` 處理大標斷行。**元件裡的變數一律加自己的前綴**：Jekyll 的 include 和頁面共用變數，同名會互相蓋掉而且不報錯。
 - **樣式**：`edu-zone.css`（整區）、`edu-hall.css`（有 `art` 的頁）、`edu-course.css`（兩個企業培訓頁）、`edu-lens.css`（模特兒課兩頁，接在 `edu-hall.css` 後面）。
 - **程式**：`edu-zone.js`（整區：事件紀錄、複製）、`edu-hall.js`＋`living-art.js`（大廳）、`edu-hub.js`（總入口的地圖與課程建議單）、`edu-line.js`（企業培訓頁）、`edu-lens.js`（模特兒課兩頁）。新增互動元件時，在 `edu-zone.js` 的 `MAP` 加一列，才會記到有沒有人用。
-- **課程建議單與「談這一種」**：內容存進瀏覽器這個分頁的 `sessionStorage.edu_brief`，`/contact/` 只在 `from=edu_planner`、`from=edu_format` 或 `from=model_coaching_card`（模特兒課的洽詢小卡）時帶進訊息欄，不進網址。
+- **課程建議單與「談這一種」**：內容存進瀏覽器這個分頁的 `sessionStorage.edu_brief`，`/contact/` 只在 `from=edu_planner`、`from=edu_format`、`from=model_coaching_card`（模特兒課的洽詢小卡）時帶進訊息欄，不進網址。兩個顧問頁的四題與六題另外存（見「技術顧問線」）。
 
 ## Education — AI 路徑（`/education/agentic-engineering/`, `/education/ai/`）
 
