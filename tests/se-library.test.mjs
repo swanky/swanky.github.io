@@ -166,7 +166,7 @@ test('技術偶像：每一位的內容齊全，連到的頁面和照片都存�
     const T = '(?:"[^"]+"|[^,{}"][^,{}]*)'; assert.match(val(b, 'go'), new RegExp(`^\\{t: ${T}, u: "[^"]+", d: ${T}\\}$`), `${who} 的「從這裡開始」有沒加引號的半形逗號，會被切成兩半`);
     for (const k of ['in', 'src']) if (val(b, k)) assert.match(val(b, k), new RegExp(`^\\[(?:\\{t: ${T}, u: (?:"[^"]+"|/[^,{}"]+)\\}(?:, )?)*\\]$`), `${who} 的 ${k} 有沒加引號的半形逗號，標題會被切成兩半`);
     const [, kind, to] = val(b, 'vs').match(/^\{(k|p): ([\w-]+), w: (?:"[^"]+"|[^,{}"]+)\}$/) ?? []; assert.ok(kind === 'k' ? byKey.has(to) : ids.has(to) && to !== who, `${who} 對照的 ${to} 不存在`);
-    for (const [, u] of (val(b, 'in') ?? '').matchAll(/u: (\/[^}]+)\}/g)) {
+    for (const [, u] of (val(b, 'in') ?? '').matchAll(/u: "?(\/[^}"]+)"?\}/g)) {
       const slug = u.match(/^\/technical\/([^/]+)\/$/)?.[1];
       assert.ok(slug ? readdirSync(join(ROOT, '_posts')).some((f) => f.endsWith(`-${slug}.md`)) : urls.has(u) || existsSync(join(ROOT, u, 'index.html')), `${who} 連的 ${u} 不存在`);
     }
@@ -175,10 +175,13 @@ test('技術偶像：每一位的內容齊全，連到的頁面和照片都存�
   }
   assert.deepEqual(people.filter((b) => /(?<![其吉])[他她]/.test(['l', 'w', 'vs'].map((k) => val(b, k)).join())).map(id), ['buolamwini'], '出處沒有寫的，不用「他」「她」');
   for (const b of groups) { const n = people.filter((p) => val(p, 'g') === id(b)).length; assert.ok(n && JSON.parse(val(b, 'links')).flat().every((i) => i < n), `${id(b)} 的連線超出人數`); }
+  assert.equal(people.filter((p) => groups.some((b) => id(b) === val(p, 'g'))).length, 54, '有人的 g 不在七群裡，星圖和名錄都看不到');
+  assert.equal(routes.length, 7); for (const b of routes) assert.equal(new Set([...val(b, 'go').matchAll(/\{p: ([\w-]+),/g)].map((m) => m[1])).size, 3, `「${id(b)}」要剛好推薦三位，頁面上寫的是「先讀這三位」`);
   for (const b of routes) for (const [, p] of val(b, 'go').matchAll(/\{p: ([\w-]+),/g)) assert.ok(people.some((x) => id(x) === p && val(x, 'f').slice(1, -1).split(', ').includes(id(b))), `「${val(b, 't')}」推薦 ${p}，但那一位的 f 沒有寫 ${id(b)}`);
   for (const [, p, m] of yml.split('\nread:\n')[1].split('\npeople:\n')[0].matchAll(/\{p: ([\w-]+), m: "(\d+)"/g)) assert.ok(ids.has(p) && /^[0-3]{5,12}$/.test(m), `五格尺的 ${p} 有問題`);
   assert.match(page, /p\.ph\.by[\s\S]+p\.ph\.lic/, '照片要寫作者和授權');
-  assert.match(read('_layouts/se-item.html'), /in site\.data\.se_idols\.people[\s\S]+idols\//, '圖書館的單則頁要能走到有關的那幾位');
+  assert.match(page, /data-list>[\s\S]+type="search"[\s\S]+data-group[\s\S]+data-g="[\s\S]+data-s="[^>]*p\.a [\s\S]+se-library\.js/, '名錄要能搜尋，別名（李飛飛、antirez）也找得到');
+  assert.match(read('_layouts/se-item.html'), /in site\.data\.se_idols\.people[\s\S]+x\.u == page\.url[\s\S]+idols\//, '圖書館的單則頁要能走到有關的那幾位');
 });
 
 test('五張圖解結尾的「接著看」都連到存在的條目，每張三則', () => {

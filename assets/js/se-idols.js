@@ -1,7 +1,7 @@
 /* 技術偶像圖鑑（/education/software-engineering/idols/）：
    1) 選一種「想學什麼」，適合的星星亮起來，列出先讀哪三位。
    2) 滑過或用鍵盤停在一顆星，旁邊跳出那個人的一句話；文字直接拿名錄裡的，不另外寫一份。
-   3) 點星星、點名字、帶著 # 進來，都會打開名錄裡的那一位。
+   3) 點星星、點名字、帶著 # 進來，都會打開名錄裡的那一位；名錄的搜尋在 se-library.js。
    沒有 JS 時，每條路線全部列出、名錄照樣可以點開（is-js 由頁面裡的一行腳本先加上，畫面才不會跳）。 */
 (() => {
   const M = document.querySelector('.idm'); if (!M) return;
@@ -36,15 +36,21 @@
   const hide = () => { tip.hidden = true; };
   if (matchMedia('(hover: hover)').matches) stars.forEach((s) => { s.addEventListener('pointerenter', () => show(s)); s.addEventListener('pointerleave', hide); });
   stars.forEach((s) => { s.addEventListener('focus', () => { if (s.matches(':focus-visible')) show(s); }); s.addEventListener('blur', hide); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
 
-  /* 打開名錄裡的那一位 */
+  /* 打開名錄裡的那一位；正好被搜尋藏起來的，先清掉搜尋的字 */
+  const find = document.querySelector('.idl input[type="search"]');
   const open = (id) => {
-    const d = id && document.getElementById(id); if (!d || !d.matches('.idp')) return;
-    d.open = true; all('.idp.is-hit').forEach((x) => x.classList.remove('is-hit')); d.classList.add('is-hit');
+    all('.idp.is-hit').forEach((x) => x.classList.remove('is-hit'));
+    const d = id && document.getElementById(id); if (!d) return;
+    if (d.closest('[hidden]')) { find.value = ''; find.dispatchEvent(new Event('input')); }
+    if (d.matches('.idp')) { d.open = true; d.classList.add('is-hit'); }
   };
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('main a[href^="#"]'); if (a) { hide(); open(a.hash.slice(1)); } });
   addEventListener('hashchange', () => open(location.hash.slice(1))); open(location.hash.slice(1));
 
-  const b = document.querySelector('.idl__all'), rows = all('.idp'); b.hidden = false;
-  b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; rows.forEach((d) => { d.open = on; }); b.setAttribute('aria-pressed', on); b.textContent = on ? '全部收起來' : '全部展開'; });
+  /* 按鈕上的字看實際開了幾位，一位一位收起來也對得上 */
+  const b = document.querySelector('.idl__all'), rows = all('.idp'), full = () => rows.every((d) => d.open);
+  b.addEventListener('click', () => { const on = !full(); rows.forEach((d) => { d.open = on; }); });
+  rows.forEach((d) => d.addEventListener('toggle', () => { b.textContent = full() ? '全部收起來' : '全部展開'; }));
 })();

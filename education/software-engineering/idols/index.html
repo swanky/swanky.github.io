@@ -97,15 +97,19 @@ nav_active: education
     </div>
   </section>
 
-  <div class="sel-wrap sei-body idl" id="all">
-    <header class="idl__t"><div><h2>{% include education/kt.html t="一位一位｜慢慢認識" %}</h2><p>每一列都可以點開：可以學什麼、從哪一篇開始、和誰對照著看。</p></div>
-      <p data-ez-widget="idol_all" data-ez-kind="expand"><button type="button" class="idl__all" aria-pressed="false" hidden>全部展開</button></p></header>
+  <div class="sel-wrap sei-body idl" id="all" data-list>
+    <header class="idl__t"><div><h2>{% include education/kt.html t="一位一位｜慢慢認識" %}</h2><p>每一列都可以點開：可以學什麼、從哪一篇開始、和誰對照著看。</p></div></header>
+    <div class="sel-tools" hidden>
+      <label class="sei-find"><span class="visually-hidden">搜尋這 {{ total }} 位</span><i class="bi bi-search" aria-hidden="true"></i><input type="search" placeholder="打名字，或 測試、資安、課程" autocomplete="off"></label>
+      <p data-count data-unit="位" aria-live="polite"></p>
+      <p data-ez-widget="idol_all" data-ez-kind="expand"><button type="button" class="idl__all">全部展開</button></p>
+    </div>
     {% for g in D.groups %}{% assign ps = D.people | where: 'g', g.id %}
-    <section class="idg" id="g-{{ g.id }}" aria-labelledby="h-{{ g.id }}">
+    <section class="idg" id="g-{{ g.id }}" data-group aria-labelledby="h-{{ g.id }}">
       <header><h2 id="h-{{ g.id }}">{{ g.t }}</h2><p>{{ g.one }}</p><small>{{ ps | size }} 位</small></header>
       <div class="idg__l" data-ez-widget="idol" data-ez-kind="expand">{% for p in ps %}
         {%- if p.vs.k -%}{%- assign v = all | where: 'key', p.vs.k | first -%}{%- assign vu = v.u | relative_url -%}{%- assign vt = v.t -%}{%- else -%}{%- assign v = D.people | where: 'id', p.vs.p | first -%}{%- assign vu = v.id | prepend: '#' -%}{%- assign vt = v.n -%}{%- endif -%}
-        <details class="idp" id="{{ p.id }}"{% if p.id == D.people[0].id %} open{% endif %}>
+        <details class="idp" id="{{ p.id }}" data-g="{{ g.id }}" data-s="{{ p.n | escape }} {{ p.s | escape }} {{ p.a | join: ' ' | escape }} {{ g.t }} {{ p.r | escape }} {{ p.l | escape }} {{ p.w | escape }} {{ p.go.t | escape }}"{% if p.id == D.people[0].id %} open{% endif %}>
           <summary><span class="idp__f">{% if p.ph %}<img src="{{ '/assets/img/se-library/' | append: p.ph.s | append: '.webp' | relative_url }}" width="320" height="320" alt="{{ p.ph.alt | escape }}" loading="lazy" decoding="async">{% else %}<i aria-hidden="true"></i>{% endif %}</span>
             <span class="idp__w"><b class="idp__n">{{ p.n | escape }}</b><small class="idp__r">{{ p.r | escape }}</small></span><span class="idp__l">{{ p.l | escape }}</span></summary>
           <div class="idp__b">
@@ -125,4 +129,5 @@ nav_active: education
   </div>
   {% include se-lib/more.html now="idols" %}
 </main>
+<script src="{{ '/assets/js/se-library.js' | relative_url }}?v=20261223-1" defer></script>
 <script src="{{ '/assets/js/se-idols.js' | relative_url }}?v=20261226-1" defer></script>
