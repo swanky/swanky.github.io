@@ -17,6 +17,9 @@
 .sel :where(ol, ul) { list-style: none; }
 .sel :where(p, dd, li, span, b) { text-wrap-style: pretty; }
 .sel a { color: inherit; }
+/* 連結的顏色跟內文一樣，要有底線才看得出能點。優先度壓到最低：整塊是連結的卡片，自己寫 text-decoration: none 就蓋得過去 */
+:where(.sel :is(p, li, dd, small, figcaption, h3)) > a:where(:not([class])) { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 60%, transparent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+:where(.sel :is(p, li, dd, small, figcaption, h3)) > a:where(:not([class]):hover) { text-decoration-color: currentColor; }
 .sel-wrap { width: min(1180px, 100% - clamp(40px, 8vw, 96px)); margin-inline: auto; }
 #header, #header.header-scrolled { background: #1c1a17 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .sel :focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; border-radius: 4px; }
@@ -52,7 +55,6 @@
 .sel-fig.is-small img { width: auto; max-width: 100%; margin-inline: auto; }
 .sel-fig figcaption { display: grid; gap: 3px; margin-top: 12px; font-size: .92rem; line-height: 1.6; color: rgba(255, 253, 249, .84); }
 .sel-fig figcaption small { font-size: .82rem; color: rgba(255, 253, 249, .66); overflow-wrap: anywhere; }
-.sel-fig figcaption a { text-underline-offset: 3px; }
 .sel-hero__art { justify-self: end; width: 100%; max-width: 380px; color: var(--paper); }
 .sel-hero--play .sel-hero__art { max-width: 440px; }
 .sel-art { display: block; width: 100%; height: auto; }
@@ -119,10 +121,8 @@
 .sel-think details p { font-size: 1.1rem; }
 .sel-voice blockquote p { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.2rem, 1.7vw, 1.4rem); line-height: 1.8; }
 .sel .sel-voice__src { font-size: .96rem; line-height: 1.8; color: var(--muted); }
-.sel-voice__src a { text-underline-offset: 3px; }
 .sel-note { font-size: .98rem; line-height: 1.85; color: var(--muted); padding-top: 18px; border-top: 1px solid var(--line); }
-.sel-note a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.sel-note a:hover { color: var(--deep); text-decoration-color: currentColor; }
+.sel-note a:hover { color: var(--deep); }
 .sel-pro { border: 2px solid var(--ink); border-radius: 14px; background: #fff; }
 .sel-pro summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 18px; padding: 20px clamp(18px, 2.6vw, 28px); cursor: pointer; list-style: none; }
 .sel-pro summary span { font-size: .92rem; color: var(--deep); font-weight: 700; }
@@ -186,7 +186,6 @@
 .sel-foot { padding: clamp(36px, 4.6vw, 60px) 0 clamp(56px, 7vw, 100px); }
 .sel-src ol { list-style: decimal; margin-top: 14px; padding-left: 1.4em; }
 .sel-src li { font-size: .98rem; line-height: 1.8; overflow-wrap: anywhere; }
-.sel-src li a { text-underline-offset: 3px; }
 .sel-src p { margin-top: 14px; font-size: .92rem; color: var(--muted); }
 .sel-side .sel-src h2 { font-family: var(--font-sans); font-size: 1.02rem; font-weight: 700; }
 .sel-side .sel-src ol { margin-top: 10px; padding-top: 11px; border-top: 1px solid var(--line); }

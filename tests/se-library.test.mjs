@@ -57,6 +57,8 @@ test('頁面之間的連結都連得到', () => {
   };
   pages.forEach((p) => seen(p, p));
   assert.deepEqual(bad, []);
+  /* 連結的顏色跟內文一樣，少了底線就看不出能點（2026-12-26 站主同意補上） */
+  for (const [f, root] of [['se-library', '.sel'], ['se-topic', '.tpc']]) assert.ok(read(`assets/css/${f}.css`).includes(`:where(${root} :is(p, li, dd, small, figcaption, `) && /> a:where\(:not\(\[class\]\)\) \{ text-decoration: underline;/.test(read(`assets/css/${f}.css`)), `${f}.css 少了內文連結的底線`);
 });
 
 test('事故、人物、做法每一則都有照片；每張照片都有檔案、替代文字、作者、授權和來源頁', () => {

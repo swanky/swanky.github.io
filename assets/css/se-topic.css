@@ -24,6 +24,9 @@ main.tpc { overflow-x: clip; }
 .tpc :where(img) { display: block; }
 .tpc :where(i) { font-style: normal; }
 .tpc a { color: inherit; text-underline-offset: 4px; }
+/* 連結的顏色跟內文一樣，要有底線才看得出能點。優先度壓到最低：整塊是連結的卡片，自己寫 text-decoration: none 就蓋得過去 */
+:where(.tpc :is(p, li, dd, small, figcaption, .bd-i > div)) > a:where(:not([class])) { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 60%, transparent); text-decoration-thickness: 1px; }
+:where(.tpc :is(p, li, dd, small, figcaption, .bd-i > div)) > a:where(:not([class]):hover) { text-decoration-color: currentColor; }
 .tpc [hidden] { display: none !important; }
 .tpc :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
 .tpc .kt { display: inline-block; }
@@ -377,7 +380,7 @@ html:not(.tpjs) .run { display: none; } html:not(.tpjs) .gl--d a { --ct: var(--i
 .bd .go { width: 100%; margin-top: 18px; }
 .bd-more { margin-top: 20px; border-top: 3px solid var(--ink); } .tpc .bd-more summary { padding: 12px 0; font: 600 1.24rem/1.4 var(--font-display); }
 .bd-more > dl > div:first-child { border-top: 1px solid var(--line); }
-.bd-m a { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); } .bd-m small { margin-right: .7em; font-size: .9rem; color: var(--muted); }
+.bd-m a { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); } .bd-m small { display: inline-block; margin-right: .7em; font-size: .9rem; color: var(--muted); }
 
 /* 頁尾清單 */
 .itms { background: var(--cream); }
