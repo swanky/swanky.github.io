@@ -92,3 +92,12 @@ test('尊重「減少動態效果」，也留了只看靜態圖的網址參數',
   }
   assert.match(post, /prefers-reduced-motion: reduce/);
 });
+
+test('第一幕是內文第一個元素，標題一畫出來就斷對行', () => {
+  // universe.css 用 .uv-act:first-child 拿掉第一幕的上邊距。前面多一個元素，整個第一屏會往下掉
+  const body = post.slice(post.indexOf('\n---', 4)).replace(/^\s*---\s*/, '').replace(/^\{::nomarkdown\}\s*/, '');
+  assert.ok(body.startsWith('<section class="uv-act" data-act="open"'), body.slice(0, 80));
+  const title = post.match(/^title: "(.+)"/m)[1], rule = post.match(/\.match\(\/(\^\(.+?\)\$)\/\)/)?.[1];
+  assert.ok(rule, '找不到標題斷行的程式');
+  assert.deepEqual(title.match(new RegExp(rule))?.slice(1), ['從金木水火土到電，', 'AI 能帶我們', '走向星際嗎？']);
+});

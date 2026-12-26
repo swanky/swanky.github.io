@@ -23,9 +23,6 @@ const acts = [...document.querySelectorAll('.uv-act')].map((el) => {
     lines: [...el.querySelectorAll('[data-at],[data-mat]')].map((n) => { const [a, b] = span(n); return { n, a, b, k: -1 }; }), live: [...el.querySelectorAll('[data-live]')] };
 });
 
-// 標題照語意斷行，不把「AI」留在前一行
-const title = document.querySelector('.article-header h1'), words = title?.textContent.trim().match(/^(.+?，)(AI .+?)(走向.+)$/);
-if (words) title.replaceChildren(...words.slice(1).map((w) => { const s = document.createElement('span'); s.className = 'uv-ph'; s.textContent = w.replace(/ /g, '\u00a0'); return s; }));
 
 if (acts.length && root) start();
 

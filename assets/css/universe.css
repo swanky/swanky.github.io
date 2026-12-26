@@ -27,6 +27,12 @@ body { background: transparent; color: #cfd6e2; }
 @keyframes uv-cue { 0%, 100% { transform: none; opacity: .75; } 50% { transform: translateY(7px); opacity: 1; } }
 .uv .article-cover { position: absolute; z-index: 1; top: 0; left: 50%; width: 100vw; max-width: none; height: 100vh; margin: 0 0 0 -50vw; transition: opacity .7s; background: #131f3c; }
 .uv .article-cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 0; box-shadow: none; }
+/* 直式畫面：動畫接手以前，封面先擺成動畫第一格的樣子，才不會先看到切一半的臉、再跳成另一張。
+   數字跟著 open.js 的 fit：取圖的左 10%～72%，下面淡進深藍的水 */
+@media (max-aspect-ratio: 999/1000) {
+  .uv .article-cover { overflow: hidden; background: linear-gradient(#1a1e34 107vw, #0b0f1d 162vw); }
+  .uv .article-cover img { width: 161.29vw; max-width: none; height: auto; margin-left: -16.13vw; -webkit-mask-image: linear-gradient(#000 76%, rgba(0, 0, 0, .9) 84%, rgba(0, 0, 0, .62) 91%, rgba(0, 0, 0, .28) 96%, transparent); mask-image: linear-gradient(#000 76%, rgba(0, 0, 0, .9) 84%, rgba(0, 0, 0, .62) 91%, rgba(0, 0, 0, .28) 96%, transparent); }
+}
 .uv-first .article-cover { opacity: 0; pointer-events: none; }
 
 /* ── 內文 ── */
@@ -108,7 +114,7 @@ body { background: transparent; color: #cfd6e2; }
   .uv-cue i { margin: 0; font-size: 1.1rem; }
   .uv .article-header h1 { max-width: none; font-size: clamp(1.7rem, min(9.7vw, 2.05rem + 1.2vw), 4rem); }   /* 最長的一段是九個字，320px 也要排得下 */
 }
-@media (max-width: 345px) { .uv .uv-text .uv-center { font-size: 1.32rem; } }   /* 「懂得用金、木、水、火、土，」十三個字要排在同一行 */
+@media (max-width: 345px) { .article-header h1 { font-size: 1.75rem; } .uv .uv-text .uv-center { font-size: 1.32rem; } }   /* 「懂得用金、木、水、火、土，」十三個字要排在同一行 */
 /* 兩扇窗：信封在下面，標題和字幕放上面 */
 .uv .post-content [data-act="windows"] .uv-text :is(h2, p:not(.uv-note)) { bottom: auto; top: calc(var(--header-h, 76px) + 6.5vh); margin: 0; }
 .uv [data-act="windows"] .uv-text::before { inset: 0; background: radial-gradient(ellipse 80% 54% at 0 12%, rgba(3, 5, 11, .80), rgba(3, 5, 11, .40) 52%, transparent 80%), linear-gradient(to top, rgba(3, 5, 11, .90), rgba(3, 5, 11, .62) 13%, transparent 27%); }

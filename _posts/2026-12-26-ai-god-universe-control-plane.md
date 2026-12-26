@@ -218,9 +218,9 @@ extra_css: |
     .uc-note .uc-plot svg {width: calc(100% - 8px)}
   }
 extra_head: |
-  <link rel="stylesheet" href="/assets/css/universe.css?v=20261226a">
+  <link rel="stylesheet" href="/assets/css/universe.css?v=20261226b">
   <script>(function(h,q){if(!/[?&]still/.test(q)&&(/[?&]motion/.test(q)||!matchMedia('(prefers-reduced-motion: reduce)').matches)&&window.WebGL2RenderingContext)h.classList.add('uv')})(document.documentElement,location.search)</script>
-  <script type="module" src="/assets/js/universe/main.js?v=20261226a"></script>
+  <script type="module" src="/assets/js/universe/main.js?v=20261226b"></script>
   <script type="module" src="/assets/js/universe/figs.js?v=20261226a"></script>
 ---
 
@@ -240,6 +240,7 @@ extra_head: |
       <p class="uv-note" data-unit="s" data-at="2.15 99">年代是目前找到的證據，不一定是起點，出處寫在下一章。球面是示意，最後一顆背後的星系由哈伯望遠鏡拍下<a href="https://esahubble.org/images/heic0611b/">[117]</a>。</p>
     </div>
   </div>
+  <script>/* 標題照語意斷行。放在這裡是為了第一次畫出來就對，不必等 main.js */(function(t){var w=t&&t.textContent.trim().match(/^(.+?，)(AI .+?)(走向.+)$/);if(!w)return;t.textContent='';w.slice(1).forEach(function(x){var s=document.createElement('span');s.className='uv-ph';s.textContent=x.replace(/ /g,'\u00a0');t.appendChild(s)})})(document.querySelector('.article-header h1'))</script>
 </section>
 {:/nomarkdown}
 
