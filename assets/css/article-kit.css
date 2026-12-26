@@ -1,0 +1,152 @@
+/*
+ * article-kit.css：長文共用的版塊（配 assets/js/article-kit.js；步驟動畫圖另外用 article-fx）
+ *
+ *   .ak-tag.is-core|is-opt|is-gone   指令或做法的狀態標籤
+ *   .ak-say                          一句可以直接複製的話（程式會加上複製鈕）
+ *   .ak-catch / .ak-more / .ak-try   要小心的地方、往深一層（details）、今天就能試
+ *   .ak-keep                         更新文章時，上一版的說法原樣留著的地方
+ *   .ak-tabs / .ak-pick              圖上面的切換鈕
+ *   table.ak-table                   手機上每一列自己排成一塊，不用左右捲
+ */
+
+.ak-sans,
+.post-content .ak-say,
+.post-content .ak-tag {
+  font-family: "Lato", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+.article-header h1 { font-size: clamp(1.7rem, 7.2vw, 3.25rem); line-height: 1.3; }
+.article-header h1,
+.post-content h2,
+.post-content h3 { word-break: keep-all; overflow-wrap: anywhere; }
+.post-content .article-toc-items > li > a { display: block; padding: .22rem 0; }
+.post-content .article-toc-items > li[data-plain]::before { counter-increment: none; content: "・"; } /* 全貌、參考資料不佔章節編號 */
+
+/* 全站的行內程式碼不換行；這裡有很長的指令，手機上要能斷，才不會撐破版面 */
+.post-content :is(p, li, td, th, summary) code { white-space: normal; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* 指令區塊：太長的一行往下折，不用左右捲才看得完 */
+.post-content pre, .post-content pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---------- 狀態標籤 ---------- */
+.post-content .ak-tag {
+  display: inline-block;
+  margin: 0 .15em;
+  padding: 0 .6em;
+  border: 1px solid #d8c48d;
+  border-radius: 999px;
+  background: #fff6dd;
+  color: #6d4a00;
+  font-size: .8em;
+  font-weight: 700;
+  line-height: 1.75;
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: .08em;
+}
+.post-content .ak-tag.is-core { border-color: #E5A300; background: #E5A300; color: #232020; }
+.post-content .ak-tag.is-opt { border-color: #a9c3e6; background: #eaf2fc; color: #1b4f86; }
+.post-content .ak-tag.is-gone { border: 1px dashed #b3a99a; background: #f4f0e9; color: #655c50; }
+
+/* ---------- 可以直接複製的一句話 ---------- */
+.post-content .ak-say {
+  position: relative;
+  margin: 1.1em 0 1.5em;
+  padding: .95em 1.15em 3.4em;
+  border-radius: 4px 16px 16px 16px;
+  background: #e9f1fc;
+  color: #17243b;
+  font-size: 1.02rem;
+  line-height: 1.8;
+}
+.post-content .ak-say > :last-child { margin-bottom: 0; }
+.post-content .ak-say p { margin: 0 0 .5em; color: inherit; }
+.post-content .ak-say small { display: block; color: #46587a; font-size: .86em; line-height: 1.6; }
+html:not(.ak-js) .post-content .ak-say { padding-bottom: .95em; }
+.ak-copy {
+  position: absolute;
+  right: 11px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 3px 15px;
+  border: 1px solid rgba(23, 36, 59, .3);
+  border-radius: 999px;
+  background: #fff;
+  color: #17243b;
+  font: 600 14.5px/1.4 "Lato", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  cursor: pointer;
+}
+.ak-copy:hover { border-color: #17243b; }
+.ak-copy:focus-visible { outline: 3px solid #1f5fd0; outline-offset: 2px; }
+
+/* ---------- 圖上面的切換鈕（.ak-tabs 換整張圖的走法，.ak-pick 換一個條件） ---------- */
+.ak-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+:is(.ak-tabs, .ak-pick) button {
+  min-height: 40px;
+  padding: 6px 17px;
+  border: 1.5px solid #cdbf9f;
+  border-radius: 999px;
+  background: #fff;
+  color: #232020;
+  font: 600 15px/1.3 "Lato", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+.ak-pick button { min-height: 38px; padding: 5px 14px; font-size: 14.5px; }
+:is(.ak-tabs, .ak-pick) button:hover { border-color: #8a5d00; background: #fff8e6; }
+:is(.ak-tabs, .ak-pick) button[aria-pressed="true"] { border-color: #16275c; background: #16275c; color: #fff; }
+:is(.ak-tabs, .ak-pick) button:focus-visible { outline: 3px solid #e5a300; outline-offset: 2px; }
+@media (max-width: 767px) { .ak-tabs button { flex: 1 1 auto; padding: 6px 12px; } }
+/* 沒有 JavaScript：切換鈕收起來，每一種走法的說明全部列出來（Bootstrap 的 [hidden] 帶 !important，要蓋得過） */
+@media (scripting: none) {
+  .ak-tabs, .ak-pick { display: none !important; }
+  .fx .fx-notes[hidden] { display: block !important; }
+  .fx .fx-notes[aria-label]::before { content: attr(aria-label); display: block; margin: 12px 0 6px; font-weight: 700; }
+}
+
+/* ---------- 要小心的地方、往深一層、今天就能試 ---------- */
+.post-content :is(.ak-catch, .ak-more, .ak-try, .ak-keep) { margin: 1.5em 0 1.7em; font-size: 1rem; line-height: 1.85; }
+.post-content :is(.ak-catch, .ak-more, .ak-try, .ak-keep) p { margin: 0 0 .75em; }
+.post-content :is(.ak-catch, .ak-try, .ak-keep) > :last-child { margin-bottom: 0; }
+.post-content .ak-h { display: flex; align-items: center; gap: 8px; margin: 0 0 .4em; color: #7a5200; font: 700 15.5px/1.5 "Lato", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; }
+
+.post-content .ak-catch { padding: 1em 1.2em; border-left: 4px solid #E5A300; border-radius: 0 12px 12px 0; background: #f8f3ea; }
+.post-content .ak-try { padding: 1em 1.2em 1.15em; border: 2px solid #E5A300; border-radius: 14px; background: #fff; }
+.post-content .ak-try ol { margin: 0 0 .75em; }
+.post-content .ak-try li > .ak-say { margin: .5em 0 .6em; }
+.post-content .ak-keep { padding: .2em 0 .2em 1.15em; border-left: 3px solid #d9d0c2; }
+.post-content .ak-keep .ak-h { color: #655c50; font-size: 14.5px; }
+
+.post-content .ak-more { padding: 0; border: 1px solid #d8d1c6; border-radius: 12px; background: #fff; }
+.post-content .ak-more > summary { position: relative; padding: .85em 3em .85em 1.15em; color: #232020; font-weight: 700; line-height: 1.6; list-style: none; cursor: pointer; }
+.post-content .ak-more > summary::-webkit-details-marker { display: none; }
+.post-content .ak-more > summary::after { content: ""; position: absolute; right: 1.3em; top: 50%; width: 9px; height: 9px; margin-top: -7px; border: solid #8a5d00; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform .2s ease; }
+.post-content .ak-more[open] > summary::after { margin-top: -2px; transform: rotate(225deg); }
+.post-content .ak-more > summary:hover { color: #7a5200; }
+.post-content .ak-more > summary:focus-visible { outline: 3px solid #E5A300; outline-offset: 2px; border-radius: 12px; }
+.post-content .ak-more[open] > summary { border-bottom: 1px solid #e9e4dc; }
+.post-content .ak-more > :not(summary) { margin-left: 1.15em; margin-right: 1.15em; }
+.post-content .ak-more > summary + * { margin-top: 1em; }
+.post-content .ak-more > :last-child:not(summary) { margin-bottom: 1.1em; }
+.post-content .ak-more h3 { font-size: 1.08rem; }
+
+/* ---------- 手機上會自己排好的表格 ---------- */
+.post-content table.ak-table { font-size: 1rem; }
+.post-content table.ak-table :is(th, td) { vertical-align: top; }
+@media (max-width: 640px) {
+  .post-content table.ak-table { display: block; border: 0; background: none; box-shadow: none; overflow: visible; }
+  .post-content table.ak-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .post-content table.ak-table :is(tbody, tr, td, th) { display: block; width: auto; }
+  .post-content table.ak-table tr { margin: 0 0 12px; padding: 12px 14px; border: 1px solid #e4ddd0; border-radius: 12px; background: #fff; }
+  .post-content table.ak-table :is(td, tbody th) { padding: 2px 0; border: 0; background: none; text-align: left; }
+  .post-content table.ak-table :is(td, tbody th):first-child { margin-bottom: 4px; font-weight: 700; }
+  .post-content table.ak-table td[data-k]::before { content: attr(data-k) "："; color: #655c50; font-size: .9em; }
+}
+
+@media print {
+  .ak-copy { display: none; }
+  .post-content .ak-say { padding-bottom: .95em; }
+}

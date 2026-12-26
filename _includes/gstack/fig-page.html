@@ -1,0 +1,42 @@
+<figure class="fx fx-wide fx-gold gs gs-page" id="gs-page" data-dur="5200">
+  <div class="fx-head">
+    <span class="fx-no">圖 5</span>
+    <p class="fx-title">測試是綠燈，客人卻看不到最新的 20 張訂單</p>
+  </div>
+  <div class="fx-stage gp">
+    <div class="gp-set">
+      <div class="gp-g ak-pick" role="group" aria-label="哪一位客人"><span>客人</span>
+        <button type="button" data-cust="45" aria-pressed="true">有 45 張訂單</button>
+        <button type="button" data-cust="5" aria-pressed="false">只有 5 張</button>
+      </div>
+      <div class="gp-g ak-pick" role="group" aria-label="看第幾頁"><span>打開</span>
+        <button type="button" data-page="1" aria-pressed="true">第 1 頁</button>
+        <button type="button" data-page="2" aria-pressed="false">第 2 頁</button>
+        <button type="button" data-page="3" aria-pressed="false">第 3 頁</button>
+      </div>
+      <div class="gp-g ak-pick" role="group" aria-label="程式版本"><span>程式</span>
+        <button type="button" data-fix="0" aria-pressed="false">修正前</button>
+        <button type="button" data-fix="1" aria-pressed="true">修正後</button>
+      </div>
+    </div>
+    <div class="gp-main">
+      <div class="gp-all">
+        <p>這位客人的全部訂單，最新的在前面。<b>亮起來的</b>是這一頁看得到的。</p>
+        <div class="gp-tix" aria-hidden="true">{% for i in (1..45) %}{% assign n = 46 | minus: i %}<i data-n="{{ n }}"{% if n > 25 %} class="is-on"{% endif %}>{{ n }}</i>{% endfor %}</div>
+      </div>
+      <div class="gp-side">
+        <p class="gp-code"><span>先跳過幾張</span><code class="is-old" hidden>頁碼 × 20</code><code class="is-new">（頁碼 − 1）× 20</code></p>
+        <p class="gp-out"><span>客人看到</span><b>45 到 26 號</b></p>
+        <p class="gp-lamp"><i></i><span>測試結果</span><b>1 passed</b></p>
+      </div>
+    </div>
+  </div>
+  <ol class="fx-notes">
+    <li data-s="45,1,0" data-ms="4200">把 45 張訂單切成每頁 20 張。測試全部通過，看起來可以上線。</li>
+    <li data-s="45,1,0">打開第 1 頁，看到的是 25 到 6 號。最新的 20 張不見了，而且翻到哪一頁都找不到。</li>
+    <li data-s="5,1,0">換成只有 5 張訂單的客人，第 1 頁是空的。</li>
+    <li data-s="45,1,1"><code>/review</code> 抓到原因：頁碼從 1 開始數，程式卻先跳過「頁碼 × 20」張，第 1 頁就少了 20 張。先減 1 就對了。</li>
+    <li data-s="5,1,1">改完，兩位客人都看得到自己的訂單。測試的結果還是同一句 1 passed：它只數了「有 20 張、共 3 頁」，從頭到尾都沒有檢查是哪 20 張。</li>
+  </ol>
+  <figcaption>官方示範：自己寫的小商店，故意放進這個錯，只跑一次。它說明 <code>/review</code> 在做什麼，不能證明它比直接問更會找錯。資料：<a href="https://github.com/garrytan/gstack/blob/main/docs/example-review.md" target="_blank" rel="noopener noreferrer">完整的改動與回答</a>。</figcaption>
+</figure>

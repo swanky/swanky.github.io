@@ -1,0 +1,38 @@
+<figure class="fx fx-wide fx-gold rw rw-gate" id="rw-gate" data-dur="5000">
+  <div class="fx-head">
+    <span class="fx-no">圖 4</span>
+    <p class="fx-title">甲把債券代幣轉給乙，會在哪一關停下來？</p>
+  </div>
+  <div class="rw-set">
+    <div class="ak-pick" role="group" aria-label="換一種情況"><span>情況</span><button type="button" data-case="ok" aria-pressed="false">乙都符合</button><button type="button" data-case="id" aria-pressed="true">乙沒查過身分</button><button type="button" data-case="ice" aria-pressed="false">甲這筆被凍結</button><button type="button" data-case="cap" aria-pressed="false">超過持有上限</button><button type="button" data-case="key" aria-pressed="false">乙弄丟金鑰</button></div>
+  </div>
+  <div class="fx-stage rw-night">
+    <div class="rw-std" data-std="20">
+      <p class="rw-std-h"><b>ERC-20</b>一般代幣用的標準</p>
+      <ol class="rw-gates"><li class="is-ok"><i class="bi bi-wallet2" aria-hidden="true"></i><b>餘額夠不夠</b></li><li class="is-open"><b>後面沒有別的關卡</b><small>身分、凍結、持有上限，標準都沒有規定要查</small></li></ol>
+      <p class="rw-hop"><span class="is-lost"><i class="bi bi-key" aria-hidden="true"></i>乙的舊錢包</span><i class="bi bi-arrow-right" aria-hidden="true"></i><span><i class="bi bi-question-circle" aria-hidden="true"></i>標準沒有寫</span></p>
+      <p class="rw-res"><b>過關</b><span>標準只提到餘額，沒有規定要查乙的身分。</span></p>
+    </div>
+    <div class="rw-std" data-std="3643">
+      <p class="rw-std-h"><b>ERC-3643</b>有轉讓限制的資產用的標準</p>
+      <ol class="rw-gates">
+        <li class="is-ok"><i class="bi bi-wallet2" aria-hidden="true"></i><b>能動用的餘額夠</b><small>被凍結的不算</small></li>
+        <li class="is-no"><i class="bi bi-person-check" aria-hidden="true"></i><b>乙查過身分</b><small>在名單上，資格也符合</small></li>
+        <li><i class="bi bi-snow" aria-hidden="true"></i><b>甲沒被凍結</b></li>
+        <li><i class="bi bi-snow" aria-hidden="true"></i><b>乙沒被凍結</b></li>
+        <li><i class="bi bi-pause-circle" aria-hidden="true"></i><b>沒有暫停交易</b></li>
+        <li><i class="bi bi-list-check" aria-hidden="true"></i><b>符合發行規則</b><small>例如持有上限</small></li>
+      </ol>
+      <p class="rw-hop"><span class="is-lost"><i class="bi bi-key" aria-hidden="true"></i>乙的舊錢包</span><i class="bi bi-arrow-right" aria-hidden="true"></i><span><i class="bi bi-person-check" aria-hidden="true"></i>核對身分</span><i class="bi bi-arrow-right" aria-hidden="true"></i><span class="is-new"><i class="bi bi-wallet2" aria-hidden="true"></i>乙的新錢包</span></p>
+      <p class="rw-res is-stop"><b>停在第 2 關</b><span>乙要先登錄在名單上，並通過資格驗證。</span></p>
+    </div>
+  </div>
+  <ol class="fx-notes">
+    <li data-c="ok">乙都符合：兩套標準都會放行。</li>
+    <li data-c="id">乙沒查過身分：ERC-20 照樣轉過去，ERC-3643 停在第 2 關。</li>
+    <li data-c="ice">甲這筆被凍結：ERC-20 標準裡沒有凍結這一項。ERC-3643 會扣掉被凍結的部分，能動用的餘額就不夠了。</li>
+    <li data-c="cap">乙已經拿到上限：發行人可以規定每個人最多持有多少，超過就轉不過去。</li>
+    <li data-c="key">乙弄丟金鑰：ERC-3643 要求要有取回代幣的機制，核對身分後移到新錢包。</li>
+  </ol>
+  <figcaption>六關的條件和順序照 <a href="https://eips.ethereum.org/EIPS/eip-3643" target="_blank" rel="noopener noreferrer">ERC-3643 規格</a>「Transfer」一節的列法；<a href="https://eips.ethereum.org/EIPS/eip-20" target="_blank" rel="noopener noreferrer">ERC-20</a> 只提到餘額不足時應該中止。發行人想多查什麼，可以自己另外寫程式。</figcaption>
+</figure>

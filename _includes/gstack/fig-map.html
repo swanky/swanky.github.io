@@ -1,0 +1,50 @@
+<figure class="fx fx-wide fx-gold gs gs-map" id="gs-map" data-dur="4200">
+  <div class="fx-head">
+    <span class="fx-no">圖 1</span>
+    <p class="fx-title">從想法到上線，路上有九站，每一站找誰</p>
+  </div>
+  <div class="ak-tabs" role="group" aria-label="挑一種走法">
+    <button type="button" data-route="three" aria-pressed="true">先用三個指令</button>
+    <button type="button" data-route="plan" aria-pressed="false">大工程再加計畫</button>
+    <button type="button" data-route="say" aria-pressed="false">都不裝，每站說一句話</button>
+  </div>
+  <div class="fx-stage gs-board">
+    <ol class="gs-stops">
+      <li class="is-core" data-st="1"><button type="button"><i class="bi bi-chat-quote" aria-hidden="true"></i><b>想清楚</b><code>/office-hours</code><small>預設就有</small></button></li>
+      <li class="is-core" data-st="2"><button type="button"><i class="bi bi-clipboard-check" aria-hidden="true"></i><b>寫計畫</b><code>/autoplan</code><small>預設就有</small></button></li>
+      <li class="is-self" data-st="3"><button type="button"><i class="bi bi-hammer" aria-hidden="true"></i><b>動手寫</b><code>/freeze</code><small>護欄，預設就有</small></button></li>
+      <li class="is-core" data-st="4"><button type="button"><i class="bi bi-search" aria-hidden="true"></i><b>檢查改動</b><code>/review</code><small>預設就有</small></button></li>
+      <li class="is-gone" data-st="5"><button type="button"><i class="bi bi-hand-index-thumb" aria-hidden="true"></i><b>用用看</b><code>/qa</code><small>已退役，用說的</small></button></li>
+      <li class="is-gone" data-st="6"><button type="button"><i class="bi bi-palette" aria-hidden="true"></i><b>看版面</b><code>/design-review</code><small>已退役，用說的</small></button></li>
+      <li class="is-gone" data-st="7"><button type="button"><i class="bi bi-shield-check" aria-hidden="true"></i><b>查資安</b><code>/cso</code><small>已退役，用說的</small></button></li>
+      <li class="is-core" data-st="8"><button type="button"><i class="bi bi-box-arrow-up" aria-hidden="true"></i><b>送出</b><code>/gstack-ship</code><small>預設就有</small></button></li>
+      <li class="is-opt" data-st="9"><button type="button"><i class="bi bi-speedometer2" aria-hidden="true"></i><b>上線後盯著</b><code>/canary</code><small>要另外裝</small></button></li>
+    </ol>
+    <div class="gs-belt fx-live" aria-hidden="true"></div>
+    {% include gstack/bot.html %}
+  </div>
+  <ol class="fx-notes" data-route="three" aria-label="先用三個指令">
+    <li data-st="1"><b>動手之前</b>，打 <code>/office-hours</code>。它一次問一題，給你兩三種做法，寫成一份設計文件。這一站不寫程式。</li>
+    <li data-st="4"><b>有改動了</b>，打 <code>/review</code>。它讀完整個分支，修掉能證明的錯；需要你做選擇的，停下來問你。</li>
+    <li data-st="8"><b>準備送出</b>，打 <code>/gstack-ship</code>。它把主幹最新的程式合進來、跑測試、開一張 PR，寫清楚測了什麼、怎麼退回去。要不要合併由你決定。</li>
+  </ol>
+  <ol class="fx-notes" data-route="plan" aria-label="大工程再加計畫" hidden>
+    <li data-st="1"><b>先問清楚題目</b>：<code>/office-hours</code>。</li>
+    <li data-st="2"><b>寫成一份計畫</b>：<code>/autoplan</code> 把選項、取捨、收不回來的事列出來，找另一家的模型讀一次，最後請你核准一次。只是修個小錯，不必走這一站。</li>
+    <li data-st="3"><b>動手寫</b>：危險指令會先問你。怕它改到別處，用 <code>/freeze</code> 把能改的範圍鎖在一個資料夾。</li>
+    <li data-st="4"><b>檢查改動</b>：<code>/review</code>。</li>
+    <li data-st="8"><b>送出</b>：<code>/gstack-ship</code>。</li>
+  </ol>
+  <ol class="fx-notes" data-route="say" aria-label="都不裝，每站說一句話" hidden>
+    <li data-st="1"><q>先別寫程式。我想做〈功能〉，一次問我一個問題，問完給我兩三種做法。</q></li>
+    <li data-st="2"><q>先寫計畫給我看：要改哪裡、哪些做法你放棄了、哪些事做了就收不回來。我說可以才動手。</q></li>
+    <li data-st="3"><q>照計畫做，只改〈資料夾〉裡的檔案。</q></li>
+    <li data-st="4"><q>檢查這個分支的改動，只回報上線後會出事的錯，每一項附上怎麼重現。先不要改。</q></li>
+    <li data-st="5"><q>把程式跑起來，像使用者一樣測這次改到的地方。先回報你親眼看到的錯，再修。</q><small>官方教學的說法</small></li>
+    <li data-st="6"><q>用電腦和手機的寬度打開〈網址〉，把看起來不對的地方修好，給我看修改前後的截圖。</q><small>官方建議的說法</small></li>
+    <li data-st="7"><q>檢查這個專案有沒有資安問題。</q><small>官方測試用的說法</small></li>
+    <li data-st="8"><q>把這個分支送出去：推上去、開 PR，不要合併。</q><small>官方測試用的說法</small></li>
+    <li data-st="9"><q>打開正式網址看一次，確認新功能在、畫面沒有錯誤訊息，再回報給我。</q></li>
+  </ol>
+  <figcaption>實心的工具裝好就有，發光的空框是官方已經刪掉的指令，銀色的要另外裝。指令與狀態依 gstack v1.115.0.0；沒有標來源的句子是本文建議的說法。</figcaption>
+</figure>
