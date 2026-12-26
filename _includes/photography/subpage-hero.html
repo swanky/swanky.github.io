@@ -10,6 +10,9 @@
   {%- assign sh_id = sh_cover.flickr_id | default: site.data.flickr_image_paths[sh_cover.image] | append: '' -%}
   {%- assign sh_key = page.url | split: '/' | last -%}
   {%- assign sh_right = false -%}{%- if sh_shape == 'land' and site.data.photobook_hero.right contains sh_key -%}{%- assign sh_right = true -%}{%- endif -%}
+  {%- comment -%}直幅、方形封面旁邊的欄位較窄：六到八個字的書名縮到剛好一行，不從詞中間拆開{%- endcomment -%}
+  {%- assign sh_n = 0 -%}{%- assign sh_parts = include.title | replace: '，', '，|' | split: '|' -%}{%- for c in sh_parts -%}{%- if c.size > sh_n -%}{%- assign sh_n = c.size -%}{%- endif -%}{%- endfor -%}
+  {%- assign sh_fit = false -%}{%- if sh_shape != 'land' and sh_n > 5 and sh_n < 9 -%}{%- assign sh_fit = true -%}{%- endif -%}
   {%- assign sh_small = site.data.flickr_static[sh_id].src | replace: '_b.jpg', '_n.jpg' -%}
 {%- endif -%}
 <header class="photo-subpage-hero{% if sh_cover %} photo-cover-hero photo-cover-hero--{{ sh_shape }}{% if sh_right %} photo-cover-hero--right{% endif %}{% endif %}"{% if sh_cover %} style="--w:{{ sh_cover.width }};--h:{{ sh_cover.height }}"{% endif %}>
@@ -19,7 +22,7 @@
   </a>{% endif %}
   <div class="photo-author-shell">
     <p class="photo-author-eyebrow">{{ include.eyebrow }}</p>
-    <h1>{{ include.title }}</h1>
+    <h1{% if sh_fit %} class="photo-cover-fit" style="--n:{{ sh_n }}"{% endif %}>{% if sh_cover %}{% include photography/clauses.html text=include.title %}{% else %}{{ include.title }}{% endif %}</h1>
     <p>{{ include.intro }}</p>
     {% if include.primary_url %}
     <div class="photo-author-actions">
