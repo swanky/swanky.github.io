@@ -1,6 +1,6 @@
 // walk.js — AI Agent 導入、Web3 技術顧問兩頁共用：走進地形。捲到哪一題，鏡頭就走到哪個路口；
 // AI 頁的答案讓路上的山坡隆起，Web3 頁第一個「不是」就轉出去。題目與結論在 _data/advisory.yml，判斷在 routes.js。
-import { Terrain } from './terrain.js?v=20261226-1';
+import { Terrain } from './terrain.js?v=20261226-2';
 import { judgeWork, judgeChain, briefWork, briefChain, slopes } from './routes.js?v=20261226-1';
 
 const root = document.getElementById('walk'); const kind = root.dataset.walk; const web3 = kind === 'web3';

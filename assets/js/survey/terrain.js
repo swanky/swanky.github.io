@@ -74,7 +74,7 @@ function program(gl, vs, fs) {
 
 export class Terrain {
   constructor(box, opt) {
-    this.box = box; this.o = { amp: 0.16, rough: 1, rim: 0.9, levels: 20, top: 1, disc: 0, lo: [-1, -1], hi: [1, 1], bend: 1, fog: [30, 40], night: '#07111f', tone: ['#5b9bff', '#5b9bff'], grid: [190, 190], sway: 0.05, ...opt };
+    this.box = box; this.o = { amp: 0.16, rough: 1, rim: 0.9, levels: 20, top: 1, disc: 0, lo: [-1, -1], hi: [1, 1], bend: 1, fog: [30, 40], night: '#07111f', tone: ['#5b9bff', '#5b9bff'], grid: [190, 190], sway: 0.05, lift: 0.012, ...opt }; // lift＝路線浮在地面上多高（格子粗的時候要高一點，不然會被地面蓋掉一段一段）
     this.still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.hills = Array.from({ length: MAX }, (_, i) => ({ x: 0, y: 0, a: 0, w: 1, d: 1, ...(this.o.hills[i] || {}) })); this.hills.forEach((h) => { h.goal = h.a; });
     this.path = []; this.go = 0; this.goal = 0; this.look = [0, 0]; this.aim = [0, 0]; this.show = 0; this.seen = false; this.marks = [];
@@ -158,7 +158,7 @@ export class Terrain {
   }
 
   trail() {
-    const g = this.c2; if (!g) return; g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); g.clearRect(0, 0, this.w, this.h); let q = this.path.slice(0, Math.round(this.go * (this.path.length - 1)) + 1).map(([x, y]) => this.spot(x, y, 0.012));
+    const g = this.c2; if (!g) return; g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); g.clearRect(0, 0, this.w, this.h); let q = this.path.slice(0, Math.round(this.go * (this.path.length - 1)) + 1).map(([x, y]) => this.spot(x, y, this.o.lift));
     if (this.o.deep) q = q.slice(q.findLastIndex((a) => a.w < 0.35) + 1); if (q.length < 2) return; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = this.o.roadTone || '#ffd36a';
     for (const [w, a] of [[17, 0.2], [4.5, 1]]) { g.lineWidth = w; g.globalAlpha = a * this.show; g.beginPath(); q.forEach((s, i) => g[i ? 'lineTo' : 'moveTo'](s.x, s.y)); g.stroke(); } g.globalAlpha = 1;
   }
@@ -166,7 +166,7 @@ export class Terrain {
   // 走進山谷時（deep）：鏡頭後面的路段不畫，近的寬、遠的細
   ribbon(sec) {
     const { gl } = this; const { deep } = this.o; const all = this.path.length - 1; const road = (this.o.road || 15) * (this.w < 700 ? 0.8 : 1); const m = this.m; let len = 0;
-    let q = this.path.map(([x, y], i) => { const s = this.spot(x, y, 0.012); const z = this.height(x, y) + 0.012; return { ...s, z: m[2] * x + m[6] * y + m[10] * z + m[14], t: i / all }; });
+    let q = this.path.map(([x, y], i) => { const s = this.spot(x, y, this.o.lift); const z = this.height(x, y) + this.o.lift; return { ...s, z: m[2] * x + m[6] * y + m[10] * z + m[14], t: i / all }; });
     if (deep) q = q.slice(q.findLastIndex((a) => a.w < 0.35) + 1); const n = q.length; if (n < 2) return; q.forEach((a, i) => { if (i) len += Math.hypot(a.x - q[i - 1].x, a.y - q[i - 1].y); });
     const v = new Float32Array(n * 12); q.forEach((a, i) => { const b = q[Math.max(0, i - 1)]; const c = q[Math.min(n - 1, i + 1)]; const l = Math.hypot(c.x - b.x, c.y - b.y) || 1; const wide = deep ? road * Math.min(2.6, deep / a.w) : road; const nx = (-(c.y - b.y) / l) * wide; const ny = ((c.x - b.x) / l) * wide; [1, -1].forEach((s, j) => { v.set([(((a.x + nx * s) / this.w) * 2 - 1) * a.w, (1 - ((a.y + ny * s) / this.h) * 2) * a.w, a.z - 0.02 * a.w, a.w, s, a.t], (i * 2 + j) * 6); }); });
     const { p, loc: u } = this.road; gl.useProgram(p); gl.bindVertexArray(this.rvao); gl.bindBuffer(gl.ARRAY_BUFFER, this.rbuf); gl.bufferData(gl.ARRAY_BUFFER, v, gl.DYNAMIC_DRAW); gl.uniform3fv(u.uC, rgb(this.o.roadTone || '#ffd36a')); gl.uniform1f(u.uGo, this.go); gl.uniform1f(u.uTime, this.still ? 0 : sec); gl.uniform1f(u.uLen, deep ? all / 5 : len / 26); gl.uniform1f(u.uShow, this.show); gl.depthMask(false); gl.drawArrays(gl.TRIANGLE_STRIP, 0, n * 2); gl.depthMask(true);
