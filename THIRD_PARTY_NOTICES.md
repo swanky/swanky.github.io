@@ -15,7 +15,7 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 
 ## Lucide icons
 
-`assets/img/se-topic/icons.svg` 收錄 215 個 Lucide 圖示，由 `tools/se-topic-icons.py` 從 https://lucide.dev 取得，用在
+`assets/img/se-topic/icons.svg` 收錄 215 個 Lucide 圖示，由 `tools/se-topic-icons.py` 從 <https://lucide.dev> 取得，用在
 軟體工程學習分享的主題頁（`_data/se_topics/index.yml` 列的每一頁）與入口。
 
 ISC License
@@ -26,7 +26,7 @@ Permission to use, copy, modify, and/or distribute this software for any purpose
 
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
-其中一部分圖示衍生自 Feather（清單見 https://github.com/lucide-icons/lucide/blob/main/LICENSE ），採 MIT 授權：
+其中一部分圖示衍生自 Feather（清單見 <https://github.com/lucide-icons/lucide/blob/main/LICENSE>），採 MIT 授權：
 
 Copyright (c) 2013-present Cole Bemis
 
