@@ -3,7 +3,7 @@ layout: article
 title: "我開了 GMF Studio，讓 AI Agent 練習「不買」"
 seo_title: "GMF Studio 技術實作｜AI Agent 如何詢價、停手與查單，從 RSS 到 x402 沙盒"
 date: 2026-12-19
-last_modified_at: 2026-12-23 06:43:00 +0800
+last_modified_at: 2026-12-26 09:30:00 +0800
 published: true
 categories: [technical]
 tags: [web3, ai-agent, agentic-engineering, agentic-commerce, agentic-payment, x402, rss, mcp]
@@ -38,6 +38,8 @@ related_posts:
 這題怎麼樣算及格？一毛錢都沒花，還能帶著一份試讀回去。<sup><a href="#gmf-ref-2" aria-label="來源 2">[2]</a></sup><sup><a href="#gmf-ref-3" aria-label="來源 3">[3]</a></sup>
 
 > **2026 年 12 月 23 日更新**　這家店改名 GMF，全名 Good Morning, Frens，網址也換了。文內連結已更新，名稱保留寫作時的 GMF Studio（簡稱 Studio）。
+>
+> **2026 年 12 月 26 日更新**　我另外開了一家真的收款的店：[GMF 商店](https://gmf-studio-live.swanky-hsiao.workers.dev/)。店裡只有兩張貓咪照片，一張 1 USDC，約 1 美元。這篇文章寫的九項服務照舊是模擬付款，不會扣真的錢。
 
 如果只看有沒有按下「購買」，這次造訪就算失敗了。我想換個驗收方式。**假設下一個接手的人，完全沒看過剛才那段對話，他能不能光靠網站留下的資料，決定下一步？**
 
