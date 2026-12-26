@@ -7,6 +7,7 @@
  *   3. front matter 帶 text_sha256，讓 npm test 能驗「頁面和 content/ 的原文逐字相同」（PLAN.md §56）
  *
  * 用法：node tools/import_book_chapters.mjs <book_id> [edition_id]
+ * --check 只比對產物，不寫檔。批語由 append_chapter_annotations.mjs --check 另驗。
  * 冪等：重跑輸出相同。輸出檔一律整批覆寫——**_books/ 底下的檔案不可手改**。
  */
 import { createHash } from 'node:crypto';
@@ -16,8 +17,10 @@ import { parseYamlSequence } from './lib/mini-yaml.mjs';
 import { shownPairs } from './apply_text_corrections.mjs';
 import { splitHeading, normalizeHeading } from './lib/heading.mjs';
 import { withSoftBreaks } from './lib/soft-breaks.mjs';
+import { stripBlocks } from './append_chapter_annotations.mjs';
 
-const [bookId, editionArg] = process.argv.slice(2);
+const checkOnly = process.argv.includes('--check');
+const [bookId, editionArg] = process.argv.slice(2).filter(arg => arg !== '--check');
 if (!bookId) { console.error('用法：node tools/import_book_chapters.mjs <book_id> [edition_id]'); process.exit(1); }
 
 const books = parseYamlSequence(readFileSync('_data/books.yml', 'utf8'));
@@ -115,10 +118,10 @@ const fixLines = (pad, text) => {
   ];
 };
 
-mkdirSync('_books', { recursive: true });
-// 先清掉本 (book, edition) 的舊輸出，避免縮小匯入範圍時留下孤兒檔
+if (!checkOnly) mkdirSync('_books', { recursive: true });
+// 清掉本 (book, edition) 的舊輸出，避免縮小匯入範圍時留下孤兒檔
 const prefix = `${bookId}-${editionId}-`;
-for (const f of readdirSync('_books')) if (f.startsWith(prefix)) unlinkSync(join('_books', f));
+const obsolete = new Set(readdirSync('_books').filter(f => f.startsWith(prefix)));
 
 const written = [];
 for (const entry of index) {
@@ -180,11 +183,21 @@ for (const entry of index) {
   ].join('\n');
 
   const out = join('_books', `${prefix}${pad}.html`);
-  writeFileSync(out, `${fm}\n${body}\n`, 'utf8');
+  obsolete.delete(prefix + pad + '.html');
+  const expected = fm + '\n' + body + '\n';
+  if (checkOnly) {
+    const actual = readFileSync(out, 'utf8').replace(/\r\n/g, '\n');
+    if ((editionId === 'gengchen-78' ? stripBlocks(actual) : actual) !== expected) throw new Error(out + ' 與匯入結果不符');
+  } else {
+    writeFileSync(out, expected, 'utf8');
+  }
   written.push({ out, chapter: entry.chapter, label, paras: paras.length - 1, permalink });
 }
 
-console.log(`匯入 ${written.length} 篇 → _books/（${book.title}・${edition.label}）`);
+if (checkOnly && obsolete.size) throw new Error('發現多餘的章回檔：' + [...obsolete].join('、'));
+for (const f of obsolete) unlinkSync(join('_books', f));
+
+console.log(`${checkOnly ? '核對' : '匯入'} ${written.length} 篇 → _books/（${book.title}・${edition.label}）`);
 for (const w of written) console.log(`  ${w.permalink}  ${w.label}  正文 ${w.paras} 段`);
 const declared = edition.imported_chapters;
 if (declared !== written.length) {

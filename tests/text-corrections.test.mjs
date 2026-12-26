@@ -158,7 +158,7 @@ test('版本說明裡寫的處數和更正清單一致', () => {
     ['更正 247 個打錯的字', count('rulin', 'wikisource', '錯字')],
     ['不同的 91 處照刻本改', count('rulin', 'wikisource', '照刻本改')],
     ['補回 23 處漏字', count('rulin', 'wikisource', '漏字')],
-    ['有 9,947 處沒有轉成正體', count('honglou', 'wikisource-120', '殘留簡體')],
+    ['有 9,946 處沒有轉成正體', count('honglou', 'wikisource-120', '殘留簡體')],
   ]) {
     assert.ok(books.includes(said), `books.yml 找不到「${said}」`);
     assert.equal(Number(said.match(/[\d,]+/)[0].replace(',', '')), n, said);

@@ -15,7 +15,7 @@
  *   可重跑：已經套過的回目會跳過。--check 只檢查，不寫檔。
  *   --add 檔.json：補新的更正。檔案內容是 { "NNN": [[段號, 現在的片段, 更正後片段, 類別], …], "kinds": { 類別: 說明 }, "annotations": { 批語編號: [[現在的片段, 更正後片段], …] } }，
  *   接在清單後面，只動新的這幾條；清單裡還沒有的類別要附說明。
- *   套用後要再跑 import_book_chapters.mjs（庚辰本還要補跑 append_chapter_annotations.mjs）。
+ *   追加後執行 node tools/sync_text_corrections.mjs，同步章回頁、批語、引文、導讀、節點及搜尋索引。
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
