@@ -128,8 +128,8 @@ test('一個簡體字對兩個以上正體字的常見轉錯，沒有回來', ()
 
 // 2026-12-25 拿刻本辨識稿和另一份謄本逐字對照時抓到的：人名、地名打錯，漏字，詞被換成電腦用語
 test('對過刻本才改好的人名、地名和詞，沒有回來', () => {
-  // 碼位寫法同上；依序是：妲（已）、朝（延）、赤（免）、（彭）玘的三種錯法、（薜）霸、運算（元）、（樂）山泊、（睹）坊等
-  const bad = /\u59b2\u5df2|\u671d\u5ef6|\u671d\u9077|\u8d64\u514d|\u6797\u92b6|\u5f6d\u572f|\u5f6d\u572e|\u5f6d\u5c7a|\u859c\u9738|\u859c\u6c38|\u6590\u5ba3|\u904b\u7b97\u5143|\u5c0f\u9ebc\u5152|\u4e00\u5e79\u4eba|\u8a17\u5730|\u51c6\u5099|\u77ad\u5982|\u6a02\u5c71\u6cca|\u6881\u4e2d\u6cca|\u6881\u51fa\u6cca|\u6881\u5c71\u4f2f|\u7779\u574a|\u6025\u5148\u92d2\u8d85|\u5165\u96f2\u516c\u5b6b\u52dd/;
+  // 碼位寫法同上；依序是：妲（已）、朝（延）、赤（免）、（彭）玘的三種錯法、（薜）霸、運算（元）、（樂）山泊、（睹）坊、臧（歧）、牛（市）衣、南宮（造）、（榻）戩、（當時／武當）聖母等
+  const bad = /\u59b2\u5df2|\u671d\u5ef6|\u671d\u9077|\u8d64\u514d|\u6797\u92b6|\u5f6d\u572f|\u5f6d\u572e|\u5f6d\u5c7a|\u859c\u9738|\u859c\u6c38|\u6590\u5ba3|\u904b\u7b97\u5143|\u5c0f\u9ebc\u5152|\u4e00\u5e79\u4eba|\u8a17\u5730|\u51c6\u5099|\u77ad\u5982|\u6a02\u5c71\u6cca|\u6881\u4e2d\u6cca|\u6881\u51fa\u6cca|\u6881\u5c71\u4f2f|\u7779\u574a|\u6025\u5148\u92d2\u8d85|\u5165\u96f2\u516c\u5b6b\u52dd|\u81e7\u6b67|\u9daf\u8c46\u6e56|\u725b\u5e02\u8863|\u59b2\u65e6|\u8607\u8b93|\u69bb\u6229|\u5357\u5bae\u9020|\u7576\u6642\u8056\u6bcd|\u6b66\u7576\u8056\u6bcd|\u6bd4\u5e72\u4e4b\u57fa|\u56e0\u5974\u6b63\u58eb|\u8ca0\u7fa9\u5339\u5929|\u4f59\u5316\u7279\u5f37/;
   const found = [];
   for (const { b, e, dir } of editions) {
     for (const f of readdirSync(join(dir, 'chapters'))) {
@@ -154,8 +154,10 @@ test('版本說明裡寫的處數和更正清單一致', () => {
   const count = (b, e, ...kinds) => { const { counts } = JSON.parse(readFileSync(`content/${b}/editions/${e}/corrections.json`, 'utf8')); return kinds.reduce((n, k) => n + (counts[k] || 0), 0); };
   for (const [said, n] of [
     ['漏抄了 17 處', count('sanguo', 'gutenberg-23950', '漏句')],
-    ['有 144 個簡體或轉錯的字', count('rulin', 'wikisource', '殘留簡體', '轉字錯誤')],
-    ['更正 45 個打錯的字', count('rulin', 'wikisource', '錯字')],
+    ['有 155 個簡體或轉錯的字', count('rulin', 'wikisource', '殘留簡體', '轉字錯誤')],
+    ['更正 247 個打錯的字', count('rulin', 'wikisource', '錯字')],
+    ['不同的 91 處照刻本改', count('rulin', 'wikisource', '照刻本改')],
+    ['補回 23 處漏字', count('rulin', 'wikisource', '漏字')],
     ['有 9,947 處沒有轉成正體', count('honglou', 'wikisource-120', '殘留簡體')],
   ]) {
     assert.ok(books.includes(said), `books.yml 找不到「${said}」`);
