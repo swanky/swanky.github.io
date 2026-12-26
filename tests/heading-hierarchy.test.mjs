@@ -45,7 +45,7 @@ test('工具頁由頁名銜接二級區塊，再以三級標題描述子項', ()
 
   assert.match(read('explore/index.html'), /<h3 class="explore-ethic-title">/);
   assert.match(read('qimen/index.html'), /<h3>奇門示意工具<\/h3>/);
-  assert.match(read('human-design/index.html'), /<div class="hd-step3-item">\s*<h3>/);
+  assert.match(read('human-design/index.html'), /<div class="hd-step3-item"[^>]*>\s*<h3>/);
   assert.match(read('tarot/draw/index.html'), /class="tarot-pos-item"[\s\S]*?<h3>給正在做選擇的你<\/h3>/);
 });
 
