@@ -233,6 +233,7 @@ description: 研究素材並製作、審稿、發布 Swanky 網站技術專欄�
 2. 掃描台灣用語、未知 placeholder、假資料、雇主／機密字樣；grep `references/writing-craft.md`「中文 AI 腔」表中的詞，逐處判斷要不要改；逐條勾 `docs/brand-book.md` §6 審稿清單。
 3. 驗 SVG XML、JPEG header／尺寸、所有圖片 natural dimensions 與 alt／caption。
 4. `npm test`、`git diff --check`。
+   - 文章裡請讀者貼給 AI 的提示詞，逐段丟給一個會讀網址的 AI 實跑，核對每一題都答得出來。練習要不上網也做得完：把真的回應貼進提示詞，網址只當對答案和加分題。2026-12-25 站主拿練習題去問 Gemini，兩個網址只讀到一個；改成一個網址，又讀不到。
 5. 建立兩個 destination（固定放在本次工作目錄的 `build-prod`、`build-review`；第一次完整建，之後審稿迭代只對 `build-review` 用 `--incremental` 重建，見「暫存與清理」段）：
    - Normal Production Build：草稿 route／marker 不存在，另報告草稿靜態資產是否仍被複製。
    - Review Build（`--unpublished`）：文章、Banner、圖表、站內連結與來源連結都存在。
