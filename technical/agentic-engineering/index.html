@@ -46,7 +46,7 @@ agentic_starts:
       - {slug: agentic-ai-coding-spec-oriented, why: 寫得快不等於寫得對，接著學寫規格。}
 agentic_groups:
   - heading: 心法 — 為什麼建造者勝過衡量者
-    intro: 先把觀念立住：誰會用得好、角色怎麼變、哪些判斷不能交出去。
+    intro: AI 沒有把所有人拉到同一條起跑線，它放大了你怎麼思考、怎麼判斷品質的差異。先把觀念立住：誰會用得好、角色怎麼變、哪些判斷不能交出去。
     posts:
       - agentic-engineering-mindset
       - ai-faster-engineer-misconception
@@ -116,7 +116,7 @@ agentic_groups:
 
     <div class="cm__why">
       <p>在公司推 Claude Code 的這段時間，我觀察到一個違反直覺的現象：<strong>越懂軟體工程、越有專案管理底子的人，越能把 AI 用出價值</strong>。AI 沒有把所有人拉到同一條起跑線，它放大了一個人原本怎麼思考、怎麼拆解、怎麼判斷品質的差異。</p>
-      {% assign two = page.agentic_groups[0].posts.size | plus: 1 %}{% assign three = two | plus: page.agentic_groups[1].posts.size %}<p>這個系列就是這套方法的完整記錄，分成三段。<strong>心法</strong>從第 1 站開始，先學怎麼把問題問清楚（ORID 引導法）。<strong>引導法</strong>從第 {{ two }} 站開始，把需求寫成能驗收的規格（SDD 規格驅動開發）。<strong>實戰工作流</strong>從第 {{ three }} 站開始，看做影片、寫程式和讓 AI 分工的實例。整套加起來，就是「慢即是快」的交付紀律。</p>
+      {% assign two = page.agentic_groups[0].posts.size | plus: 1 %}{% assign three = two | plus: page.agentic_groups[1].posts.size %}<p>這個系列就是這套方法的完整記錄：從第 1 站的<strong>心法</strong>（為什麼建造者勝過衡量者）、第 {{ two }} 站的<strong>引導法</strong>（ORID、SDD 規格驅動開發），到第 {{ three }} 站的<strong>實戰工作流</strong>（Claude Code 的治理、設計、最佳實踐）。不是工具教學的集合，而是一套「慢即是快」的交付紀律。</p>
     </div>
 
     {% assign step = 0 %}{% for group in page.agentic_groups %}{% assign hh = group.heading | split: ' — ' %}
@@ -125,7 +125,7 @@ agentic_groups:
       <p><b>{{ hh[1] }}。</b>{{ group.intro }}</p>
     </div>
     <ol class="cm__l" start="{{ step | plus: 1 }}">{% for slug in group.posts %}{% assign step = step | plus: 1 %}{% assign hit = site.posts | where: "slug", slug | first %}{% assign cover = hit.cover_image %}{% assign mini = cover | replace: '.jpg', '-mini.webp' | replace: '.jpeg', '-mini.webp' | replace: '.svg', '-mini.webp' %}{% unless minis contains mini %}{% assign mini = cover %}{% endunless %}
-      <li data-stop="{{ step }}"><img src="{{ mini | relative_url }}" alt="" width="256" height="144" loading="lazy" decoding="async"><h3><a href="{{ hit.url | relative_url }}">{{ hit.title }}</a></h3><p>{{ hit.description }}</p></li>{% endfor %}
+      <li data-stop="{{ step }}"><img src="{{ mini | relative_url }}" alt="" width="256" height="144" loading="lazy" decoding="async"><h3><a href="{{ hit.url | relative_url }}">{{ hit.title }}</a></h3><p>{{ hit.description }}</p><time datetime="{{ hit.date | date: '%Y-%m-%d' }}">{{ hit.date | date: "%Y-%m-%d" }}</time></li>{% endfor %}
     </ol>{% endfor %}
   </div>
 </section>

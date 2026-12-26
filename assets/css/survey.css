@@ -52,7 +52,7 @@
 .sk::after { content: "→"; text-decoration: none; transition: transform .25s; }
 .sk:hover { color: var(--t); text-decoration-color: currentColor; }
 .sk:hover::after { transform: translateX(5px); }
-.ss--night .sk, .sh .sk, .wk .sk { color: var(--tl); }
+.ss--night .sk, .sh .sk, .wk .sk, .se .sk { color: var(--tl); }
 .sa { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
 .sv .contact-fallback { margin: 0; color: inherit; font-size: .98rem; text-align: left; opacity: .86; }
 .sv :is(a, button, summary, input, select, textarea, label):focus-visible { outline: 3px solid var(--c-gold); outline-offset: 3px; border-radius: 6px; }
@@ -60,7 +60,8 @@
 /* ---------- /technical/ 首屏：左邊挑一題，右邊沙盤亮出要走的路 ---------- */
 .sh { position: relative; padding: 0; background: var(--night); color: #fff; overflow: clip; }
 .sh__bg { position: absolute; inset: 0; background: radial-gradient(60% 70% at 66% 62%, #0c2f7d, transparent 72%), radial-gradient(46% 60% at 100% 100%, rgba(120, 78, 10, .35), transparent 70%); }
-.sh h1 { font-size: 3.55rem; line-height: 1.16; white-space: nowrap; }
+.sh h1 { font-size: 3.3rem; line-height: 1.2; white-space: nowrap; }
+.sh h1 span { display: block; }
 .sh h1 small, .wk h1 small, .se h1 small { display: block; margin-bottom: 12px; font: 700 1.02rem/1.5 var(--font-sans); letter-spacing: .02em; color: var(--w3); }
 .sh__l { margin-top: 14px !important; color: #cbd6f3; font-size: 1.04rem; line-height: 1.75; }
 .sh .sa { margin-top: 20px; }
@@ -95,9 +96,12 @@
   .sh__st { position: absolute; z-index: 0; right: calc((min(1296px, 100vw - 96px) - 100vw) / 2 - 2.9vw + max(0px, (100vw - 2100px) / 2)); bottom: 0; width: min(76.5vw, calc(var(--H) * 1.4)); }
   .sh__st > img { -webkit-mask: linear-gradient(90deg, transparent 2%, #000 17%), linear-gradient(180deg, transparent, #000 12%); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent 2%, #000 17%), linear-gradient(180deg, transparent, #000 12%); mask-composite: intersect; }
   .sh__t, .sh__q { position: relative; z-index: 2; }
+  .sh h1 { width: max-content; font-size: clamp(2.7rem, 3.2vw, 3.3rem); }
+  .sh__l { width: min(660px, 47vw); }
+  .sh .sa { width: max-content; }
 }
 @media (min-width: 1200px) and (max-height: 800px) {
-  .sh h1 { font-size: 3.1rem; }
+  .sh h1 { font-size: 2.6rem; }
   .sh h1 small { margin-bottom: 6px; }
   .sh__in { gap: 16px; padding: 18px 0 20px; }
   .sh .sa { margin-top: 14px; }
@@ -115,7 +119,7 @@
   .sp:not(.is-on) > span { display: none; }
 }
 @media (max-width: 599px) {
-  .sh h1 { font-size: clamp(2.5rem, 12.6vw, 3.4rem); }
+  .sh h1 { font-size: clamp(1.7rem, 8.6vw, 3rem); }
   .sh__st { width: 116vw; margin-left: calc((100% - 100vw) / 2 - 11vw); }
   .sp > span { font-size: .84rem; padding: 2px 10px; }
 }
@@ -203,6 +207,7 @@
 .st a:hover .st__p::before { transform: scale(1.12); }
 .st small, .st__n small { display: block; margin-top: 12px; color: var(--w3-ink); font-size: .95rem; font-weight: 700; }
 .st b { display: block; margin-top: 2px; font-size: 1.14rem; line-height: 1.5; text-wrap: pretty; }
+.st b + small { margin-top: 2px; color: var(--sub); font-weight: 500; }
 .st a:hover b { text-decoration: underline; text-underline-offset: 4px; }
 .st__m { margin-top: 14px !important; }
 .st__n { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px clamp(28px, 4vw, 60px); align-items: center; margin-top: 30px; padding: 22px 0; border-block: 1px solid var(--rule); }
@@ -455,6 +460,7 @@
 .sev__m p { margin-top: 14px; color: var(--sub); }
 .sev__m .sa { flex-direction: column; align-items: flex-start; gap: 0; }
 .sev__m strong { color: var(--c-ink); }
+.sev__p img { display: block; width: 100%; height: auto; border-radius: 10px; }
 
 /* ---------- /enterprise/ 首屏：左邊說明，右邊整片實拍 ---------- */
 .se { position: relative; padding: 0; background: radial-gradient(70% 90% at 24% 100%, #0c2f7d, transparent 72%), var(--night); color: #fff; overflow: clip; }
@@ -464,12 +470,14 @@
 .se .sa { margin: 28px 0 14px; }
 .se__s:not(:empty) { flex-basis: 100%; color: var(--w3); font-weight: 700; }
 .se__p { display: block; width: 100%; height: auto; }
+.se__c { margin: 0; padding: 7px 14px; background: rgba(7, 17, 31, .78); color: #dbe4fb; font-size: .9rem; }
 @media (min-width: 1000px) {
   .se .s-in { width: min(1296px, 100% - 96px); }
   .se__t { display: flex; flex-direction: column; justify-content: center; width: min(620px, 50%); min-height: var(--H); padding: 40px 0; }
   .se__p { position: absolute; z-index: 1; top: 0; right: 0; width: min(46vw, var(--H)); height: 100%; object-fit: cover; object-position: 28% 38%; border-left: 5px solid var(--c-gold); }
 }
-@media (max-width: 999px) { .se { display: grid; } .se__p { order: 2; } .se__t { padding: 34px 0 40px; } }
+@media (min-width: 1000px) { .se__c { position: absolute; z-index: 2; right: 0; bottom: 0; } }
+@media (max-width: 999px) { .se { display: grid; } :is(.se__p, .se__c) { order: 2; } .se__t { padding: 34px 0 40px; } }
 
 /* 先走一小段，再分三條路：同一張地形上的四個點，下面逐項說明 */
 .sr2 { overflow: clip; }
@@ -561,11 +569,12 @@
   .sw li::before { top: 4px; }
   .sw li:not(:last-child)::after { left: 9.5px; top: 26px; width: 3px; height: calc(100% - 22px); transform: none; }
   .st { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .st a { display: grid; grid-template-columns: 108px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 16px; padding: 10px 0; }
-  .st__p { grid-row: 1 / 3; border-radius: 12px; }
+  .st a { display: grid; grid-template-columns: 108px minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 16px; padding: 10px 0; }
+  .st__p { grid-row: 1 / 4; border-radius: 12px; }
   .st__p::before { left: 8px; bottom: 8px; width: 36px; height: 36px; }
   .st__p::after { left: 21px; bottom: 18px; border-width: 8px 0 8px 13px; }
   .st small { margin-top: 6px; }
+  .st b + small { margin-top: 0; }
   .st__n { grid-template-columns: minmax(0, 1fr); }
   .si { grid-template-columns: minmax(0, 1fr); gap: 34px; }
   .sm { display: block; }

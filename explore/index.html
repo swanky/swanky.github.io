@@ -36,6 +36,9 @@ extra_css: |
   .obs-hub .is-night :is(.hx-h, h3) { color: #fff; }
   .obs-hub .is-night .hx-p { color: #cbd5fb; }
   .hb__who { display: block; margin-top: 6px; color: #ffe2a0; }
+  .hb__i { max-width: 46em; margin: 0 0 clamp(40px, 4.6vw, 68px); line-height: 1.85; color: #cbd5fb; } .hb__i b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; color: #fff; }
+  .hb__k { margin: 0 0 6px; font-weight: 700; color: var(--glow); }
+  .hb__c .hb__u { min-height: 3.3em; font-weight: 700; line-height: 1.65; color: #fff; }
   .hb__g { --g: clamp(28px, 3.4vw, 52px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px var(--g); margin-top: clamp(36px, 4.4vw, 64px); }
   .hb__c { position: relative; display: flex; flex-direction: column; color: inherit; text-decoration: none; }
   .hb__c + .hb__c::before { content: ""; position: absolute; left: calc(var(--g) / -2); top: 0; bottom: 0; width: 1px; background: rgba(168, 192, 255, .24); }
@@ -114,6 +117,7 @@ extra_css: |
   .hv__t { max-width: 460px; }
   .hv .hk { margin: 0 0 8px; font-weight: 700; color: var(--glow); }
   .hv .on__go { margin-top: 26px; }
+  .hv__u { margin: 0 0 14px; line-height: 1.7; color: #dfe6ff; }
   .hv .ix { margin-top: clamp(56px, 8vw, 130px); }
   .hv__n { margin: 30px 0 0; color: #cbd5fb; } .hv__n a { color: var(--glow); font-weight: 700; text-underline-offset: 4px; } .hv__n small { display: block; font-size: .92rem; color: #aebbe9; }
 
@@ -134,7 +138,7 @@ extra_css: |
     .hb__g { grid-template-columns: 1fr 1fr; }
     .hb__c:nth-child(odd)::before { display: none; }
     .hb__d { max-width: 300px; margin-inline: auto; }
-    .hb__c .hb__r { min-height: 0; }
+    .hb__c :is(.hb__r, .hb__u) { min-height: 0; }
     .hw__l { grid-template-columns: 1fr 1fr; gap: 0 32px; } .hw__l > div { padding-bottom: 30px; }
   }
   @media (max-width: 991px) {
@@ -227,8 +231,9 @@ extra_head: |
   <!-- ======= 出生地圖：同一片天空，四種讀法 ======= -->
   <section class="hb is-night" id="cat-birth-map">
     <div class="hx-in">
+      <p class="hb__i"><b>工具與服務</b>依你想探索的方向分成四類：從出生資料看結構、針對當下問題反思、每日輕量提醒，以及高價值的人工顧問服務。</p>
       <div class="hx-top">
-        <h2 class="hx-h"><span>同一片天空，</span><span>四種讀法</span></h2>
+        <div><p class="hb__k">出生地圖</p><h2 class="hx-h"><span>同一片天空，</span><span>四種讀法</span></h2></div>
         <p class="hx-p">根據出生資料，建立你的個人結構地圖。四套系統都從你出生的那一刻開始，各取一部分，再用自己的語言描述。<span class="hb__who" data-who></span></p>
       </div>
       {% assign s = site.data.divination_services %}
@@ -237,6 +242,7 @@ extra_head: |
         <a class="hb__c" style="--c: var(--hd)" data-carry href="{{ '/human-design/#hd-form' | relative_url }}" onclick="if(window.gtag){gtag('event','explore_tool_click',{'tool':'human-design'});gtag('event','hd_funnel_entry_click',{source:'explore_card',intent:'human-design'});}">
           <span class="hb__d hb__d--t" data-dial="hd" data-sky="lite" aria-hidden="true"></span>
           <div><h3>{{ it.title }}</h3>
+          <p class="hb__u">{{ it.subtitle }}</p>
           <p class="hb__r">看行星的位置：出生那一刻，和出生前大約 88 天，各落在六十四個閘門的哪一個。</p></div>
           <p class="hb__a"><b data-big="hd"></b><span data-small="hd"></span></p>
           <p class="hb__x" data-text="hd"></p>
@@ -246,6 +252,7 @@ extra_head: |
         <a class="hb__c" style="--c: var(--as)" data-carry href="{{ it.route | relative_url }}" onclick="if(window.gtag){gtag('event','explore_tool_click',{'tool':'astrology'});}">
           <span class="hb__d" data-dial="astro" aria-hidden="true"></span>
           <div><h3>{{ it.title }}</h3>
+          <p class="hb__u">{{ it.subtitle }}</p>
           <p class="hb__r">看太陽、月亮和行星各走到哪個星座，再看東方正升起哪一個。</p></div>
           <p class="hb__a"><b data-big="astro"></b><span data-small="astro"></span></p>
           <p class="hb__x" data-text="astro"></p>
@@ -255,6 +262,7 @@ extra_head: |
         <a class="hb__c" style="--c: var(--bz)" data-carry href="{{ it.route | relative_url }}" onclick="if(window.gtag){gtag('event','explore_tool_click',{'tool':'bazi'});}">
           <span class="hb__d" data-dial="bazi" aria-hidden="true"></span>
           <div><h3>{{ it.title }}</h3>
+          <p class="hb__u">{{ it.subtitle }}</p>
           <p class="hb__r">看太陽：一年有十二個「節」，過了一個就換一個月；年、月、日、時再各記成兩個字。</p></div>
           <p class="hb__a"><b data-big="bazi"></b><span data-small="bazi"></span></p>
           <p class="hb__x" data-text="bazi"></p>
@@ -264,6 +272,7 @@ extra_head: |
         <a class="hb__c" style="--c: var(--zw)" data-carry href="{{ it.route | relative_url }}" onclick="if(window.gtag){gtag('event','explore_tool_click',{'tool':'ziwei'});}">
           <span class="hb__d hb__d--t" data-dial="ziwei" aria-hidden="true"></span>
           <div><h3>{{ it.title }}</h3>
+          <p class="hb__u">{{ it.subtitle }}</p>
           <p class="hb__r">看月亮：農曆的日子跟著月亮圓缺走。把生日換成農曆，再配上時辰，排出十二個宮位。</p></div>
           <p class="hb__a"><b data-big="ziwei"></b><span data-small="ziwei"></span></p>
           <p class="hb__x" data-text="ziwei"></p>
@@ -325,8 +334,9 @@ extra_head: |
     <div class="hx-in hv__i">
       <div class="hv__t">
         <p class="hk">商業與策略服務</p>
+        <p class="hv__u">把免費結果延伸成可以帶進職涯與關係的深度報告</p>
         <h2 class="hx-h"><span>有共鳴，</span><span>再把這張圖用進</span><span>職涯或帶人情境</span></h2>
-        <p class="hx-p">主題式深度報告 NT$680 起，約 30 頁、人工校稿，3 個工作天交付；免費結果不會少一塊。</p>
+        <p class="hx-p"><b>生成後再決定。</b>主題式深度報告 NT$680 起，約 30 頁、人工校稿，3 個工作天交付；免費結果不會少一塊。</p>
         <a class="on__go" data-carry href="{{ '/human-design/#hd-form' | relative_url }}" onclick="if(window.gtag){gtag('event','hd_funnel_entry_click',{source:'explore_feature',intent:'report_interest'});}">先免費生成，再看報告方案 →</a>
       </div>
       {% include explore-category.html category='service' %}
@@ -357,7 +367,7 @@ extra_head: |
     <div class="hx-in">
       <div class="hx-top">
         <h2 class="hx-h"><span>為什麼是工程師做的</span><span>玄學工具</span></h2>
-        <p class="hx-p">把象徵系統當成可觀察、可驗證的假設，而不是命運審判。這裡把人類圖、塔羅、星座、八字、奇門這些象徵系統，當成反思工具與決策輔助。</p>
+        <p class="hx-p">把象徵系統當成可觀察、可驗證的假設，而不是命運審判。這裡把人類圖、塔羅、星座、八字、奇門這些象徵系統，當成反思工具與決策輔助——由一位工程師打造，演算法透明、可驗證，未驗證的功能一律標示「測試中」。</p>
       </div>
       <div class="hw__l">
         <div>
@@ -366,7 +376,7 @@ extra_head: |
         </div>
         <div>
           <h3>演算法透明、交叉驗證</h3>
-          <p>人類圖、星座、八字、紫微的排盤，都和其他來源逐筆比對過，比對的對象寫在各自的頁面上。八字和紫微還列出哪些部分沒有比對。</p>
+          <p>排盤邏輯與參考站逐筆交叉驗證；未驗證的功能一律標示「測試中」或「示意內容」。人類圖、星座、八字、紫微跟誰比對，寫在各自的頁面上；八字和紫微還列出哪些部分沒有比對。</p>
         </div>
         <div>
           <h3>自動化測試把關</h3>
