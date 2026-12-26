@@ -66,7 +66,7 @@ def main():
     sets = {
         "events": ("事故與故事", "#2c1611", six("events", ["event-moth", "event-apollo", "event-ariane", "event-knight", "event-therac", "event-crowdstrike"])),
         "people": ("人物", "#251d13", grid(big[:16], 8, 150, 210, 0.2)),
-        "techniques": ("做法", "#0f2620", six("techniques", ["tech-idempotency", "tech-containers-iac", "tech-feature-flags", "tech-strangler-fig", "tech-observability", "tech-twelve-factor"])),
+        "techniques": ("做法", "#0d2436", six("techniques", ["tech-idempotency", "tech-containers-iac", "tech-feature-flags", "tech-strangler-fig", "tech-observability", "tech-twelve-factor"])),
         "books": ("書與文章", "#1f1a14", one("door-books", 0.42)),
         "play": ("動手玩", "#121b36", seat()),
         "ai-views": ("他們怎麼看 AI", "#251d13", grid(faces[:16], 8, 150, 210, 0.2)),
