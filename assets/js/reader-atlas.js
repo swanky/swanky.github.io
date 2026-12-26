@@ -26,6 +26,192 @@ export function mergeBackup(state, data) {
   return {version:1, stars:[...new Set([...state.stars,...data.stars])], items:[...items.values()]};
 }
 
+// Who belongs together: the "一起看" links on the cards, a photographer named in a topic title,
+// and characters who share a name across two novels.
+export function relate(cards) {
+  const links = new Map(cards.map(card => [card.id, new Set()]));
+  const join = (a, b) => {
+    if (a === b || !links.has(a) || !links.has(b)) return;
+    links.get(a).add(b);
+    links.get(b).add(a);
+  };
+  for (const card of cards) for (const other of card.related) join(card.id, other);
+  const heroes = new Map();
+  for (const card of cards.filter(x => x.group === 'books')) {
+    if (heroes.has(card.title)) join(card.id, heroes.get(card.title));
+    else heroes.set(card.title, card.id);
+  }
+  const photos = cards.filter(x => x.group === 'photo');
+  for (const person of photos.filter(x => x.kind === '人物')) {
+    const keys = [person.title, person.alias].filter(Boolean);
+    for (const topic of photos) if (keys.some(key => topic.title.includes(key))) join(person.id, topic.id);
+  }
+  return links;
+}
+
+// The opening wall of names. A light walks from name to name until the visitor's pointer takes over.
+function initWall(root) {
+  const wall = root.querySelector('#ca-wall');
+  const [over, name, note] = wall.querySelector('[data-peek]').children;
+  const svg = wall.querySelector('.ca-lines');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const bands = window.matchMedia('(max-width: 1100px)');
+  const tags = new Map();
+  let rows = [], links = new Map(), stops = [], lit = [], turn = 0, timer = 0, held = false, seen = false;
+
+  function point(tag) {
+    const a = tag.getBoundingClientRect();
+    const b = wall.getBoundingClientRect();
+    return [a.left + a.width / 2 - b.left, a.top + a.height / 2 - b.top];
+  }
+  function clear() {
+    lit.forEach(x => x.classList.remove('is-on','is-near'));
+    lit = [];
+    svg.replaceChildren();
+  }
+  function light(row, follow) {
+    const tag = tags.get(row.node.id);
+    if (!tag || lit[0] === tag) return;
+    clear();
+    const near = [...links.get(row.node.id) || []].map(id => tags.get(id)).filter(x => x && !x.classList.contains('is-out'));
+    lit = [tag, ...near];
+    tag.classList.add('is-on');
+    near.forEach(x => x.classList.add('is-near'));
+    wall.dataset.lit = row.group;
+    over.textContent = row.node.querySelector('.ca-overline').textContent;
+    name.textContent = row.node.querySelector('h3').textContent;
+    note.textContent = row.node.querySelector('p').textContent;
+    if (bands.matches) {
+      // On a narrow screen each field is a strip that slides to the name.
+      const strip = tag.closest('.ca-names');
+      const left = strip.scrollLeft + tag.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+      if (!follow) strip.scrollTo({left:left - strip.clientWidth / 2 + tag.offsetWidth / 2, behavior:still.matches ? 'instant' : 'smooth'});
+      return;
+    }
+    const [x, y] = point(tag);
+    if (!follow) {
+      wall.style.setProperty('--x', x + 'px');
+      wall.style.setProperty('--y', y + 'px');
+    }
+    svg.replaceChildren(...near.map((other, i) => {
+      const [u, v] = point(other);
+      const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d', `M${x} ${y}Q${(x + u) / 2 + (v - y) * .2} ${(y + v) / 2 - (u - x) * .2} ${u} ${v}`);
+      path.setAttribute('pathLength', '1');
+      path.style.animationDelay = i * 70 + 'ms';
+      return path;
+    }));
+  }
+  function walk(wait = 0) {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (held || !seen || document.hidden) return;
+      const open = row => {
+        const tag = tags.get(row.node.id);
+        const box = tag.getBoundingClientRect();
+        return !tag.classList.contains('is-out') && box.bottom > 60 && box.top < innerHeight;
+      };
+      const route = stops.some(open) ? stops : rows;
+      for (let i = 0; i < route.length; i++) {
+        const row = route[turn++ % route.length];
+        if (!open(row)) continue;
+        light(row);
+        break;
+      }
+      if (!still.matches) walk(4600);
+    }, wait);
+  }
+  function measure() {
+    for (const strip of wall.querySelectorAll('.ca-names')) {
+      const line = strip.firstElementChild;
+      strip.style.removeProperty('--band');
+      if (!bands.matches) continue;
+      line.style.cssText = 'width:max-content;white-space:nowrap';
+      const lines = strip.dataset.names === 'books' ? 5 : 3;
+      const width = line.scrollWidth / lines * 1.06 + 90;
+      line.style.cssText = '';
+      strip.style.setProperty('--band', Math.max(width, strip.clientWidth) + 'px');
+    }
+    clear();
+    walk();
+  }
+
+  wall.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || bands.matches) return;
+    held = true;
+    clearTimeout(timer);
+    const box = wall.getBoundingClientRect();
+    wall.classList.add('is-held');
+    wall.style.setProperty('--x', event.clientX - box.left + 'px');
+    wall.style.setProperty('--y', event.clientY - box.top + 'px');
+    const tag = event.target.closest('.ca-names a');
+    const row = tag && rows.find(x => '#' + x.node.id === tag.hash);
+    if (row) light(row, true);
+  });
+  wall.addEventListener('pointerleave', () => {
+    held = false;
+    wall.classList.remove('is-held');
+    walk(2600);
+  });
+  new IntersectionObserver(([entry]) => {
+    seen = entry.isIntersecting;
+    if (seen) walk(lit.length ? 1200 : 0);
+  }, {threshold:.05}).observe(wall);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) walk(1200); });
+  let wide = innerWidth;
+  window.addEventListener('resize', () => {
+    if (innerWidth === wide) return;
+    wide = innerWidth;
+    clearTimeout(timer);
+    timer = setTimeout(measure, 200);
+  });
+  document.fonts?.ready.then(measure);
+
+  return {
+    // Personal entries hang on the same wall, in the field the visitor chose.
+    load(next) {
+      rows = next;
+      wall.querySelectorAll('.is-own').forEach(tag => tag.remove());
+      tags.clear();
+      for (const tag of wall.querySelectorAll('.ca-names a')) tags.set(tag.hash.slice(1), tag);
+      for (const row of rows.filter(x => x.own)) {
+        const tag = document.createElement('a');
+        tag.href = '#' + row.node.id;
+        tag.tabIndex = -1;
+        tag.className = 'is-own';
+        tag.textContent = row.node.querySelector('h3').textContent;
+        wall.querySelector('[data-names="' + row.group + '"] > div').prepend(tag, ' ');
+        tags.set(row.node.id, tag);
+      }
+      links = relate(rows.map(row => ({
+        id:row.node.id, group:row.group, kind:row.kind,
+        title:row.node.querySelector('h3').textContent.trim(),
+        alias:row.node.querySelector('small')?.textContent.trim(),
+        related:[...row.node.querySelectorAll('.ca-related a')].map(a => a.hash.slice(1)),
+      })));
+      // Visit the fields in turn, starting from the names with someone to meet.
+      const queues = areas.map(id => rows.filter(x => x.group === id && !x.own)
+        .sort((a, b) => Math.sign(links.get(b.node.id).size) - Math.sign(links.get(a.node.id).size)));
+      stops = [];
+      for (let i = 0; i < 8; i++) for (const queue of queues) if (queue[i]) stops.push(queue[i]);
+      measure();
+    },
+    // The wall answers the search box and filters below it.
+    sync(all, stars) {
+      for (const row of rows) {
+        const tag = tags.get(row.node.id);
+        if (!tag) continue;
+        tag.classList.toggle('is-out', !all && row.node.hidden);
+        tag.classList.toggle('is-mine', row.own || stars.has(row.node.id));
+      }
+      if (lit[0]?.classList.contains('is-out')) {
+        clear();
+        walk(150);
+      }
+    },
+  };
+}
+
 function init(root) {
   const get = s => root.querySelector(s);
   const all = s => [...root.querySelectorAll(s)];
@@ -44,6 +230,7 @@ function init(root) {
   const dialog = get('#ca-editor');
   const form = dialog.querySelector('form');
   const status = get('#ca-status');
+  const wall = initWall(root);
   let area = '', mine = false, editing = '', rows = [], state = empty();
   let showAll = false;
   let canWrite = true;
@@ -93,6 +280,8 @@ function init(root) {
       tab.querySelector('span').textContent = rows.filter(x => x.group === tab.dataset.area).length;
     }
     only.setAttribute('aria-pressed',String(mine));
+    root.classList.toggle('is-browsing',!choosing && !mine);
+    wall.sync(choosing,saved);
     const label = area ? get('#'+area+'-title').textContent : '全部領域';
     get('#ca-count').textContent = choosing
       ? '選一個主題，或輸入名字搜尋。'
@@ -138,6 +327,7 @@ function init(root) {
       }
       return {node,group,own,roles,kind:node.dataset.kind,search:clean(text+' '+get('#'+group+'-title').textContent)};
     });
+    wall.load(rows);
     refreshRoles();
     filter();
   }
@@ -195,8 +385,9 @@ function init(root) {
       index();
     }
   });
-  for (const link of all('[data-area],.ca-related a,a[href="#gould-study"]')) link.addEventListener('click',event=>{
-    if (event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+  root.addEventListener('click',event=>{
+    const link = event.target.closest('[data-area],.ca-names a,.ca-related a,a[href="#gould-study"]');
+    if (!link || event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
     if (location.hash===link.hash) { event.preventDefault(); navigate(); }
   });
   window.addEventListener('hashchange',navigate);
@@ -205,7 +396,7 @@ function init(root) {
   kind.onchange = () => {role.value='';refreshRoles();filter();};
   only.onclick = () => {removeHash();reset('',!mine);};
   get('#ca-clear').onclick = () => {removeHash();reset('',false,true);query.focus();};
-  get('[data-new]').onclick = () => edit();
+  for (const button of all('[data-new]')) button.onclick = () => edit();
   get('[data-cancel]').onclick = () => dialog.close();
   form.onsubmit = event => {
     event.preventDefault();

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { mergeBackup, validEntry } from '../assets/js/reader-atlas.js';
+import { mergeBackup, relate, validEntry } from '../assets/js/reader-atlas.js';
 
 const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const music = JSON.parse(read('_data/atlas_music.json'));
@@ -50,4 +50,30 @@ test('沒有網址也能收藏，拒絕錯誤的版本、領域、識別碼與�
   for(const invalid of [{id:''},{id:['personal-1']},{area:'missing'},{title:' '},{url:'javascript:void(0)'},{url:'https://user@example.org/'}])
     assert.throws(()=>mergeBackup(list,{...list,items:[{...item,...invalid}]}));
   assert.throws(()=>mergeBackup(list,{...list,version:0}));
+});
+test('名字牆的連線來自條目本身：一起看、合作題目裡提到的攝影師、兩本小說的同名人物', () => {
+  const card = (id,group,kind,title,alias='',related=[]) => ({id,group,kind,title,alias,related});
+  const links = relate([
+    card('a','music','人物','巴赫','',['b','missing']),
+    card('b','music','作品','郭德堡變奏曲'),
+    card('c','photo','人物','蒂姆．沃克','Tim Walker'),
+    card('d','photo','作品','Tim Walker 與 Tilda Swinton'),
+    card('e','photo','作品','《The Americans》'),
+    card('f','books','小說角色','潘金蓮'),
+    card('g','books','小說角色','潘金蓮'),
+    card('h','music','人物','潘金蓮'),
+  ]);
+  const near = id => [...links.get(id)];
+  assert.deepEqual(near('a'),['b']);
+  assert.deepEqual(near('b'),['a']);
+  assert.deepEqual(near('d'),['c']);
+  assert.deepEqual(near('e'),[]);
+  assert.deepEqual(near('f'),['g']);
+  assert.deepEqual(near('h'),[]);
+});
+test('名字牆的名字從下面的條目取出，不另外維護一份名單', () => {
+  const page = read('readers/atlas/index.html');
+  assert.match(page,/\{% capture shelf %\}[\s\S]*reader-card\.html[\s\S]*\{% endcapture %\}/);
+  assert.match(page,/\{% assign groups = shelf \| split: '<section class="ca-section"' %\}/);
+  assert.equal(page.match(/\{\{ shelf \}\}/g).length,1);
 });

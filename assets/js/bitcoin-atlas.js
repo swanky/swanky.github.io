@@ -8,6 +8,23 @@ export function simulatePayment(value) {
 function initPayment(root) {
   const answer = root.querySelector('#answer');
   const choices = root.querySelectorAll('[data-money]');
+  const channels = root.querySelector('.ba-channels');
+  const rods = ['a', 'b'].map(key => root.querySelectorAll('[data-rod=' + key + '] u'));
+  // One bead is 100 sats. Beads on the left belong to the person named on the left.
+  function moveBeads(first, second, value, ok) {
+    [first, second].forEach((balance, rod) => {
+      rods[rod].forEach((bead, k) => {
+        const left = balance[0] / 100;
+        bead.classList.toggle('is-right', k >= left);
+        bead.classList.toggle('is-try', !ok && value > 0 && k < left && k >= left - value / 100);
+      });
+    });
+    channels.classList.remove('is-stuck');
+    if (value && !ok) {
+      void channels.offsetWidth;
+      channels.classList.add('is-stuck');
+    }
+  }
   function pay(value) {
     const { ok, first, second } = simulatePayment(value);
     root.querySelector('#left1').textContent = '你　' + first[0];
@@ -16,6 +33,7 @@ function initPayment(root) {
     root.querySelector('#right2').textContent = '店家　' + second[1];
     root.querySelector('#aBar').style.width = first[0] / 10 + '%';
     root.querySelector('#bBar').style.width = second[0] / 10 + '%';
+    moveBeads(first, second, value, ok);
     choices.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.money) === value)));
     answer.classList.toggle('ba-bad', value > 300);
     if (!value) {
@@ -34,6 +52,50 @@ function initPayment(root) {
   reset.addEventListener('click', () => pay(0));
   reset.hidden = root.querySelector('.ba-pick').hidden = false;
   pay(0);
+}
+
+// The opening wall: pick a kind of contribution and the people who did it stay lit, with names.
+function initWall(root) {
+  const wall = root.querySelector('#mosaic');
+  const box = root.querySelector('[data-lights]');
+  const tiles = wall.querySelectorAll('a');
+  const buttons = box.querySelectorAll('button');
+  function light(key) {
+    wall.classList.toggle('is-sorted', key !== 'all');
+    tiles.forEach(tile => tile.classList.toggle('is-lit', tile.dataset.topics.split(' ').includes(key)));
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.light === key)));
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    light(button.getAttribute('aria-pressed') === 'true' ? 'all' : button.dataset.light);
+    // On a phone the buttons sit under the wall. Bring the whole wall back so the lit people are in view.
+    const { top, bottom } = wall.getBoundingClientRect();
+    if (top < 60 && bottom <= box.getBoundingClientRect().top) {
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      wall.scrollIntoView({ block: 'start', behavior: calm ? 'instant' : 'smooth' });
+    }
+  }));
+  box.hidden = false;
+}
+
+// Releasing a version changes some computers over time. Yours changes only when you press the button.
+function initRelease(root) {
+  const lab = root.querySelector('[data-release-lab]');
+  const net = root.querySelector('[data-net]');
+  const release = lab.querySelector('[data-release]');
+  const adopt = lab.querySelector('[data-adopt]');
+  const note = lab.querySelector('[data-release-note]');
+  function show(released, mine) {
+    net.classList.toggle('is-released', released);
+    net.classList.toggle('is-mine', mine);
+    release.setAttribute('aria-pressed', String(released));
+    adopt.setAttribute('aria-pressed', String(mine));
+    adopt.disabled = !released;
+    note.textContent = mine ? '使用者決定採用，你的電腦才換成新版。'
+      : released ? '發布新版不會讓所有節點自動升級。你的電腦還是舊版。' : '';
+  }
+  release.addEventListener('click', () => show(release.getAttribute('aria-pressed') !== 'true', false));
+  adopt.addEventListener('click', () => show(true, adopt.getAttribute('aria-pressed') !== 'true'));
+  lab.hidden = false;
 }
 
 function initIndex(root, entries) {
@@ -187,6 +249,8 @@ if (typeof document !== 'undefined') {
   const root = document.querySelector('.btc-atlas');
   if (root) {
     const entries = Array.from(root.querySelectorAll('.ba-entry'));
+    initWall(root);
+    initRelease(root);
     initPayment(root);
     initIndex(root, entries);
     initProfiles(root, entries);

@@ -65,3 +65,12 @@ test('第二段資金不足或金額無效時，兩段都維持起始餘額', ()
     assert.deepEqual(simulatePayment(n), { ok: false, first: [800, 200], second: [300, 700] });
   }
 });
+
+test('開場的牆列出全部 30 人，證據圖上的署名與答案說的一致', () => {
+  assert.match(page, /id="mosaic">\s*\{% for pid in guide\.order %\}/);
+  const hidden = [...page.matchAll(/class="ba-hide">([^<]+)</g)].map(match => match[1]);
+  assert.deepEqual(hidden, ['Satoshi Nakamoto', 'W. Dai, “b-money”', 'A. Back, “Hashcash”', 'Thaddeus Dryja', 'Olaoluwa Osuntokun']);
+  const references = page.match(/References<\/b><ol>([\s\S]*?)<\/ol>/)[1].match(/<li>[\s\S]*?<\/li>/g);
+  assert.equal(references.length, 8);
+  assert.deepEqual(references.map(item => item.includes('ba-hide')), [true, false, false, false, false, true, false, false]);
+});

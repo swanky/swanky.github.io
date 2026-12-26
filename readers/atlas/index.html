@@ -23,36 +23,7 @@ areas:
   - { id: tech, title: AI 與程式, prompt: 打開一篇研究，看看作者怎麼知道自己的方法有用。 }
   - { id: crypto, title: 比特幣與數位收藏, prompt: 從作品、署名和持有紀錄，能分辨哪些人做了什麼嗎？ }
 ---
-<main class="work-reader collection-atlas" id="main">
- <div class="wr-frame">
-  <nav class="wr-nav" aria-label="圖鑑導覽"><a href="{{ '/' | relative_url }}">← 首頁</a><a href="#shelf">搜尋與篩選 ↓</a></nav>
-  <header class="ca-header">
-   <div><p class="wr-kicker">史旺基工作室　／　主題收藏</p>
-    <h1>人物、團體與作品圖鑑</h1>
-    <p>選一個主題，或直接搜尋名字。想聽巴赫？可以先<a href="#gould-study">聽顧爾德兩次錄下的《郭德堡變奏曲》</a>，比較兩次聽到哪裡想換氣。</p>
-   </div>
-   <aside hidden data-enhance>
-    <h2>我的名單</h2>
-    <p>收藏這裡的條目，或自己加一筆。只存在這台裝置的瀏覽器，換裝置前請先下載備份。</p>
-    <div class="ca-actions"><button type="button" data-new>＋ 新增一筆</button><button type="button" data-backup>下載備份</button><button type="button" data-load>匯入備份</button></div>
-    <input type="file" accept=".json" id="ca-file" hidden>
-   </aside>
-  </header>
-  <p role="status" id="ca-status"></p>
-  <nav class="ca-areas" aria-label="按領域找">
-   {% for area in page.areas %}<a href="#{{ area.id }}" data-area="{{ area.id }}"><small>0{{ forloop.index }}</small>{{ area.title }}<span></span></a>{% endfor %}
-  </nav>
-  <div id="shelf">
-   <div class="ca-filters" data-enhance hidden>
-    <label>搜尋名單<input type="search" placeholder="姓名、別名、作品或關鍵字" id="ca-query" maxlength="128"></label>
-    <label>類型<select id="ca-kind"><option value="">全部類型</option>{% assign kinds = '人物,團體,作品,事物,小說角色' | split: ',' %}{% for kind in kinds %}<option>{{ kind }}</option>{% endfor %}</select></label>
-    <label>身分或主題<select id="ca-role"><option value="">全部</option></select></label>
-    <button type="button" id="ca-only" aria-pressed="false">只看我的名單</button>
-    <button type="button" id="ca-clear">顯示全部</button>
-   </div>
-   <div class="ca-statusline" data-enhance hidden><p role="status" id="ca-count"></p><a href="#main">回領域選單 ↑</a></div>
-   <p hidden id="ca-empty">沒有符合的條目。可以換個字、顯示全部，或<a href="#main">回頁首新增一筆</a>。</p>
-   {% for area in page.areas %}
+{% capture shelf %}   {% for area in page.areas %}
     <section class="ca-section" data-group="{{ area.id }}" id="{{ area.id }}" aria-labelledby="{{ area.id }}-title">
      <div class="ca-heading"><div><h2 id="{{ area.id }}-title">{{ area.title }}</h2><p>{{ area.prompt }}</p></div>
       {% if area.id == 'crypto' %}<a href="{{ '/education/crypto/bitcoin-atlas/' | relative_url }}">從 30 位人物的作品讀比特幣 →</a>{% endif %}
@@ -116,7 +87,54 @@ areas:
      </div>
      <a class="ca-return" href="#main">回領域選單 ↑</a>
     </section>
-   {% endfor %}
+   {% endfor %}{% endcapture %}
+{% assign groups = shelf | split: '<section class="ca-section"' %}
+<main class="work-reader collection-atlas" id="main">
+ <div class="ca-night">
+  <div class="ca-wide">
+  <nav class="wr-nav" aria-label="圖鑑導覽"><a href="{{ '/' | relative_url }}">← 首頁</a><a href="#shelf">搜尋與篩選 ↓</a></nav>
+  <div class="ca-wall" id="ca-wall">
+   <header class="ca-header">
+    <p class="wr-kicker">史旺基工作室　／　主題收藏</p>
+    <h1>人物、團體<wbr>與作品圖鑑</h1>
+    <p>選一個主題，或直接搜尋名字。想聽巴赫？可以先<a href="#gould-study">聽顧爾德兩次錄下的《郭德堡變奏曲》</a>，比較兩次聽到哪裡想換氣。</p>
+    <div class="ca-peek" data-peek aria-hidden="true"><span></span><b></b><p></p></div>
+   </header>
+   <nav class="ca-areas" aria-label="按領域找">
+    {% for area in page.areas %}{% unless area.id == 'art' or area.id == 'crypto' %}<div class="ca-col ca-col--{{ area.id }}">{% endunless %}<div class="ca-area ca-area--{{ area.id }}">
+     <a href="#{{ area.id }}" data-area="{{ area.id }}"><small>0{{ forloop.index }}</small>{{ area.title }}<span></span></a>
+     <div class="ca-names" data-names="{{ area.id }}" aria-hidden="true"><div>
+     {% assign cards = groups[forloop.index] | split: '<article class="ca-card" id="' %}{% assign book = '' %}
+     {% for card in cards offset: 1 %}{% assign cid = card | split: '"' | first %}{% assign parts = card | split: '<h3>' %}{% assign label = parts[1] | split: '</h3>' | first %}{% if area.id == 'books' %}{% assign parts = card | split: 'data-role="' %}{% assign role = parts[1] | split: '"' | first %}{% if role != book %}{% assign book = role %}<i>{{ role }}</i> {% endif %}{% endif %}<a href="#{{ cid }}" tabindex="-1">{{ label }}</a>
+     {% endfor %}</div></div>
+    </div>{% unless area.id == 'photo' or area.id == 'tech' %}</div>{% endunless %}
+    {% endfor %}
+   </nav>
+   <svg class="ca-lines" aria-hidden="true"></svg>
+  </div>
+  </div>
+ </div>
+ <div class="wr-frame">
+  <div id="shelf">
+   <div class="ca-desk">
+   <div class="ca-filters" data-enhance hidden>
+    <label>搜尋名單<input type="search" placeholder="姓名、別名、作品或關鍵字" id="ca-query" maxlength="128"></label>
+    <label>類型<select id="ca-kind"><option value="">全部類型</option>{% assign kinds = '人物,團體,作品,事物,小說角色' | split: ',' %}{% for kind in kinds %}<option>{{ kind }}</option>{% endfor %}</select></label>
+    <label>身分或主題<select id="ca-role"><option value="">全部</option></select></label>
+    <button type="button" id="ca-only" aria-pressed="false">只看我的名單</button>
+    <button type="button" id="ca-clear">顯示全部</button>
+   </div>
+   <aside hidden data-enhance>
+    <h2>我的名單</h2>
+    <p>收藏這裡的條目，或自己加一筆。只存在這台裝置的瀏覽器，換裝置前請先下載備份。</p>
+    <div class="ca-actions"><button type="button" data-new>＋ 新增一筆</button><button type="button" data-backup>下載備份</button><button type="button" data-load>匯入備份</button></div>
+    <input type="file" accept=".json" id="ca-file" hidden>
+   </aside>
+   </div>
+   <p role="status" id="ca-status"></p>
+   <div class="ca-statusline" data-enhance hidden><p role="status" id="ca-count"></p><a href="#main">回領域選單 ↑</a></div>
+   <p hidden id="ca-empty">沒有符合的條目。可以換個字、顯示全部，或<button type="button" class="ca-inline" data-new>新增一筆</button>。</p>
+   {{ shelf }}
   </div>
   <div class="wr-end"><span>資料查核日　2026 年 12 月 19 日</span><a href="#main">回頁首 ↑</a></div>
  </div>
@@ -136,4 +154,4 @@ areas:
   </form>
  </dialog>
 </main>
-<script type="module" src="{{ '/assets/js/reader-atlas.js' | relative_url }}?v=20261219-2"></script>
+<script type="module" src="{{ '/assets/js/reader-atlas.js' | relative_url }}?v=20261227"></script>
