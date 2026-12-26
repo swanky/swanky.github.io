@@ -208,7 +208,7 @@ test('給客人看的頁面不連到規則檔 AGENTS.md（站主 2026-12-25 決�
 });
 
 test('兩個企業培訓頁都寫了能不能到公司上課，也都有高通競賽', () => {
-  const PLACE = '可以到公司上課，雙北為主，外縣市另外談。';
+  const PLACE = '可以到公司上課，雙北為主，外縣市另外談。上課時段需要另外討論。';
   for (const [page, data] of [['education/agentic-engineering/index.html', agentic], ['education/crypto/enterprise.html', read('_data/courses/web3_enterprise.yml')]]) { assert.ok(read(page).includes(PLACE), page); assert.ok(data.includes(`a: "${PLACE}"`), `${page} 的常見問題`); assert.match(read(page), /include education\/who-award\.html/); }
   const ev = read('_data/enterprise_evidence.yml'); assert.match(ev, /title: 高通台灣創新競賽 2019 第二名（團隊）\n {2}desc: 把資料上鏈做進晶片層級的物聯網應用。/); assert.ok(read('technical/index.html').includes('高通台灣創新競賽'), '技術頁的出處不見了');
 });
