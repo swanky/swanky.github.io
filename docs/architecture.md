@@ -64,12 +64,14 @@ NFT策展       /nft/          ← separate mini-site, copied as-is (no layouts 
 
 ## 技術專欄列表與 Agentic 系列（`/technical/articles/`、`/technical/agentic-engineering/`；2026-12-26 改版）
 
-- **列表頁的主題**：`_data/column.yml`。每篇 technical 文章歸一個主題（`posts`），主題的順序＝樓由左到右；`first` 是先讀哪三篇和為什麼；`series` 是下面四個系列。`label` 只是同一個名字加上斷行位置。**新文章上線要在這裡加一筆**，漏了文章照樣會出現在清單，但城市裡沒有窗，`tests/column.test.mjs` 會擋。
+- **列表頁的主題**：`_data/column.yml`。每篇 technical 文章歸一個主題（`posts`），樓的順序由程式決定：依篇數從左邊最矮排到右邊最高，篩選鈕反過來由多到少，名單裡的先後不影響畫面；`first` 是先讀哪三篇和為什麼；`series` 是下面四個系列。`label` 只是同一個名字加上斷行位置。**新文章上線要在這裡加一筆**，漏了文章照樣會出現在清單，但城市裡沒有窗，`tests/column.test.mjs` 會擋。
 - **系列頁的順序**：`technical/agentic-engineering/index.html` 的 front matter，`agentic_groups` 是三段路的文章順序（系列導覽 `_includes/series-nav.html` 也讀它），`agentic_starts` 是四種人各先走哪四站。
-- **小圖**：`<封面檔名>-mini.webp`（256×144），由 `tools/make-cover-minis.py` 產生，`tools/make-cover-thumbs.ps1` 結尾會自動呼叫。窗裡的畫面、清單的縮圖都用它。
+- **小圖**：`<封面檔名>-mini.webp`（256×144），由 `tools/make-cover-minis.py` 產生，`tools/make-cover-thumbs.ps1` 結尾會自動呼叫。窗裡的畫面、列表式清單的縮圖都用它。
+- **城市會自己長大**：`city.js` 的 `layout(counts, room, unit)` 依現有篇數算出每層幾扇窗、樓要多高、整座城市縮多小，文章變多會自動加寬、加高、縮小到剛好放得下，上限 12 個主題。測試用現在的篇數和放大後的篇數驗證不會碰到標題。所以加文章不用重做 banner。
+- **卡片式與列表式**：清單預設大圖卡片，可以切換成緊密的列表；選擇記在瀏覽器的 `column_look`。卡片圖用 `-card.jpg`。
 - **程式**：`city.js` 畫城市（WebGL2，一棟樓一個主題、一扇窗一張小圖），`column.js` 管挑主題、滑過窗、篩選與搜尋；`climb.js` 用 `terrain.js` 畫山，路線固定由山腳往上之字形，每一站一盞燈。
 - **清單的連結**：連結放在標題裡，用 `a::after` 鋪滿整列。不要在連結上用 `display:contents`，鍵盤按 Tab 會整個跳過（測試會擋）。
-- **分享圖與退路**：`assets/img/survey/city.webp` 是沒有 WebGL2 時的底圖；兩頁分享圖是 `og-column.jpg`、`og-series.jpg`。主題或文章數大改之後要重拍。
+- **分享圖與退路**：`assets/img/survey/city.webp` 是沒有 WebGL2 時的底圖；兩頁分享圖是 `og-column.jpg`、`og-series.jpg`。圖上沒有寫篇數或主題名，加文章不用重拍。
 
 ## nav_active Values
 
