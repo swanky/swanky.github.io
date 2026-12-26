@@ -12,6 +12,7 @@ function iz() {
   if (!IZ) throw new ZiweiError('IZTRO_MISSING', '排盤元件未載入，請重新整理頁面再試。');
   return IZ;
 }
+export const iztroLib = iz; // ziwei-outlook.js 排流年用
 
 export class ZiweiError extends Error {
   constructor(code, messageZh) { super(messageZh); this.code = code; }

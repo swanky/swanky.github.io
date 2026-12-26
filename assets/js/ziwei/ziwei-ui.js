@@ -9,6 +9,8 @@ import {
 import { buildZiweiSvg, buildZiweiShareSvg, MUTAGEN_COLOR } from './ziwei-svg.js';
 import { MAJOR_TEXT, PALACE_TEXT, MUTAGEN_TEXT, BRIGHTNESS_TEXT, EMPTY_PALACE_TEXT } from './ziwei-texts.js';
 import { ziweiBriefData } from './ziwei-brief.js';
+import { ziweiOutlook } from './ziwei-outlook.js';
+import { palaceShort, YEAR_WORDS, YEAR_WORDS_KID } from './ziwei-years.js';
 import { mountAiBrief, todayStr } from '../core/core-ai-brief.js';
 import { downloadPngFromSvg } from '../core/core-export.js';
 import { zonedToUtc, isDstWallTime } from '../core/core-timezone.js';
@@ -137,22 +139,37 @@ function renderFortune() {
   show('ziwei-fortune-panel', true);
 }
 
+// 今年和未來三年：一年一欄，先用一句白話講這年的重心，再看化祿、化忌落在哪一塊
+function renderYears() {
+  const c = state.chart; if (!c || !$('ziwei-years')) return; const o = ziweiOutlook(c, todayStr()); const P = c.palaces;
+  setHTML('ziwei-years', o.years.map((y) => {
+    const kid = y.year - c.input.year < 18; const name = P[y.index].name; // 用實歲：虛歲會早一兩年就換成大人的說法
+    const [head, line] = (kid && YEAR_WORDS_KID[name]) || YEAR_WORDS[name] || [name, '']; const to = (k) => { const m = y.mutagen.find((x) => x.mutagen === k); return m && m.index >= 0 ? palaceShort(P[m.index].name, kid) : ''; };
+    const md = (s) => `${+s.slice(5, 7)} 月 ${+s.slice(8)} 日`; const left = y.year === o.now && o.daysLeft <= 100 ? `到 ${md(y.to)}` : `${md(y.from)}起`;
+    return `<li><p class="zw-yr"><b>${y.year}</b><span>${esc(y.ganzhi)}・${left}</span></p><h4>${esc(head)}</h4><p>${esc(line)}</p>
+      <dl>${to('祿') ? `<div><dt>比較順手</dt><dd>${esc(to('祿'))}</dd></div>` : ''}${to('忌') ? `<div><dt>多花心思</dt><dd>${esc(to('忌'))}</dd></div>` : ''}</dl>${y.flags.map((f) => `<p class="zw-yf">${esc(f)}</p>`).join('')}</li>`;
+  }).join(''));
+  $('ziwei-years').style.setProperty('--n', o.years.length); show('ziwei-years-panel', true);
+}
+
 function render() {
   renderSummary();
   renderBoard();
   renderDetail();
   renderFortune();
   show('ziwei-result', true);
+  setTimeout(renderYears, 60); // 逐年排要多算一會兒，先讓命盤出來
   if (!brief) {
     brief = mountAiBrief($('ziwei-brief'), {
       gaTool: 'ziwei',
       system: '紫微斗數',
-      getData: ({ hidePersonal }) => (state.chart ? ziweiBriefData(state.chart, { name: state.inp.name, trueSolar: state.trueSolar, hidePersonal }) : null),
+      getData: ({ hidePersonal, today }) => (state.chart ? ziweiBriefData(state.chart, { name: state.inp.name, trueSolar: state.trueSolar, hidePersonal, today }) : null),
       getAge: () => {
         if (!state.inp) return null;
         const n = new Date(); const i = state.inp;
         return n.getFullYear() - i.y - ((n.getMonth() + 1 < i.mo || (n.getMonth() + 1 === i.mo && n.getDate() < i.d)) ? 1 : 0);
       },
+      getKey: () => (state.inp ? [state.inp.y, state.inp.mo, state.inp.d, state.inp.gender].join('-') : ''),
     });
   } else brief.refresh();
 }

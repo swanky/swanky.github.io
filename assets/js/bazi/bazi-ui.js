@@ -133,12 +133,13 @@ function render(chart, analysis, inp) {
     brief = mountAiBrief($('bazi-brief'), {
       gaTool: 'bazi',
       system: '八字',
-      getData: ({ hidePersonal }) => (last ? baziBriefData(last.chart, last.analysis, last.inp, { hidePersonal }) : null),
+      getData: ({ hidePersonal, today }) => (last ? baziBriefData(last.chart, last.analysis, last.inp, { hidePersonal, today }) : null),
       getAge: () => {
         if (!last) return null;
         const n = new Date(); const i = last.inp;
         return n.getFullYear() - i.y - ((n.getMonth() + 1 < i.mo || (n.getMonth() + 1 === i.mo && n.getDate() < i.d)) ? 1 : 0);
       },
+      getKey: () => (last ? [last.inp.y, last.inp.mo, last.inp.d, last.inp.gender].join('-') : ''),
     });
   } else brief.refresh();
 }

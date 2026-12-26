@@ -1,7 +1,7 @@
 // bazi-page.js — 八字頁：表單一改，首屏的四柱和讀盤段跟著重算。
 // 排盤用 bazi-ui 的 collect／chartOf（和按下按鈕後的結果同一條路），這裡只管把結果說出來、畫出來。
 // 頁面只載這一支，bazi-ui 由這裡帶進來；改 bazi-ui 要連下面的 ?v= 一起換。
-import { collect, chartOf } from '../bazi/bazi-ui.js?v=20261226-1';
+import { collect, chartOf } from '../bazi/bazi-ui.js?v=20261226-2';
 import { analyzeChart } from '../bazi/bazi-shishen.js';
 import { WUXING_COLOR, GAN, GAN_WUXING, ZHI_ANIMAL } from '../bazi/bazi-ganzhi.js';
 import { DAY_MASTER, seasonOf } from '../bazi/bazi-data-texts.js';

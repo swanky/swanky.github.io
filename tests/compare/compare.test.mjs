@@ -6,6 +6,7 @@ import { createRequire } from 'node:module';
 import { _injectIztro } from '../../assets/js/ziwei/ziwei-engine.js';
 import { computeAll, compareDimensions, verdictOf, keyFacts, compareBriefData, workTopic, palaceStars, DIMENSIONS } from '../../assets/js/compare/compare-core.js';
 import { buildAiBrief } from '../../assets/js/core/core-ai-brief.js';
+import { hdOutlook } from '../../assets/js/human-design/hd-outlook.js';
 
 globalThis.self = globalThis.self || globalThis;
 const require = createRequire(import.meta.url);
@@ -79,10 +80,24 @@ test('每個面向每套系統都有依據文字', () => {
   }
 });
 
-test('合併提問：含四套系統、對照表、矛盾規則，隱私選項有效', () => {
-  const md = buildAiBrief(compareBriefData(r), { focus: 'overall', today: '2026-11-21', age: 36 });
-  for (const s of ['人類圖：', '星座：', '八字：', '紫微：', '本站整理的對照', '同一主題，四套各自怎麼說：工作', '互相矛盾', '小明', '1990-06-15 14:30']) assert.ok(md.includes(s), s);
+test('合併提問：四套資料、逐年對照、有寫的事排第一，隱私選項有效', () => {
+  const say = '新公司挖角，薪水多兩成但要出差。該不該去？';
+  const md = buildAiBrief(compareBriefData(r, { today: '2026-12-26' }), { say, today: '2026-12-26', age: 36 });
+  for (const s of ['人類圖：', '星座：', '八字：', '紫微：', '網站整理的對照', '四套系統對起來看', '小明', '1990-06-15 14:30', say]) assert.ok(md.includes(s), s);
+  assert.ok(md.indexOf(say) < md.indexOf('網站整理的對照'), '訪客寫的事要排在資料前面');
   assert.ok(!/undefined|NaN|\[object/.test(md));
-  const hidden = buildAiBrief(compareBriefData(r, { hidePersonal: true }), { focus: 'overall' });
+  const years = compareBriefData(r, { today: '2026-12-26' }).outlook;
+  assert.deepEqual(years.years.map((y) => y.year), [2026, 2027, 2028, 2029]);
+  for (const y of years.years) assert.equal(y.lines.length, 4, `${y.year} 四套都要有一行`);
+  // 人類圖那一行：接通的中心要追得到是哪條通道，排在前三名以外的通道也要列編號
+  const full = hdOutlook(r.hd, '2026-12-26').years; for (const [i, y] of years.years.entries()) { const line = y.lines.find((t) => t.startsWith('人類圖')); for (const c of full[i].channels) assert.ok(line.includes(c.id), `${y.year} ${c.id}`); }
+  const hidden = buildAiBrief(compareBriefData(r, { hidePersonal: true, today: '2026-12-26' }), { today: '2026-12-26', hide: true });
   assert.ok(!hidden.includes('小明') && !hidden.includes('1990-06-15'));
+});
+
+test('合併提問：一月初，紫微和八字的去年還沒走完，要寫出來', () => {
+  const o = compareBriefData(r, { today: '2027-01-10' }).outlook;
+  assert.deepEqual(o.years.map((y) => y.year), [2027, 2028, 2029, 2030]);
+  assert.ok(o.turns.some((t) => t.startsWith('紫微的 2026 年還沒走完，走到 2027-02-05 為止')) && o.turns.some((t) => t.startsWith('八字的 2026 年還沒走完')), o.turns.join('｜'));
+  assert.ok(!compareBriefData(r, { today: '2027-03-01' }).outlook.turns.some((t) => t.includes('還沒走完')));
 });

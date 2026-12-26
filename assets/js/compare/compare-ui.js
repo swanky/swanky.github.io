@@ -89,13 +89,15 @@ function render() {
     brief = mountAiBrief($('cmp-brief'), {
       gaTool: 'compare',
       system: '四套系統',
-      focuses: ['crosscheck', 'overall', 'career', 'love', 'custom'],
-      getData: ({ hidePersonal }) => (last ? compareBriefData(last, { hidePersonal }) : null),
+      intro: '寫下近況和想問的事，我們會把四套命盤的重點、今年和未來三年的變化一起整理好。',
+      topics: ['cross', 'self', 'love', 'career', 'money', 'health', 'people', 'years'],
+      getData: ({ hidePersonal, today }) => (last ? compareBriefData(last, { hidePersonal, today }) : null),
       getAge: () => {
         if (!last) return null;
         const n = new Date(); const b = last.birth;
         return n.getFullYear() - b.y - ((n.getMonth() + 1 < b.mo || (n.getMonth() + 1 === b.mo && n.getDate() < b.d)) ? 1 : 0);
       },
+      getKey: () => (last ? [last.birth.y, last.birth.mo, last.birth.d, last.birth.gender].join('-') : ''),
     });
   } else brief.refresh();
 }

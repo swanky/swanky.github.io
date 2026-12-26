@@ -1,7 +1,7 @@
 // ziwei-page.js — 紫微頁：表單一改，首屏的十二宮盤和讀盤段跟著重排。
 // 排盤用 ziwei-ui 的 collect／chartOf（和按下按鈕後的結果同一條路），這裡只管把結果說出來、畫出來。
 // 頁面只載這一支，ziwei-ui 由這裡帶進來；改 ziwei-ui 要連下面的 ?v= 一起換。
-import { collect, chartOf } from '../ziwei/ziwei-ui.js?v=20261226-1';
+import { collect, chartOf } from '../ziwei/ziwei-ui.js?v=20261226-2';
 import { BRANCHES, sanFangSiZheng, bodyPalace, soulPalace } from '../ziwei/ziwei-engine.js';
 import { MAJOR_TEXT, BRIGHTNESS_TEXT } from '../ziwei/ziwei-texts.js';
 import { MUTAGEN_COLOR } from '../ziwei/ziwei-svg.js';

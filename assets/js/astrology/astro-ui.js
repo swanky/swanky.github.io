@@ -130,9 +130,9 @@ function render(chart, inp) {
     brief = mountAiBrief($('astro-brief'), {
       gaTool: 'astro',
       system: '星座命盤',
-      focuses: ['overall', 'love', 'career', 'custom'],
-      getData: ({ hidePersonal }) => (lastChart ? astroBriefData(lastChart, briefBirth(), { hidePersonal }) : null),
+      getData: ({ hidePersonal, today }) => (lastChart ? astroBriefData(lastChart, briefBirth(), { hidePersonal, today }) : null),
       getAge: () => (lastInput ? ageOf(lastInput) : null),
+      getKey: () => (lastInput ? [lastInput.y, lastInput.mo, lastInput.d].join('-') : ''),
     });
   } else brief.refresh();
 }

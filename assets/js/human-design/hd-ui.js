@@ -21,6 +21,7 @@ import { hdBriefData } from './hd-brief.js';
 
 const state = {
   lastChart: null,
+  who: null, // 排盤當下的稱呼、城市、出生時間設定；給 AI 的提問讀這一份，不讀之後又改過的表單
   hdChart: null,
   svg: null,
   v2: false,
@@ -128,10 +129,8 @@ function mountHdBrief() {
   hdBrief = mountAiBrief($('hd-brief'), {
     gaTool: 'hd',
     system: '人類圖',
-    focuses: ['overall', 'career', 'love', 'custom'],
-    getData: ({ hidePersonal }) => (state.lastChart ? hdBriefData(state.lastChart, {
-      name: ($('hd-name')?.value || '').trim(), cityLabel: form.cityLabel || '', timeUnknown: form.isUnknownTime(), hidePersonal,
-    }) : null),
+    getData: ({ hidePersonal, today }) => (state.lastChart ? hdBriefData(state.lastChart, { ...state.who, hidePersonal, today }) : null),
+    getKey: () => { const i = state.lastChart && state.lastChart.input; return i ? [i.year, i.month, i.day].join('-') : ''; },
     getAge: () => {
       const c = state.lastChart; if (!c) return null;
       const n = new Date(); const i = c.input;
@@ -143,6 +142,7 @@ function mountHdBrief() {
 function renderResult(chart, stability) {
   state.lastChart = chart;
   resetReportOfferTracking();
+  state.who = { name: ($('hd-name')?.value || '').trim(), cityLabel: form.cityLabel || '', timeUnknown: form.isUnknownTime(), stability };
   const { input, tzInfo } = chart;
   const dateStr = `${input.year}/${String(input.month).padStart(2, '0')}/${String(input.day).padStart(2, '0')} ${String(input.hour).padStart(2, '0')}:${String(input.minute).padStart(2, '0')}`;
   setHTML('hd-meta', `出生：${dateStr}　|　時區：${tzInfo.labelZh}${form.cityLabel ? '（' + form.cityLabel + '）' : ''}`);

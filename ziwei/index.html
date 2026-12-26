@@ -2,7 +2,7 @@
 layout: home
 title: 紫微斗數
 seo_title: 免費紫微斗數排盤・十二宮命盤與四化｜可帶去問 AI 的命盤解讀
-description: 輸入出生年月日時與性別，排出你的紫微斗數命盤：十二宮、十四主星、生年四化、目前大限與流年。點任一宮位看三方四正與白話說明，還能把整張命盤整理成一段完整提問，帶去 ChatGPT、Claude 或 Gemini 追問。排盤在你的裝置上完成、資料不上傳。
+description: 輸入出生年月日時與性別，排出你的紫微斗數命盤：十二宮、十四主星、生年四化、大限，以及今年和未來三年的重心。點任一宮位看三方四正與白話說明，還能寫下近況和想問的事，連同整張命盤整理成一段完整提問，帶去 ChatGPT、Claude 或 Gemini 追問。排盤在你的裝置上完成、資料不上傳。
 keywords: 紫微斗數,紫微斗數排盤,紫微命盤,免費排盤,十二宮,四化,大限,流年,命宮主星
 nav_active: ziwei
 breadcrumbs:
@@ -25,7 +25,7 @@ extra_head: |
     "applicationCategory": "LifestyleApplication",
     "operatingSystem": "Web",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
-    "description": "在你的裝置上排出的紫微斗數命盤：十二宮、十四主星、四化、大限與流年，可一鍵整理成給 AI 的完整提問。資料不上傳。",
+    "description": "在你的裝置上排出的紫微斗數命盤：十二宮、十四主星、四化、大限，以及今年和未來三年的重心，可一鍵整理成給 AI 的完整提問。資料不上傳。",
     "inLanguage": "zh-TW",
     "author": { "@type": "Person", "name": "史旺基 Swanky Hsiao" }
   }
@@ -38,7 +38,7 @@ faq:
   - q: "排盤準不準？怎麼確認的？"
     a: "我們照《紫微斗數全書》的通行安星口訣另外寫了一套排盤程式，農曆改用另一套萬年曆（壽星天文曆），再加上第三套開源排盤程式交叉核對，隨機抽 3000 張 1901–2099 年的命盤逐張比對：命宮、身宮、五行局、十二宮宮名與宮干、十四主星、生年四化與大限歲數，除了已知的流派差異（以及 2057 年一個各家萬年曆本來就差一天的初一）全部一致。已知的流派差異有兩種：晚上 11 點後出生（晚子時）剛好碰到月底或閏月時，各派換不換月的算法不同；戊、庚、壬年出生的四化，各派寫法本來就不一樣，本頁採用最通行的一種。星曜亮度、輔星煞星與流年不在這次比對範圍。準確的前提是出生時間正確：時間跨過時辰交界，整張命盤就會不同。"
   - q: "「帶著命盤去問 AI」是什麼？"
-    a: "我們把你的整張命盤、各宮的對宮與三合、目前的大限流年，連同一套解讀規則（例如每個論點都要標明依據、不斷言吉凶、先問你近況再解讀）整理成一段文字。你只要複製，貼到 ChatGPT、Claude 或 Gemini，就能針對自己的處境一路追問，不用自己把命盤一格一格打進去。"
+    a: "你寫下近況和想問的事，我們把整張命盤、各宮的對宮與三合、大限，連同今年和未來三年的流年，整理成一段文字。它會請 AI 先回答你寫的事，再用白話談你的個性、感情、工作、錢、健康和接下來幾年。複製後貼到 ChatGPT、Claude 或 Gemini，就能一路問下去，不用自己把命盤一格一格打進去。"
   - q: "我的出生資料會上傳嗎？"
     a: "不會。排盤和整理提問都在你的瀏覽器裡完成，出生資料不會傳送到任何伺服器。複製出去的文字貼到哪個 AI，就由那個服務的隱私政策規範；不想透露生日可以勾選「不附上生日與稱呼」（命盤本身仍可能被推算出大致生日）。"
 extra_css: |
@@ -83,11 +83,29 @@ extra_css: |
   .zw-fortune-col h4 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 600; font-size: 1.32rem; color: #8a5d00; }
   .zw-mlist { list-style: none; display: grid; gap: 8px; margin: 0; padding: 0; font-size: 1rem; color: var(--c-body); }
   .zw-mlist small { margin-left: 6px; font-size: .95rem; color: var(--sub); }
+  .zw-years { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); margin: 6px 0 18px; padding: 0; list-style: none; }
+  .zw-years li { padding: 4px clamp(12px, 1.8vw, 24px) 6px; }
+  .zw-years li + li { box-shadow: -1px 0 #cbc3b3; }
+  .zw-years li:first-child { padding-left: 0; }
+  .zw-yr { display: grid; margin: 0 0 12px !important; line-height: 1.3 !important; }
+  .zw-yr b { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 1.3rem + 1.6vw, 2.7rem); line-height: 1.1; color: var(--c-ink); }
+  .zw-yr span { margin-top: 4px; font-size: .94rem; color: var(--sub); }
+  .zw-years h4 { margin: 0 0 4px; font-family: var(--font-display); font-weight: 600; font-size: 1.32rem; line-height: 1.4; color: #8a5d00; }
+  .zw-years li > p { margin: 0 0 12px; font-size: 1rem; line-height: 1.75; }
+  .zw-years dl { margin: 0; font-size: .98rem; }
+  .zw-years dl div { display: flex; gap: 10px; padding: 7px 0; border-top: 1px solid #ddd5c5; }
+  .zw-years dt { flex: none; font-weight: 400; color: var(--sub); }
+  .zw-years dd { margin: 0; font-weight: 700; color: var(--c-ink); }
+  .zw-years li > .zw-yf { margin: 10px 0 0; padding-left: 10px; border-left: 3px solid var(--c-gold); font-size: .94rem; color: #7a5200; }
+  .or__p .zw-years-n { margin: 0; font-size: .98rem; color: var(--sub); }
   @media (max-width: 991px) { .zw-main { grid-template-columns: 1fr; } }
   @media (max-width: 767px) {
     .obs-ziwei .hs__mini { width: min(148px, 38vw); } .obs-ziwei .hs .hs__lead { max-width: 13.2em; }
     .obs-ziwei .or__sum, .zw-fortune, .zw-sihua { grid-template-columns: 1fr; }
     .obs-ziwei .or__sum > * + * { box-shadow: 0 -1px #cbc3b3 !important; }
+    .zw-years { grid-template-columns: 1fr; }
+    .zw-years li { padding: 18px 0 14px; } .zw-years li + li { box-shadow: 0 -1px #cbc3b3; } .zw-years li:first-child { padding-top: 0; }
+    .zw-yr { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px !important; }
     .zw-board-wrap { margin-inline: -14px; }
     body.zw-board-inview .back-to-top { opacity: 0 !important; visibility: hidden !important; pointer-events: none; }
   }
@@ -159,6 +177,11 @@ extra_css: |
       <div class="or__p" id="ziwei-fortune-panel">
         <h3>目前運勢</h3>
         <div class="zw-fortune" id="ziwei-fortune"></div>
+      </div>
+      <div class="or__p" id="ziwei-years-panel" style="display:none;">
+        <h3>今年和未來三年，重心在哪裡</h3>
+        <ol class="zw-years" id="ziwei-years"></ol>
+        <p class="zw-years-n">紫微從農曆正月初一換年。每一年的重心看流年命宮走到哪一格；「比較順手」看化祿，「多花心思」看化忌。想知道為什麼、該怎麼準備，寫進下面的提問去問 AI。</p>
       </div>
       <div class="or__p or__brief" id="ziwei-brief"></div>
       <div class="or__p or__p--thin">

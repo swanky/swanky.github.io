@@ -1,32 +1,89 @@
 // core-ai-brief.js — 自我探索工具共用：「給 AI 的完整提問」。
-// 把命盤資料＋近況＋解讀規則＋訪客自己的問題，組成一段可直接貼進任何 AI 對話的文字（Markdown 結構）。
 // 介面用語守則（AGENTS.md TA 規則）：畫面上不出現 prompt／Markdown／md／JSON，
 // 一律說「完整提問」「複製去問 AI」「存成文字檔」。
+//
+// 2026-12-26 站主親自試過之後整份重寫，寫法原則（改之前先看）：
+//   1. 訪客寫的近況和問題放最前面，問幾件就答幾件；沒寫就請 AI 自己挑重點先講，不要先反問。
+//   2. 只告訴 AI「要什麼」，不列一串「不可以」。限制越多，回答越像免責聲明；規定得太細（固定開場、每段附依據），回答會千篇一律。
+//   3. 讀者完全不懂命理：正文白話、有生活場景，術語收成一句放在後面。
+//   4. 每一年的資料都算好附上，不讓 AI 自己排；跨年那幾週誰是「今年」要講清楚（timeAsk，天數一律照國曆算）。
+//   5. 財務可以談風格、配置和停損，但沒寫到的收入、負債要先說假設；命盤只拿來看個性和節奏，不保證獲利。健康從生活狀況談起，不從命盤推病名。
+//   6. 說話的對象分三種：成人、還在念書的學生（13～17 歲）、替孩子看的家長（未滿 13 歲），每個主題各有一套問法。
+// 改完要拿真的 AI 跑幾個情境再上線：有寫問題／沒寫、只選一題、年底、一月初、學生和孩子的盤、不確定出生時間。
 //
 // 純函式 buildAiBrief 不碰 DOM（Node 可測）；mountAiBrief 需瀏覽器。
 
 const NL = '\n';
 
-// 問題焦點：每個焦點在提問尾端加上對應的解讀指示。工具可用 focuses 參數限縮（例：星座不做流年）。
-export const FOCUS = {
-  overall: { label: '認識自己', ask: '請先用三到五句話說出我最核心的特質與人生主題，再分事業、金錢、感情三個面向說明。' },
-  love: { label: '感情與關係', ask: '請聚焦在感情與親密關係：我容易被什麼樣的人吸引、我在關係裡的慣性與盲點、適合的相處模式，以及我可以怎麼調整。' },
-  career: { label: '工作與方向', ask: '請聚焦在工作與職涯：我的天賦與工作風格、適合的角色、合作時要留意的地方，以及接下來可以嘗試的方向。' },
-  year: { label: '今年重點', ask: '請聚焦在今年（資料裡的流年）：主要課題、可以把握的機會、需要放慢的地方，並給我接下來三個月、每個月一個可以實際執行的小行動。' },
-  crosscheck: { label: '一致與矛盾', ask: '請逐一比較四套系統：先列出說法一致的地方，再列出互相矛盾的地方，每一點都註明出自哪套系統的哪個指標；最後給我三個可以在接下來兩週觀察自己的具體問題，幫我判斷哪種說法比較貼近我。' },
-  custom: { label: '我自己問', ask: '請聚焦回答我在最後提出的問題，並說明命盤裡哪些依據支持你的看法。' },
+// 想聽的主題（可複選；一個都沒選＝全部）。teen 由學生自己來問，child 由家長來問，senior 是滿 60 歲。
+export const TOPICS = {
+  self: {
+    label: '我是什麼樣的人', kidLabel: '個性', short: '個性',
+    ask: '**我這個人**：最明顯的特質、我自己沒發現的盲點、別人怎麼看我，什麼環境讓我發揮、什麼會把我耗光。',
+    teen: '**我這個人**：最明顯的特質、大人最容易誤會我的地方、心情不好的時候其實在意什麼，什麼樣的環境會讓我發光。',
+    child: '**孩子的個性**：最明顯的特質、大人最容易誤會的地方，生氣、害怕、耍賴的時候心裡真正要的是什麼。',
+  },
+  love: {
+    label: '感情', kidLabel: '交朋友', short: '感情',
+    ask: '**感情**：我會被什麼樣的人吸引、相處久了通常卡在哪裡、跟什麼樣的人走得長；單身就講怎麼遇到對的人，有伴就講怎麼把這段關係顧好。',
+    teen: '**朋友**：怎麼交到合得來的朋友、跟人起衝突時的反應、怎麼把感受說出來、怎麼拒絕不想做的事。',
+    child: '**交朋友**：怎麼交到合得來的朋友、跟同學起衝突時的反應，大人怎麼陪孩子把感受說出來。',
+  },
+  career: {
+    label: '工作', kidLabel: '學習與天賦', short: '工作',
+    ask: '**工作**：我最值錢的能力、適合的位置和環境、怎麼跟主管同事配合，留下來、換跑道、自己做各要看什麼條件。',
+    teen: '**學習與方向**：最容易上手的事、怎麼讀書對我最有效、適合什麼樣的老師和環境，選組、選系可以往哪些方向想。',
+    child: '**學習與天賦**：最容易上手的事、怎麼學最有效、適合什麼樣的老師和環境、可以多試哪些方向。',
+    senior: '**工作與退休**：我最值錢的經驗是什麼，還想做事的話適合什麼角色，退下來之後怎麼讓日子有重心。',
+  },
+  money: {
+    label: '錢與投資', kidLabel: '用錢的習慣', short: '錢',
+    ask: '**錢與投資**：我靠什麼賺錢、錢最容易從哪裡漏掉、投資時容易犯哪種錯、適合什麼投資風格。資產大概怎麼配（預備金、穩健的、風險高的各放幾成）、虧到多少該停，用兩種情況算給我看；我沒寫到的收入、負債和用錢時間，先說你的假設。命盤拿來看我的個性和節奏，賺賠沒有保證。',
+    teen: '**用錢的習慣**：花錢和存錢的傾向、容易在哪裡花過頭，零用錢怎麼分配，可以先學會哪些理財觀念。',
+    child: '**用錢的習慣**：對錢和東西的態度，從零用錢開始可以怎麼教。',
+    senior: '**錢與退休生活**：每個月的現金流怎麼安排、哪些錢保守放、哪些可以冒一點險，我在什麼情況下容易做錯決定或被話術打動，怎麼跟家人談錢。數字用兩種情況算給我看，我沒寫到的先說你的假設。命盤拿來看我的個性和節奏，賺賠沒有保證。',
+  },
+  health: {
+    label: '健康', short: '身體',
+    ask: '**健康**：壓力大的時候，身體和情緒會先出現什麼訊號；作息、飲食、運動怎麼調，給我兩週內就能試的做法，以及怎麼判斷有沒有用。該做哪些檢查照一般醫學建議講就好，命盤不必拿來猜病名。',
+    teen: '**身體與情緒**：體力和情緒的節奏、壓力大時的反應，考試期間的作息和運動怎麼安排，什麼時候該找人幫忙。',
+    child: '**健康**：體力和情緒的節奏、壓力大時的反應，作息和運動怎麼安排。',
+  },
+  people: {
+    label: '家人與人際', kidLabel: '家人相處', short: '人際',
+    ask: '**家人與人際**：跟父母、手足、孩子、朋友、合作對象怎麼相處，誰會幫我、誰會消耗我、界線怎麼拉。',
+    teen: '**家人相處**：怎麼讓爸媽聽懂我在想什麼，選組、零用錢和自己的界線怎麼談，跟手足怎麼相處。',
+    child: '**親子**：怎麼說話孩子才聽得進去、什麼時候推一把、什麼時候放手，跟手足怎麼相處。',
+  },
+  cross: {
+    label: '四套一致與矛盾的地方', short: '',
+    ask: '**四套系統對起來看**：說法一致的地方、互相打架的地方，各自在描述我的哪一面，我可以觀察什麼來判斷哪種說法比較像我。',
+    child: '**四套系統對起來看**：說法一致的地方、互相打架的地方，各自在描述孩子的哪一面，我可以觀察什麼來判斷哪種說法比較像。',
+  },
+  years: { label: '接下來幾年', short: '' },
 };
+const ALL = ['self', 'love', 'career', 'money', 'health', 'people'];
 
-export const RULES = [
-  '命盤已經排好，請直接使用以下資料，不要自己重新排盤或換算。',
-  '每個論點都標明依據（哪個宮位、星曜、元素或相位），讓我能自己核對；資料裡沒有的內容不要自行補上。',
-  '多指出我和大多數人不一樣的地方；如果從資料看不出明顯特色，請直接說，不要用人人都適用的話填滿。',
-  '用「傾向」「可以留意」描述，不要斷言吉凶，也不要保證任何結果；若不同流派看法不同，請說明差異。',
-  '財務不做投資建議。',
-];
-const HEALTH_RULE_OFF = '不要談健康或身體狀況。';
-const HEALTH_RULE_ON = '健康只談傳統上的對應與作息建議，不做醫療判斷。';
-const FORMAT = '回答格式：先給結論，再分點說明（每點附依據），最後給我一件這週就能試的小事，以及三個我可以接著追問的問題。';
+// 輸入框的示範與「常有人問」：依命盤主人的年紀換一組（13 歲以下由家長來問）
+const ASKERS = {
+  adult: {
+    hint: '例如：工作八年，拿到新公司的邀請，薪水多兩成但要常出差。該不該去？明年適合買房嗎？',
+    asks: ['什麼時候適合換工作？', '這段感情走得下去嗎？', '我適合什麼樣的投資方式？', '哪一年適合買房？', '我適合自己創業嗎？', '為什麼我老是覺得累？'],
+  },
+  senior: {
+    hint: '例如：明年打算退休，想把存款重新安排，也想多陪陪家人，但又怕閒下來。',
+    asks: ['退休後的日子怎麼安排？', '錢怎麼放比較安心？', '身體要多留意什麼？', '跟孩子怎麼相處比較好？', '接下來幾年哪一年要保守一點？'],
+  },
+  teen: {
+    hint: '例如：高二，在猶豫要選哪個類組，最近跟好朋友有點冷掉。',
+    asks: ['我適合往哪個方向念？', '怎麼讀書對我比較有效？', '跟朋友吵架了怎麼辦？', '怎麼讓爸媽聽懂我在想什麼？'],
+  },
+  child: {
+    hint: '例如：小學二年級，功課都要三催四請，最近說不想去上鋼琴課。',
+    asks: ['孩子適合怎麼學？', '孩子為什麼老是跟我唱反調？', '可以多試哪些才藝？', '什麼時候推一把，什麼時候放手？'],
+  },
+};
+export const askerOf = (age) => (age == null || Number.isNaN(age) ? 'adult' : age < 13 ? 'child' : age < 18 ? 'teen' : age >= 60 ? 'senior' : 'adult');
 
 const escCell = (s) => String(s == null ? '' : s).replace(/\|/g, '／').replace(/\n/g, ' ');
 
@@ -43,30 +100,66 @@ function renderSection(sec) {
   return parts.join(NL);
 }
 
-// data: { system, title, source, sections:[{heading, lines?, table?, note?}], caveats?:[], extraRules?:[] }
-// opts: { focus, question, situation, includeHealth, today:'YYYY-MM-DD', age?: number|string }
+// data.outlook：{ rule, thisYear, now, end, daysLeft, years:[{ title, lines }], turns?, months? }
+function renderOutlook(o) {
+  const parts = [`## 今年和未來三年（已算好${o.rule ? `；${o.rule}` : ''}）`];
+  for (const y of o.years) parts.push('', `### ${y.title}`, ...y.lines.map((l) => `- ${l}`));
+  if (o.turns && o.turns.length) parts.push('', '這幾年的轉折：', ...o.turns.map((l) => `- ${l}`));
+  return parts.join(NL);
+}
+
+// 時間怎麼講：年底把篇幅留給未來；國曆過了年、命盤還沒換年時，說清楚哪一年才是「今年」。
+// 剩幾天一律照國曆算（一般人說的「今年剩幾天」），命盤自己的換年日另外交代。
+export function timeAsk(o, shorts) {
+  const G = o.thisYear; const [, m, d] = String(o.today || '').split('-').map(Number); let lead;
+  const left = m ? Math.round((Date.UTC(G + 1, 0, 1) - Date.UTC(G, m - 1, d)) / 86400000) : o.daysLeft; const tail = o.end && o.end > `${G}-12-31` ? `（命盤的這一年走到 ${o.end}）` : '';
+  if (o.now < G) lead = `現在是 ${G} 年初，我說的「今年」就是 ${G} 年。命盤的 ${o.now} 年${o.end ? `走到 ${o.end} 為止` : '還沒走完'}，帶一句就好，篇幅留給 ${G}～${G + 3} 年。`;
+  else if (left <= 100) lead = `${G} 年含今天只剩 ${left} 天${tail}，用兩三句收尾就好，篇幅留給 ${G + 1}、${G + 2}、${G + 3} 這三年。`;
+  else lead = `${G} 年還有大約 ${Math.round(left / 30)} 個月，先講剩下的時間怎麼用，再往後看 ${G + 1}、${G + 2}、${G + 3} 年。`;
+  return `**接下來幾年**：${lead}先用一張小表把每一年放在一起比（這一年的主題、適合做什麼、要小心什麼），再逐年講${shorts ? `${shorts}會怎麼走` : '會怎麼走'}；直接說哪一年適合往前衝、哪一年該守、轉折在哪裡、現在就能先準備什麼。${o.months ? '' : '資料只排到年，時間講到哪一年就好。'}`;
+}
+
+// data: { system, teacher 或 role, basis, lens, title, source, sections, name?, outlook?, lead?, caveats? }
+// opts: { say, topics:[], today:'YYYY-MM-DD', age, hide }
+//   say＝訪客寫的近況和問題（一個欄位）；situation／question 是舊版的兩個欄位，仍可傳
 export function buildAiBrief(data, opts = {}) {
-  const q = String(opts.question || '').trim();
-  // 選「我自己問」卻沒填問題：退回「認識自己」，避免指示自相矛盾
-  const focus = (opts.focus === 'custom' && !q) ? FOCUS.overall : (FOCUS[opts.focus] || FOCUS.overall);
-  const situation = String(opts.situation || '').trim();
-  const blocks = [];
-  blocks.push(`# ${data.title}`);
-  blocks.push(`我想請你當一位熟悉${data.system}、說話白話又誠實的解讀者。以下是我的命盤資料${data.source ? `（${data.source}）` : ''}。`);
-  const ctx = [];
-  if (opts.today) ctx.push(`今天日期：${opts.today}`);
-  if (opts.age != null && opts.age !== '') ctx.push(`我目前的年齡：${opts.age} 歲`);
-  ctx.push(`我的近況：${situation || '（未填寫，請先問我）'}`);
-  blocks.push(renderSection({ heading: '關於我', lines: ctx }));
+  const say = [opts.say, opts.situation, opts.question].map((t) => String(t || '').trim()).filter(Boolean).join(NL);
+  const age = opts.age == null || opts.age === '' ? null : Number(opts.age); const who = askerOf(age); const kid = who === 'teen' || who === 'child'; const child = who === 'child'; const o = data.outlook;
+  const picked = (opts.topics || []).filter((k) => TOPICS[k] && (k !== 'years' || o));
+  const list = picked.length ? picked : [...(data.lead || []), ...ALL, ...(o ? ['years'] : [])];
+  const topics = list.filter((k) => k !== 'years'); const wantYears = !!o && (list.includes('years') || topics.some((k) => k !== 'self' && k !== 'cross'));
+  const size = picked.length === 1 ? '兩千字' : picked.length && picked.length < 4 ? '三千字' : say ? '四千字' : '五千字';
+  const blocks = [`# 請幫我解讀${child ? data.title.replace(/^我的/, '我孩子的') : data.title}`];
+  blocks.push(`請你當一位${data.role || `看過上千張盤的${data.teacher || `${data.system}老師`}`}，說話直接、有溫度，也很懂現實生活裡的工作、感情和錢。我完全不懂命理，請把我當成第一次來聊的朋友。下面的資料都用程式排好了，直接拿來用，不必重排。${data.lens || '看盤的方法由你決定。'}`);
+
+  blocks.push(`## 我的近況和想問的事${NL}${say || `（我沒有特別寫，${picked.length ? '請直接談我選的主題。' : '請你從下面的資料挑重點講。'}）`}`);
+  const me = []; const name = data.name || '';
+  if (opts.today) me.push(`今天是 ${opts.today}`);
+  if (child) me.push(`我是家長，這是我孩子的盤${name ? `，孩子叫${name}` : ''}，${opts.hide ? '還沒上國中' : age < 1 ? '還沒滿 1 歲' : `今年 ${age} 歲`}；請對著我說話`);
+  else {
+    if (name) me.push(`請叫我${name}`); else if (data.person && !('name' in data)) me.push(...data.person);
+    if (age != null && !opts.hide) me.push(kid ? `我 ${age} 歲，還在念書，請用這個年紀的生活舉例` : `我 ${age} 歲`); else if (kid) me.push('我還在念書，未滿 18 歲，請用這個年紀的生活舉例');
+  }
+  if (me.length) blocks.push(renderSection({ heading: '關於我', lines: me }));
   for (const s of data.sections) blocks.push(renderSection(s));
-  if (data.caveats && data.caveats.length) blocks.push(renderSection({ heading: '資料的限制', lines: data.caveats }));
-  blocks.push(`## 請你這樣解讀${NL}${focus.ask}`);
-  const askFirst = situation
-    ? '我已經在上面寫了近況；資訊足夠就直接解讀，真的不夠再問我。'
-    : '我沒有寫近況：請先問我兩到三個關於近況的問題，等我回答後，再依照下面的方向與格式解讀。';
-  const rules = [...RULES, askFirst, opts.includeHealth ? HEALTH_RULE_ON : HEALTH_RULE_OFF, ...(data.extraRules || []), FORMAT];
-  blocks.push(renderSection({ heading: '請遵守', lines: rules }));
-  blocks.push(`## 我想問的問題${NL}${q || '（沒有特定問題，請依上面的方向解讀）'}`);
+  if (o) blocks.push(renderOutlook(o));
+  if (data.caveats && data.caveats.length) blocks.push(renderSection({ heading: '這份資料要留意的地方', lines: data.caveats }));
+
+  const ask = topics.map((k) => TOPICS[k][who] || TOPICS[k].ask);
+  if (wantYears) ask.push(timeAsk(o, topics.map((k) => (kid ? '' : TOPICS[k].short)).filter((t) => t && t !== '個性').join('、')));
+  const first = say ? '從我寫的事開始。問了幾件就答幾件，每件先給明確的建議，再講為什麼、怎麼做、哪個時間點比較好，以及出現什麼情況你會改變建議。幾件事互相牽動就一起想。'
+    : picked.length ? '' : `先講${child ? '這孩子' : '我'}現在最該知道的事，由你從資料裡挑，每件先給結論，再講為什麼、可以怎麼做。`;
+  const then = picked.length ? (say ? '接著談我選的主題：' : '請談我選的主題，每個都先給結論，再講為什麼、可以怎麼做：') : `接著看這些主題，跟我${say ? '寫的事' : '現在'}有關的多講，沒什麼特別的一兩句帶過：`;
+  blocks.push([
+    '## 請這樣解讀', ...(first ? [first, ''] : []), then, '', ...ask.map((t) => `- ${t}`), '',
+    '寫法上我在意這幾件事：',
+    `- 像坐在對面聊天那樣寫，以段落為主。每個重點放進一個${child ? '家裡或學校' : '我生活裡'}會發生的場景，具體到換成別人就不成立。寧可少講幾點，也要講透。`,
+    `- 正文只用白話。命理的依據（${data.basis || '哪個指標'}）收成一句放在段落最後，講過的依據不必重複。`,
+    '- 大膽說出你的推論，包括我可能不想聽的。排好的資料是事實，從資料推出來的是推論，讓我分得出來；重要的推論，告訴我可以回想哪段經歷、觀察什麼，來對照你說得準不準。',
+    `- 整份大約${size}，讀得完比寫得多重要，想深入的地方我會接著問。`,
+    '- 我知道命理是參考，決定由我自己做，不必一直提醒。', '',
+    '結尾幫我收成接下來三個月值得先做的事。如果有什麼問題，我的答案會改變你的建議，也請在最後問我。',
+  ].join(NL));
   return blocks.join(NL + NL) + NL;
 }
 
@@ -78,37 +171,34 @@ export function todayStr(d = new Date()) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-// ---- 瀏覽器 UI ----
-// container 內渲染：問題方向、近況、自己的問題、隱私選項、預覽、動作。
-// getData({ hidePersonal }) 每次取最新命盤資料；getAge() 回目前年齡（可省略）。
-export function mountAiBrief(container, { getData, getAge, system, gaTool, focuses }) {
+const escHtml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// getData({ hidePersonal, today }) 回傳某一套系統的資料；topics 不給就用全部主題（四套對照多一項「一致與矛盾」）
+// getKey() 回傳這張盤是誰的（生日＋性別）：換了人、輸入框還留著上一個人的內容時，提醒訪客要不要清掉
+export function mountAiBrief(container, { getData, getAge, getKey, system, gaTool, topics, intro }) {
   if (!container) return null;
-  const keys = (focuses && focuses.length ? focuses : Object.keys(FOCUS)).filter((k) => FOCUS[k]);
+  const keys = (topics && topics.length ? topics : [...ALL, 'years']).filter((k) => TOPICS[k]);
   const id = (s) => `${gaTool}-brief-${s}`;
   container.innerHTML = `
     <div class="ai-brief">
       <div class="ai-brief-head">
         <span class="ai-brief-kicker"><i class="bi bi-chat-square-text"></i> 帶著命盤去問 AI</span>
-        <h3>把你的命盤變成一段好問題</h3>
-        <p>選一個方向、寫一句近況，我們會把完整命盤和解讀規則整理好。貼到 ChatGPT、Claude 或 Gemini，就能針對你自己的處境一路追問。整理過程都在你的裝置上完成。</p>
+        <h3>讓 AI 用白話，把這張盤講給你聽</h3>
+        <p>${intro || '寫下近況和想問的事，我們會把完整命盤、今年和未來三年的資料一起整理好。'}複製後貼到 ChatGPT、Claude 或 Gemini，就能一路問下去。整理過程都在你的裝置上完成。</p>
       </div>
       <div class="ai-brief-step">
-        <span class="ai-brief-label">1. 想問哪個方向？</span>
-        <div class="ai-brief-focus" role="radiogroup" aria-label="想問的方向">
-          ${keys.map((k, i) => `<label class="ai-brief-chip"><input type="radio" name="${id('focus')}" value="${k}"${i === 0 ? ' checked' : ''}><span>${FOCUS[k].label}</span></label>`).join('')}
-        </div>
+        <label class="ai-brief-label" for="${id('say')}">最近怎麼了？想問什麼？</label>
+        <p class="ai-brief-hint" id="${id('say-hint')}">寫得越具體，回答就越具體。一次問好幾件也可以，空著就請 AI 先挑重點講。</p>
+        <textarea id="${id('say')}" class="ai-brief-input ai-brief-say" rows="4" maxlength="1200" aria-describedby="${id('say-hint')}"></textarea>
+        <p class="ai-brief-stale" id="${id('stale')}" hidden>這段是上一張盤留下來的，換了人記得改。<button type="button">清掉重寫</button></p>
+        <div class="ai-brief-asks" id="${id('asks')}" role="group" aria-label="常有人問，按一下就加進去"></div>
       </div>
-      <div class="ai-brief-step">
-        <label class="ai-brief-label" for="${id('sit')}">2. 用一句話說說你的近況（建議填，AI 的回答會具體很多）</label>
-        <input type="text" id="${id('sit')}" class="ai-brief-input" maxlength="200" placeholder="例如：工作八年，考慮轉換跑道">
-      </div>
-      <div class="ai-brief-step">
-        <label class="ai-brief-label" for="${id('q')}">3. 有特別想問的事嗎？（選填）</label>
-        <input type="text" id="${id('q')}" class="ai-brief-input" maxlength="300" placeholder="例如：適合創業嗎？">
-      </div>
+      <fieldset class="ai-brief-step ai-brief-topics">
+        <legend class="ai-brief-label">想聽哪些主題？可以選好幾個</legend>
+        <div class="ai-brief-focus" id="${id('topics')}"></div>
+      </fieldset>
       <div class="ai-brief-opts">
-        <label class="tool-check"><input type="checkbox" id="${id('hide')}"> 不附上生日與稱呼</label>
-        <label class="tool-check"><input type="checkbox" id="${id('health')}"> 也談身心狀態</label>
+        <label class="tool-check"><input type="checkbox" id="${id('hide')}"><span>不自動附上生日與稱呼 <small>你自己寫的內容會照原文附上；懂命理的人從命盤也推得出大概的生日</small></span></label>
       </div>
       <details class="ai-brief-preview">
         <summary>看看整理好的完整提問</summary>
@@ -124,32 +214,56 @@ export function mountAiBrief(container, { getData, getAge, system, gaTool, focus
       <p class="ai-brief-status" id="${id('status')}" aria-live="polite"></p>
     </div>`;
   const $ = (s) => document.getElementById(id(s));
-  const focusVal = () => (container.querySelector(`input[name="${id('focus')}"]:checked`) || {}).value || keys[0];
-  const build = () => {
-    const hide = $('hide').checked;
-    const data = getData({ hidePersonal: hide });
-    if (!data) return '';
-    return buildAiBrief(data, {
-      focus: focusVal(),
-      question: $('q').value,
-      situation: $('sit').value,
-      includeHealth: $('health').checked,
-      today: todayStr(),
-      age: hide || !getAge ? null : getAge(),
-    });
-  };
-  const refresh = () => { $('out').value = build(); };
+  const say = $('say');
+  const picked = () => [...$('topics').querySelectorAll('input:checked')].map((e) => e.value).filter(Boolean);
   const status = (t) => { $('status').textContent = t; };
-  const ga = (action) => {
-    if (window.gtag) window.gtag('event', 'ai_brief', { tool: gaTool, action, focus: focusVal(), has_situation: !!$('sit').value.trim() });
+
+  let who = ''; let owner = '';
+  function sync() { // 換了命盤主人的年紀，示範、常見問題和主題名稱跟著換；已經選的主題留著
+    const key = getKey ? getKey() : ''; if (owner && key !== owner && say.value.trim()) $('stale').hidden = false; owner = key;
+    const next = askerOf(getAge ? getAge() : null); if (next === who) return; who = next;
+    const kid = who === 'teen' || who === 'child'; const on = picked();
+    say.placeholder = ASKERS[who].hint;
+    $('asks').innerHTML = `<span class="ai-brief-asks-t">常有人問</span>${ASKERS[who].asks.map((q) => `<button type="button" class="ai-brief-ask" aria-pressed="false">${escHtml(q)}</button>`).join('')}`;
+    $('topics').innerHTML = [['', '全部都看'], ...keys.map((k) => [k, (kid && TOPICS[k].kidLabel) || TOPICS[k].label])]
+      .map(([k, zh]) => `<label class="ai-brief-chip"><input type="checkbox" value="${k}"${(k ? on.includes(k) : !on.length) ? ' checked' : ''}><span>${escHtml(zh)}</span></label>`).join('');
+    press();
+  }
+  const lines = () => say.value.split('\n').map((l) => l.trim());
+  function press() { const now = lines(); $('asks').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(now.includes(b.textContent)))); }
+
+  let timer = 0;
+  const build = () => {
+    clearTimeout(timer); timer = 0;
+    const hide = $('hide').checked; const today = todayStr(); const data = getData({ hidePersonal: hide, today });
+    $('out').value = data ? buildAiBrief(data, { say: say.value, topics: picked(), today, age: getAge ? getAge() : null, hide }) : '';
+    if (data && !data.outlook && picked().includes('years')) status('今年和未來三年的資料還沒載入，重新整理頁面再試一次。');
+    return $('out').value;
   };
-  container.querySelectorAll('input').forEach((el) => el.addEventListener(el.type === 'text' ? 'input' : 'change', refresh));
+  const later = () => { status(''); clearTimeout(timer); timer = setTimeout(build, 250); }; // 內容改了，「已複製」就不算數；打字時不必每個字都重排
+  const refresh = () => { sync(); later(); };
+  const ga = (action) => { if (window.gtag) window.gtag('event', 'ai_brief', { tool: gaTool, action, focus: picked().join('+') || 'all', has_situation: !!say.value.trim() }); };
+
+  say.addEventListener('input', () => { $('stale').hidden = true; press(); later(); });
+  $('stale').querySelector('button').addEventListener('click', () => { say.value = ''; $('stale').hidden = true; press(); later(); say.focus(); });
+  $('asks').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b) return; const q = b.textContent;
+    say.value = lines().includes(q) ? say.value.split('\n').filter((l) => l.trim() !== q).join('\n') : `${say.value.trimEnd()}${say.value.trim() ? '\n' : ''}${q}`;
+    press(); later();
+  });
+  $('topics').addEventListener('change', (ev) => {
+    const box = [...$('topics').querySelectorAll('input')]; const all = box[0];
+    if (ev.target === all) box.forEach((e) => { e.checked = e === all; }); // 「全部都看」和單選互斥，一個都沒選就回到全部
+    else all.checked = !box.slice(1).some((e) => e.checked);
+    later(); if (all.checked && ev.target !== all) status('一個都沒選，已改回「全部都看」。');
+  });
+  $('hide').addEventListener('change', later);
+  container.querySelector('.ai-brief-preview').addEventListener('toggle', (ev) => { if (ev.target.open) build(); });
   $('copy').addEventListener('click', async () => {
-    refresh();
-    const text = $('out').value;
+    const text = build();
     try {
       await navigator.clipboard.writeText(text);
-      status('已複製！打開任何 AI 對話框貼上就可以開始問。');
+      status('已複製！打開 AI 對話框，貼上、送出就可以。如果貼上後變成一個附件，再補一句「請照裡面寫的回答我」。');
     } catch {
       container.querySelector('.ai-brief-preview').open = true;
       $('out').select();
@@ -158,8 +272,7 @@ export function mountAiBrief(container, { getData, getAge, system, gaTool, focus
     ga('copy');
   });
   $('save').addEventListener('click', () => {
-    refresh();
-    const blob = new Blob([$('out').value], { type: 'text/markdown;charset=utf-8' });
+    const blob = new Blob([build()], { type: 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;

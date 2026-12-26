@@ -17,6 +17,7 @@ import { TEN_GOD } from '../bazi/bazi-data-texts.js';
 import { computeZiwei, soulPalace } from '../ziwei/ziwei-engine.js';
 import { ziweiBriefData } from '../ziwei/ziwei-brief.js';
 import { MAJOR_TEXT } from '../ziwei/ziwei-texts.js';
+import { todayStr } from '../core/core-ai-brief.js';
 
 const PERSONAL = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'];
 
@@ -159,51 +160,47 @@ function topWuxing(bz) {
 
 const pad = (n) => String(n).padStart(2, '0');
 
-// 合併成一份「給 AI 的完整提問」資料
-export function compareBriefData(r, { hidePersonal = false } = {}) {
-  const b = r.birth;
-  const basic = [];
-  if (!hidePersonal) basic.push(`出生：${b.y}-${pad(b.mo)}-${pad(b.d)} ${pad(b.h)}:${pad(b.mi)}，${b.city.zh}`);
-  basic.push(`性別：${b.gender === 'female' ? '女' : '男'}`);
+// 合併成一份「給 AI 的完整提問」資料：四套的命盤各留重點，今年和未來三年改成「同一年四套並排」，AI 才比得起來
+const SKIP_COLS = ['雜曜', '對宮；三合', '宮干飛化', '納音', '逆行']; // 一次放四套，次要的欄位先拿掉
+export function compareBriefData(r, { hidePersonal = false, today } = {}) {
+  const b = r.birth; const day = today || todayStr(); const G = +day.slice(0, 4);
+  const basic = [`${hidePersonal ? '' : `國曆 ${b.y}-${pad(b.mo)}-${pad(b.d)} ${pad(b.h)}:${pad(b.mi)} 出生，${b.city.zh}，`}${b.gender === 'female' ? '女' : '男'}${hidePersonal ? '（生日已隱去）' : ''}`];
+  const opt = { hidePersonal: true, today: day };
   const subs = [
-    ['人類圖', hdBriefData(r.hd, { hidePersonal: true })],
-    ['星座', astroBriefData(r.astro, { y: b.y, mo: b.mo, d: b.d, h: b.h, mi: b.mi, cityName: b.city.zh }, { hidePersonal: true })],
-    ['八字', baziBriefData(r.bazi.chart, r.bazi.analysis, { y: b.y, mo: b.mo, d: b.d, h: b.h, mi: b.mi, city: b.city, gender: b.gender }, { hidePersonal: true })],
-    ['紫微', ziweiBriefData(r.ziwei, { hidePersonal: true })],
+    ['人類圖', hdBriefData(r.hd, opt)],
+    ['星座', astroBriefData(r.astro, { y: b.y, mo: b.mo, d: b.d, h: b.h, mi: b.mi, cityName: b.city.zh }, opt)],
+    ['八字', baziBriefData(r.bazi.chart, r.bazi.analysis, { y: b.y, mo: b.mo, d: b.d, h: b.h, mi: b.mi, city: b.city, gender: b.gender }, opt)],
+    ['紫微', ziweiBriefData(r.ziwei, opt)],
   ];
-  const sections = [{ heading: '基本資料', lines: basic }];
-  for (const [name, data] of subs) {
-    for (const sec of data.sections) {
-      if (sec.heading === '基本資料') sections.push({ ...sec, heading: `${name}：重點` });
-      else sections.push({ ...sec, heading: `${name}：${sec.heading}` });
-    }
+  const slim = (t) => { const keep = t.head.map((h, i) => (SKIP_COLS.includes(h) ? -1 : i)).filter((i) => i >= 0); return { head: keep.map((i) => t.head[i]), rows: t.rows.map((row) => keep.map((i) => row[i])) }; };
+  const sections = [{ heading: '出生資料', lines: basic }];
+  for (const [name, data] of subs) for (const sec of data.sections) {
+    const heading = `${name}：${sec.heading.replace(/（.*$/, '').replace(name, '基本')}`; const lines = sec.lines && sec.lines.filter((l) => !l.includes('生日已隱去') || l.includes('時辰')).map((l) => l.replace('（生日已隱去）', ''));
+    sections.push({ ...sec, heading, ...(lines ? { lines } : {}), ...(sec.table ? { table: slim(sec.table) } : {}) });
   }
   const dims = compareDimensions(r);
   sections.push({
-    heading: '本站整理的對照（大方向分類，僅供參考）',
+    heading: '網站整理的對照（只取每套最接近的一個指標，當線索看，以上面的資料為準）',
     table: {
       head: ['面向', ...SYSTEMS.map((s) => s.name), '結果'],
       rows: dims.map((d) => [d.title, ...d.rows.map((x) => (x.pole ? `${d.poles[x.pole]}（${x.value}）` : `沒有明顯傾向（${x.value}）`)), d.verdict.label]),
     },
   });
-  const wt = workTopic(r);
-  sections.push({
-    heading: `同一主題，四套各自怎麼說：${wt.title}`,
-    table: { head: ['系統', '指標', '站上白話說明'], rows: wt.rows.map((x) => [x.name, x.indicator, x.text]) },
-  });
-  const caveats = [];
-  for (const [name, data] of subs) for (const c of data.caveats || []) caveats.push(`${name}：${c}`);
-  caveats.push('「本站整理的對照」只取各系統最接近的單一指標做大方向分類，請把它當線索，以四套系統的原始資料為準。');
+
+  const out = subs.filter(([, d]) => d.outlook).map(([name, d]) => [name, d.outlook]); const late = out.filter(([, o]) => o.now < G);
+  const outlook = out.length ? {
+    today: day, thisYear: G, now: G, daysLeft: Math.round((Date.UTC(G + 1, 0, 1) - Date.UTC(G, +day.slice(5, 7) - 1, +day.slice(8, 10))) / 86400000), end: `${G}-12-31`, months: true,
+    rule: '紫微從農曆正月初一換年，八字從立春換年，星座和人類圖用國曆年；人類圖沒有流年，看的是慢行星走到的閘門',
+    years: [0, 1, 2, 3].map((k) => ({ year: G + k, title: `${G + k} 年`, lines: out.map(([name, o]) => { const y = o.years.find((v) => v.year === G + k); return y ? `${name}：${y.short}` : ''; }).filter(Boolean) })),
+    turns: [...late.map(([name, o]) => `${name}的 ${G - 1} 年還沒走完，走到 ${o.end} 為止：${o.years[0].short}`), ...out.flatMap(([name, o]) => (o.turns || []).map((t) => `${name}：${t}`))],
+  } : null;
+  const caveats = subs.flatMap(([name, data]) => (data.caveats || []).map((c) => `${name}：${c}`));
   return {
-    system: '四套系統對照（人類圖、西洋占星、八字、紫微斗數）',
-    title: `${b.name && !hidePersonal ? b.name + '的' : '我的'}四套地圖對照`,
+    system: '四套系統對照', role: '看過上千張盤、同時熟悉人類圖、西洋占星、八字和紫微斗數的老師', basis: '哪一套系統的哪個指標',
+    lens: '四套各自怎麼看由你決定，不必宣布哪一套比較準。', lead: ['cross'],
+    title: `${b.name && !hidePersonal ? b.name + '的' : '我的'}四套命盤（人類圖、星座、八字、紫微斗數）`,
     source: '排盤：swanky.github.io/explore/compare/，四套系統都在同一份出生資料上計算',
-    sections,
-    caveats,
-    extraRules: [
-      '請先列出四套系統「說法一致」的地方，再列出「互相矛盾」的地方，每一點都要註明出自哪套系統的哪個指標。',
-      '遇到矛盾不要硬圓成一致：請說明兩種說法各自在描述哪個層面（例如天生傾向 vs 後天習慣、工作 vs 感情），以及我可以怎麼在生活裡觀察哪個比較貼近我。',
-      '不要宣稱哪一套系統比較準。',
-    ],
+    name: (!hidePersonal && b.name) || '', person: b.name && !hidePersonal ? [`請叫我${b.name}`] : [],
+    sections, outlook, caveats,
   };
 }
