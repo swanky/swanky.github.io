@@ -3,6 +3,7 @@
 #       為每張在同目錄產生「同名-card.jpg」縮圖（寬 640px 等比縮放、JPEG QualityLevel 82），
 #       供文章列表卡片使用——避免列表頁載入平均 216KB／最大 1.7MB 的原圖當縮圖。
 #       .png／.svg 封面略過；檔名含 .original. 的來源略過。
+#       最後會呼叫 make-cover-minis.py，替技術文章再補一張很小的 -mini.webp（列表頁的城市與清單用）。
 # 用法：pwsh -File tools/make-cover-thumbs.ps1（可重複執行，任何工作目錄皆可，
 #       內部以 repo 根目錄為路徑基準）。
 # 冪等：目標檔已存在且 mtime 不早於來源就跳過，適合日後新增文章後重跑。
@@ -126,3 +127,7 @@ if ($failures.Count -gt 0) {
   Write-Output '失敗清單:'
   $failures | ForEach-Object { Write-Output "  $_" }
 }
+
+# 列表頁用的小圖要從剛做好的 -card.jpg 縮，所以排在最後
+& python -X utf8 (Join-Path $PSScriptRoot 'make-cover-minis.py')
+if ($LASTEXITCODE -ne 0) { Write-Output 'NOTE 小圖沒做成，請另外執行：python -X utf8 tools/make-cover-minis.py' }

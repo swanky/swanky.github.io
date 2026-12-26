@@ -25,7 +25,9 @@ test('文章列表卡片依所在層級使用三級或四級標題', () => {
 
   assert.match(cards, /include\.heading_level == 4[\s\S]*<h4 class="card-title">[\s\S]*<h3 class="card-title">/);
   assert.match(related, /include article-card-grid\.html articles=related heading_level=4/);
-  assert.match(listing, /<h2>Agentic Engineering 系列<\/h2>/);
+  // 列表頁 2026-12-26 改版：系列名在「四個系列，照順序讀」這個 h2 底下，用 h3；清單裡每篇文章也是 h3
+  assert.match(listing, /<h2[^>]*>四個系列[\s\S]*<h3>\{\{ s\.name \}\}<\/h3>[\s\S]*id="ca-l"[\s\S]*<h3>/);
+  assert.match(read('_data/column.yml'), /name: Agentic Engineering 系列,/);
   assert.doesNotMatch(cards, /<h5 class="card-title">/);
 });
 

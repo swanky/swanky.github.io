@@ -7,6 +7,12 @@ seo_title: 史旺基技術專欄｜AI Agent、AI Coding 與 Web3 實戰文章
 description: 史旺基技術專欄：AI Agent 導入與驗收、AI Coding 工具實戰、Agentic Engineering 工作流，以及 Web3 與現實世界資產（RWA）深度解析。
 keywords: 技術專欄,AI Agent,AI Coding,Agentic Engineering,Web3,區塊鏈,史旺基
 nav_active: technical
+last_modified_at: 2026-12-26
+og_image: /assets/img/survey/og-column.jpg
+og_image_alt: 夜裡的一排高樓，每一扇亮著的窗都是一篇技術專欄文章的封面
+extra_head: |
+  <link href="/assets/css/survey.css?v=20261226-2" rel="stylesheet">
+  <link href="/assets/css/column.css?v=20261226-1" rel="stylesheet">
 breadcrumbs:
   - name: 主頁
     url: /
@@ -15,64 +21,62 @@ breadcrumbs:
   - name: 專欄文章
     url: /technical/articles/
 ---
+{%- comment -%} 主題、先讀哪三篇、四個系列都在 _data/column.yml。夜景由 assets/js/survey/city.js 畫，窗裡的小圖是封面旁邊的 -mini.webp（tools/make-cover-minis.py）。沒有 WebGL 或 JavaScript 時，主題與清單照樣讀得到。 {%- endcomment -%}
+{% assign posts = site.categories.technical | sort: "date" | reverse %}{% assign newest = posts | first %}
+{% assign minis = site.static_files | where_exp: "f", "f.path contains '-mini.webp'" | map: "path" %}{% assign cards = site.static_files | where_exp: "f", "f.path contains '-card.jpg'" | map: "path" %}
+<main id="main" class="sv sv--col">
 
-  <main id="main">
-    <section class="tech-listing-band">
-      <div class="container">
-        <span class="tlb-eyebrow">Articles</span>
-        <h1>專欄文章</h1>
-        <p>技術趨勢觀察、軟體管理與 Web3 領域的深度分析</p>
-      </div>
-    </section>
-
-  <section class="service-details">
-    <div class="container">
-
-      <nav class="series-index works-list works-list--thumbs" aria-label="系列文章入口">
-        <a class="work-row" href="{{ '/technical/agentic-engineering/' | relative_url }}">
-          <div class="w-num">01</div>
-          <div class="w-thumb"><img src="{{ '/assets/img/linkedin/agentic-engineering-mindset-card.jpg' | relative_url }}" alt="" width="640" height="360" loading="lazy" decoding="async"></div>
-          <div class="w-body">
-            <h2>Agentic Engineering 系列</h2>
-            <p class="w-desc">把 AI 當「高級實習生」帶領、用軟體工程紀律交付——一套完整的方法體系。</p>
-          </div>
-          <div class="w-meta"><span class="w-year">系列</span>閱讀系列 →</div>
-        </a>
-        <a class="work-row" href="{{ '/technical/ai-video/' | relative_url }}">
-          <div class="w-num">02</div>
-          <div class="w-thumb"><img src="{{ '/assets/img/linkedin/ai-video-production-rehearsal-seedance-workflow-card.jpg' | relative_url }}" alt="" width="640" height="360" loading="lazy" decoding="async"></div>
-          <div class="w-body">
-            <h2>AI 影片製作筆記</h2>
-            <p class="w-desc">不是影視本科也能上手——實際做過的 AI 影片方法、看片驗收、成本控制與踩過的坑。</p>
-          </div>
-          <div class="w-meta"><span class="w-year">系列</span>閱讀系列 →</div>
-        </a>
-        <a class="work-row" href="{{ '/technical/rwa/' | relative_url }}">
-          <div class="w-num">03</div>
-          <div class="w-thumb"><img src="{{ '/assets/img/rwa/rwa-tokenization-overview.svg' | relative_url }}" alt="" width="640" height="360" loading="lazy" decoding="async"></div>
-          <div class="w-body">
-            <h2>現實世界資產（RWA）代幣化系列</h2>
-            <p class="w-desc">現實世界資產上鏈——黃金、債券、合規標準與全球監管，用台灣視角看懂資產代幣化。</p>
-          </div>
-          <div class="w-meta"><span class="w-year">系列</span>閱讀系列 →</div>
-        </a>
-        <a class="work-row" href="{{ '/education/ai/' | relative_url }}">
-          <div class="w-num">04</div>
-          <div class="w-thumb"><img src="{{ '/assets/img/linkedin/claude-code-designing-loops-card.jpg' | relative_url }}" alt="" width="640" height="360" loading="lazy" decoding="async"></div>
-          <div class="w-body">
-            <h2>AI 學習分享</h2>
-            <p class="w-desc">Claude Code、coding agent 與 AI 開發實戰的免費學習文章，另闢一個清單。</p>
-          </div>
-          <div class="w-meta"><span class="w-year">系列</span>閱讀系列 →</div>
-        </a>
-      </nav>
-
-      <div class="row">
-        {% assign sorted_articles = site.categories.technical | sort: "date" | reverse %}
-        {% include article-card-grid.html articles=sorted_articles %}
-      </div>
-
+<section class="cl" id="city" aria-labelledby="cl-h">
+  <div class="cl__map" id="cl-map"></div>
+  <div class="cl__in">
+    <h1 id="cl-h"><small>技術專欄</small><span>{{ posts | size }} 扇亮著的窗，<wbr>每一扇是一篇文章</span></h1>
+    <div class="cl__p is-on" data-panel="">
+      <p class="cl__l">寫給想把 AI 用進工作的主管和工程師，也寫 Web3 與資產上鏈。內容來自我實際做過的實驗、讀過的原始資料，還有自己的判斷。一棟樓是一個主題，挑一棟，先讀標好的三篇。</p>
+      <p class="sa"><a class="sb" href="#all">找一篇文章</a><a class="sk" href="#series">照順序讀四個系列</a></p>
     </div>
-  </section>
+    {% for t in site.data.column.topics %}<div class="cl__p" data-panel="{{ t.id }}" id="topic-{{ t.id }}" hidden>
+      <h2 tabindex="-1">{{ t.name }}</h2>
+      <p class="cl__l">{{ t.line }}</p>
+      <p class="cl__k">先讀這三篇</p>
+      <ol class="cl__f">{% for f in t.first %}{% assign hit = posts | where: "slug", f.slug | first %}<li><a href="{{ hit.url | relative_url }}">{{ hit.title }}</a><span>{{ f.why }}</span></li>{% endfor %}</ol>
+      <p class="sa"><a class="sb" href="?topic={{ t.id }}#all" data-all="{{ t.id }}">看這一區全部 {{ t.posts | size }} 篇</a><button class="sk cl__b" type="button" data-topic="">回到整座城</button></p>
+    </div>{% endfor %}
+  </div>
+  <a class="cl__new" href="{{ newest.url | relative_url }}">{% assign mini = newest.cover_image | replace: '.jpg', '-card.jpg' %}<img src="{% if cards contains mini %}{{ mini | relative_url }}{% else %}{{ newest.cover_image | relative_url }}{% endif %}" alt="" width="640" height="360" decoding="async"><span><b>剛寫好的一篇</b>{{ newest.title }}</span></a>
+  <ul class="cl__t" aria-label="挑一個主題">{% for t in site.data.column.topics %}<li><button type="button" data-topic="{{ t.id }}" aria-pressed="false"><b>{{ t.posts | size }}<small> 篇</small></b><span>{{ t.label | default: t.name }}</span></button></li>{% endfor %}</ul>
+  <a class="cl__tip" id="cl-tip" tabindex="-1" aria-hidden="true" hidden><img alt="" width="256" height="144"><span></span></a>
+</section>
 
-  </main><!-- End #main -->
+<section class="ss ss--map cs" id="series">
+  <div class="s-in s2">
+    <div><h2 class="s-h">四個系列，<wbr>照順序讀</h2><p class="s-p">想把一件事從頭弄懂，從系列開始；每個系列都排好了先後。</p></div>
+    <ol class="cs__l">{% for s in site.data.column.series %}<li><a href="{{ s.url | relative_url }}"><img src="{{ s.image | relative_url }}" alt="" width="640" height="360" loading="lazy" decoding="async"><span><h3>{{ s.name }}</h3>{{ s.line }}</span></a></li>{% endfor %}</ol>
+  </div>
+</section>
+
+<section class="ss ss--cream ca" id="all">
+  <div class="s-in">
+    <h2 class="s-h" tabindex="-1">全部 {{ posts | size }} 篇，<wbr>新的在前面</h2>
+    <div class="ca__f">
+      <p class="ca__q"><label for="ca-q">記得標題或關鍵字嗎？</label><input id="ca-q" type="search" placeholder="例如：驗收、NFT、Claude Code" autocomplete="off" enterkeyhint="search"></p>
+      <div class="ca__t" role="group" aria-label="只看一個主題"><button type="button" data-f="" aria-pressed="true">全部</button>{% for t in site.data.column.topics reversed %}<button type="button" data-f="{{ t.id }}" aria-pressed="false">{{ t.name }}</button>{% endfor %}</div>
+      <p class="ca__n"><span id="ca-n" role="status"></span><button type="button" id="ca-x" hidden>清除搜尋與篩選</button></p>
+    </div>
+    <ol class="ca__l" id="ca-l">
+{% for p in posts %}{% assign hit = site.data.column.topics | where_exp: "t", "t.posts contains p.slug" | first %}{% assign cover = p.cover_image | default: '/assets/img/survey/og-column.jpg' %}{% assign mini = cover | replace: '.jpg', '-mini.webp' | replace: '.jpeg', '-mini.webp' | replace: '.svg', '-mini.webp' %}{% unless minis contains mini %}{% assign mini = cover | replace: '.jpg', '-card.jpg' %}{% unless cards contains mini %}{% assign mini = cover %}{% endunless %}{% endunless %}      <li data-t="{{ hit.id }}"><img src="{{ mini | relative_url }}" alt="" width="256" height="144" loading="lazy" decoding="async"><h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3><p>{{ p.description }}</p><p class="ca__m"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%Y-%m-%d" }}</time><span>{{ hit.name }}</span></p></li>
+{% endfor %}    </ol>
+    <p class="sa ca__o"><button class="sb" type="button" id="ca-more" hidden>再看 20 篇</button></p>
+  </div>
+</section>
+
+<section class="ss ss--night ss--map ce">
+  <div class="s-in">
+    <h2 class="s-h">讀到用得上的，<wbr>先拿去試；<wbr>卡住了再來信</h2>
+    <p class="s-p">第一次來信免費，寫下你的情況和想解決的問題就好，不要附程式碼或機密。</p>
+    <p class="sa"><a class="sb" href="{{ '/contact/' | relative_url }}?service=technical&from=technical_articles" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'technical_articles',service:'technical',cta_position:'final',from_page:window.location.pathname});}">來信談談</a><a class="sb sb--o" href="{{ '/technical/' | relative_url }}">看顧問怎麼合作</a></p>
+    {% include contact-fallback.html service="technical" position="technical_articles" %}
+  </div>
+</section>
+
+</main>
+<script type="module" src="{{ '/assets/js/survey/column.js' | relative_url }}?v=20261226-1" onerror="document.getElementById('city').classList.add('is-plain')"></script>

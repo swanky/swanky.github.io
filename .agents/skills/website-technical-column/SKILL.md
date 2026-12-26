@@ -43,7 +43,8 @@ description: 研究素材並製作、審稿、發布 Swanky 網站技術專欄�
 - 文章：`_posts/YYYY-MM-DD-<slug>.md`
 - Banner：`assets/img/linkedin/<slug>.jpg`
 - 內文圖表／圖解：`assets/img/technical/<slug>/`
-- 列表卡片縮圖：`assets/img/linkedin/<slug>-card.jpg`（`pwsh -File tools/make-cover-thumbs.ps1` 產生）
+- 列表卡片縮圖：`assets/img/linkedin/<slug>-card.jpg` 與 `<slug>-mini.webp`（`pwsh -File tools/make-cover-thumbs.ps1` 一起產生）
+- 專欄列表頁的主題：`_data/column.yml`（一篇文章歸一個主題，列表頁那座城市才會亮一扇窗）
 - 社群貼文草稿（正本，公開供自動同步）：`docs/social-drafts/YYYY-MM-DD-<slug>.md`，LinkedIn 與 X 各一則，連結帶 UTM
 - 方便複製的桌面副本（同一份正文）：
   - `C:\Users\swank\Desktop\<slug>-linkedin.txt`
@@ -219,7 +220,7 @@ description: 研究素材並製作、審稿、發布 Swanky 網站技術專欄�
 
 再完成：
 
-1. 文章放 `_posts/YYYY-MM-DD-<slug>.md`；Banner 必須 `.jpg`，放好後跑 `pwsh -File tools/make-cover-thumbs.ps1` 產生 `-card.jpg`。
+1. 文章放 `_posts/YYYY-MM-DD-<slug>.md`；Banner 必須 `.jpg`，放好後跑 `pwsh -File tools/make-cover-thumbs.ps1` 產生 `-card.jpg` 和 `-mini.webp`。再把 `<slug>` 加進 `_data/column.yml` 裡最合適的一個主題（只加一個；漏了 `tests/column.test.mjs` 會提醒）。
 2. 站內資產一律用 `{{ '/path' | relative_url }}`。
 3. 評估現有系列 hub；相關時把建議納入 review scope，不擅自新增系列或分類。依 `AGENTS.md` 判斷是否要更新 `llms.txt`；條目描述沿用文章的 `description`，不另外改寫。
 4. 若文章需要新的共用 CSS／include／test，只做最小變更，不做順手重構。

@@ -42,9 +42,16 @@ default.html  →  head.html + header.html + {{ content }} + footer.html + scrip
 八字排盤      /bazi/         ← client-side 八字（beta：四柱五行十神大運可排，日柱錨點待 golden 驗證）
 易經問卦      /iching/       ← client-side 起卦（六爻+梅花，本卦/動爻/之卦，非 beta）
 奇門策略      /qimen/        ← 奇門策略地圖內容頁 + tool/ 教育示意工具（示意九宮格，非正式排盤）
-媒體報導      /press/
+媒體報導      /press/       ← 內容全在 _data/press.yml；整頁是一張正在印的紙（see 媒體報導 below）
 NFT策展       /nft/          ← separate mini-site, copied as-is (no layouts or front matter; files added here go live); index.html includes client-side wallet-connect CloneX gallery (publicnode RPC + Arweave, local-first images with on-chain fallback)
 ```
+
+## 媒體報導（`/press/`，2026-12-26 改版）
+
+- **內容**：`_data/press.yml`。`years` 依年份由新到舊，每一則有媒體、類型、日期、標題、說明、連結和照片；`wall` 是首屏那面媒體名牆，`n` 是那一列排滿要幾個字寬。連結分三種標示：站內存檔（`save`）、網路存檔（`kept: true`）、原文已失效（`gone: true`）。新增一則：加進 `years`，媒體沒上過牆就再加進 `wall`。
+- **版面與程式**：`assets/css/press.css`（接在 `survey.css` 後面）、`assets/js/press.js`。紙（`#pr-web`）和滾筒（`.pr__roll`，`position: sticky; bottom: 0`）疊在同一格；捲動多少，滾筒就轉多少。滾筒表面的反字，是讀頁面上 `data-ink` 的字和 `.pp__i` 的照片畫進貼圖的，想讓某段字出現在滾筒上，加 `data-ink` 就好。照片的四色疊印是 CSS 混合模式，由 `--k` 決定印到哪裡。
+- **退路**：沒有 WebGL2 時是 CSS 畫的滾筒；減少動態時滾筒不轉、照片直接完整；沒有 JavaScript 時整頁照樣能讀。
+- **存檔頁**：六頁 `press/*.html` 用 `_layouts/press-article.html`。測試在 `tests/press-layout.test.mjs`。分享圖 `assets/img/press/og-press.jpg`，首屏大改之後要重拍。
 
 ## 技術顧問線（`/technical/`、`/technical/ai-agent-consulting/`、`/technical/web3-consulting/`、`/enterprise/`、`/contact/`；2026-12-26 改版）
 
@@ -54,6 +61,15 @@ NFT策展       /nft/          ← separate mini-site, copied as-is (no layouts 
 - **帶去洽詢頁**：按下「帶著這個結果來信」才把答案存進 `sessionStorage` 的 `brief:ai_route`、`brief:web3_route`（各存各的，不和教育區的 `edu_brief` 共用，才不會帶到別門課的舊內容）。看的是例子就寫「我參考的例子」，訪客自己的那一行留空。洽詢頁左邊的圖跟著主題換（頁面最下面的 `PICS`，圖檔在 `survey.css` 的 `.ct[data-pic]`）。
 - **量測**：挑題目、按例子、作答都記 `advisory_decide`（`place`：`technical_hub`、`ai_route`、`web3_route`；`choice`：選了哪一題或得到哪個結論）。
 - **測試**：`tests/survey.test.mjs`。
+
+## 技術專欄列表與 Agentic 系列（`/technical/articles/`、`/technical/agentic-engineering/`；2026-12-26 改版）
+
+- **列表頁的主題**：`_data/column.yml`。每篇 technical 文章歸一個主題（`posts`），主題的順序＝樓由左到右；`first` 是先讀哪三篇和為什麼；`series` 是下面四個系列。`label` 只是同一個名字加上斷行位置。**新文章上線要在這裡加一筆**，漏了文章照樣會出現在清單，但城市裡沒有窗，`tests/column.test.mjs` 會擋。
+- **系列頁的順序**：`technical/agentic-engineering/index.html` 的 front matter，`agentic_groups` 是三段路的文章順序（系列導覽 `_includes/series-nav.html` 也讀它），`agentic_starts` 是四種人各先走哪四站。
+- **小圖**：`<封面檔名>-mini.webp`（256×144），由 `tools/make-cover-minis.py` 產生，`tools/make-cover-thumbs.ps1` 結尾會自動呼叫。窗裡的畫面、清單的縮圖都用它。
+- **程式**：`city.js` 畫城市（WebGL2，一棟樓一個主題、一扇窗一張小圖），`column.js` 管挑主題、滑過窗、篩選與搜尋；`climb.js` 用 `terrain.js` 畫山，路線固定由山腳往上之字形，每一站一盞燈。
+- **清單的連結**：連結放在標題裡，用 `a::after` 鋪滿整列。不要在連結上用 `display:contents`，鍵盤按 Tab 會整個跳過（測試會擋）。
+- **分享圖與退路**：`assets/img/survey/city.webp` 是沒有 WebGL2 時的底圖；兩頁分享圖是 `og-column.jpg`、`og-series.jpg`。主題或文章數大改之後要重拍。
 
 ## nav_active Values
 

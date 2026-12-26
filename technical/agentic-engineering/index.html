@@ -5,6 +5,12 @@ seo_title: Agentic Engineering 系列｜帶團隊把 AI 導入軟體開發的方
 description: 史旺基的 Agentic Engineering 系列文章。從帶團隊導入 AI、ORID 引導法、SDD 規格驅動開發，到 Claude Code 實戰工作流——一套把 AI 當「高級實習生」帶領、用軟體工程紀律交付的完整方法。
 keywords: AgenticEngineering,ClaudeCode,AI開發,SDD,規格驅動開發,ORID,軟體工程,團隊導入AI,技術領導,史旺基,Swanky
 nav_active: technical
+last_modified_at: 2026-12-26
+og_image: /assets/img/survey/og-series.jpg
+og_image_alt: 夜裡的一座山，之字形山路上亮著一站一站的燈
+extra_head: |
+  <link href="/assets/css/survey.css?v=20261226-2" rel="stylesheet">
+  <link href="/assets/css/column.css?v=20261226-1" rel="stylesheet">
 breadcrumbs:
   - name: 主頁
     url: /
@@ -12,9 +18,35 @@ breadcrumbs:
     url: /technical/
   - name: Agentic Engineering 系列
     url: /technical/agentic-engineering/
+# 依工作先挑四篇讀，順序＝建議的閱讀順序；頁面會另外標出那篇在全系列的第幾站（slug 都要在下面的 agentic_groups 裡）
+agentic_starts:
+  - who: 我要帶團隊導入 AI
+    posts:
+      - {slug: agentic-engineering-mindset, why: 先想通誰會用得好，再決定怎麼帶。}
+      - {slug: ai-define-verify-problems, why: 寫程式變快以後，角色和責任怎麼變。}
+      - {slug: claude-code-governance, why: 從聊天工具到工程代理，該管哪些事。}
+      - {slug: all-code-is-slop-verification-evidence, why: 程式多到看不完，驗收改看哪些證據。}
+  - who: 我每天自己寫程式
+    posts:
+      - {slug: ai-coding-design-boundaries, why: 程式變便宜之後，工程師要守住什麼。}
+      - {slug: claude-code-kent-beck-tdd, why: 用規格和測試，判斷能不能交付。}
+      - {slug: matt-pocock-skills-ai-coding-workflow, why: 追問需求、切工作、測試、審查，一步一步來。}
+      - {slug: boris-claude-code-12-habits, why: 做出 Claude Code 的人，自己每天怎麼用。}
+  - who: 我要讓 AI 代理動用權限
+    posts:
+      - {slug: production-ai-agent-control-planes, why: 上線前，指令版本、證據、中斷、權限各查一次。}
+      - {slug: ai-agent-wallet-permission-boundaries, why: 額度、核准和收據，怎麼管住會花錢的代理。}
+      - {slug: harness-loop-graph-ai-agent-layers, why: 代理失敗了，先看是哪一層壞掉。}
+      - {slug: eim1-sao-agent-control-plane, why: 放手之前，先問這四個問題。}
+  - who: 我才剛開始用
+    posts:
+      - {slug: claude-code-hot-wallet, why: 第一次用，不到兩小時做出一個熱錢包。}
+      - {slug: claude-code-terminal-magic-guide, why: 顧好對話品質、控制用量，從這本指南開始。}
+      - {slug: claude-code-40-best-practices, why: 40 個可以直接練習的用法，挑幾個先試。}
+      - {slug: agentic-ai-coding-spec-oriented, why: 寫得快不等於寫得對，接著學寫規格。}
 agentic_groups:
   - heading: 心法 — 為什麼建造者勝過衡量者
-    intro: AI 沒有把所有人拉到同一條起跑線，它放大了你怎麼思考、怎麼判斷品質的差異。先把觀念立住。
+    intro: 先把觀念立住：誰會用得好、角色怎麼變、哪些判斷不能交出去。
     posts:
       - agentic-engineering-mindset
       - ai-faster-engineer-misconception
@@ -64,47 +96,60 @@ agentic_groups:
       - claude-code-s2m-skill
       - ai-agent-a2a-mcp
 ---
+{%- comment -%} 一座山、三段路、一篇一站。站的順序＝agentic_groups 的順序（文章頁的系列導覽也讀它）。山由 assets/js/survey/climb.js 畫；沒有 WebGL 或 JavaScript 時，清單照樣讀得到。 {%- endcomment -%}
+{% assign total = 0 %}{% for g in page.agentic_groups %}{% assign total = total | plus: g.posts.size %}{% endfor %}
+{% assign minis = site.static_files | where_exp: "f", "f.path contains '-mini.webp'" | map: "path" %}
+{% capture order %}{% for g in page.agentic_groups %}{% for s in g.posts %}{{ s }},{% endfor %}{% endfor %}{% endcapture %}{% assign order = order | split: ',' %}
+<main id="main" class="sv sv--climb">
 
-  <main id="main">
+<section class="cm" id="climb" aria-labelledby="cm-h">
+  <div class="cm__m" id="cm-map" aria-hidden="true"></div>
+  <div class="cm__in">
+    <div class="cm__top">
+      <h1 id="cm-h"><small>{{ total }} 篇文章，排成一條上山的路</small>Agentic Engineering 系列</h1>
+      <p class="cm__s">寫給要帶團隊用 AI 寫程式的主管，和每天跟 AI 一起工作的工程師。先想通，再學怎麼帶，最後動手：把 AI 當「高級實習生」帶領，用軟體工程紀律交付。</p>
+      <h2 class="cm__ask" id="cm-ask">依你現在的工作，先讀這四篇</h2>
+      <ul class="sq" aria-labelledby="cm-ask">{% for r in page.agentic_starts %}
+        <li><button type="button" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="cm-r{{ forloop.index0 }}" data-role="{{ forloop.index0 }}">{{ r.who }}</button><div class="sq__a{% if forloop.first %} is-on{% endif %}" id="cm-r{{ forloop.index0 }}"><div><ol class="cm__r">{% for p in r.posts %}{% assign hit = site.posts | where: "slug", p.slug | first %}{% for s in order %}{% if s == p.slug %}{% assign at = forloop.index0 %}{% endif %}{% endfor %}<li data-to="{{ at }}"><a href="{{ hit.url | relative_url }}">{{ hit.title }}</a><span><b>第 {{ at | plus: 1 }} 站</b>{{ p.why }}</span></li>{% endfor %}</ol></div></div></li>{% endfor %}
+      </ul>
+    </div>
 
-    <section class="tech-listing-band">
-      <div class="container">
-        <span class="tlb-eyebrow">Agentic Engineering</span>
-        <h1>Agentic Engineering 系列</h1>
-        <p>把 AI 當「高級實習生」帶領，用軟體工程紀律交付</p>
-      </div>
-    </section>
+    <div class="cm__why">
+      <p>在公司推 Claude Code 的這段時間，我觀察到一個違反直覺的現象：<strong>越懂軟體工程、越有專案管理底子的人，越能把 AI 用出價值</strong>。AI 沒有把所有人拉到同一條起跑線，它放大了一個人原本怎麼思考、怎麼拆解、怎麼判斷品質的差異。</p>
+      {% assign two = page.agentic_groups[0].posts.size | plus: 1 %}{% assign three = two | plus: page.agentic_groups[1].posts.size %}<p>這個系列就是這套方法的完整記錄，分成三段。<strong>心法</strong>從第 1 站開始，先學怎麼把問題問清楚（ORID 引導法）。<strong>引導法</strong>從第 {{ two }} 站開始，把需求寫成能驗收的規格（SDD 規格驅動開發）。<strong>實戰工作流</strong>從第 {{ three }} 站開始，看做影片、寫程式和讓 AI 分工的實例。整套加起來，就是「慢即是快」的交付紀律。</p>
+    </div>
 
-    <section class="service-details">
-      <div class="container">
+    {% assign step = 0 %}{% for group in page.agentic_groups %}{% assign hh = group.heading | split: ' — ' %}
+    <div class="cm__g" id="part-{{ forloop.index }}" data-part="{{ hh[0] }}">
+      <h2><small>第 {{ forloop.index }} 段，{{ group.posts | size }} 站</small>{{ hh[0] }}</h2>
+      <p><b>{{ hh[1] }}。</b>{{ group.intro }}</p>
+    </div>
+    <ol class="cm__l" start="{{ step | plus: 1 }}">{% for slug in group.posts %}{% assign step = step | plus: 1 %}{% assign hit = site.posts | where: "slug", slug | first %}{% assign cover = hit.cover_image %}{% assign mini = cover | replace: '.jpg', '-mini.webp' | replace: '.jpeg', '-mini.webp' | replace: '.svg', '-mini.webp' %}{% unless minis contains mini %}{% assign mini = cover %}{% endunless %}
+      <li data-stop="{{ step }}"><img src="{{ mini | relative_url }}" alt="" width="256" height="144" loading="lazy" decoding="async"><h3><a href="{{ hit.url | relative_url }}">{{ hit.title }}</a></h3><p>{{ hit.description }}</p></li>{% endfor %}
+    </ol>{% endfor %}
+  </div>
+</section>
 
-        <div class="agentic-thesis" data-aos="fade-up">
-          <p>在公司推 Claude Code 的這段時間，我觀察到一個違反直覺的現象：<strong>越懂軟體工程、越有專案管理底子的人，越能把 AI 用出價值</strong>。AI 沒有把所有人拉到同一條起跑線，它放大了一個人原本怎麼思考、怎麼拆解、怎麼判斷品質的差異。</p>
-          <p>這個系列就是這套方法的完整記錄——從<strong>心法</strong>（為什麼建造者勝過衡量者）、<strong>引導法</strong>（ORID、SDD 規格驅動開發），到<strong>實戰工作流</strong>（Claude Code 的治理、設計、最佳實踐）。不是工具教學的集合，而是一套「慢即是快」的交付紀律。</p>
-          <p class="agentic-thesis-cta"><strong>下次開會，先讓大家猜。</strong> <a href="{{ '/technical/all-code-is-slop-verification-evidence/' | relative_url }}#pr-lab">四起事故都還在，報表怎麼好看了 75%？</a> 換個角度，<a href="{{ '/technical/xqc-ai-livestream/' | relative_url }}#frame-lab">同樣每秒 60 格，哪一次轉彎會卡？</a></p>
-          <p class="agentic-thesis-cta">想把這套方法帶進你的團隊？可以先看 <a href="{{ '/education/agentic-engineering/' | relative_url }}">Agentic Engineering 企業培訓試辦方案</a>；需要更完整的導入協作，也可從 <a href="{{ '/technical/' | relative_url }}">技術顧問</a> 開始討論。</p>
-          <p class="agentic-thesis-cta">完全沒碰過 AI？先從免費的 <a href="{{ '/education/ai/learn/ai-basics/' | relative_url }}">AI 入門自學教材</a>開始。</p>
-        </div>
+<section class="ss ss--map" id="next">
+  <div class="s-in s2">
+    <div><h2 class="s-h">走完了，<wbr>帶回去怎麼用</h2></div>
+    <ul class="cm__n">
+      <li><h3>下次開會，先讓大家猜</h3><p><a href="{{ '/technical/all-code-is-slop-verification-evidence/' | relative_url }}#pr-lab">四起事故都還在，報表怎麼好看了 75%？</a>換個角度，<a href="{{ '/technical/xqc-ai-livestream/' | relative_url }}#frame-lab">同樣每秒 60 格，哪一次轉彎會卡？</a></p></li>
+      <li><h3>想把這套方法帶進你的團隊</h3><p>可以先看 <a href="{{ '/education/agentic-engineering/' | relative_url }}">Agentic Engineering 企業培訓試辦方案</a>；需要更完整的導入協作，也可從<a href="{{ '/technical/ai-agent-consulting/' | relative_url }}">AI Agent 導入顧問</a>開始討論。</p></li>
+      <li><h3>完全沒碰過 AI</h3><p>先從免費的 <a href="{{ '/education/ai/learn/ai-basics/' | relative_url }}">AI 入門自學教材</a>開始。</p></li>
+      <li>{% include poteto-reading.html entry="agentic-engineering" %}</li>
+    </ul>
+  </div>
+</section>
 
-        {% assign step = 0 %}
-        {% for group in page.agentic_groups %}
-          <div class="series-group-title" data-aos="fade-up">
-            <h2>{{ group.heading }}</h2>
-            <p>{{ group.intro }}</p>
-          </div>
-          <div class="row">
-            {% for slug in group.posts %}
-              {% assign step = step | plus: 1 %}
-              {% assign match = site.posts | where_exp: "p", "p.url contains slug" %}
-              {% include article-card-grid.html articles=match number=step %}
-            {% endfor %}
-          </div>
-          {% if group.posts contains 'poteto-pstack-trust-before-scale' %}
-            {% include poteto-reading.html entry="agentic-engineering" %}
-          {% endif %}
-        {% endfor %}
+<section class="ss ss--night ss--map ce">
+  <div class="s-in">
+    <h2 class="s-h">你的團隊走到哪一站了？</h2>
+    <p class="s-p">第一次來信免費。寫下團隊人數、現在怎麼用 AI、卡在哪一步就好，不要附程式碼或機密。</p>
+    <p class="sa"><a class="sb" href="{{ '/contact/' | relative_url }}?service=ai_agent_consulting&from=agentic_series" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'agentic_series',service:'ai_agent_consulting',cta_position:'final',from_page:window.location.pathname});}">來信談談</a><a class="sb sb--o" href="{{ '/technical/articles/' | relative_url }}#all">看技術專欄清單</a><a class="sk" href="{{ '/education/ai/' | relative_url }}#latest">看 AI 學習分享</a></p>
+    {% include contact-fallback.html service="ai_agent_consulting" position="agentic_series" %}
+  </div>
+</section>
 
-      </div>
-    </section>
-
-  </main><!-- End #main -->
+</main>
+<script type="module" src="{{ '/assets/js/survey/climb.js' | relative_url }}?v=20261226-1"></script>
