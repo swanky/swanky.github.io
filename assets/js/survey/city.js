@@ -1,18 +1,25 @@
 // city.js — 技術專欄的夜景（WebGL2）：一棟樓是一個主題，一扇亮著的窗是一篇文章，窗裡是那篇的封面。
 // 窗由下往上排，舊的在下面；最上面空著的一格只有框，留給下一篇。y 軸朝上，地面是 y = 0。
-const WIN = [1.6, 0.9]; const GAP = [0.2, 0.26]; const POD = 0.95; const DEEP = 2.9;
-const PITCH = 5.7; const TW = WIN[0] * 2 + GAP[0] * 3; const ROW = WIN[1] + GAP[1];
+// 文章變多不用重做：樓會長高；快頂到上面的字或圖時，layout() 讓整座城縮小一點，或改成一排三扇、四扇窗。
+const WIN = [1.6, 0.9]; const GAP = [0.2, 0.26]; const POD = 0.95; const DEEP = 2.9; const LOT = 5.7; const ROW = WIN[1] + GAP[1];
+const broad = (cols) => WIN[0] * cols + GAP[0] * (cols + 1); const tall = (count, cols) => POD + Math.ceil((count + 1) / cols) * ROW + GAP[1];
+// 排法：窗先求大。counts＝每棟幾篇，room＝每棟最高可以到幾像素，unit＝不縮小時一個單位幾像素；回傳一排幾扇窗（cols）、縮多少（k）
+export function layout(counts, room, unit) {
+  let best = { cols: 2, k: 0 };
+  for (let cols = 2; cols <= 9; cols++) { const k = Math.min(1, (LOT * 0.845) / broad(cols), ...counts.map((n, i) => room[i] / (tall(n, cols) * unit))); if (k > best.k * 1.001) best = { cols, k }; }
+  return { ...best, high: counts.map((n) => tall(n, best.cols) * unit * best.k) };
+}
 const TEX = [256, 144]; const LEVELS = 9; const FOV = 0.42;
 
 const BOX_VS = `#version 300 es
-precision highp float; in vec3 aP, aN; in vec4 aT; uniform mat4 uM; uniform float uFlip; out vec3 vL, vN; out float vI, vT;
-void main() { vec3 p = aP*vec3(${TW.toFixed(3)}, aT.z, ${DEEP.toFixed(3)}); vL = p; vN = aN; vI = aT.w; vT = aT.z; gl_Position = uM*vec4(p.x+aT.x, p.y*uFlip, p.z+aT.y, 1.); }`;
+precision highp float; in vec3 aP, aN; in vec4 aT; uniform mat4 uM; uniform float uFlip, uW; out vec3 vL, vN; out float vI, vT;
+void main() { vec3 p = aP*vec3(uW, aT.z, ${DEEP.toFixed(3)}); vL = p; vN = aN; vI = aT.w; vT = aT.z; gl_Position = uM*vec4(p.x+aT.x, p.y*uFlip, p.z+aT.y, 1.); }`;
 const BOX_FS = `#version 300 es
-precision highp float; in vec3 vL, vN; in float vI, vT; uniform vec3 uTone[12]; uniform float uFlip, uDim[12]; out vec4 o;
+precision highp float; in vec3 vL, vN; in float vI, vT; uniform vec3 uTone[12]; uniform float uFlip, uW, uDim[12]; out vec4 o;
 void main() {
   int i = int(vI+.5); vec3 tone = uTone[i]; float k = uDim[i], up = vL.y/vT;
   vec3 c = mix(vec3(.022, .05, .105), vec3(.05, .105, .21), up)*(vN.z > .5 ? 1. : vN.y > .5 ? 1.9 : .5);
-  float side = ${(TW / 2).toFixed(3)}-abs(vL.x), roof = vT-vL.y;
+  float side = uW*.5-abs(vL.x), roof = vT-vL.y;
   if (vN.z > .5) c += tone*(exp(-side*side*520.)*.5+exp(-roof*roof*300.)*.95+exp(-pow(vL.y-.42, 2.)*60.)*.10);
   else if (vN.y < .5) { float f = abs(fract((vL.y-${POD.toFixed(2)})/${ROW.toFixed(3)})-.5); c += tone*(smoothstep(.47, .5, f)*.05+exp(-roof*roof*300.)*.5); }
   c *= mix(.42, 1., k); float a = 1.;
@@ -61,7 +68,7 @@ export const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 1
 // 視角矩陣；anchor（世界座標）會落在 place（畫面比例 0～1）的位置
 function camera({ eye, at, anchor, place }, ratio) {
   const f = norm([at[0] - eye[0], at[1] - eye[1], at[2] - eye[2]]); const s = norm(cross(f, [0, 1, 0])); const u = cross(s, f);
-  const t = 1 / Math.tan(FOV / 2); const n = 1; const r = 260; const a = (r + n) / (n - r); const b = (2 * r * n) / (n - r);
+  const t = 1 / Math.tan(FOV / 2); const n = 1; const r = Math.max(260, Math.hypot(eye[0] - at[0], eye[1] - at[1], eye[2] - at[2]) * 1.6); const a = (r + n) / (n - r); const b = (2 * r * n) / (n - r);
   const v = [s[0], u[0], -f[0], 0, s[1], u[1], -f[1], 0, s[2], u[2], -f[2], 0, -dot(s, eye), -dot(u, eye), dot(f, eye), 1];
   const m = new Float32Array(16); for (let c = 0; c < 4; c++) { const [x, y, z, w] = v.slice(c * 4, c * 4 + 4); m.set([(x * t) / ratio, y * t, z * a + w * b, -z], c * 4); }
   const q = (k) => m[k] * anchor[0] + m[4 + k] * anchor[1] + m[8 + k] * anchor[2] + m[12 + k]; const dx = place[0] * 2 - 1 - q(0) / q(3); const dy = 1 - place[1] * 2 - q(1) / q(3);
@@ -76,12 +83,10 @@ function program(gl, vs, fs) {
 }
 
 export class City {
-  // towers：[{ tone: '#5b9bff', wins: [第幾篇, …（舊到新）] }]；frame()：回傳 { pad, base, fx, fy, fh }（畫面比例）
+  // towers：[{ tone: '#5b9bff', wins: [第幾篇, …（舊到新）] }]；frame()：回傳 { pad, base, fx, fy, fh }（畫面比例）和 room（每棟最高可以到幾像素）
   constructor(box, towers, frame) {
     this.box = box; this.frame = frame; this.n = towers.length; this.still = matchMedia('(prefers-reduced-motion: reduce)').matches; this.at = -1; this.seen = true; this.after = [];
-    this.towers = towers.map((t, i) => { const rows = Math.ceil((t.wins.length + 1) / 2); return { ...t, x: (i - (towers.length - 1) / 2) * PITCH, h: POD + rows * ROW + GAP[1] }; });
-    this.wins = []; this.towers.forEach((t, i) => { [...t.wins, ...(t.wins.length % 2 ? [-1] : [-1, -1])].forEach((id, k) => this.wins.push({ id, tower: i, x: t.x + (k % 2 ? 1 : -1) * (WIN[0] + GAP[0]) / 2, y: POD + Math.floor(k / 2) * ROW + GAP[1] + WIN[1] / 2, s: [0, 0, 0, 1], g: [0, 0, 0, 1], wait: 0 })); });
-    this.of = new Map(this.wins.filter((w) => w.id >= 0).map((w) => [w.id, w]));
+    this.towers = towers.map((t) => ({ ...t })); this.wins = []; this.of = new Map(); this.cols = 0; this.k = 0; this.many = Math.max(0, ...towers.flatMap((t) => t.wins)) + 1;
     this.cv = document.createElement('canvas'); this.cv.setAttribute('aria-hidden', 'true'); box.prepend(this.cv); this.boot();
     this.cv.addEventListener('webglcontextlost', () => { this.gl = null; this.m = null; this.fly = null; box.classList.add('is-flat'); box.dispatchEvent(new Event('webglgone')); });
     new ResizeObserver(() => this.fit()).observe(box); this.fit(); this.cam = this.aim(-1);
@@ -98,19 +103,34 @@ export class City {
     // 只畫看得到的面：正面、左右、屋頂
     const face = (a, b, c, d, n) => [a, b, c, a, c, d].flatMap((v) => [...v, ...n]); const L = -0.5; const R = 0.5;
     const cube = [...face([L, 0, 0], [R, 0, 0], [R, 1, 0], [L, 1, 0], [0, 0, 1]), ...face([L, 0, -1], [L, 0, 0], [L, 1, 0], [L, 1, -1], [-1, 0, 0]), ...face([R, 0, 0], [R, 0, -1], [R, 1, -1], [R, 1, 0], [1, 0, 0]), ...face([L, 1, 0], [R, 1, 0], [R, 1, -1], [L, 1, -1], [0, 1, 0])];
-    this.vBox = gl.createVertexArray(); gl.bindVertexArray(this.vBox); buf(cube); link(this.pBox.a('aP'), 3, 24, 0); link(this.pBox.a('aN'), 3, 24, 12); buf(this.towers.flatMap((t, i) => [t.x, 0, t.h, i])); link(this.pBox.a('aT'), 4, 0, 0, 1);
+    this.vBox = gl.createVertexArray(); gl.bindVertexArray(this.vBox); buf(cube); link(this.pBox.a('aP'), 3, 24, 0); link(this.pBox.a('aN'), 3, 24, 12); this.bBox = buf([]); link(this.pBox.a('aT'), 4, 0, 0, 1);
     const quad = [-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1];
-    this.vWin = gl.createVertexArray(); gl.bindVertexArray(this.vWin); buf(quad); link(this.pWin.a('aQ'), 2, 0, 0); buf(this.wins.flatMap((w) => [w.x, w.y, 0, w.id])); link(this.pWin.a('aW'), 4, 0, 0, 1);
-    this.data = new Float32Array(this.wins.length * 4); this.bWin = buf(this.data, gl.DYNAMIC_DRAW); link(this.pWin.a('aS'), 4, 0, 0, 1);
+    this.vWin = gl.createVertexArray(); gl.bindVertexArray(this.vWin); buf(quad); link(this.pWin.a('aQ'), 2, 0, 0); this.bPos = buf([]); link(this.pWin.a('aW'), 4, 0, 0, 1);
+    this.bWin = buf([], gl.DYNAMIC_DRAW); link(this.pWin.a('aS'), 4, 0, 0, 1);
     this.vLand = gl.createVertexArray(); gl.bindVertexArray(this.vLand); buf(quad); link(this.pLand.a('aQ'), 2, 0, 0); gl.bindVertexArray(null);
-    this.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.tex); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, LEVELS, gl.RGBA8, TEX[0], TEX[1], Math.max(1, this.of.size));
+    this.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.tex); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, LEVELS, gl.RGBA8, TEX[0], TEX[1], this.deep = Math.min(this.many, gl.getParameter(gl.MAX_ARRAY_TEXTURE_LAYERS)));
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     const fine = gl.getExtension('EXT_texture_filter_anisotropic'); if (fine) gl.texParameterf(gl.TEXTURE_2D_ARRAY, fine.TEXTURE_MAX_ANISOTROPY_EXT, 8);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthFunc(gl.LEQUAL);
   }
 
+  // 決定排法並擺好每扇窗；排法沒變就什麼都不做。原本亮著的窗、貼好的封面都留著
+  plan() {
+    const f = this.frame(); const { cols, k } = layout(this.towers.map((t) => t.wins.length), f.room, ((1 - f.pad * 2) * this.w) / (this.n * LOT)); if (cols === this.cols && Math.abs(k - this.k) < 0.002) return false;
+    const was = this.of; const spare = this.wins.filter((w) => w.id < 0); this.cols = cols; this.k = k; this.wins = []; this.of = new Map();
+    this.towers.forEach((t, i) => {
+      t.x = (i - (this.n - 1) / 2) * LOT / k; t.h = tall(t.wins.length, cols); const blank = spare.find((w) => w.tower === i);
+      [...t.wins, ...Array(cols - (t.wins.length % cols)).fill(-1)].forEach((id, j) => {
+        const from = was.get(id) || (blank && { s: [...blank.s], g: [...blank.g], wait: blank.wait }) || { s: [0, 0, 0, 1], g: [0, 0, 0, 1], wait: 0 };
+        const w = { ...from, id, tower: i, x: t.x + ((j % cols) - (cols - 1) / 2) * (WIN[0] + GAP[0]), y: POD + Math.floor(j / cols) * ROW + GAP[1] + WIN[1] / 2 }; this.wins.push(w); if (id >= 0) this.of.set(id, w);
+      });
+    });
+    this.data = new Float32Array(this.wins.length * 4); const { gl } = this; if (gl) for (const [b, d, use] of [[this.bBox, new Float32Array(this.towers.flatMap((t, i) => [t.x, 0, t.h, i])), gl.STATIC_DRAW], [this.bPos, new Float32Array(this.wins.flatMap((w) => [w.x, w.y, 0, w.id])), gl.STATIC_DRAW], [this.bWin, this.data, gl.DYNAMIC_DRAW]]) { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, use); }
+    return true;
+  }
+
   // 一張封面到了就貼進那扇窗（src：256×144 的圖）
-  picture(id, src) { const { gl } = this; const w = this.of.get(id); if (!gl || !w) return; gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.tex); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, id, TEX[0], TEX[1], 1, gl.RGBA, gl.UNSIGNED_BYTE, src); this.stale = true; w.g[1] = 1; this.run(true); }
+  picture(id, src) { const { gl } = this; const w = this.of.get(id); if (!gl || !w || id >= this.deep) return; gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.tex); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, id, TEX[0], TEX[1], 1, gl.RGBA, gl.UNSIGNED_BYTE, src); this.stale = true; w.g[1] = 1; this.run(true); }
 
   // 開燈：ids 依先後排好，span 秒內依序亮起；空著的框最後亮
   light(ids, span) { const N = ids.length; ids.forEach((id, k) => { const w = this.of.get(id); w.g[0] = 1; w.wait = this.still ? 0 : (k / N) * span; }); this.wins.forEach((w) => { if (w.id < 0) { w.g[0] = 1; w.wait = this.still ? 0 : span + 0.2; } }); this.run(true); }
@@ -119,8 +139,8 @@ export class City {
 
   aim(t) {
     const f = this.frame(); const tan = Math.tan(FOV / 2);
-    if (t < 0) { const ppu = ((1 - f.pad * 2) * this.w) / (this.n * PITCH); const d = this.h / 2 / tan / ppu; return { eye: [0, d * 0.10 + 3, d], at: [0, 3.2, 0], anchor: [0, 0, 0], place: [0.5, f.base] }; }
-    const { x, h } = this.towers[t]; const ppu = Math.min((this.h * f.fh) / (h + 0.8), f.fw * this.w / TW); const d = this.h / 2 / tan / ppu; const yaw = f.yaw;
+    if (t < 0) { const ppu = ((1 - f.pad * 2) * this.w * this.k) / (this.n * LOT); const d = this.h / 2 / tan / ppu; return { eye: [0, d * 0.10 + 3, d], at: [0, 3.2, 0], anchor: [0, 0, 0], place: [0.5, f.base] }; }
+    const { x, h } = this.towers[t]; const ppu = Math.min((this.h * f.fh) / (h + 0.8), f.fw * this.w / broad(this.cols)); const d = this.h / 2 / tan / ppu; const yaw = f.yaw;
     return { eye: [x + Math.sin(yaw) * d, h * 0.42 + d * 0.05, Math.cos(yaw) * d], at: [x, h * 0.48, -0.6], anchor: [x, h / 2, 0], place: [f.fx, f.fy] };
   }
 
@@ -128,7 +148,7 @@ export class City {
 
   move(cut) { const to = this.aim(this.at); if (this.still || cut) { this.cam = to; this.fly = null; } else this.fly = { from: { ...this.cam }, to, t: 0, long: 1.15 }; this.run(true); }
 
-  fit() { const w = this.box.clientWidth; const h = this.box.clientHeight; if (!w || !h) return; const dpr = Math.min(devicePixelRatio || 1, w > 900 ? 1.75 : 2); if (this.w === w && this.h === h && this.dpr === dpr) return; Object.assign(this, { w, h, dpr }); this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr); if (this.cam) this.move(true); }
+  fit() { const w = this.box.clientWidth; const h = this.box.clientHeight; if (!w || !h) return; const dpr = Math.min(devicePixelRatio || 1, w > 900 ? 1.75 : 2); const same = this.w === w && this.h === h && this.dpr === dpr; if (!same) { Object.assign(this, { w, h, dpr }); this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr); } if ((this.plan() || !same) && this.cam) this.move(true); }
 
   spot(x, y, z) { const m = this.m; const w = m[3] * x + m[7] * y + m[11] * z + m[15]; return [((m[0] * x + m[4] * y + m[8] * z + m[12]) / w * 0.5 + 0.5) * this.w, (0.5 - (m[1] * x + m[5] * y + m[9] * z + m[13]) / w * 0.5) * this.h]; }
 
@@ -155,7 +175,7 @@ export class City {
     gl.viewport(0, 0, this.cv.width, this.cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.tex); if (this.stale && now() - (this.mips || 0) > 160) { gl.generateMipmap(gl.TEXTURE_2D_ARRAY); this.mips = now(); this.stale = false; }
     gl.bindBuffer(gl.ARRAY_BUFFER, this.bWin); gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.data);
-    const boxes = (flip) => { const p = this.pBox; gl.useProgram(p.p); gl.uniformMatrix4fv(p.u('uM'), false, this.m); gl.uniform1f(p.u('uFlip'), flip); gl.uniform3fv(p.u('uTone'), this.towers.flatMap((t) => rgb(t.tone))); gl.uniform1fv(p.u('uDim'), this.dim); gl.bindVertexArray(this.vBox); gl.drawArraysInstanced(gl.TRIANGLES, 0, 24, this.n); };
+    const boxes = (flip) => { const p = this.pBox; gl.useProgram(p.p); gl.uniformMatrix4fv(p.u('uM'), false, this.m); gl.uniform1f(p.u('uFlip'), flip); gl.uniform1f(p.u('uW'), broad(this.cols)); gl.uniform3fv(p.u('uTone'), this.towers.flatMap((t) => rgb(t.tone))); gl.uniform1fv(p.u('uDim'), this.dim); gl.bindVertexArray(this.vBox); gl.drawArraysInstanced(gl.TRIANGLES, 0, 24, this.n); };
     const panes = (flip, halo) => { const p = this.pWin; gl.useProgram(p.p); gl.uniformMatrix4fv(p.u('uM'), false, this.m); gl.uniform1f(p.u('uFlip'), flip); gl.uniform1f(p.u('uHalo'), halo); gl.uniform1f(p.u('uPad'), halo ? 1.1 : 0); gl.uniform1i(p.u('uT'), 0); gl.bindVertexArray(this.vWin); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, this.wins.length); };
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); boxes(-1); panes(-1, 0); gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.disable(gl.DEPTH_TEST); gl.useProgram(this.pLand.p); gl.uniformMatrix4fv(this.pLand.u('uM'), false, this.m); gl.bindVertexArray(this.vLand); gl.drawArrays(gl.TRIANGLES, 0, 6);

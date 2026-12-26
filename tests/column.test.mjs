@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { layout } from '../assets/js/survey/city.js';
 
 const at = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const read = (p) => readFileSync(at(p), 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
@@ -18,7 +19,7 @@ const series = read('technical/agentic-engineering/index.html'); const seriesFro
 const stops = all(seriesFront.split(/^agentic_groups:$/m)[1], /^ {6}- (\S+)$/gm).map((m) => m[1]);
 
 test('每篇技術專欄剛好歸在一個主題', () => {
-  assert.equal(topics.length, 9);
+  assert.ok(topics.length >= 6 && topics.length <= 12, `主題有 ${topics.length} 個：城市最多畫 12 棟樓（city.js 的 uTone[12]），再多要先改那裡`);
   for (const p of technical) { const hit = topics.filter((t) => t.posts.includes(p.slug)); assert.equal(hit.length, 1, hit.length ? `${p.slug} 同時放在 ${hit.map((t) => t.name).join('、')}，只留一個` : `${p.slug} 還沒歸主題：把它加進 _data/column.yml 最合適的一個主題的 posts，列表頁那座城市才會為它亮一扇窗`); }
   for (const t of topics) for (const s of t.posts) assert.ok(technical.some((p) => p.slug === s), `_data/column.yml 的「${t.name}」列了 ${s}，但沒有這篇技術專欄`);
 });
@@ -34,6 +35,23 @@ test('每個主題都有一句話說明，先讀的三篇在自己的主題裡�
 test('每張封面都有列表頁用的小圖', () => {
   const need = [...technical, ...posts.filter((p) => stops.includes(p.slug))];
   for (const p of need) if (p.cover) { const mini = p.cover.replace(/\.\w+$/, '-mini.webp'); assert.ok(existsSync(at(mini.slice(1))), `${p.slug} 缺小圖 ${mini}：執行 pwsh -File tools/make-cover-thumbs.ps1（或 python -X utf8 tools/make-cover-minis.py）`); }
+});
+
+test('文章一直增加，城市也不用重做：樓不會頂到上面的標題和圖', () => {
+  const now = topics.map((t) => t.posts.length).sort((a, b) => a - b); const total = now.reduce((a, b) => a + b, 0);
+  // 左邊的樓上面是標題和按鈕，中間是「剛寫好的一篇」，最右邊最空；三種螢幕各量過一次的大約高度
+  const screens = [[1440, 894, [330, 330, 330, 370, 370, 400, 660, 660, 660]], [1707, 840, [300, 300, 300, 330, 330, 360, 600, 600, 600]], [2200, 1240, [560, 560, 560, 600, 600, 640, 980, 980, 980]]];
+  for (const [w, , room] of screens) for (const n of [total, 200, 300, 500, 1000]) {
+    const counts = now.map((c) => Math.ceil((c * n) / total)); const r = layout(counts, now.map((_, i) => room[Math.floor((i * 9) / now.length)]), (w * 0.94) / (now.length * 5.7));
+    assert.ok(r.k > 0.2, `${n} 篇在寬 ${w} 的螢幕縮到剩 ${r.k.toFixed(2)}，窗會小到看不清楚`); r.high.forEach((h, i) => assert.ok(h <= room[Math.floor((i * 9) / now.length)] + 0.5, `${n} 篇、寬 ${w}：第 ${i + 1} 棟頂到字了`));
+  }
+  assert.deepEqual([layout([5, 6, 8], [900, 900, 900], 20).cols, layout([5, 6, 8], [900, 900, 900], 20).k], [2, 1], '文章少的時候維持一排兩扇、不縮');
+});
+
+test('清單可以用大圖卡片或列表看，沒有程式也先看到卡片', () => {
+  const page = read('technical/articles.html'); const js = read('assets/js/survey/column.js');
+  assert.match(page, /<ol class="ca__l is-card" id="ca-l">/); assert.match(page, /data-v="card" aria-pressed="true"/); assert.match(page, /data-v="row" aria-pressed="false"/);
+  assert.match(js, /localStorage\.setItem\('column_look'/); assert.match(js, /classList\.toggle\('is-card'/);
 });
 
 test('四個系列的頁面與圖都在', () => {

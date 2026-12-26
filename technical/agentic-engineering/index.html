@@ -9,8 +9,8 @@ last_modified_at: 2026-12-26
 og_image: /assets/img/survey/og-series.jpg
 og_image_alt: 夜裡的一座山，之字形山路上亮著一站一站的燈
 extra_head: |
-  <link href="/assets/css/survey.css?v=20261226-2" rel="stylesheet">
-  <link href="/assets/css/column.css?v=20261226-1" rel="stylesheet">
+  <link href="/assets/css/survey.css?v=20261227-1" rel="stylesheet">
+  <link href="/assets/css/column.css?v=20261227-1" rel="stylesheet">
 breadcrumbs:
   - name: 主頁
     url: /
@@ -98,7 +98,7 @@ agentic_groups:
 ---
 {%- comment -%} 一座山、三段路、一篇一站。站的順序＝agentic_groups 的順序（文章頁的系列導覽也讀它）。山由 assets/js/survey/climb.js 畫；沒有 WebGL 或 JavaScript 時，清單照樣讀得到。 {%- endcomment -%}
 {% assign total = 0 %}{% for g in page.agentic_groups %}{% assign total = total | plus: g.posts.size %}{% endfor %}
-{% assign minis = site.static_files | where_exp: "f", "f.path contains '-mini.webp'" | map: "path" %}
+{% assign minis = site.static_files | where_exp: "f", "f.path contains '-mini.webp'" | map: "path" %}{% assign cards = site.static_files | where_exp: "f", "f.path contains '-card.jpg'" | map: "path" %}
 {% capture order %}{% for g in page.agentic_groups %}{% for s in g.posts %}{{ s }},{% endfor %}{% endfor %}{% endcapture %}{% assign order = order | split: ',' %}
 <main id="main" class="sv sv--climb">
 
@@ -124,15 +124,15 @@ agentic_groups:
       <h2><small>第 {{ forloop.index }} 段，{{ group.posts | size }} 站</small>{{ hh[0] }}</h2>
       <p><b>{{ hh[1] }}。</b>{{ group.intro }}</p>
     </div>
-    <ol class="cm__l" start="{{ step | plus: 1 }}">{% for slug in group.posts %}{% assign step = step | plus: 1 %}{% assign hit = site.posts | where: "slug", slug | first %}{% assign cover = hit.cover_image %}{% assign mini = cover | replace: '.jpg', '-mini.webp' | replace: '.jpeg', '-mini.webp' | replace: '.svg', '-mini.webp' %}{% unless minis contains mini %}{% assign mini = cover %}{% endunless %}
-      <li data-stop="{{ step }}"><img src="{{ mini | relative_url }}" alt="" width="256" height="144" loading="lazy" decoding="async"><h3><a href="{{ hit.url | relative_url }}">{{ hit.title }}</a></h3><p>{{ hit.description }}</p><time datetime="{{ hit.date | date: '%Y-%m-%d' }}">{{ hit.date | date: "%Y-%m-%d" }}</time></li>{% endfor %}
+    <ol class="cm__l" start="{{ step | plus: 1 }}">{% for slug in group.posts %}{% assign step = step | plus: 1 %}{% assign hit = site.posts | where: "slug", slug | first %}{% assign cover = hit.cover_image %}{% assign mini = cover | replace: '.jpg', '-mini.webp' | replace: '.jpeg', '-mini.webp' | replace: '.svg', '-mini.webp' %}{% unless minis contains mini %}{% assign mini = cover %}{% endunless %}{% assign big = cover | replace: '.jpg', '-card.jpg' | replace: '.jpeg', '-card.jpg' %}{% unless cards contains big %}{% assign big = cover %}{% endunless %}
+      <li data-stop="{{ step }}"><span class="cm__i"><img src="{{ mini | relative_url }}" srcset="{{ mini | relative_url }} 256w, {{ big | relative_url }} 640w" sizes="(max-width: 999px) 26vw, 400px" alt="" width="640" height="360"{% if hit.cover_position %} style="object-position: {{ hit.cover_position }}"{% endif %} loading="lazy" decoding="async"></span><h3><a href="{{ hit.url | relative_url }}">{{ hit.title }}</a></h3><p>{{ hit.description }}</p><time datetime="{{ hit.date | date: '%Y-%m-%d' }}">{{ hit.date | date: "%Y-%m-%d" }}</time></li>{% endfor %}
     </ol>{% endfor %}
   </div>
 </section>
 
 <section class="ss ss--map" id="next">
   <div class="s-in s2">
-    <div><h2 class="s-h">走完了，<wbr>帶回去怎麼用</h2></div>
+    <div><h2 class="s-h">走完了，<wbr><em>帶回去怎麼用</em></h2><figure class="s2__p"><img src="{{ '/assets/img/survey/whiteboard.webp' | relative_url }}" width="1280" height="719" alt="四位制服女孩圍著桌子開會，白板上從現況、痛點、分析一路寫到行動" loading="lazy" decoding="async"></figure></div>
     <ul class="cm__n">
       <li><h3>下次開會，先讓大家猜</h3><p><a href="{{ '/technical/all-code-is-slop-verification-evidence/' | relative_url }}#pr-lab">四起事故都還在，報表怎麼好看了 75%？</a>換個角度，<a href="{{ '/technical/xqc-ai-livestream/' | relative_url }}#frame-lab">同樣每秒 60 格，哪一次轉彎會卡？</a></p></li>
       <li><h3>想把這套方法帶進你的團隊</h3><p>可以先看 <a href="{{ '/education/agentic-engineering/' | relative_url }}">Agentic Engineering 企業培訓試辦方案</a>；需要更完整的導入協作，也可從<a href="{{ '/technical/ai-agent-consulting/' | relative_url }}">AI Agent 導入顧問</a>開始討論。</p></li>
@@ -144,7 +144,7 @@ agentic_groups:
 
 <section class="ss ss--night ss--map ce">
   <div class="s-in">
-    <h2 class="s-h">你的團隊走到哪一站了？</h2>
+    <h2 class="s-h">你的團隊<em>走到哪一站</em>了？</h2>
     <p class="s-p">第一次來信免費。寫下團隊人數、現在怎麼用 AI、卡在哪一步就好，不要附程式碼或機密。</p>
     <p class="sa"><a class="sb" href="{{ '/contact/' | relative_url }}?service=ai_agent_consulting&from=agentic_series" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'agentic_series',service:'ai_agent_consulting',cta_position:'final',from_page:window.location.pathname});}">來信談談</a><a class="sb sb--o" href="{{ '/technical/articles/' | relative_url }}#all">看技術專欄清單</a><a class="sk" href="{{ '/education/ai/' | relative_url }}#latest">看 AI 學習分享</a></p>
     {% include contact-fallback.html service="ai_agent_consulting" position="agentic_series" %}
@@ -152,4 +152,4 @@ agentic_groups:
 </section>
 
 </main>
-<script type="module" src="{{ '/assets/js/survey/climb.js' | relative_url }}?v=20261226-1"></script>
+<script type="module" src="{{ '/assets/js/survey/climb.js' | relative_url }}?v=20261227-1"></script>

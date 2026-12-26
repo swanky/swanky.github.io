@@ -13,8 +13,8 @@ const far = (w) => (w >= 1000 ? { eye: [0.5, -8.4, 2.5], at: [0, -0.4, 1.0] } : 
 let now = -1; let want = -1; let clock = 0; let roadTo = 1;
 function cam(ratio, w) {
   const t = performance.now(); now = still ? want : now + (want - now) * (1 - Math.exp(-Math.min(0.05, (t - clock) / 1000) * 3)); clock = t; const a = far(w); const k = Math.max(0, Math.min(n - 1, now)); const i = Math.floor(k); const p = lerp(STOP[i], STOP[Math.min(n - 1, i + 1)], ease(k - i)); const z = map ? map.height(...p) : 0;
-  const near = { eye: [p[0] * 0.35 + 0.35, p[1] - 3.1, z + 1.15], at: [p[0] * 0.55, p[1] + 0.35, z + 0.12] }; const e = ease(Math.max(0, Math.min(1, now + 1))) * (1 - ease(Math.max(0, Math.min(1, now - n + 1))));
-  return { eye: lerp(a.eye, near.eye, e), at: lerp(a.at, near.at, e), fov: ratio > 1.2 ? 0.52 : 0.58, shift: [w >= 1000 ? 0.46 : 0, w >= 1000 ? 0.02 : mix(0.13, 0, e)] };
+  const side = w >= 1000 ? 0.86 : 0.55; const near = { eye: [p[0] * (side - 0.2) + 0.35, p[1] - 3.1, z + 1.15], at: [p[0] * side, p[1] + 0.35, z + 0.12] }; const e = ease(Math.max(0, Math.min(1, now + 1))) * (1 - ease(Math.max(0, Math.min(1, now - n + 1))));
+  return { eye: lerp(a.eye, near.eye, e), at: lerp(a.at, near.at, e), fov: ratio > 1.2 ? 0.52 : 0.58, shift: [w >= 1000 ? mix(0.46, 0.66, e) : 0, w >= 1000 ? 0.02 : mix(0.13, 0, e)] };
 }
 let map = null; map = new Terrain(box, { stage: root, rough: 0.82, lo: [-8, -7], hi: [8, 9], levels: 13, top: 2.3, amp: 0.2, sway: 0.05, road: wide.matches ? 9 : 7, lift: wide.matches ? 0.02 : 0.05, grid: wide.matches ? [330, 330] : [230, 230], fog: [8.6, 14.5], tone: ['#5b9bff', '#5b9bff'], roadTone: '#ffc93d', hills: HILLS.map(([x, y, a, w, d]) => ({ x, y, a, w, d })), cam });
 

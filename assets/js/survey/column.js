@@ -1,7 +1,7 @@
-// column.js — 技術專欄列表頁：城市（挑主題、看窗、點窗進文章）＋清單（篩主題、找關鍵字、一次多看 20 篇）。
-// 文章資料直接讀頁面上的清單 #ca-l（新的在前面），不另存一份；主題順序＝_data/column.yml，也就是樓由左到右。
+// column.js — 技術專欄列表頁：城市（挑主題、看窗、點窗進文章）＋清單（卡片或列表、篩主題、找關鍵字、一次多看 18 篇）。
+// 文章資料直接讀頁面上的清單 #ca-l（新的在前面），不另存一份；主題順序＝頁面上 .cl__t 的順序（依篇數由少到多），也就是樓由左到右。
 // 看到哪裡（哪棟樓、篩哪個主題、找什麼字、列了幾篇）記在 history.state，讀完文章按上一頁會回到原樣。搜尋的字留在瀏覽器裡，不送去統計。
-import { City } from './city.js?v=20261226-1';
+import { City } from './city.js?v=20261227-1';
 
 const $ = (s, el = document) => el.querySelector(s); const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const box = $('#cl-map'); const hero = $('#city'); const tip = $('#cl-tip'); const tabs = $$('.cl__t button'); const panels = $$('[data-panel]'); const wide = matchMedia('(min-width: 1000px)'); const glide = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
@@ -11,14 +11,18 @@ const TONE = ['#7f9dff', '#ffb454', '#5b9bff', '#59c8ff', '#ffc93d', '#c79bff', 
 
 /* ---------- 城市 ---------- */
 let city = null; let now = ''; const live = () => city && city.gl; // 畫布中途失效會換成靜態圖，圖上的樓對不到座標，就只留下方的主題按鈕
+let room = null; // 每棟樓最高可以到幾像素：上面有字或圖的，只能長到它的下緣；看單一主題時沿用看整座城時量的
 const frame = () => {
-  const w = box.clientWidth; const h = box.clientHeight; const pad = parseFloat(getComputedStyle(hero).getPropertyValue('--px')) || 0;
-  if (!wide.matches) return { pad: 16 / w, base: 0.9, fx: 0.5, fy: 0.5, fh: 0.86, fw: 0.5, yaw: 0.3 };
-  const tab = $('.cl__t').offsetHeight; return { pad: ($('.cl__t').offsetLeft || pad) / w, base: (h - tab - 6) / h, fx: 0.72, fy: (h - tab) / h / 2 + 0.01, fh: (h - tab) / h - 0.05, fw: 0.25, yaw: -0.26 };
+  const w = box.clientWidth; const h = box.clientHeight; const tab = wide.matches ? $('.cl__t').offsetHeight : 0; const pad = wide.matches ? $('.cl__t').offsetLeft / w : 16 / w; const base = wide.matches ? (h - tab - 6) / h : 0.9;
+  if (!now || !room) {
+    const o = box.getBoundingClientRect(); const lot = (w * (1 - pad * 2)) / topics.length; const over = wide.matches ? [$('h1', hero), ...$$('.cl__p[data-panel=""] > *'), $('.cl__new')].map((e) => e.getBoundingClientRect()).filter((r) => r.width) : [];
+    room = topics.map((_, i) => { const mid = o.left + w * pad + lot * (i + 0.5); return (h * base - Math.max(12, ...over.filter((r) => r.left < mid + lot * 0.42 && r.right > mid - lot * 0.42).map((r) => r.bottom - o.top + 18))) * 0.955; });
+  }
+  return wide.matches ? { pad, base, room, fx: 0.72, fy: (h - tab) / h / 2 + 0.01, fh: (h - tab) / h - 0.05, fw: 0.25, yaw: -0.26 } : { pad, base, room, fx: 0.5, fy: 0.5, fh: 0.86, fw: 0.5, yaw: 0.3 };
 };
 try {
   city = new City(box, topics.map((t, i) => ({ tone: TONE[i % TONE.length], wins: post.filter((p) => p.topic === t).map((p) => p.id).sort((a, b) => a - b) })), frame);
-  city.light(post.map((p) => p.id).reverse(), 2.2); covers();
+  city.light(post.map((p) => p.id).reverse(), 2.2); covers(); document.fonts.ready.then(() => city.fit());
 } catch (e) { box.classList.add('is-flat'); }
 
 // 封面由新到舊慢慢載進窗裡；同時最多六張，不和首屏搶頻寬
@@ -63,7 +67,7 @@ if (city) {
 }
 
 /* ---------- 清單 ---------- */
-const all = $('#all'); const box2 = $('#ca-q'); const chips = $$('.ca__t button'); const note = $('#ca-n'); const more = $('#ca-more'); const clear = $('#ca-x'); const STEP = 20; let kind = ''; let limit = STEP; let word = ''; let timer = 0; let count = 0;
+const all = $('#all'); const box2 = $('#ca-q'); const chips = $$('.ca__t button'); const note = $('#ca-n'); const more = $('#ca-more'); const clear = $('#ca-x'); const STEP = 18; let kind = ''; let limit = STEP; let word = ''; let timer = 0; let count = 0;
 function list() {
   const words = word.toLowerCase().split(/\s+/).filter(Boolean); const hits = post.filter((p) => (!kind || p.topic === kind) && words.every((w) => p.text.includes(w))); count = hits.length;
   post.forEach((p) => { p.li.hidden = true; }); hits.slice(0, limit).forEach((p) => { p.li.hidden = false; });
@@ -71,6 +75,11 @@ function list() {
   note.textContent = count === post.length ? '' : count ? `找到 ${count} 篇` : `${kind ? '這個主題裡' : ''}沒有找到。換一個短一點的詞試試。`;
   chips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === kind)));
 }
+// 大圖卡片或一篇一列，記住上次選的
+const looks = $$('.ca__v button'); const SIZES = { card: $('#ca-l img').sizes, row: '(max-width: 899px) 118px, 200px' };
+function look(v) { $('#ca-l').classList.toggle('is-card', v === 'card'); looks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v))); rows.forEach((li) => { $('img', li).sizes = SIZES[v]; }); }
+looks.forEach((b) => b.addEventListener('click', () => { look(b.dataset.v); try { localStorage.setItem('column_look', b.dataset.v); } catch (e) { /* 不能存就只管這一次 */ } say('advisory_decide', { place: 'column_look', choice: b.dataset.v }); }));
+try { if (localStorage.getItem('column_look') === 'row') look('row'); } catch (e) { /* 讀不到就用卡片 */ }
 const state = () => ({ city: now, kind, word, limit });
 function keep(hash) { const u = new URL(location.href); if (kind) u.searchParams.set('topic', kind); else u.searchParams.delete('topic'); if (hash !== undefined) u.hash = hash; history.replaceState(state(), '', u); }
 chips.forEach((b) => b.addEventListener('click', () => { kind = b.dataset.f; limit = STEP; list(); keep(); }));
