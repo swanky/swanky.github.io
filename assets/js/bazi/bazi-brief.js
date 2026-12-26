@@ -41,7 +41,7 @@ export function baziBriefData(chart, analysis, inp, { hidePersonal = false } = {
       { heading: '大運（每十年）', lines: luckLines },
     ],
     caveats: [
-      '日主強弱只是依得令、得地、得勢估出的傾向，不代表用神判斷；請不要替我推薦用神或開運物。',
+      '日主強弱只是把和日主同類、會生日主的五行占比加起來估出的傾向，不代表用神判斷；請不要替我推薦用神或開運物。',
       inp.timeUnknown ? '時辰不確定，所以沒有時柱，解讀時請說明哪些結論會受影響。' : '早子時／晚子時的換日規則各派不同，若出生在 23:00–01:00 請提醒我。',
     ],
   };

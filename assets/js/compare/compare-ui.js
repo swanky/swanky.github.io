@@ -4,6 +4,7 @@ import { isDstWallTime } from '../core/core-timezone.js';
 import { mountAiBrief } from '../core/core-ai-brief.js';
 import { CITIES } from '../core/core-cities.js';
 import { fillBirthSelects } from '../core/core-form.js';
+import { prefillBirth } from '../core/core-prefill.js';
 import { $, setHTML, setText, show, on, gtag, esc } from '../core/core-dom.js';
 
 const TOOL_LINK = { hd: '/human-design/', astro: '/astrology/', bazi: '/bazi/', ziwei: '/ziwei/' };
@@ -103,6 +104,7 @@ function init() {
   fillBirthSelects('cmp', { requireLatLon: true });
   if ($('cmp-y')) $('cmp-y').value = 1990;
   on('cmp-compute', 'click', doCompute);
+  prefillBirth('cmp');
   show('cmp-result', false);
   show('cmp-error', false);
 }

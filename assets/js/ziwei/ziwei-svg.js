@@ -85,7 +85,7 @@ export function buildZiweiSvg(chart, opts = {}) {
   }
   ty += 40;
   if (h && opts.showHoroscope !== false && !opts.compact) {
-    s += `<text x="${mid}" y="${ty}" text-anchor="middle" font-size="15" fill="${T.sub}">目前大限 ${h.decadal.range ? h.decadal.range.join('–') : ''} 歲（${esc(h.decadal.palace)}）・${esc(h.yearly.stemBranch)} 流年在${esc(h.yearly.palace)}</text>`;
+    s += `<text x="${mid}" y="${ty}" text-anchor="middle" font-size="15" fill="${T.sub}">${h.decadal.childhood ? `第一個大限從虛歲 ${h.decadal.firstAge} 歲開始` : `目前大限 ${h.decadal.range ? h.decadal.range.join('–') : ''} 歲（${esc(h.decadal.palace)}）`}・${esc(h.yearly.stemBranch)} 流年在${esc(h.yearly.palace)}</text>`;
   }
   if (!opts.compact) s += `<text x="${mid}" y="${cy0 + cw - 18}" text-anchor="middle" font-size="12" fill="${T.faint}">swanky.github.io/ziwei ・ 史旺基自我探索實驗室</text>`;
 
@@ -94,7 +94,7 @@ export function buildZiweiSvg(chart, opts = {}) {
     const [x, y] = cellXY(p);
     const isSel = p.index === sel && opts.highlightSel !== false;
     const inSF = sfSet.has(p.index);
-    const isDec = h && h.decadal.palaceIndex === p.index;
+    const isDec = h && !h.decadal.childhood && h.decadal.palaceIndex === p.index;
     const isYear = h && h.yearly.palaceIndex === p.index;
     const fill = inSF ? T.cellAlt : T.cell;
     // 點選的剛好是命宮：維持金框（加粗），不讓藍框蓋掉「金框＝命宮」

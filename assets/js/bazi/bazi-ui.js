@@ -11,9 +11,11 @@ import { mountAiBrief } from '../core/core-ai-brief.js';
 import { CITIES } from '../core/core-cities.js';
 import { isDstWallTime } from '../core/core-timezone.js';
 import { fillBirthSelects } from '../core/core-form.js';
+import { prefillBirth } from '../core/core-prefill.js';
 import { $, setHTML, setText, show, on, gtag, esc } from '../core/core-dom.js';
 
-function collect() {
+// 目前表單填的內容；首屏的四柱（observatory/bazi-page.js）讀同一份
+export function collect() {
   const y = +$('bazi-y').value;
   const mo = +$('bazi-mo').value;
   const d = +$('bazi-d').value;
@@ -21,11 +23,20 @@ function collect() {
   const h = timeUnknown ? 12 : +$('bazi-h').value;
   const mi = timeUnknown ? 0 : +$('bazi-mi').value;
   const city = CITIES[+$('bazi-city').value];
-  const gender = $('bazi-gender') ? $('bazi-gender').value : 'male';
+  const g = document.querySelector('input[name="bazi-gender"]:checked');
+  const gender = g ? g.value : 'male';
   const dayBoundary = $('bazi-day-boundary') ? $('bazi-day-boundary').value : 'zi23';
   const trueSolarTime = $('bazi-true-solar') ? $('bazi-true-solar').checked : false;
   const name = $('bazi-name') ? $('bazi-name').value.trim() : '';
   return { y, mo, d, h, mi, timeUnknown, city, gender, dayBoundary, trueSolarTime, name };
+}
+
+export function chartOf(inp) {
+  return computePillarsFromBirth({
+    year: inp.y, month: inp.mo, day: inp.d, hour: inp.h, minute: inp.mi, tz: inp.city.tz,
+    gender: inp.gender, noTime: inp.timeUnknown, dayBoundary: inp.dayBoundary,
+    trueSolarTime: inp.trueSolarTime, lon: inp.city.lon,
+  });
 }
 
 let lastCard = null; // {svg,w,h}
@@ -39,11 +50,7 @@ function doCompute() {
   if (!inp.city) { setText('bazi-error', '請選擇出生城市。'); show('bazi-error', true); return; }
   let chart;
   try {
-    chart = computePillarsFromBirth({
-      year: inp.y, month: inp.mo, day: inp.d, hour: inp.h, minute: inp.mi, tz: inp.city.tz,
-      gender: inp.gender, noTime: inp.timeUnknown, dayBoundary: inp.dayBoundary,
-      trueSolarTime: inp.trueSolarTime, lon: inp.city.lon,
-    });
+    chart = chartOf(inp);
   } catch (e) {
     setText('bazi-error', String(e && e.code || '').startsWith('TZ')
       ? '時區換算失敗，請確認出生日期與城市。'
@@ -148,7 +155,9 @@ function init() {
   if ($('bazi-y')) $('bazi-y').value = 1990;
   on('bazi-compute', 'click', doCompute);
   on('bazi-download', 'click', doDownload);
-  on('bazi-time-unknown', 'change', () => show('bazi-time-row', !$('bazi-time-unknown').checked));
+  // 只把時、分變成不能選；整列藏掉的話，勾選框也跟著不見，就沒辦法取消
+  on('bazi-time-unknown', 'change', () => { $('bazi-h').disabled = $('bazi-mi').disabled = $('bazi-time-unknown').checked; });
+  prefillBirth('bazi');
   show('bazi-result', false);
   show('bazi-error', false);
 }

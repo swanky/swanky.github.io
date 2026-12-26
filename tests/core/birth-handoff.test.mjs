@@ -36,3 +36,10 @@ test('提示會點名沒帶到的欄位', () => {
   assert.match(handoffNote({ hasTime: true, hasCity: true }), /請再選性別，/);
   assert.match(handoffNote({ hasTime: false, hasCity: false }), /出生時間、出生城市、性別/);
 });
+
+test('從自我探索首頁帶來的會註明；欄位都有時不多問', () => {
+  const s = mem();
+  saveBirth({ ...birth, from: 'explore' }, s);
+  assert.equal(takeBirth(s).from, 'explore');
+  assert.equal(handoffNote({ hasTime: true, hasCity: true, needGender: false }), '已帶入你剛才填的資料，按下面的按鈕就能排盤。');
+});

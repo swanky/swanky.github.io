@@ -15,6 +15,7 @@ breadcrumbs:
 use_bazi: true
 use_tools_css: true
 extra_head: |
+  <link href="/assets/css/observatory.css?v=20261226-1" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,158 +42,201 @@ faq:
   - q: "會告訴我五行缺什麼、要補什麼嗎？"
     a: "不會。我們呈現五行分布與日主強弱「傾向」，但不做「缺 X 補 X」的斷言，也不做用神推薦、吉凶判斷或命定預測。八字在這裡是自我觀察與討論的地圖，不是命運的判決。"
 extra_css: |
-  /* hero／表單／按鈕／FAQ／深色帶共用規則已移至 assets/css/tools.css；本頁只留獨有版型（命式卡與大運） */
-  .bazi-hero .lead { max-width: 620px; }
-  .bazi-adv { border: 1px solid #f0e7d2; border-radius: 10px; padding: 6px 14px; margin-bottom: 16px; background: var(--c-cream); }
-  .bazi-adv summary { font-size: 0.9rem; font-weight: 600; color: var(--c-gold-deep); cursor: pointer; padding: 8px 0; }
-  .bazi-adv .tool-field { margin: 10px 0; }
-  .bazi-result { max-width: 900px; margin: 30px auto 0; }
-  .bazi-beta-note { background: var(--c-gold-soft); border: 1px solid #ecd9a8; color: var(--c-gold-deep); border-radius: 10px; padding: 13px 16px; font-size: 0.86rem; line-height: 1.7; margin-bottom: 22px; }
-  .bazi-dst-note { background: #fdeee0; border: 1px solid #f0c9a4; color: #8a4310; border-radius: 10px; padding: 12px 16px; font-size: 0.88rem; line-height: 1.7; margin-bottom: 18px; }
-  .bazi-mingpan-wrap { display: flex; justify-content: center; margin: 4px 0 18px; }
-  .bazi-mingpan-wrap svg { max-width: 100%; width: 640px; height: auto; border-radius: var(--r-lg); box-shadow: var(--shadow-1); }
-  .bazi-dl-row { text-align: center; margin-bottom: 24px; }
-  .bazi-dl-btn { display: inline-flex; align-items: center; gap: 7px; border-radius: var(--r-pill); padding: 9px 20px; font-size: 0.9rem; }
-  .bazi-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
-  .bazi-sum-item { padding: 14px; text-align: center; }
-  .bazi-sum-item span { display: block; font-size: 0.74rem; color: var(--c-gold-deep); font-weight: 700; letter-spacing: 0.5px; margin-bottom: 5px; }
-  .bazi-sum-item b { font-size: 1.05rem; color: var(--c-ink); }
-  .bazi-panel { padding: 22px 24px; margin-bottom: 20px; }
-  .bazi-panel h3 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; color: var(--c-ink); margin: 0 0 14px; }
-  .bazi-panel > p { font-size: 0.92rem; color: #555; line-height: 1.8; margin: 0 0 10px; }
-  .bazi-panel .bazi-note { font-size: 0.82rem; color: var(--c-gold-deep); margin-top: 6px; }
-  .bazi-tg-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-  .bazi-tg-table td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--c-line); vertical-align: top; }
-  .bazi-tg-name { white-space: nowrap; font-weight: 700; color: var(--c-gold-deep); width: 90px; }
-  .bazi-tg-name span { display: inline-block; margin-left: 4px; font-size: 0.78rem; color: #b8ab86; font-weight: 400; }
-  .bazi-luck-head { font-size: 0.88rem; color: var(--c-gold-deep); margin: 0 0 12px; }
-  .bazi-luck-track { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; }
-  .bazi-luck-card { flex: 0 0 auto; min-width: 76px; text-align: center; background: var(--c-cream); border: 1px solid #f0e7d2; border-radius: var(--r-sm); padding: 12px 8px; }
-  .bazi-luck-age { display: block; font-size: 0.74rem; color: var(--c-gold-deep); margin-bottom: 6px; }
-  .bazi-luck-gz { display: block; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--c-ink); letter-spacing: 2px; }
-  .bazi-luck-god { display: block; font-size: 0.76rem; color: var(--c-gold-deep); margin-top: 5px; }
-  @media (max-width: 768px) { .bazi-summary { grid-template-columns: repeat(2, 1fr); } }
+  /* 首屏、表單、讀盤段、問答在 assets/css/observatory.css；這裡只有八字自己的配色、位置和結果版型 */
+  .obs.obs-bazi { --night: #03122b; }
+  .obs-bazi .hs__sky { left: 47.6%; top: 42.8%; width: 49.5%; }
+  .obs-bazi .hs__girl { left: 64.974%; top: 15.625%; width: 19.987%; height: 84.375%; }
+  .obs-bazi .hs__cap { left: 47.6%; }
+  .obs-bazi .hs__key span:first-child::before { width: 16px; height: 10px; border: 2px solid #ffc94d; border-radius: 3px; background: none; box-shadow: none; }
+  .obs-bazi .hs__key span:last-child::before { background: #ffd678; box-shadow: 0 0 10px 2px rgba(255, 201, 77, .7); }
+  .bazi-mingpan-wrap { display: flex; justify-content: center; margin: 26px 0 0; }
+  .bazi-mingpan-wrap svg { width: min(100%, 760px); height: auto; border-radius: 14px; box-shadow: 0 34px 80px -34px rgba(40, 28, 0, .5); }
+  .or__sum .bazi-sum-item { border-width: 0; border-radius: 0; background: none; box-shadow: none; }
+  .bazi-sum-item span { display: block; margin-bottom: 2px; font-size: .92rem; color: #5a5344; }
+  .bazi-sum-item b { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.45rem, .9rem + 1.7vw, 2.35rem); line-height: 1.3; color: var(--c-ink); }
+  .bazi-sum-item:first-child b { color: #8a5d00; }
+  .or__p .bazi-note { margin-top: 16px; font-size: .94rem; color: var(--sub); }
+  .bazi-tg-table { width: 100%; border-collapse: collapse; }
+  .bazi-tg-table td { padding: 16px 0; border-top: 1px solid #d6cfc1; vertical-align: top; font-size: 1.05rem; line-height: 1.85; color: var(--c-body); }
+  .bazi-tg-table td.bazi-tg-name { width: 7.4em; font-family: var(--font-display); font-weight: 600; font-size: 1.42rem; line-height: 1.4; color: var(--c-ink); white-space: nowrap; }
+  .bazi-tg-name span { margin-left: 8px; font-family: var(--font-sans); font-size: .96rem; font-weight: 700; color: #8a5d00; }
+  .or__p .bazi-luck-head { margin-bottom: 18px; font-weight: 700; color: #8a5d00; }
+  .bazi-luck-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(92px, 1fr); overflow-x: auto; padding: 0 0 10px; }
+  .bazi-luck-card { position: relative; padding: 24px 4px 6px; border-top: 2px solid #a89465; text-align: center; }
+  .bazi-luck-card::before { content: ""; position: absolute; top: -8px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border: 2px solid #8a5d00; border-radius: 50%; background: var(--paper); }
+  .bazi-luck-age, .bazi-luck-god { display: block; font-size: .92rem; color: #5a5344; }
+  .bazi-luck-gz { display: block; margin: 2px 0; font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; line-height: 1.35; color: var(--c-ink); }
   @media (max-width: 767px) {
-    .bazi-adv { margin-bottom: 8px; padding: 0 10px; }
-    .bazi-adv summary { padding: 5px 0; font-size: .84rem; }
-    .tool-form-card { padding: 16px; }
-    .tool-form-card h2 { margin-bottom: 8px; }
-    .tool-field { margin-bottom: 10px; }
-    .tool-form-extra { margin-bottom: 8px; }
-    .tool-form-extra summary { padding: 6px 0; }
-    .tool-compute-btn { padding: 12px; }
+    .obs-bazi .hs__mini { width: min(160px, 41vw); } .obs-bazi .hs .hs__lead { max-width: 12.3em; }
+    .bazi-tg-table tr { display: block; padding: 14px 0; border-top: 1px solid #d6cfc1; }
+    .bazi-tg-table td, .bazi-tg-table td.bazi-tg-name { display: block; width: auto; padding: 0; border: 0; }
   }
 ---
 
-<main id="main">
+<main id="main" class="obs obs-bazi" data-page="bazi">
 
-  <!-- ======= Hero ======= -->
-  <section class="bazi-hero" data-aos="fade-up">
-    <div class="tool-art tool-hero-art" aria-hidden="true"><img src="{{ '/assets/img/explore/bazi-768.jpg' | relative_url }}" alt="" width="768" height="512" decoding="async"></div>
-    <div class="container">
-      <span class="bazi-beta"><i class="bi bi-patch-check"></i> 四柱已和獨立萬年曆逐筆比對</span>
-      <h1>八字排盤</h1>
-      <p class="lead">用四柱、天干地支、五行與十神，觀察你的能量結構與人生節奏。不做吉凶斷語、不做用神推薦——把八字當成理解自己的地圖。</p>
-      {% include tool-privacy.html style='pill' %}
+  <!-- ======= 首屏：左邊填生日，右邊四根柱子跟著轉 ======= -->
+  <section class="hs" id="bazi-form">
+    <div class="hs__st">
+      <div class="hs__pic">
+        <img class="hs__bg" src="{{ '/assets/img/explore/bazi-night.webp' | relative_url }}" width="1536" height="1024" alt="" fetchpriority="high">
+        <div class="hs__sky" data-obs aria-hidden="true"></div>
+        <img class="hs__girl" src="{{ '/assets/img/explore/bazi-front.webp' | relative_url }}" width="307" height="864" alt="日出前的觀星台，史旺姬伸手扶著發光的節氣圓盤">
+      </div>
+      <div class="hs__cap">
+        <p class="hs__say" data-obs-say></p>
+        <p class="hs__key"><span>金框是日主，代表你</span><span>太陽走到的節氣</span></p>
+      </div>
+      <p class="hs__after">
+        <a href="{{ '/explore/' | relative_url }}">← 自我探索實驗室</a>
+        <a href="{{ '/bazi/daily/' | relative_url }}">看今日五行 →</a>
+      </p>
+    </div>
+    <div class="hs__in">
+      <div class="hs__t">
+        <p class="hs__links">
+        <a href="{{ '/explore/' | relative_url }}">← 自我探索實驗室</a>
+        <a href="{{ '/bazi/daily/' | relative_url }}">看今日五行 →</a>
+        </p>
+        <h1>八字排盤</h1>
+        <p class="hs__lead">用四柱、天干地支、五行與十神，觀察你的能量結構與人生節奏。<span class="hs__more">不做吉凶斷語、不做用神推薦——把八字當成理解自己的地圖。</span></p>
+        <p class="hs__ok"><i class="bi bi-patch-check" aria-hidden="true"></i>四柱已和獨立萬年曆逐筆比對</p>
+        <div class="hs__mini" data-obs="lite" aria-hidden="true"></div>
+      </div>
+      {% capture bazi_extra %}
+        <div class="of__f">
+          <label class="of__lb" for="bazi-day-boundary">子時換日規則</label>
+          <select id="bazi-day-boundary">
+            <option value="zi23">23:00 換日（預設，與多數線上工具一致）</option>
+            <option value="late-zi">晚子時不換日（23:00–23:59 仍算當日）</option>
+          </select>
+        </div>
+        <label class="of__ck"><input type="checkbox" id="bazi-true-solar"> 使用真太陽時（經度差＋均時差校正；預設關閉）</label>
+      {% endcapture %}
+      {% include observatory-form.html prefix='bazi'
+         title='輸入你的出生資料'
+         unknown_label='不確定時辰（略過時柱，大運以中午近似）'
+         gender_label='性別（排大運用）' gender='male'
+         extra=bazi_extra extra_title='進階選項：子時規則、真太陽時與稱呼'
+         name_placeholder='會顯示在你的命式卡上'
+         submit_label='產生八字命盤'
+         note='不用登入；改生日，旁邊的四柱會馬上跟著轉。' %}
     </div>
   </section>
 
-  <!-- ======= 表單 ======= -->
-  <section class="bazi-section">
-    <div class="container">
-      {% capture bazi_form_extra %}
-        <div class="tool-field">
-          <label for="bazi-gender">性別（大運順逆排法需要）</label>
-          <div class="tool-selects">
-            <select id="bazi-gender">
-              <option value="male">男</option>
-              <option value="female">女</option>
-            </select>
-          </div>
+  <!-- ======= 排盤結果 ======= -->
+  <section class="or" id="bazi-result" style="display:none;">
+    <div class="hx-in">
+      <h2 class="or__h">你的八字命盤</h2>
+      <div class="or__sum" id="bazi-summary"></div>
+      <div class="or__n" id="bazi-dst" style="display:none;" role="note"></div>
+      <div class="bazi-mingpan-wrap" id="bazi-mingpan"></div>
+      <div class="or__b">
+        <button type="button" id="bazi-download"><i class="bi bi-download" aria-hidden="true"></i> 下載命式卡圖片</button>
+        <a href="#bazi-form">重新輸入</a>
+      </div>
+
+      <div class="or__p" id="bazi-daymaster"></div>
+      <div class="or__p">
+        <h3>五行分布・整體傾向</h3>
+        <div id="bazi-wuxing-read"></div>
+      </div>
+      <div class="or__p">
+        <h3>十神分布・職場白話</h3>
+        <div id="bazi-shishen"></div>
+      </div>
+      <div class="or__p">
+        <h3>大運時間軸</h3>
+        <div id="bazi-luck"></div>
+      </div>
+      <div class="or__p or__brief" id="bazi-brief"></div>
+      <div class="or__p or__p--thin" id="bazi-beta-note" style="display:none;">
+        <p><b>排盤準確度：</b>我們用另一套獨立的萬年曆（壽星天文曆）加上占星界通用的天文計算（Swiss Ephemeris），逐筆比對 14 張命盤，連立春前後、節氣交接當天、晚上 11 點換日、1901 年與 2050 年這些最容易排錯的情況，四柱全部一致（真太陽時與大運起運歲數不在這次比對範圍）。出生在晚上 11 點到凌晨 1 點、或夏令時間期間，請看下方規則說明。此工具不做吉凶斷語、用神推薦或命定預測。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= 讀盤 ======= -->
+  <section class="hm" data-read>
+    <div class="hx-in">
+      <div class="hx-top">
+        <h2 class="hx-h">八字在看什麼？</h2>
+        <p class="hx-p">八字把你出生的年、月、日、時，各用兩個字記下來，加起來八個字。這套記法本來是曆法：十個天干、十二個地支輪流搭配，六十組用完再從頭來。傳統命理接著看這八個字各屬哪一種五行、彼此怎麼牽動，用來描述一個人的性格傾向和節奏。</p>
+      </div>
+      <div class="hm__g">
+      <figure class="hm__fig">
+        <div class="hm__c" data-map></div>
+        <figcaption data-map-say></figcaption>
+      </figure>
+      <div>
+        <div class="hm__s" data-lit="all">
+          <h2 class="hx-h">拿到命盤，<span>照這個順序看</span></h2>
+          <p class="hx-p">盤上的字很多，不用一次看完。先認出柱子，再找到代表自己的那個字，其他字都是拿來和它比的。</p>
         </div>
-        <details class="bazi-adv">
-          <summary>進階選項（子時規則・真太陽時）</summary>
-          <div class="tool-field">
-            <label for="bazi-day-boundary">子時換日規則</label>
-            <div class="tool-selects">
-              <select id="bazi-day-boundary">
-                <option value="zi23">23:00 換日（預設，與多數線上工具一致）</option>
-                <option value="late-zi">晚子時不換日（23:00–23:59 仍算當日）</option>
-              </select>
-            </div>
-          </div>
-          <label class="tool-check"><input type="checkbox" id="bazi-true-solar"> 使用真太陽時（經度差＋均時差校正；預設關閉）</label>
-        </details>
-      {% endcapture %}
-      {% include birth-form.html prefix='bazi'
-         date_label='出生日期（國曆）'
-         time_unknown_label='不確定時辰（略過時柱，大運以中午近似）'
-         name_placeholder='會顯示在你的命式卡上'
-         submit_label='產生八字命盤'
-         extra=bazi_form_extra %}
-
-      <!-- 結果 -->
-      <div class="bazi-result" id="bazi-result" style="display:none;">
-        <div class="bazi-beta-note" id="bazi-beta-note" style="display:none;">
-          <b>排盤準確度：</b>我們用另一套獨立的萬年曆（壽星天文曆）加上占星界通用的天文計算（Swiss Ephemeris），逐筆比對 14 張命盤，連立春前後、節氣交接當天、晚上 11 點換日、1901 年與 2050 年這些最容易排錯的情況，四柱全部一致（真太陽時與大運起運歲數不在這次比對範圍）。出生在晚上 11 點到凌晨 1 點、或夏令時間期間，請看下方規則說明。此工具不做吉凶斷語、用神推薦或命定預測。
+        <div class="hm__b" data-lit="pillars">
+          <h3><span class="hm__k">STEP 1</span> 先認柱子</h3>
+          <dl>
+            <div><dt><button type="button" data-lit="pillars" aria-pressed="false">四柱</button></dt><dd>年、月、日、時各一根，每根上下兩個字，合起來八個字，所以叫八字。<span class="hm__a" data-ans="pillars" hidden></span></dd></div>
+            <div><dt><button type="button" data-lit="ganzhi" aria-pressed="false">天干地支</button></dt><dd>上面是天干，一共十個；下面是地支，一共十二個，各對應一個生肖，像子是鼠、丑是牛。八字以立春換年，所以一、二月出生的人，年支的生肖可能和你平常說的不一樣。<span class="hm__a" data-ans="ganzhi" hidden></span></dd></div>
+          </dl>
         </div>
-
-        <div class="bazi-dst-note" id="bazi-dst" style="display:none;" role="note"></div>
-        <div class="bazi-mingpan-wrap" id="bazi-mingpan"></div>
-        <div class="bazi-dl-row">
-          <button class="bazi-dl-btn" id="bazi-download"><i class="bi bi-download"></i> 下載命式卡（PNG）</button>
+        <div class="hm__b" data-lit="daymaster">
+          <h3><span class="hm__k">STEP 2</span> 找到自己，再看季節</h3>
+          <dl>
+            <div><dt><button type="button" data-lit="daymaster" aria-pressed="false">日主</button></dt><dd>日柱的天干，代表你自己。十個天干各有一個意象，像甲是大樹、丙是太陽、癸是雨露。<span class="hm__a" data-ans="daymaster" hidden></span></dd></div>
+            <div><dt><button type="button" data-lit="month" aria-pressed="false">月令</button></dt><dd>月柱的地支。它跟著太陽走：一年有十二個「節」，過了一個就換一個月，不是看農曆幾月。傳統上月令的份量很重：同樣是火，生在夏天和生在冬天，處境差很多。<span class="hm__a" data-ans="month" hidden></span></dd></div>
+          </dl>
         </div>
-
-        <div class="bazi-summary" id="bazi-summary"></div>
-
-        <div class="bazi-panel" id="bazi-daymaster"></div>
-
-        <div class="bazi-panel">
-          <h3>五行分布・整體傾向</h3>
-          <div id="bazi-wuxing-read"></div>
+        <div class="hm__b" data-lit="wuxing">
+          <h3><span class="hm__k">STEP 3</span> 看五行怎麼分布</h3>
+          <dl>
+            <div><dt><button type="button" data-lit="wuxing" aria-pressed="false">五行</button></dt><dd>木、火、土、金、水，每個字都屬於其中一種。某一種比較少，不代表缺了就要補。<span class="hm__a" data-ans="wuxing" hidden></span></dd></div>
+            <div><dt><button type="button" data-lit="hidden" aria-pressed="false">藏干</button></dt><dd>每個地支裡面還藏著一到三個天干，所以五行比例不能只數表面八個字。本站算比例時，上排的天干各算 1 分；藏干依序算 1、0.5、0.3 分，有幾個就算幾個。<span class="hm__a" data-ans="hidden" hidden></span></dd></div>
+            <div><dt><button type="button" data-lit="strength" aria-pressed="false">強弱傾向</button></dt><dd>把和日主同類的、會生它的加起來，看夠不夠多。日主是火，就是把火和生火的木加起來。本站的分法是占 55% 以上算偏強、35% 以下算偏弱，中間算中和；三種都沒有好壞。<span class="hm__a" data-ans="strength" hidden></span></dd></div>
+          </dl>
         </div>
-
-        <div class="bazi-panel">
-          <h3>十神分布・職場白話</h3>
-          <div id="bazi-shishen"></div>
+        <div class="hm__b" data-lit="shishen">
+          <h3><span class="hm__k">STEP 4</span> 看其他字和你的關係</h3>
+          <dl>
+            <div><dt><button type="button" data-lit="shishen" aria-pressed="false">十神</button></dt><dd>其他字和日主的關係，藏在地支裡的也算，一共十種：先分五組，每組再按陰陽分成兩種。同類的叫比肩、劫財，我生的叫食神、傷官，我剋的叫偏財、正財，剋我的叫七殺、正官，生我的叫偏印、正印。排盤結果裡有職場版的白話說明。<span class="hm__a" data-ans="shishen" hidden></span></dd></div>
+            <div><dt><button type="button" data-lit="nayin" aria-pressed="false">納音</button></dt><dd>六十組干支每兩組共用一個名字，像海中金、爐中火，一共三十個。本站只列出來，不拿來下判斷。<span class="hm__a" data-ans="nayin" hidden></span></dd></div>
+          </dl>
         </div>
-
-        <div class="bazi-panel">
-          <h3>大運時間軸</h3>
-          <div id="bazi-luck"></div>
+        <div class="hm__b" data-lit="luck">
+          <h3><span class="hm__k">STEP 5</span> 看時間怎麼走</h3>
+          <dl>
+            <div><dt><button type="button" data-lit="luck" aria-pressed="false">大運</button></dt><dd>從月柱往前或往後排，十年換一格，歲數算實歲。往哪邊排，看年柱天干的陰陽和性別，所以表單要你填性別。<span class="hm__a" data-ans="luck" hidden></span></dd></div>
+          </dl>
         </div>
-        <div class="bazi-panel" id="bazi-brief"></div>
+      </div>
       </div>
     </div>
   </section>
 
   <!-- ======= 付費候補 ======= -->
-  <section class="bazi-section tool-cta-dark">
-    <div class="container text-center">
-      <h2 style="font-size:1.4rem; font-weight:700; margin-bottom:8px;">想要一份五行・職涯節奏的深度報告？</h2>
-      <p style="max-width:600px; margin:0 auto 18px;">「八字五行・職涯節奏報告」（人工撰寫，早鳥 NT$980）正在籌備中。留下需求，正式上線時以早鳥價通知你。</p>
-      <a class="tool-compute-btn" style="display:inline-block; width:auto; padding:12px 30px; text-decoration:none;" href="mailto:swanky.hsiao@gmail.com?subject={{ '早鳥候補：八字五行職涯節奏報告' | url_encode }}&body={{ '嗨 史旺基，八字五行職涯節奏報告上線時請通知我。我最想釐清的是（職涯步調／轉職時機／個人節奏）：' | url_encode }}" onclick="if(window.gtag){gtag('event','explore_signal',{'tool':'bazi-report'});}">加入早鳥候補 →</a>
+  <section class="on">
+    <div class="hx-in on__g">
+      <div>
+        <h2 class="hx-h">想要一份<span>五行・職涯節奏的</span><span>深度報告？</span></h2>
+        <p class="hx-p">「八字五行・職涯節奏報告」（人工撰寫，早鳥 NT$980）正在籌備中。留下需求，正式上線時以早鳥價通知你。</p>
+      </div>
+      <a class="on__go" href="mailto:swanky.hsiao@gmail.com?subject={{ '早鳥候補：八字五行職涯節奏報告' | url_encode }}&body={{ '嗨 史旺基，八字五行職涯節奏報告上線時請通知我。我最想釐清的是（職涯步調／轉職時機／個人節奏）：' | url_encode }}" onclick="if(window.gtag){gtag('event','explore_signal',{'tool':'bazi-report'});}">加入早鳥候補 →</a>
     </div>
   </section>
 
-  <!-- ======= FAQ ======= -->
-  <section class="bazi-section" style="background:#fffaf0;">
-    <div class="container">
-      <div class="tool-art tool-art-band" aria-hidden="true"><img src="{{ '/assets/img/explore/bazi-768.jpg' | relative_url }}" alt="" width="768" height="512" loading="lazy" decoding="async"></div>
-      <h2 style="font-size:1.4rem; font-weight:700; color:#3a3226; text-align:center; margin-bottom:24px;">常見問題</h2>
-      {% include faq-accordion.html faq=page.faq id='baziFaq' %}
-      {% include faq-jsonld.html faq=page.faq %}
-    </div>
-  </section>
-
-  <!-- ======= 方法透明＋免責 ======= -->
-  <section class="bazi-section" style="padding-top:6px;">
-    <div class="container">
-      <div style="max-width:820px; margin:0 auto 18px;">
-        {% include tool-method-note.html id='baziMethod' title='排盤規則說明' rules='換年：立春（太陽黃經 315°）｜換月：十二節（節氣＝太陽黃經，不用農曆庫）｜日柱：儒略日算術＋錨點（已與壽星天文曆逐筆比對）｜時柱：五鼠遁，預設 23:00 換日｜時間：預設標準時間，真太陽時為進階選項｜五行權重：天干 1.0、藏干本氣 1.0／中氣 0.5／餘氣 0.3' note='不同流派（子時換日、真太陽時、日主強弱）判法本來就不同；本頁預設 23:00 換日、標準時間，夏令時間不會自動扣除。結果供自我觀察與討論，不作命定判斷。' %}
+  <!-- ======= 常見問題、規則、免責 ======= -->
+  <section class="hq">
+    <div class="hx-in">
+      <div class="hq__g">
+        <h2 class="hx-h">常見問題</h2>
+        <div>
+          {% include faq-accordion.html faq=page.faq id='baziFaq' %}
+          {% include faq-jsonld.html faq=page.faq %}
+          {% include tool-method-note.html id='baziMethod' title='排盤規則說明' rules='換年：立春（太陽黃經 315°）｜換月：十二節（節氣＝太陽黃經，不用農曆庫）｜日柱：儒略日算術＋錨點（已與壽星天文曆逐筆比對）｜時柱：五鼠遁，預設 23:00 換日｜時間：預設標準時間，真太陽時為進階選項｜五行權重：天干 1.0、藏干本氣 1.0／中氣 0.5／餘氣 0.3' note='不同流派（子時換日、真太陽時、日主強弱）判法本來就不同；本頁預設 23:00 換日、標準時間，夏令時間不會自動扣除。結果供自我觀察與討論，不作命定判斷。' %}
+        </div>
       </div>
       {% include tool-disclaimer.html %}
-      <p style="text-align:center; margin-top:20px;"><a class="bazi-backlink" href="{{ '/explore/' | relative_url }}">← 回到自我探索實驗室</a></p>
+      <p class="hq__back"><a href="{{ '/explore/' | relative_url }}">← 回到自我探索實驗室</a></p>
     </div>
   </section>
 

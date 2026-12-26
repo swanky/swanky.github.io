@@ -17,11 +17,12 @@ export function takeBirth(storage = globalThis.sessionStorage) {
     hour: hasTime ? d.hour : null, minute: hasTime ? d.minute : null,
     place: typeof d.place === 'string' ? d.place : null,
     name: typeof d.name === 'string' ? d.name : '',
+    ...(d.from === 'explore' ? { from: 'explore' } : {}), // 從自我探索首頁帶來；沒寫就是人類圖
   };
 }
 
 // 帶入後給使用者看的提示：沒帶到的欄位要講明，不能讓預設值看起來像使用者填的。
-export function handoffNote({ hasTime, hasCity }) {
-  const missing = [!hasTime && '出生時間', !hasCity && '出生城市', '性別'].filter(Boolean);
-  return `已帶入你剛才在人類圖填的資料，請再選${missing.join('、')}，就能排盤。`;
+export function handoffNote({ hasTime, hasCity, needGender = true }) {
+  const missing = [!hasTime && '出生時間', !hasCity && '出生城市', needGender && '性別'].filter(Boolean);
+  return `已帶入你剛才填的資料，${missing.length ? `請再選${missing.join('、')}，` : ''}按下面的按鈕就能排盤。`;
 }

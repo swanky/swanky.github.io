@@ -5,6 +5,7 @@ import { computeNumerology } from './numerology-core.js';
 import { buildProfile } from './numerology-data-texts.js';
 import { $, setHTML, setText, show, on, gtag, esc } from '../core/core-dom.js';
 import { inquiryMailto } from '../core/core-funnel.js';
+import { takeBirth } from '../core/core-birth-handoff.js';
 
 let last = null;
 
@@ -67,6 +68,8 @@ function render(result) {
 
 function init() {
   on('num-compute', 'click', doCompute);
+  const b = takeBirth(); // 從自我探索首頁帶來的生日
+  if (b && $('num-date')) $('num-date').value = [b.year, b.month, b.day].map((n) => String(n).padStart(2, '0')).join('-');
   on('num-cta-link', 'click', () => gtag('event', 'numerology_paid_inquiry'));
   show('num-result', false);
   show('num-error', false);

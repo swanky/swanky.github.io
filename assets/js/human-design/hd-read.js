@@ -156,9 +156,12 @@ function start() {
     }
     const key = hover || pin || step; const t = topic(key, chart, when);
     box.lastElementChild.innerHTML = overlay(t, small.matches); void box.offsetWidth; root.classList.toggle('is-lit', !!t.centers);
-    say.innerHTML = t.say;
+    if (!say.contains(document.activeElement)) say.innerHTML = t.say;
     for (const r of rows) { r.b.setAttribute('aria-pressed', r.key === pin); r.row.classList.toggle('is-on', r.key === key); }
   };
+
+  // 鍵盤焦點還在說明裡的連結上就先不重寫，不然連結會連同焦點一起不見；離開後再補寫
+  say.addEventListener('focusout', () => setTimeout(paint));
 
   for (const r of rows) {
     r.b.addEventListener('click', () => { pin = pin === r.key ? null : r.key; paint(); });

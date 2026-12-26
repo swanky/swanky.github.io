@@ -16,6 +16,14 @@ const ENTRIES = [
   'bazi/bazi-daily.js',
   'iching/iching-ui.js',
   'numerology/numerology-ui.js',
+  'compare/compare-ui.js',
+  'ziwei/ziwei-ui.js',
+  'observatory/hub-page.js',
+  'observatory/bazi-page.js',
+  'observatory/ziwei-page.js',
+  'observatory/hub.js',
+  'observatory/pillars.js',
+  'observatory/palaces.js',
 ];
 
 for (const e of ENTRIES) {

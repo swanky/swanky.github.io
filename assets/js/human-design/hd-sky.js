@@ -55,7 +55,7 @@ function sprite(color, size = 64) {
 }
 const GLOW = { p: sprite('255,240,200'), d: sprite('255,100,86'), gold: sprite('255,196,70') };
 
-class Sky {
+export class Sky { // 自我探索首頁也用它畫小張
   constructor(box) {
     this.lite = box.dataset.sky === 'lite';
     this.box = box;

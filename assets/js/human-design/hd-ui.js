@@ -14,7 +14,8 @@ import { TYPES, AUTHORITIES, PROFILES, DEFINITIONS, CROSS_ANGLES, PLANETS, TYPE_
 import { GATES } from './hd-data-gates.js';
 import { exportBodygraphSvg, exportTransparentPng, exportBrandCard, exportSocialCard } from './hd-export-v2.js';
 import { $, setHTML, setText, on, gtag } from '../core/core-dom.js';
-import { saveBirth } from '../core/core-birth-handoff.js';
+import { saveBirth, takeBirth, handoffNote } from '../core/core-birth-handoff.js';
+import { matchCity } from './hd-cities.js';
 import { mountAiBrief } from '../core/core-ai-brief.js';
 import { hdBriefData } from './hd-brief.js';
 
@@ -822,6 +823,19 @@ function init() {
     gtag('event', 'hd_goto_ziwei', { source: 'result' });
   });
   applyHash();
+  applyCarried();
+}
+
+// 從自我探索首頁帶來的生日：只預填；分享連結打開時以連結為準
+function applyCarried() {
+  const b = takeBirth();
+  if (!b || new URLSearchParams(location.hash.slice(1)).get('d')) return;
+  form.setDate(b.year, b.month, b.day);
+  if (b.hour != null) form.setTime(b.hour, b.minute); else form.setUnknownTime(true);
+  const city = matchCity(b.place || '');
+  if (city) form.setCity(city.tz, city.zh);
+  const hint = document.querySelector('.hd-form-card .form-hint');
+  if (hint) { hint.setAttribute('role', 'status'); hint.textContent = handoffNote({ hasTime: true, hasCity: !!city, needGender: false }); }
 }
 
 if (typeof document !== 'undefined') {

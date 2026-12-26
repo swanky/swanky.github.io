@@ -15,6 +15,7 @@ breadcrumbs:
 use_ziwei: true
 use_tools_css: true
 extra_head: |
+  <link href="/assets/css/observatory.css?v=20261226-1" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,134 +42,202 @@ faq:
   - q: "我的出生資料會上傳嗎？"
     a: "不會。排盤和整理提問都在你的瀏覽器裡完成，出生資料不會傳送到任何伺服器。複製出去的文字貼到哪個 AI，就由那個服務的隱私政策規範；不想透露生日可以勾選「不附上生日與稱呼」（命盤本身仍可能被推算出大致生日）。"
 extra_css: |
-  .zw-result { max-width: 960px; margin: 30px auto 0; }
-  .zw-beta-note { background: var(--c-gold-tint); border: 1px solid #ecd9a8; color: var(--c-gold-deep); border-radius: 10px; padding: 13px 16px; font-size: 0.86rem; line-height: 1.7; margin-bottom: 22px; }
-  .zw-notes { background: #fff6e8; border-left: 4px solid var(--c-gold); border-radius: 8px; padding: 10px 16px; margin-bottom: 18px; font-size: 0.88rem; line-height: 1.7; color: #5a4a2a; }
-  .zw-notes p { margin: 4px 0; }
-  .zw-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
-  .zw-card { background: #fff; border: 1px solid var(--c-line); border-radius: 14px; padding: 16px 18px; }
-  .zw-card-label { font-size: 0.74rem; font-weight: 700; color: var(--c-gold-deep); letter-spacing: 0.4px; }
-  .zw-card b { display: block; font-size: 1.25rem; color: var(--c-ink); margin: 4px 0 4px; }
-  .zw-card p { font-size: 0.84rem; color: #666; margin: 0; line-height: 1.6; }
-  .zw-panel { background: #fff; border: 1px solid var(--c-line); border-radius: 16px; padding: 22px 24px; margin-bottom: 20px; }
-  .zw-panel > h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--c-ink); margin: 0 0 14px; }
-  .zw-board-wrap { display: flex; justify-content: center; }
-  .zw-board-wrap svg { width: 100%; max-width: 760px; height: auto; display: block; }
-  .zw-board-wrap .zw-cell:hover rect:first-child { filter: brightness(0.98); }
-  .zw-board-actions { text-align: center; margin-top: 14px; }
-  .zw-board-legend { font-size: 0.84rem; color: var(--c-muted); text-align: center; margin: 12px auto 0; max-width: 620px; line-height: 1.7; }
-  .zw-detail-head h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--c-ink); margin: 0 0 4px; }
-  .zw-detail-head h3 small { font-size: 0.82rem; font-weight: 500; color: var(--c-muted); margin-left: 10px; }
-  .zw-detail-head p { color: #555; font-size: 0.92rem; margin: 0 0 14px; }
-  .zw-star { border-left: 3px solid #e8d49a; padding: 4px 0 4px 14px; margin-bottom: 12px; }
-  .zw-star-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
-  .zw-star-head b { font-size: 1.1rem; color: var(--c-ink); }
-  .zw-bright { font-size: 0.78rem; color: var(--c-muted); }
-  .zw-key { font-size: 0.78rem; color: var(--c-gold-deep); background: var(--c-gold-tint); border-radius: 999px; padding: 2px 10px; }
-  .zw-mut { display: inline-block; color: #fff; font-size: 0.76rem; font-weight: 700; border-radius: 6px; padding: 1px 7px; margin-right: 4px; }
-  .zw-star p { font-size: 0.9rem; color: #555; line-height: 1.75; margin: 0; }
-  .zw-star .zw-mut-text { color: var(--c-gold-deep); font-size: 0.86rem; margin-top: 2px; }
-  .zw-empty { font-size: 0.9rem; color: #555; line-height: 1.75; }
-  .zw-minor, .zw-sf { font-size: 0.88rem; color: #555; line-height: 1.8; }
-  .zw-minor > span:first-child { color: var(--c-muted); }
-  .zw-hint { font-size: 0.8rem; color: var(--c-muted); margin: 6px 0 0; }
-  .zw-sihua { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .zw-sihua li { background: #fdfaf2; border-radius: 10px; padding: 10px 14px; font-size: 0.9rem; color: #444; }
-  .zw-sihua li b { margin: 0 3px; color: var(--c-ink); }
-  .zw-sihua li small { display: block; color: var(--c-muted); font-size: 0.8rem; margin-top: 2px; }
-  .zw-fortune { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .zw-fortune-col h4 { font-size: 1rem; font-weight: 700; color: var(--c-ink); margin: 0 0 6px; }
-  .zw-fortune-col p { font-size: 0.88rem; color: #555; line-height: 1.7; }
-  .zw-mlist { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.88rem; }
-  .zw-mlist small { color: var(--c-muted); margin-left: 4px; }
-  .zw-gender { display: flex; gap: 18px; }
-  #ziwei-time-row .tool-check { display: none; }
-  @media (max-width: 768px) { body.zw-board-inview .back-to-top { opacity: 0 !important; visibility: hidden !important; pointer-events: none; } }
-  @media (max-width: 768px) {
-    .zw-summary, .zw-fortune, .zw-sihua { grid-template-columns: 1fr; }
-    .zw-panel { padding: 18px 12px; }
-    .zw-board-panel { padding: 10px 4px; }
+  /* 首屏、表單、讀盤段、問答在 assets/css/observatory.css；這裡只有紫微自己的配色、位置和結果版型 */
+  .obs.obs-ziwei { --night: #07053a; }
+  .obs-ziwei .hs__sky { left: 46%; top: 42.6%; width: 48%; }
+  .obs-ziwei .hs__st .hs__sky canvas { transform: perspective(1500px) rotateY(13deg) rotateX(3deg); }
+  .obs-ziwei .hs__girl { left: 62.695%; top: 14.648%; width: 25%; height: 85.352%; }
+  .obs-ziwei .hs__cap { left: 46%; }
+  .obs-ziwei .hs__key span:first-child::before { width: 13px; height: 13px; border: 2px solid #ffc94d; border-radius: 3px; background: none; box-shadow: none; }
+  .obs-ziwei .hs__key span:last-child::before { width: 20px; height: 2px; border-radius: 0; background: #ffc94d; box-shadow: 0 0 8px 1px rgba(255, 201, 77, .6); vertical-align: .28em; }
+  .obs-ziwei .hm__c { width: min(100%, 100svh - var(--header-h, 76px) - 128px); }
+  .obs-ziwei .or__n p { margin: 0 0 6px; }
+  .or__sum .zw-card { padding-inline: 20px; }
+  .zw-card-label { font-size: .92rem; color: #5a5344; }
+  .zw-card b { display: block; margin: 2px 0 4px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.45rem, 1rem + 1.3vw, 2.1rem); line-height: 1.35; color: var(--c-ink); }
+  .zw-card:first-child b { color: #8a5d00; }
+  .zw-card p { margin: 0; font-size: .94rem; line-height: 1.6; color: var(--sub); }
+  .zw-main { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr); gap: 30px clamp(32px, 4vw, 60px); align-items: start; }
+  .zw-board-wrap svg { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .zw-board-wrap .zw-cell:hover rect:first-child { filter: brightness(.97); }
+  .zw-board-legend { margin: 14px 0 0; font-size: .94rem; line-height: 1.75; color: var(--sub); }
+  .zw-detail-head { padding-bottom: 14px; border-bottom: 1px solid #cbc3b3; }
+  .zw-detail-head h3 { margin: 0 0 4px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.4rem); line-height: 1.3; color: var(--c-ink); }
+  .zw-detail-head h3 small { margin-left: 12px; font-family: var(--font-sans); font-size: .95rem; font-weight: 400; color: #5a5344; }
+  .zw-detail-head p { margin: 0; font-size: 1.05rem; line-height: 1.8; color: var(--c-body); }
+  .zw-star { padding: 16px 0; border-bottom: 1px solid #d6cfc1; }
+  .zw-star-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 4px; }
+  .zw-star-head b { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; line-height: 1.35; color: var(--c-ink); }
+  .zw-bright { font-size: .92rem; color: #5a5344; }
+  .zw-key { order: 3; font-size: .98rem; font-weight: 700; color: #8a5d00; }
+  .zw-mut { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 5px; box-shadow: inset 0 0 0 2em rgba(0, 0, 0, .1); color: #fff; font-size: .86rem; font-weight: 700; line-height: 1.6; }
+  .zw-star p, .zw-empty, .zw-minor, .zw-sf { margin: 0; font-size: 1rem; line-height: 1.85; color: var(--c-body); }
+  .zw-star .zw-mut-text { margin-top: 4px; color: #7a5200; }
+  .zw-empty, .zw-minor, .zw-sf { padding-top: 14px; }
+  .zw-hint { margin: 10px 0 0; font-size: .92rem; color: var(--sub); }
+  .zw-sihua { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 5vw, 72px); margin: 0; padding: 0; }
+  .zw-sihua li { padding: 16px 0; border-top: 1px solid #d6cfc1; font-size: 1.08rem; line-height: 1.75; color: var(--c-body); }
+  .zw-sihua li b { margin: 0 4px; color: var(--c-ink); }
+  .zw-sihua li small { display: block; font-size: .98rem; color: var(--sub); }
+  .zw-fortune { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(32px, 5vw, 72px); }
+  .zw-fortune-col h4 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 600; font-size: 1.32rem; color: #8a5d00; }
+  .zw-mlist { list-style: none; display: grid; gap: 8px; margin: 0; padding: 0; font-size: 1rem; color: var(--c-body); }
+  .zw-mlist small { margin-left: 6px; font-size: .95rem; color: var(--sub); }
+  @media (max-width: 991px) { .zw-main { grid-template-columns: 1fr; } }
+  @media (max-width: 767px) {
+    .obs-ziwei .hs__mini { width: min(148px, 38vw); } .obs-ziwei .hs .hs__lead { max-width: 13.2em; }
+    .obs-ziwei .or__sum, .zw-fortune, .zw-sihua { grid-template-columns: 1fr; }
+    .obs-ziwei .or__sum > * + * { box-shadow: 0 -1px #cbc3b3 !important; }
+    .zw-board-wrap { margin-inline: -14px; }
+    body.zw-board-inview .back-to-top { opacity: 0 !important; visibility: hidden !important; pointer-events: none; }
   }
+  @media (max-width: 374px) { .obs-ziwei .hs__mini { width: 122px; } }
 ---
 
-<main id="main">
+<main id="main" class="obs obs-ziwei" data-page="ziwei">
 
-  <section class="astro-hero" data-aos="fade-up">
-    <div class="tool-art tool-hero-art" aria-hidden="true"><img src="{{ '/assets/img/explore/ziwei-768.jpg' | relative_url }}" alt="" width="768" height="512" decoding="async"></div>
-    <div class="container">
-      <span class="astro-beta"><i class="bi bi-patch-check"></i> 已和獨立排盤逐張比對・採用通行排法</span>
-      <h1>紫微斗數</h1>
-      <p class="lead">十二宮看人生的十二個面向，十四主星看你的性格底色，四化看資源與課題流向哪裡。點任一宮位看三方四正，再把整張命盤帶去問 AI。</p>
-      {% include tool-privacy.html style='pill' %}
+  <!-- ======= 首屏：左邊填生日，右邊的十二宮盤跟著重排 ======= -->
+  <section class="hs" id="ziwei-form">
+    <div class="hs__st">
+      <div class="hs__pic">
+        <img class="hs__bg" src="{{ '/assets/img/explore/ziwei-night.webp' | relative_url }}" width="1536" height="1024" alt="" fetchpriority="high">
+        <div class="hs__sky" data-obs aria-hidden="true"></div>
+        <img class="hs__girl" src="{{ '/assets/img/explore/ziwei-front.webp' | relative_url }}" width="384" height="874" alt="深夜的觀星台，史旺姬指著浮在空中的紫微命盤">
+      </div>
+      <div class="hs__cap">
+        <p class="hs__say" data-obs-say></p>
+        <p class="hs__key"><span>金框是命宮</span><span>金線連到對宮和三合宮</span></p>
+      </div>
+      <p class="hs__after">
+        <a href="{{ '/explore/' | relative_url }}">← 自我探索實驗室</a>
+        <a href="{{ '/explore/compare/' | relative_url }}">四套工具一起看 →</a>
+      </p>
     </div>
-  </section>
-
-  <section class="astro-section">
-    <div class="container">
-      <p class="zw-prefill-note" id="ziwei-prefill-note" role="status" style="display:none; text-align:center; margin:0 auto 14px; font-weight:700;"></p>
-      {% capture ziwei_form_extra %}
-        <div class="tool-field">
-          <label>性別</label>
-          <div class="zw-gender" role="radiogroup" aria-label="性別">
-            <label class="tool-check"><input type="radio" name="ziwei-gender" value="male"> 男</label>
-            <label class="tool-check"><input type="radio" name="ziwei-gender" value="female"> 女</label>
-          </div>
-        </div>
-        <div class="tool-field">
-          <label class="tool-check"><input type="checkbox" id="ziwei-true-solar"> 依出生城市換算真太陽時（選填，說明見下方常見問題）</label>
-        </div>
+    <div class="hs__in">
+      <div class="hs__t">
+        <p class="hs__links">
+        <a href="{{ '/explore/' | relative_url }}">← 自我探索實驗室</a>
+        <a href="{{ '/explore/compare/' | relative_url }}">四套工具一起看 →</a>
+        </p>
+        <h1>紫微斗數</h1>
+        <p class="hs__lead">十二宮看人生的十二個面向，十四主星看你的性格底色，四化看資源與課題流向哪裡。<span class="hs__more">點任一宮位看三方四正，再把整張命盤帶去問 AI。</span></p>
+        <p class="hs__ok"><i class="bi bi-patch-check" aria-hidden="true"></i>已和獨立排盤逐張比對・採用通行排法</p>
+        <div class="hs__mini" data-obs="lite" aria-hidden="true"></div>
+      </div>
+      {% capture ziwei_extra %}
+        <label class="of__ck"><input type="checkbox" id="ziwei-true-solar"> 依出生城市換算真太陽時（選填，說明見下方常見問題）</label>
       {% endcapture %}
-      {% include birth-form.html prefix='ziwei'
-         time_unknown_label='不確定出生時間'
+      {% include observatory-form.html prefix='ziwei'
+         title='輸入你的出生資料'
+         gender_label='性別（排大限用）'
+         extra=ziwei_extra extra_title='進階選項：真太陽時與稱呼'
          name_placeholder='會顯示在你的命盤上'
          submit_label='排出我的紫微命盤'
-         extra=ziwei_form_extra %}
+         note='不用登入；改生日，旁邊的命盤會馬上跟著重排。' %}
+    </div>
+  </section>
 
-      <div class="zw-result" id="ziwei-result" style="display:none;">
-        <div class="zw-beta-note"><b>排盤準確度：</b>我們照《紫微斗數全書》的通行安星口訣另外寫了一套排盤程式，農曆改用另一套萬年曆（壽星天文曆），再加上第三套開源排盤程式交叉核對，隨機抽 3000 張 1901–2099 年的命盤逐張比對：命宮、身宮、五行局、十二宮宮名與宮干、十四主星、生年四化與大限歲數，除了已知的流派差異（以及 2057 年一個各家萬年曆本來就差一天的初一）全部一致。晚子時跨月與戊、庚、壬年四化屬流派差異，星曜亮度、輔星煞星與流年不在比對範圍，詳見下方規則說明。說明文字是傾向描述，不斷吉凶。</div>
-        <div class="zw-notes" id="ziwei-notes" style="display:none;"></div>
-        <div class="zw-summary" id="ziwei-summary"></div>
-
-        <div class="zw-panel zw-board-panel">
-          <h3>十二宮命盤</h3>
+  <!-- ======= 排盤結果 ======= -->
+  <section class="or" id="ziwei-result" style="display:none;">
+    <div class="hx-in">
+      <h2 class="or__h">你的紫微命盤</h2>
+      <div class="or__sum" id="ziwei-summary"></div>
+      <div class="or__n" id="ziwei-notes" style="display:none;" role="note"></div>
+      <div class="zw-main">
+        <div>
           <div class="zw-board-wrap" id="ziwei-board"></div>
-          <p class="zw-board-legend">點任一宮位，可以看完整星曜與白話說明。金框是命宮，藍框是你點選的宮位，金色虛框是它的對宮與三合（三方四正）。手機版的小金點代表目前走到的大限。</p>
-          <div class="zw-board-actions"><button type="button" class="ai-brief-btn" id="ziwei-share"><i class="bi bi-image"></i> 存成分享圖</button></div>
+          <p class="zw-board-legend">點任一宮位，看主星、輔星和三方四正的白話說明。金框是命宮；點其他宮位會出現藍框，金色虛框是它的對宮與三合（三方四正）。手機版的小金點代表目前走到的大限。盤中央的干支照農曆的年、月排，八字照節氣換月，所以兩邊的月柱可能差一個。</p>
+          <div class="or__b"><button type="button" id="ziwei-share"><i class="bi bi-image" aria-hidden="true"></i> 存成分享圖</button><a href="#ziwei-form">重新輸入</a></div>
         </div>
+        <div id="ziwei-detail" aria-live="polite"></div>
+      </div>
 
-        <div class="zw-panel" id="ziwei-detail" aria-live="polite"></div>
-
-        <div class="zw-panel">
-          <h3>生年四化：資源與課題流向哪裡</h3>
-          <ul class="zw-sihua" id="ziwei-sihua"></ul>
-        </div>
-
-        <div class="zw-panel" id="ziwei-fortune-panel">
-          <h3>目前運勢</h3>
-          <div class="zw-fortune" id="ziwei-fortune"></div>
-        </div>
-
-        <div class="zw-panel" id="ziwei-brief"></div>
+      <div class="or__p">
+        <h3>生年四化：資源與課題流向哪裡</h3>
+        <ul class="zw-sihua" id="ziwei-sihua"></ul>
+      </div>
+      <div class="or__p" id="ziwei-fortune-panel">
+        <h3>目前運勢</h3>
+        <div class="zw-fortune" id="ziwei-fortune"></div>
+      </div>
+      <div class="or__p or__brief" id="ziwei-brief"></div>
+      <div class="or__p or__p--thin">
+        <p><b>排盤準確度：</b>我們照《紫微斗數全書》的通行安星口訣另外寫了一套排盤程式，農曆改用另一套萬年曆（壽星天文曆），再加上第三套開源排盤程式交叉核對，隨機抽 3000 張 1901–2099 年的命盤逐張比對：命宮、身宮、五行局、十二宮宮名與宮干、十四主星、生年四化與大限歲數，除了已知的流派差異（以及 2057 年一個各家萬年曆本來就差一天的初一）全部一致。晚子時跨月與戊、庚、壬年四化屬流派差異，星曜亮度、輔星煞星與流年不在比對範圍，詳見下方規則說明。說明文字是傾向描述，不斷吉凶。</p>
       </div>
     </div>
   </section>
 
-  <section class="astro-section" style="background:#fffaf0;">
-    <div class="container">
-      <div class="tool-art tool-art-band" aria-hidden="true"><img src="{{ '/assets/img/explore/ziwei-768.jpg' | relative_url }}" alt="" width="768" height="512" loading="lazy" decoding="async"></div>
-      <h2 style="font-size:1.4rem; font-weight:700; color:#111; text-align:center; margin-bottom:24px;">常見問題</h2>
-      {% include faq-accordion.html faq=page.faq id='ziweiFaq' %}
-      {% include faq-jsonld.html faq=page.faq %}
+  <!-- ======= 讀盤 ======= -->
+  <section class="hm" data-read>
+    <div class="hx-in">
+      <div class="hx-top">
+        <h2 class="hx-h">紫微斗數在看什麼？</h2>
+        <p class="hx-p">紫微斗數先把你的生日換成農曆，再依年、月、日和時辰，把星曜一顆一顆放進十二個格子。每一格代表人生的一個面向。看哪些星落在哪一格、它們怎麼互相照應，就是在讀這張盤。</p>
+      </div>
+      <div class="hm__g">
+      <figure class="hm__fig">
+        <div class="hm__c" data-map></div>
+        <figcaption data-map-say></figcaption>
+      </figure>
+      <div>
+        <div class="hm__s" data-lit="all">
+          <h2 class="hx-h">拿到命盤，<span>照這個順序看</span></h2>
+          <p class="hx-p">一張盤有十二格，不用每一格都看完。先找到命宮，看裡面是什麼星，再看和它相連的三格。</p>
+        </div>
+        <div class="hm__b" data-lit="palaces">
+          <h3><span class="hm__k">STEP 1</span> 先認格子</h3>
+          <dl>
+            <div><dt><button type="button" data-lit="palaces" aria-pressed="false">十二宮</button></dt><dd>一格就是一宮，各管一個面向：命宮、兄弟、夫妻、子女、財帛、疾厄、遷移、僕役、官祿、田宅、福德、父母。官祿看的是工作，不是只有當官；僕役看的是朋友、同事和下屬。<span class="hm__a" data-ans="palaces" hidden></span></dd></div>
+            <div><dt><button type="button" data-lit="soul" aria-pressed="false">命宮</button></dt><dd>看你是什麼樣的人，讀盤都從這一格開始。它的位置由農曆月份和時辰決定，同一天裡，時辰差一個，命宮就換一格，所以出生時間要盡量準。<span class="hm__a" data-ans="soul" hidden></span></dd></div>
+            <div><dt><button type="button" data-lit="body" aria-pressed="false">身宮</button></dt><dd>傳統上用它看中年以後的重心。它不會自己佔一格，一定和命宮、夫妻、財帛、遷移、官祿、福德其中一宮重疊。<span class="hm__a" data-ans="body" hidden></span></dd></div>
+          </dl>
+        </div>
+        <div class="hm__b" data-lit="stars">
+          <h3><span class="hm__k">STEP 2</span> 看命宮裡是什麼星</h3>
+          <dl>
+            <div><dt><button type="button" data-lit="stars" aria-pressed="false">主星</button></dt><dd>最重要的十四顆星，分成紫微和天府兩組。先用農曆日子和五行局找到紫微的位置，其他十三顆就跟著定下來。<span class="hm__a" data-ans="stars" hidden></span></dd></div>
+            <div><dt><button type="button" data-lit="bright" aria-pressed="false">亮度</button></dt><dd>同一顆星放在不同位置，發揮的程度不一樣。本站分成七級，由強到弱是廟、旺、得、利、平、不得、陷。<span class="hm__a" data-ans="bright" hidden></span></dd></div>
+            <div><dt><button type="button" data-lit="empty" aria-pressed="false">空宮</button></dt><dd>沒有主星的格子，不是少了什麼。傳統上會借對面那一宮的主星來看，也常解讀成可塑性高。<span class="hm__a" data-ans="empty" hidden></span></dd></div>
+          </dl>
+        </div>
+        <div class="hm__b" data-lit="sanfang">
+          <h3><span class="hm__k">STEP 3</span> 四個宮一起看</h3>
+          <dl>
+            <div><dt><button type="button" data-lit="sanfang" aria-pressed="false">三方四正</button></dt><dd>看一宮，要把四宮放在一起讀：這一宮、正對面的對宮，加上兩個三合宮。只看一格容易看偏。<span class="hm__a" data-ans="sanfang" hidden></span></dd></div>
+          </dl>
+        </div>
+        <div class="hm__b" data-lit="sihua">
+          <h3><span class="hm__k">STEP 4</span> 看資源和課題流向哪裡</h3>
+          <dl>
+            <div><dt><button type="button" data-lit="sihua" aria-pressed="false">生年四化</button></dt><dd>出生年的天干會讓四顆星各多一個標記：祿是資源和緣分，權是主導，科是名聲和貴人，忌是最放不下的課題。看它們落在哪一宮。<span class="hm__a" data-ans="sihua" hidden></span></dd></div>
+          </dl>
+        </div>
+        <div class="hm__b" data-lit="luck">
+          <h3><span class="hm__k">STEP 5</span> 看時間走到哪一格</h3>
+          <dl>
+            <div><dt><button type="button" data-lit="bureau" aria-pressed="false">五行局</button></dt><dd>水二局、木三局、金四局、土五局、火六局，一共五種。數字就是第一個大限開始的虛歲（出生就算 1 歲，每過一個農曆年加 1 歲）。<span class="hm__a" data-ans="bureau" hidden></span></dd></div>
+            <div><dt><button type="button" data-lit="luck" aria-pressed="false">大限</button></dt><dd>十年走一格，從命宮開始。順著走還是倒著走，看出生年的陰陽和性別，所以表單要你選性別。<span class="hm__a" data-ans="luck" hidden></span></dd></div>
+            <div><dt><button type="button" data-lit="year" aria-pressed="false">流年</button></dt><dd>每年換一格，看這一年的重點落在哪個面向。<span class="hm__a" data-ans="year" hidden></span></dd></div>
+          </dl>
+        </div>
+      </div>
+      </div>
     </div>
   </section>
 
-  <section class="astro-section" style="padding-top:6px;">
-    <div class="container">
-      <div style="max-width:820px; margin:0 auto 18px;">
-        {% include tool-method-note.html id='ziweiMethod' title='排盤規則說明' rules='排盤演算法：開源 iztro 2.5.8（MIT 授權），全書通行排法｜時辰：23:00–00:59 為子時（23 點後算晚子時，安紫微用隔天的農曆日、月份沿用當天）｜閏月：16 日以後算下個月｜分年：以農曆春節為界｜四化：戊年貪陰右機、庚年陽武陰同、壬年梁紫左武（各派寫法不同，本頁採此通行版）｜生年四化依出生年天干；大限四化依大限宮干；流年四化依當年天干｜真太陽時：選填，依出生城市經度與均時差換算｜說明文字：本站自行撰寫的白話，不引用任何老師的講課原文' note='驗證方式：另寫一套安星程式（農曆用壽星天文曆）並以開源 fortel-ziweidoushu 交叉核對，隨機 3000 張命盤逐張比對，命宮、身宮、五行局、宮名宮干、十四主星、生年四化、大限全部一致（除上述流派差異，以及 2057 年九月初一各家萬年曆差一天）。紫微斗數是理解自己的一種框架，不是命定。' %}
+  <!-- ======= 常見問題、規則、免責 ======= -->
+  <section class="hq">
+    <div class="hx-in">
+      <div class="hq__g">
+        <h2 class="hx-h">常見問題</h2>
+        <div>
+          {% include faq-accordion.html faq=page.faq id='ziweiFaq' %}
+          {% include faq-jsonld.html faq=page.faq %}
+          {% include tool-method-note.html id='ziweiMethod' title='排盤規則說明' rules='排盤演算法：開源 iztro 2.5.8（MIT 授權），全書通行排法｜時辰：23:00–00:59 為子時（23 點後算晚子時，安紫微用隔天的農曆日、月份沿用當天）｜閏月：16 日以後算下個月｜分年：以農曆春節為界｜四化：戊年貪陰右機、庚年陽武陰同、壬年梁紫左武（各派寫法不同，本頁採此通行版）｜生年四化依出生年天干；大限四化依大限宮干；流年四化依當年天干｜真太陽時：選填，依出生城市經度與均時差換算｜說明文字：本站自行撰寫的白話，不引用任何老師的講課原文' note='驗證方式：另寫一套安星程式（農曆用壽星天文曆）並以開源 fortel-ziweidoushu 交叉核對，隨機 3000 張命盤逐張比對，命宮、身宮、五行局、宮名宮干、十四主星、生年四化、大限全部一致（除上述流派差異，以及 2057 年九月初一各家萬年曆差一天）。紫微斗數是理解自己的一種框架，不是命定。' %}
+        </div>
       </div>
       {% include tool-disclaimer.html %}
-      <p style="text-align:center; margin-top:20px;"><a class="explore-backlink" href="{{ '/explore/' | relative_url }}">← 回到自我探索實驗室</a></p>
+      <p class="hq__back"><a href="{{ '/explore/' | relative_url }}">← 回到自我探索實驗室</a></p>
     </div>
   </section>
 

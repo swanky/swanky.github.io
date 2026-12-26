@@ -4,7 +4,7 @@
 // 2026-11-21 起轉正：命宮／身宮／五行局／宮名宮干／十四主星／生年四化／大限已與獨立參考實作逐筆比對
 // （tests/ziwei/golden.test.mjs、tools/golden/ziwei_golden.py）；亮度、輔星煞星、流年不在比對範圍。
 import {
-  computeZiwei, timeIndexOf, minutesToTimeBoundary, trueSolarWallClock, sanFangSiZheng, soulPalace, TIME_NAMES,
+  computeZiwei, timeIndexOf, minutesToTimeBoundary, trueSolarWallClock, sanFangSiZheng, soulPalace, TIME_NAMES, ZiweiError,
 } from './ziwei-engine.js';
 import { buildZiweiSvg, buildZiweiShareSvg, MUTAGEN_COLOR } from './ziwei-svg.js';
 import { MAJOR_TEXT, PALACE_TEXT, MUTAGEN_TEXT, BRIGHTNESS_TEXT, EMPTY_PALACE_TEXT } from './ziwei-texts.js';
@@ -14,14 +14,15 @@ import { downloadPngFromSvg } from '../core/core-export.js';
 import { zonedToUtc, isDstWallTime } from '../core/core-timezone.js';
 import { CITIES } from '../core/core-cities.js';
 import { fillBirthSelects } from '../core/core-form.js';
-import { takeBirth, handoffNote } from '../core/core-birth-handoff.js';
+import { prefillBirth } from '../core/core-prefill.js';
 import { $, setHTML, setText, show, on, gtag, esc } from '../core/core-dom.js';
 
 let state = { chart: null, inp: null, selected: null, trueSolar: null };
 let brief = null;
 const compactMQ = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(max-width: 600px)') : null;
 
-function collect() {
+// 目前表單填的內容；首屏的十二宮盤（observatory/ziwei-page.js）讀同一份
+export function collect() {
   const city = CITIES[+$('ziwei-city').value];
   const g = document.querySelector('input[name="ziwei-gender"]:checked');
   return {
@@ -35,29 +36,30 @@ function collect() {
 
 function fail(msg) { setText('ziwei-error', msg); show('ziwei-error', true); }
 
-function doCompute() {
-  show('ziwei-error', false);
-  const inp = collect();
-  if (!inp.gender) return fail('請選擇性別：紫微斗數的大限方向依性別而不同。');
+// 表單內容 → 命盤；勾了真太陽時就先換算
+export function chartOf(inp) {
   let { y, mo, d, h, mi } = inp;
   let trueSolar = null;
   if (inp.useTrueSolar) {
-    if (!inp.city || inp.city.lon == null) return fail('換算真太陽時需要出生城市的經度，請選擇城市。');
+    if (!inp.city || inp.city.lon == null) throw new ZiweiError('CITY', '換算真太陽時需要出生城市的經度，請選擇城市。');
     try {
       const z = zonedToUtc(y, mo, d, h, mi, inp.city.tz);
       trueSolar = trueSolarWallClock(z.utcMs, inp.city.lon, z.offsetMin);
       ({ year: y, month: mo, day: d, hour: h, minute: mi } = trueSolar);
     } catch {
-      return fail('時區換算失敗，請確認出生日期與城市，或取消真太陽時換算。');
+      throw new ZiweiError('TZ', '時區換算失敗，請確認出生日期與城市，或取消真太陽時換算。');
     }
   }
-  let chart;
-  try {
-    chart = computeZiwei({ year: y, month: mo, day: d, hour: h, minute: mi, gender: inp.gender, refDate: refDateStr() });
-  } catch (e) {
-    return fail(e && e.messageZh ? e.messageZh : (e && e.message) || '排盤失敗，請稍後再試。');
-  }
-  state = { chart, inp, selected: soulPalace(chart).index, trueSolar, used: { h, mi } };
+  return { chart: computeZiwei({ year: y, month: mo, day: d, hour: h, minute: mi, gender: inp.gender, refDate: refDateStr() }), trueSolar, used: { h, mi } };
+}
+
+function doCompute() {
+  show('ziwei-error', false);
+  const inp = collect();
+  if (!inp.gender) return fail('請選擇性別：紫微斗數的大限方向依性別而不同。');
+  let made;
+  try { made = chartOf(inp); } catch (e) { return fail((e && e.message) || '排盤失敗，請稍後再試。'); }
+  state = { ...made, inp, selected: soulPalace(made.chart).index };
   render();
   gtag('event', 'ziwei_compute', { true_solar: inp.useTrueSolar });
   const res = $('ziwei-result');
@@ -96,7 +98,7 @@ function renderDetail() {
       <p>${esc(PALACE_TEXT[p.name] || '')}</p>
     </div>
     ${majors}${minors}
-    <p class="zw-sf">三方四正（盤上金色連線）：對宮 <b>${esc(opp.name)}</b>、三合 <b>${esc(P[sf.trineA].name)}</b>、<b>${esc(P[sf.trineB].name)}</b>。看一個宮位時，傳統上會把這四宮一起看。</p>
+    <p class="zw-sf">三方四正（盤上的金色虛框）：對宮 <b>${esc(opp.name)}</b>、三合 <b>${esc(P[sf.trineA].name)}</b>、<b>${esc(P[sf.trineB].name)}</b>。看一個宮位時，傳統上會把這四宮一起看。</p>
     <p class="zw-hint">點盤上任一宮位，可以切換到那一宮的說明。</p>`);
 }
 
@@ -130,7 +132,7 @@ function renderFortune() {
   if (!h) { show('ziwei-fortune-panel', false); return; }
   const ml = (arr) => arr.map((m) => `<li><span class="zw-mut" style="background:${MUTAGEN_COLOR[m.mutagen]}">化${esc(m.mutagen)}</span>${esc(m.star)}${m.palace ? `<small>→ 本命${esc(m.palace)}</small>` : ''}</li>`).join('');
   setHTML('ziwei-fortune', `
-    <div class="zw-fortune-col"><h4>目前大限・${h.decadal.range ? h.decadal.range.join('–') : ''} 歲</h4><p>走在本命<b>${esc(h.decadal.palace)}</b>（${esc(h.decadal.stemBranch)}）：${esc(PALACE_TEXT[h.decadal.palace] || '')}</p><ul class="zw-mlist">${ml(h.decadal.mutagen)}</ul></div>
+    <div class="zw-fortune-col"><h4>${h.decadal.childhood ? `童限・虛歲 ${h.decadal.firstAge} 歲起走第一個大限` : `目前大限・${h.decadal.range ? h.decadal.range.join('–') : ''} 歲`}</h4><p>${h.decadal.childhood ? '在那之前逐年換宮位看，今年看' : '走在'}本命<b>${esc(h.decadal.palace)}</b>（${esc(h.decadal.stemBranch)}）：${esc(PALACE_TEXT[h.decadal.palace] || '')}</p><ul class="zw-mlist">${ml(h.decadal.mutagen)}</ul></div>
     <div class="zw-fortune-col"><h4>${esc(h.yearly.stemBranch)} 流年</h4><p>流年命宮落在本命<b>${esc(h.yearly.palace)}</b>：${esc(PALACE_TEXT[h.yearly.palace] || '')}</p><ul class="zw-mlist">${ml(h.yearly.mutagen)}</ul></div>`);
   show('ziwei-fortune-panel', true);
 }
@@ -180,26 +182,12 @@ function watchBoardForFloatingButton() {
   }, { threshold: 0, rootMargin: '-15% 0px -15% 0px' }).observe(board); // 盤面任何一部分進入畫面中段就算在看
 }
 
-// 從人類圖帶入：只預填、不自動排盤（性別必填，且要讓使用者看過帶入的值）
-function applyHandoff() {
-  const b = takeBirth();
-  if (!b) return;
-  $('ziwei-y').value = b.year; $('ziwei-mo').value = b.month; $('ziwei-d').value = b.day;
-  const hasTime = b.hour != null;
-  if (hasTime) { $('ziwei-h').value = b.hour; $('ziwei-mi').value = b.minute; }
-  const ci = CITIES.findIndex((c) => c.zh === b.place);
-  if (ci >= 0) $('ziwei-city').value = ci;
-  if (b.name && $('ziwei-name')) $('ziwei-name').value = b.name;
-  setText('ziwei-prefill-note', handoffNote({ hasTime, hasCity: ci >= 0 }));
-  show('ziwei-prefill-note', true);
-  gtag('event', 'ziwei_prefilled', { source: 'human_design' });
-}
-
 function init() {
   watchBoardForFloatingButton();
   fillBirthSelects('ziwei', { requireLatLon: false });
   if ($('ziwei-y')) $('ziwei-y').value = 1990;
-  applyHandoff();
+  const carried = prefillBirth('ziwei'); // 從人類圖或自我探索首頁帶來的生日
+  if (carried) gtag('event', 'ziwei_prefilled', { source: carried.from || 'human_design' });
   on('ziwei-compute', 'click', doCompute);
   on('ziwei-board', 'click', onBoardClick);
   on('ziwei-share', 'click', saveShare);

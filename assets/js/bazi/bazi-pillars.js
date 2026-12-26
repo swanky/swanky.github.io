@@ -166,8 +166,8 @@ function computeLuck({ utcMs, yearGan, gender, monthGz, luckSteps }) {
   if (boundMs != null) {
     deltaDays = Math.abs(boundMs - utcMs) / DAY_MS;
     startYears = deltaDays / 3;
-    const yrs = Math.floor(startYears);
-    startAge = { years: yrs, months: Math.round((startYears - yrs) * 12), decimal: startYears };
+    const m = Math.round(startYears * 12); // 先換成整數個月再拆，才不會出現「8 歲 12 個月」
+    startAge = { years: Math.floor(m / 12), months: m % 12, decimal: startYears };
   }
   const steps = [];
   const base = startAge ? startAge.years : 0;

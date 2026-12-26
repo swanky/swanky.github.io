@@ -1,0 +1,50 @@
+{% comment %}
+observatory-form.html — 觀星台家族（八字、紫微、自我探索首頁）的出生資料卡，樣式在 observatory.css 的 .of。
+欄位 id 和 birth-form.html 相同（`${prefix}-y` 等），所以各工具的 JS 不用改就能讀。
+參數：
+  prefix        id 前綴
+  title、hint   卡片標題與說明
+  date_label    日期欄標籤
+  unknown_label 「不確定時辰」勾選文案（留空就不放）
+  gender_label  性別欄標籤（留空就不放）；gender 預設選哪一個（male／female／空＝不預選）
+  extra         「進階選項」裡的欄位（capture 傳入）；extra_title 標題
+  name_placeholder 稱呼欄提示（留空就不放稱呼）
+  submit_label、note  按鈕文字、按鈕下方說明
+{% endcomment %}
+<div class="of" data-form>
+  <h2>{{ include.title }}</h2>
+  {% if include.hint %}<p class="of__hint">{{ include.hint }}</p>{% endif %}
+  <p class="of__carry" id="{{ include.prefix }}-prefill-note" style="display:none;" role="status"></p>
+  <div class="of__row">
+    <div class="of__f of__f--date">
+      <p class="of__lb">{{ include.date_label | default: '出生日期（國曆）' }}</p>
+      <div class="of__s"><span><select id="{{ include.prefix }}-y" aria-label="出生年"></select>年</span><span><select id="{{ include.prefix }}-mo" aria-label="出生月"></select>月</span><span><select id="{{ include.prefix }}-d" aria-label="出生日"></select>日</span></div>
+    </div>
+    <div class="of__f" id="{{ include.prefix }}-time-row">
+      <p class="of__lb">出生時間（24 小時制）</p>
+      <div class="of__s"><span><select id="{{ include.prefix }}-h" aria-label="出生時"></select>時</span><span><select id="{{ include.prefix }}-mi" aria-label="出生分"></select>分</span></div>
+    </div>
+  </div>
+  {% if include.unknown_label %}<label class="of__ck"><input type="checkbox" id="{{ include.prefix }}-time-unknown"> {{ include.unknown_label }}</label>{% endif %}
+  <div class="of__row">
+    <div class="of__f">
+      <label class="of__lb" for="{{ include.prefix }}-city">出生城市</label>
+      <select id="{{ include.prefix }}-city"></select>
+    </div>
+    {% if include.gender_label %}<fieldset class="of__f of__g">
+      <legend class="of__lb">{{ include.gender_label }}</legend>
+      <label><input type="radio" name="{{ include.prefix }}-gender" value="male"{% if include.gender == 'male' %} checked{% endif %}><span>男</span></label><label><input type="radio" name="{{ include.prefix }}-gender" value="female"{% if include.gender == 'female' %} checked{% endif %}><span>女</span></label>
+    </fieldset>{% endif %}
+  </div>
+  {% if include.extra or include.name_placeholder %}<details class="of__ex">
+    <summary>{{ include.extra_title | default: '更多選項' }}</summary>
+    {{ include.extra }}
+    {% if include.name_placeholder %}<div class="of__f">
+      <label class="of__lb" for="{{ include.prefix }}-name">稱呼（選填）</label>
+      <input type="text" id="{{ include.prefix }}-name" placeholder="{{ include.name_placeholder }}" autocomplete="off" maxlength="40">
+    </div>{% endif %}
+  </details>{% endif %}
+  <button type="button" class="of__go" id="{{ include.prefix }}-compute">{{ include.submit_label }}</button>
+  <p class="of__note"><b><i class="bi bi-shield-lock-fill" aria-hidden="true"></i>在你的裝置上完成計算，資料不上傳</b>{{ include.note }}</p>
+  <div class="of__err" id="{{ include.prefix }}-error" role="alert" style="display:none;"></div>
+</div>

@@ -102,7 +102,7 @@ export function computeZiwei(input) {
     engine: 'iztro',
     input: { year, month, day, hour, minute, gender, timeIndex },
     solarDate: `${year}-${pad(month)}-${pad(day)}`,
-    lunarDate: a.lunarDate,
+    lunarDate: a.lunarDate.replace('腊', '臘'), // iztro 的繁體語系這裡仍是簡體字
     chineseDate: a.chineseDate,
     timeName: a.time,
     timeRange: a.timeRange,
@@ -152,13 +152,16 @@ function horoscopeOf(a, chart, refDate, timeIndex) {
   const h = a.horoscope(refDate, timeIndex);
   const dIdx = h.decadal.index;
   const yIdx = h.yearly.index;
+  const age = h.age ? h.age.nominalAge : null; const range = chart.palaces[dIdx] ? chart.palaces[dIdx].decadal : null;
+  // 還沒到第一個大限時，iztro 給的是「童限」那一宮；它的歲數範圍不是現在的歲數，不能當成目前大限
+  const childhood = age != null && !!range && age < range[0]; const firstAge = Math.min(...chart.palaces.map((p) => (p.decadal ? p.decadal[0] : Infinity)));
   return {
     refDate,
-    nominalAge: h.age ? h.age.nominalAge : null,
+    nominalAge: age,
     decadal: {
       palaceIndex: dIdx,
       palace: chart.palaces[dIdx] ? chart.palaces[dIdx].name : '',
-      range: chart.palaces[dIdx] ? chart.palaces[dIdx].decadal : null,
+      range: childhood ? null : range, childhood, firstAge,
       stemBranch: h.decadal.heavenlyStem + h.decadal.earthlyBranch,
       mutagen: mutagenList(chart, h.decadal.mutagen),
       spousePalaceIndex: h.decadal.palaceNames.indexOf('夫妻'),

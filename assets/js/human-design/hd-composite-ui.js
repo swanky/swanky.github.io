@@ -44,7 +44,7 @@ function applyCarryOver() {
     if (data.unknownTime) formA.setUnknownTime(true);
     if (data.name) { const el = $('hd-a-name'); if (el) el.value = data.name; }
     const note = $('hdc-carryover');
-    if (note) { note.textContent = '已帶入你剛才在單人排盤輸入的資料，可直接修改。'; note.style.display = 'block'; }
+    if (note) { note.textContent = '已帶入你剛才填的資料，可直接修改。'; note.style.display = 'block'; }
   } catch (_) { /* 帶入失敗不擋流程 */ }
 }
 

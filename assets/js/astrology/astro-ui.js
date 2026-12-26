@@ -10,6 +10,7 @@ import { mountAiBrief } from '../core/core-ai-brief.js';
 import { downloadPngFromSvg } from '../core/core-export.js';
 import { CITIES } from '../core/core-cities.js';
 import { fillBirthSelects } from '../core/core-form.js';
+import { prefillBirth } from '../core/core-prefill.js';
 import { $, setHTML, setText, show, on, gtag, esc } from '../core/core-dom.js';
 
 const SIGN_GLYPH = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'].map((g) => g + '︎');
@@ -165,8 +166,9 @@ function init() {
   on('astro-share', 'click', saveShareCard);
   on('astro-time-unknown', 'change', () => {
     const u = $('astro-time-unknown').checked;
-    show('astro-time-row', !u);
+    $('astro-h').disabled = $('astro-mi').disabled = u; // 不藏整列：勾選框在同一列，藏了就取消不了
   });
+  prefillBirth('astro', { needGender: false });
   show('astro-result', false);
   show('astro-error', false);
 }

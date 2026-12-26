@@ -1,22 +1,12 @@
 {% comment %}
-  分類區塊：從 _data/divination_services.yml 篩出某 category 的公開卡片並渲染。
+  一個分類的工具清單：從 _data/divination_services.yml 篩出公開項目，一項一列。
   參數：
     category: birth-map | inquiry | ritual | service
-    letter:   A / B / C / D（區塊標記，選填）
-    title:    區塊標題
-    subtitle: 區塊副標（選填）
-  coming-soon 的卡一律不渲染（2026-11-07 站主規則：不列「規劃中」佔位項目，上線了才出現）。
+    skip:     不列的 id，用逗號分隔（頁面已經用別的方式呈現的項目）
+  coming-soon 的項目一律不渲染（2026-11-07 站主規則：不列「規劃中」佔位項目，上線了才出現）。
 {% endcomment %}{% assign cards = site.data.divination_services | where: 'category', include.category | where: 'visibility', 'public' | where_exp: 'c', "c.status != 'coming-soon'" %}{% if cards.size > 0 %}
-<div class="explore-cat" id="cat-{{ include.category }}">
-  <div class="explore-cat-head">
-    {% if include.letter %}<span class="explore-cat-letter">{{ include.letter }}</span>{% endif %}
-    <div class="explore-cat-headtext">
-      <h3 class="explore-cat-title">{{ include.title }}</h3>
-      {% if include.subtitle %}<p class="explore-cat-sub">{{ include.subtitle }}</p>{% endif %}
-    </div>
-  </div>
-  <div class="explore-grid">
-    {% for it in cards %}{% include explore-card.html item=it %}{% endfor %}
-  </div>
-</div>
+<ul class="ix">
+  {% for it in cards %}{% unless include.skip contains it.id %}<li>{% include explore-card.html item=it %}</li>
+  {% endunless %}{% endfor %}
+</ul>
 {% endif %}

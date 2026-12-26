@@ -39,4 +39,9 @@ export function fillBirthSelects(prefix, { requireLatLon = false } = {}) {
   fillSelect(`${prefix}-h`, 0, 23, true);
   fillSelect(`${prefix}-mi`, 0, 59, true);
   fillCities(`${prefix}-city`, { requireLatLon });
+  // 日期跟著年月走：2 月沒有 30 日。程式直接改年月時，要在月份上觸發一次 change
+  const [y, mo, d] = ['y', 'mo', 'd'].map((n) => $(`${prefix}-${n}`));
+  if (!y || !mo || !d || !d.options || !d.options.length) return;
+  const trim = () => { const last = new Date(+y.value, +mo.value, 0).getDate(); for (const o of d.options) o.hidden = o.disabled = +o.value > last; if (+d.value > last) d.value = last; };
+  for (const el of [y, mo]) for (const ev of ['input', 'change']) el.addEventListener(ev, trim);
 }

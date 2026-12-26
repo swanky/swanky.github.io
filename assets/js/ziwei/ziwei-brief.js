@@ -69,7 +69,7 @@ export function ziweiBriefData(chart, { name = '', trueSolar = null, hidePersona
     sections.push({
       heading: hidePersonal ? `目前運勢（以 ${h.refDate} 計）` : `目前運勢（以 ${h.refDate} 計，虛歲 ${h.nominalAge ?? '—'}）`,
       lines: [
-        `大限：${h.decadal.range ? h.decadal.range.join('–') + ' 歲' : ''}，在本命${h.decadal.palace}（${h.decadal.stemBranch}），大限夫妻宮落在本命${P[h.decadal.spousePalaceIndex] ? P[h.decadal.spousePalaceIndex].name : '—'}`,
+        `大限：${h.decadal.childhood ? `還沒進入第一個大限（虛歲 ${h.decadal.firstAge} 歲開始），目前是童限` : h.decadal.range ? h.decadal.range.join('–') + ' 歲' : ''}，在本命${h.decadal.palace}（${h.decadal.stemBranch}），大限夫妻宮落在本命${P[h.decadal.spousePalaceIndex] ? P[h.decadal.spousePalaceIndex].name : '—'}`,
         `大限四化：${ml(h.decadal.mutagen)}`,
         `流年：${h.yearly.stemBranch}年，流年命宮落在本命${h.yearly.palace}`,
         `流年四化：${ml(h.yearly.mutagen)}`,
