@@ -1,0 +1,93 @@
+<script>
+(() => {
+  'use strict';
+  // The page includes complete static figures. Reveal the controls only once ready.
+  const fmt = n => String(+n.toFixed(2));
+  const update = {
+    paired(el, mark) {
+      const choice = el.querySelector('select').selectedOptions[0];
+      const { a, b } = choice.dataset;
+      const key = choice.textContent;
+      mark('focus', svg => {
+        const point = svg.querySelector('[data-star="' + key + '"]');
+        return { cx: point.getAttribute('cx'), cy: point.getAttribute('cy') };
+      });
+      const same = a === b ? '兩次選到同一筆資料。' : '';
+      return key + ' 在四倍尺度附近約為 ' + (+a).toFixed(2) + '，最遠測點約為 ' + (+b).toFixed(2) + '。' + same;
+    },
+    budget(el, mark, [laser, efficiency]) {
+      const released = 4.13 * laser;
+      const net = released * efficiency / 100;
+      for (const [stage, value] of [['light', laser], ['yield', released], ['return', net]]) {
+        mark('bar-' + stage, (svg, bar) => ({
+          x2: +bar.dataset.base + bar.dataset.span * value / 220
+        }));
+        el.querySelectorAll('[data-mark="n-' + stage + '"]').forEach(n => n.textContent = fmt(value));
+      }
+      const diff = fmt(Math.abs(net - 100));
+      const result = net < 100 ? '還差 ' + diff + ' 單位才打平' : '比投入多 ' + diff + ' 單位';
+      return '拿回 ' + fmt(net) + ' 單位電，' + result + '。';
+    },
+    chance(el, mark, [people]) {
+      const percent = 100 * (1 - (255 / 256) ** people);
+      const point = svg => {
+        const { width, height } = svg.viewBox.baseVal;
+        const bottom = height - 86;
+        return { cx: 57 + (width - 88) * people / 200, cy: bottom - (bottom - 68) * percent / 60 };
+      };
+      mark('point', point);
+      mark('guide', svg => {
+        const {cx, cy} = point(svg);
+        return { x1: cx, x2: cx, y2: cy };
+      });
+      return people + ' 人裡，至少一人全對的機率約 ' + percent.toFixed(2) + '%。';
+    },
+    clocks(el, mark, [speed]) {
+      const beta = speed / 100;
+      const earth = 4 / beta;
+      const ship = earth * Math.sqrt(1 - beta * beta);
+      const photo = earth + 4;
+      const x = svg => 51 + (svg.viewBox.baseVal.width - 79) * (speed - 10) / 90;
+      mark('cursor', svg => ({ x1: x(svg), x2: x(svg) }));
+      for (const [key, years] of Object.entries({ ship, earth, photo })) {
+        mark(key, svg => {
+          const bottom = svg.viewBox.baseVal.height - 86;
+          const top = svg.querySelector('[data-mark="cursor"]').y1.baseVal.value;
+          return { cx: x(svg), cy: bottom - (bottom - top) * years / 45 };
+        });
+      }
+      return '船上過 ' + fmt(ship) + ' 年。地球計時，出發 ' + fmt(earth) + ' 年後抵達，' + fmt(photo) + ' 年後收到照片。';
+    }
+  };
+
+  document.querySelectorAll('.uc-plot .uc-adjust').forEach(panel => {
+    const el = panel.closest('figure');
+    const sliders = [...panel.querySelectorAll('input')];
+    const select = panel.querySelector('select');
+    const result = el.querySelector('.uc-result');
+    const mark = (key, position) => {
+      el.querySelectorAll('[data-mark="' + key + '"]').forEach(node => {
+        const values = position(node.ownerSVGElement, node);
+        for (const [attr, v] of Object.entries(values)) node.setAttribute(attr, v);
+      });
+    };
+    const draw = () => {
+      const values = sliders.map(input => {
+        panel.querySelector('[data-number="' + input.id.slice(3) + '"]').textContent = input.value;
+        return input.valueAsNumber;
+      });
+      // Keep numbers and their units on one line.
+      result.textContent = update[el.dataset.plot](el, mark, values).replace(/ /g, '\u00a0');
+    };
+    sliders.forEach(input => input.addEventListener('input', draw));
+    if (select) select.addEventListener('change', draw);
+    panel.querySelector('[data-default]').addEventListener('click', () => {
+      sliders.forEach(input => input.value = input.defaultValue);
+      if (select) select.selectedIndex = [...select.options].findIndex(o => o.defaultSelected);
+      draw();
+    });
+    draw();
+    panel.hidden = false;
+  });
+})();
+</script>

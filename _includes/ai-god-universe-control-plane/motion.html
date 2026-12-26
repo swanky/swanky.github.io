@@ -1,0 +1,184 @@
+<script>
+(() => {
+  'use strict';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const bits = document.querySelectorAll('.uc-pair tbody td');
+  for (const cell of bits) {
+    const oldMark = cell.querySelector('mark');
+    const digits = Array.from(cell.textContent, (digit, i) => {
+      const el = document.createElement('span');
+      if (oldMark && i === 6) el.append(oldMark);
+      else el.textContent = digit;
+      return el;
+    });
+    cell.replaceChildren(...digits);
+  }
+
+  function init(fig) {
+    const get = selector => fig.querySelector(selector);
+    const play = get('[data-play]');
+    const slider = get('input');
+    const read = get('.uc-read');
+    const name = fig.dataset.uc;
+    const initialLabel = play.textContent;
+    const set = (selector, attr, value) => get(selector).setAttribute(attr, value);
+    let frame = 0, progress = 0, word = 'Gravity', last = +slider.value, returnToZero;
+    let readout = '';
+    const duration = () => ({
+      coil: 5400, lens: 6400, weight: 49 * 450, slice: 6000, flight: 14400,
+      wheel: 2000 * Math.PI * Math.sqrt(+slider.value / 9.80665)
+    })[name];
+
+    function draw(value, phase = 0) {
+      slider.value = value;
+      value = +slider.value;
+      const isMoving = frame !== 0;
+      let label = '';
+      if (name === 'coil') {
+        // The bar stops before its centre crosses the centre of the coil.
+        const dir = Math.sign(value - last);
+        set('[data-bar]', 'transform', 'translate(' + (14 + 1.35 * value) + ' 0)');
+        if (dir) {
+          last = value;
+          set('[data-needle]', 'transform', 'rotate(' + dir * 38 + ' 363 119)');
+          readout = dir > 0 ? '磁鐵推近，磁通量增加。看指針偏向右邊。' : '磁鐵抽遠，磁通量減少。看指針改往左偏。';
+          clearTimeout(returnToZero);
+          returnToZero = setTimeout(resetNeedle, 235);
+        }
+        label = '磁鐵推入行程的 ' + value + '%';
+      }
+      if (name === 'lens') {
+        // Angles in units of the Einstein radius. The two roots coincide with
+        // a cross-section of the ring at exact alignment.
+        const beta = value / 100;
+        const shift = Math.sqrt(beta * beta + 4);
+        const images = get('[data-images]').children;
+        set('[data-star]', 'cx', beta * 59);
+        images[0].setAttribute('x', (beta + shift) * 29.5);
+        images[1].setAttribute('x', (beta - shift) * 29.5);
+        set('[data-images]', 'opacity', value ? 1 : 0);
+        set('[data-ring]', 'opacity', value ? 0 : 1);
+        label = '星位 ' + beta.toFixed(2) + ' 倍愛因斯坦角半徑';
+        readout = !value ? '星、透鏡、觀測者正好排成一直線，兩點換成一整圈光。'
+          : '星在' + (value > 0 ? '右' : '左') + '邊。兩個像的位置是 ' +
+            ((beta + shift) / 2).toFixed(2) + ' 和 ' + ((beta - shift) / 2).toFixed(2) + '。';
+      }
+      if (name === 'weight') {
+        const i = Math.floor((value - 1) / 7);
+        const j = (value - 1) % 7;
+        const bit = (word.charCodeAt(i) >> (6 - j)) & 1;
+        set('[data-load]', 'transform', 'translate(0 ' + (bit ? 0 : 99) + ')');
+        set('[data-dial]', 'transform', 'rotate(' + (bit ? 38 : -38) + ' 338 112)');
+        const previous = document.querySelector('.uc-pair [data-now]');
+        if (previous) previous.removeAttribute('data-now');
+        bits[i + (word === 'Gravity' ? 0 : 7)].children[j].setAttribute('data-now', '');
+        label = (word === 'Gravity' ? '實驗' : '試算') + '第 ' + (value + 7) + ' 分鐘，' + word[i] + ' 的第 ' + (j + 1) + ' 格';
+        readout = label + '。配重在' + (bit ? '高' : '低') + '處，讀成 ' + bit + '。';
+      }
+      if (name === 'wheel') {
+        const rpm = 60 / (2 * Math.PI) * Math.sqrt(9.80665 / value);
+        const head = (value - 1.7) / value;
+        set('[data-turn]', 'transform', 'rotate(' + phase * 360 + ')');
+        set('[data-head]', 'd', 'M39 26h' + 56 * head);
+        label = '半徑 ' + value + ' 公尺';
+        readout = label + '，每分鐘 ' + rpm.toFixed(2) + ' 圈。腳底 1 g，頭部 ' + head.toFixed(3) + ' g。';
+      }
+      if (name === 'slice') {
+        const z = value / 100;
+        const r = Math.sqrt(Math.max(0, 1 - z * z));
+        const touch = Math.abs(value) === 100;
+        set('[data-orb]', 'cy', 126 - 52 * z);
+        set('[data-cut]', 'rx', touch ? 1.5 : 52 * r);
+        set('[data-cut]', 'ry', touch ? 1.5 : 15 * r);
+        set('[data-disc]', 'r', touch ? 1.5 : 65 * r);
+        set('[data-line]', 'd', 'M333 126h' + 65 * r);
+        label = '球心高度為球半徑的 ' + value + '%';
+        readout = (value === 0 ? '球心正好在紙上。' : '球心在紙' + (value < 0 ? '下' : '上') + '。') +
+          (touch ? '剛好碰到一點。' : !r ? '紙上一片空白。' : '截面半徑是球半徑的 ' + (r * 100).toFixed(1) + '%。');
+      }
+      if (name === 'flight') {
+        const t = isMoving ? phase * 48 : value;
+        const ship = 55 + 324 * Math.min(t / 40, 1);
+        const signal = 379 - 324 * Math.min(1, Math.max((t - 40) / 4, 0));
+        const response = 55 + 324 * Math.max(0, (t - 44) / 4);
+        set('[data-out]', 'd', 'M55 70H' + ship);
+        set('[data-back]', 'd', 'M379 94H' + signal);
+        set('[data-ship]', 'transform', 'translate(' + ship + ' 70)');
+        set('[data-mail]', 'opacity', t >= 40 ? 1 : 0);
+        set('[data-mail]', 'transform', 'translate(' + signal + ' 94)');
+        set('[data-rescue]', 'd', 'M55 118H' + response);
+        set('[data-answer]', 'opacity', t > 44 ? 1 : 0);
+        set('[data-answer]', 'transform', 'translate(' + response + ' 118)');
+        const year = Math.floor(t);
+        label = '出發後 ' + year + ' 年';
+        readout = (year ? '地球上過了 ' + year + ' 年。' : '出發了。') +
+          (year < 40 ? '船還要 ' + (40 - year) + ' 年才到。' : year < 44 ?
+            '船已抵達，照片還要 ' + (44 - year) + ' 年才到地球。' :
+           year === 44 ? '地球收到照片。立刻回信也得再走 4 年。' :
+           year < 48 ? '回信還要 ' + (48 - year) + ' 年才到目的地。' : '回信到了。從求助到收到回答，等了 8 年。');
+      }
+      // Keep numbers and their units on one line.
+      readout = readout.replace(/ /g, '\u00a0');
+      if (read.textContent !== readout) read.textContent = readout;
+      slider.setAttribute('aria-valuetext', label);
+      for (const b of fig.querySelectorAll('[data-value]')) {
+        b.setAttribute('aria-pressed', String(b.dataset.value === (name === 'weight' ? word : slider.value)));
+      }
+    }
+    function resetNeedle() {
+      set('[data-needle]', 'transform', 'rotate(0 363 119)');
+      read.textContent = readout = '磁鐵停住，磁通量不變，指針歸零。';
+    }
+    function stop(reset = false) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (reset) progress = 0;
+      play.textContent = progress ? '繼續播放' : initialLabel;
+      read.setAttribute('aria-live', fig.dataset.auto ? 'off' : 'polite');
+      if (name === 'coil') resetNeedle();
+    }
+    function start() {
+      const ms = duration();
+      const since = performance.now() - progress * ms;
+      read.setAttribute('aria-live', 'off');
+      play.textContent = '暫停';
+      function tick(now) {
+        progress = Math.max(0, Math.min((now - since) / ms, 1));
+        const t = progress;
+        const v = {
+          coil: Math.min(100, Math.round(225 * Math.min(t, 1 - t))),
+          lens: Math.round(200 * Math.sign(t - .5) * Math.max(0, Math.abs(t - .5) - .09) / .41),
+          weight: Math.min(49, Math.floor(t * 49) + 1),
+          wheel: +slider.value, slice: Math.round(t * 250 - 125), flight: Math.floor(t * 48)
+        }[name];
+        if (name === 'wheel' || name === 'flight' || +slider.value !== v) draw(v, t);
+        if (t < 1) frame = requestAnimationFrame(tick);
+        else stop(true);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    slider.addEventListener('input', () => { stop(true); draw(+slider.value); });
+    play.addEventListener('click', () => frame ? stop() : start());
+    for (const button of fig.querySelectorAll('[data-value]')) {
+      button.addEventListener('click', () => {
+        stop(true);
+        if (name === 'weight') word = button.dataset.value;
+        draw(name === 'weight' ? +slider.value : +button.dataset.value);
+      });
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden && frame) stop(); });
+    if ('IntersectionObserver' in window) {
+      const watcher = new IntersectionObserver(entries => {
+        if (!entries[0].isIntersecting && frame) stop();
+      });
+      watcher.observe(fig);
+    }
+    // Motion is always opt-in. With reduced motion, lead with direct controls.
+    if (reduced.matches) play.parentElement.append(play);
+    if (name === 'coil') resetNeedle();
+    draw(+slider.value);
+    get('.uc-actions').hidden = false;
+  }
+  document.querySelectorAll('figure[data-uc]').forEach(init);
+})();
+</script>
