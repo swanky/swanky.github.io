@@ -3,7 +3,8 @@
 用法（先跑完 bundle exec jekyll build）：
     python -X utf8 tools/check-bare-urls.py [_site]
 有命中就列出「頁面  次數  第一個網址」並以 exit code 1 結束；全乾淨印 pages: 0。
-<a>、<script>、<style>、<code>、<pre>、<textarea>、<title> 裡的文字不算（程式碼範例本來就該顯示原網址）。
+<a>、<script>、<style>、<code>、<pre>、<textarea>、<title> 裡的文字不算（程式碼範例本來就該顯示原網址）；
+<template> 裡的也不算（畫面上看不到，例如「複製這一頁的重點」要放進剪貼簿的那段字）。
 nft/ 是獨立 mini-site、assets/ 是靜態資源，不掃。只用標準函式庫。
 """
 import os
@@ -11,7 +12,7 @@ import re
 import sys
 from html.parser import HTMLParser
 
-SKIP_TAGS = ('a', 'script', 'style', 'code', 'pre', 'textarea', 'title')
+SKIP_TAGS = ('a', 'script', 'style', 'code', 'pre', 'textarea', 'title', 'template')
 VOID_TAGS = ('br', 'img', 'meta', 'link', 'input', 'hr', 'source', 'wbr', 'area', 'base', 'col', 'embed', 'track')
 URL_RE = re.compile(r'https?://[^\s<>）)，；、」]+')
 
