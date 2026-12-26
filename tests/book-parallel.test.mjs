@@ -181,7 +181,10 @@ test('小說章回共用閱讀版型及完整正文，漫畫與小說共用對�
     assert.match(html, /book-reading\.css[\s\S]*book-parallel\.css[\s\S]*<\/head>/);
     assert.match(html, /<main [^>]*data-reading-main/);
     // 標籤屬性內的 Liquid 判斷也會有「>」。
-    assert.match(html, /<article id="chapter-body"[^<]*?>\s*\{% include book\/chapter-text\.html %\}\s*<\/article>/);
+    // 金瓶梅原文先收進 body_text，在有刻本影像的句子後面補「看刻本」，再輸出
+    const body = layout === 'jinpingmei-chapter' ? '\\{\\{ body_text \\}\\}' : '\\{% include book\\/chapter-text\\.html %\\}';
+    assert.match(html, new RegExp(`<article id="chapter-body"[^<]*?>\\s*${body}\\s*<\\/article>`));
+    if (layout === 'jinpingmei-chapter') assert.match(html, /capture body_text -%\}\{% include book\/chapter-text\.html %\}\{%- endcapture/);
   }
   const shared = read('_includes/book/comic-reader.html');
   assert.match(shared, /include book\/parallel\.html [^%]*comic=true/);

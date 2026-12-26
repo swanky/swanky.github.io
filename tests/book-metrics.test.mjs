@@ -28,9 +28,16 @@ test('閱讀事件各送一次，帶書、版本與回數', () => {
   assert.equal(r.events.length, 1, '快速捲過回末不算讀完');
   r.see(true); r.tick();
   r.on.keydown({ key: 'ArrowRight', target: {} });
-  r.on.click({ target: { closest: () => ({}) } });
+  r.on.click({ target: { closest: (s) => (s.startsWith('a[') ? {} : null) } });
   assert.deepEqual(r.events.map((e) => e[1]), ['book_guide_open', 'book_chapter_end', 'book_next_chapter']);
   assert.deepEqual({ ...r.events[0][2] }, { book_id: 'b', book_edition: 'e', book_chapter: '3' });
+});
+
+test('點開「看刻本」只送一次，不算換回', () => {
+  const r = run();
+  const print = { target: { closest: (s) => (s === '.jpm-print' ? {} : null) } };
+  r.on.click(print); r.on.click(print);
+  assert.deepEqual(r.events.map((e) => e[1]), ['book_print_open']);
 });
 
 test('在輸入框按方向鍵不算換回，本機預覽不送事件', () => {

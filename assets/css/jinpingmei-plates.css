@@ -61,3 +61,29 @@
   .jpm-sizer button{padding:.3rem}
   #reader-options{padding-inline:.35rem}
 }
+
+/* 「看刻本」：這一句有明代刻本的影像。按鈕的字寫在這裡，不進段落文字，書摘和對讀才不會多出三個字。 */
+.jpm-print-q{text-decoration:underline dotted 1px;text-decoration-color:var(--jpm-gold);text-underline-offset:.38em}
+.jpm-print{position:relative;display:inline-block;margin:0 .35em;padding:.16em .55em;border:1px solid var(--jpm-gold);border-radius:3px;background:transparent;color:var(--jpm-gold);font:500 .68em/1.5 var(--jpm-sans);letter-spacing:.06em;vertical-align:.14em;white-space:nowrap;cursor:pointer;-webkit-user-select:none;user-select:none}
+.jpm-print::before{content:"";position:absolute;inset:-9px -5px}
+.jpm-print::after{content:"看刻本"}
+.jpm-print:hover{background:var(--jpm-gold);color:var(--jpm-on-gold)}
+.jpm-print-card{inset:0;margin:auto;width:min(540px,calc(100vw - 32px));max-height:min(86dvh,680px);overflow:auto;padding:22px;border:1px solid var(--jpm-gold);background:var(--jpm-panel);color:var(--jpm-paper);box-shadow:0 18px 60px #0007}
+.jpm-print-card:popover-open{display:flex;gap:22px;align-items:flex-start}
+.jpm-print-card::backdrop{background:#0007}
+.jpm-print-card img{flex:0 0 auto;display:block;width:auto;height:auto;max-width:36%;max-height:min(72dvh,560px);background:#eceae4}
+.jpm-print-card>div{min-width:0;flex:1}
+.jpm-print-card h2{margin:0 0 .9rem;font:700 1.15rem/1.5 var(--jpm-serif);color:var(--jpm-gold-bright)}
+.jpm-print-card h2 small{display:block;font:500 .82rem/1.6 var(--jpm-sans);color:var(--jpm-muted)}
+.jpm-print-card p{margin:0 0 .7rem;font:400 .95rem/1.85 var(--jpm-sans)}
+.jpm-print-card .jpm-print-quote{font:600 1.12rem/1.8 var(--jpm-serif)}
+.jpm-print-card .jpm-print-quote b{color:var(--jpm-gold-bright)}
+.jpm-print-card .jpm-print-why{color:var(--jpm-muted)}
+.jpm-print-links{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem}
+.jpm-print-card a{color:var(--jpm-gold);text-decoration:underline;text-underline-offset:.3em}
+.jpm-print-card button{min-height:40px;margin-top:.3rem;padding:.4rem 1.1rem;border:1px solid var(--jpm-line);border-radius:.3rem;background:transparent;color:inherit;font:500 .92rem/1.5 var(--jpm-sans);cursor:pointer}
+.jpm-print-card button:hover{border-color:var(--jpm-gold)}
+@media(max-width:480px){.jpm-print-card{padding:16px}.jpm-print-card:popover-open{gap:16px}}
+/* 舊瀏覽器沒有原地彈出的功能，就只留原文 */
+@supports not selector(:popover-open){.jpm-print,.jpm-print-card{display:none}.jpm-print-q{text-decoration:none}}
+@media print{.jpm-print,.jpm-print-card{display:none}.jpm-print-q{text-decoration:none}}

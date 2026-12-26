@@ -25,6 +25,24 @@ test('校字說明頁的每條刻本字樣：句子在標的段落裡，圖檔�
   }
 });
 
+test('原文頁的「看刻本」：句子在段落裡只出現一次，按鈕的字不進原文', () => {
+  const seen = new Set();
+  for (const e of items('evidence')) {
+    const html = body(FILE[e.edition](+e.chapter));
+    const open = `<p id="${e.anchor}">`;
+    assert.equal(html.split(open).length, 2, `${e.img}：${open} 不是剛好一個`);
+    // 版型是在原始標記裡找整句，句子中間不能夾換行標記
+    const raw = html.split(open)[1].split('</p>')[0];
+    assert.equal(raw.split(e.quote).length, 2, `${e.img}：「${e.quote}」在段落裡不是剛好一次`);
+    const key = `${e.edition}-${e.chapter}-${e.anchor}`;
+    for (const q of seen) if (q.startsWith(`${key}|`)) assert.ok(!q.split('|')[1].includes(e.quote) && !e.quote.includes(q.split('|')[1]), `${key} 的兩句互相包含`);
+    seen.add(`${key}|${e.quote}`);
+  }
+  const layout = read('_layouts/jinpingmei-chapter.html');
+  assert.match(layout, /<button type="button" class="jpm-print"[^>]*><\/button>/);
+  assert.match(read('assets/css/jinpingmei-plates.css'), /\.jpm-print::after\{content:"看刻本"\}/);
+});
+
 test('意思會跑掉的那些錯字，兩個版本都不再出現', () => {
   for (const m of items('meanings')) {
     assert.ok(paragraph(m.edition, +m.chapter, m.anchor).includes(m.now), `${m.now} 不在第 ${m.chapter} 回 ${m.anchor}`);

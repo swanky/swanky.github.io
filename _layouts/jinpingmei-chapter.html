@@ -24,7 +24,7 @@
   {% if jpm_woodcut %}{% include jinpingmei/lightbox-css.html %}{% endif %}
   <link href="{{ '/assets/css/_reading-tokens.css' | relative_url }}?v=20260901-1" rel="stylesheet">
   <link href="{{ '/assets/css/jinpingmei.css' | relative_url }}?v=20261226-1" rel="stylesheet">
-  {% if page.chapter > 0 %}<link rel="stylesheet" href="{{ '/assets/css/jinpingmei-plates.css' | relative_url }}?v=3">{% endif %}
+  {% if page.chapter > 0 %}<link rel="stylesheet" href="{{ '/assets/css/jinpingmei-plates.css' | relative_url }}?v=4">{% endif %}
   <link href="{{ '/assets/css/book-reading.css' | relative_url }}?v={{ site.time | date: '%s' }}" rel="stylesheet">
   <link href="{{ '/assets/css/book-parallel.css' | relative_url }}?v={{ site.time | date: '%s' }}" rel="stylesheet">
   <script>try{if(localStorage.getItem('jpm-paper')==='1')document.documentElement.classList.add('jpm-paper')}catch(e){}</script>
@@ -139,10 +139,21 @@
 
     {% assign clip_book = site.data.books | where: 'id', 'jinpingmei' | first %}
     {% assign clip_edition = clip_book.editions | where: 'id', page.edition | first %}
+    {%- comment -%}有刻本影像的句子，後面加一個「看刻本」。按鈕的字寫在 CSS 裡，段落的文字維持原文，書摘、對讀、漫畫回跳都不受影響。{%- endcomment -%}
+    {%- assign prints = site.data.jinpingmei_collation.evidence | where: 'edition', page.edition | where: 'chapter', page.chapter -%}
+    {%- capture body_text -%}{% include book/chapter-text.html %}{%- endcapture -%}
+    {%- for ev in prints -%}
+      {%- capture print_p -%}<p id="{{ ev.anchor }}">{%- endcapture -%}
+      {%- capture print_quote -%}<span class="jpm-print-q">{{ ev.quote }}</span><button type="button" class="jpm-print" popovertarget="print-{{ forloop.index }}" aria-label="看這一句在明代刻本上的樣子"></button>{%- endcapture -%}
+      {%- assign print_parts = body_text | split: print_p -%}
+      {%- assign print_tail = print_parts[1] | replace_first: ev.quote, print_quote -%}
+      {%- assign body_text = print_parts[0] | append: print_p | append: print_tail -%}
+    {%- endfor %}
     {% include book/clips.html title=clip_book.title edition=clip_edition.label %}
     <article id="chapter-body" class="jpm-reader" data-prev="{% if prev_c %}{{ prev_c.url | relative_url }}{% endif %}" data-next="{% if next_c %}{{ next_c.url | relative_url }}{% endif %}">
-      {% include book/chapter-text.html %}
+      {{ body_text }}
     </article>
+    {%- include jinpingmei/print-cards.html prints=prints %}
 
     {% include jinpingmei/shuihu-link.html place='end' %}
     {% include jinpingmei/chapter-words.html %}
@@ -177,7 +188,7 @@
 
   {% if jpm_woodcut %}{% include jinpingmei/lightbox.html %}{% endif %}
   <script src="{{ '/assets/js/book-quote.js' | relative_url }}?v=20261224-1" defer></script>
-  <script src="{{ '/assets/js/book-metrics.js' | relative_url }}?v=20261223-1" defer></script>
+  <script src="{{ '/assets/js/book-metrics.js' | relative_url }}?v=20261226-1" defer></script>
   <script src="{{ '/assets/js/jinpingmei-reader.js' | relative_url }}?v=20261219-2" defer></script>
   {%- if jpm_anchors and jpm_anchors.size > 0 -%}
   <script src="{{ '/assets/js/chapter-anchors.js' | relative_url }}?v=20260815-1" defer></script>

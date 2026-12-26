@@ -1,0 +1,28 @@
+{%- comment -%}「看刻本」點開的小卡：這一句在明代刻本上的樣子，和站上改了什麼。
+資料是 _data/jinpingmei_collation.yml 的 evidence，用字說明頁（/jinpingmei/text/collation/）也用同一份。{%- endcomment -%}
+{%- if page.edition == 'wanli' -%}{%- assign ed_name = '詞話本' -%}{%- else -%}{%- assign ed_name = '崇禎本' -%}{%- endif -%}
+{%- for ev in include.prints %}
+    {%- capture now_marked -%}<b>{{ ev.now }}</b>{%- endcapture %}
+    <div class="jpm-print-card" id="print-{{ forloop.index }}" popover role="dialog" aria-labelledby="print-{{ forloop.index }}-title">
+      <img src="{{ '/assets/img/jinpingmei/collation/' | append: ev.img | append: '.webp' | relative_url }}" width="{{ ev.size[0] }}" height="{{ ev.size[1] }}" alt="{{ ed_name }}第 {{ ev.chapter }} 回刻本影像：{% if ev.kind == 'block' %}站上寫「{{ ev.quote }}」，刻本印「{{ ev.was }}」{% else %}{{ ev.quote }}{% endif %}" loading="lazy" decoding="async">
+      <div>
+        <h2 id="print-{{ forloop.index }}-title">明代刻本這樣印<small>{{ ed_name }}第 {{ ev.chapter }} 回</small></h2>
+        <p class="jpm-print-quote">「{{ ev.quote | replace_first: ev.now, now_marked }}」</p>
+        <p>
+          {%- case ev.kind -%}
+          {%- when 'miss' -%}站上原先漏了「{{ ev.now }}」，照刻本補回。
+          {%- when 'edit' -%}站上原先照整理稿寫「{{ ev.was }}」，刻本印「{{ ev.now }}」，已經改回。
+          {%- when 'auto' -%}站上原先寫「{{ ev.was }}」，是程式自動轉字時換錯的，照刻本改回「{{ ev.now }}」。
+          {%- when 'block' -%}刻本印「{{ ev.was }}」，前後文對不上，是刻本自己刻錯，站上寫「{{ ev.now }}」。
+          {%- when 'keep' -%}{{ ev.why }}。
+          {%- else -%}站上原先錯成「{{ ev.was }}」，照刻本改回「{{ ev.now }}」。
+          {%- endcase -%}
+        </p>
+        {%- if ev.why and ev.kind != 'keep' %}
+        <p class="jpm-print-why">{{ ev.why }}。</p>
+        {%- endif %}
+        <p class="jpm-print-links"><a href="https://commons.wikimedia.org/w/index.php?title=File:{{ ev.file | replace: ' ', '_' | url_encode }}&amp;page={{ ev.page }}" target="_blank" rel="noopener noreferrer">看刻本整頁 ↗</a><a href="{{ '/jinpingmei/text/collation/' | relative_url }}">還改了哪些字</a></p>
+        <button type="button" popovertarget="print-{{ forloop.index }}" popovertargetaction="hide">關閉</button>
+      </div>
+    </div>
+{%- endfor %}

@@ -1,4 +1,4 @@
-/* 原文頁的三個閱讀事件：打開導讀、讀到回末、往下一回。
+/* 原文頁的四個閱讀事件：打開導讀、點開「看刻本」、讀到回末、往下一回。
  * 五部書與短篇共用。只在正式站送出，且只帶書名代號、版本與回數。
  */
 (function () {
@@ -40,6 +40,7 @@
   }
 
   document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.jpm-print')) report('book_print_open');
     var link = e.target.closest && e.target.closest('a[rel~="next"]');
     if (link && main.contains(link)) report('book_next_chapter');
   });
