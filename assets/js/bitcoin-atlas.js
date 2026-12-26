@@ -60,10 +60,12 @@ function initWall(root) {
   const box = root.querySelector('[data-lights]');
   const tiles = wall.querySelectorAll('a');
   const buttons = box.querySelectorAll('button');
+  const list = root.querySelector('[data-lit]');
   function light(key) {
     wall.classList.toggle('is-sorted', key !== 'all');
     tiles.forEach(tile => tile.classList.toggle('is-lit', tile.dataset.topics.split(' ').includes(key)));
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.light === key)));
+    list.textContent = key === 'all' ? '' : [...wall.querySelectorAll('.is-lit')].map(tile => tile.textContent.trim()).join('、');
   }
   buttons.forEach(button => button.addEventListener('click', () => {
     light(button.getAttribute('aria-pressed') === 'true' ? 'all' : button.dataset.light);
@@ -87,13 +89,13 @@ function initRelease(root) {
   function show(released, mine) {
     net.classList.toggle('is-released', released);
     net.classList.toggle('is-mine', mine);
-    release.setAttribute('aria-pressed', String(released));
+    release.textContent = released ? '重來' : '發布新版';
     adopt.setAttribute('aria-pressed', String(mine));
     adopt.disabled = !released;
     note.textContent = mine ? '使用者決定採用，你的電腦才換成新版。'
       : released ? '發布新版不會讓所有節點自動升級。你的電腦還是舊版。' : '';
   }
-  release.addEventListener('click', () => show(release.getAttribute('aria-pressed') !== 'true', false));
+  release.addEventListener('click', () => show(!net.classList.contains('is-released'), false));
   adopt.addEventListener('click', () => show(true, adopt.getAttribute('aria-pressed') !== 'true'));
   lab.hidden = false;
 }

@@ -57,7 +57,7 @@ function initWall(root) {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const bands = window.matchMedia('(max-width: 1100px)');
   const tags = new Map();
-  let rows = [], links = new Map(), stops = [], lit = [], turn = 0, timer = 0, held = false, seen = false;
+  let rows = [], links = new Map(), stops = [], lit = [], turn = 0, timer = 0, held = false, seen = false, slid = false;
 
   function point(tag) {
     const a = tag.getBoundingClientRect();
@@ -105,7 +105,7 @@ function initWall(root) {
   function walk(wait = 0) {
     clearTimeout(timer);
     timer = setTimeout(() => {
-      if (held || !seen || document.hidden) return;
+      if (held || !seen || document.hidden || (slid && bands.matches)) return;
       const open = row => {
         const tag = tags.get(row.node.id);
         const box = tag.getBoundingClientRect();
@@ -148,6 +148,10 @@ function initWall(root) {
     const row = tag && rows.find(x => '#' + x.node.id === tag.hash);
     if (row) light(row, true);
   });
+  // On a narrow screen, a strip the visitor has slid by hand stays where they left it.
+  for (const type of ['pointerdown','wheel']) wall.addEventListener(type, event => {
+    if (event.target.closest('.ca-names')) slid = true;
+  }, {passive:true});
   wall.addEventListener('pointerleave', () => {
     held = false;
     wall.classList.remove('is-held');
@@ -171,6 +175,7 @@ function initWall(root) {
     // Personal entries hang on the same wall, in the field the visitor chose.
     load(next) {
       rows = next;
+      over.textContent = name.textContent = note.textContent = '';
       wall.querySelectorAll('.is-own').forEach(tag => tag.remove());
       tags.clear();
       for (const tag of wall.querySelectorAll('.ca-names a')) tags.set(tag.hash.slice(1), tag);
