@@ -1,0 +1,25 @@
+{%- comment -%}
+整本縮圖：先看全貌，再從任何一章、任何一張開始讀（取代原本的章節目次按鈕列）。
+參數：book、nav_label（目次的無障礙名稱）、by（照片用哪個欄位對到章：number 或 title，預設 number）、
+anchor（章節錨點用哪個欄位：number 或 order，預設 number）、extra（目次最後的其他連結，HTML）。
+縮圖直接用 Flickr 的 240px 尺寸，每張連到內文同一張照片；沒有分章的書整本排成一塊。
+{%- endcomment -%}
+{%- assign cs_book = include.book -%}
+{%- assign cs_by = include.by | default: 'number' -%}
+{%- assign cs_anchor = include.anchor | default: 'number' -%}
+{%- assign cs_chapters = cs_book.chapters.size | default: 0 -%}
+{%- assign cs_ports = 0 -%}{%- if cs_chapters == 0 -%}{%- for p in cs_book.photos -%}{%- if p.height > p.width -%}{%- assign cs_ports = cs_ports | plus: 2 -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+<nav class="pcs pcs--{% if cs_chapters == 0 %}whole{% if cs_ports > cs_book.photos.size %} pcs--tall{% endif %}{% elsif cs_chapters < 5 %}rows{% elsif cs_chapters < 7 %}duo{% else %}trio{% endif %}" aria-label="{{ include.nav_label | default: '章節目次' }}">
+  {% if cs_chapters > 0 %}{% for c in cs_book.chapters %}
+  {%- assign cs_shots = cs_book.photos | where: "chapter", c[cs_by] %}
+  <div class="pcs-group">
+    <a class="pcs-chapter" href="#chapter-{{ c[cs_anchor] }}"><b>{% if cs_anchor == 'number' %}0{% endif %}{{ c[cs_anchor] }}</b>{{ c.title }}</a>
+    <div class="pcs-strip">{% for p in cs_shots %}{% include photography/contact-thumb.html p=p %}{% endfor %}</div>
+  </div>
+  {% endfor %}{% else %}
+  <div class="pcs-group">
+    <div class="pcs-strip">{% for p in cs_book.photos %}{% include photography/contact-thumb.html p=p %}{% endfor %}</div>
+  </div>
+  {% endif %}
+  {% if include.extra and include.extra != '' %}<p class="pcs-extra">{{ include.extra }}</p>{% endif %}
+</nav>

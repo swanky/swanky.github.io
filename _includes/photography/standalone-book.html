@@ -38,19 +38,19 @@
 {%- if next_b.data == include.book -%}{%- assign next_b = nil -%}{%- endif -%}
 {%- if next_b -%}{%- assign next_bk = site.data[next_b.data] -%}{%- endif -%}
 <main id="main" class="photo-author-page photo-author-subpage sjw-page smm-page">
-  {% include photography/subpage-hero.html eyebrow=hero_eyebrow title=book.title intro=hero_intro primary_url="#reading" primary_label=hero_primary secondary_url=talent_url secondary_label=talent_label %}
+  {% capture hero_cover_title %}封面 No.{{ cover_nn }}｜{{ cover.alt }}{% endcapture %}
+  {% include photography/subpage-hero.html eyebrow=hero_eyebrow title=book.title intro=hero_intro primary_url="#reading" primary_label=hero_primary secondary_url=talent_url secondary_label=talent_label cover=cover gallery="smm-cover" cover_title=hero_cover_title %}
   {% include photography/subpage-nav.html %}
 
   <section class="photo-author-section" id="statement" aria-labelledby="statement-title">
     <div class="photo-author-shell">
       <p class="sjw-meta">{{ book.count }} 張 · 不分章，連續閱讀 · 圖片可點開放大，用左右鍵逐張看 · 每張都附 Flickr 連結</p>
-      <article class="photo-author-series-card sjw-cover">
-        <a href="{% include flickr/url.html id=cover.flickr_id image=cover.image %}" class="photo-author-series-media portfolio-lightbox" data-gallery="smm-cover" title="封面 No.{{ cover_nn }}｜{{ cover.alt }}">
-          <img src="{{ book.og_image | relative_url }}" srcset="{{ '/assets/img/photography/' | append: book.slug | append: '/cover-card.jpg' | relative_url }} 640w, {{ book.og_image | relative_url }} 1600w" sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 1368px) 54vw, 713px" alt="{{ cover.alt }}" width="1600" height="900" fetchpriority="high" decoding="async">
-        </a>
-        <div class="photo-author-series-copy">
+      <article class="sjw-intro">
+        <div class="sjw-intro__head">
           <p class="photo-author-eyebrow">創作短詩 · {{ book.model }}</p>
           <h2 id="statement-title" class="smm-statement-head{% if book.lead.size > 24 %} smm-head--long{% endif %}">{{ book.lead }}</h2>
+        </div>
+        <div class="sjw-intro__body">
           {% if poem_rest.size > 0 %}<p class="smm-poem">{% for l in poem_rest %}{% if l != '' %}{{ l | escape }}{% unless forloop.last %}<br>{% endunless %}{% endif %}{% endfor %}</p>{% endif %}
           {% if has_statement_en %}<details class="smm-en" lang="en">
             <summary>Read the statement in English</summary>
@@ -59,6 +59,7 @@
           <a href="{{ book.flickr_album }}" class="photo-author-text-link" target="_blank" rel="noopener noreferrer">在 Flickr 看完整相簿 ↗</a>
         </div>
       </article>
+      {% include photography/contact-sheet.html book=book nav_label="整本縮圖" %}
     </div>
   </section>
 
@@ -66,7 +67,7 @@
     <div class="photo-author-shell">
       <div class="sjw-grid">
         {%- assign shots = book.photos -%}
-        {%- assign pending = false -%}
+        {%- assign pending = false -%}{%- assign wide_n = 0 -%}
         {%- for p in shots -%}
         {%- capture nn %}{% if p.order < 10 %}0{% endif %}{{ p.order }}{% endcapture -%}
         {%- if p.height >= p.width -%}
@@ -81,6 +82,8 @@
         {%- else -%}
           {%- assign cls = 'sjw-figure--wide' -%}
           {%- assign sz = '(max-width: 720px) calc(100vw - 28px), (max-width: 1368px) calc(100vw - 48px), 1320px' -%}
+          {%- assign wide_n = wide_n | plus: 1 -%}{%- assign wide_m = wide_n | modulo: 4 -%}
+          {%- if wide_m == 1 -%}{%- assign cls = 'sjw-figure--wide sjw-figure--bleed' -%}{%- assign sz = '100vw' -%}{%- endif -%}
         {%- endif %}
         <figure class="sjw-figure {{ cls }}" id="photo-{{ nn }}">
           <a href="{% include flickr/url.html id=p.flickr_id image=p.image %}" class="portfolio-lightbox" data-gallery="smm-book" title="No.{{ nn }}｜{{ book.title }}">
@@ -115,7 +118,9 @@
         </div>
       </header>
       <div class="photo-author-archive-grid">
-        {% if next_b and next_bk.title %}<a href="{{ next_b.url | relative_url }}" class="photo-author-archive-card sjw-next">
+        {% if next_b and next_bk.title %}{% assign sib_cover = next_bk.photos | where: "order", next_bk.cover_photo | first %}
+        <a href="{{ next_b.url | relative_url }}" class="photo-author-archive-card sjw-next">
+          {% include photography/next-cover.html cover=sib_cover title=next_bk.title %}
           <h3>下一本：《{{ next_bk.title }}》</h3>
           <p>{{ talent.name }}的另一本寫真集{% if next_bk.count %}，{{ next_bk.count }} 張{% endif %}。</p>
           <span>接著看 →</span>

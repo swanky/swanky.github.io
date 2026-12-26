@@ -62,17 +62,15 @@ chapters_note 是攝影端的內部備註，不輸出。statement 裡與 lead／
 {%- endfor -%}
 {%- if has_chapters -%}{%- assign groups = book.chapters -%}{%- else -%}{%- assign groups = 'all' | split: ',' -%}{%- endif -%}
 <main id="main" class="photo-author-page photo-author-subpage sjw-page smm-page">
-  {% include photography/subpage-hero.html eyebrow=hero_eyebrow title=book.title intro=hero_intro primary_url=hero_target primary_label=hero_primary secondary_url=series.url secondary_label="系列：神話未完成" %}
+  {% capture hero_cover_title %}封面 No.{{ cover_nn }}｜{{ cover.alt }}{% endcapture %}
+  {% include photography/subpage-hero.html eyebrow=hero_eyebrow title=book.title intro=hero_intro primary_url=hero_target primary_label=hero_primary secondary_url=series.url secondary_label="系列：神話未完成" cover=cover gallery="smm-cover" cover_title=hero_cover_title %}
   {% include photography/subpage-nav.html %}
 
   <section class="photo-author-section" id="statement" aria-labelledby="statement-title">
     <div class="photo-author-shell">
       <p class="sjw-meta">{{ book.count }} 張 · {% if has_chapters %}{{ book.chapters.size }} 章{% else %}不分章，連續閱讀{% endif %} · 圖片可點開放大，用左右鍵逐張看 · 每張都附 Flickr 連結</p>
-      <article class="photo-author-series-card sjw-cover">
-        <a href="{% include flickr/url.html id=cover.flickr_id image=cover.image %}" class="photo-author-series-media portfolio-lightbox" data-gallery="smm-cover" title="封面 No.{{ cover_nn }}｜{{ cover.alt }}">
-          <img src="{{ book.og_image | relative_url }}" srcset="{{ '/assets/img/photography/' | append: book.slug | append: '/cover-card.jpg' | relative_url }} 640w, {{ book.og_image | relative_url }} 1600w" sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 1368px) 54vw, 713px" alt="{{ cover.alt }}" width="1600" height="900" fetchpriority="high" decoding="async">
-        </a>
-        <div class="photo-author-series-copy">
+      <article class="sjw-intro">
+        <div class="sjw-intro__head">
           <p class="photo-author-eyebrow">創作理念 · STATEMENT</p>
           {%- comment -%}
           大標只放短句（站主 2026-10-24：第二批冊的 lead 是整段導言，當大標會只剩大字沒有小字）：
@@ -90,6 +88,8 @@ chapters_note 是攝影端的內部備註，不輸出。statement 裡與 lead／
             {%- assign st_head = book.lead -%}
           {%- endif -%}
           <h2 id="statement-title" class="smm-statement-head{% if st_head.size > 24 %} smm-head--long{% endif %}">{{ st_head }}</h2>
+        </div>
+        <div class="sjw-intro__body">
           {% if book.statement_title and book.statement_title != '' %}<p class="smm-subtitle smm-statement-title">{{ book.statement_title | escape }}</p>{% endif %}
           {% if st_body != '' %}<p>{{ st_body | escape | newline_to_br }}</p>{% endif %}
           {% for para in statement_paras %}{% unless para == book.lead or afterword_paras contains para or para == book.story_zh or para == '' %}<p>{{ para | escape | newline_to_br }}</p>{% endunless %}{% endfor %}
@@ -101,11 +101,8 @@ chapters_note 是攝影端的內部備註，不輸出。statement 裡與 lead／
           <a href="{{ book.flickr_album }}" class="photo-author-text-link" target="_blank" rel="noopener noreferrer">在 Flickr 看完整相簿 ↗</a>
         </div>
       </article>
-      {% if has_chapters or has_afterword or has_story %}
-      <nav class="sjw-toc" aria-label="章節目次">
-        {% for c in book.chapters %}<a href="#chapter-{{ c.number }}"><b>0{{ c.number }}</b>{{ c.title }}</a>{% endfor %}{% if has_afterword %}<a href="#afterword"><b>AFTERWORD</b>後記</a>{% endif %}{% if has_story %}<a href="#story"><b>STORY</b>故事與改寫</a>{% endif %}
-      </nav>
-      {% endif %}
+      {% capture toc_extra %}{% if has_afterword %}<a href="#afterword"><b>AFTERWORD</b>後記</a>{% endif %}{% if has_story %}<a href="#story"><b>STORY</b>故事與改寫</a>{% endif %}{% endcapture %}
+      {% include photography/contact-sheet.html book=book extra=toc_extra %}
     </div>
   </section>
 
@@ -123,7 +120,7 @@ chapters_note 是攝影端的內部備註，不輸出。statement 裡與 lead／
     <div class="photo-author-shell">
       {% if has_chapters %}<h2 class="yx-chapter-title smm-chapter-title" id="{{ sec_id }}-title"><span>0{{ c.number }}</span>{{ c.title }}{% if c.title_en and c.title_en != '' %}<small lang="en">{{ c.title_en }}</small>{% endif %}</h2>{% endif %}
       <div class="sjw-grid">
-        {%- assign pending = false -%}
+        {%- assign pending = false -%}{%- assign wide_n = 0 -%}
         {%- for p in shots -%}
         {%- capture nn %}{% if p.order < 10 %}0{% endif %}{{ p.order }}{% endcapture -%}
         {%- if p.height >= p.width -%}
@@ -138,6 +135,8 @@ chapters_note 是攝影端的內部備註，不輸出。statement 裡與 lead／
         {%- else -%}
           {%- assign cls = 'sjw-figure--wide' -%}
           {%- assign sz = '(max-width: 720px) calc(100vw - 28px), (max-width: 1368px) calc(100vw - 48px), 1320px' -%}
+          {%- assign wide_n = wide_n | plus: 1 -%}{%- assign wide_m = wide_n | modulo: 4 -%}
+          {%- if wide_m == 1 -%}{%- assign cls = 'sjw-figure--wide sjw-figure--bleed' -%}{%- assign sz = '100vw' -%}{%- endif -%}
         {%- endif %}
         <figure class="sjw-figure {{ cls }}" id="photo-{{ nn }}">
           <a href="{% include flickr/url.html id=p.flickr_id image=p.image %}" class="portfolio-lightbox" data-gallery="smm-book" title="No.{{ nn }}｜{{ sec_label }}">
@@ -221,24 +220,28 @@ chapters_note 是攝影端的內部備註，不輸出。statement 裡與 lead／
         </div>
       </header>
       <div class="photo-author-archive-grid">
-        <a href="{{ book.flickr_album }}" class="photo-author-archive-card" target="_blank" rel="noopener noreferrer">
-          <h3>在 Flickr 看完整相簿</h3>
-          <p>{{ book.flickr_album_title }}。{{ book.count }} 張各自上傳，可逐張檢視。</p>
-          <span>前往 Flickr ↗</span>
-        </a>
         {% if next_v %}{% assign nb = site.data[next_v.data] %}
-        <a href="{{ next_v.url | relative_url }}" class="photo-author-archive-card">
+        {% assign sib_cover = nb.photos | where: "order", nb.cover_photo | first %}
+        <a href="{{ next_v.url | relative_url }}" class="photo-author-archive-card sjw-next">
+          {% include photography/next-cover.html cover=sib_cover title=nb.title %}
           <h3>下一冊《{{ nb.title }}》</h3>
           <p>{{ nb.lead }}</p>
           <span>{% assign nb_idx = nb.volume | minus: 1 %}翻開第{{ vol_names[nb_idx] }}冊 →</span>
         </a>
         {% elsif prev_v %}{% assign pb = site.data[prev_v.data] %}
-        <a href="{{ prev_v.url | relative_url }}" class="photo-author-archive-card">
+        {% assign sib_cover = pb.photos | where: "order", pb.cover_photo | first %}
+        <a href="{{ prev_v.url | relative_url }}" class="photo-author-archive-card sjw-next">
+          {% include photography/next-cover.html cover=sib_cover title=pb.title %}
           <h3>上一冊《{{ pb.title }}》</h3>
           <p>{{ pb.lead }}</p>
           <span>{% assign pb_idx = pb.volume | minus: 1 %}回到第{{ vol_names[pb_idx] }}冊 →</span>
         </a>
         {% endif %}
+        <a href="{{ book.flickr_album }}" class="photo-author-archive-card" target="_blank" rel="noopener noreferrer">
+          <h3>在 Flickr 看完整相簿</h3>
+          <p>{{ book.flickr_album_title }}。{{ book.count }} 張各自上傳，可逐張檢視。</p>
+          <span>前往 Flickr ↗</span>
+        </a>
         <a href="{{ series.url | relative_url }}" class="photo-author-archive-card">
           <h3>系列《{{ series.title }}》</h3>
           <p>{{ book.series_statement | split: "

@@ -1,4 +1,22 @@
-<header class="photo-subpage-hero">
+{%- comment -%}
+攝影子頁開場。必填 eyebrow、title、intro；primary_url／primary_label、secondary_url／secondary_label 選填。
+寫真集另傳 cover（book.photos 的一筆）、gallery、cover_title：封面照片當開場，一律原比例、不裁切。
+橫幅封面撐滿螢幕寬，書名壓在照片上，往下捲書名淡出、照片完整露出；直幅與方形封面等於一個畫面高，放在右邊。
+{%- endcomment -%}
+{%- assign sh_cover = include.cover -%}
+{%- if sh_cover -%}
+  {%- assign sh_shape = 'port' -%}
+  {%- if sh_cover.width > sh_cover.height -%}{%- assign sh_shape = 'land' -%}{%- elsif sh_cover.width == sh_cover.height -%}{%- assign sh_shape = 'square' -%}{%- endif -%}
+  {%- assign sh_id = sh_cover.flickr_id | default: site.data.flickr_image_paths[sh_cover.image] | append: '' -%}
+  {%- assign sh_key = page.url | split: '/' | last -%}
+  {%- assign sh_right = false -%}{%- if sh_shape == 'land' and site.data.photobook_hero.right contains sh_key -%}{%- assign sh_right = true -%}{%- endif -%}
+  {%- assign sh_small = site.data.flickr_static[sh_id].src | replace: '_b.jpg', '_n.jpg' -%}
+{%- endif -%}
+<header class="photo-subpage-hero{% if sh_cover %} photo-cover-hero photo-cover-hero--{{ sh_shape }}{% if sh_right %} photo-cover-hero--right{% endif %}{% endif %}"{% if sh_cover %} style="--w:{{ sh_cover.width }};--h:{{ sh_cover.height }}"{% endif %}>
+  {% if sh_cover %}{% if sh_shape != 'land' and sh_small %}<span class="photo-cover-glow" aria-hidden="true" style="background-image:url('{{ sh_small }}')"></span>{% endif %}
+  <a class="photo-cover-photo portfolio-lightbox" href="{% include flickr/url.html id=sh_cover.flickr_id image=sh_cover.image %}" data-gallery="{{ include.gallery }}" title="{{ include.cover_title }}">
+    <img {% include flickr/source.html id=sh_cover.flickr_id image=sh_cover.preview %} sizes="{% if sh_shape == 'land' %}100vw{% else %}(max-width: 900px) 100vw, 56vw{% endif %}" alt="{{ sh_cover.alt }}" width="{{ sh_cover.width }}" height="{{ sh_cover.height }}" fetchpriority="high" decoding="async">
+  </a>{% endif %}
   <div class="photo-author-shell">
     <p class="photo-author-eyebrow">{{ include.eyebrow }}</p>
     <h1>{{ include.title }}</h1>
@@ -12,3 +30,4 @@
     {% endif %}
   </div>
 </header>
+{% if sh_cover %}<script>(function(){var h=document.querySelector(".photo-cover-hero"),t=0;if(!h)return;function f(){t=0;h.style.setProperty("--out",Math.min(1,Math.max(0,(window.pageYOffset-30)/220)).toFixed(3));}window.addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(f);},{passive:true});f();})();</script>{% endif %}

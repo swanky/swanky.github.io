@@ -22,7 +22,8 @@ permalink: /nft/photobook/seven-names-eight-presences/
 {% assign cover = book.photos | where: "order", book.cover_photo | first %}
 <main id="main" class="photo-author-page photo-author-subpage sjw-page nse-page">
   {% capture pdf_url %}{% include photography/download-url.html path=book.pdf %}{% endcapture %}{% assign pdf_url = pdf_url | strip %}
-  {% include photography/subpage-hero.html eyebrow="NFT CHARACTERS · 2026 · 42 PHOTOGRAPHS" title=book.title intro=book.description primary_url="#chapter-01" primary_label="開始閱讀 42 張" secondary_url=pdf_url secondary_label="下載完整寫真集" %}
+  {% capture hero_cover_title %}封面 No.{{ cover.order }} {{ cover.title }}｜{{ cover.caption }}{% endcapture %}
+  {% include photography/subpage-hero.html eyebrow="NFT CHARACTERS · 2026 · 42 PHOTOGRAPHS" title=book.title intro=book.description primary_url="#chapter-01" primary_label="開始閱讀 42 張" secondary_url=pdf_url secondary_label="下載完整寫真集" cover=cover gallery="nse-cover" cover_title=hero_cover_title %}
   <nav class="photo-author-quick-nav" aria-label="作品導覽"><span>NFT 寫真集</span><div>
     <a href="{{ '/nft/' | relative_url }}">NFT 策展</a>
     <a href="{{ '/photography/models/work/' | relative_url }}">全部寫真集</a>
@@ -33,20 +34,17 @@ permalink: /nft/photobook/seven-names-eight-presences/
   <section class="photo-author-section" id="statement" aria-labelledby="statement-title">
     <div class="photo-author-shell">
       <p class="sjw-meta">{{ book.count }} 張影像 · {{ book.chapters.size }} 章 · 七位角色／八個呈現 · {{ book.pdf_pages }} 頁完整寫真集</p>
-      <article class="photo-author-series-card sjw-cover">
-        <a href="{% include flickr/url.html id=cover.flickr_id image=cover.image %}" class="photo-author-series-media portfolio-lightbox" data-gallery="nse-cover" title="封面 No.{{ cover.order }} {{ cover.title }}｜{{ cover.caption }}">
-          <img {% include flickr/source.html id=cover.flickr_id image=cover.preview %} sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 1368px) 54vw, 713px" alt="{{ cover.alt }}" width="{{ cover.width }}" height="{{ cover.height }}" fetchpriority="high" decoding="async">
-        </a>
-        <div class="photo-author-series-copy">
+      <article class="sjw-intro">
+        <div class="sjw-intro__head">
           <p class="photo-author-eyebrow">STATEMENT · 創作說明</p>
           <h2 id="statement-title">七個名字，並不只有七種在場。</h2>
+        </div>
+        <div class="sjw-intro__body">
           <p>{{ book.statement }}</p>
           <a href="{{ book.flickr_album }}" class="photo-author-text-link" target="_blank" rel="noopener noreferrer">前往 Flickr 相簿 ↗</a>
         </div>
       </article>
-      <nav class="sjw-toc" aria-label="章節目次">
-        {% for c in book.chapters %}<a href="#chapter-{{ c.id }}"><b>{{ c.id }}</b>{{ c.title }}</a>{% endfor %}
-      </nav>
+      {% include photography/contact-sheet.html book=book by="id" anchor="id" %}
     </div>
   </section>
 
@@ -62,7 +60,7 @@ permalink: /nft/photobook/seven-names-eight-presences/
         <div><h2 id="chapter-{{ c.id }}-title">{{ c.title }}</h2><p class="nse-chapter-copy">{{ c.copy }}</p><p class="sjw-count">{{ shots.size }} 張 · No.{{ first_no }}–{{ last_no }}</p></div>
       </header>
       <div class="sjw-grid">
-        {%- assign pending = false -%}
+        {%- assign pending = false -%}{%- assign wide_n = 0 -%}
         {%- for p in shots -%}
         {%- capture nn %}{% if p.order < 10 %}0{% endif %}{{ p.order }}{% endcapture -%}
         {%- if p.height > p.width -%}
@@ -80,6 +78,8 @@ permalink: /nft/photobook/seven-names-eight-presences/
         {%- else -%}
           {%- assign cls = 'sjw-figure--wide' -%}
           {%- assign sz = '(max-width: 720px) calc(100vw - 28px), (max-width: 1368px) calc(100vw - 48px), 1320px' -%}
+          {%- assign wide_n = wide_n | plus: 1 -%}{%- assign wide_m = wide_n | modulo: 4 -%}
+          {%- if wide_m == 1 -%}{%- assign cls = 'sjw-figure--wide sjw-figure--bleed' -%}{%- assign sz = '100vw' -%}{%- endif -%}
         {%- endif %}
         <figure class="sjw-figure {{ cls }}" id="photo-{{ nn }}">
           <a href="{% include flickr/url.html id=p.flickr_id image=p.image %}" class="portfolio-lightbox" data-gallery="nse-book" title="No.{{ nn }} {{ p.title }}｜{{ p.caption }}" aria-label="放大第 {{ p.order }} 張：{{ p.title }}">

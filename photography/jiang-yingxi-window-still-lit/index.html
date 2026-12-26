@@ -39,26 +39,25 @@ permalink: /photography/jiang-yingxi-window-still-lit/
 {% capture hero_intro %}{{ book.lead }}{% endcapture %}
 {% capture pdf_label %}下載完整寫真集（{{ pdf_size }}）{% endcapture %}
 <main id="main" class="photo-author-page photo-author-subpage sjw-page yx-page">
-  {% include photography/subpage-hero.html eyebrow="VIRTUAL TALENT · 2026 · 36 PHOTOGRAPHS" title=book.title intro=hero_intro primary_url="#chapter-1" primary_label="開始閱讀 36 張" secondary_url=book.pdf secondary_label=pdf_label %}
+  {% capture hero_cover_title %}封面 No.{{ cover_nn }} {{ cover.title }}｜{{ cover.caption }}{% endcapture %}
+  {% include photography/subpage-hero.html eyebrow="VIRTUAL TALENT · 2026 · 36 PHOTOGRAPHS" title=book.title intro=hero_intro primary_url="#chapter-1" primary_label="開始閱讀 36 張" secondary_url=book.pdf secondary_label=pdf_label cover=cover gallery="yx-cover" cover_title=hero_cover_title %}
   {% include photography/subpage-nav.html %}
 
   <section class="photo-author-section" id="statement" aria-labelledby="statement-title">
     <div class="photo-author-shell">
       <p class="sjw-meta">{{ book.count }} 張原創影像 · {{ book.chapters.size }} 章 · 圖片可點開放大，用左右鍵逐張看 · 每張的標題與一句話收在書末圖目錄</p>
-      <article class="photo-author-series-card sjw-cover">
-        <a href="{% include flickr/url.html id=cover.flickr_id image=cover.image %}" class="photo-author-series-media portfolio-lightbox" data-gallery="yx-cover" title="封面 No.{{ cover_nn }} {{ cover.title }}｜{{ cover.caption }}">
-          <img src="{{ book.og_image | relative_url }}" srcset="{{ '/assets/img/photography/jiang-yingxi-window-still-lit/cover-card.jpg' | relative_url }} 640w, {{ book.og_image | relative_url }} 1600w" sizes="(max-width: 720px) calc(100vw - 28px), (max-width: 1368px) 54vw, 713px" alt="{{ cover.alt }}" width="1600" height="900" fetchpriority="high" decoding="async">
-        </a>
-        <div class="photo-author-series-copy">
+      <article class="sjw-intro">
+        <div class="sjw-intro__head">
           <p class="photo-author-eyebrow">ABOUT · {{ book.model }}</p>
           <h2 id="statement-title" class="smm-statement-head">{{ book.lead }}</h2>
+        </div>
+        <div class="sjw-intro__body">
           <p>{{ book.description }}</p>
           <a href="{{ book.flickr_album }}" class="photo-author-text-link" target="_blank" rel="noopener noreferrer">在 Flickr 看完整相簿 ↗</a>
         </div>
       </article>
-      <nav class="sjw-toc" aria-label="章節目次">
-        {% for c in book.chapters %}<a href="#chapter-{{ c.number }}"><b>0{{ c.number }}</b>{{ c.title }}</a>{% endfor %}<a href="#photo-index"><b>INDEX</b>圖目錄</a>
-      </nav>
+      {% capture toc_extra %}<a href="#photo-index"><b>INDEX</b>圖目錄</a>{% endcapture %}
+      {% include photography/contact-sheet.html book=book extra=toc_extra %}
     </div>
   </section>
 
@@ -68,7 +67,7 @@ permalink: /photography/jiang-yingxi-window-still-lit/
     <div class="photo-author-shell">
       <h2 class="yx-chapter-title" id="chapter-{{ c.number }}-title"><span>0{{ c.number }}</span>{{ c.title }}</h2>
       <div class="sjw-grid{% if quiet %} yx-grid{% endif %}">
-        {%- assign pending = false -%}
+        {%- assign pending = false -%}{%- assign wide_n = 0 -%}
         {%- for p in shots -%}
         {%- capture nn %}{% if p.order < 10 %}0{% endif %}{{ p.order }}{% endcapture -%}
         {%- if p.height >= p.width -%}
@@ -83,6 +82,8 @@ permalink: /photography/jiang-yingxi-window-still-lit/
         {%- else -%}
           {%- assign cls = 'sjw-figure--wide' -%}
           {%- assign sz = '(max-width: 720px) calc(100vw - 28px), (max-width: 1368px) calc(100vw - 48px), 1320px' -%}
+          {%- assign wide_n = wide_n | plus: 1 -%}{%- assign wide_m = wide_n | modulo: 4 -%}
+          {%- if wide_m == 1 -%}{%- assign cls = 'sjw-figure--wide sjw-figure--bleed' -%}{%- assign sz = '100vw' -%}{%- endif -%}
         {%- endif %}
         <figure class="sjw-figure {{ cls }}" id="photo-{{ nn }}">
           <a href="{% include flickr/url.html id=p.flickr_id image=p.image %}" class="portfolio-lightbox" data-gallery="yx-book" title="No.{{ nn }} {{ p.title }}｜{{ p.caption }}">
