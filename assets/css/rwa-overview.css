@@ -20,6 +20,9 @@
 .rw-set .ak-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .rw-set .ak-pick > span { margin-right: 3px; color: var(--fx-muted); font-size: 14.5px; }
 
+/* 還沒輪到的步驟：淡一點，但字要讀得清楚 */
+.fx-js .rw [data-on]:not([data-in]):not(.is-on) { opacity: .56; filter: saturate(.6); }
+
 /* ---------- 帳本 ---------- */
 .post-content .rw .rw-book {
   position: relative;
@@ -160,6 +163,18 @@
   .post-content .rw-ask { margin-left: 10px !important; padding: 10px 12px; font-size: 15px; }
 }
 
+/* 兩種一開始就並排；講到哪一種，那一邊亮起來 */
+.rw-two .rw-col, .rw-two .rw-ask { transition: opacity .4s ease; }
+.fx-js .rw-two[data-step="1"] .rw-col.is-born, .fx-js .rw-two[data-step="2"] .rw-col:not(.is-born) { opacity: .56; }
+.fx-js .rw-two:is([data-step="1"], [data-step="2"]) .rw-ask { opacity: .7; }
+.rw-col.is-hot .rw-kind { box-shadow: 0 0 0 2px var(--gold); }
+.fx-js .rw-col.is-hot .rw-tok .bi { animation: rw-pop .6s cubic-bezier(.2, .9, .3, 1.4); }
+.fx-js .rw-two .rw-tie::before { transform-origin: top; }
+.fx-js .rw-col.is-hot .rw-tie::before { animation: rw-drop .6s ease both; }
+@keyframes rw-pop { from { transform: scale(.7); } to { transform: none; } }
+@keyframes rw-drop { from { transform: scaleY(0); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rw-col .rw-tok .bi, .rw-col .rw-tie::before { animation: none !important; } }
+
 /* ---------- 圖 3：券款對付 ---------- */
 .rw-ex { display: grid; grid-template-columns: 124px minmax(0, 1fr) 124px; grid-template-rows: auto auto auto; gap: 14px 16px; align-items: center; }
 .post-content .rw-side { grid-row: 1 / 3; align-self: stretch; display: grid; align-content: center; justify-items: center; gap: 2px; padding: 14px 6px; border: 1.5px solid rgba(170, 196, 255, .4); border-radius: 14px; background: rgba(255, 255, 255, .06); color: #c7d4f3; font-size: 14.5px; text-align: center; }
@@ -251,13 +266,17 @@
 .rw-nums span { line-height: 1.25; }
 .rw-nums small { display: block; font-size: 14px; }
 .rw-nums b { color: #fff; font-size: 29px; font-weight: 800; letter-spacing: -.01em; }
+.rw-nums .is-late b { transition: color .3s ease; }
+.rw-nums .is-late.is-hot b { color: var(--gold); }
+.rw-rg > b { transition: color .3s ease; }
+.rw-rg.is-hot > b { color: var(--gold); }
 .rw-nums > .bi { padding-bottom: 6px; color: var(--gold); font-size: 20px; }
 .rw-bars { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px 8px; }
 .rw-bars i { position: relative; height: 34px; background: linear-gradient(#ffe9ad 0 24%, #eeb63f 24% 88%, #b57a18); clip-path: polygon(11% 0, 89% 0, 100% 100%, 0 100%); }
 .rw-bars i::after { content: ""; position: absolute; left: 26%; right: 26%; top: 52%; height: 3px; border-radius: 2px; background: rgba(120, 76, 8, .45); }
 .rw-bars i.is-cut { clip-path: polygon(11% 0, 71.500% 0, 71.500% 100%, 0 100%); }
 .rw-bars i.is-then { background: linear-gradient(#fff 0 24%, #ffd876 24% 88%, #c98a1f); filter: drop-shadow(0 0 7px rgba(255, 201, 61, .9)); }
-.fx-js .rw-size .rw-bars i:not(.is-then) { opacity: 0; transform: translateY(-20px); transition: opacity .25s ease, transform .35s cubic-bezier(.3, .8, .4, 1.2); }
+.fx-js .rw-size .rw-bars i:not(.is-then) { opacity: .2; transform: translateY(-5px); transition: opacity .25s ease, transform .35s cubic-bezier(.3, .8, .4, 1.2); }
 .fx-js .rw-size.is-grown .rw-bars i { opacity: 1; transform: none; }
 .post-content .rw-key { display: flex; align-items: center; gap: 9px; margin-top: 12px !important; color: #dbe5ff; font-size: 15px; }
 .rw-key i { flex: none; width: 34px; height: 17px; background: linear-gradient(#ffe9ad 0 24%, #eeb63f 24%); clip-path: polygon(11% 0, 89% 0, 100% 100%, 0 100%); }
@@ -304,6 +323,7 @@
 .rw-stop.is-meet::after { content: ""; position: absolute; left: 9px; bottom: 100%; width: 0; height: 30px; margin-bottom: -2px; border-left: 4px dotted #ffd76b; }
 .rw-stop.is-join { grid-area: 2 / 5 / 5 / 6; align-self: center; z-index: 2; padding: 20px 15px 17px; border: 3px dashed var(--gold); border-radius: 17px; background: #0d1a40; text-align: center; }
 .rw-stop.is-join::before { display: none; }
+.fx-js .rw .rw-stop.is-join[data-on]:not([data-in]):not(.is-on) { opacity: 1; filter: saturate(.4) brightness(.72); } /* 後面有線穿過，不能變透明 */
 .rw-stop.is-join .bi { display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto 8px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #ffeeb9, #e9ac38 58%, #9c660f); color: #3a2706; font-size: 28px; box-shadow: 0 0 24px rgba(79, 176, 255, .7); }
 @media (max-width: 767px) {
   .rw-lines { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; gap: 0 18px; padding: 14px 12px 16px; }
@@ -337,6 +357,10 @@
 .rw-ver b { display: block; color: #ffd76b; font-size: 18.5px; }
 .post-content .rw-next { margin: 13px 0 0; font-size: 16px; }
 .rw-next .bi { margin-left: 6px; }
+.post-content .rw-help { margin: 16px 0 0; color: var(--fx-ink); font-size: 16px; line-height: 1.65; }
+.post-content .rw-next { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 10px; }
+.post-content .rw-next .rw-mail { display: inline-flex; align-items: center; min-height: 46px; padding: 8px 24px; border-radius: 10px; background: #E5A300; color: #232020; font-weight: 700; text-decoration: none; }
+.post-content .rw-next .rw-mail:hover { background: #ffc93d; color: #232020; }
 @media (scripting: none) { .rw-q3 fieldset button { pointer-events: none; } }
 
 /* ---------- 內文清單：原文照留，換成比較好掃的樣子 ---------- */

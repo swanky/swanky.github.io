@@ -4,6 +4,22 @@
 .post-content .gs code { padding: 0; border: 0; background: none; color: inherit; font-family: var(--mono); font-size: .95em; }
 .post-content .gs .fx-notes code { padding: 0 .3em; border-radius: 5px; background: rgba(255, 255, 255, .75); color: #6d4a00; }
 
+/* 還沒輪到的步驟：淡一點，但字要讀得清楚 */
+.fx-js .gs [data-on]:not([data-in]):not(.is-on) { opacity: .62; filter: saturate(.5); }
+
+/* ---------- 工作流：一步一列，要打的指令是黑底，要說的話是藍底 ---------- */
+.post-content .gf { margin: 1.2em 0 1.6em; padding: 0; border-top: 1px solid #e4ddd0; list-style: none; counter-reset: gf; font-family: "Lato", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; }
+.post-content .gf li { position: relative; display: grid; grid-template-columns: minmax(0, 17em) minmax(0, 1fr); align-items: center; gap: 4px 22px; margin: 0; padding: 11px 0 11px 40px; border-bottom: 1px solid #e4ddd0; font-size: 1rem; line-height: 1.65; counter-increment: gf; }
+.post-content .gf li::before { content: counter(gf); position: absolute; left: 0; top: 13px; width: 26px; height: 26px; border: 1.5px solid #d8c48d; border-radius: 50%; color: #7a5200; font-size: 14px; font-weight: 700; line-height: 23px; text-align: center; }
+.post-content .gf p { margin: 0; color: #4a463f; }
+.post-content .gf li > code { justify-self: start; padding: 5px 14px; border-radius: 8px; background: #17243b; color: #ffdb8c; font-family: Consolas, "Cascadia Mono", "SFMono-Regular", Menlo, monospace; font-size: 15.5px; font-weight: 700; }
+.post-content .gf p code { color: #655c50; }
+.post-content .gf .is-say { grid-template-columns: minmax(0, 1fr) auto; }
+.post-content .gf q { grid-column: 1 / -1; justify-self: start; padding: 9px 15px; border-radius: 4px 14px 14px 14px; background: #e9f1fc; color: #17243b; font-weight: 600; quotes: "「" "」"; }
+.post-content .gf .is-do b { font-size: 1.05rem; }
+.gf .gs-copy { margin: 2px 0 0; white-space: nowrap; }
+@media (max-width: 640px) { .post-content .gf li:not(.is-say) { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- 夜裡的工具牆：洞洞板＋一條黃銅橫桿 ---------- */
 .gs-board {
   position: relative;
@@ -45,7 +61,8 @@
 .post-content .gs-stops code { color: #ffdb8c; font-size: 13px; white-space: nowrap; }
 .gs-stops .is-gone code { text-decoration: line-through; text-decoration-color: rgba(255, 219, 140, .7); }
 .gs-stops small { color: #b9c8ec; font-size: 13px; line-height: 1.35; text-align: center; }
-.gs-map.is-on .gs-stops li.is-off { opacity: .34; }
+.gs-map.is-on .gs-stops li.is-off .bi { opacity: .42; }
+.gs-map.is-on .gs-stops li.is-off :is(b, code, small) { opacity: .82; }
 .gs-stops li { transition: opacity .3s ease; }
 .gs-stops li.is-now .bi { transform: scale(1.14); box-shadow: 0 0 0 4px rgba(255, 201, 61, .3), 0 0 28px 4px rgba(255, 201, 61, .55), inset 0 1.5px 0 rgba(255, 255, 255, .75); }
 .gs-map.is-say .gs-stops code, .gs-map.is-say .gs-stops small { visibility: hidden; }
@@ -58,8 +75,8 @@
 .post-content .gs .fx-notes q { quotes: "「" "」"; font-weight: 600; }
 .post-content .gs .fx-notes small { display: block; margin-top: 2px; color: #655c50; font-size: 13.5px; }
 .gs-map .fx-notes li { padding-right: 16px; }
-.gs-map .gs-copy { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin: 6px 0 2px; padding: 3px 14px; border: 1px solid rgba(109, 74, 0, .45); border-radius: 999px; background: #fff; color: #4b3300; font: 600 14px/1.4 "Lato", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; cursor: pointer; }
-.gs-map .gs-copy:focus-visible { outline: 3px solid #1f5fd0; outline-offset: 2px; }
+:is(.gs-map, .gf) .gs-copy { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin: 6px 0 2px; padding: 3px 14px; border: 1px solid rgba(109, 74, 0, .45); border-radius: 999px; background: #fff; color: #4b3300; font: 600 14px/1.4 "Lato", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; cursor: pointer; }
+:is(.gs-map, .gf) .gs-copy:focus-visible { outline: 3px solid #1f5fd0; outline-offset: 2px; }
 
 @media (max-width: 767px) {
   .gs-board { padding: 30px 8px 14px; }

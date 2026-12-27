@@ -150,6 +150,12 @@
     });
   }
 
+  /* ---------- 三條工作流：要說的那幾句也能複製 ---------- */
+  function flow() {
+    if (!navigator.clipboard) return;
+    $$('.post-content .gf q').forEach(function (q) { q.parentNode.appendChild(copier('gs-copy', q.textContent.trim(), '複製這句', {})); });
+  }
+
   /* ---------- 圖 8：每一句都能複製 ---------- */
   function swap() {
     if (!navigator.clipboard) return;
@@ -159,7 +165,7 @@
     });
   }
 
-  function init() { map(); page(); guard(); swap(); }
+  function init() { map(); page(); guard(); swap(); flow(); }
   /* 要在 article-fx.js 建好各圖之前掛上 fx:step 監聽 */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

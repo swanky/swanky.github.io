@@ -21,10 +21,10 @@ tags: ["gstack", "Claude Code"]
 extra_head: |
   <link rel="stylesheet" href="/assets/css/article-fx.css?v=20261224">
   <link rel="stylesheet" href="/assets/css/article-kit.css?v=20261226">
-  <link rel="stylesheet" href="/assets/css/gstack-guide.css?v=20261226">
+  <link rel="stylesheet" href="/assets/css/gstack-guide.css?v=20261227">
   <script src="/assets/js/article-fx.js?v=20261224" defer></script>
   <script src="/assets/js/article-kit.js?v=20261226" defer></script>
-  <script src="/assets/js/gstack-guide.js?v=20261226" defer></script>
+  <script src="/assets/js/gstack-guide.js?v=20261227" defer></script>
 ---
 
 2026 年 12 月 25 日，gstack 一次刪掉三個指令。其中的 `/qa`，這篇文章上一版還排在「新手最推薦先熟的 5 顆」裡。[[1]](https://github.com/garrytan/gstack/releases/tag/v1.115.0.0)
@@ -41,7 +41,7 @@ extra_head: |
     <li><strong>新手先練 3 個</strong>：<code>/office-hours</code>（動手前把題目問清楚）、<code>/review</code>（merge 前審查）、<code>/gstack-ship</code>（送出）。工程大一點，再加 <code>/autoplan</code> 把規劃一次做完。</li>
     <li><strong>五個指令已經退役</strong>：<code>/qa</code>、<code>/qa-only</code>、<code>/design-review</code>、<code>/cso</code>、<code>/investigate</code>。官方拿它們跟「直接用說的」比，沒有比較好，就刪了。<a href="#swap">現在改說哪句話，看這張表</a>。</li>
     <li><strong>最大誤區</strong>：把它當一包超大 prompt——它的價值在節奏與分工，不在單顆指令多神。</li>
-    <li><strong>版本提醒</strong>：本文對照 gstack v1.115.0.0（2026 年 12 月 25 日）。團隊導入官方推薦 <code>./setup --team</code>，不要再把整包複製進 repo。</li>
+    <li><strong>版本提醒</strong>：本文對照 gstack v1.115.0.0（2026 年 12 月 25 日）。看過舊版的人，直接看 <a href="#dec-2026">12 月更新的六件事</a>。團隊導入官方推薦 <code>./setup --team</code>，不要再把整包複製進 repo；程式會送到哪裡，<a href="#2-讓團隊一起用改用-team-mode不要再複製整包">裝之前先看這段</a>。</li>
   </ul>
 </div>
 
@@ -84,7 +84,7 @@ extra_head: |
           </span>
         </li>
         <li>
-          <a href="#核心-skill-詳解新手最先該學的-8-顆">核心 skill 詳解（8 顆）</a>
+          <a href="#核心-skill-詳解新手最先該學的-8-顆">核心 skill 詳解：八種情境</a>
           <span class="article-toc-sub">
             <a href="#1-office-hours先把問題問對">/office-hours</a>
             <a href="#2-plan-ceo-review幫你砍-scope也幫你找到更值得做的版本">/plan-ceo-review</a>
@@ -122,7 +122,7 @@ extra_head: |
         <li><a href="#dec-2026">2026 年 12 月更新：開始往下拿</a></li>
         <li><a href="#2026-年-8-月更新這半年多出來的東西">2026 年 8 月更新：新增了什麼</a></li>
         <li><a href="#gstack-最容易踩的坑">最容易踩的坑</a></li>
-        <li><a href="#新手最推薦先熟的-5-顆">最推薦先熟的 5 顆</a></li>
+        <li><a href="#新手最推薦先熟的-5-顆">練熟三個之後的五個習慣</a></li>
         <li><a href="#常見問題">常見問題</a></li>
         <li><a href="#我的實務建議把-gstack-當成團隊開發規範">當成團隊開發規範</a></li>
         <li><a href="#結語">結語</a></li>
@@ -254,6 +254,14 @@ cd ~/.claude/skills/gstack
 
 早期的做法是把整個 gstack 目錄複製進專案的 `.claude/skills/`。這招現在**不建議**了——每個 repo 都會存下一份當時的版本，過幾週就開始各人版本不同。官方改成 team mode：專案裡不用存整份 gstack，只放共用的設定和檢查程式，每次開 session 自動檢查更新（每小時最多一次，斷網也不會卡住）。
 
+**公司的程式會送到哪裡？** `/review`、`/gstack-ship`、`/office-hours` 和幾道規劃審查，可能會請另一家的模型再看一次。看的時候，相關的程式、改動或計畫會送到你自己登入的那個服務，例如 Codex；第一次送出前，畫面上會說送到哪一家、用哪個帳號。[[15]](https://github.com/garrytan/gstack/blob/v1.115.0.0/docs/privacy.md) 公司不允許外送的話，裝好之後先跑這一行，再開始用：
+
+```bash
+~/.claude/skills/gstack/bin/gstack-config set codex_reviews disabled
+```
+
+關掉以後，自己打 `/codex` 點名要它看，還是會送出去。使用統計是另一回事，預設關閉，[下面有一段專門說明](#8-順手提一下隱私)。
+
 在專案根目錄執行：
 
 ```bash
@@ -261,6 +269,11 @@ cd ~/.claude/skills/gstack
 ```
 
 `required` 是「沒裝就擋下來」，想改成柔性提醒就把它換成 `optional`。選 `required` 的話，每位同事的電腦都要有 Node.js，因為擋人的那支檢查是用它跑的。
+
+<aside class="article-cta-mid">
+  <p>想讓整個團隊照同一套流程開發？可以從 2–3 小時的導入開始，也有 9 堂完整培訓。</p>
+  <a href="{{ '/education/agentic-engineering/' | relative_url }}" onclick="if(window.gtag){gtag('event','service_page_click',{service:'agentic_engineering_training',cta_position:'team',from_page:'{{ page.url }}'});}">看企業培訓方案 &rarr;</a>
+</aside>
 
 ### 3) 其他 agent 也能用
 
@@ -286,7 +299,7 @@ gstack 現在的支援表列了十三種 AI coding agent。`./setup` 預設只�
 
 在 Codex CLI 裡，指令開頭改用 `$`，例如 `$office-hours`。危險指令檢查和 `/freeze` 在 Claude Code 會真的擋下來；Codex 要 0.170 以上，並同意 gstack 的檢查程式；其他工具只會提醒，不會擋。
 
-OpenClaw 還有一條路：它透過 ACP 開 Claude Code session，只要 Claude Code 這邊裝好，gstack 的技能就直接可用。上一版提過、從 ClawHub 安裝的那幾顆是 4 月的舊版本，官方已經停止更新，裝過的建議移除，免得讀到舊內容。
+OpenClaw 還有一條路：它透過 ACP 開 Claude Code session，只要 Claude Code 這邊裝好，gstack 的技能就直接可用。上一版提過、可以從 ClawHub 安裝的四顆（`/office-hours`、`/plan-ceo-review`、`/investigate`、`/retro` 的 OpenClaw 版）是 4 月的舊版本，官方已經停止更新。裝過的建議移除，免得讀到舊內容。
 
 ### 4) Windows 使用者一定要知道的一條
 
@@ -383,7 +396,7 @@ Use /browse from gstack for all web browsing. Never use mcp__claude-in-chrome__*
 - **`/document-generate`** <span class="ak-tag is-opt">選裝 dev-tools</span> — 上面那顆是補既有文件的漂移，這顆是文件根本還沒寫時，從程式碼生出缺的那幾類文件。
 - **`/land-and-deploy` 與 `/canary`** <span class="ak-tag is-opt">選裝 release</span> — 前者把「PR 已核准」一路帶到「正式環境已驗證」；後者在部署後持續盯 console 錯誤與效能退化。
 - **`/learn`** <span class="ak-tag is-opt">選裝 ops</span> — 管理 gstack 跨 session 學到的東西（這個專案的慣例、地雷、你的偏好），可以檢視、搜尋、清掉。
-- **`/freeze`** <span class="ak-tag is-core">預設</span> — 把改動限制在單一目錄。
+- **`/freeze`** <span class="ak-tag is-core">預設</span> — 把改動限制在單一目錄。擋的是編輯工具，用指令改檔案擋不住。
 - **`/guard`** <span class="ak-tag is-opt">選裝 dev-tools</span> — 結合 `/careful` 和 `/freeze`，適合高風險環境。
 
 ### 審查類太多了，該用哪一顆？
@@ -402,9 +415,9 @@ Use /browse from gstack for all web browsing. Never use mcp__claude-in-chrome__*
 
 ---
 
-## 核心 skill 詳解：新手最先該學的 8 顆
+## 核心 skill 詳解：八種情境，用指令還是直接說 {#核心-skill-詳解新手最先該學的-8-顆}
 
-這八節照上一版的順序保留。第 6、7 節的指令已經退役，那兩節改成教你怎麼用一句話做到同一件事。
+第一次用，先練 `/office-hours`、`/review`、`/gstack-ship` 三個，其他遇到了再回來查。這八節照上一版的順序保留；第 6、7 節的指令已經退役，那兩節改成教你怎麼用一句話做到同一件事。
 
 ### 1. `/office-hours`：先把問題問對
 
@@ -550,19 +563,19 @@ Use /browse from gstack for all web browsing. Never use mcp__claude-in-chrome__*
 
 ### 工作流 A：新功能開發
 
-```text
-/office-hours
-/plan-ceo-review
-/plan-eng-review
-/plan-design-review   ← 若有 UI（要加裝 design 包）
-開始實作
-/review
-像使用者一樣測一次     ← 直接用說的，以前是 /qa
-/gstack-ship          ← 以前叫 /ship
-/setup-deploy         ← 第一次部署前跑一次，設定平台和正式站網址（要加裝 release 包）
-/land-and-deploy      ← PR 核准後，一路帶到正式環境驗證（同一包）
-/canary               ← 部署後盯一段時間（同一包）
-```
+<ol class="gf">
+  <li><code>/office-hours</code><p>先把題目問對</p></li>
+  <li><code>/plan-ceo-review</code><p>看值不值得做，順手砍範圍</p></li>
+  <li><code>/plan-eng-review</code><p>把架構、邊界條件和測試想清楚</p></li>
+  <li><code>/plan-design-review</code><p>有畫面才跑（要加裝 design 包）</p></li>
+  <li class="is-do"><b>開始實作</b></li>
+  <li><code>/review</code><p>找測試抓不到、上線才會出事的錯</p></li>
+  <li class="is-say"><q>像使用者一樣測〈網址或指令〉，把你看到的狀況回報給我，先不要改任何東西。</q><p>以前是 <code>/qa</code>，已退役</p></li>
+  <li><code>/gstack-ship</code><p>跑完測試，開一張 PR。以前叫 <code>/ship</code></p></li>
+  <li><code>/setup-deploy</code><p>第一次部署前跑一次，設定平台和正式站網址（要加裝 release 包）</p></li>
+  <li><code>/land-and-deploy</code><p>PR 核准後，一路帶到正式環境驗證（同一包）</p></li>
+  <li><code>/canary</code><p>部署後盯一段時間（同一包）</p></li>
+</ol>
 
 前面三顆規劃審查如果不想一顆一顆跑，可以直接用 `/autoplan --full` 一次串完，它只會把需要你拍板的取捨拿出來問。
 
@@ -570,16 +583,18 @@ Use /browse from gstack for all web browsing. Never use mcp__claude-in-chrome__*
 
 像是支付、登入、授權、排程、交易、資料同步等：
 
-```text
-/freeze               ← 先把能改的範圍鎖在這個模組；危險指令檢查本來就開著
-/plan-eng-review
-開始實作
-/review
-檢查有沒有資安問題     ← 碰到金流、登入、權限就補這一步，直接用說的，以前是 /cso
-先找原因再修           ← 若測試或驗證時出現不明錯誤，以前是 /investigate
-像使用者一樣測一次
-/gstack-ship
-```
+<ol class="gf">
+  <li><code>/freeze</code><p>讓編輯工具只能改這個模組。用指令改檔案，它擋不住</p></li>
+  <li><code>/plan-eng-review</code><p>先規劃，再動手</p></li>
+  <li class="is-do"><b>開始實作</b></li>
+  <li><code>/review</code><p>找測試抓不到、上線才會出事的錯</p></li>
+  <li class="is-say"><q>檢查這個專案有沒有資安問題。</q><p>碰到金流、登入、權限就補這一步。以前是 <code>/cso</code>，已退役</p></li>
+  <li class="is-say"><q>〈貼上錯誤訊息，或怎麼讓它再發生一次〉。先找出原因再修，修完跑一次測試給我看。</q><p>測試或驗證時出現不明錯誤才用。以前是 <code>/investigate</code>，已退役</p></li>
+  <li class="is-say"><q>像使用者一樣測〈網址或指令〉，把你看到的狀況回報給我，先不要改任何東西。</q><p>以前是 <code>/qa</code>，已退役</p></li>
+  <li><code>/gstack-ship</code><p>跑完測試，開一張 PR</p></li>
+</ol>
+
+危險指令的檢查裝好就一直開著，不必另外打指令。讓 AI 自動執行、旁邊沒有人的時候，「先問你」會變成一行警告，指令照跑（[圖 6](#gs-guard)有實測）。
 
 這條的核心是先加護欄，再做規劃。你不想在 payment 或 auth 模組旁邊讓 Claude 野放。
 
@@ -587,15 +602,15 @@ Use /browse from gstack for all web browsing. Never use mcp__claude-in-chrome__*
 
 這條的四個設計指令都在 design 選裝包。
 
-```text
-/design-consultation  ← 若要重建整體設計系統，先跑這個
-/design-shotgun       ← 還沒想好長什麼樣：一次生成多個版本讓你挑
-/plan-design-review
-/design-html          ← 挑定的版本變成可上線的 HTML
-開始實作
-電腦和手機寬度各看一次，修好並附截圖   ← 直接用說的，以前是 /design-review
-像使用者一樣測一次
-```
+<ol class="gf">
+  <li><code>/design-consultation</code><p>要重建整套設計系統，先跑這個</p></li>
+  <li><code>/design-shotgun</code><p>還沒想好長什麼樣：一次生成多個版本讓你挑</p></li>
+  <li><code>/plan-design-review</code><p>替設計方案打分數，把鬆掉的細節補齊</p></li>
+  <li><code>/design-html</code><p>挑定的版本變成可上線的 HTML</p></li>
+  <li class="is-do"><b>開始實作</b></li>
+  <li class="is-say"><q>用電腦和手機的寬度打開〈網址〉，把看起來不對的地方修好，給我看修改前後的截圖。</q><p>以前是 <code>/design-review</code>，已退役</p></li>
+  <li class="is-say"><q>像使用者一樣測〈網址或指令〉，把你看到的狀況回報給我，先不要改任何東西。</q><p>以前是 <code>/qa</code>，已退役</p></li>
+</ol>
 
 先補設計規格，再做 live-site 的視覺與互動檢查，最後把實際操作流程測一輪。這樣 UI 就不是只修成漂漂亮亮的截圖，而是能真的用。
 
@@ -782,7 +797,7 @@ cd ~ && ~/.claude/skills/gstack/bin/gstack-uninstall --keep-state
 
 gstack 有使用統計，但**預設關閉**，第一次執行會問你要不要開。開了會送技能名稱、耗時、成功失敗、版本、作業系統，以及你用的是哪一種 agent 和模型；不送程式碼、路徑、repo 名稱或你的提示詞。想關掉隨時 `gstack-config set telemetry off`。這點值得知道，因為導入團隊時一定有人會問。[[15]](https://github.com/garrytan/gstack/blob/v1.115.0.0/docs/privacy.md)
 
-另外，`/autoplan` 和 `/review` 請另一家模型幫忙看的時候，程式內容會送到你自己登入的那個服務，例如 Codex。公司的程式不方便外送，就用 `gstack-config set codex_reviews disabled` 關掉。你自己打 `/codex` 點名要它看的時候，還是會送出去。
+另外，`/review`、`/gstack-ship`、`/office-hours` 這些指令請另一家模型幫忙看的時候，相關的程式內容會送到你自己登入的那個服務，例如 Codex。公司的程式不方便外送，就用 `gstack-config set codex_reviews disabled` 關掉。你自己打 `/codex` 點名要它看的時候，還是會送出去。
 
 ---
 
@@ -808,7 +823,7 @@ AI 很容易看你桌上亂，就順手把隔壁房間也掃了。
 
 ---
 
-## 新手最推薦先熟的 5 顆
+## 三個起步指令練熟後，再養成五個習慣 {#新手最推薦先熟的-5-顆}
 
 官方現在的起點只有三個：`/office-hours`、`/review`、`/gstack-ship`。先把這三個練熟，再把下面五個習慣一個一個補上。上一版列的是五顆指令，兩顆退役之後，習慣沒有變，叫法變了：
 

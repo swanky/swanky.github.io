@@ -16,9 +16,9 @@ mid_cta: false  # 小標由 ### 改 ## 後 h2 變多；不在舊文中段新增 
 extra_head: |
   <link rel="stylesheet" href="/assets/css/article-fx.css?v=20261224">
   <link rel="stylesheet" href="/assets/css/article-kit.css?v=20261226">
-  <link rel="stylesheet" href="/assets/css/rwa-overview.css?v=20261226">
+  <link rel="stylesheet" href="/assets/css/rwa-overview.css?v=20261227">
   <script defer src="/assets/js/article-fx.js?v=20261224"></script>
-  <script defer src="/assets/js/rwa-overview.js?v=20261226"></script>
+  <script defer src="/assets/js/rwa-overview.js?v=20261227"></script>
 ---
 
 過去兩年，我花了大量時間研究 RWA（Real World Assets，現實世界資產）。要跟人解釋「資產代幣化」，我喜歡從一本黃金存摺講起。
@@ -29,6 +29,7 @@ extra_head: |
 
 <div class="article-tldr"><span class="article-tldr-label">30 秒結論</span>
 <ul>
+<li>黃金、債券、基金和股票，都可以是 RWA。代幣化，是用數位代幣記錄一項資產上的權利，並依規則移轉這項權利。</li>
 <li>先查代幣代表什麼權利、誰能接手，以及拿回現金或實物的條件。</li>
 <li>券款對付讓交券和付款互為條件。買方仍可能違約，賣方也可能得降價另找買家。</li>
 <li>台灣試驗過用央行準備金代幣支援跨機構交割。穩定幣只是可能的付款工具之一。</li>
