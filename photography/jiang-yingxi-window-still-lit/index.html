@@ -45,7 +45,7 @@ permalink: /photography/jiang-yingxi-window-still-lit/
 
   <section class="photo-author-section" id="statement" aria-labelledby="statement-title">
     <div class="photo-author-shell">
-      <p class="sjw-meta">{{ book.count }} 張原創影像 · {{ book.chapters.size }} 章 · 圖片可點開放大，用左右鍵逐張看 · 每張的標題與一句話收在書末圖目錄</p>
+      <p class="sjw-meta">{{ book.count }} 張原創影像 · {{ book.chapters.size }} 章 · {% include photography/lightbox-hint.html %} · 每張的標題與一句話收在書末圖目錄</p>
       <article class="sjw-intro">
         <div class="sjw-intro__head">
           <p class="photo-author-eyebrow">ABOUT · {{ book.model }}</p>
@@ -56,7 +56,7 @@ permalink: /photography/jiang-yingxi-window-still-lit/
           <a href="{{ book.flickr_album }}" class="photo-author-text-link" target="_blank" rel="noopener noreferrer">在 Flickr 看完整相簿 ↗</a>
         </div>
       </article>
-      {% capture toc_extra %}<a href="#photo-index"><b>INDEX</b>圖目錄</a>{% endcapture %}
+      {% capture toc_extra %}<a href="#photo-index"><b>INDEX</b>圖目錄：{{ book.count }} 張的標題與圖說</a>{% endcapture %}
       {% include photography/contact-sheet.html book=book extra=toc_extra %}
     </div>
   </section>
@@ -121,7 +121,9 @@ permalink: /photography/jiang-yingxi-window-still-lit/
           <ol class="yx-index__list">
             {%- for p in shots %}
             {%- capture nn %}{% if p.order < 10 %}0{% endif %}{{ p.order }}{% endcapture %}
+            {%- assign ix_id = p.flickr_id | append: '' -%}{%- assign ix_src = site.data.flickr_static[ix_id].src | replace: '_b.jpg', '_m.jpg' %}
             <li>
+              <a class="yx-index__pic" href="#photo-{{ nn }}" tabindex="-1" aria-hidden="true"><img src="{{ ix_src }}" alt="" width="{{ p.width }}" height="{{ p.height }}" loading="lazy" decoding="async"></a>
               <span class="yx-index__no">No.{{ nn }}</span>
               <div class="yx-index__copy">
                 <a class="yx-index__title" href="#photo-{{ nn }}">{{ p.title }}</a>

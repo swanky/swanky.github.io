@@ -37,7 +37,7 @@ permalink: /photography/swanky-ji-myths-in-the-making/
 {%- capture hero_intro %}{% for line in intro_lines offset: 1 %}{{ line }}{% endfor %}{% endcapture -%}
 <main id="main" class="photo-author-page photo-author-subpage sjw-page smm-page">
   <div class="smm-open">
-    {% include photography/subpage-hero.html eyebrow=hero_eyebrow title=series.title intro=hero_intro primary_url="#volumes" primary_label="從第一冊開始" %}
+    {% include photography/subpage-hero.html eyebrow=hero_eyebrow title=series.title intro=hero_intro primary_url="#volumes" primary_label="從第一冊開始" secondary_url="#by-title" secondary_label="按書名找" %}
     {%- comment -%} 封面牆：原比例、不裁切。電腦一列 12 的比例（四列），手機一列 6 的比例（八列）；冊號段落照封面直橫排定。 {%- endcomment -%}
     <nav class="smm-wall" aria-label="全系列封面">
       {%- assign wall_i = 0 -%}
@@ -61,6 +61,11 @@ permalink: /photography/swanky-ji-myths-in-the-making/
   </div>
   {% include photography/subpage-nav.html %}
 
+  <nav class="smm-find" id="by-title" aria-labelledby="by-title-h"><div class="photo-author-shell">
+    <h2 id="by-title-h">按書名找<small>每一冊都可以單獨讀</small></h2>
+    <ol>{% for v in series.volumes %}{% assign b = site.data[v.data] %}<li><a href="{{ v.url | relative_url }}"><b>{% if b.volume < 10 %}0{% endif %}{{ b.volume }}</b><span>{{ b.title }}</span></a></li>{% endfor %}</ol>
+  </div></nav>
+
   <section class="photo-author-section" id="volumes" aria-labelledby="volumes-title">
     <div class="photo-author-shell">
       <header class="photo-author-section-head">
@@ -70,21 +75,6 @@ permalink: /photography/swanky-ji-myths-in-the-making/
           <p lang="en">{% for line in intro_en_lines offset: 1 %}{{ line }}{% endfor %}</p>
         </div>
       </header>
-      {%- comment -%} 封面照原比例排成等高的列：先算出每一列的比例總和，再決定每張的寬度。 {%- endcomment -%}
-      {%- assign rows = '' -%}{%- assign row_of = '' -%}{%- assign row_i = 0 -%}{%- assign row_s = 0 -%}{%- assign row_n = 0 -%}
-      {%- for v in series.volumes -%}
-        {%- assign b = site.data[v.data] -%}
-        {%- assign vc = b.photos | where: "order", b.cover_photo | first -%}
-        {%- assign vr = vc.width | times: 1000 | divided_by: vc.height -%}
-        {%- assign row_s = row_s | plus: vr -%}{%- assign row_n = row_n | plus: 1 -%}
-        {%- assign row_of = row_of | append: row_i | append: ',' -%}
-        {%- if row_s >= 2800 or forloop.last -%}
-          {%- if row_s < 2800 -%}{%- assign row_s = 3000 -%}{%- endif -%}
-          {%- assign rows = rows | append: row_s | append: ':' | append: row_n | append: ',' -%}
-          {%- assign row_i = row_i | plus: 1 -%}{%- assign row_s = 0 -%}{%- assign row_n = 0 -%}
-        {%- endif -%}
-      {%- endfor -%}
-      {%- assign rows = rows | split: ',' -%}{%- assign row_of = row_of | split: ',' %}
       <ol class="smm-volumes">
         {% for v in series.volumes %}
         {%- assign b = site.data[v.data] -%}
@@ -92,10 +82,9 @@ permalink: /photography/swanky-ji-myths-in-the-making/
         {%- assign vol_idx = b.volume | minus: 1 %}
         {%- assign vc = b.photos | where: "order", b.cover_photo | first -%}
         {%- assign vr = vc.width | times: 1000 | divided_by: vc.height -%}
-        {%- assign ri = row_of[forloop.index0] | plus: 0 -%}{%- assign rr = rows[ri] | split: ':' %}
-        <li class="smm-volume smm-volume--{% if vr > 1000 %}land{% else %}port{% endif %}" id="vol-{{ vol_no }}" style="--r:{{ vr }};--s:{{ rr[0] }};--n:{{ rr[1] }}">
+        <li class="smm-volume smm-volume--{% if vr > 1000 %}land{% else %}port{% endif %}" id="vol-{{ vol_no }}">
           <a href="{{ v.url | relative_url }}">
-            <img {% include flickr/source.html id=vc.flickr_id image=vc.preview %} sizes="(max-width: 720px) {% if vr > 1000 %}calc(100vw - 28px){% else %}calc(50vw - 21px){% endif %}, {% if vr > 1000 %}48vw{% else %}22vw{% endif %}" alt="史旺姬《{{ b.title }}》封面" width="{{ vc.width }}" height="{{ vc.height }}" loading="lazy" decoding="async">
+            <img {% include flickr/source.html id=vc.flickr_id image=vc.preview %} sizes="(max-width: 720px) calc(100vw - 28px), {% if vr > 1000 %}48vw{% else %}21vw{% endif %}" alt="史旺姬《{{ b.title }}》封面" width="{{ vc.width }}" height="{{ vc.height }}" loading="lazy" decoding="async">
             <span class="smm-volume__no">VOL.{{ vol_no }} · 第{{ vol_names[vol_idx] }}冊</span>
             <span class="smm-volume__title">《{{ b.title }}》</span>
             <span class="smm-volume__en" lang="en">{{ b.title_en }}</span>
@@ -108,7 +97,7 @@ permalink: /photography/swanky-ji-myths-in-the-making/
     </div>
   </section>
 
-  <section class="photo-author-section photo-author-light sjw-closing" id="after" aria-labelledby="after-title">
+  <section class="photo-author-section photo-author-light sjw-closing smm-after" id="after" aria-labelledby="after-title">
     <div class="photo-author-shell">
       <header class="photo-author-section-head">
         <p class="photo-author-eyebrow">SWANKY JI × SWANKY</p>

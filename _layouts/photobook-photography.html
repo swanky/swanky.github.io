@@ -3,11 +3,12 @@ layout: home
 ---
 {% assign book = site.data[page.book_data] %}
 {% capture download_url %}{% include photography/download-url.html path=book.pdf %}{% endcapture %}
+{% capture download_label %}下載完整寫真集{% if page.pdf_size %}（{{ page.pdf_size }}）{% endif %}{% endcapture %}
 {% capture start_label %}開始閱讀 {{ book.count }} 張{% endcapture %}
 {% assign cover = book.photos | where: "order", book.cover_photo | first %}
 <main id="main" class="photo-author-page photo-author-subpage sjw-page nse-page">
   {% capture hero_cover_title %}封面 No.{{ cover.order }} {{ cover.title }}｜{{ cover.caption }}{% endcapture %}
-  {% include photography/subpage-hero.html eyebrow="角色寫真集 · 2026" title=book.title intro=book.description primary_url="#chapter-1" primary_label=start_label secondary_url=download_url secondary_label="下載完整寫真集" cover=cover gallery="nse-cover" cover_title=hero_cover_title %}
+  {% include photography/subpage-hero.html eyebrow="角色寫真集 · 2026" title=book.title intro=book.description primary_url="#chapter-1" primary_label=start_label secondary_url=download_url secondary_label=download_label cover=cover gallery="nse-cover" cover_title=hero_cover_title %}
   <nav class="photo-author-quick-nav" aria-label="作品導覽"><span>NFT 寫真集</span><div>
     <a href="{{ '/nft/' | relative_url }}">NFT 策展</a>
     <a href="{{ '/photography/models/work/' | relative_url }}">全部寫真集</a>
@@ -25,7 +26,7 @@ layout: home
         </div>
         <div class="sjw-intro__body">
           <p>{{ book.statement | escape | newline_to_br }}</p>
-          <a href="{{ book.flickr_album }}" class="photo-author-text-link" target="_blank" rel="noopener noreferrer">前往 Flickr 相簿 ↗</a>
+          <a href="{{ book.flickr_album }}" class="photo-author-text-link" target="_blank" rel="noopener noreferrer">{% if book.flickr_total_count %}到 Flickr 看全部 {{ book.flickr_total_count }} 張{% if book.flickr_extended_count > 0 %}，含 {{ book.flickr_extended_count }} 張延伸選片{% endif %}{% else %}前往 Flickr 相簿{% endif %} ↗</a>
         </div>
       </article>
       {% include photography/contact-sheet.html book=book by="title" anchor="order" %}
@@ -69,7 +70,7 @@ layout: home
           <a href="{% include flickr/url.html id=p.flickr_id image=p.image %}" class="portfolio-lightbox" data-gallery="nse-book" title="No.{{ nn }} {{ p.title }}｜{{ p.caption }}" aria-label="放大第 {{ p.order }} 張：{{ p.title }}">
             <img {% include flickr/source.html id=p.flickr_id image=p.preview %} sizes="{{ sz }}" alt="{{ p.alt }}" width="{{ p.width }}" height="{{ p.height }}" loading="lazy" decoding="async">
           </a>
-          <figcaption><span class="sjw-no">No.{{ nn }}</span><span class="sjw-title">{{ p.title }}</span><a class="photo-author-source sjw-flickr" href="{{ p.flickr_url }}" target="_blank" rel="noopener noreferrer">Flickr ↗</a><p class="sjw-caption">{{ p.caption }}</p></figcaption>
+          <figcaption><span class="sjw-no">No.{{ nn }}</span><span class="sjw-title">{{ p.title }}</span><a class="photo-author-source sjw-flickr" href="{{ p.flickr_url }}" target="_blank" rel="noopener noreferrer">Flickr ↗</a>{% if p.caption != p.title and p.caption != '' %}<p class="sjw-caption">{{ p.caption }}</p>{% endif %}</figcaption>
         </figure>
         {%- endfor %}
       </div>
