@@ -39,7 +39,7 @@ chapter_css: true
     </div>
     <div class="ae-prose">
       <p>史旺姬（史旺基的原創虛擬角色，在這份教材裡是公司新來的實習生，不是資訊本科）接到一件事：公司要辦一堂課，只收 30 個人，請她做一個報名頁。</p>
-      <p>主辦人只交代了三句話：「讓大家可以上網報名。滿 30 人就關掉。名單要給我。」聽起來一個下午就能做完。這份教材六幕，就是跟著她把這三句話做成一個真的能用的報名頁，看每一步會卡在哪裡。</p>
+      <p>主辦人只交代了三句話：「讓大家可以上網報名。滿 30 人就關掉。名單要給我。」聽起來一個下午就能做完。帶她做這件事的，是圖裡戴白色大帽的那一位，史旺基的化身，她都叫他老師。這份教材六幕，就是跟著她把這三句話做成一個真的能用的報名頁，看每一步會卡在哪裡。</p>
       <p>先看成品長什麼樣子。下面是示意，不是真的表單。</p>
     </div>
     <div class="fz-mock" role="img" aria-label="報名頁示意：標題是月底的入門課，顯示還剩 3 個名額；有姓名、電子信箱、電話三個欄位，電話可以不填；最下面是送出報名的按鈕。">
@@ -126,7 +126,7 @@ chapter_css: true
     </div>
     <div class="ae-prose">
       <p>規則寫在紙上，電腦不會照做。要讓電腦執行，得把規則改寫成它讀得懂的格式，這份寫出來的東西就叫<b>程式</b>，裡面一行一行的文字叫<b>程式碼</b>。寫程式用的那套固定寫法，叫<b>程式語言</b>；它有很多種，就像同一件事可以用中文、英文、日文講。</p>
-      <p>下面左邊是主辦人講的話，右邊是把同一件事寫成程式的樣子。右邊是示意，為了好讀用了中文，真的程式碼多半是英文單字和符號，但結構就是這樣。</p>
+      <p>下面黑底的是主辦人講的那一句，順著箭頭看過去，是同一件事寫成程式的樣子。這是示意，為了好讀用了中文。真的程式碼多半是英文單字和符號，結構一樣。</p>
     </div>
     <figure class="fz-dg" data-dg aria-label="對照圖：主辦人只講了「滿 30 人就關掉」，寫成程式有六行，其中人數加 1、顯示報名成功、顯示已額滿這三行是主辦人沒講的。">
       <figcaption class="fz-dg__cap">一句話寫成程式，多出三行沒人講過的事</figcaption>
@@ -147,12 +147,21 @@ chapter_css: true
       </div>
     </figure>
     <div class="ae-prose ae-mt">
-      <p>對照一下就會發現，右邊多了很多主辦人沒講的細節：要把人數加 1，要告訴訪客結果，額滿的時候要顯示什麼字。人聽到「滿 30 人就關掉」會自己把這些補起來，電腦不會。</p>
+      <p>對照一下就會發現，程式裡多了三件主辦人沒講的事：要把人數加 1，要告訴訪客結果，額滿的時候要顯示什麼字。人聽到「滿 30 人就關掉」會自己把這些補起來，電腦不會。</p>
     </div>
     <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
       <div class="ae-yn" data-c="history"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>電腦很擅長的</h3><p>同一件事做一萬次都不會累、不會漏。半夜三點有人報名，它也照規則處理，一秒內回覆。</p></div></div>
       <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>電腦完全不會的</h3><p>猜你的意思。你忘了寫「人數加 1」，它就永遠不會加，於是第 31 個、第 50 個人都報得進來。它沒有做錯，是照著少寫一行的指示做。</p></div></div>
     </div>
+    <figure class="fz-dg" data-dg aria-label="少寫一行的結果：名單上實際的人數從 27、28、30、31 一路變成 50，另外記人數的那一格一直停在 27。程式只看那一格，每次都覺得還沒滿 30 人，所以每個人都收。">
+      <figcaption class="fz-dg__cap">忘了寫「人數加 1」：名單一直變長，那一格沒有動<small>這個報名頁把人數另外記在一格，程式只看那一格</small></figcaption>
+      <div class="fz-cnt" aria-hidden="true">
+        <p>{% include se-learn/k.html n="list" %}名單上實際有幾個人</p><ol><li>27</li><li>28</li><li>30</li><li class="is-over">31</li><li class="is-over">50</li></ol>
+        <p>{% include se-learn/k.html n="edit" %}另外記人數的那一格</p><ol class="is-stuck"><li>27</li><li>27</li><li>27</li><li>27</li><li>27</li></ol>
+        <p>{% include se-learn/k.html n="code" %}程式問：小於 30 嗎？</p><ol class="is-say"><li>是，收</li><li>是，收</li><li>是，收</li><li class="is-over">是，又收</li><li class="is-over">是，又收</li></ol>
+      </div>
+    </figure>
+    <p class="ae-tip"><b>會寫一點程式的人可能會問：</b>每次直接數名單有幾筆，不就好了？可以，這樣就不會有這種錯。另外記一格是為了不用每次重數，代價是多了一個地方要記得一起改。同一件事記在兩個地方，哪一次只改到一個，就對不起來了。</p>
     <p class="ae-tip"><b>後面還會遇到：</b>這種「程式照著寫的做，結果卻不是你要的」的情況，有個名字叫 bug（程式錯誤）。第四幕會講它從哪裡來、怎麼抓。</p>
     <p class="ae-key"><small>只記一句</small>電腦只照字面做。你沒寫的，它一律不會做。</p>
   </div>
@@ -173,14 +182,14 @@ chapter_css: true
       <div class="ae-card" data-c="mcp"><div class="ae-card__icon"><i class="bi bi-card-checklist" aria-hidden="true"></i></div><h3>資料庫</h3><p>專門用來存<b>資料</b>的軟體，可以想成一本查得很快、不會弄丟的大表格。報名名單就放在裡面。</p></div>
     </div>
     <div class="ae-prose ae-mt"><p>有了這三個詞，就能把一次報名從頭走到尾：</p></div>
-    <figure class="fz-dg" data-dg aria-label="流程圖：瀏覽器在你手上，伺服器和資料庫在另一台一直開著的電腦上。一次報名依序經過五步，編號對應下面的說明。">
-      <figcaption class="fz-dg__cap">一次報名，走過哪些地方<small>圖上的編號，對應下面五步</small></figcaption>
+    <figure class="fz-dg" data-dg aria-label="流程圖：瀏覽器在你手上，伺服器和資料庫在另一台一直開著的電腦上。一次報名依序經過五步，文字版在圖的下面，可以展開。">
+      <figcaption class="fz-dg__cap">一次報名，走過哪些地方<small>照 1 到 5 的編號看：從你手上出發，最後又回到你手上</small></figcaption>
       <div class="fz-seq">
         <div class="fz-zone" data-z="在你手上">
           <div class="fz-n" data-c="history">
             <p class="fz-n__h"><i class="bi bi-phone" aria-hidden="true"></i><b>瀏覽器<small>顯示畫面</small></b></p>
             <p class="fz-step"><i class="fz-no">1</i>填好姓名和信箱，按下「送出報名」</p>
-            <p class="fz-step"><i class="fz-no">5</i>畫面換成「報名成功」</p>
+            <p class="fz-step"><i class="fz-no">5</i>等 2、3、4 走完、收到回覆，畫面換成「報名成功」</p>
           </div>
         </div>
         <div class="fz-seq__mid">
@@ -204,6 +213,7 @@ chapter_css: true
         </div>
       </div>
     </figure>
+    <details class="ae-reveal ae-mt"><summary>用文字再看一次這五步</summary><div>
     <ol class="fz-flow" aria-label="一次報名的五個步驟">
       <li><b>你</b><span>在瀏覽器填好姓名和信箱，按下「送出報名」。</span></li>
       <li><b>瀏覽器</b><span>把你填的內容，透過網路送到伺服器。</span></li>
@@ -211,11 +221,23 @@ chapter_css: true
       <li><b>資料庫</b><span>檢查都過了，就把你這一筆記下來，人數從 27 變成 28。</span></li>
       <li><b>瀏覽器</b><span>收到伺服器的回覆，把畫面換成「報名成功」。</span></li>
     </ol>
+    </div></details>
     <div class="ae-prose ae-mt">
       <p>這五步通常不到一秒就做完，所以平常感覺不到。但每一步都可能出問題：網路斷了、規則少寫一條、資料沒記進去。之後幾幕講的做法，都是為了讓這五步每一次都走得通。</p>
-      <p>手機 App 也是一樣的結構。差別只在畫面是裝在手機裡的 App 顯示，不是瀏覽器；規則和資料同樣放在網路另一頭的伺服器和資料庫。</p>
+      <p>主辦人要的那份名單，也在同一個資料庫裡：另外做一個只有他打得開的頁面，把名單列出來給他。手機 App 的結構也一樣，只是畫面由裝在手機裡的 App 顯示，規則和資料同樣在網路的另一頭。</p>
+      <p>你可能遇過這種情況：姓名沒填就按送出，畫面馬上跳出提醒，根本還沒送出去。那也是規則，寫在瀏覽器這一邊。同一條「姓名一定要填」，會查兩次：</p>
     </div>
-    <p class="ae-key"><small>只記一句</small>畫面在你手上，規則和資料在另一台一直開著的電腦上。</p>
+    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+      <div class="ae-card" data-c="history"><div class="ae-card__icon"><i class="bi bi-phone" aria-hidden="true"></i></div><h3>第一次，在你手上查</h3><p>好處是快，不用等另一台電腦回覆，忘了填馬上知道。可是這一份在別人的手機上，可以被關掉、被改掉，只能當提醒。</p></div>
+      <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-hdd-network" aria-hidden="true"></i></div><h3>第二次，伺服器再查</h3><p>這一次才算數。沒填就退回，不記進名單。信箱有沒有重複、名額還剩幾個，也要到這裡才查得到，因為名單在這一邊。</p></div>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：如果是你，你會怎麼辦？</div>
+      <details class="ae-reveal"><summary>按下送出剛好斷線，沒看到「報名成功」，可以再按一次嗎？</summary><div><b>可以，只要規則有寫好。</b>斷在第 2 步，伺服器沒收到，再按一次就好。斷在第 5 步，名字已經記下來了，只是你沒看到；再按一次，「同一個信箱不能報名兩次」那條規則會擋下來，跟你說已經報過了。所以那條規則有兩個用處：擋重複的人，也讓人敢再按一次。這類問題集中在<a href="{{ '/education/software-engineering/consistency/' | relative_url }}">兩個人同時按、按了兩次</a>那一區。</div></details>
+      <details class="ae-reveal"><summary>把網頁放上 GitHub，就有那台一直開著的電腦了嗎？</summary><div><b>有一半。</b>GitHub Pages 會把你的網頁交給每個打開網址的人，但不會執行你寫在伺服器那邊的規則，也沒有地方記名單，<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">官方文件</a>寫明不支援 PHP、Ruby、Python 這類在伺服器上跑的程式。要收報名，還得另外有一台會跑規則、有資料庫的電腦，或者用現成的表單服務。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>畫面在你手上；收不收、記不記，由另一台一直開著的電腦決定。</p>
+    <p class="ae-source">瀏覽器查過、伺服器還要再查一次，出自 <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation" target="_blank" rel="noopener">MDN 的表單教學</a>（2026-12-27 查核）。</p>
   </div>
 </section>
 
@@ -232,12 +254,27 @@ chapter_css: true
       <li><span><b>不只一個人。</b>甲做報名表的畫面，乙寫「名額夠不夠」的規則，丙負責寄通知信。三個人各自做完，合起來要能用。</span></li>
       <li><span><b>要用很久。</b>這堂課辦完，下個月還有下一堂。規則會改：改成收 40 人、加開候補、提早截止。</span></li>
       <li><span><b>出錯有代價。</b>多收了 5 個人，教室坐不下；名單弄丟，沒人知道誰報過名。</span></li>
-      <li><span><b>做的人會換。</b>半年後史旺姬調去別的專案，接手的人要看得懂、敢改。</span></li>
+      <li><span><b>做的人會換。</b>半年後史旺姬調去別的專案，只把程式碼傳給下一個人不夠。還要留下三樣：怎麼把它跑起來、當初講好哪些規則、改完要跑哪些檢查。</span></li>
     </ol>
     <div class="ae-prose ae-mt">
+      <p>先看第一件。王小芸按一次送出，三個人寫的程式會接力跑完：</p>
+    </div>
+    <figure class="fz-dg" data-dg aria-label="接力圖：甲寫的畫面把姓名、信箱、電話交給乙寫的規則；乙查名額、記進名單，回一個答案，成功或額滿。甲的畫面拿到答案，顯示對應的字；答案是成功的時候，丙寫的程式才會寄出通知信。">
+      <figcaption class="fz-dg__cap">三個人各寫各的，靠兩個約定接起來<small>箭頭上的字，就是動手前先講好的事</small></figcaption>
+      <div class="fz-row fz-row--lab">
+        <div class="fz-n" data-c="history"><p class="fz-n__h"><i class="bi bi-window" aria-hidden="true"></i><b>甲寫的畫面<small>王小芸按下送出</small></b></p><span>把她填的三格收好，交出去。</span><ul class="fz-chips"><li>王小芸</li><li>yun@example.com</li><li>電話空著</li></ul></div>
+        <div class="fz-n" data-c="prompt" data-a="姓名、信箱、電話"><p class="fz-n__h"><i class="bi bi-signpost-split" aria-hidden="true"></i><b>乙寫的規則<small>名額夠不夠</small></b></p><span>一條一條查，都過了就記進名單，再回一個答案。</span><ul class="fz-chips"><li>信箱沒報過</li><li>27 小於 30</li><li>記下第 28 筆</li></ul></div>
+        <div class="fz-hand" data-a="「成功」或「額滿」">
+          <div class="fz-n" data-c="history"><p class="fz-n__h"><i class="bi bi-window" aria-hidden="true"></i><b>甲寫的畫面</b></p><span>看答案是哪一種，顯示「報名成功」或「已額滿」。</span></div>
+          <div class="fz-n" data-c="mcp"><p class="fz-n__h"><i class="bi bi-envelope" aria-hidden="true"></i><b>丙寫的寄信</b></p><span>答案是「成功」才會動，寄出通知信。</span></div>
+        </div>
+      </div>
+    </figure>
+    <div class="ae-prose ae-mt">
+      <p>甲不用知道乙怎麼數人數，乙也不用知道按鈕是什麼顏色。他們動手前只要講好兩件事：送過去的是哪幾樣，回來的答案有哪幾種。這種講好的接法叫<b>介面</b>，程式和程式之間的介面，常用英文縮寫 API 稱呼。三個人寫的檔案怎麼合成一份，第三幕會看到。</p>
       <p><b>軟體工程</b>處理的就是這些問題：一群人怎麼把軟體做對、準時交出來，而且之後還改得動。它是一整套做事的方法，和用哪一種程式語言、哪一個工具無關。</p>
       <p>「軟體工程」這個詞，來自一場國際會議的名稱。為什麼當時要特別開會談這件事，在<a href="{{ '/education/software-engineering/timeline/#y1968' | relative_url }}">軟體工程時間軸的 1968 年</a>那一站有寫；現在先不用讀，六幕看完再回去會比較好懂。</p>
-      <p>做這些事的人，常聽到下面幾種角色。這張表現在只要掃過，後面幾幕會一個一個遇到。</p>
+      <p>做這些事的人，常聽到下面幾種角色。這張圖現在只要掃過，後面幾幕會一個一個遇到。</p>
     </div>
     <figure class="fz-dg" data-dg aria-label="分工圖：提需求的人決定規則怎麼訂；設計師與前端工程師顧畫面；後端工程師顧規則和資料；維運的人顧伺服器；測試的人在訪客用到之前，先想辦法把它弄壞，找出還沒被發現的問題。">
       <figcaption class="fz-dg__cap">同一個報名頁，誰顧哪一塊</figcaption>
@@ -249,6 +286,15 @@ chapter_css: true
       </div>
       <p class="fz-dg__note"><b>測試的人</b>：在訪客用到之前，先想辦法把它弄壞，找出還沒被發現的問題。</p>
     </figure>
+    <div class="ae-prose ae-mt"><p>平常看不太出他們差在哪裡，出事的時候最清楚。假設週三晚上，有人按下送出以後一直轉圈圈，報不進去：</p></div>
+    <ol class="fz-flow" aria-label="報名頁出狀況時，每個角色各做什麼">
+      <li><b>維運的人</b><span>先把網站換回昨天還正常的那一版，讓大家報得進來。</span></li>
+      <li><b>測試的人</b><span>一種一種試，發現只有填了電話的人會卡住。</span></li>
+      <li><b>工程師</b><span>照這條線索找到出錯的那一行，改好，再補一條檢查。</span></li>
+      <li><b>設計師</b><span>把一直轉圈圈改成看得懂的一句話：「沒有送出，請再試一次」。</span></li>
+      <li><b>主辦人</b><span>決定要不要延後截止，回信給沒報進去的人。</span></li>
+    </ol>
+    <details class="ae-reveal ae-mt"><summary>每一種角色平常負責什麼（文字版）</summary><div>
     <p class="edu-table-hint">表格可以左右滑動。</p>
     <div class="edu-table-wrap">
       <table class="edu-table fz-stack">
@@ -262,6 +308,7 @@ chapter_css: true
         </tbody>
       </table>
     </div>
+    </div></details>
     <p class="ae-tip"><b>小團隊裡，</b>這些角色常常是同一兩個人兼著做。角色可以合併，這些事還是每一件都要有人做。</p>
     <p class="ae-key"><small>只記一句</small>軟體工程管的是「一群人怎麼把軟體做對，而且之後還改得動」，寫程式只是其中一步。</p>
   </div>
@@ -285,7 +332,7 @@ chapter_css: true
       <li><i>第六幕</i><b><i class="bi bi-graph-up" aria-hidden="true"></i>知道有沒有變好</b><span>上線之後，怎麼知道大家報得順不順？AI 進來之後，哪些事變了？</span></li>
     </ol>
     <p class="fz-ends fz-ends--end"><span>終點：訪客真的報名成功</span></p>
-    <p class="ae-tip"><b>這五個階段是這個學習區為了好記所做的整理，</b>教科書上沒有這個分法。<a href="{{ '/education/software-engineering/' | relative_url }}">軟體工程時間軸</a>用的也是同一組五個階段，讀完六幕再去看，會發現時間軸上的每一站，都對得上其中一個階段。</p>
+    <p class="ae-tip"><b>這五個階段是這個學習區為了好記所做的整理，</b>教科書上沒有這個分法。<a href="{{ '/education/software-engineering/timeline/' | relative_url }}">軟體工程時間軸</a>用的也是同一組五個階段，讀完六幕再去看，會發現時間軸上的每一站，都對得上其中一個階段。</p>
     <p class="ae-key"><small>只記一句</small>想清楚、寫出來、知道對不對、送上線、知道有沒有變好。</p>
   </div>
 </section>

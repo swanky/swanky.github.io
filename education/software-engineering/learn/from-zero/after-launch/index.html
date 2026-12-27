@@ -26,9 +26,10 @@ takeaways:
   - 系統照規則跑，和訪客用得順，是兩件事。要數「開始填的人」和「完成的人」，再看大家在哪一步離開。
   - 監控讓系統自己盯著有沒有出狀況，警報在出狀況時自動通知負責的人。出事不該等訪客來抱怨才知道。
   - 出事之後先恢復，再找原因，最後寫成事後檢討，目的是把流程改好，讓同樣的事不再發生。
-  - 團隊有沒有變好，看幾個數得出來的東西，跟自己的過去比。
   - AI 讓「寫出來」變快了；卡住的地方跑到「想清楚要做什麼」和「知道對不對」，前五幕學的因此更重要。
+  - 團隊有沒有變好，看幾個數得出來的東西，跟自己的過去比。
 chapter_css: true
+chapter_js: from-zero.js
 ---
 {% assign mod = site.data.ai_learn.modules | where: "slug", "from-zero" | first %}
 
@@ -40,15 +41,16 @@ chapter_css: true
     </div>
     <div class="ae-prose">
       <p>報名頁上線了。第四幕寫的測試全部通過，第 31 個人也確實會看到「已額滿」。照理說，事情做完了。</p>
-      <p>第一天結束，主辦人來問史旺姬：「我在群組貼了連結，很多人說有點開。怎麼名單上的人這麼少？」</p>
+      <p>第一天結束，主辦人來問史旺姬：「我在群組貼了連結，很多人說有點開。名額有 30 個，怎麼一天過去，名單上只有 20 個人？」</p>
       <p>史旺姬去問老師。老師說：「測試證明的是，系統有照規則跑。它沒有告訴你，訪客用起來順不順。這是兩件事，要分開看。」</p>
+      <p>想先看 AI 進來之後變了什麼，可以<a href="#ai">直接跳過去</a>，看完再回來。</p>
     </div>
     <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
       <div class="ae-yn" data-c="history"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>系統照規則跑</h3><p>必填沒填會擋下來，重複的信箱會擋下來，第 31 個人會看到「已額滿」。這些測試都檢查得到。</p></div></div>
       <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>訪客用得順</h3><p>訪客看不看得懂每個欄位、會不會填到一半放棄。這件事自動測試檢查不到。上線前可以請人試用，但最準的還是上線之後看真實的人怎麼用。</p></div></div>
     </div>
     <div class="ae-widget ae-widget--flat ae-mt">
-      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：名單上的人少，可能是哪些原因？</div>
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：很多人點開，報名的卻不多，可能是哪些原因？</div>
       <details class="ae-reveal"><summary>先自己想兩個，再打開</summary><div>可能有很多種：點開的人本來就沒打算報名；手機上版面亂掉，按鈕按不到；某個欄位看不懂，填到一半就關掉；送出之後失敗了，訪客以為報好了。光用猜的分不出來是哪一種，所以下一節要先去數。</div></details>
     </div>
     <p class="ae-key"><small>只記一句</small>測試證明系統照規則跑；訪客用得順不順，要上線後看真實的人怎麼用。</p>
@@ -63,18 +65,31 @@ chapter_css: true
     </div>
     <div class="ae-prose">
       <p>老師要史旺姬先別改任何東西，先數兩個數字：開始填表的人有多少，完成報名的人有多少。兩個數字差很多，就表示中間有人走掉了。</p>
-      <p>接著把報名拆成幾步，一步一步數下去：打開頁面、開始填、填到哪一欄、按下送出。哪一步掉的人最多，問題多半就在那裡。網站可以自動記下「有人走到這一步」，不必一個一個去問訪客。</p>
-      <p>下面是報名開放第一天的長條示意。數字是教材示意，不是真的統計。</p>
+      <p>接著把報名拆成幾步，一步一步數下去：打開頁面、開始填、填到哪一欄、按下送出。哪一步掉的人最多，問題多半就在那裡。</p>
+      <p>可是沒按送出的人，網站怎麼知道他填到哪裡？報名頁可以在訪客點進每一欄的時候，送一句「有人走到這裡」給伺服器，伺服器就把那一步的數字加 1：</p>
     </div>
-    <ol class="fz-funnel" data-dg aria-label="每一步剩多少人（教材示意）：打開報名頁 100 人；開始填姓名 85 人；填到電話那一欄 75 人；完成報名 40 人。從電話那一欄到完成，掉了最多人。">
-      <li><span class="fz-funnel__label">打開報名頁</span><span class="fz-funnel__track"><span class="fz-funnel__bar" style="--w:100%"></span></span><span class="fz-funnel__num">100 人</span></li>
-      <li><span class="fz-funnel__label">開始填姓名</span><span class="fz-funnel__track"><span class="fz-funnel__bar" style="--w:85%"></span></span><span class="fz-funnel__num">85 人</span></li>
-      <li><span class="fz-funnel__label">填到電話那一欄</span><span class="fz-funnel__track"><span class="fz-funnel__bar" style="--w:75%"></span></span><span class="fz-funnel__num">75 人</span></li>
-      <li class="is-drop"><span class="fz-funnel__label">完成報名</span><span class="fz-funnel__track"><span class="fz-funnel__bar" style="--w:40%"></span><span class="fz-funnel__lost" style="--l:40%;--w:35%"></span></span><span class="fz-funnel__num">40 人</span></li>
-      <li style="display:block"><p class="fz-funnel__note">一個人像代表 5 個人。從「填到電話那一欄」到「完成報名」，一下子少了 35 人，是掉得最多的一步。<b>下一個修改該從這裡下手。</b></p></li>
+    <figure class="fz-dg" data-dg aria-label="王小芸填到一半就關掉，網站記下了什麼。她點進姓名那一欄，開始填姓名的人數加 1；她點進電話那一欄，填到電話那一欄的人數加 1；她把頁面關掉，完成報名的人數沒有加 1。網站只記走到哪一步，不記她打了什麼。">
+      <figcaption class="fz-dg__cap">王小芸填到一半就關掉，網站還是知道她走到電話那一欄<small>只記走到哪一步，不記她打了什麼</small></figcaption>
+      <div class="fz-row fz-row--tight">
+        <div class="fz-n fz-n--plain"><p class="fz-n__h"><i class="bi bi-hand-index-thumb" aria-hidden="true"></i><b>點進「姓名」</b></p><p class="fz-plus">開始填姓名<b>＋1</b></p></div>
+        <div class="fz-n fz-n--plain"><p class="fz-n__h"><i class="bi bi-hand-index-thumb" aria-hidden="true"></i><b>點進「電話」</b></p><p class="fz-plus">填到電話那一欄<b>＋1</b></p></div>
+        <div class="fz-n fz-n--dash fz-n--plain"><p class="fz-n__h"><i class="bi bi-x-circle" aria-hidden="true"></i><b>把頁面關掉</b></p><p class="fz-plus is-no">完成報名<b>沒有加</b></p></div>
+      </div>
+    </figure>
+    <div class="ae-prose ae-mt">
+      <p>她打進去的名字和信箱先別記。人家還沒按送出，就還沒有要把資料給你。</p>
+      <p>下面是報名開放第一天的人數。數字是教材示意，不是真的統計。</p>
+    </div>
+    <ol class="fz-funnel" data-dg aria-label="第一天每一步剩多少人（教材示意）：打開報名頁 40 人；開始填姓名 36 人；填到電話那一欄 34 人；完成報名 20 人。從電話那一欄到完成，少了 14 人，掉得最多。">
+      <li><span class="fz-funnel__label">打開報名頁</span><span class="fz-funnel__track"><span class="fz-funnel__bar" style="--w:100%"></span></span><span class="fz-funnel__num">40 人</span></li>
+      <li><span class="fz-funnel__label">開始填姓名</span><span class="fz-funnel__track"><span class="fz-funnel__bar" style="--w:90%"></span></span><span class="fz-funnel__num">36 人</span></li>
+      <li><span class="fz-funnel__label">填到電話那一欄</span><span class="fz-funnel__track"><span class="fz-funnel__bar" style="--w:85%"></span></span><span class="fz-funnel__num">34 人</span></li>
+      <li class="is-drop"><span class="fz-funnel__label">完成報名</span><span class="fz-funnel__track"><span class="fz-funnel__bar" style="--w:50%"></span><span class="fz-funnel__lost" style="--l:50%;--w:35%"></span></span><span class="fz-funnel__num">20 人</span></li>
+      <li style="display:block"><p class="fz-funnel__note">一個小人代表 2 個人。從「填到電話那一欄」到「完成報名」，一下子少了 14 人，是掉得最多的一步。<b>下一個修改該從這裡下手。</b></p></li>
     </ol>
     <div class="ae-prose ae-mt">
-      <p>史旺姬去看電話那一欄，發現了問題。主辦人說過電話可以不填，可是第一版上線時，畫面上欄位旁邊放了一個紅色星號。很多網站用星號表示「一定要填」，不想留電話的人看到就直接關掉了。</p>
+      <p>數字只說得出在哪一步，說不出為什麼。史旺姬請兩個沒看過報名頁的同事來填，她坐在旁邊看，不提示。兩個人都停在電話那一欄，問她：「這個一定要留嗎？」</p>
+      <p>主辦人說過電話可以不填，可是第一版上線時，畫面上欄位旁邊放了一個紅色星號。很多網站用星號表示「一定要填」，不想留電話的人看到就直接關掉了。</p>
       <p>這是畫面的問題，規則本身沒錯：電話空著，系統其實收得下來。訪客不知道而已。</p>
     </div>
     <div class="ae-grid ae-grid--start" style="--cols:2">
@@ -97,7 +112,17 @@ chapter_css: true
         </div>
       </div>
     </div>
-    <p class="ae-tip"><b>改完還要再數一次。</b>修改上線之後，看「填到電話那一欄」到「完成報名」這一步掉的人有沒有變少。有變少，才算改對了。</p>
+    <div class="ae-prose ae-mt">
+      <p>星號拿掉之後，第二天再數一次。那天打開報名頁的人比較少，只有 11 個人填到電話，走掉 1 個，10 個人完成。加上第一天的 20 個，30 個名額剛好滿了。</p>
+    </div>
+    <figure class="fz-dg" data-dg aria-label="改之前和改之後，填到電話那一欄的人走掉多少。第一天 34 個人填到電話，走掉 14 個，大約 41%。第二天 11 個人填到電話，走掉 1 個，大約 9%。">
+      <figcaption class="fz-dg__cap">兩天來的人數不一樣，要比的是走掉的比例<small>一個小人就是一個填到電話的人，紅色的是走掉的</small></figcaption>
+      <div class="fz-ppl">
+        <p><b>第一天<small>有星號</small></b><span aria-hidden="true">{% for i in (1..34) %}<i{% if i > 20 %} class="is-lost"{% endif %}></i>{% endfor %}</span><em>34 個走掉 14 個<b>大約 41%</b></em></p>
+        <p><b>第二天<small>拿掉星號</small></b><span aria-hidden="true">{% for i in (1..11) %}<i{% if i > 10 %} class="is-lost"{% endif %}></i>{% endfor %}</span><em>11 個走掉 1 個<b>大約 9%</b></em></p>
+      </div>
+    </figure>
+    <p class="ae-tip"><b>別只看走掉幾個人。</b>假如第二天只有 3 個人填到電話，3 個都走掉，走掉的人比第一天少，改法卻一點用都沒有，所以要除以填到這一步的人數。還有，11 個人不算多，現在只能說看起來有用，下一梯次人多的時候要再看一次。</p>
     <p class="ae-key"><small>只記一句</small>先數開始填和完成的人，找出掉最多人的那一步，再決定改哪裡。</p>
     <p class="ae-source">例子與數字為教材示意，情境虛構。</p>
   </div>
@@ -114,7 +139,7 @@ chapter_css: true
       <p>如果沒有人在看，最快要等到隔天早上，有訪客傳訊息給主辦人抱怨，大家才知道。中間這幾個小時，報不進來的人可能就不報了。</p>
       <p>解法是讓系統自己盯著。<b>監控</b>的意思是：讓系統自己盯著有沒有出狀況，例如每隔一段時間自動打開報名頁看看。<b>警報</b>的意思是：一出狀況，就自動通知負責的人，例如傳訊息到值班同事（當天輪到負責處理狀況的人）的手機。監控負責發現，警報負責叫人。</p>
     </div>
-    <figure class="fz-dg" data-dg aria-label="時間對比圖：同樣是週五半夜報名頁打不開。沒有監控時，報名頁打不開好幾個小時沒有人知道，要到週六早上 9:05 訪客傳訊息給主辦人抱怨才知道。有監控和警報時，監控自動打開報名頁發現打不開，警報幾分鐘內自動通知值班同事，值班同事上線處理，訪客幾乎沒感覺。">
+    <figure class="fz-dg" data-dg aria-label="時間對比圖：同樣是週五半夜報名頁打不開。沒有監控時，報名頁打不開好幾個小時沒有人知道，要到週六早上 9:05 訪客傳訊息給主辦人抱怨才知道。有監控和警報時，監控每 5 分鐘自動打開一次，連續三次打不開，12:55 通知值班同事，他重新啟動伺服器，1:10 又能報名。">
       <figcaption class="fz-dg__cap">同一個半夜出狀況，差在誰先知道<small>上排沒有監控，下排有監控＋警報（示意）</small></figcaption>
       <div class="fz-al-lanes">
         <p class="fz-al-lanes__tag">沒有監控</p>
@@ -135,24 +160,36 @@ chapter_css: true
         <p class="fz-al-lanes__tag">有監控＋警報</p>
         <div class="fz-row fz-row--tight">
           <div class="fz-n fz-n--bad">
-            <p class="fz-n__h"><i class="bi bi-moon-stars" aria-hidden="true"></i><b>週五半夜<small>報名頁打不開</small></b></p>
+            <p class="fz-n__h"><i class="bi bi-moon-stars" aria-hidden="true"></i><b>週五半夜 12:40<small>報名頁打不開</small></b></p>
             <span>同一個狀況。</span>
           </div>
           <div class="fz-n fz-n--plain">
             <p class="fz-n__h"><i class="bi bi-eye" aria-hidden="true"></i><b>監控<small>負責發現</small></b></p>
-            <span>每隔一段時間自動打開報名頁，報名頁連續幾次都打不開。</span>
+            <span>每 5 分鐘自動打開一次報名頁，連續三次都打不開。</span>
           </div>
           <div class="fz-n fz-n--plain">
             <p class="fz-n__h"><i class="bi bi-bell" aria-hidden="true"></i><b>警報<small>負責叫人</small></b></p>
-            <span>幾分鐘內，自動通知傳到值班同事的手機。</span>
+            <span>12:55，通知自動傳到值班同事的手機。</span>
           </div>
           <div class="fz-n fz-n--ok">
-            <p class="fz-n__h"><i class="bi bi-person-check" aria-hidden="true"></i><b>值班同事<small>上線處理</small></b></p>
-            <span>訪客幾乎沒感覺。</span>
+            <p class="fz-n__h"><i class="bi bi-person-check" aria-hidden="true"></i><b>值班同事<small>起來處理</small></b></p>
+            <span>重新啟動伺服器，1:10 又能報名。</span>
           </div>
         </div>
       </div>
     </figure>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：半夜手機響了，那個人接下來做什麼？</div>
+      <details class="ae-reveal"><summary>跟著值班同事走一遍</summary><div>
+        <ol class="fz-flow" aria-label="值班同事收到通知之後做的四件事">
+          <li><b>看通知</b><span>上面寫著：報名頁打不開，從 12:40 開始。</span></li>
+          <li><b>自己開一次</b><span>用手機打開報名頁，真的是一片空白。</span></li>
+          <li><b>找最快恢復的做法</b><span>今天沒有新版本上線，所以不用退回。他連上伺服器，發現程式自己停了，把它重新啟動。</span></li>
+          <li><b>確認，再留一行</b><span>打開報名頁，看得到表單了。在群組寫下幾點壞、幾點好、做了什麼，天亮再查它為什麼會停。</span></li>
+        </ol>
+        <p>要不要半夜爬起來？要。所以團隊會輪流值班，也會先寫好「出這種狀況，先試哪幾件事」，讓剛被叫醒的人照著做就好。</p>
+      </div></details>
+    </div>
     <div class="ae-prose ae-mt"><p>報名頁值得盯的事不多，下面這四件最基本：</p></div>
     <ul class="fz-watch">
       <li><b><i class="bi bi-globe" aria-hidden="true"></i>打不打得開</b><span>每隔一段時間自動開一次報名頁，打不開就通知。</span><em>半夜整個停擺的情況靠它發現</em></li>
@@ -174,8 +211,8 @@ chapter_css: true
     <div class="ae-prose">
       <p>警報響了，接下來怎麼辦？老師教史旺姬記三個步驟，順序不能亂。</p>
     </div>
-    <figure class="fz-dg" data-dg aria-label="三步驟圖：警報響了之後，第一步先恢復，讓訪客能再報名；第二步再找原因，查是哪一次修改造成的、為什麼測試沒抓到；第三步寫下來，把經過、原因、要改的事寫成事後檢討。順序不能亂，編號對應下面三步。">
-      <figcaption class="fz-dg__cap">警報響了之後，三步順序不能亂<small>圖上的編號，對應下面三步</small></figcaption>
+    <figure class="fz-dg" data-dg aria-label="三步驟圖：警報響了之後，第一步先恢復，讓訪客能再報名；第二步再找原因，查是哪一次修改造成的、為什麼測試沒抓到；第三步寫下來，把經過、原因、要改的事寫成事後檢討。順序不能亂，文字版在圖的下面，可以展開。">
+      <figcaption class="fz-dg__cap">警報響了之後，三步順序不能亂</figcaption>
       <div class="fz-row fz-row--tight">
         <div class="fz-n fz-n--plain">
           <p class="fz-n__h"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><b><i class="fz-no">1</i>先恢復<small>讓訪客能再報名</small></b></p>
@@ -191,11 +228,14 @@ chapter_css: true
         </div>
       </div>
     </figure>
+    <p class="ae-tip"><b>退回去，還是直接改？</b>剛換上新版本才壞的，先退回上一版。上一版也是錯的，退回去沒有用，就直接改對，再走一次管線上線。</p>
+    <details class="ae-reveal ae-mt"><summary>用文字再看一次這三步</summary><div>
     <ol class="fz-flow" aria-label="出事之後的三個步驟">
       <li><b>先恢復</b><span>第一件事是讓訪客能再報名。如果是剛上線的新版本出問題，就照{% include ai-learn/chref.html module=mod slug="shipping" label="第五幕的退回上一版" %}，先換回上一個沒問題的版本。原因之後再查。</span></li>
       <li><b>再找原因</b><span>訪客能報名了，再慢慢查：是哪一次修改造成的？為什麼測試沒抓到？第三幕的存檔點，這時候可以拿來比對前後差在哪裡。</span></li>
       <li><b>寫下來</b><span>把經過、原因、要改的事寫成一份紀錄，讓下次不再發生同樣的事。</span></li>
     </ol>
+    </div></details>
     <div class="ae-prose ae-mt">
       <p>第三步寫的那份紀錄，叫<b>事後檢討</b>：出事之後，把經過、原因、要改的事寫下來。寫它是為了把流程補好，所以只記發生了什麼、哪一步沒擋住，不追究是誰的錯。</p>
       <p>為什麼不找人罵？因為罵完之後，下次出事大家就想藏起來，問題反而更晚被發現。比較有用的問法是：「流程哪裡讓這個錯誤有機會溜過去？」</p>
@@ -211,7 +251,7 @@ chapter_css: true
           <p class="fz-n__h"><i class="bi bi-clipboard-check" aria-hidden="true"></i><b>事後檢討的寫法<small>示意</small></b></p>
           <dl class="fz-al-form">
             <div><dt>經過</dt><dd>週六晚上報名頁提早關閉，週日想報名的人報不進來。</dd></div>
-            <div><dt>恢復</dt><dd>把截止日改回週日，走一次部署管線上線，週日早上恢復。</dd></div>
+            <div><dt>恢復</dt><dd>上一版的截止日也是週六，退回去沒有用，所以直接改成週日，走一次部署管線上線，週日早上恢復。</dd></div>
             <div><dt>原因</dt><dd>截止日寫成週六；測試沒有檢查截止日。</dd></div>
             <div><dt>要改的事</dt><dd>補一條測試「週日晚上還能報名」（主辦人後來回覆：週日整天都收）；截止日改由主辦人在設定裡填寫並確認。</dd></div>
           </dl>
@@ -227,67 +267,7 @@ chapter_css: true
   </div>
 </section>
 
-<section id="better" class="ae-lesson">
-  <div class="edu-container">
-    <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-graph-up" aria-hidden="true"></i>團隊有沒有變好</span>
-      <h2>不靠感覺，看幾個數得出來的東西</h2>
-    </div>
-    <div class="ae-prose">
-      <p>前面看的是報名頁本身。還有一件事也要看：甲、乙、丙和史旺姬這個團隊，做事有沒有越來越好？</p>
-      <p>「最近好像比較順」是感覺，大家的感覺常常不一樣。老師建議看下面四個數得出來的東西：</p>
-    </div>
-    <figure class="fz-dg" data-dg aria-label="量在哪裡的圖：沿著一個修改的旅程，標出四個數字各看哪裡。第 1 個是從存好檔到上線、訪客看到要多久，越短越好；第 2 個是兩次上線之間隔多久，越常越好；第 3 個是上線十次有幾次需要退回上一版或緊急修正，越低越好；第 4 個是從警報響起到訪客又能報名花了多久，越短越好。下方：只追求上線得快，出事的比例可能變高；只追求不出事，可能好幾個月才敢上線一次；兩邊都顧到才算真的變好。">
-      <figcaption class="fz-dg__cap">四個數字，各看這條路上的哪裡<small>圖上的編號，對應下面表格的四列</small></figcaption>
-      <ol class="fz-al-tl">
-        <li class="fz-al-tl__ev" data-col="1"><i class="bi bi-save" aria-hidden="true"></i><b>存好檔</b><small>把電話欄的星號拿掉</small></li>
-        <li class="fz-al-tl__sp" data-sp="1"><b><i class="fz-no">1</i>從存檔到上線要多久</b><em>越短越好</em></li>
-        <li class="fz-al-tl__ev" data-col="2"><i class="bi bi-cloud-upload" aria-hidden="true"></i><b>上線</b><small>訪客看到</small></li>
-        <li class="fz-al-tl__sp" data-sp="2"><b><i class="fz-no">2</i>多久上線一次</b><small>一週一次，還是一個月一次</small><em>越常越好，每次改得小一點</em></li>
-        <li class="fz-al-tl__ev" data-col="3"><i class="bi bi-cloud-upload" aria-hidden="true"></i><b>下一次上線</b></li>
-        <li class="fz-al-tl__ev is-bad" data-col="4"><i class="bi bi-bell" aria-hidden="true"></i><b>警報響起</b></li>
-        <li class="fz-al-tl__sp" data-sp="4"><b><i class="fz-no">4</i>出事後多久恢復</b><em>越短越好</em></li>
-        <li class="fz-al-tl__ev is-ok" data-col="5"><i class="bi bi-person-check" aria-hidden="true"></i><b>訪客又能報名</b></li>
-        <li class="fz-al-tl__sp" data-sp="3"><b><i class="fz-no">3</i>上線之後出事的比例</b><small>上線十次，有幾次需要退回上一版或緊急修正</small><em>越低越好</em></li>
-      </ol>
-      <p class="fz-al-bal__h">四個數字要一起看</p>
-      <div class="fz-al-bal">
-        <div class="fz-n fz-n--bad">
-          <p class="fz-n__h"><i class="bi bi-lightning-charge" aria-hidden="true"></i><b>只追求上線得快</b></p>
-          <span>出事的比例可能變高。</span>
-        </div>
-        <div class="fz-n fz-n--ok">
-          <p class="fz-n__h"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><b>兩邊都顧到<small>四個一起看</small></b></p>
-          <span>才算真的變好。</span>
-        </div>
-        <div class="fz-n fz-n--bad">
-          <p class="fz-n__h"><i class="bi bi-shield-exclamation" aria-hidden="true"></i><b>只追求不出事</b></p>
-          <span>可能變成好幾個月才敢上線一次。</span>
-        </div>
-      </div>
-    </figure>
-    <p class="edu-table-hint">表格可以左右滑動。</p>
-    <div class="edu-table-wrap">
-      <table class="edu-table fz-stack">
-        <thead><tr><th scope="col">看什麼</th><th scope="col">在報名頁這件事裡的意思</th><th scope="col">變好是往哪個方向</th></tr></thead>
-        <tbody>
-          <tr><td><b><i class="fz-no">1</i>一個修改從存檔到上線要多久</b></td><td data-th="在報名頁這件事裡的意思">把電話欄的星號拿掉，從存好檔到訪客看到，中間隔了多久。</td><td data-th="變好是往哪個方向">越短越好</td></tr>
-          <tr><td><b><i class="fz-no">2</i>多久上線一次</b></td><td data-th="在報名頁這件事裡的意思">一週上線一次，還是一個月才上線一次。</td><td data-th="變好是往哪個方向">越常越好，每次改得小一點</td></tr>
-          <tr><td><b><i class="fz-no">3</i>上線之後出事的比例</b></td><td data-th="在報名頁這件事裡的意思">上線十次，有幾次需要退回上一版或緊急修正。</td><td data-th="變好是往哪個方向">越低越好</td></tr>
-          <tr><td><b><i class="fz-no">4</i>出事後多久恢復</b></td><td data-th="在報名頁這件事裡的意思">從警報響起，到訪客又能報名，花了多久。</td><td data-th="變好是往哪個方向">越短越好</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="ae-prose ae-mt">
-      <p>這四個數字要一起看。只追求上線得快，出事的比例可能變高；只追求不出事，可能變成好幾個月才敢上線一次。兩邊都顧到，才算真的變好。</p>
-      <p>這組數字常被稱為 DORA 指標（DORA 是整理出這組數字的研究計畫的名字）。它從哪裡來、現在包含哪幾項，在<a href="{{ '/education/software-engineering/dora-metrics/' | relative_url }}">DORA 指標的圖解頁</a>和<a href="{{ '/education/software-engineering/timeline/#y2018' | relative_url }}">時間軸 2018 年那一站</a>有寫。</p>
-    </div>
-    <p class="ae-tip"><b>要跟自己的過去比。</b>不同團隊做的東西差很多，拿別人的數字來比，參考價值有限。這個月跟上個月比，修改上線變快了、出事變少了，就是在變好。</p>
-    <p class="ae-key"><small>只記一句</small>團隊有沒有變好，看上線多快、多常、多常出事、多快恢復，跟自己的過去比。</p>
-  </div>
-</section>
-
-<section id="ai" class="ae-lesson ae-lesson--alt">
+<section id="ai" class="ae-lesson">
   <div class="edu-container">
     <div class="ae-lesson__head">
       <span class="ae-lesson__tag"><i class="bi bi-terminal" aria-hidden="true"></i>AI 進來之後</span>
@@ -296,10 +276,10 @@ chapter_css: true
     <div class="ae-prose">
       <p>下一梯次的課，團隊開始用 AI 幫忙。一開始，AI 在編輯器裡接著工程師的程式往下補，一次補幾行。後來出現了另一種工具，叫 <b>AI agent</b>：會自己讀檔、改檔、執行指令，看結果再修的 AI 工具。你交代一件事，它會自己打開相關的檔案、改程式、跑測試，測試沒過就再改。</p>
       <p>這兩個轉折在時間軸上各有一站：<a href="{{ '/education/software-engineering/timeline/#y2021' | relative_url }}">AI 進到編輯器那一站</a>，和<a href="{{ '/education/software-engineering/timeline/#y2025' | relative_url }}">會自己讀檔、改檔、跑指令那一站</a>。</p>
-      <p>用前面的五個階段來看，AI 幫上忙的地方，和人還是要做的事，整理成下面這張表：</p>
+      <p>用前面的五個階段來看，AI 幫上忙的地方，和人還是要做的事，整理成下面這張圖：</p>
     </div>
     <figure class="fz-dg" data-dg aria-label="五個階段的上下兩層圖：每一格上層是 AI 現在幫得上什麼，下層是人還是要做什麼。第 2 階段「寫出來」變快最多；卡住的地方跑到第 1 階段「想清楚要做什麼」和第 3 階段「知道對不對」。">
-      <figcaption class="fz-dg__cap">AI 讓「寫出來」變快最多，卡住的地方跑到它前後兩個階段<small>每一格上層是 AI 幫得上的，下層是人還是要做的；整句在下面的表格</small></figcaption>
+      <figcaption class="fz-dg__cap">AI 讓「寫出來」變快最多，卡住的地方跑到它前後兩個階段<small>每一格上層是 AI 幫得上的，下層是人還是要做的</small></figcaption>
       <ul class="fz-al-legend" aria-hidden="true"><li class="is-ai"><i class="bi bi-cpu"></i>AI 幫得上</li><li class="is-human"><i class="bi bi-person"></i>人還是要做</li></ul>
       <ol class="fz-al-two">
         <li class="is-stuck">
@@ -329,6 +309,7 @@ chapter_css: true
         </li>
       </ol>
     </figure>
+    <details class="ae-reveal ae-mt"><summary>每一格講完整一點</summary><div>
     <p class="edu-table-hint">表格可以左右滑動。</p>
     <div class="edu-table-wrap">
       <table class="edu-table fz-stack">
@@ -342,9 +323,11 @@ chapter_css: true
         </tbody>
       </table>
     </div>
+    </div></details>
     <div class="ae-prose ae-mt">
-      <p>看完這張表會發現：寫出來變快了，可是另外兩個階段沒有跟著變快。以前最花時間的是「寫出來」。現在程式一下子就寫好，大家等的變成「規則到底是什麼」和「寫出來的到底對不對」。卡住的地方，從「寫出來」這個階段，跑到了它前後的兩個階段。</p>
+      <p>寫出來變快了，可是它前後的兩個階段沒有跟著變快。以前最花時間的是「寫出來」。現在程式一下子就寫好，大家等的變成「規則到底是什麼」和「寫出來的到底對不對」。卡住的地方，從「寫出來」這個階段，跑到了它前後的兩個階段。</p>
     </div>
+    <details class="ae-reveal ae-mt"><summary>放回五個階段的地圖上看</summary><div>
     <ol class="fz-five" data-dg aria-label="五個階段的地圖：第 1 階段「想清楚要做什麼」和第 3 階段「知道對不對」，是現在卡住的地方；第 2 階段「寫出來」，AI 讓它變快最多；第 4 階段「送上線」，流程照舊要走；第 5 階段「知道有沒有變好」，是這一幕講的那個階段。">
       <li><i>第 1 階段</i><b><i class="bi bi-chat-square-text" aria-hidden="true"></i>想清楚要做什麼</b><em>卡在這裡</em><span>現在最容易卡住的地方之一。</span></li>
       <li><i>第 2 階段</i><b><i class="bi bi-braces" aria-hidden="true"></i>寫出來</b><em class="is-fast">變快最多</em><span>AI 讓這個階段變快最多。</span></li>
@@ -352,11 +335,12 @@ chapter_css: true
       <li><i>第 4 階段</i><b><i class="bi bi-cloud-upload" aria-hidden="true"></i>送上線</b><span>流程照舊要走。</span></li>
       <li class="is-here"><i>第 5 階段・這一幕</i><b><i class="bi bi-graph-up" aria-hidden="true"></i>知道有沒有變好</b><span>改得越多，越要看結果。</span></li>
     </ol>
+    </div></details>
     <p class="ae-key"><small>只記一句</small>AI 讓「寫出來」變快了，卡住的地方跑到「想清楚」和「知道對不對」。</p>
   </div>
 </section>
 
-<section id="still" class="ae-lesson">
+<section id="still" class="ae-lesson ae-lesson--alt">
   <div class="edu-container">
     <div class="ae-lesson__head">
       <span class="ae-lesson__tag"><i class="bi bi-shield-check" aria-hidden="true"></i>所以前五幕更重要</span>
@@ -386,11 +370,106 @@ chapter_css: true
       <div class="ae-card" data-c="llm"><div class="ae-card__icon"><i class="bi bi-chat-dots" aria-hidden="true"></i></div><h3>它不知道主辦人沒講的規則</h3><p>AI 只能照你給它的描述做。主辦人腦中的規則沒寫下來，它就會用「一般網站常見的做法」自己補，補得很像，但不一定是主辦人要的。</p><p>所以{% include ai-learn/chref.html module=mod slug="requirements" label="第二幕" %}學的事更重要：先把需求問清楚，寫成驗收條件，再交給 AI。</p></div>
       <div class="ae-card" data-c="mcp"><div class="ae-card__icon"><i class="bi bi-check-circle-fill" aria-hidden="true"></i></div><h3>它說做完了，要有證據</h3><p>AI 回報「做好了」，只是一句話。真的好不好，要看測試跑出來的結果：第 31 個人有沒有被擋下、截止日是不是週日、候補有沒有被自動補進去。</p><p>所以{% include ai-learn/chref.html module=mod slug="testing" label="第四幕" %}學的事更重要：每次修改都整套重跑測試，用結果當證據。</p></div>
     </div>
+    <div class="ae-widget ae-mt fz-fake" data-fz="fake">
+      <div class="ae-widget__label"><i class="bi bi-search" aria-hidden="true"></i>換你抓：四條測試全部打勾，哪一條的答案寫錯了？</div>
+      <p>候補的程式是 AI 寫的，測試也是同一個 AI 寫的，跑完四條全過。拿主辦人說過的話，一條一條對「應該」那一行：</p>
+      <p class="fz-fake__say"><b>主辦人說過</b>額滿了可以登記候補。有人取消時通知我，候補的人我自己打電話確認。同一個信箱只收一次。</p>
+      <ol class="fz-fake__l">
+        <li><div><i class="bi bi-check-circle-fill" aria-hidden="true"></i><b>額滿之後，第 31 個人登記候補</b><span>應該：登記成功</span></div><p class="fz-fake__why">主辦人說額滿了可以登記，這一條沒問題。</p></li>
+        <li><div><i class="bi bi-check-circle-fill" aria-hidden="true"></i><b>名單裡有人取消</b><span>應該：主辦人收到通知</span></div><p class="fz-fake__why">他說有人取消要通知他，這一條沒問題。</p></li>
+        <li data-bad><div><i class="bi bi-check-circle-fill" aria-hidden="true"></i><b>有人取消，候補名單上有 3 個人</b><span>應該：候補第一位自動進名單</span></div><p class="fz-fake__why"><b>就是這一條。</b>主辦人要自己打電話確認，沒有說要自動補。程式是 AI 猜的，「應該」也是它猜的，兩邊猜得一樣，就打勾了。</p></li>
+        <li><div><i class="bi bi-check-circle-fill" aria-hidden="true"></i><b>同一個信箱登記兩次候補</b><span>應該：第二次擋下來</span></div><p class="fz-fake__why">同一個信箱只收一次，這一條沒問題。</p></li>
+      </ol>
+      <p class="fz-try__out" data-out aria-live="polite"></p>
+      <p class="fz-try__go"><button type="button" class="ae-btn" data-again hidden>再試一次</button></p>
+    </div>
     <div class="ae-prose ae-mt">
+      <p>所以程式和測試都交給 AI 寫的時候，每一條測試的「應該」要由你來對，拿主辦人的原話對。程式碼看不懂也沒關係，這一行是白話，你看得懂。</p>
       <p>老師的說法是：把 AI 當成一個手很快、第一天報到的新同事。它寫得很快，但不知道這個團隊的規矩；你要把規則講清楚，也要檢查它交回來的東西。前五幕學的，剛好就是怎麼講清楚、怎麼檢查。</p>
     </div>
+    <p class="ae-tip"><b>想念資工，或正準備開始學？</b>寫程式還是要練，看不懂它寫的，就沒辦法檢查它。另外三件事，建議現在就一起練：把一件事講到別人照著做不會錯；看得出別人改了哪裡，說得出好不好；先寫下答案，再去試。AI 繼續變強之後，人還要負責哪些事，可以接著看<a href="{{ '/education/software-engineering/superintelligence/' | relative_url }}">超級智慧時代的軟體工程</a>。</p>
     <p class="ae-key"><small>只記一句</small>AI 寫得越快，越需要先講清楚規則，也越需要用測試檢查它交回來的東西。</p>
     <p class="ae-source">例子為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="better" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-graph-up" aria-hidden="true"></i>團隊有沒有變好</span>
+      <h2>不靠感覺，看幾個數得出來的東西</h2>
+    </div>
+    <div class="ae-prose">
+      <p>前面看的是報名頁，還有 AI 交回來的東西。最後要看的是團隊自己：甲、乙、丙和史旺姬，做事有沒有越來越好？</p>
+      <p>「最近好像比較順」是感覺，大家的感覺常常不一樣。老師建議看下面四個數得出來的東西：</p>
+    </div>
+    <figure class="fz-dg" data-dg aria-label="量在哪裡的圖：沿著一個修改的旅程，標出四個數字各看哪裡。第 1 個是從存好檔到上線、訪客看到要多久，越短越好；第 2 個是兩次上線之間隔多久，越常越好；第 3 個是從警報響起到訪客又能報名花了多久，越短越好；第 4 個是上線十次有幾次需要退回上一版或緊急修正，要湊好幾次上線才算得出來，越低越好。下方：只追求上線得快，出事的比例可能變高；只追求不出事，可能好幾個月才敢上線一次；兩邊都顧到才算真的變好。">
+      <figcaption class="fz-dg__cap">四個數字，各看這條路上的哪裡<small>第 4 個要湊好幾次上線才算得出來，所以另外框起來</small></figcaption>
+      <ol class="fz-al-tl">
+        <li class="fz-al-tl__ev" data-col="1"><i class="bi bi-save" aria-hidden="true"></i><b>存好檔</b><small>把電話欄的星號拿掉</small></li>
+        <li class="fz-al-tl__sp" data-sp="1"><b><i class="fz-no">1</i>從存檔到上線要多久</b><em>越短越好</em></li>
+        <li class="fz-al-tl__ev" data-col="2"><i class="bi bi-cloud-upload" aria-hidden="true"></i><b>上線</b><small>訪客看到</small></li>
+        <li class="fz-al-tl__sp" data-sp="2"><b><i class="fz-no">2</i>多久上線一次</b><small>一週一次，還是一個月一次</small><em>越常越好，每次改得小一點</em></li>
+        <li class="fz-al-tl__ev" data-col="3"><i class="bi bi-cloud-upload" aria-hidden="true"></i><b>下一次上線</b></li>
+        <li class="fz-al-tl__ev is-bad" data-col="4"><i class="bi bi-bell" aria-hidden="true"></i><b>警報響起</b></li>
+        <li class="fz-al-tl__sp" data-sp="4"><b><i class="fz-no">3</i>出事後多久恢復</b><em>越短越好</em></li>
+        <li class="fz-al-tl__ev is-ok" data-col="5"><i class="bi bi-person-check" aria-hidden="true"></i><b>訪客又能報名</b></li>
+        <li class="fz-al-tl__sp" data-sp="3"><b><i class="fz-no">4</i>上線之後出事的比例</b><small>上線十次，有幾次需要退回上一版或緊急修正</small><em>越低越好</em></li>
+      </ol>
+      <p class="fz-al-bal__h">四個數字要一起看</p>
+      <div class="fz-al-bal">
+        <div class="fz-n fz-n--bad">
+          <p class="fz-n__h"><i class="bi bi-lightning-charge" aria-hidden="true"></i><b>只追求上線得快</b></p>
+          <span>出事的比例可能變高。</span>
+        </div>
+        <div class="fz-n fz-n--ok">
+          <p class="fz-n__h"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><b>兩邊都顧到<small>四個一起看</small></b></p>
+          <span>才算真的變好。</span>
+        </div>
+        <div class="fz-n fz-n--bad">
+          <p class="fz-n__h"><i class="bi bi-shield-exclamation" aria-hidden="true"></i><b>只追求不出事</b></p>
+          <span>可能變成好幾個月才敢上線一次。</span>
+        </div>
+      </div>
+    </figure>
+    <div class="ae-prose ae-mt">
+      <p>拿一個社團網站算一次最清楚。上個月大家約好星期五才一起更新，這個月改成誰改好就上線：</p>
+    </div>
+    <div class="edu-table-wrap ae-mt">
+      <table class="edu-table fz-stack fz-club">
+        <caption>社團網站的兩個月（數字是教材示意）</caption>
+        <thead><tr><th scope="col">看什麼</th><th scope="col">上個月</th><th scope="col">這個月</th></tr></thead>
+        <tbody>
+          <tr><td><b><i class="fz-no">1</i>從存檔到上線要多久</b></td><td data-th="上個月">4 天。星期一改好，等到星期五。</td><td data-th="這個月"><b>當天</b></td></tr>
+          <tr><td><b><i class="fz-no">2</i>多久上線一次</b></td><td data-th="上個月">一個月 3 次</td><td data-th="這個月"><b>一個月 5 次</b></td></tr>
+          <tr><td><b><i class="fz-no">3</i>出事後多久恢復</b></td><td data-th="上個月">隔天放學才修好</td><td data-th="這個月"><b>20 分鐘</b>，先退回上一版</td></tr>
+          <tr><td><b><i class="fz-no">4</i>上線之後出事的比例</b></td><td data-th="上個月">3 次壞了 2 次，大約 67%</td><td data-th="這個月">5 次壞了 1 次，<b>20%</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>前兩個很像，差別在這裡：第 1 個問的是「一個修改要等多久」，第 2 個問的是「多久換一次新的」。</p>
+    </div>
+    <details class="ae-reveal ae-mt"><summary>放回報名頁，四個數字各是什麼意思</summary><div>
+    <p class="edu-table-hint">表格可以左右滑動。</p>
+    <div class="edu-table-wrap">
+      <table class="edu-table fz-stack">
+        <thead><tr><th scope="col">看什麼</th><th scope="col">在報名頁這件事裡的意思</th><th scope="col">變好是往哪個方向</th></tr></thead>
+        <tbody>
+          <tr><td><b><i class="fz-no">1</i>一個修改從存檔到上線要多久</b></td><td data-th="在報名頁這件事裡的意思">把電話欄的星號拿掉，從存好檔到訪客看到，中間隔了多久。</td><td data-th="變好是往哪個方向">越短越好</td></tr>
+          <tr><td><b><i class="fz-no">2</i>多久上線一次</b></td><td data-th="在報名頁這件事裡的意思">一週上線一次，還是一個月才上線一次。</td><td data-th="變好是往哪個方向">越常越好，每次改得小一點</td></tr>
+          <tr><td><b><i class="fz-no">3</i>出事後多久恢復</b></td><td data-th="在報名頁這件事裡的意思">從警報響起，到訪客又能報名，花了多久。</td><td data-th="變好是往哪個方向">越短越好</td></tr>
+          <tr><td><b><i class="fz-no">4</i>上線之後出事的比例</b></td><td data-th="在報名頁這件事裡的意思">上線十次，有幾次需要退回上一版或緊急修正。</td><td data-th="變好是往哪個方向">越低越好</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </div></details>
+    <div class="ae-prose ae-mt">
+      <p>這四個數字要一起看。只追求上線得快，出事的比例可能變高；只追求不出事，可能變成好幾個月才敢上線一次。兩邊都顧到，才算真的變好。</p>
+      <p>想再往下查，搜尋「DORA 指標」就找得到，DORA 是整理出這組數字的研究計畫的名字。它從哪裡來、現在包含哪幾項，在<a href="{{ '/education/software-engineering/dora-metrics/' | relative_url }}">DORA 指標的圖解頁</a>和<a href="{{ '/education/software-engineering/timeline/#y2018' | relative_url }}">時間軸 2018 年那一站</a>有寫。</p>
+    </div>
+    <p class="ae-tip"><b>要跟自己的過去比。</b>不同團隊做的東西差很多，拿別人的數字來比，參考價值有限。這個月跟上個月比，修改上線變快了、出事變少了，就是在變好。</p>
+    <p class="ae-key"><small>只記一句</small>團隊有沒有變好，看上線多快、多常、出事多快恢復、多常出事，跟自己的過去比。</p>
   </div>
 </section>
 
@@ -415,7 +494,7 @@ chapter_css: true
       <p>接下來想讀什麼，看你現在站在哪裡：</p>
     </div>
     <div class="ae-grid ae-grid--start" style="--cols:3">
-      <div class="ae-card" data-c="history"><div class="ae-card__icon"><i class="bi bi-map" aria-hidden="true"></i></div><h3>想看這些做法怎麼出現的</h3><p>這六幕講的每一種做法，都是有人在某個階段卡住之後才想出來的。到<a href="{{ '/education/software-engineering/' | relative_url }}">軟體工程學習分享的時間軸</a>，一站一站看它們怎麼出現。</p></div>
+      <div class="ae-card" data-c="history"><div class="ae-card__icon"><i class="bi bi-map" aria-hidden="true"></i></div><h3>想看這些做法怎麼出現的</h3><p>這六幕講的每一種做法，都是有人在某個階段卡住之後才想出來的。到<a href="{{ '/education/software-engineering/timeline/' | relative_url }}">軟體工程學習分享的時間軸</a>，一站一站看它們怎麼出現。</p></div>
       <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></div><h3>想看單一概念的圖解</h3><p>測試為什麼分層、上線前要過哪幾道關卡、團隊的數字怎麼看，各有一張圖解。到<a href="{{ '/education/software-engineering/#diagrams' | relative_url }}">入口頁的圖解區</a>挑一個來看。</p></div>
       <div class="ae-card" data-c="mcp"><div class="ae-card__icon"><i class="bi bi-terminal" aria-hidden="true"></i></div><h3>已經開始用 AI 寫程式</h3><p>想知道怎麼讓 AI 每次都記得專案的規矩、工作做到一半怎麼接回來，接著讀<a href="{{ '/education/ai/learn/coding-agent-basics/' | relative_url }}">AI 寫程式上手：規則檔與進度交接</a>。</p></div>
       <div class="ae-card" data-c="history"><div class="ae-card__icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></div><h3>想知道真的出過什麼事</h3><p>更新漏了一台、抄寫少了一條橫線，後果可以很大。到<a href="{{ '/education/software-engineering/events/' | relative_url }}">事故與故事</a>挑一件，看當時漏了哪一步。</p></div>

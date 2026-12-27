@@ -4,7 +4,7 @@
 .fz-funnel { list-style: none; margin: 1.4rem 0 0; padding: 1.1rem 1.2rem; display: grid; gap: .85rem; border: 2px solid #1c1a17; border-radius: 14px; background: #fffdf9; }
 .fz-funnel li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 4.2em; gap: 12px; align-items: center; }
 .fz-funnel__label { font-weight: 700; font-size: .95rem; color: #1c1a17; line-height: 1.5; }
-.fz-funnel__track { position: relative; display: block; aspect-ratio: 20 / 1.7; background: url(../../../img/se-learn/unit-man-rest.svg) 0 0 / 5% 100%; }   /* 一個人像 5 個人，一排 20 個 */
+.fz-funnel__track { position: relative; display: block; aspect-ratio: 20 / 1.7; background: url(../../../img/se-learn/unit-man-rest.svg) 0 0 / 5% 100%; }   /* 一個小人 2 個人，一排 20 個 */
 .fz-funnel__track::before { content: ""; position: absolute; inset: 0; background: inherit; }
 .fz-funnel__bar, .fz-funnel__lost { position: absolute; inset: 0; background: #fffdf9 url(../../../img/se-learn/unit-man-blue.svg) 0 0 / 5% 100%; clip-path: inset(0 calc(100% - var(--w)) 0 0); }
 .fz-funnel li.is-drop .fz-funnel__bar { background-image: url(../../../img/se-learn/unit-man-green.svg); }
@@ -116,3 +116,34 @@
   #ai .fz-five em { grid-column: 2; }
   .fz-al-tl__sp[data-sp="3"] { grid-row: auto; }
 }
+
+/* 走到哪一步，那一步加 1 */
+.fz-plus { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .4rem .6rem; border-radius: 8px; background: #e7f3ea; font-size: .95rem; color: #1c1a17; }
+.fz-plus b { font-size: 1.15rem; color: #1d5a2e; } .fz-plus.is-no { background: #f3eee2; } .fz-plus.is-no b { font-size: .95rem; color: #5f5b53; }
+
+/* 兩天走掉的比例：一個小人一個人 */
+.fz-ppl { display: grid; gap: 1.2rem; }
+.fz-ppl > p { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 11rem; gap: 1rem; align-items: center; }
+.fz-ppl > p > b { font-size: 1.1rem; color: #1c1a17; } .fz-ppl small { display: block; font-size: .86rem; font-weight: 400; color: #5f5b53; }
+.fz-ppl span { display: grid; grid-template-columns: repeat(17, minmax(0, 1fr)); gap: 4px 2px; }
+.fz-ppl span i { aspect-ratio: 40 / 64; background: url(../../../img/se-learn/unit-man-green.svg) center / contain no-repeat; }
+.fz-ppl span .is-lost { background-image: url(../../../img/se-learn/unit-man-red.svg); }
+.fz-ppl em { font-style: normal; font-size: .95rem; line-height: 1.5; color: #3a3631; } .fz-ppl em b { display: block; font-size: 1.35rem; color: #1c1a17; }
+
+.fz-club { max-width: 46rem; } .fz-club caption { padding: 0 0 .5rem; caption-side: top; text-align: left; font-weight: 700; color: #1c1a17; }
+.fz-club .fz-no { margin-right: .4rem; }
+
+/* 四條測試，抓出答案寫錯的那一條 */
+.fz-fake__say { margin: 1rem 0 0; padding: .8rem 1rem; border-left: 5px solid #e5a300; border-radius: 0 12px 12px 0; background: #fff8e6; font-size: 1.05rem; line-height: 1.75; color: #1c1a17; }
+.fz-fake__say b { display: block; font-size: .88rem; color: #8a5d00; }
+.fz-fake__l { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: .8rem 1.1rem; align-items: start; }
+.fz-fake__l > li > div { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); gap: 0 .5rem; padding: .75rem .9rem; border: 2px solid #1c1a17; border-radius: 12px; background: #fff; }
+.fz-fake__l .bi { grid-row: 1 / 3; font-size: 1.25rem; color: #1d5a2e; }
+.fz-fake__l > li > div > b { font-size: 1.05rem; color: #1c1a17; } .fz-fake__l > li > div > span { font-size: 1rem; color: #3a3631; }
+.fz-fake__why { margin: .45rem 0 .2rem .2rem; font-size: .98rem; line-height: 1.7; color: #3a3631; }
+.fz-fake.is-on li:not(.is-open) .fz-fake__why { display: none; }
+.fz-fake.is-on:not(.is-done) .fz-fake__l > li > div { cursor: pointer; } .fz-fake.is-on:not(.is-done) .fz-fake__l > li > div:hover { box-shadow: 0 0 0 3px rgba(229, 163, 0, .45); }
+.fz-fake__l > li > div:focus-visible { outline: 3px solid #1d5fa8; outline-offset: 2px; }
+.fz-fake li.is-open:not([data-bad]) > div { border-color: rgba(28, 26, 23, .35); background: #f6f2e9; }
+.fz-fake li.is-open[data-bad] > div, .fz-fake:not(.is-on) li[data-bad] > div { border-color: #8c2415; background: #fbe9e6; box-shadow: 0 0 0 3px #8c2415; }
+@media (max-width: 860px) { .fz-ppl > p { grid-template-columns: minmax(0, 1fr) auto; } .fz-ppl > p > b { grid-column: 1; } .fz-ppl span { grid-column: 1 / -1; grid-row: 2; } .fz-ppl em { text-align: right; } }

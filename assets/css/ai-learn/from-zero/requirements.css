@@ -122,3 +122,24 @@
   .fz-rq-nl__axis--in .fz-rq-nl__ticks::before { right: 12.5%; }
   .fz-rq-nl__axis--out .fz-rq-nl__ticks::before { display: none; }
 }
+
+/* 小安先按，小貝先到：一條線＝8 等份，--a 按下、--b 送到 */
+.fz-race { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 6.5rem; gap: 1rem 1.1rem; align-items: center; }
+.fz-race__who { display: flex; align-items: center; gap: .5rem; }
+.fz-race__who .k { --k: 46px; }
+.fz-race__who b { font-size: 1.08rem; line-height: 1.35; color: #1c1a17; }
+.fz-race__who small { display: block; font-size: .8rem; font-weight: 400; color: #5f5b53; }
+.fz-race__lane { padding: .35rem 0; border-radius: 10px; background: repeating-linear-gradient(90deg, rgba(66, 52, 32, .16) 0 1px, transparent 1px 16.6667%) #fbf8f1; }
+.fz-race__lane p { display: flex; justify-content: space-between; gap: .5rem; width: calc((var(--b) - var(--a)) / 6 * 100%); margin-left: calc((var(--a) - .5) / 6 * 100%); padding: .5rem .7rem; border: 2px solid #1c1a17; border-radius: 999px; background: #fbe9e6; }
+.fz-race__lane p.is-win { background: #e7f3ea; }
+.fz-race__lane b { font-size: .84rem; line-height: 1.35; color: #1c1a17; white-space: nowrap; }
+.fz-race__res { padding: .4rem .5rem; border: 2px dashed #8c2415; border-radius: 10px; font-weight: 800; text-align: center; color: #8c2415; }
+.fz-race__res--ok { border: 2px solid #1d5a2e; background: #e7f3ea; color: #1d5a2e; }
+@media (max-width: 860px) {
+  .fz-race { grid-template-columns: minmax(0, 1fr) auto; gap: .55rem .8rem; }
+  .fz-race__lane { grid-column: 1 / -1; order: 3; }
+  .fz-race > :nth-child(n + 4) { order: 4; }
+  .fz-race > :nth-child(5) { order: 6; }
+  .fz-race > :nth-child(4) { margin-top: .7rem; }
+  .fz-race__lane p { flex-wrap: wrap; border-radius: 12px; padding: .4rem .6rem; }
+}

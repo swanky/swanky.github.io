@@ -6,6 +6,7 @@ layout: home
   ai_module（單元 slug）, ai_chapter（章節 slug）, lead, question,
   hero_illus（{src, alt, code, desc}）, takeaways（章末重點陣列）
   章節順序、標題、識別色、上下章連結都從 _data/ai_learn.yml 取。
+  chapter_js：這一幕有可以動手的練習時，寫 assets/js/ 底下的檔名（選填）。
   module 可選欄位：further_intro（延伸學習的說明），沒填用預設值。企業培訓的內容看 _data/edu_zone.yml 的 band。
 {% endcomment %}
 {% assign mod = site.data.ai_learn.modules | where: "slug", page.ai_module | first %}
@@ -30,7 +31,9 @@ layout: home
 
   {%- comment -%} 企業培訓帶放在正文中間的兩個小節之間：從 <section 切開（章節頁的 section 不套疊），小測驗跟著它前面那一節，不拆開 {%- endcomment -%}
   {%- assign parts = content | split: '<section ' -%}{%- assign mid = parts.size | divided_by: 2 -%}{%- assign mid_tag = parts[mid] | truncate: 70 -%}{%- if mid_tag contains 'ae-quizband' -%}{%- assign mid = mid | plus: 1 -%}{%- endif -%}
-  {% for x in parts %}{% if forloop.index0 == mid and mid > 0 %}{% include education/team-band.html %}{% endif %}{% unless forloop.first %}<section {% endunless %}{{ x }}{% endfor %}
+  {%- comment -%} 帶子上面那一行「往下還有」：從下一個小節抓標題和錨點 {%- endcomment -%}
+  {%- assign nx = nil -%}{%- assign nx_to = nil -%}{%- if parts[mid] contains '</h2>' -%}{%- assign nx = parts[mid] | split: '</h2>' | first | split: '<h2' | last | prepend: '<h2' | strip_html | strip -%}{%- assign nx_tag = parts[mid] | split: '>' | first -%}{%- if nx_tag contains 'id="' -%}{%- assign nx_to = nx_tag | split: 'id="' | last | split: '"' | first -%}{%- endif -%}{%- endif -%}{%- unless nx_to -%}{%- assign nx = nil -%}{%- endunless -%}
+  {% for x in parts %}{% if forloop.index0 == mid and mid > 0 %}{% include education/team-band.html next=nx to=nx_to %}{% endif %}{% unless forloop.first %}<section {% endunless %}{{ x }}{% endfor %}
 
   {% if cur.further %}
   <section class="ae-lesson ae-further" id="further" aria-labelledby="further-title">
@@ -83,3 +86,4 @@ layout: home
     <button type="button" class="ae-toc__btn" aria-expanded="false" aria-controls="ae-toc-list"><i class="bi bi-list-ul" aria-hidden="true"></i><span>本幕目錄</span></button>
   </div>
 </main>
+{% if page.chapter_js %}<script type="module" src="{{ '/assets/js/' | append: page.chapter_js | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}"></script>{% endif %}

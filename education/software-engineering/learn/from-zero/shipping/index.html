@@ -29,6 +29,7 @@ takeaways:
   - 把上線的步驟交給部署管線，每次都走同一串關卡，任何一關沒過就停。
   - 上線後先用訪客的身分看一眼；出事了先退回上一版，恢復之後再找原因。
 chapter_css: true
+chapter_js: from-zero.js
 ---
 {% assign mod = site.data.ai_learn.modules | where: "slug", "from-zero" | first %}
 
@@ -69,7 +70,7 @@ chapter_css: true
     </div>
     <div class="ae-widget ae-widget--flat ae-mt">
       <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：為什麼兩邊不一樣？</div>
-      <details class="ae-reveal"><summary>史旺姬明明存檔了，訪客為什麼看不到？</summary><div><b>因為她改的是她自己電腦上的那一份。</b>訪客打開的報名頁，是從另一台電腦送出來的。那台電腦上放的，還是改之前的舊版本。存檔只改了她手上那一份，另一份不會自己跟著變。</div></details>
+      <details class="ae-reveal"><summary>史旺姬明明存檔了，訪客為什麼看不到？</summary><div><b>因為她改的是她自己電腦上的那一份。</b>訪客打開的報名頁，是從另一台電腦送出來的。那台電腦上放的，還是改之前的舊版本。存檔只改了她手上那一份，另一份不會自己跟著變。叫朋友重新整理一百次，拿到的也還是那台電腦上的舊版本。</div></details>
     </div>
     <div class="ae-prose ae-mt">
       <p>答案是：這是兩份不同的東西。一份在史旺姬的電腦上，只有她看得到；另一份放在訪客連得到的地方。改好了，還差一步：把新的那一份送過去。這一幕講的就是這一步。</p>
@@ -95,6 +96,17 @@ chapter_css: true
       <li class="is-live"><i class="bi bi-globe" aria-hidden="true"></i><b>正式環境</b><em>誰看得到：所有訪客</em><span><b>訪客實際在用的那一份。</b>朋友截圖裡的報名頁，就是從這裡來的。這裡出錯，30 個名額的報名就會受影響。</span></li>
     </ol>
     <div class="ae-prose ae-mt">
+      <p>三份打開來長得幾乎一樣，她怎麼知道自己正在看哪一份？看網址。三份各有各的網址，有的團隊還會在測試環境最上面加一條字，免得自己看錯：</p>
+    </div>
+    <figure class="fz-dg" data-dg aria-label="三個網址。開發環境的網址是 localhost，意思是這台電腦自己，別人打不開。測試環境是 test.course.example.com，最上面有一條字寫著測試用、報名不算數。正式環境是 course.example.com，所有訪客打開的都是這一個。">
+      <figcaption class="fz-dg__cap">畫面長得一樣，看網址就知道是哪一份<small>網址是示意</small></figcaption>
+      <div class="fz-url">
+        <div><p class="fz-url__a"><i class="bi bi-laptop" aria-hidden="true"></i>localhost:8000</p><p class="fz-url__b">月底的入門課<small>報名截止：週日</small></p><p class="fz-url__n"><b>開發環境</b>localhost 就是「這台電腦自己」，別人打不開。</p></div>
+        <div><p class="fz-url__a"><i class="bi bi-shield-check" aria-hidden="true"></i>test.course.example.com</p><p class="fz-url__b"><em>測試用，報名不算數</em>月底的入門課<small>報名截止：週日</small></p><p class="fz-url__n"><b>測試環境</b>只給團隊裡的人。</p></div>
+        <div class="is-live"><p class="fz-url__a"><i class="bi bi-globe" aria-hidden="true"></i>course.example.com</p><p class="fz-url__b">月底的入門課<small>報名截止：週六</small></p><p class="fz-url__n"><b>正式環境</b>所有訪客打開的都是這一個。</p></div>
+      </div>
+    </figure>
+    <div class="ae-prose ae-mt">
       <p>回到開場：史旺姬改好的是<b>開發環境</b>，朋友看到的是<b>正式環境</b>。兩邊各有一份，所以截止日一個寫週日、一個寫週六。</p>
       <p>為什麼要分這麼多份？因為在正式環境上直接改太危險。改到一半壞掉，正在報名的人就會看到錯誤畫面。先在自己電腦上改、再到測試環境試，確定沒問題才換掉訪客在用的那一份。就像餐廳的新菜，要先在廚房試做、讓店裡的人試吃，才放上菜單。</p>
     </div>
@@ -114,8 +126,8 @@ chapter_css: true
       <p>其中最重要的一次，是部署到正式環境，這叫做<b>上線</b>。上線之後，訪客打開報名頁，看到的就是新版本。</p>
       <p>還記得第一幕那台一直開著的電腦嗎？{% include ai-learn/chref.html module=mod slug="what-is-software" anchor="where" label="第一幕講過的伺服器" %}，就是正式環境住的地方。訪客按下送出，是那台伺服器在照規則判斷。所以要讓訪客看到週日，得把改好的程式放到那台伺服器上，讓它換成新版本來跑。</p>
     </div>
-    <figure class="fz-dg" data-dg aria-label="流程圖：截止日改成週日的新版本，從開發環境部署到測試環境，再部署到正式環境，部署到正式環境就是上線；訪客重新打開報名頁，看到截止日週日。編號對應下面四步。">
-      <figcaption class="fz-dg__cap">同一個「週日」，要部署兩次才到得了訪客眼前<small>圖上的編號，對應下面四步</small></figcaption>
+    <figure class="fz-dg" data-dg aria-label="流程圖：截止日改成週日的新版本，從開發環境部署到測試環境，再部署到正式環境，部署到正式環境就是上線；訪客重新打開報名頁，看到截止日週日。文字版在圖的下面，可以展開。">
+      <figcaption class="fz-dg__cap">同一個「週日」，要部署兩次才到得了訪客眼前<small>照 1 到 4 的編號看</small></figcaption>
       <div class="fz-row fz-row--lab">
         <div class="fz-n fz-n--plain">
           <p class="fz-n__h"><i class="bi bi-pencil-square" aria-hidden="true"></i><b>開發環境<small>只有你看得到</small></b></p>
@@ -139,12 +151,43 @@ chapter_css: true
         </div>
       </div>
     </figure>
+    <details class="ae-reveal ae-mt"><summary>用文字再看一次這四步</summary><div>
     <ol class="fz-flow" aria-label="截止日從改好到訪客看見的四個步驟">
       <li><b>開發環境</b><span>史旺姬在自己電腦上把截止日改成週日，存成一個新版本（第三幕講的存檔點）。</span></li>
       <li><b>部署到測試環境</b><span>新版本先放到不對外的測試環境，團隊的人打開看看、試報名一次。</span></li>
       <li><b>部署到正式環境</b><span>確認沒問題，新版本放上訪客在用的伺服器。這一步就是上線。</span></li>
       <li><b>訪客</b><span>朋友重新打開報名頁，截止日變成週日，可以報名了。</span></li>
     </ol>
+    </div></details>
+    <div class="ae-widget ae-mt fz-ship" data-fz="ship">
+      <div class="ae-widget__label"><i class="bi bi-hand-index-thumb" aria-hidden="true"></i>換你把「週日」送到朋友手上</div>
+      <p>史旺姬剛把截止日的字改成週日，什麼都還沒按。先猜：朋友的手機，要到第幾步才會看到週日？</p>
+      <ol class="fz-ship__s">
+        <li><button type="button" class="ae-btn" data-step="1"><b>1　按存檔</b><small>Ctrl＋S</small></button></li>
+        <li><button type="button" class="ae-btn" data-step="2"><b>2　提交</b><small>存一個回得去的點</small></button></li>
+        <li><button type="button" class="ae-btn" data-step="3"><b>3　送上 GitHub</b><small>給人看過，合進主線</small></button></li>
+        <li><button type="button" class="ae-btn" data-step="4"><b>4　部署</b><small>放上正式環境</small></button></li>
+      </ol>
+      <ul class="fz-ship__w">
+        <li data-at="1">{% include se-learn/k.html n="edit" %}<b>她電腦上的檔案</b><span data-day>第 1 步做完，變成週日</span></li>
+        <li data-at="2">{% include se-learn/k.html n="stamp" %}<b>她電腦上最新的存檔點</b><span data-day>第 2 步做完，變成週日</span></li>
+        <li data-at="3">{% include se-learn/k.html n="folder" %}<b>GitHub 上的主線</b><span data-day>第 3 步做完，變成週日</span></li>
+        <li data-at="4">{% include se-learn/k.html n="site" %}<b>正式環境，朋友手機看到的</b><span data-day>第 4 步做完，變成週日</span></li>
+      </ul>
+      <div class="fz-ship__say" aria-live="polite">
+        <p data-say="0">什麼都還沒按：四個地方都是週六。這時候關掉編輯器，剛剛改的字就沒了。</p>
+        <p data-say="1"><b>存檔了。</b>只有她電腦上的檔案變了。開場那天晚上，她做到這一步就下班了。</p>
+        <p data-say="2"><b>提交了。</b>改壞了回得到這個點。別人還拿不到，朋友看到的還是週六。</p>
+        <p data-say="3"><b>送上去、合進主線了。</b>同事拿得到新的了。朋友打開的是正式環境那一份，還是週六。</p>
+        <p data-say="4"><b>部署好了。</b>朋友重新打開報名頁，看到週日，可以報名了。</p>
+      </div>
+      <p class="fz-try__go"><button type="button" class="ae-btn" data-again hidden>從頭再來一次</button></p>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：換成你自己的網頁</div>
+      <details class="ae-reveal"><summary>把檔案傳到 GitHub，就算上線了嗎？</summary><div><b>看你有沒有打開 GitHub Pages。</b>沒打開，傳上去只是多了一份給大家拿的原始檔。打開之後，GitHub 會在主線有變動時自動把網頁放上去，傳檔案和上線就連成一個動作，<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener">官方文件</a>寫了怎麼設定。你正在看的這個網站就是這樣上線的。報名頁不行，因為它需要一台會跑規則、會記名單的伺服器。</div></details>
+      <details class="ae-reveal"><summary>傳上去之後，要去哪裡看同學打開的有沒有更新？</summary><div>先看 GitHub 倉庫上方的 <b>Actions</b> 分頁，最新那一次打勾，代表放好了。再用手機打開正式網址，看改過的那個字。還是舊的，就重新整理一次；手機有時會先拿之前存下來的畫面給你看。</div></details>
+    </div>
     <p class="ae-key"><small>只記一句</small>部署是把新版本放上某個環境；放上正式環境，才叫上線。</p>
   </div>
 </section>
@@ -159,7 +202,7 @@ chapter_css: true
       <p>以前很多團隊的上線方式，是準備一份操作文件，到了上線那天，由一個人照著文件一步一步做：把新的檔案複製到伺服器上、修改設定、把伺服器重新啟動。</p>
       <p>步驟本身不難。難的是每一步都靠人手，而人會累、會分心、會看錯行。常見的狀況有這幾種：</p>
     </div>
-    <figure class="fz-dg" data-dg aria-label="出事點標註圖：操作文件有三步，複製檔案、修改設定、重新啟動伺服器。第一步可能漏搬一個檔，頁面一半新一半舊；第二步可能設定抄錯，信寄不出去；甲和乙複製與重新啟動的順序相反，做出兩種結果；上線後報名失敗，分不清是程式寫錯還是哪一步漏做。">
+    <figure class="fz-dg" data-dg aria-label="出事點標註圖：操作文件有三步，複製檔案、修改設定、重新啟動伺服器。第一步可能漏搬一個檔，頁面一半新一半舊；第二步可能設定抄錯，信寄不出去；甲先重新啟動再複製，伺服器讀到舊檔，訪客還是看到週六，乙先複製再重新啟動，訪客看到週日；上線後報名失敗，分不清是程式寫錯還是哪一步漏做。">
       <figcaption class="fz-dg__cap">步驟不難，出事的是人手搬的那幾個地方<small>操作文件上的三步，和四個常見狀況各出在哪裡</small></figcaption>
       <p class="fz-sp-doc"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>操作文件：上線那天，由一個人照著一步一步做</p>
       <div class="fz-sp-man">
@@ -184,9 +227,10 @@ chapter_css: true
         </div>
         <div class="fz-n fz-n--bad fz-sp-pin">
           <p class="fz-step"><i class="fz-no">3</i>每個人做法不一樣</p>
-          <p class="fz-sp-who"><b>甲</b>習慣先重新啟動，再複製</p>
-          <p class="fz-sp-who"><b>乙</b>習慣反過來：先複製，再重新啟動</p>
-          <p class="fz-sp-res">結果：同一份文件，兩個人做出兩種結果</p>
+          <p class="fz-sp-who"><b>甲</b>先重新啟動，再複製。朋友看到的還是<strong>週六</strong></p>
+          <p class="fz-sp-who"><b>乙</b>先複製，再重新啟動。朋友看到<strong>週日</strong></p>
+          <p>伺服器是在啟動的那一下把檔案讀進去的，甲那次讀到的還是舊檔。</p>
+          <p class="fz-sp-res">結果：三步都做完了，只有乙真的換成新的</p>
         </div>
       </div>
       <div class="fz-n fz-n--bad fz-sp-after">
@@ -211,8 +255,7 @@ chapter_css: true
     </div>
     <div class="ae-prose">
       <p>解法是把上線的每一個步驟都寫下來，交給電腦自動執行。每一次修改，都自動走過同一串關卡，這一串關卡叫做<b>部署管線</b>。任何一關沒過，就停在那一關，不會往下走。</p>
-      <p>到這裡可以把三幕串起來：提交 → 給人審查 → 合併回主線 → 建置 → 跑測試 → 部署到測試環境 → 人確認 → 部署到正式環境。前三步是第三幕講的，後五步就是管線的關卡。</p>
-      <p>史旺姬把截止日改成週日，存好、給人看過、合併回主線之後，接下來會依序經過這五關：</p>
+      <p>史旺姬把截止日改成週日，提交、送上 GitHub、給人看過，然後按下合併。她要做的到這裡為止。管線看到主線變了，就自己從第 1 關開始跑，讓它自動跑的，跟第四幕講的是同一種檔案。</p>
     </div>
     <figure class="fz-dg" data-dg aria-label="八步流程圖：前三步是第三幕講的提交、給人審查、合併回主線；後五步是部署管線的關卡：建置、跑測試、部署到測試環境、人確認、部署到正式環境。任何一關沒過就停，例如第 31 個人也報得進去，第二關的測試就會失敗，新版本走不到訪客那裡。">
       <figcaption class="fz-dg__cap">八步串成一條路，哪一關沒過就停在那裡<small>前三步是第三幕講的，後五步就是管線的關卡</small></figcaption>
@@ -226,18 +269,20 @@ chapter_css: true
       <p class="fz-sp-down">接下來依序經過這五關</p>
       <div class="fz-zone" data-z="後五步：部署管線的關卡">
         <div class="fz-sp-gates">
-          <div class="fz-n fz-n--plain"><p class="fz-sp-gno">第 1 關</p><p class="fz-n__h"><i class="bi bi-hammer" aria-hidden="true"></i><b>建置</b></p><span>把程式碼組裝成可以實際執行的成品（第四幕講過）。組不起來就停。</span></div>
+          <div class="fz-n fz-n--plain"><p class="fz-sp-gno">第 1 關</p><p class="fz-n__h"><i class="bi bi-hammer" aria-hidden="true"></i><b>建置</b></p><span>把甲、乙、丙寫的接成一個能跑的報名頁（第四幕講過）。接不起來就停。</span></div>
           <div class="fz-n fz-n--plain"><p class="fz-sp-gno">第 2 關</p><p class="fz-n__h"><i class="bi bi-clipboard-check" aria-hidden="true"></i><b>跑測試</b></p><span>自動測試整套重跑一次：第 31 個人還擋得住嗎？同一個信箱還報不了兩次嗎？</span></div>
           <div class="fz-n fz-n--bad fz-sp-stop"><p class="fz-step"><i class="bi bi-x-octagon" aria-hidden="true"></i>任何一關沒過就停</p><span>例如這次修改不小心讓第 31 個人也報得進去，第二關的測試就會失敗，新版本根本走不到訪客那裡。</span></div>
           <div class="fz-n fz-n--plain"><p class="fz-sp-gno">第 3 關</p><p class="fz-n__h"><i class="bi bi-shield-check" aria-hidden="true"></i><b>部署到測試環境</b></p><span>把成品放到不對外的測試環境，讓它真的跑起來。</span></div>
-          <div class="fz-n" data-c="navy"><p class="fz-sp-gno">第 4 關・由人來做</p><p class="fz-n__h"><i class="bi bi-person-check" aria-hidden="true"></i><b>人確認</b></p><span>團隊的人在測試環境打開報名頁，看截止日是不是週日、試報名一次。</span></div>
+          <div class="fz-n" data-c="navy"><p class="fz-sp-gno">第 4 關・由人來做</p><p class="fz-n__h"><i class="bi bi-person-check" aria-hidden="true"></i><b>人確認</b></p><span>團隊的人在測試環境打開報名頁，看截止日是不是週日、試報名一次。沒問題就按「核准」；沒有人按，就一直停在這裡。</span></div>
           <div class="fz-n fz-n--plain"><p class="fz-sp-gno">第 5 關</p><p class="fz-n__h"><i class="bi bi-globe" aria-hidden="true"></i><b>部署到正式環境</b></p><span>確認沒問題，用同樣的方式放上訪客在用的伺服器。</span></div>
         </div>
       </div>
     </figure>
     <div class="ae-prose ae-mt">
-      <p>這樣做的好處，正好對應上一節的四個狀況：</p>
+      <p>第四關刻意留給人。管線跑到這裡會停下來等，有權限的人試完、按下核准，它才接著跑；在 GitHub 上，那顆按鈕叫 <a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments" target="_blank" rel="noopener">Approve and deploy</a>。重複、容易出錯的部分交給機器，人留下來做機器做不到的判斷。</p>
+      <p>上一節那幾種狀況，也在這裡解決了：搬檔案、改設定、重新啟動，都由機器照同一份清單做，誰按下開始都一樣；每一關做了什麼都有紀錄，出事時查得到停在哪裡。</p>
     </div>
+    <details class="ae-reveal ae-mt"><summary>四種狀況，一個一個對給你看</summary><div>
     <figure class="fz-dg" data-dg aria-label="對照圖：上一節的四個狀況，交給管線之後各自解決。漏搬一個檔，機器每次都搬一樣的檔案；設定寫錯，設定寫在固定的地方；每個人做法不一樣，不管誰按下開始都走同一條路；出事時分不清原因，每一關做了什麼都有紀錄。">
       <figcaption class="fz-dg__cap">上一節的四個狀況，交給管線之後，各有對應的解法<small>編號對應上一節的出事點</small></figcaption>
       <div class="fz-sp-fix">
@@ -247,8 +292,13 @@ chapter_css: true
         <div><p class="fz-sp-was"><i class="fz-no">4</i>出事時分不清原因</p><p class="fz-sp-now"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>每一關做了什麼都有紀錄，出事時一查就知道停在哪裡</p></div>
       </div>
     </figure>
+    </div></details>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：划得來嗎？</div>
+      <details class="ae-reveal"><summary>只改一個字，也要把五關全部跑一遍嗎？</summary><div><b>要。</b>第四幕那次就是改名額弄壞電話，改得再小也不敢保證只影響那一個字。機器自己跑，不用人顧，多跑一遍的代價很低。拿這個網站來說，改一個字就整個重新建置、放上去，最近 38 次的中間值大約 5 分鐘（2026-12-27 查）。</div></details>
+      <details class="ae-reveal"><summary>只有我一個人做社團網站，也用得上嗎？</summary><div><b>用得上。</b>先放兩關就好：送上主線就自動跑測試，過了才放上去。GitHub 的這個功能叫 Actions，公開的倉庫用它提供的一般機器不用錢，<a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions" target="_blank" rel="noopener">官方的計費說明</a>有寫（2026-12-27 查核）。</div></details>
+    </div>
     <div class="ae-prose ae-mt">
-      <p>注意第四關是「人確認」。自動化把重複、容易出錯的部分交給機器，人留下來，專心做機器做不到的判斷。</p>
       <p>每一關在做什麼、為什麼要這樣排，<a href="{{ '/education/software-engineering/deployment-pipeline/' | relative_url }}">部署管線的圖解頁</a>那一站有寫。</p>
     </div>
     <p class="ae-key"><small>只記一句</small>每一次修改都走同一條路、過同樣的關卡，哪一關沒過就停。</p>
@@ -280,9 +330,10 @@ chapter_css: true
       </div>
     </div>
     <div class="ae-prose ae-mt">
-      <p>試報名會多出一筆資料，人數從 27 變成 28。所以試完要記得請主辦人刪掉這一筆，或是用團隊約好、專門拿來試的一組姓名和信箱來報。這類小規矩，最好事先和主辦人講好。</p>
+      <p>試報名用掉的是真的名額：本來還剩 3 個，她試完剩 2 個。所以試完一定要把這一筆刪掉，名額才會回到 3 個。做法可以先和主辦人講好：試的時候固定填「測試用（請刪除）」和同一個信箱，他在名單上一眼就認得出來。</p>
       <p>為什麼要多做這一步？因為「部署成功」只代表機器把東西放上去了，不代表訪客看到的就是你要的。只有親眼看到週日、親手報名成功，才能確定這次修改真的送到了。</p>
     </div>
+    <details class="ae-reveal ae-mt"><summary>如果真的只剩最後一個名額，還要試報嗎？</summary><div>別試。你按下去的那一下，就把最後一個名額搶走了，這時候剛好有人來就會看到「已額滿」。送出這一段先在測試環境試好，正式環境只看截止日對不對、按鈕在不在。</div></details>
     <p class="ae-key"><small>只記一句</small>送出去不算數，訪客看到才算數。</p>
     <p class="ae-source">例子為教材示意，情境虛構。</p>
   </div>
@@ -316,6 +367,10 @@ chapter_css: true
       </div>
       <p class="fz-dg__note"><b>退回的是程式；</b>出事那段時間已經記下的報名資料不會跟著消失，要另外檢查。</p>
     </figure>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：如果你就是那個看到空白的人</div>
+      <details class="ae-reveal"><summary>按了送出，畫面整個空白，我到底有沒有報進去？</summary><div>畫面壞了，規則那邊可能已經收下了，從空白的畫面上看不出來。退回上一版之後，史旺姬把出事那段時間收到的報名整理出來，主辦人拿著名單對：在名單上的，告訴他已經報好了；不在的，請他再報一次。你等不及又按了一次也沒關係，同一個信箱只收一次，第二次會被擋下來。</div></details>
+    </div>
     <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
       <div class="ae-yn" data-c="history"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>先恢復，再找原因</h3><p>先退回上一版，讓報名恢復正常。訪客能報名了，大家再冷靜下來，看這次修改到底哪裡出了問題。</p></div></div>
       <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>邊壞邊修</h3><p>讓正式環境繼續壞著，一群人急著找是哪一行寫錯。找的這段時間，每一位想報名的人都卡在空白畫面，名額可能就這樣流失。</p></div></div>
@@ -367,6 +422,7 @@ chapter_css: true
       </div>
       <p class="fz-dg__note">訪客等多久：一件一件上，週日的截止日改好、檢查過就能送到；累積起來上，可能要等到月底才看得到。</p>
     </figure>
+    <details class="ae-reveal ae-mt"><summary>兩種做法，一項一項比</summary><div>
     <p class="edu-table-hint">表格可以左右滑動。</p>
     <div class="edu-table-wrap">
       <table class="edu-table fz-stack">
@@ -379,9 +435,10 @@ chapter_css: true
         </tbody>
       </table>
     </div>
+    </div></details>
     <div class="ae-prose ae-mt">
       <p>一次送一點能做到，是因為前面幾節的東西都到位了：有自動測試幫忙檢查，有部署管線負責搬，有退回上一版當安全網。少了任何一樣，每次上線都要花很多人力，團隊自然只好累積起來一次上。</p>
-      <p>這套想法有一段歷史：以前寫程式的人和管伺服器的人各做各的，功能早就寫完，卻要等月底的上線日，那天晚上一群人照著文件手動操作。後來大家開始主張開發和維運一起負責，把上線的步驟寫成自動流程。這段轉折在<a href="{{ '/education/software-engineering/timeline/#y2009' | relative_url }}">軟體工程時間軸的 2009 年</a>那一站有寫。</p>
+      <p>這套想法有一段歷史。寫報名頁的是一群人，讓伺服器整天開著、出事去處理的是另一群人，後面這種工作叫<b>維運</b>。以前兩群人各做各的，功能早就寫完，卻要等月底的上線日，那天晚上一群人照著文件手動操作。後來大家開始主張兩邊一起負責，把上線的步驟寫成自動流程。這段轉折在<a href="{{ '/education/software-engineering/timeline/#y2009' | relative_url }}">軟體工程時間軸的 2009 年</a>那一站有寫。</p>
     </div>
     <p class="ae-tip"><b>能上線，和要不要上線，是兩件事。</b>通過所有檢查的版本，隨時可以上線；要不要上、什麼時候上，由提需求的人決定。例如主辦人可能想等宣傳信寄出那天，才讓新的截止日出現。</p>
     <p class="ae-key"><small>只記一句</small>一次只改一件事，出事時一眼就知道是誰，也退得乾淨。</p>

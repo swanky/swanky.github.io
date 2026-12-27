@@ -93,7 +93,7 @@
 .fz-ts-layer { width: 100%; display: grid; gap: .7rem; padding: 1rem 1.2rem 1.1rem; border: 2px solid var(--c-ink, #1c1a17); border-radius: 12px; background: var(--c-soft, #fffdf9); }
 .fz-ts-layer--top { width: 62%; }
 .fz-ts-walk { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5rem 1.7rem; }
-.fz-ts-walk > span + span::before { content: "→"; position: absolute; right: calc(100% + .35rem); top: 50%; transform: translateY(-50%); font-weight: 800; color: #1c1a17; }
+.fz-ts-walk > span:not(:last-child)::after { content: "→"; position: absolute; left: calc(100% + .35rem); top: 50%; transform: translateY(-50%); font-weight: 800; color: #1c1a17; }
 .fz-ts-walk > span { position: relative; display: grid; place-items: center; padding: .4rem .45rem; border: 1.5px solid #1c1a17; border-radius: 8px; background: #fff; text-align: center; font-size: .88rem; font-weight: 700; line-height: 1.4; color: #1c1a17; }
 .fz-ts-ticks { display: flex; flex-wrap: wrap; gap: .35rem; font-size: 1.05rem; color: var(--c-ink, #1c1a17); }
 
@@ -130,3 +130,48 @@
   .fz-ts-vs, .fz-ts-scope, .fz-ts-scope__out, .fz-ts-split { grid-template-columns: minmax(0, 1fr); }
   .fz-ts-layer--top { width: 86%; }
 }
+
+/* 還沒寫成測試的那一條 */
+.fz-run li.is-todo { opacity: .72; }
+.fz-run li.is-todo > .bi { color: inherit; }
+
+/* 建置：零件拼成一頁 */
+.fz-asm { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.fz-asm__parts { display: grid; gap: .7rem; }
+.fz-asm__parts p { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); gap: 0 .6rem; align-items: center; padding: .7rem .9rem; border: 2px dashed #1c1a17; border-radius: 10px; }
+.fz-asm__parts .bi { grid-row: 1 / 3; font-size: 1.35rem; color: #1c1a17; }
+.fz-asm__parts b { font-size: 1.05rem; line-height: 1.4; color: #1c1a17; }
+.fz-asm__parts span { font-size: .88rem; line-height: 1.5; color: #4a453d; }
+.fz-asm__page { display: grid; grid-template-rows: auto minmax(5.5rem, 1fr) auto; border: 3px solid #1c1a17; border-radius: 12px; background: #fff; box-shadow: 6px 6px 0 rgba(28, 26, 23, .12); }
+.fz-asm__page p { display: grid; align-content: center; padding: .6rem .9rem; font-weight: 800; color: #1c1a17; }
+.fz-asm__page p small { font-weight: 400; font-size: .86rem; color: #4a453d; }
+.fz-asm .is-menu { background: #e7eefb; } .fz-asm .is-body { background: #fff8e6; } .fz-asm .is-foot { background: #ece7f7; }
+.fz-asm__page .is-menu { border-radius: 9px 9px 0 0; } .fz-asm__page .is-foot { border-radius: 0 0 9px 9px; }
+
+/* 設定檔兩段，左邊原文、右邊白話 */
+.fz-yml { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: .8rem 1.3rem; align-items: center; }
+.fz-yml pre { margin: 0; padding: .9rem 1rem; border-radius: 10px; background: #1c1a17; color: #fffdf9; font-size: .92rem; line-height: 1.65; overflow-x: auto; }
+.fz-yml pre code { color: inherit; background: none; }
+.fz-yml p { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); align-items: center; gap: .9rem; font-size: .96rem; line-height: 1.7; color: #3a3631; }
+.fz-yml .k { --k: 54px; }
+.fz-yml p b { display: block; font-size: 1.08rem; color: #1c1a17; }
+.fz-chg { overflow: hidden; border: 1.5px solid rgba(28, 26, 23, .3); border-radius: 8px; }
+.fz-chg del, .fz-chg ins { display: block; padding: .35rem .6rem; font-size: .95rem; text-decoration: none; color: #1c1a17; }
+.fz-chg del { background: #fdeceb; } .fz-chg ins { background: #e8f5ea; }
+.fz-chg del::before { content: "− "; font-weight: 800; color: #8c2415; } .fz-chg ins::before { content: "＋ "; font-weight: 800; color: #1d5a2e; }
+@media (max-width: 860px) { .fz-asm, .fz-yml { grid-template-columns: minmax(0, 1fr); } .fz-yml pre + p { margin-bottom: .6rem; } }
+
+/* 真的跑一次：換一個符號 */
+.fz-py code, .fz-py pre { font-family: Consolas, "SF Mono", Menlo, "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", monospace; }
+.fz-py .ae-btn code { margin-left: .2rem; padding: .05rem .4rem; border-radius: 6px; background: #f3eee2; color: #1c1a17; font-weight: 700; }
+.fz-py__code, .fz-py__out { margin: .9rem 0 0; padding: 1rem 1.1rem; border-radius: 12px; font-size: .95rem; line-height: 1.75; overflow-x: auto; }
+.fz-py__code { background: #1c1a17; color: #fffdf9; }
+.fz-py__code code { color: inherit; background: none; }
+.fz-py__code mark { padding: .1rem .4rem; border-radius: 6px; background: #f2b544; color: #1c1a17; font-weight: 800; }
+.fz-py__cap { margin: 1rem 0 0; font-weight: 700; color: #1c1a17; }
+.fz-py__out { margin-top: .4rem; border: 2px solid #1c1a17; background: #fffdf9; color: #1c1a17; }
+.fz-py__out b { display: inline-block; min-width: 100%; background: #fbe0dc; color: #8c2415; font-weight: 700; }
+.fz-py__r p { margin: .7rem 0 0; color: #3a3631; }
+.fz-py__r > div + div:not([hidden]) { margin-top: 1rem; }
+.fz-py [data-copied] { font-size: .95rem; color: #1d5a2e; }
+@media (max-width: 860px) { .fz-py__code, .fz-py__out { padding: .9rem .7rem; font-size: .78rem; } }

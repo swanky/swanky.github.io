@@ -12,8 +12,8 @@ const walk = (d) => readdirSync(join(ROOT, d)).flatMap((f) => { const p = `${d}/
 const all = (s, re) => [...s.matchAll(re)].map((m) => m[1]);
 
 const pages = [...walk('education/software-engineering'), ...walk('_includes/se-learn'), ...walk('_includes/se-topic'), '_layouts/se-diagram.html', '_layouts/se-topic.html', '_layouts/si-lesson.html'];
-/* 算「真的有圖」：圖檔、向量圖、小圖示、共用的圖解版型；sd-1000（一千個點）和 fz-funnel__track（一排人像）是用樣式畫的 */
-const GRAPHIC = /<img|<svg|<picture|<canvas|<video|class="bi |sd-1000|fz-funnel__track|include (se-learn\/(k|fig)|\{\{|education\/illus|flickr\/)/;
+/* 算「真的有圖」：圖檔、向量圖、小圖示、共用的圖解版型；sd-1000（一千個點）、fz-funnel__track 和 fz-ppl（一排人像）是用樣式畫的 */
+const GRAPHIC = /<img|<svg|<picture|<canvas|<video|class="bi |sd-1000|fz-funnel__track|class="fz-ppl"|include (se-learn\/(k|fig)|\{\{|education\/illus|flickr\/)/;
 /* 從帶 data-dg 的開頭標籤，抓到同一層的結尾 */
 const figures = (src) => [...src.matchAll(/<(\w+)\b[^>]*\bdata-dg\b[^>]*>/g)].map((m) => {
   let depth = 0;

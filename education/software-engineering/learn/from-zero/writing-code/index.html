@@ -29,6 +29,7 @@ takeaways:
   - 大家共用的那一份放在程式碼倉庫裡，通常放在網路上，大家都連得到。
   - 合併之前請另一個人讀過，叫程式碼審查；它抓得到看不懂和漏掉的地方，但不等於測試過。
 chapter_css: true
+chapter_js: from-zero.js
 ---
 {% assign mod = site.data.ai_learn.modules | where: "slug", "from-zero" | first %}
 
@@ -40,6 +41,7 @@ chapter_css: true
     </div>
     <div class="ae-prose">
       <p>第一幕說過，程式是寫給電腦的一步一步指示。這些指示寫在哪裡？答案很樸素：寫在檔案裡。它們跟你平常存的文字檔差不多，打開來就是一行一行的字。</p>
+      <p>動手的一共四個人。甲、乙、丙是工程師，各做一塊；史旺姬是實習生，跟在旁邊一起改，她改好的東西也跟大家一樣，要給人看過才放進去。</p>
       <p>一個報名頁不會只有一個檔。畫面一個檔，規則一個檔，寄信又一個檔，全部放在同一個資料夾裡。這一整包做同一件事的檔案，叫做<b>專案</b>（一個軟體的全部檔案，通常放在同一個資料夾裡）。</p>
       <p>下面是報名頁這個專案打開來的樣子。檔名為了好讀用了中文，真的檔名多半是英文。</p>
     </div>
@@ -73,7 +75,7 @@ chapter_css: true
       <p>她想回到早上那個樣子，卻發現檔案只有一份，早上的內容已經被她蓋掉了。她翻了翻資料夾，看到的是這樣：</p>
     </div>
     <figure class="fz-dg" data-dg aria-label="對照圖：左邊是沒有版本控制的資料夾，名額規則另存成五份最終版，看不出哪一份是早上能動的；右邊是用了版本控制，資料夾裡看到的還是一份，但每一次存下來的改動都有紀錄，只要當時存過，回得到早上，也回得到上週五。">
-      <figcaption class="fz-dg__cap">另存一堆「最終版」，找不回早上；用了版本控制，資料夾裡看到的還是一份，存過的都回得去<small>左邊是史旺姬現在的資料夾，右邊是改用版本控制之後</small></figcaption>
+      <figcaption class="fz-dg__cap">另存一堆「最終版」，找不回早上；用了版本控制，資料夾裡看到的還是一份，存過的都回得去<small>紅色的是史旺姬現在的資料夾，綠色的是改用版本控制之後</small></figcaption>
       <div class="fz-wc-vs">
         <div class="fz-tree">
           <p class="fz-tree__root"><i class="bi bi-x-circle" aria-hidden="true"></i>報名頁專案（沒有版本控制）</p>
@@ -149,6 +151,19 @@ chapter_css: true
       <li>{% include se-learn/k.html n="site-bug" %}<b>滿 30 人顯示已額滿（存了才發現頁面打不開）</b><span>史旺姬・週二下午 <em>← 從這裡開始壞掉</em></span></li>
     </ol>
     <div class="ae-prose ae-mt">
+      <p>這裡說的「存一個存檔點」，跟平常按 Ctrl＋S 是兩件事。看史旺姬的一天：早上提交一次，中午只有一直按存檔，放學前又提交一次。時間線上會有幾個點？</p>
+    </div>
+    <figure class="fz-dg" data-dg aria-label="一天的時間線：早上 9 點提交一次，時間線上有第一個點；中午按了十次存檔，時間線上沒有新的點；下午 5 點又提交一次，才有第二個點，接著送上網路上的倉庫。">
+      <figcaption class="fz-dg__cap">按了十次存檔，時間線上還是只有兩個點<small>只有「提交」會多一個回得去的點</small></figcaption>
+      <div class="fz-day">
+        <div class="is-pt"><b>早上 9 點</b><i aria-hidden="true"></i><p>{% include se-learn/k.html n="stamp" %}<b>提交</b>改好欄位檢查，存一個點，寫一句說明。</p></div>
+        <div class="is-no"><b>中午</b><i aria-hidden="true"></i><p>{% include se-learn/k.html n="edit" %}<b>按存檔十次</b>檔案一直換成最新的樣子，前面幾次沒有留下來。</p></div>
+        <div class="is-pt"><b>下午 5 點</b><i aria-hidden="true"></i><p>{% include se-learn/k.html n="stamp" %}<b>提交，再送上去</b>多一個點；送上去以後，別人才拿得到。</p></div>
+      </div>
+      <p class="fz-dg__note">中午弄壞了，回得到早上 9 點那一份；中午那十次中間的樣子，版本控制救不回來。</p>
+    </figure>
+    <details class="ae-reveal"><summary>只按了存檔、沒有提交，真的一點辦法都沒有嗎？</summary><div>版本控制只認得提交過的，這邊沒辦法。可以碰碰運氣的是編輯器：例如 VS Code 的「時間軸」（Timeline，在檔案清單最下面）可以留下每次存檔的紀錄，<a href="https://code.visualstudio.com/docs/editing/userinterface" target="_blank" rel="noopener">官方說明</a>寫了怎麼找回來。別把它當備份，養成改好一小段就提交的習慣比較實在。</div></details>
+    <div class="ae-prose ae-mt">
       <p>照一般的做法回到某個存檔點，後面的紀錄不會被刪掉。壞掉的那一次還留在時間線上，之後可以拿出來對照：到底是哪一行改錯了。</p>
       <p>說明文字寫得好不好，差別很大。半年後有人問「電話為什麼可以不填」，翻到那個存檔點就有答案。說明只寫「修改」，就等於沒寫。</p>
     </div>
@@ -169,9 +184,9 @@ chapter_css: true
     </div>
     <div class="ae-prose">
       <p>存檔點解決了一個人改壞的問題。可是報名頁是三個人一起做的：甲改畫面、乙改名額規則、丙改寄信。三個人都從早上同一份開始。</p>
-      <p>如果大家直接改同一份，就像三個人輪流把自己的版本貼回同一個共用資料夾：甲先存，乙後存，乙那一份裡沒有甲的修改，甲早上的心血就被蓋掉了。最糟的是，當下沒有人發現。</p>
+      <p>如果大家直接改同一份，就像三個人輪流把自己手上的<b>整個資料夾</b>拖回共用的地方。甲先拖，裡面有他新做的畫面。乙後拖，他只改了名額規則，可是資料夾裡那個「報名表畫面」還是早上的舊檔，一拖回去，甲的新畫面就被舊檔蓋掉了。最糟的是，當下沒有人發現。</p>
     </div>
-    <figure class="fz-dg" data-dg aria-label="沒有分支時：三個人都從早上同一份開始，甲先把自己的版本存回共用資料夾，乙後存，乙那一份裡沒有甲的修改，甲早上的心血就被蓋掉了，而且當下沒有人發現。">
+    <figure class="fz-dg" data-dg aria-label="沒有分支時：三個人都從早上同一份開始。甲先把整個資料夾存回去，裡面有新的報名表畫面；乙後存，他的資料夾裡報名表畫面還是早上的舊檔，甲改好的畫面就被舊檔蓋掉了，而且當下沒有人發現。">
       <figcaption class="fz-dg__cap">沒有分支：誰後存，誰就把別人蓋掉</figcaption>
       <div class="fz-row fz-row--lab">
         <div class="fz-n fz-n--plain">
@@ -180,11 +195,13 @@ chapter_css: true
         </div>
         <div class="fz-n" data-c="history" data-a="甲先存">
           <p class="fz-n__h"><i class="bi bi-folder" aria-hidden="true"></i><b>共用資料夾<small>換成甲的版本</small></b></p>
-          <p>裡面有甲早上的修改。</p>
+          <p>報名表畫面：甲剛改好的。</p>
+          <p>名額規則：早上的舊檔。</p>
         </div>
         <div class="fz-n" data-c="prompt" data-a="乙後存">
           <p class="fz-n__h"><i class="bi bi-folder" aria-hidden="true"></i><b>共用資料夾<small>換成乙的版本</small></b></p>
-          <p>乙那一份裡沒有甲的修改。</p>
+          <p>報名表畫面：早上的舊檔。</p>
+          <p>名額規則：乙剛改好的。</p>
         </div>
         <div class="fz-n fz-n--bad">
           <p class="fz-n__h"><i class="bi bi-x-octagon" aria-hidden="true"></i><b>甲早上的心血被蓋掉了</b></p>
@@ -196,7 +213,7 @@ chapter_css: true
       <p>解法是兩個動作。第一個叫<b>分支</b>（從大家共用的那一份拉出一份自己的副本，在上面改，不影響別人）。第二個叫<b>合併</b>（改好之後，把分支上的修改併回大家共用的那一份）。大家共用的那一份，常叫做主線。</p>
     </div>
     <figure class="fz-dg" data-dg aria-label="分支與合併示意，時間由上往下。主線一開始是早上能動的版本；甲和乙各自從主線拉出分支，甲改報名表畫面，乙改名額規則；甲先改好，合併回主線，這時乙還在改；乙之後改好，也合併回主線。最後主線同時有兩個人的修改。">
-      <figcaption class="fz-dg__cap">各自拉一條分支去改，改好再併回主線<small>時間由上往下；左邊三條線是主線、甲的分支、乙的分支</small></figcaption>
+      <figcaption class="fz-dg__cap">各自拉一條分支去改，改好再併回主線<small>時間由上往下；三條直線是主線、甲的分支、乙的分支</small></figcaption>
       <div class="fz-wcg">
         <div class="fz-wcg__r fz-wcg__r--h" aria-hidden="true"><span>主線</span><span data-c="history">{% include se-learn/k.html n="man-gold" %}甲</span><span data-c="prompt">{% include se-learn/k.html n="man-teal" %}乙</span><span>發生什麼事</span></div>
         <div class="fz-wcg__r">
@@ -229,8 +246,21 @@ chapter_css: true
       </div>
     </figure>
     <div class="ae-prose ae-mt">
-      <p>甲和乙改的是不同檔案，工具會自動把兩邊的修改拼在一起，主線最後兩份心血都在。在分支上改壞了也不要緊，主線不受影響，其他人照常工作。</p>
-      <p>史旺姬練習時也該這樣做：先拉自己的分支，改壞了就整條丟掉，主線還是早上那份。</p>
+      <p>乙的資料夾裡，報名表畫面明明還是早上的舊檔，這次送回去怎麼沒有把甲的蓋掉？因為工具不是整份換掉，它會拿三份來比：兩個人分開之前的那一份、主線現在的那一份、乙送回來的那一份。</p>
+    </div>
+    <figure class="fz-dg" data-dg aria-label="三份對照表。報名表畫面：分開前是舊的，主線現在是甲改過的，乙送回來的還是舊的，只有甲改過，所以留甲的。名額規則：分開前是舊的，主線現在是舊的，乙送回來的是新的，只有乙改過，所以留乙的。按鈕文字：分開前寫送出，主線寫我要報名，乙寫送出報名，兩邊都改過，工具停下來問人。">
+      <figcaption class="fz-dg__cap">只有一邊改過，就留改過的那一邊；兩邊都改過，才停下來問人<small>拿「分開之前」當底，才看得出誰動過</small></figcaption>
+      <div class="fz-tri">
+        <p class="fz-tri__h" aria-hidden="true"><span></span><span>分開之前</span><span>主線現在</span><span>乙送回來的</span><span>合起來</span></p>
+        <div><b>{% include se-learn/k.html n="site" %}報名表畫面</b><span>舊的</span><span class="is-a">甲改過</span><span>舊的</span><span class="is-ok">留甲的</span></div>
+        <div><b>{% include se-learn/k.html n="rules" %}名額規則</b><span>舊的</span><span>舊的</span><span class="is-b">乙改過</span><span class="is-ok">留乙的</span></div>
+        <div><b>{% include se-learn/k.html n="button" %}按鈕上的字</b><span>送出</span><span class="is-a">我要報名</span><span class="is-b">送出報名</span><span class="is-q">問人</span></div>
+      </div>
+    </figure>
+    <div class="ae-prose ae-mt">
+      <p>前兩列工具自己就能決定，主線最後兩份心血都在。第三列是下一節的主角。在分支上改壞了也不要緊，主線不受影響，其他人照常工作。</p>
+      <p>史旺姬練習時也該這樣做：先拉自己的分支，改壞了就整條丟掉，主線還是早上那份。複製一份檔案改名叫「新版」，也能不動到原本的，可是工具不知道那兩份有關係，最後還是得自己一行一行搬回去；分支差就差在它記得從哪裡分出去，合得回來。</p>
+      <p class="ae-source">比三份的做法叫「三方合併」，出自 <a href="https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging" target="_blank" rel="noopener">Git 的官方教科書 Pro Git</a>（2026-12-27 查核）。</p>
     </div>
     <div class="ae-widget ae-widget--flat ae-mt">
       <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：甲改了「報名表畫面」，乙改了「名額規則」，合併時會怎樣？</div>
@@ -282,8 +312,8 @@ chapter_css: true
       <p>前面一直說「大家共用的那一份」。它不能只放在史旺姬的電腦上，否則她下班關機，甲和乙就拿不到最新的版本。</p>
       <p>這個地方叫<b>程式碼倉庫</b>（放整個專案和全部存檔點的地方）。它通常放在網路上，團隊裡每個人都連得到。倉庫裡不只有現在的檔案，從第一個存檔點到最新一個，所有紀錄都在裡面。</p>
     </div>
-    <figure class="fz-dg" data-dg aria-label="位置圖：程式碼倉庫在中央，放在網路上，大家都連得到，裡面有主線和從第一個到最新一個的全部存檔點。第一步，甲把整個專案連同全部存檔點拿下來到自己的電腦；第二步在自己電腦上拉分支，改報名表畫面；第三步改好一小段就提交，存一個存檔點；第四步把分支送回倉庫，請人看過之後合併進主線。乙和史旺姬下次拿下來，就看得到甲的修改。編號對應下面四步。">
-      <figcaption class="fz-dg__cap">共用的那一份放在網路上的倉庫，每個人拿下來改、再送回去<small>圖上的編號，對應下面四步</small></figcaption>
+    <figure class="fz-dg" data-dg aria-label="位置圖：程式碼倉庫在中央，放在網路上，大家都連得到，裡面有主線和從第一個到最新一個的全部存檔點。第一步，甲把整個專案連同全部存檔點拿下來到自己的電腦；第二步在自己電腦上拉分支，改報名表畫面；第三步改好一小段就提交，存一個存檔點；第四步把分支送回倉庫，請人看過之後合併進主線。乙和史旺姬下次拿下來，就看得到甲的修改。文字版在圖的下面，可以展開。">
+      <figcaption class="fz-dg__cap">共用的那一份放在網路上的倉庫，每個人拿下來改、再送回去<small>從 1 開始看：先拿下來，在自己的電腦上改好，再送回去</small></figcaption>
       <div class="fz-wc-repo">
         <div class="fz-zone" data-z="甲的電腦">
           <div class="fz-n fz-n--plain">
@@ -320,14 +350,37 @@ chapter_css: true
       </div>
       <p class="fz-dg__note">共用的那一份不能只放在史旺姬的電腦上：她下班關機，甲和乙就拿不到最新的版本。<b>Git</b> 是記存檔點、拉分支、做合併的版本控制工具；<b>GitHub</b> 是放程式碼倉庫的網站。</p>
     </figure>
+    <details class="ae-reveal ae-mt"><summary>用文字再看一次這四步</summary><div>
     <ol class="fz-flow" aria-label="一個人從倉庫拿程式碼、改完再放回去的四個步驟">
       <li><b>拿下來</b><span>甲從倉庫把整個專案複製一份到自己的電腦，包含全部存檔點。</span></li>
       <li><b>拉分支</b><span>在自己電腦上拉一條分支，開始改報名表畫面。</span></li>
       <li><b>提交</b><span>改好一小段就存一個存檔點，寫一句說明。</span></li>
       <li><b>送回去</b><span>把分支送回倉庫，請人看過之後，合併進主線。其他人下次拿下來，就看得到甲的修改。</span></li>
     </ol>
+    </div></details>
     <div class="ae-prose ae-mt">
       <p>你在工程師的對話裡常會聽到兩個名字。<b>Git</b> 是很多團隊在用的版本控制工具，負責記存檔點、拉分支、做合併。<b>GitHub</b> 是一個放程式碼倉庫的網站，團隊把倉庫放在上面，大家連上去拿程式碼、送修改、互相留言。類似的網站不只一個，做的事情大同小異。</p>
+      <p>送回去以後，主線還沒有變。這時候 GitHub 上會多一個頁面，寫著「某某想把這條分支合進主線」，叫做 <b>pull request</b>（請求合併，常簡稱 PR）。大家在這一頁看改了什麼、留意見；有人按下合併，主線才真的換成新的：</p>
+    </div>
+    <figure class="fz-dg" data-dg aria-label="兩個畫面對照。剛送回去：狀態是 Open，等老師看，主線上的名額規則還是舊的，這時候別人拿下來的也是舊的。按下 Merge pull request 之後：狀態變成 Merged，主線換成乙改好的，別人下次拿下來就是新的。">
+      <figcaption class="fz-dg__cap">送回去，不等於大家的已經被你改掉<small>GitHub 上的兩個畫面（示意），英文是畫面上真的會看到的字</small></figcaption>
+      <div class="fz-row fz-row--lab fz-pr">
+        <div class="fz-mock"><div class="fz-mock__bar"><i></i><i></i><i></i><span>剛送回去</span></div><div class="fz-mock__body">
+          <p class="fz-pr__t">滿 30 人就不再收 <em class="is-open">Open</em></p>
+          <p class="fz-pr__s">乙想把這條分支合進主線</p>
+          <p class="fz-pr__m">{% include se-learn/k.html n="eye" %}等老師看過</p>
+          <p class="fz-pr__now">{% include se-learn/k.html n="list" %}<span>主線上的名額規則：<b>還是舊的</b></span></p>
+          <p class="fz-mock__btn">Merge pull request</p></div></div>
+        <div class="fz-mock" data-a="老師按下合併"><div class="fz-mock__bar"><i></i><i></i><i></i><span>合併以後</span></div><div class="fz-mock__body">
+          <p class="fz-pr__t">滿 30 人就不再收 <em class="is-merged">Merged</em></p>
+          <p class="fz-pr__s">這條分支已經合進主線</p>
+          <p class="fz-pr__m">{% include se-learn/k.html n="ok" %}老師看過了，分支可以刪掉</p>
+          <p class="fz-pr__now is-new">{% include se-learn/k.html n="edit" %}<span>主線上的名額規則：<b>乙改好的</b></span></p></div></div>
+      </div>
+    </figure>
+    <div class="ae-prose ae-mt">
+      <p>如果你平常是在 GitHub 網頁上直接上傳檔案，那一次就同時做了「提交」和「送回去」。上傳的時候，畫面下面會問你要直接放進現在的分支，還是另開一條；選另開一條，就會走到上面這個請求合併的頁面。</p>
+      <p class="ae-source">步驟與按鈕名稱出自 GitHub 官方文件：<a href="https://docs.github.com/en/get-started/start-your-journey/hello-world" target="_blank" rel="noopener">第一次開分支到合併</a>、<a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository" target="_blank" rel="noopener">在網頁上傳檔案</a>（2026-12-27 查核）。</p>
     </div>
     <p class="ae-key"><small>只記一句</small>程式碼倉庫是放整個專案和全部存檔點的地方，通常放在網路上，大家都連得到。</p>
   </div>
@@ -342,7 +395,7 @@ chapter_css: true
     <div class="ae-prose">
       <p>乙改好名額規則，準備合併進主線。主線是大家共用的，也是之後要上線給訪客用的。所以合併之前多一道手續：請另一個人把這次的修改讀過一遍。這叫<b>程式碼審查</b>（合併前，請另一個人讀過這次修改的每一行）。</p>
       <p>審查的人只會看到這一次改了哪幾行：哪些被刪掉、哪些是新加的。範圍小，才讀得仔細。這也是為什麼前面說「一個存檔點只做一件事」。</p>
-      <p>老師審查乙的修改時，留了兩則意見：「這裡把已報名人數簡寫成 n，半年後沒人知道 n 是什麼，直接寫成已報名人數。」「已報名 29 人時，最後一席同時來兩個人，這裡會不會兩個都收？主辦人說先送出的那位得到名額。」乙改好之後，老師才按下同意合併。</p>
+      <p>老師審查乙的修改時，留了兩則意見：「這裡把已報名人數簡寫成 n，半年後沒人知道 n 是什麼，直接寫成已報名人數。」「已報名 29 人時，最後一席同時來兩個人，這裡會不會兩個都收？主辦人說先送到的那位得到名額。」乙改好之後，老師才按下同意合併。</p>
     </div>
     <figure class="fz-dg" data-dg aria-label="審查流程：乙改好名額規則，準備合併進主線；老師只看這一次改了哪幾行，哪些被刪掉、哪些是新加的；老師留了兩則意見，一則說已報名人數不要簡寫成 n，一則問最後一席同時來兩個人會不會兩個都收；乙改好之後，老師才按下同意合併。">
       <figcaption class="fz-dg__cap">審查只讀這一次改的那幾行，留意見，改好了才同意合併</figcaption>
@@ -358,7 +411,7 @@ chapter_css: true
         <div class="fz-n fz-n--plain" data-a="老師讀過">
           <p class="fz-n__h"><i class="bi bi-chat-left-text" aria-hidden="true"></i><b>老師的兩則意見</b></p>
           <p class="fz-wc-say">「這裡把已報名人數簡寫成 n，半年後沒人知道 n 是什麼，直接寫成已報名人數。」</p>
-          <p class="fz-wc-say">「已報名 29 人時，最後一席同時來兩個人，這裡會不會兩個都收？主辦人說先送出的那位得到名額。」</p>
+          <p class="fz-wc-say">「已報名 29 人時，最後一席同時來兩個人，這裡會不會兩個都收？主辦人說先送到的那位得到名額。」</p>
         </div>
         <div class="fz-n fz-n--ok" data-a="乙改好之後">
           <p class="fz-n__h"><i class="bi bi-check2-circle" aria-hidden="true"></i><b>老師同意合併<small>才併進主線</small></b></p>
@@ -389,7 +442,25 @@ chapter_css: true
       <p>現在 AI 已經能在編輯器裡幫忙寫程式碼，甚至一次改好幾個檔案。AI 進到編輯器的那一步，在<a href="{{ '/education/software-engineering/timeline/#y2021' | relative_url }}">軟體工程時間軸的 2021 年</a>那一站有寫。</p>
       <p>寫的人換成 AI，這一幕的做法照樣需要。AI 寫得越快，改動越多，就越需要一個一個存檔點，改壞了退得回去；越需要在分支上改，不影響主線；越需要有人讀過，才合併進去。AI 進來之後還有哪些事變了，{% include ai-learn/chref.html module=mod slug="after-launch" label="第六幕" %}會詳細講。</p>
     </div>
+    <div class="ae-widget ae-mt fz-diff" data-fz="diff">
+      <div class="ae-widget__label"><i class="bi bi-search" aria-hidden="true"></i>換你當審查的人：AI 多改了哪幾行？</div>
+      <p class="fz-diff__say"><small>史旺姬交代 AI</small>把按鈕上的字改成「送出報名」。</p>
+      <p class="fz-diff__say is-ai"><small>AI 的回覆</small>改好了，順便整理了一下程式。</p>
+      <p>它交回來四處修改。紅色是拿掉的，綠色是新加的。<b>點出你沒叫它改的那幾處</b>，看不懂程式也做得到：</p>
+      <ol class="fz-diff__l">
+        <li data-ok><div role="group" aria-label="第 1 處，報名表畫面"><b>報名表畫面</b><del>按鈕：送出</del><ins>按鈕：送出報名</ins></div><p class="fz-diff__why"><b>這一處是你要的。</b></p></li>
+        <li><div role="group" aria-label="第 2 處，名額規則"><b>名額規則</b><del>姓名、信箱要填</del><ins>姓名、信箱、電話要填</ins></div><p class="fz-diff__why"><b>沒叫它改。</b>主辦人說電話可以不填。這樣一改，不想留電話的人就報不進來了。</p></li>
+        <li><div role="group" aria-label="第 3 處，名額規則"><b>名額規則</b><del>已報名人數 小於 設定裡的名額</del><ins>已報名人數 小於 30</ins></div><p class="fz-diff__why"><b>沒叫它改，而且現在看不出來。</b>這個月收 30 人，結果一樣；下個月把設定改成 40，這裡還是停在 30。</p></li>
+        <li><div role="group" aria-label="第 4 處，寄通知信"><b>寄通知信</b><del>有人取消時，通知主辦人</del><ins>（這一行拿掉了）</ins></div><p class="fz-diff__why"><b>沒叫它改。</b>主辦人要靠這封信才知道有人取消，拿掉之後，要等他自己發現少了一個人。</p></li>
+      </ol>
+      <p class="fz-try__go"><button type="button" class="ae-btn ae-btn--primary" data-go>對答案</button><button type="button" class="ae-btn" data-again hidden>再試一次</button></p>
+      <p class="fz-try__out" data-out aria-live="polite" tabindex="-1"></p>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>ChatGPT 回你一整份程式的時候，也可以這樣看。先提交一次現在能動的版本，再把它給的貼上去，編輯器或 GitHub 就會用紅色和綠色標出差在哪裡。一處一處問自己：這一處，我有叫它改嗎？沒有的，請它說明理由，或叫它改回來。</p>
+    </div>
     <p class="ae-key"><small>只記一句</small>不管是人還是 AI 寫的，都要存檔點、走分支、給人看過再合併。</p>
+    <p class="ae-tip"><b>明天換你跟別人一起改同一個專案，先做這三件：</b>各自拉一條分支，名字就寫要做的事；改好一小段就提交，說明寫改了什麼、為什麼；送回去以後請對方看過再合併。沒試過的話，照著 GitHub 的<a href="https://docs.github.com/en/get-started/start-your-journey/hello-world" target="_blank" rel="noopener">第一次練習</a>走一遍，全程在網頁上，不用寫程式。</p>
   </div>
 </section>
 
