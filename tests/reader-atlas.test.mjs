@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { mergeBackup, relate, validEntry } from '../assets/js/reader-atlas.js';
+import { invite, mergeBackup, relate, validEntry } from '../assets/js/reader-atlas.js';
 
 const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const music = JSON.parse(read('_data/atlas_music.json'));
@@ -51,7 +51,7 @@ test('沒有網址也能收藏，拒絕錯誤的版本、領域、識別碼與�
     assert.throws(()=>mergeBackup(list,{...list,items:[{...item,...invalid}]}));
   assert.throws(()=>mergeBackup(list,{...list,version:0}));
 });
-test('名字牆的連線來自條目本身：一起看、合作題目裡提到的攝影師、兩本小說的同名人物', () => {
+test('名字之間的關聯來自條目本身：一起看、合作題目裡提到的攝影師、兩本小說的同名人物', () => {
   const card = (id,group,kind,title,alias='',related=[]) => ({id,group,kind,title,alias,related});
   const links = relate([
     card('a','music','人物','巴赫','',['b','missing']),
@@ -70,6 +70,12 @@ test('名字牆的連線來自條目本身：一起看、合作題目裡提到�
   assert.deepEqual(near('e'),[]);
   assert.deepEqual(near('f'),['g']);
   assert.deepEqual(near('h'),[]);
+});
+test('人物預覽的連結沿用條目自己的連結，說得出是誰、會看到什麼', () => {
+  assert.equal(invite('Richard Avedon','看作品與生平'),'看 Richard Avedon 的作品與生平');
+  assert.equal(invite('潘金蓮','看人物介紹'),'看潘金蓮的人物介紹');
+  assert.equal(invite('Dovima','讀攝影專題'),'讀攝影專題');
+  assert.equal(invite('巴赫','荷蘭巴赫協會'),'接著看「荷蘭巴赫協會」');
 });
 test('名字牆的名字從下面的條目取出，不另外維護一份名單', () => {
   const page = read('readers/atlas/index.html');

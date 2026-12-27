@@ -2,7 +2,7 @@ const KEY = 'swanky.reader-atlas.v1';
 const empty = () => ({version:1, stars:[], items:[]});
 const clean = value => value.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
 const kinds = ['人物','團體','作品','事物','小說角色'];
-const areas = ['music','photo','art','books','tech','crypto'];
+const areas = ['music','art','photo','books','tech','crypto'];
 
 export function validEntry(x) {
   if (!x || !areas.includes(x.area) || !kinds.includes(x.kind)) return false;
@@ -49,133 +49,117 @@ export function relate(cards) {
   return links;
 }
 
-// The opening wall of names. A light walks from name to name until the visitor's pointer takes over.
+// The link in the preview is the card's own link with the name put in: 看作品與生平 becomes 看 Kate Moss 的作品與生平.
+export function invite(name, source) {
+  if (/^[讀聽]/.test(source)) return source;
+  if (!source.startsWith('看')) return '接著看「' + source + '」';
+  return '看' + (/^[ -~]+$/.test(name) ? ' ' + name + ' ' : name) + '的' + source.slice(1);
+}
+
+// The wall of names. A light walks from name to name until the visitor's pointer takes over.
 function initWall(root) {
   const wall = root.querySelector('#ca-wall');
-  const [over, name, note] = wall.querySelector('[data-peek]').children;
-  const svg = wall.querySelector('.ca-lines');
+  const peek = root.querySelector('[data-peek]');
+  const [over, name, note, go] = ['over','name','note','go'].map(key => peek.querySelector('[data-' + key + ']'));
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const bands = window.matchMedia('(max-width: 1100px)');
   const tags = new Map();
-  let rows = [], links = new Map(), stops = [], lit = [], turn = 0, timer = 0, held = false, seen = false, slid = false;
+  const inView = new Set();
+  let rows = [], links = new Map(), stops = [], lit = [], turn = 0, timer = 0, rest = 0, under = null, held = false;
 
-  function point(tag) {
-    const a = tag.getBoundingClientRect();
-    const b = wall.getBoundingClientRect();
-    return [a.left + a.width / 2 - b.left, a.top + a.height / 2 - b.top];
-  }
-  function clear() {
-    lit.forEach(x => x.classList.remove('is-on','is-near'));
-    lit = [];
-    svg.replaceChildren();
+  function place(x, y) {
+    wall.style.setProperty('--x', x + 'px');
+    wall.style.setProperty('--y', y + 'px');
   }
   function light(row, follow) {
     const tag = tags.get(row.node.id);
     if (!tag || lit[0] === tag) return;
-    clear();
-    const near = [...links.get(row.node.id) || []].map(id => tags.get(id)).filter(x => x && !x.classList.contains('is-out'));
+    lit.forEach(x => x.classList.remove('is-on','is-near'));
+    const near = [...links.get(row.node.id) || []].map(id => tags.get(id)).filter(Boolean);
     lit = [tag, ...near];
     tag.classList.add('is-on');
     near.forEach(x => x.classList.add('is-near'));
-    wall.dataset.lit = row.group;
+    const title = row.node.querySelector('h3').textContent;
+    const link = row.node.querySelector('.ca-links a');
+    peek.className = 'ca-peek ca-tone--' + row.group;
     over.textContent = row.node.querySelector('.ca-overline').textContent;
-    name.textContent = row.node.querySelector('h3').textContent;
+    name.textContent = title;
     note.textContent = row.node.querySelector('p').textContent;
-    if (bands.matches) {
-      // On a narrow screen each field is a strip that slides to the name.
-      const strip = tag.closest('.ca-names');
-      const left = strip.scrollLeft + tag.getBoundingClientRect().left - strip.getBoundingClientRect().left;
-      if (!follow) strip.scrollTo({left:left - strip.clientWidth / 2 + tag.offsetWidth / 2, behavior:still.matches ? 'instant' : 'smooth'});
-      return;
+    go.hidden = !link;
+    if (link) {
+      go.href = link.href;
+      go.textContent = invite(title, link.textContent.replace('↗','').trim()) + ' →';
     }
-    const [x, y] = point(tag);
-    if (!follow) {
-      wall.style.setProperty('--x', x + 'px');
-      wall.style.setProperty('--y', y + 'px');
-    }
-    svg.replaceChildren(...near.map((other, i) => {
-      const [u, v] = point(other);
-      const path = document.createElementNS('http://www.w3.org/2000/svg','path');
-      path.setAttribute('d', `M${x} ${y}Q${(x + u) / 2 + (v - y) * .2} ${(y + v) / 2 - (u - x) * .2} ${u} ${v}`);
-      path.setAttribute('pathLength', '1');
-      path.style.animationDelay = i * 70 + 'ms';
-      return path;
-    }));
+    if (follow) return;
+    const a = tag.getBoundingClientRect();
+    const b = wall.getBoundingClientRect();
+    place(a.left + a.width / 2 - b.left, a.top + a.height / 2 - b.top);
   }
   function walk(wait = 0) {
     clearTimeout(timer);
     timer = setTimeout(() => {
-      if (held || !seen || document.hidden || (slid && bands.matches)) return;
-      const open = row => {
+      if (held || !inView.size || !stops.length || document.hidden) return;
+      const shown = stops.filter(row => {
         const tag = tags.get(row.node.id);
         const box = tag.getBoundingClientRect();
-        return !tag.classList.contains('is-out') && box.bottom > 60 && box.top < innerHeight;
-      };
-      const route = stops.some(open) ? stops : rows;
-      for (let i = 0; i < route.length; i++) {
-        const row = route[turn++ % route.length];
-        if (!open(row)) continue;
-        light(row);
-        break;
-      }
+        return tag.style.visibility !== 'hidden' && box.bottom > 60 && box.top < innerHeight;
+      });
+      const route = shown.length ? shown : stops;
+      light(route[turn++ % route.length]);
       if (!still.matches) walk(4600);
     }, wait);
   }
-  function measure() {
-    for (const strip of wall.querySelectorAll('.ca-names')) {
-      const line = strip.firstElementChild;
-      strip.style.removeProperty('--band');
-      if (!bands.matches) continue;
-      line.style.cssText = 'width:max-content;white-space:nowrap';
-      const lines = strip.dataset.names === 'books' ? 5 : 3;
-      const width = line.scrollWidth / lines * 1.06 + 90;
-      line.style.cssText = '';
-      strip.style.setProperty('--band', Math.max(width, strip.clientWidth) + 'px');
-    }
-    clear();
-    walk();
+  function hold(on) {
+    held = on;
+    clearTimeout(timer);
+    if (!on) walk(2600);
+  }
+  // On a phone each field prints its first rows only. A name that would be cut in half is left out.
+  function fit() {
+    const cut = new Set([...tags.values()].filter(tag => {
+      const box = tag.parentElement;
+      return tag.offsetTop + tag.offsetHeight > box.offsetTop + box.clientHeight + 3;
+    }));
+    for (const tag of tags.values()) tag.style.visibility = cut.has(tag) ? 'hidden' : '';
   }
 
   wall.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || bands.matches) return;
-    held = true;
-    clearTimeout(timer);
+    if (event.pointerType !== 'mouse') return;
+    if (!held) hold(true);
     const box = wall.getBoundingClientRect();
     wall.classList.add('is-held');
-    wall.style.setProperty('--x', event.clientX - box.left + 'px');
-    wall.style.setProperty('--y', event.clientY - box.top + 'px');
+    place(event.clientX - box.left, event.clientY - box.top);
     const tag = event.target.closest('.ca-names a');
+    if (tag === under) return;
+    under = tag;
+    clearTimeout(rest);
     const row = tag && rows.find(x => '#' + x.node.id === tag.hash);
-    if (row) light(row, true);
+    // Names the pointer only crosses, on its way up to the preview, do not replace what is there.
+    if (row) rest = setTimeout(light, 110, row, true);
   });
-  // On a narrow screen, a strip the visitor has slid by hand stays where they left it.
-  for (const type of ['pointerdown','wheel']) wall.addEventListener(type, event => {
-    if (event.target.closest('.ca-names')) slid = true;
-  }, {passive:true});
   wall.addEventListener('pointerleave', () => {
-    held = false;
+    under = null;
+    clearTimeout(rest);
     wall.classList.remove('is-held');
-    walk(2600);
+    hold(false);
   });
-  new IntersectionObserver(([entry]) => {
-    seen = entry.isIntersecting;
-    if (seen) walk(lit.length ? 1200 : 0);
-  }, {threshold:.05}).observe(wall);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) walk(1200); });
-  let wide = innerWidth;
-  window.addEventListener('resize', () => {
-    if (innerWidth === wide) return;
-    wide = innerWidth;
-    clearTimeout(timer);
-    timer = setTimeout(measure, 200);
+  for (const type of ['pointerenter','focusin']) peek.addEventListener(type, () => hold(true));
+  for (const type of ['pointerleave','focusout']) peek.addEventListener(type, () => hold(false));
+  const watch = new IntersectionObserver(entries => {
+    for (const x of entries) inView[x.isIntersecting ? 'add' : 'delete'](x.target);
+    if (inView.size && !held) walk(lit.length ? 1200 : 0);
   });
-  document.fonts?.ready.then(measure);
+  watch.observe(wall);
+  watch.observe(peek);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !held) walk(1200); });
+  new ResizeObserver(fit).observe(wall);
+  document.fonts?.ready.then(fit);
 
   return {
     // Personal entries hang on the same wall, in the field the visitor chose.
     load(next) {
       rows = next;
-      over.textContent = name.textContent = note.textContent = '';
+      lit.forEach(x => x.classList.remove('is-on','is-near'));
+      lit = [];
       wall.querySelectorAll('.is-own').forEach(tag => tag.remove());
       tags.clear();
       for (const tag of wall.querySelectorAll('.ca-names a')) tags.set(tag.hash.slice(1), tag);
@@ -185,7 +169,7 @@ function initWall(root) {
         tag.tabIndex = -1;
         tag.className = 'is-own';
         tag.textContent = row.node.querySelector('h3').textContent;
-        wall.querySelector('[data-names="' + row.group + '"] > div').prepend(tag, ' ');
+        wall.querySelector('[data-names="' + row.group + '"]').prepend(tag);
         tags.set(row.node.id, tag);
       }
       links = relate(rows.map(row => ({
@@ -199,20 +183,11 @@ function initWall(root) {
         .sort((a, b) => Math.sign(links.get(b.node.id).size) - Math.sign(links.get(a.node.id).size)));
       stops = [];
       for (let i = 0; i < 8; i++) for (const queue of queues) if (queue[i]) stops.push(queue[i]);
-      measure();
+      fit();
+      walk();
     },
-    // The wall answers the search box and filters below it.
-    sync(all, stars) {
-      for (const row of rows) {
-        const tag = tags.get(row.node.id);
-        if (!tag) continue;
-        tag.classList.toggle('is-out', !all && row.node.hidden);
-        tag.classList.toggle('is-mine', row.own || stars.has(row.node.id));
-      }
-      if (lit[0]?.classList.contains('is-out')) {
-        clear();
-        walk(150);
-      }
+    mark(stars) {
+      for (const row of rows) tags.get(row.node.id)?.classList.toggle('is-mine', row.own || stars.has(row.node.id));
     },
   };
 }
@@ -235,10 +210,13 @@ function init(root) {
   const dialog = get('#ca-editor');
   const form = dialog.querySelector('form');
   const status = get('#ca-status');
+  const tools = get('#ca-tools');
+  const wide = window.matchMedia('(min-width: 1101px)');
   const wall = initWall(root);
   let area = '', mine = false, editing = '', rows = [], state = empty();
   let showAll = false;
   let canWrite = true;
+  let quiet = 0;
   try {
     const saved = localStorage.getItem(KEY);
     if (saved) state = mergeBackup(state,JSON.parse(saved));
@@ -247,10 +225,12 @@ function init(root) {
     status.textContent = '無法讀取原有名單。新變更只留在這一頁，請先下載備份。';
   }
   function save(message) {
+    clearTimeout(quiet);
     try {
       if (!canWrite) throw new Error();
       localStorage.setItem(KEY,JSON.stringify(state));
       status.textContent = message;
+      quiet = setTimeout(() => { status.textContent = ''; },5000);
     } catch {
       status.textContent = '無法儲存在這台裝置。離開這頁前請先下載備份。';
     }
@@ -266,13 +246,14 @@ function init(root) {
     const words = query.value.trim().split(/\s+/).map(clean).filter(Boolean);
     const choosing = !showAll && !area && !mine && !words.length && !kind.value && !role.value;
     const saved = new Set(state.stars);
-    let count = 0;
+    let count = 0, elsewhere = 0;
     for (const row of rows) {
       const starred = saved.has(row.node.id);
-      row.node.hidden = choosing || (area && row.group !== area) || (mine && !row.own && !starred)
-        || (role.value && !row.roles.includes(role.value)) || (kind.value && row.kind !== kind.value)
-        || !words.every(word => row.search.includes(word));
-      if (!row.node.hidden) count++;
+      const here = !area || row.group === area;
+      const match = (!mine || row.own || starred) && (!role.value || row.roles.includes(role.value))
+        && (!kind.value || row.kind === kind.value) && words.every(word => row.search.includes(word));
+      row.node.hidden = choosing || !here || !match;
+      if (match) here ? count++ : elsewhere++;
       if (!row.own) {
         const b = row.node.querySelector('[data-star]');
         b.setAttribute('aria-pressed',String(starred));
@@ -285,13 +266,17 @@ function init(root) {
       tab.querySelector('span').textContent = rows.filter(x => x.group === tab.dataset.area).length;
     }
     only.setAttribute('aria-pressed',String(mine));
-    root.classList.toggle('is-browsing',!choosing && !mine);
-    wall.sync(choosing,saved);
+    root.classList.toggle('is-wall',choosing);
+    root.classList.toggle('is-listing',!choosing);
+    wall.mark(saved);
     const label = area ? get('#'+area+'-title').textContent : '全部領域';
-    get('#ca-count').textContent = choosing
-      ? '選一個主題，或輸入名字搜尋。'
-      : label+'　／　'+(mine?'我的名單　':'')+count+' 筆';
-    get('#ca-empty').hidden = choosing || !!count;
+    get('#ca-count').textContent = choosing ? '' : label+'　／　'+(mine?'我的名單　':'')+count+' 筆';
+    const bare = mine && !state.items.length && !state.stars.length;
+    const other = !count && !!elsewhere;
+    get('#ca-none').hidden = !bare;
+    get('#ca-other').hidden = !other;
+    get('#ca-widen').textContent = '看其他領域的 '+elsewhere+' 筆';
+    get('#ca-empty').hidden = choosing || bare || other || !!count;
   }
   function index() {
     all('[data-own]').forEach(node => node.remove());
@@ -344,6 +329,12 @@ function init(root) {
     refreshRoles();
     filter();
   }
+  // Keep the field menu and the first entries on screen when the list changes under the visitor.
+  function settle() {
+    const menu = get('.ca-tabs');
+    const box = menu.getBoundingClientRect();
+    if (box.top < 70 || box.bottom > innerHeight * .62) menu.scrollIntoView({block:'start'});
+  }
   function navigate() {
     const hash = location.hash.slice(1);
     if (hash === 'shelf' || hash === 'main') return;
@@ -358,7 +349,7 @@ function init(root) {
       target.scrollIntoView({block:'start'});
     } else if (areas.includes(hash)) {
       reset(hash);
-      get('#shelf').scrollIntoView();
+      settle();
     } else if (!hash) reset();
   }
   function removeHash() {
@@ -397,10 +388,22 @@ function init(root) {
   });
   window.addEventListener('hashchange',navigate);
   query.oninput = filter;
+  query.onkeydown = event => {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    if (!wide.matches) query.blur();
+    settle();
+  };
   role.onchange = filter;
   kind.onchange = () => {role.value='';refreshRoles();filter();};
-  only.onclick = () => {removeHash();reset('',!mine);};
-  get('#ca-clear').onclick = () => {removeHash();reset('',false,true);query.focus();};
+  only.onclick = () => {removeHash();reset('',!mine);if (mine) settle();};
+  get('#ca-clear').onclick = () => {
+    removeHash();
+    reset('',false,true);
+    if (wide.matches) query.focus();
+    settle();
+  };
+  get('#ca-widen').onclick = () => {removeHash();area='';refreshRoles();filter();settle();};
+  get('#ca-back').onclick = () => {removeHash();reset();root.scrollIntoView();};
   for (const button of all('[data-new]')) button.onclick = () => edit();
   get('[data-cancel]').onclick = () => dialog.close();
   form.onsubmit = event => {
@@ -441,10 +444,14 @@ function init(root) {
       removeHash();
       index();
       reset('',true);
+      settle();
     } catch {
       status.textContent = '無法辨識這份備份，原本的名單沒有變動。';
     } finally { file.value=''; }
   };
+  // The filters and the visitor's own list are always open on a wide screen; on a phone they fold under one line.
+  tools.open = wide.matches;
+  wide.onchange = () => { tools.open = wide.matches; };
   index();
   all('[data-enhance]').forEach(el=>el.hidden=false);
   navigate();

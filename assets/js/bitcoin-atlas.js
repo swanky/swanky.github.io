@@ -65,7 +65,7 @@ function initWall(root) {
     wall.classList.toggle('is-sorted', key !== 'all');
     tiles.forEach(tile => tile.classList.toggle('is-lit', tile.dataset.topics.split(' ').includes(key)));
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.light === key)));
-    list.textContent = key === 'all' ? '' : [...wall.querySelectorAll('.is-lit')].map(tile => tile.textContent.trim()).join('、');
+    list.textContent = key === 'all' ? '' : [...wall.querySelectorAll('.is-lit .ba-wall__name')].map(name => name.textContent.trim()).join('、');
   }
   buttons.forEach(button => button.addEventListener('click', () => {
     light(button.getAttribute('aria-pressed') === 'true' ? 'all' : button.dataset.light);
