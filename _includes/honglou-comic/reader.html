@@ -3,6 +3,14 @@
 {% capture comic_intro %}
   <p>{{ episode.hook | escape }}</p>
   <p>情節與對話依一百二十回本節寫。選「兩版摘句」，可對讀庚辰本。</p>
+  <p>到小說頁逐段看圖文
+    {% for ed in book.editions %}
+      {% unless page.chapter > ed.chapter_count or ed.missing_chapters contains page.chapter %}
+        {% capture text_url %}/{{ book.id }}/text/{% unless ed.id == book.primary_edition %}{{ ed.id }}/{% endunless %}{{ num }}/{% endcapture %}
+        <a href="{{ text_url | relative_url }}?art=1">{{ ed.label | split: '（' | first | escape }}</a>
+      {% endunless %}
+    {% endfor %}
+  </p>
   <button data-send type="button" hidden>分享這回</button>
   <div class="guide">
     {% if page.chapter > 1 %}
@@ -28,7 +36,14 @@
 {% capture comic_pages %}
 <article data-number="{{ num }}" data-series="full" class="episode" id="story">
   <div id="comic" class="strip" aria-label="漫畫正文" tabindex="-1">
-    <header class="readinghead"><h2 class="chapterbreak">{{ episode.label }}　{{ original.couplet }}</h2></header>
+    <header class="readinghead">
+      {% assign verses = original.couplet | split: '　' %}
+      <h2 class="chapterbreak"><span>{{ episode.label }}</span> <span class="chapter-verses">
+        {%- for verse in verses -%}
+          <span>{{ verse | escape }}</span>{% unless forloop.last %} {% endunless %}
+        {%- endfor -%}
+      </span></h2>
+    </header>
     {% for frame in episode.frames %}
       {%- assign frame_idx = forloop.index -%}
       {%- capture frame_key %}{{ num }}-{{ frame.id }}{% endcapture -%}

@@ -56,7 +56,7 @@
     if (node) rail.scrollTop += at(node) - at(rail) - 12;
     railTop = rail.scrollTop;
   }
-  let current, launcher, tick, edition = version, revision = 0;
+  let current, launcher, tick, fromPlate, edition = version, revision = 0;
   let frames, all, scope = 'all', activePage, selected, followOn = true, incomplete;
   if (comic && editionFor(preference(modeKey))) edition = preference(modeKey);
   function following(on) {
@@ -620,7 +620,8 @@
     }
     rail.querySelectorAll('.pair-hit').forEach(el => el.classList.remove('pair-hit'));
     for (const frame of matched) cards.get(key(frame))?.classList.add('pair-hit');
-    const origin = new URL(location.href).searchParams.get('frame');
+    const origin = fromPlate || new URL(location.href).searchParams.get('frame');
+    fromPlate = null;
     const target = preferred || matched.find(f => f.id === origin) || matched[0];
     if (target && (rebuild && preferred || !preferred && followOn && (force || selected !== cards.get(key(target))))) align(cards.get(key(target)));
     selected = target && cards.get(key(target));
@@ -685,7 +686,9 @@
     ++revision;
     resize(nearest(), false);
     if (comic) remember('open',false);
-    document.dispatchEvent(new CustomEvent('pair:close'));
+    document.dispatchEvent(new CustomEvent('pair:close', {
+      detail: {paragraph: current, frame: selected?.dataset.frame}
+    }));
     current?.classList.remove('pair-current');
     if (returnFocus) (launcher?.offsetWidth ? launcher : buttons[0])?.focus({preventScroll:true});
   }
@@ -711,13 +714,20 @@
       launcher = document.activeElement;
     }
     const caption = button.closest('[data-pair-id]');
-    const item = caption || nearest();
+    let item = caption || nearest();
     if (pane.hidden) {
       document.body.classList.remove('pair-large');
       size.setAttribute('aria-pressed','false');
       size.textContent = '放大';
-      document.dispatchEvent(new CustomEvent('pair:open'));
+      // Inline readers may hand off the exact picture in view before hiding it.
+      const detail = {};
+      document.dispatchEvent(new CustomEvent('pair:open', {detail}));
+      if (!comic && detail.paragraph && reader.contains(detail.paragraph)) {
+        item = detail.paragraph;
+        fromPlate = detail.frame;
+      }
       resize(item,true);
+      if (fromPlate) movedTo = scrollY;
       if (comic && !restore) remember('open',true);
     }
     following(true);
@@ -727,7 +737,10 @@
         announce(item);
         const bottom = bottomEdge();
         const end = item.getBoundingClientRect().bottom;
-        if (caption && end - at(item) > bottom - 70) {
+        // 手機直式讀紅樓夢時，先對齊畫面，避免為了顯示收藏按鈕而遮住人物。
+        const showArt = work === 'honglou' && innerWidth < 960 && innerWidth <= innerHeight &&
+          !document.body.classList.contains('pair-large');
+        if (caption && !showArt && end - at(item) > bottom - 70) {
           window.scrollBy({top:end - bottom + 12,behavior:'instant'});
         } else if (caption || end <= 55 || at(item) > bottom * .65) {
           item.scrollIntoView({behavior:'instant',block:'start'});

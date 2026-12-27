@@ -28,7 +28,7 @@
       {% else %}
         <button type="button" data-pair-scope="all" aria-pressed="true">全回</button>
         <button type="button" data-pair-scope="paragraph" aria-pressed="false">本段</button>
-        {% if pair_book.id == 'jinpingmei' %}<button type="button" data-pair-inline hidden>圖文逐段讀</button>{% endif %}
+        {% if pair_book.id == 'jinpingmei' or pair_book.id == 'honglou' %}<button type="button" data-pair-inline hidden>圖文逐段讀</button>{% endif %}
       {% endif %}
       <button type="button" data-pair-top>從頭讀 ↑</button>
     </div>
@@ -36,5 +36,8 @@
     <div class="pair-body" tabindex="0" aria-label="{{ pair_label }}，可上下捲動"></div>
   </aside>
   <script defer src="{{ '/assets/js/book-comic-data.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {%- if pair_book.id == 'honglou' and comic_story.frames and include.comic != true -%}
+    <script defer src="{{ '/assets/js/honglou-plates.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {%- endif -%}
   <script defer src="{{ '/assets/js/book-parallel.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {%- endif -%}

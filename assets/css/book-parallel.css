@@ -9,6 +9,38 @@
 .reading-actions { display: flex; column-gap: 1.2rem; row-gap: .5rem; align-items: center; flex-wrap: wrap; }
 .reading-actions button { background: transparent; border: 1px solid var(--reading-line); border-radius: 3px; padding-inline: .8rem; }
 .reading-actions button:hover { border-color: currentColor; }
+.reading-actions #illustrate[aria-pressed=true] { background: var(--reading-gold); color: var(--reading-bg); }
+#plate-status:not(:empty) { display: block; margin-top: .75rem; color: var(--reading-muted); }
+
+/* 逐段配圖放在原段落外，書摘和引文保留原來的字句、段號與選取範圍。 */
+.hl-plate, .hl-shared, .hl-zoom {
+  font: 500 .92rem/1.5 system-ui,sans-serif;
+  color: var(--reading-muted);
+  text-indent: 0;
+}
+.hl-plate { margin: 1.8rem 0 .85rem; scroll-margin-top: var(--reading-offset); }
+.hl-plate figcaption { display: flex; gap: .35rem .65rem; flex-wrap: wrap; align-items: center; padding-top: .4rem; }
+.hl-plate figcaption a { display: inline-flex; align-items: center; min-height: 42px; }
+.hl-plate figcaption a:first-child { color: var(--reading-muted); }
+.hl-plate figcaption a:nth-child(2) { margin-right: auto; }
+.hl-plate figcaption span { font-variant-numeric: tabular-nums; }
+:is(.hl-plate figcaption, .hl-shared, .hl-zoom) button {
+  cursor: pointer; font: inherit; min-height: 2.75rem; padding: .35rem .7rem;
+  color: var(--reading-gold); background: var(--reading-bg); border: 1px solid var(--reading-line); border-radius: .25rem;
+}
+:is(.hl-plate figcaption, .hl-shared, .hl-zoom) button:hover { border-color: currentColor; }
+.hl-enlarge { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.hl-plate [hidden] { display: none; }
+.hl-enlarge img { display: block; width: 100%; height: auto; border-radius: .3rem; }
+.hl-shared { margin: 1rem 0; }
+.hl-shared button { margin: .2rem .35rem .2rem 0; }
+.hl-shared summary { cursor: pointer; padding-block: .6rem; }
+.hl-zoom { padding: 0; border: 0; max-width: 96vw; max-height: 96dvh; background: var(--reading-bg); overscroll-behavior: contain; }
+.hl-zoom::backdrop { background: rgb(0 0 0 / .84); }
+.hl-zoom div { display: flex; gap: .4rem; position: sticky; top: 0; left: 0; width: fit-content; background: var(--reading-bg); padding: .3rem; }
+.hl-zoom img { display: block; max-width: 96vw; max-height: calc(96dvh - 3.5rem); }
+.hl-zoom.hl-full img { max-width: none; max-height: none; }
+@media print { .hl-shared, .hl-plate figcaption, .hl-zoom { display: none; } }
 [data-reading] .pair-quick {
   min-height: 38px; padding: .3rem .55rem; background: transparent; border: 1px solid var(--reading-line);
   color: var(--reading-gold); border-radius: 3px; font: 500 .87rem/1.5 system-ui, sans-serif; cursor: pointer;

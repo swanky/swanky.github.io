@@ -23,6 +23,11 @@
 
 /* Keep the first scene close to the chapter title. */
 .scrollbook #comic .readinghead { width: min(100%, var(--panel, 100%)); }
+.scrollbook .chapterbreak {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: .8em;
+}
+.scrollbook .chapter-verses { display: flex; flex-wrap: wrap; column-gap: 1em; }
+.scrollbook .chapter-verses > span { min-width: 0; text-wrap: balance; }
 .scrollbook #comic .scene {
   display: flex; align-items: center; gap: .85rem; width: min(100%, var(--panel, 100%));
   margin: 0 auto .65rem; color: var(--red); font: 600 1rem/1.55 var(--serif);
@@ -132,6 +137,12 @@
 .scrollbook:has(#comic.large) #loupe p { font-size: 1.48rem; }
 @media (max-width: 959px) {
   .scrollbook.pair-open .notice { top: calc(3.8rem + env(safe-area-inset-top)); bottom: auto; }
+}
+/* 留下整幅橫圖、導覽列與兩行格文。短螢幕仍能捲動原文或放大。 */
+@media (max-width: 959px) and (orientation: portrait) {
+  body.scrollbook.pair-open:not(.pair-large):has(#reader[data-work="honglou"]) {
+    --pair-height: clamp(15rem, 100dvh - 100vw * 2 / 3 - 15rem, min(48dvh, 32rem));
+  }
 }
 @media (max-width: 620px) {
   .scrollbook .personal button { min-height: 44px; }
