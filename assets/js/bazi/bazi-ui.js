@@ -24,7 +24,7 @@ export function collect() {
   const mi = timeUnknown ? 0 : +$('bazi-mi').value;
   const city = CITIES[+$('bazi-city').value];
   const g = document.querySelector('input[name="bazi-gender"]:checked');
-  const gender = g ? g.value : 'male';
+  const gender = g ? g.value : ''; // 沒選就是空的，不替訪客預設
   const dayBoundary = $('bazi-day-boundary') ? $('bazi-day-boundary').value : 'zi23';
   const trueSolarTime = $('bazi-true-solar') ? $('bazi-true-solar').checked : false;
   const name = $('bazi-name') ? $('bazi-name').value.trim() : '';
@@ -48,6 +48,7 @@ function doCompute() {
   show('bazi-error', false);
   const inp = collect();
   if (!inp.city) { setText('bazi-error', '請選擇出生城市。'); show('bazi-error', true); return; }
+  if (!inp.gender) { setText('bazi-error', '請選擇性別：大運往前排還是往後排，要看性別。'); show('bazi-error', true); return; }
   let chart;
   try {
     chart = chartOf(inp);

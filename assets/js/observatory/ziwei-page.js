@@ -1,11 +1,11 @@
 // ziwei-page.js — 紫微頁：表單一改，首屏的十二宮盤和讀盤段跟著重排。
 // 排盤用 ziwei-ui 的 collect／chartOf（和按下按鈕後的結果同一條路），這裡只管把結果說出來、畫出來。
 // 頁面只載這一支，ziwei-ui 由這裡帶進來；改 ziwei-ui 要連下面的 ?v= 一起換。
-import { collect, chartOf } from '../ziwei/ziwei-ui.js?v=20261226-2';
+import { collect, chartOf } from '../ziwei/ziwei-ui.js?v=20261227-1';
 import { BRANCHES, sanFangSiZheng, bodyPalace, soulPalace } from '../ziwei/ziwei-engine.js';
 import { MAJOR_TEXT, BRIGHTNESS_TEXT } from '../ziwei/ziwei-texts.js';
 import { MUTAGEN_COLOR } from '../ziwei/ziwei-svg.js';
-import { mountRead } from './read.js';
+import { mountRead, mountSex } from './read.js?v=20261227-1';
 
 const two = (n) => String(n).padStart(2, '0');
 const gong = (name) => (name.endsWith('宮') ? name : `${name}宮`);
@@ -27,7 +27,7 @@ export function answer(key, s) {
   const { chart, soul, opp, tri, body } = s; const h = chart.horoscope; const has = (p) => `${gong(p.name)}（${stars(p) || '空宮'}）`;
   switch (key) {
     case 'palaces': return `命宮在${soul.branch}，其他宮從這裡逆時針排過去`;
-    case 'soul': return `命宮在${soul.stem}${soul.branch}，${soul.major.length ? `主星是${stars(soul)}` : '沒有主星'}`;
+    case 'soul': return `命宮是金框那一格（${soul.stem}${soul.branch}），${soul.major.length ? `主星是${stars(soul)}` : '沒有主星'}`;
     case 'body': return `身宮和${gong(body.name)}在同一格`;
     case 'stars': { const p = soul.major.length ? soul : opp; return p.major.map((m) => `${m.name}（${MAJOR_TEXT[m.name].key}）`).join('、') + (p === soul ? '在命宮' : '在對宮，命宮借它來看'); }
     case 'bright': { const p = soul.major.length ? soul : opp; return p.major.filter((m) => m.brightness).map((m) => `${m.name}是「${level(m.brightness)}」，${BRIGHTNESS_TEXT[m.brightness]}`).join('；'); }
@@ -44,7 +44,7 @@ export function answer(key, s) {
 const SAY = {
   palaces: () => '一格一宮，宮名寫在左下角。',
   soul: () => '金框是命宮，讀盤從這一格開始。',
-  body: () => '旁邊圈著「身」的那一格，就是身宮。',
+  body: (s) => (s.body === s.soul ? '圈著「身」的那一格就是身宮，這張盤剛好和命宮在同一格。' : '旁邊圈著「身」的那一格，就是身宮。'),
   stars: () => '大字是十四主星：紫色是紫微那一組，金色是天府那一組。',
   bright: () => '主星旁邊的小字，就是亮度。',
   empty: (s) => (s.empty.length ? '框起來的格子沒有主星，要看對面那一格。' : '這張盤每一格都有主星。'),
@@ -63,8 +63,8 @@ const ZIWEI_GROUP = ['紫微', '天機', '太陽', '武曲', '天同', '廉貞']
 export function figure(s, small = false) {
   const { chart, P, soul, body, opp, tri, inp } = s; const h = chart.horoscope; const C = 225; const out = [];
   const f = small ? { star: 55, br: 33, bd: 19, minor: 33, name: 34, age: 28, mid: 34 } : { star: 41, br: 22, bd: 15, minor: 20, name: 27, age: 21, mid: 26 };
-  const t = (x, y, size, txt, { k = '', c = '#232020', w = 600, a = 'start', serif } = {}) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" text-anchor="${a}" fill="${c}"${k ? ` data-k="${k}"` : ''}${serif ? ' class="sf"' : ''}>${txt}</text>`;
-  const badge = (m, x, y, k) => `<g data-k="${k}"><circle cx="${x}" cy="${y}" r="${f.bd}" fill="${MUTAGEN_COLOR[m]}"/>${t(x, y + f.bd * 0.5, f.bd * 1.35, m, { c: '#fff', a: 'middle', serif: 1 })}</g>`;
+  const t = (x, y, size, txt, { k = '', c = '#232020', w = 600, a = 'start', serif, cls = serif ? 'sf' : '' } = {}) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" text-anchor="${a}" fill="${c}"${k ? ` data-k="${k}"` : ''}${cls ? ` class="${cls}"` : ''}>${txt}</text>`;
+  const badge = (m, x, y, k) => `<g class="bd" data-k="${k}"><circle cx="${x}" cy="${y}" r="${f.bd}" fill="${MUTAGEN_COLOR[m]}"/>${t(x, y + f.bd * 0.5, f.bd * 1.35, m, { c: '#fff', a: 'middle', serif: 1 })}</g>`;
   const xy = (p) => CELL[p.branch].map((v) => v * C); const four = [soul, opp, ...tri];
   const [sx, sy] = xy(soul); out.push(`<rect x="${sx}" y="${sy}" width="${C}" height="${C}" fill="#fff0c8" data-k="soul palaces sanfang"/>`);
   out.push(`<path d="M0 0H900V900H0ZM${C} 0V900M${C * 3} 0V900M0 ${C}H900M0 ${C * 3}H900M450 0V${C}M450 ${C * 3}V900M0 450H${C}M${C * 3} 450H900" fill="none" stroke="#bfae84" stroke-width="2"/>`);
@@ -79,7 +79,7 @@ export function figure(s, small = false) {
     }
     const minor = small ? p.minor.filter((m) => m.mutagen) : p.minor; let lx = x + 15; if (!p.major.length) ly = y + (small ? 62 : 44);
     for (const m of minor) { const w = f.minor * 2 + (m.mutagen ? f.bd * 2 + 4 : 0) + 7; if (lx + w > x + C) { lx = x + 15; ly += f.minor * 1.3; } out.push(t(lx, ly - (small ? 0 : 8), f.minor, m.name, { k: m.mutagen ? 'sihua' : 'minor', c: '#5a5344', w: 400 })); if (m.mutagen) out.push(badge(m.mutagen, lx + f.minor * 2 + f.bd + 2, ly - (small ? 12 : 15), 'sihua')); lx += w; }
-    const by = y + C - 17; out.push(t(x + 14, by, f.name, p.name, { k: `${base}${p.major.concat(p.minor).some((m) => m.mutagen) ? ' sihua' : ''}${p.major.length ? '' : ' empty'}${p.index === h.yearly.palaceIndex ? ' year' : ''}${inp.gender && !h.decadal.childhood && p.index === h.decadal.palaceIndex ? ' luck' : ''}`, c: p === soul ? '#8a5d00' : '#232020', w: 700 }));
+    const by = y + C - 17; out.push(t(x + 14, by, f.name, p.name, { k: `${base}${p.major.concat(p.minor).some((m) => m.mutagen) ? ' sihua' : ''}${p.major.length ? '' : ' empty'}${p.index === h.yearly.palaceIndex ? ' year' : ''}${inp.gender && !h.decadal.childhood && p.index === h.decadal.palaceIndex ? ' luck' : ''}`, c: p === soul ? '#8a5d00' : '#232020', w: 700, cls: 'nm' }));
     if (p === body) { const bx = x + 14 + f.name * 2 + f.name * 0.75; out.push(`<g data-k="body"><circle cx="${bx}" cy="${by - f.name * 0.36}" r="${f.name * 0.62}" fill="none" stroke="#8a5d00" stroke-width="2.5"/>${t(bx, by - f.name * 0.03, f.name * 0.84, '身', { c: '#8a5d00', a: 'middle', serif: 1 })}</g>`); }
     if (inp.gender && p.decadal) out.push(t(x + C - 12, by, f.age, small ? `${p.decadal[0]} 歲` : `${p.decadal[0]}–${p.decadal[1]}`, { k: `luck${p === soul ? ' bureau' : ''}`, c: '#5a5344', w: 400, a: 'end' }));
   }
@@ -96,7 +96,7 @@ export function figure(s, small = false) {
 async function start() {
   const root = document.querySelector('[data-page="ziwei"]'); if (!root) return;
   const [{ Palaces }, { fontReady }] = await Promise.all([import('./palaces.js'), import('./stage.js')]);
-  const show = mountRead(root.querySelector('[data-read]'), { draw: figure, say, answer });
+  const show = mountRead(root.querySelector('[data-read]'), { draw: figure, say, answer, zoom: 1.28 }); mountSex(root, 'ziwei-gender');
   const skies = [...root.querySelectorAll('[data-obs]')].map((b) => new Palaces(b)); const cap = root.querySelector('[data-obs-say]'); let key = '';
   const update = () => {
     const inp = collect(); const k = JSON.stringify([inp.y, inp.mo, inp.d, inp.h, inp.mi, inp.city?.zh, inp.gender, inp.useTrueSolar]); if (k === key || !inp.city) return;

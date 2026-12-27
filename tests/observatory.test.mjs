@@ -12,6 +12,7 @@ import { chartsOf, readings, whose, today } from '../assets/js/observatory/hub-p
 import { chartOf as baziChart } from '../assets/js/bazi/bazi-ui.js';
 import { stateOf as baziState, answer as baziSays, caption as baziCaption, figure as baziFigure } from '../assets/js/observatory/bazi-page.js';
 import { stateOf as ziweiState, answer as ziweiSays, figure as ziweiFigure } from '../assets/js/observatory/ziwei-page.js';
+import { start } from '../assets/js/observatory/read.js';
 import { computePillarsFromBirth } from '../assets/js/bazi/bazi-pillars.js';
 import { chartOf as ziweiChart } from '../assets/js/ziwei/ziwei-ui.js';
 import { analyzeChart } from '../assets/js/bazi/bazi-shishen.js';
@@ -90,6 +91,21 @@ test('八字大運：照實際的起運年月判斷走到哪一格，還沒起�
   const old = baziState(bz(1931, 1, 1, 0), now); assert.equal(old.now, 9); assert.match(baziFigure(old), /fill="#232020"\/><circle/); // 第十格也要畫得出來
   for (const [y, h] of [[1990, 0], [1984, 9], [2001, 20]]) { const s = baziState(bz(y, 6, 15, h), now); const st = s.chart.luck.startAge.decimal; const lived = (now - new Date(y, 5, 15)) / (365.2425 * 864e5); assert.ok(lived >= st + 10 * s.now && lived < st + 10 * (s.now + 1)); }
   for (let i = 0; i < 400; i++) { const d = new Date(Date.UTC(1960, 0, 1 + i * 37, i % 24)); const { startAge } = computePillarsFromBirth({ year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(), hour: d.getUTCHours(), minute: 0, tz: TPE.tz, gender: i % 2 ? 'male' : 'female' }).luck; assert.ok(startAge.months < 12 && Math.abs(startAge.years + startAge.months / 12 - startAge.decimal) < 0.05); }
+});
+
+test('八字：沒選性別就用男性的排法示範，不寫現在走到哪一格，圖上也不標', () => {
+  const s = baziState({ ...bz(1990, 1, 1, 0), gender: '' }, new Date(2026, 11, 26));
+  assert.equal(s.now, -1); assert.match(baziSays('luck', s), /^選好性別/); assert.match(baziFigure(s), /男性的排法示範/); assert.doesNotMatch(baziFigure(s), /fill="#232020"\/><circle/);
+  assert.notEqual(baziSays('luck', baziState({ ...bz(1990, 1, 1, 0), gender: 'male' })), baziSays('luck', baziState({ ...bz(1990, 1, 1, 0), gender: 'female' })));
+});
+
+test('讀圖段的窗：要看的範圍一定在窗裡，不會移到圖外面；一格一格的表會貼齊圖邊', () => {
+  for (const snap of [true, false]) for (const [a, b, all, span] of [[0, 40, 600, 200], [280, 320, 600, 200], [560, 600, 600, 200], [150, 340, 600, 200], [-20, 60, 600, 200], [0, 600, 600, 700]]) {
+    const x = start(a, b, all, span, snap); const why = `${a}～${b} snap=${snap} → ${x}`;
+    if (span >= all) { assert.equal(x, (all - span) / 2, why); continue; } // 整張圖放得下就置中
+    assert.ok(x <= a && x + span >= b, why); assert.ok(x >= Math.min(0, a) && x + span <= Math.max(all, b), why);
+  }
+  assert.equal(start(0, 190, 600, 200, true), 0); assert.equal(start(410, 560, 600, 200, true), 400);
 });
 
 test('八字：比例和強弱分界對得上，並列的都列出來', () => {

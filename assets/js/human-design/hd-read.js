@@ -6,6 +6,7 @@ import { renderBodygraph } from './hd-bodygraph.js';
 import { CENTER_SHAPES2, CHANNEL_PATHS2, GATE_ANCHORS2, centerPathD2 } from './hd-geometry-v2.js';
 import { TYPES, AUTHORITIES, DEFINITIONS, PROFILES } from './hd-data-texts.js';
 import { CENTERS, CENTER_IDS } from './hd-data-centers.js';
+import { mountRead } from '../observatory/read.js?v=20261227-1';
 
 const MOTORS = CENTER_IDS.filter((id) => CENTERS[id].motor);
 // 名稱標在中心旁邊的哪裡：[x, y, 對齊]
@@ -106,8 +107,8 @@ export function topic(key, chart, when) {
 }
 
 // 兩側的標籤：左邊放出生前（紅），右邊放出生時（黑），上下錯開不重疊；線停在閘門的圈外
-function markSvg(marks, small) {
-  const size = small ? 52 : 30; const gap = size * 2.1; const out = [];
+function markSvg(marks, size) {
+  const gap = size * 2.1; const out = [];
   for (const side of ['d', 'p']) {
     const left = side === 'd'; const x = left ? 6 : 994;
     const list = marks.filter((m) => m.side === side).map((m) => {
@@ -125,7 +126,7 @@ function markSvg(marks, small) {
   return out.join('');
 }
 
-function overlay(t, small) {
+function overlay(t, size) {
   const veil = (more = '') => `<rect class="veil" x="50" y="84" width="900" height="1232"${more}/>`; // 只蓋住圖，不蓋到下面的說明
   if (!t.centers) return veil();
   const shape = (id) => centerPathD2(CENTER_SHAPES2[id]);
@@ -133,60 +134,31 @@ function overlay(t, small) {
   const holes = t.centers.map((id) => `<path d="${shape(id)}" stroke="#000" stroke-width="10"/>`).join('')
     + t.channels.map((ch) => `<path d="${line(ch)}" fill="none" stroke="#000" stroke-width="26" stroke-linecap="round"/>`).join('')
     + (t.gates || []).map((g) => `<circle cx="${GATE_ANCHORS2[g][0]}" cy="${GATE_ANCHORS2[g][1]}" r="21"/>`).join('');
+  const reach = t.channels.map((ch) => `<path d="${line(ch)}" fill="none"/>`).join('') + (t.gates || []).map((g) => `<circle cx="${GATE_ANCHORS2[g][0]}" cy="${GATE_ANCHORS2[g][1]}" r="25" fill="none"/>`).join(''); // 不畫出來，只讓手機的窗知道要看多大範圍
   const group = (id) => Math.max(0, (t.groups || []).findIndex((g) => g.includes(id))); // 個人定義：每一組描不同顏色
   const edges = t.centers.map((id) => `<path class="edge edge--${group(id)}" d="${shape(id)}"/>`).join('');
   const names = t.names.map(({ id, text }) => { const [x, y, a] = NAME_AT[id]; return `<text class="tag" x="${x}" y="${y}" text-anchor="${a}">${text}</text>`; }).join('');
   return `<defs><mask id="hm-hole" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1400"><rect width="1000" height="1400" fill="#fff"/><g class="lay">${holes}</g></mask></defs>`
-    + `${veil(' mask="url(#hm-hole)"')}<g class="lay">${edges}${markSvg(t.marks || [], small)}${names}</g>`;
+    + `${veil(' mask="url(#hm-hole)"')}<g class="lay">${reach}${edges}${markSvg(t.marks || [], size)}${names}</g>`;
 }
 
 function start() {
-  const root = document.querySelector('[data-read]'); const box = root?.querySelector('[data-map]'); if (!box) return;
-  const say = root.querySelector('[data-map-say]'); const small = window.matchMedia('(max-width: 991px)');
-  const blocks = [...root.querySelectorAll('[data-lit]:not(button)')]; const rows = [...root.querySelectorAll('button[data-lit]')].map((b) => ({ b, key: b.dataset.lit, row: b.closest('div') }));
-  let chart = null; let when = ''; let dirty = true; let near = false;
-  let step = 'all'; let pin = null; let hover = null; // 亮哪裡：滑鼠指著的 → 點過的 → 目前讀到的段落
-
-  const paint = () => {
-    if (!chart || !near) { dirty = true; return; }
-    if (dirty) {
-      box.innerHTML = `${renderBodygraph(toHumanDesignChart(chart), { theme: 'modern', background: false, ariaLabel: `${when}的人類圖` })}<svg aria-hidden="true"></svg>`;
-      for (const svg of box.children) { svg.setAttribute('viewBox', '50 84 900 1232'); svg.removeAttribute('width'); svg.removeAttribute('height'); } // 裁掉圖四周的留白，畫得大一點
-      dirty = false;
-    }
-    const key = hover || pin || step; const t = topic(key, chart, when);
-    box.lastElementChild.innerHTML = overlay(t, small.matches); void box.offsetWidth; root.classList.toggle('is-lit', !!t.centers);
-    if (!say.contains(document.activeElement)) say.innerHTML = t.say;
-    for (const r of rows) { r.b.setAttribute('aria-pressed', r.key === pin); r.row.classList.toggle('is-on', r.key === key); }
-  };
-
-  // 鍵盤焦點還在說明裡的連結上就先不重寫，不然連結會連同焦點一起不見；離開後再補寫
-  say.addEventListener('focusout', () => setTimeout(paint));
-
-  for (const r of rows) {
-    r.b.addEventListener('click', () => { pin = pin === r.key ? null : r.key; paint(); });
-    // 捲動時頁面從滑鼠底下滑過不算指著，真的移動滑鼠才算
-    r.row.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && (e.movementX || e.movementY) && hover !== r.key) { hover = r.key; paint(); } });
-    r.row.addEventListener('pointerleave', () => { if (hover === r.key) { hover = null; paint(); } });
-  }
-
-  // 目前讀到哪一段：手機的圖黏在上半部，判斷線要放低一點
-  let ticking = false;
-  const follow = () => {
-    ticking = false; if (!near) return;
-    const line = window.innerHeight * (small.matches ? 0.7 : 0.5); let now = blocks[0];
-    for (const b of blocks) if (b.getBoundingClientRect().top <= line) now = b;
-    if (now.dataset.lit !== step) { step = now.dataset.lit; pin = null; hover = null; paint(); }
-  };
-  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(follow); } }, { passive: true });
-  new IntersectionObserver((es) => { near = es[0].isIntersecting; if (near) { follow(); paint(); } }, { rootMargin: '300px' }).observe(root);
-  small.addEventListener('change', paint);
-
-  document.addEventListener('hd:sky', (e) => {
-    chart = e.detail.chart; when = e.detail.when; dirty = true;
-    root.querySelectorAll('[data-ans]').forEach((el) => { const a = answer(el.dataset.ans, chart); el.hidden = !a; el.innerHTML = `<span>這張圖：</span>${a}`; });
-    paint();
+  const root = document.querySelector('[data-read]'); if (!root) return;
+  const show = mountRead(root, {
+    lead: '這張圖：', zoom: 1.9, snap: false,
+    draw: ({ chart, when }) => {
+      const t = document.createElement('div'); t.innerHTML = `${renderBodygraph(toHumanDesignChart(chart), { theme: 'modern', background: false, ariaLabel: `${when}的人類圖` })}<svg aria-hidden="true"></svg>`;
+      for (const svg of t.children) { svg.setAttribute('viewBox', '50 84 900 1232'); svg.removeAttribute('width'); svg.removeAttribute('height'); } // 裁掉圖四周的留白，畫得大一點
+      return t.innerHTML;
+    },
+    say: (key, { chart, when }) => topic(key, chart, when).say,
+    answer: (key, { chart }) => answer(key, chart),
+    mark: (box, key, { chart, when }, u) => {
+      const t = topic(key, chart, when); const svg = box.lastElementChild; svg.innerHTML = overlay(t, u ? u * 14.5 : 30); void box.offsetWidth;
+      return t.centers ? svg.lastElementChild.getBBox() : null;
+    },
   });
+  document.addEventListener('hd:sky', (e) => show(e.detail));
 
   // 報告內頁：捲到時像扇子一樣打開
   const fan = document.querySelector('[data-fan]');

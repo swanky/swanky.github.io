@@ -19,6 +19,10 @@ extra_css: |
   .obs-hub .hs__girl { left: 46.81%; top: 13.281%; width: 28.581%; height: 86.719%; }
   .obs-hub .hs__cap { left: 40.4%; top: 86.4%; }
   .obs-hub .of__row:has(#hub-city) { grid-template-columns: 1fr; }
+  .hs__cats { position: relative; z-index: 1; display: flex; gap: 8px; margin: 0 0 14px; }
+  .hs__cats a { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 10px; border: 1.5px solid rgba(255, 201, 77, .62); border-radius: 10px; color: #ffe7b0; font-size: .94rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .hs__cats a:hover { background: var(--glow); border-color: var(--glow); color: #111; }
+  .hs__cats a:focus-visible { outline: 3px solid var(--glow); outline-offset: 2px; }
   .obs-hub .hs__key span:nth-child(1)::before { background: #ffd678; box-shadow: 0 0 12px 3px rgba(255, 201, 77, .75); }
   .obs-hub .hs__key span:nth-child(2)::before { background: #eef3ff; box-shadow: 0 0 10px 2px rgba(200, 214, 255, .7); }
   .obs-hub .hs__key span:nth-child(3)::before { border: 2.5px solid var(--as); background: none; box-shadow: none; }
@@ -37,6 +41,7 @@ extra_css: |
   .obs-hub .is-night .hx-p { color: #cbd5fb; }
   .hb__who { display: block; margin-top: 6px; color: #ffe2a0; }
   .hb__i { max-width: 46em; margin: 0 0 clamp(40px, 4.6vw, 68px); line-height: 1.85; color: #cbd5fb; } .hb__i b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; color: #fff; }
+  .hb__m { display: block; margin-top: 10px; } .hb__m a { display: inline-block; padding: 5px 0; color: var(--glow); font-weight: 700; text-underline-offset: 4px; }
   .hb__k { margin: 0 0 6px; font-weight: 700; color: var(--glow); }
   .hb__c .hb__u { min-height: 3.3em; font-weight: 700; line-height: 1.65; color: #fff; }
   .hb__g { --g: clamp(28px, 3.4vw, 52px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px var(--g); margin-top: clamp(36px, 4.4vw, 64px); }
@@ -109,7 +114,7 @@ extra_css: |
   .obs-hub .hi .hx-p { margin: 6px 0 20px; }
   .hi .ix, .hi .ix a { border-color: #d9ccb0; } .hi .ix__m .b { fill: var(--cream); }
 
-  /* 商業與策略服務 */
+  /* 職涯與雙人合盤報告 */
   .hv { position: relative; color: #dfe6ff; overflow: hidden; }
   #cat-service.hv { border: 0; background: var(--night); }
   .hv__bg { position: absolute; right: 0; top: 0; width: min(74%, 1240px); height: auto; aspect-ratio: 3 / 2; -webkit-mask: linear-gradient(90deg, transparent, #000 30%), linear-gradient(0deg, transparent, #000 26%); mask: linear-gradient(90deg, transparent, #000 30%), linear-gradient(0deg, transparent, #000 26%); -webkit-mask-composite: source-in; mask-composite: intersect; }
@@ -141,6 +146,7 @@ extra_css: |
     .hb__c :is(.hb__r, .hb__u) { min-height: 0; }
     .hw__l { grid-template-columns: 1fr 1fr; gap: 0 32px; } .hw__l > div { padding-bottom: 30px; }
   }
+  @media (max-width: 1199px) { .hs__cats { margin: 16px 0 0; } }
   @media (max-width: 991px) {
     .hf__g, .hi__g { grid-template-columns: 1fr; }
     .hf__f { order: 2; } .hf__m { width: min(78vw, 380px); }
@@ -150,6 +156,7 @@ extra_css: |
     .hn__l { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 599px) {
+    .hs__cats { display: grid; grid-template-columns: 1fr 1fr; }
     .obs-hub .hs h1 { font-size: 7.7vw; } .obs-hub .hs__mini { top: -4px; width: min(152px, 39vw); }
     .hb__g { grid-template-columns: 1fr; gap: 0; }
     .hb__c { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 0 18px; padding: 26px 0; border-top: 1px solid rgba(168, 192, 255, .3); }
@@ -166,7 +173,7 @@ extra_css: |
     .hn__l, .hw__l { grid-template-columns: 1fr; }
   }
 extra_head: |
-  <link href="/assets/css/observatory.css?v=20261227-1" rel="stylesheet">
+  <link href="/assets/css/observatory.css?v=20261227-2" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -200,30 +207,26 @@ extra_head: |
         <p class="hs__say" data-obs-say></p>
         <p class="hs__key"><span>太陽</span><span>月亮</span><span>東方升起的星座</span></p>
       </div>
-      <nav class="hs__after" aria-label="快速前往分類">
-        <a href="#cat-birth-map">出生地圖</a>
-        <a href="#cat-inquiry">當下問事</a>
-        <a href="#cat-ritual">行動儀式</a>
-        <a href="#cat-service">商業與策略服務</a>
-      </nav>
     </div>
     <div class="hs__in">
       <div class="hs__t">
-        <nav class="hs__links" aria-label="快速前往分類">
-          <a href="#cat-birth-map">出生地圖</a>
-          <a href="#cat-inquiry">當下問事</a>
-          <a href="#cat-ritual">行動儀式</a>
-          <a href="#cat-service">商業與策略服務</a>
-        </nav>
         <h1><span>Swanky</span> <span>自我探索實驗室</span></h1>
         <p class="hs__lead">不是算命，而是把人生問題變成可以觀察、提問與行動的地圖。</p>
         <p class="hs__ok"><i class="bi bi-patch-check" aria-hidden="true"></i>由一位工程師打造，演算法透明、可驗證</p>
         <div class="hs__mini" data-obs="lite" aria-hidden="true"></div>
+        <nav class="hs__cats" aria-label="快速前往分類">
+          <a href="#cat-birth-map">出生地圖</a>
+          <a href="#cat-inquiry">塔羅、易經與奇門</a>
+          <a href="#cat-ritual">今日一牌與五行</a>
+          <a href="#cat-service">職涯與合盤報告</a>
+        </nav>
       </div>
+      {% capture hub_unknown %}<a data-carry href="{{ '/human-design/#hd-form' | relative_url }}">人類圖也能先用中午試算，再標出哪些結果會變 →</a>{% endcapture %}
       {% include observatory-form.html prefix='hub'
-         title='填一次生日，看四套系統怎麼說'
-         unknown_label='不確定時辰（先看星座和八字，另外兩套要有時間）'
-         submit_label='看我的四種讀法'
+         title='填一次生日，<span class="text-nowrap">先看人類圖、星座、八字和紫微</span>'
+         unknown_label='不確定出生時間，先在這裡看星座和八字'
+         unknown_note=hub_unknown
+         submit_label='看四種結果摘要'
          note='不用登入；改生日，旁邊的天空會馬上跟著轉。' %}
     </div>
   </section>
@@ -231,7 +234,7 @@ extra_head: |
   <!-- ======= 出生地圖：同一片天空，四種讀法 ======= -->
   <section class="hb is-night" id="cat-birth-map">
     <div class="hx-in">
-      <p class="hb__i"><b>工具與服務</b>依你想探索的方向分成四類：從出生資料看結構、針對當下問題反思、每日輕量提醒，以及高價值的人工顧問服務。</p>
+      <p class="hb__i"><b>工具與服務</b>想了解自己，可以從出生地圖開始；有事想問，可以抽牌或問卦；想要每天的小提醒，可以選今日一牌或今日五行；需要書面解讀，有職涯報告和雙人合盤報告。<span class="hb__m">現在不方便排盤？<a href="mailto:{{ site.email }}?subject={{ '[人類圖] 更新通知登記' | url_encode }}&body={{ '嗨，史旺基，我想收到人類圖工具與報告主題的重要更新通知。我最想看到的主題是：' | url_encode }}" onclick="if(window.gtag){gtag('event','hd_interest_contact',{source:'explore_intro'});}">用電子郵件登記人類圖的重要更新 →</a></span></p>
       <div class="hx-top">
         <div><p class="hb__k">出生地圖</p><h2 class="hx-h"><span>同一片天空，</span><span><em>四種讀法</em></span></h2></div>
         <p class="hx-p">根據出生資料，建立你的個人結構地圖。四套系統都從你出生的那一刻開始，各取一部分，再用自己的語言描述。<span class="hb__who" data-who></span></p>
@@ -301,6 +304,7 @@ extra_head: |
         </ul>
         <a class="hf__go" data-carry href="{{ '/human-design/#hd-form' | relative_url }}" onclick="if(window.gtag){gtag('event','hd_funnel_entry_click',{source:'explore_feature',intent:'free_chart'});}">免費生成我的人類圖 →</a>
         <p class="hf__s">不用登入；出生資料只留在你的裝置。</p>
+        <p class="hf__s">想看書面解讀？<a href="#cat-service">看職涯與合盤報告 →</a></p>
         <p class="hf__s">想看兩個人怎麼搭配？<a href="{{ '/human-design/relationship/' | relative_url }}" onclick="if(window.gtag){gtag('event','hd_goto_composite',{source:'explore_feature'});}">試試人類圖合盤 →</a></p>
       </div>
     </div>
@@ -328,12 +332,12 @@ extra_head: |
     </div>
   </section>
 
-  <!-- ======= 商業與策略服務 ======= -->
+  <!-- ======= 職涯與雙人合盤報告 ======= -->
   <section class="hv is-night" id="cat-service">
     <img class="hv__bg" src="{{ '/assets/img/human-design/report-night.webp' | relative_url }}?v=2" width="1536" height="1024" loading="lazy" alt="CloneX 17152 坐在夜裡的觀星台，伸手邀請你坐下來聊">
     <div class="hx-in hv__i">
       <div class="hv__t">
-        <p class="hk">商業與策略服務</p>
+        <p class="hk">職涯與雙人合盤報告</p>
         <p class="hv__u">把免費結果延伸成可以帶進職涯與關係的深度報告</p>
         <h2 class="hx-h"><span>有共鳴，</span><span>再把這張圖用進</span><span><em>職涯或帶人情境</em></span></h2>
         <p class="hx-p"><b>生成後再決定。</b>主題式深度報告 NT$680 起，約 30 頁、人工校稿，3 個工作天交付；免費結果不會少一塊。</p>
@@ -367,7 +371,7 @@ extra_head: |
     <div class="hx-in">
       <div class="hx-top">
         <h2 class="hx-h"><span>為什麼是<em>工程師做的</em></span><span>玄學工具</span></h2>
-        <p class="hx-p">把象徵系統當成可觀察、可驗證的假設，而不是命運審判。這裡把人類圖、塔羅、星座、八字、奇門這些象徵系統，當成反思工具與決策輔助——由一位工程師打造，演算法透明、可驗證，未驗證的功能一律標示「測試中」。</p>
+        <p class="hx-p">把象徵系統當成可觀察、可驗證的假設，而不是命運審判。這裡把人類圖、塔羅、星座、八字、奇門這些象徵系統，當成反思工具與決策輔助——由一位工程師打造，演算法透明、可驗證。尚未驗證的功能，會標示「測試中」或「示意內容」。</p>
       </div>
       <div class="hw__l">
         <div>
@@ -376,7 +380,7 @@ extra_head: |
         </div>
         <div>
           <h3>演算法透明、交叉驗證</h3>
-          <p>排盤邏輯與參考站逐筆交叉驗證；未驗證的功能一律標示「測試中」或「示意內容」。人類圖、星座、八字、紫微跟誰比對，寫在各自的頁面上；八字和紫微還列出哪些部分沒有比對。</p>
+          <p>排盤邏輯與參考站逐筆交叉驗證。各工具頁會說明排盤結果如何核對，八字和紫微也列出哪些項目還沒比對。</p>
         </div>
         <div>
           <h3>自動化測試把關</h3>
