@@ -1,0 +1,16 @@
+{%- comment -%} 第 2 課的做法：請一天假。三個人各貼各的 → 照時間排、紅色的卡住 → 每一步標做多久、等多久。a 你、b 主管、c 代班的人。數字是本站編的 {%- endcomment -%}
+{%- case include.s -%}
+{%- when 1 -%}
+<div class="fl2">{% include after-ai/fl.html i=0 n="sticky-note" %}{% include after-ai/fl.html i=1 n="users-round" %}</div>
+<div class="ntw"><div class="nt--a"><svg class="ap" viewBox="0 0 50 76" aria-hidden="true">{% include after-ai/man.html x=25 c="#f3c850" y=74 %}</svg><b>你</b><p class="nt">傳訊息問主管了<small>手機</small></p><p class="nt">假單送出去了<small>系統</small></p><p class="nt">打電話提醒了<small>電話</small></p></div><div class="nt--b"><svg class="ap" viewBox="0 0 50 76" aria-hidden="true">{% include after-ai/man.html x=25 c="#a9c1f5" y=74 %}</svg><b>主管</b><p class="nt">假單核准了<small>系統</small></p></div><div class="nt--c"><svg class="ap" viewBox="0 0 50 76" aria-hidden="true">{% include after-ai/man.html x=25 c="#bfe0cd" y=74 %}</svg><b>代班的人</b><p class="nt">答應代班了<small>當面</small></p><p class="nt">又確認了一次<small>當面</small></p></div></div>
+{%- when 2 -%}
+{%- assign nts = '週一|a|傳訊息問主管了,週二|c|答應代班了,週二|a|假單送出去了,|r|兩天沒消息,週四|a|打電話提醒了,週四|b|假單核准了,週四|c|又確認了一次' | split: ',' -%}
+{% include after-ai/fl.html i=2 n="triangle-alert" %}
+<ol class="ntl">{% for t in nts %}{% assign z = t | split: '|' %}<li class="nt--{{ z[1] }}"><small>{{ z[0] }}</small><p class="nt">{{ z[2] }}</p>{% if z[1] == 'r' %}<b>主管忘了？</b>{% endif %}</li>{% endfor %}</ol>
+{%- when 3 -%}
+{%- assign wts = '問主管|2|3 小時|6,找人代班|10|1 天|50,送假單|5|2 天|100,再確認一次|3|不用等|0' | split: ',' -%}
+{% include after-ai/fl.html i=3 n="hourglass" %}
+<ol class="wtl">{% for t in wts %}{% assign z = t | split: '|' %}<li{% if z[3] == '100' %} class="max"{% endif %} style="--w:{{ z[3] }}"><b>{{ z[0] }}</b><span>做 {{ z[1] }} 分鐘</span><em>{% if z[3] == '0' %}{{ z[2] }}{% else %}等 {{ z[2] }}{% endif %}</em>{% if z[3] != '0' %}<i aria-hidden="true"></i>{% endif %}</li>{% endfor %}</ol>
+<p class="sumx">動手只要 20 分鐘，卻等了三天多</p>
+<div class="stk is-n"><p class="fl">{% include se-topic/ic.html n="list-ordered" %}<b>最長的一段在等什麼</b></p><p>去問了才知道，主管沒有忘。他手上排了 6 張假單，一天按得完 3 張，<span class="nb">6 ÷ 3 ＝ 2 天</span></p></div>
+{%- endcase -%}

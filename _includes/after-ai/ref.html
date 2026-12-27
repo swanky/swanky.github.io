@@ -1,0 +1,4 @@
+{%- comment -%} 第 4 課談完的八格規則和三件絕對不能發生的事。第 5 到第 8 課用到的時候當場附一份 {%- endcomment -%}
+<div class="dt2 dt2--r"><div><table><caption class="sr">有人取消、空出位子以後，怎麼通知候補</caption><thead><tr><th scope="col">離活動</th><th scope="col">位子</th><th scope="col">現在</th><th scope="col">怎麼辦</th></tr></thead><tbody>
+{% for x in cs.rules.cells %}{% assign c1 = x.c | slice: 0, 1 %}{% assign c2 = x.c | slice: 1, 1 %}{% assign c3 = x.c | slice: 2, 1 %}<tr><td><span class="{{ c1 }}">{% if c1 == 'y' %}超過一天{% else %}不到一天{% endif %}</span></td><td><span class="{{ c2 }}">{% if c2 == 'y' %}夠{% else %}不夠{% endif %}</span></td><td><span class="{{ c3 }}">{% if c3 == 'y' %}白天{% else %}晚上{% endif %}</span></td><td>{{ x.say | default: x.fix }}</td></tr>
+{% endfor %}</tbody></table><p class="src2">剛好 24 小時，算不到一天；剛好晚上十點，算晚上。</p></div><div class="nv"><h4>{% include se-topic/ic.html n="octagon-x" %}絕對不能發生</h4><ol>{% for n in cs.rules.never %}<li>{{ n }}</li>{% endfor %}</ol></div></div>

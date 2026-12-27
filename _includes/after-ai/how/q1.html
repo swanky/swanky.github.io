@@ -1,0 +1,23 @@
+{%- comment -%} 第 1 課的做法：圖書館有一本熱門的書。由上往下推四格，虛線是還沒填的，上色的是這一步剛填的。例子是本站編的 {%- endcomment -%}
+{%- case include.s -%}
+{%- when 1 -%}
+<div class="stk is-n">{% include after-ai/fl.html i=0 n="target" %}<p class="bgn"><b>14</b> 天{% include se-topic/ic.html n="arrow-right" %}<b>11</b> 天</p><p>排隊的人，平均要等多久</p></div>
+<div class="stk is-o">{% include after-ai/fl.html i=1 n="user-round" %}</div>
+<div class="stk is-o">{% include after-ai/fl.html i=2 n="footprints" %}</div>
+<div class="stk is-o">{% include after-ai/fl.html i=3 n="package" %}</div>
+{%- when 2 -%}
+<div class="stk">{% include after-ai/fl.html i=0 n="target" x=1 %}<p>平均等 14 天，降到 11 天</p></div>
+<div class="stk is-n">{% include after-ai/fl.html i=1 n="user-round" x=1 %}<p>手上有這本書的人</p></div>
+<div class="stk is-n">{% include after-ai/fl.html i=2 n="footprints" x=1 %}<p><s>快到期才還</s>提早三天還</p></div>
+<div class="stk is-x"><p><b>可能擋住的人</b>櫃台人員。他怕提醒信像在催書，想先關掉</p></div>
+{%- when 3 -%}
+<div class="stk">{% include after-ai/fl.html i=0 n="target" x=1 %}<p>平均等 14 天，降到 11 天</p></div>
+<div class="stk">{% include after-ai/fl.html i=2 n="footprints" x=1 %}<p>手上有書的人，提早三天還</p></div>
+<div class="stk is-n">{% include after-ai/fl.html i=3 n="package" x=1 %}<p>到期前五天，自動寄一封提醒</p></div>
+<div class="stk is-x is-cut"><p><s>換一張好看的書封</s>掛不到「提早三天還」，先不做</p></div>
+{%- when 4 -%}
+<div class="stk">{% include after-ai/fl.html i=2 n="footprints" x=1 %}<p>提早三天還</p></div>
+<p class="gue"><i aria-hidden="true">?</i><span>最可能猜錯的線：收到提醒，他真的會提早還嗎？</span></p>
+<div class="stk">{% include after-ai/fl.html i=3 n="package" x=1 %}<p>自動寄一封提醒</p></div>
+<div class="stk is-n is-end"><p class="fl">{% include se-topic/ic.html n="smartphone" %}<b>最小的一版</b></p><svg class="ap ap--p" viewBox="0 0 260 56" aria-hidden="true">{% for i in (0..19) %}{% assign c = i | modulo: 10 | times: 26 | plus: 6 %}{% assign r = i | divided_by: 10 | times: 29 | plus: 3 %}<rect x="{{ c }}" y="{{ r }}" width="14" height="22" rx="3" fill="#fff" stroke-width="2.500"/><path d="M{{ c | plus: 5 }} {{ r | plus: 18 }}h4" stroke-width="2"/>{% endfor %}</svg><p>先不寫程式。用自己的手機傳給 20 個人，看有幾個提早還</p></div>
+{%- endcase -%}

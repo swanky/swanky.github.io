@@ -5,6 +5,9 @@
   {% for x in m.items %}{% if forloop.first %}<div class="ev ev--0"><i class="ev__b">{% include se-topic/ic.html n="check" %}</i><span><b>{{ x.t }}</b><small>{{ x.say }}</small></span></div>
   <h4>再挑 {{ m.max }} 樣，請它附上</h4>{% else %}<label class="ev"><input type="checkbox" data-ev="{{ x.id }}"><i class="ev__b" aria-hidden="true">{% include se-topic/ic.html n="check" %}</i><span><b>{{ x.t }}</b><small>{{ x.say }}</small></span></label>{% endif %}
   {% endfor %}</div>
-  <div class="pf__c"><h4>要有證據的五件事</h4><ul>{% for x in m.claims %}<li data-cl="{{ x.id }}"><i>{% include se-topic/ic.html n="check" %}<b aria-hidden="true">?</b></i><span>{{ x.t }}<small class="nojs">{% for e in m.items %}{% if e.ok contains x.id %}看「{{ e.t }}」{% endif %}{% endfor %}</small></span></li>{% endfor %}<li class="me" id="pfM"><i>{% include se-topic/ic.html n="user-round" %}</i><span>{{ m.human.t }}<small>{{ m.human.say }}</small></span></li></ul>
+  <div class="pf__c"><h4>要有證據的五件事</h4><p class="pf__n">前四件，看它有沒有照說好的做，叫驗證。最後一件，看里民用不用得起來，叫確認。</p><ul>{% for x in m.claims %}<li data-cl="{{ x.id }}"><i>{% include se-topic/ic.html n="check" %}<b aria-hidden="true">?</b></i><span>{{ x.t }}<small class="nojs">{% for e in m.items %}{% if e.ok contains x.id %}看「{{ e.t }}」{% endif %}{% endfor %}</small></span></li>{% endfor %}<li class="me" id="pfM"><i>{% include se-topic/ic.html n="user-round" %}</i><span>{{ m.human.t }}<small>{{ m.human.say }}</small></span></li></ul>
   <p class="say2" id="pfS" aria-live="polite">24 條測試全過，五件事一件也還沒有證據。</p><button type="button" class="bt" id="pfB">直接看該挑哪三樣</button></div>
 </div>
+<h4 class="fh">24 條測試裡的兩條，長這樣</h4>
+<p class="lead2">看不懂程式沒關係，看黑底下面那行「跑出來」就好。學過一點 Python 的話，貼到自己的電腦跑跑看。第二段的場面，是開放報名那天早上，和候補沒有關係。</p>
+<div class="py">{% for x in cs.code %}<div><h5>{{ x.h }}</h5><pre id="py{{ x.id }}"><code>{{ x.c | escape }}</code></pre><p class="py__o{% if x.bad %} no{% endif %}"><small>跑出來</small>{{ x.o }}</p><p>{{ x.t }}</p><button type="button" class="bt" data-copy="py{{ x.id }}">{% include se-topic/ic.html n="copy" %}<span>複製這一段</span></button></div>{% endfor %}</div>

@@ -1,0 +1,15 @@
+{%- comment -%} 第 3 課的做法：第一次自己出國。同一張地圖長四次：上面一排 → 往下掛卡片 → 貼膠帶 → 請去過的人走一遍。例子是本站編的 {%- endcomment -%}
+{%- assign stp = '去機場|查車班|叫車,飛過去|訂機票|選座位,到市區|買車票|包車,住下來|訂一晚|訂早餐,回家|訂回程|買禮物' | split: ',' -%}
+{%- case include.s -%}
+{%- when 1 -%}{% include after-ai/fl.html i=0 n="footprints" %}
+{%- when 2 -%}{% include after-ai/fl.html i=1 n="arrow-down" %}
+{%- when 3 -%}<div class="fl2">{% include after-ai/fl.html i=2 n="ruler" %}{% include after-ai/fl.html i=3 n="inbox" %}</div>
+{%- when 4 -%}<p class="fl">{% include se-topic/ic.html n="route" %}<b>請去過的同學走一遍</b></p>
+{%- endcase -%}
+<ol class="tri tri--{{ include.s }}">{% for t in stp %}{% assign z = t | split: '|' %}<li><b>{{ z[0] }}</b>{% if include.s == 1 %}<i></i><i></i>{% elsif include.s == 4 and forloop.index == 3 %}<span class="chg"><s>{{ z[1] }}</s><b>搭夜車</b></span><span>{{ z[2] }}</span>{% else %}<span>{{ z[1] }}</span><span>{{ z[2] }}</span>{% endif %}</li>{% endfor %}</ol>
+{%- case include.s -%}
+{%- when 1 -%}<p class="hwn">從出門到回家，一格寫一件事。先不管哪一件重要。</p>
+{%- when 2 -%}<p class="hwn">少了它就去不成的，放上面；「訂早餐」沒有也住得下來，放下面。每一張都要切到底：「訂一晚」要訂到櫃台查得到你的名字，只挑好飯店不算。</p>
+{%- when 3 -%}<p class="hwn">膠帶以上的五張，從出門一路接到回家。</p>
+{%- when 4 -%}<p class="hwn hwn--n">「末班車十點就開走了，你的飛機十點半才到。」到市區那一步，走不過去，改搭夜車。</p>
+{%- endcase -%}

@@ -1,7 +1,16 @@
 {%- comment -%} 第 7 課：30 封信＝早上八點到八點半，一封代表那一分鐘寄出的 10 封簡訊 {%- endcomment -%}
-<div class="act act--t"><p class="num num--bad" id="tlN"><small>寄出去</small><b>50</b><small>封</small></p><div class="act__c"><label class="ck"><input type="checkbox" id="tlA" checked><i class="sw" aria-hidden="true"></i>不對勁就發警報</label><label class="ck"><input type="checkbox" id="tlB" checked><i class="sw" aria-hidden="true"></i>有一顆停止鈕</label></div><p class="say2" id="tlS" aria-live="polite">8:03 警報響，8:05 停下來。50 個人收到錯的日期，另外 250 個人不會收到。</p></div>
+<div class="act act--t"><p class="num num--bad" id="tlN"><small>寄出去</small><b>50</b><small>封</small></p><div class="act__c"><label class="ck"><input type="checkbox" id="tlA" checked><i class="sw" aria-hidden="true"></i>不對勁就發警報</label><label class="ck"><input type="checkbox" id="tlB" checked><i class="sw" aria-hidden="true"></i>有一顆停止鈕</label><label class="ck"><input type="checkbox" id="tlC"><i class="sw" aria-hidden="true"></i>警報一響就自己停，不等人按</label></div><p class="say2" id="tlS" aria-live="polite">8:03 警報響，8:05 停下來。50 個人收到錯的日期，另外 250 個人不會收到。</p></div>
+<p class="tl__k"><svg viewBox="0 0 36 26" aria-hidden="true"><rect x="1.500" y="1.500" width="33" height="23" rx="3"/><path d="M2 4l16 11L34 4"/></svg>一個信封 ＝ 10 封簡訊，寄一分鐘</p>
 <ol class="tl" id="tl" role="img" aria-label="早上八點到八點半，三十個信封排成一列。寄出幾封，寫在上面那句話裡">{% for i in (1..30) %}<li class="{% if i <= 5 %}sent{% endif %}{% if i == 3 %} alarm{% endif %}{% if i == 5 %} stop{% endif %}">{% assign t = i | minus: 1 | modulo: 5 %}{% if t == 0 %}<time>8:{% assign mm = i | minus: 1 %}{% if mm < 10 %}0{% endif %}{{ mm }}</time>{% endif %}<svg viewBox="0 0 36 26" aria-hidden="true"><rect x="1.500" y="1.500" width="33" height="23" rx="3"/><path d="M2 4l16 11L34 4"/></svg></li>{% endfor %}</ol>
-<p class="src2">一個信封代表那一分鐘寄出的 10 封。紅色是寄出去的，白色是攔下來的。警報怎麼知道寫錯了：每三分鐘抽一封，和活動頁上的日期比對，不一樣就響。</p>
-<p class="nojs plain">沒有警報，11:10 有人打電話來問才知道；沒有停止鈕，找人登入後台改設定要 45 分鐘。兩樣少一樣，300 封都會寄完。</p>
+<p class="src2">紅色是寄出去的，白色是攔下來的。警報怎麼知道寫錯了：每三分鐘抽一封，和活動頁上的日期比對，不一樣就響。</p>
+<p class="nojs plain">沒有警報，11:10 有人打電話來問才知道；沒有停止鈕，找人登入後台（管理網站用的那一頁）改設定，要 45 分鐘。兩樣少一樣，300 封都會寄完。警報一響就自己停，只寄出 30 封。</p>
+<h4 class="fh">那兩分鐘，承辦人的手機長這樣</h4>
+<ol class="phs">{% for x in cs.phones %}<li><div class="phs__p"><time>{{ x.at }}</time><b>{{ x.h }}</b><span>{{ x.d }}</span><i{% if x.stop %} class="no"{% endif %}>{{ x.b }}</i></div><p>{{ x.say }}</p></li>{% endfor %}</ol>
+<h4 class="fh">停下來以後</h4>
+<ol class="aft">{% for x in cs.after %}<li><b>{{ x.t }}</b><p>{{ x.d }}</p></li>{% endfor %}</ol>
 <h4 class="fh">上線前就寫好的單子</h4>
 <dl class="lc lc--9">{% for x in cs.launch %}<div><dt>{{ x.k }}</dt><dd>{{ x.v }}</dd></div>{% endfor %}</dl>
+<h4 class="fh">四場辦完了，回頭看開頭那 7 個位子</h4>
+<p class="lead2">一根是一場，上面的數字是當天空幾個位子。先自己看：新功能有用嗎？</p>
+<div class="e8w"><div class="e8">{% for g in (0..1) %}{% if g == 0 %}{% assign ev = cs.eight.before %}{% else %}{% assign ev = cs.eight.after %}{% endif %}<div class="e8__g{% if g == 1 %} new{% endif %}"><ol>{% for x in ev %}<li style="--e:{{ x.e }}"><b>{{ x.e }}</b><i aria-hidden="true"></i><span>{{ x.w }}</span></li>{% endfor %}</ol><p>{% if g == 0 %}上線前四場{% else %}上線後四場{% endif %}</p></div>{% endfor %}</div>
+<details class="e8a"><summary>想好了，看怎麼答</summary><div>{% for p in cs.eight.say %}<p>{{ p }}</p>{% endfor %}</div></details></div>

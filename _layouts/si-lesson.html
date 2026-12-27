@@ -4,20 +4,21 @@ layout: default
 {%- comment -%}
 「超級智慧時代的軟體工程」的一課，一題一頁。頁面只有 front matter（q＝q1 到 q8），內容從資料檔來：
 道理、做法步驟、小測驗在 _data/after_ai/lessons.json；題目、分工、真實事件、空白範本在 _data/after_ai/page.yml；示範案子在 case.json。
-順序固定：題目 → 三個道理（各附一張圖）→ 把道理變成做法 → 拿同一個案子走一次 → 回頭看三個道理 → 小測驗 → 帶走。道理一定排在例子前面（站主 2026-12-24 指出原本沒有先教理論），tests/after-ai.test.mjs 會擋。
-圖：道理在 _includes/after-ai/th/，案子的互動圖在 _includes/after-ai/q1.html 到 q8.html。
+順序固定：這一課發生的事 → 先猜一題 → 三個道理（各附一張圖）→ 把道理變成做法，做一次給你看 → 拿同一個案子走一次 → 回到開頭那一題 → 小測驗 → 帶走。道理一定排在例子前面（站主 2026-12-24 指出原本沒有先教理論），tests/after-ai.test.mjs 會擋。
+開頭只說發生了什麼事、猜一題，不講做法；猜完那一句話留一個「為什麼」，往下接三個道理。
+圖：道理在 _includes/after-ai/th/，做法在 how/（一步一格，同一張圖慢慢長出來），案子的互動圖在 q1.html 到 q8.html。
 {%- endcomment -%}
 {%- assign pg = site.data.after_ai.page -%}
 {%- assign cs = site.data.after_ai.case -%}
 {%- assign ls = site.data.after_ai.lessons -%}
 {%- assign base = '/education/software-engineering/' -%}
 {%- assign home = '/education/software-engineering/superintelligence/' -%}
-{%- assign ver = '20261226-1' -%}
+{%- assign ver = '20261227-1' -%}
 {%- assign tints = '#fdf0c9,#f9dc88,#f3c850,#eeb427,#dfe8fb,#c6d6f9,#a9c1f5,#8aabf0' | split: ',' -%}
 {%- assign abc = 'a,b,c' | split: ',' -%}
 {%- for x in ls.lessons -%}{%- if x.id == page.q -%}{%- assign L = x -%}{%- assign qi = forloop.index0 -%}{%- endif -%}{%- endfor -%}
 {%- assign q = pg.qs[qi] -%}{%- assign no = qi | plus: 1 -%}
-{%- assign figf = 'after-ai/' | append: q.id | append: '.html' -%}
+{%- assign figf = 'after-ai/' | append: q.id | append: '.html' -%}{%- assign howf = 'after-ai/how/' | append: q.id | append: '.html' -%}
 {%- capture ji -%}<img src="{{ '/assets/img/after-ai/avatar-ji.webp' | relative_url }}" alt="史旺姬問：" width="84" height="84" loading="lazy" decoding="async">{%- endcapture -%}
 {%- capture ki -%}<img src="{{ '/assets/img/after-ai/avatar-17152.webp' | relative_url }}" alt="史旺基的化身答：" width="84" height="84" loading="lazy" decoding="async">{%- endcapture -%}
 <script type="application/ld+json">
@@ -44,7 +45,7 @@ layout: default
 <script>document.documentElement.classList.add('tpjs')</script>
 
 <div class="top"><div class="wide top__g">
-  <nav class="jump" aria-label="這一課的四段"><a href="#ideas">三個道理</a><a href="#method">怎麼做</a><a href="#case">走一次</a><a href="#quiz">考考自己</a></nav>
+  <nav class="jump" aria-label="這一課的四段"><a href="#ideas">三個道理</a><a href="#method">怎麼做</a><a href="#case">換到案子</a><a href="#quiz">考考自己</a></nav>
 </div></div>
 <nav class="qn" aria-label="八課"><div class="wide">{% for x in pg.qs %}{% assign k = forloop.index0 %}<a href="{{ home | append: ls.lessons[k].slug | append: '/' | relative_url }}" style="--c:{{ tints[k] }}"{% if k == qi %} aria-current="page"{% endif %} aria-label="第 {{ forloop.index }} 課：{{ x.s }}"><b>{{ forloop.index }}</b><span>{{ x.s }}</span></a>{% endfor %}</div></nav>
 
@@ -54,12 +55,16 @@ layout: default
   <img class="hdb__f" src="{{ '/assets/img/after-ai/fig-' | append: L.slug | append: '.webp' | relative_url }}" alt="{{ q.alt }}" width="{{ q.w }}" height="520" decoding="async">
   <p class="hdb__l">{{ L.ask }}</p>
 </div></header>
+<section class="gss" id="gs" data-a="{{ L.guess.a }}" aria-labelledby="gsh"><div class="wide gss__g">
+  <h2 id="gsh"><small>先猜猜看</small><span>{% include after-ai/cl.html t=L.guess.q %}</span></h2>
+  <div class="gss__o" role="group" aria-labelledby="gsh">{% for o in L.guess.o %}<button type="button" data-o="{{ forloop.index0 }}">{{ o }}</button>{% endfor %}</div>
+  <div class="gss__w" data-w tabindex="-1"><b>答案是「{{ L.guess.o[L.guess.a] }}」</b><p>{{ L.guess.w }}</p><a href="#ideas">為什麼會這樣？往下看三個道理{% include se-topic/ic.html n="arrow-down" %}</a></div>
+</div></section>
 <section class="can" aria-labelledby="canh"><div class="wide can__g"><h2 id="canh">讀完這一課，你能</h2><ul>{% for x in L.can %}<li>{% include se-topic/ic.html n="check" %}{{ x }}</li>{% endfor %}</ul></div></section>
 
 <section id="ideas" aria-labelledby="ideh">
-<div class="wide idea"><h2 id="ideh">先懂三個道理</h2>
-  <ol class="idea__m">{% for c in L.cs %}<li><a href="#c{{ forloop.index }}"><i aria-hidden="true">{{ forloop.index }}</i><b>{{ c.s }}</b><span>{{ c.one }}</span></a></li>{% endfor %}</ol>
-  <p class="idea__l">{{ L.link }}</p></div>
+<div class="wide idea"><h2 id="ideh">先懂三個道理</h2>{% assign lk = L.link | remove: '。' | replace: '，②', '｜②' | replace: '，③', '｜③' | split: '｜' %}
+  <ol class="idea__m">{% for c in L.cs %}<li><a href="#c{{ forloop.index }}"><i aria-hidden="true">{{ forloop.index }}</i><b>{{ c.s }}</b><span>{{ lk[forloop.index0] | slice: 1, 60 }}</span></a></li>{% endfor %}</ol></div>
 {% for c in L.cs %}{% assign ci = forloop.index %}{% assign th = 'after-ai/th/' | append: q.id | append: abc[forloop.index0] | append: '.html' %}
 <article class="cpt" id="c{{ ci }}" aria-labelledby="c{{ ci }}h"><div class="wide cpt__g">
   <div class="cpt__t"><p class="cpt__k"><i aria-hidden="true">{{ ci }}</i><span class="sr">道理 {{ ci }}：</span><span lang="en">{{ c.en }}</span></p><h3 id="c{{ ci }}h">{% include education/kt.html t=c.t %}</h3><p class="cpt__d">{{ c.def }}</p>{% for p in c.why %}<p>{{ p }}</p>{% endfor %}</div>
@@ -74,20 +79,22 @@ layout: default
 
 <section class="mth" id="method" aria-labelledby="mthh"><div class="wide">
   <h2 id="mthh"><span class="kt">把道理變成做法：</span><span class="kt">{{ L.way.t }}</span></h2><p class="mth__p">{{ L.way.from }}</p>
-  <ol class="frm">{% for f in L.way.frame %}<li><b>{{ f.t }}</b>{% if f.tag %}<em>{{ f.tag }}</em>{% endif %}<span>{{ f.d }}</span>{% include after-ai/by.html by=f.by %}</li>{% endfor %}</ol>
+  <p class="mth__e"><b>做一次給你看</b><span>{{ L.way.eg }}</span></p>
+  <ol class="hw hw--{{ q.id }}" style="--n:{{ L.way.steps | size }}">{% for s in L.way.steps %}<li><div class="hw__t"><i aria-hidden="true">{{ forloop.index }}</i><p>{{ s.t }}</p>{% include after-ai/by.html by=s.by %}</div><div class="hw__f">
+{% include {{ howf }} s=forloop.index %}
+  </div></li>{% endfor %}</ol>
   <p class="mth__n">{{ L.way.note }}</p>
-  <h3>照著做</h3>
-  <ol class="stp" style="--n:{{ L.way.steps | size }}">{% for s in L.way.steps %}<li><i aria-hidden="true">{{ forloop.index }}</i><p>{{ s.t }}</p>{% include after-ai/by.html by=s.by %}</li>{% endfor %}</ol>
 {% if L.way.tip %}  <div class="bk bk--s"><p class="bk__q">{{ ji }}<span>{{ L.way.tip.q }}</span></p><div class="bk__a">{{ ki }}<p>{{ L.way.tip.a }}</p></div></div>
 {% endif %}{% if L.way.src %}  <div class="cpt__s mth__s"><b>出處</b><ul>{% for x in L.way.src %}{% include after-ai/link.html x=x %}{% endfor %}</ul></div>
 {% endif %}</div></section>
 
 <section class="cas qz" id="case" aria-labelledby="cash"><div class="wide">
-  <h2 id="cash">拿一個案子走一次</h2><p class="cas__p">{{ ls.case }}</p>
+  <h2 id="cash">換到開頭那個案子</h2><p class="cas__p">{{ L.set }}</p>
+  <div class="cas__m"><details class="mo"><summary>這個案子裡有誰、那天發生了什麼事</summary>{% include after-ai/cast.html %}</details>{% if no > 4 %}<details class="mo"><summary>第 4 課談好的規則：八格，和三件絕對不能發生的事</summary>{% include after-ai/ref.html %}</details>{% endif %}</div>
   <div class="fg"><h3>{% include education/kt.html t=q.fig %}</h3>
 {% include {{ figf }} %}
   </div>
-  <div class="bk"><h3>回頭看三個道理</h3><p class="bk__q">{{ ji }}<span>{{ L.back.q }}</span></p><div class="bk__a">{{ ki }}<ol>{% for a in L.back.a %}<li><a href="#c{{ forloop.index }}"><i aria-hidden="true">{{ forloop.index }}</i><span class="sr">道理 {{ forloop.index }}：</span>{{ L.cs[forloop.index0].s }}</a><p>{{ a }}</p></li>{% endfor %}</ol></div></div>
+  <div class="bk"><h3>回到開頭，用三個道理答一次</h3><p class="bk__q">{{ ji }}<span>{{ L.back.q }}</span></p><div class="bk__a">{{ ki }}<ol>{% for a in L.back.a %}<li><a href="#c{{ forloop.index }}"><i aria-hidden="true">{{ forloop.index }}</i><span class="sr">道理 {{ forloop.index }}：</span>{{ L.cs[forloop.index0].s }}</a><p>{{ a }}</p></li>{% endfor %}</ol></div></div>
   <div class="qz__c">
     <div class="duty"><h3>怎麼分工</h3><dl><div><dt>{% include se-topic/ic.html n="bot" %}AI 可以先做</dt><dd>{{ q.ai }}</dd></div><div class="me"><dt>{% include se-topic/ic.html n="user-round" %}人要說了算</dt><dd>{{ q.me }}</dd></div></dl></div>
     <div class="real"><h3>真的發生過</h3><p>{{ q.real.t }}</p><ul>{% for x in q.real.src %}{% include after-ai/link.html x=x %}{% endfor %}</ul></div>
@@ -95,14 +102,15 @@ layout: default
   </div>
 </div></section>
 {% if q.id == 'q4' %}{% include after-ai/brief.html %}{% endif %}
+<p class="qgo"><a class="wide" href="#quiz">{% include se-topic/ic.html n="arrow-down" %}<b>還有三題，考考自己</b><span>道理記住了沒，做完就知道</span></a></p>
 {% include education/team-band.html %}
 <section class="quz" id="quiz" aria-labelledby="quzh"><div class="wide">
   <h2 id="quzh">考考自己</h2><p>三題各考一個道理。先選，再看為什麼。</p>
-  <ol>{% for z in L.quiz %}<li data-a="{{ z.a }}"><h3><i>{{ forloop.index }}</i><span>{% include after-ai/cl.html t=z.q %}</span></h3><div class="quz__o" role="group" aria-label="第 {{ forloop.index }} 題的選項">{% for o in z.o %}<button type="button" data-o="{{ forloop.index0 }}">{{ o }}</button>{% endfor %}</div><div class="quz__w" tabindex="-1"><b>答案：{{ z.o[z.a] }}</b><p>{{ z.w }}</p><a href="#c{{ z.by }}">回去看道理 {{ z.by }}</a></div></li>{% endfor %}</ol>
+  <ol>{% for z in L.quiz %}<li data-a="{{ z.a }}"><h3><i>{{ forloop.index }}</i><span>{% include after-ai/cl.html t=z.q %}</span></h3><div class="quz__o" role="group" aria-label="第 {{ forloop.index }} 題的選項">{% for o in z.o %}<button type="button" data-o="{{ forloop.index0 }}">{{ o }}</button>{% endfor %}</div><div class="quz__w" data-w tabindex="-1"><b>答案是「{{ z.o[z.a] }}」</b><p>{{ z.w }}</p><a href="#c{{ z.by }}">回去看道理 {{ z.by }}</a></div></li>{% endfor %}</ol>
 </div></section>
 
 <section class="tke" id="take" aria-labelledby="tkeh"><div class="wide tke__g">
-  <div><h2 id="tkeh">這一課的問題，可以這樣答</h2><p class="tke__a">{{ q.a }}</p><h3>只記三句</h3><ol>{% for c in L.cs %}<li><i aria-hidden="true">{{ forloop.index }}</i><span>{% include after-ai/cl.html t=c.one %}</span></li>{% endfor %}</ol></div>
+  <div><h2 id="tkeh">這一課的問題，可以這樣答</h2><p class="tke__a">{{ q.a }}</p><h3>只記三句</h3><ol>{% for c in L.cs %}<li><i aria-hidden="true">{{ forloop.index }}</i><span>{% include after-ai/cl.html t=c.one %}</span></li>{% endfor %}</ol><div class="tke__d"><h3>今天就能試，一個人也行</h3><p>{{ L.today }}</p></div></div>
   <div class="tke__p"><h3>空白範本，帶回去用</h3><pre id="{{ q.id }}t">{{ q.tpl | strip | escape }}</pre><button type="button" class="bt bt--k" data-copy="{{ q.id }}t">{% include se-topic/ic.html n="copy" %}<span>複製空白範本</span></button></div>
   <p class="qz__m"><b>再往下讀</b>{% for x in q.more %}{% assign u = x.u %}{% assign h1 = u | slice: 0, 1 %}{% if h1 != '/' %}{% assign u = base | append: u %}{% endif %}<a href="{{ u | relative_url }}"><small>{{ x.k }}</small>{{ x.t }}</a>{% endfor %}<a href="{{ home | relative_url }}#try-{{ q.id }}"><small>練習</small>這份你放不放行</a></p>
 </div></section>

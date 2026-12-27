@@ -19,7 +19,7 @@
     ['[data-ae-sort]', 'practice', 'sort'], ['.ae-steps-controls', 'practice', 'steps'], ['.ae-desk', 'practice', 'context_desk'], ['.ae-sampler', 'practice', 'sampler'], ['.ae-draft', 'practice', 'prompt_draft'], ['.ae-flip, .ag-flipbar', 'practice', 'flip_card'], ['.ae-role, .ae-bigmap', 'practice', 'diagram'],
     ['[class^="rv-"], [class*=" rv-"]:not(.rv)', 'practice', 'photo_practice'], ['[class^="code-"], [class^="wr-"]', 'practice', 'handoff_practice'],
     ['[data-sew]', 'practice', 'play'], ['.sei-year', 'practice', 'birth_year'],
-    ['.duo, .pan, .stk, .pick, .see, .ctl, .opts, .opt, .sgn, .tg', 'practice', 'topic_play'], ['.trs, .trr, .amd, .tor__c, .ev, .pf__c, .lt, .act, .cmb__t, .im__m, .ck', 'practice', 'lesson_play'],
+    ['.duo, .pan, .stk, .pick, .see, .ctl, .opts, .opt, .sgn, .tg', 'practice', 'topic_play'], ['.trs, .trr, .amd, .tor__c, .ev, .pf__c, .lt, .lk, .act, .sm, .cmb__t, .im__m, .ck', 'practice', 'lesson_play'], ['.gss', 'practice', 'lesson_guess'],
     ['.al-choice, .al-demo, .al-actions, .als-controls, .als-presets, .als-time, .al-map, .al-scene > button', 'practice', 'agent_lab'], ['.ba-pick, .ba-box', 'practice', 'lightning_payment'],
     ['.sel-words, .gl, .wk-term', 'expand', 'word_card'], ['.tear', 'expand', 'situation'], ['.itm, .bd-more, .pn', 'expand', 'item'], ['.cpt__e, .dk, .sel-pro, .wk-deeper, .sel-think', 'expand', 'deeper'], ['.ae-reveal, .aiw-drill', 'expand', 'answer'], ['.ae-myths-tools', 'expand', 'myths'], ['.ae-toc', 'expand', 'toc'], ['.al-zoom', 'expand', 'zoom'], ['.sei-all', 'expand', 'more'],
     ['.ba-card', 'expand', 'person'], ['.accordion-button, .edu-details', 'expand', 'faq'],

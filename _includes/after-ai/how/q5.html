@@ -1,0 +1,19 @@
+{%- comment -%} 第 5 課的做法：顧社團群組的機器人。同一張清單長三次，最後用權限擋、真的試一次。機器人收到的字是 Missing Permissions，錯誤碼 50013，意思查 Discord 開發者文件。其他是本站編的 {%- endcomment -%}
+{%- assign act = '讀有標記它的訊息|y|只有它自己|do|直接做,回答「社辦在哪」|y|整個群組|tell|做完說一聲,標記所有人|n|三百支手機|ask|先問我,刪別人的留言|n|留言的人|ask|先問我' | split: ',' -%}
+{%- case include.s -%}
+{%- when 1 -%}{% include after-ai/fl.html i=0 n="bot" %}
+{%- when 2 -%}<div class="fl2">{% include after-ai/fl.html i=1 n="undo-2" %}{% include after-ai/fl.html i=2 n="users-round" %}</div>
+{%- when 3 -%}{% include after-ai/fl.html i=3 n="hand" %}
+{%- endcase -%}
+{%- if include.s < 4 -%}
+<ol class="acl acl--{{ include.s }}">{% for t in act %}{% assign z = t | split: '|' %}<li class="g-{{ z[3] }}"><b>{{ z[0] }}</b>{% if include.s == 2 %}<span class="{{ z[1] }}">{% if z[1] == 'y' %}收得回來{% else %}收不回來{% endif %}</span><span>{{ z[2] }}</span>{% elsif include.s == 3 %}<em>{{ z[4] }}</em>{% endif %}</li>{% endfor %}</ol>
+{%- endif -%}
+{%- case include.s -%}
+{%- when 1 -%}<p class="hwn">寫動作，不要寫「管理群組」。管理群組，可能包括把人踢出去。</p>
+{%- when 2 -%}<p class="hwn">標記所有人，三百支手機當場就響了，收不回來。</p>
+{%- when 3 -%}<p class="hwn">收不回來的兩件，都先問你。</p>
+{%- when 4 -%}
+<div class="prm"><p class="fl">{% include se-topic/ic.html n="key-round" %}<b>機器人的權限</b></p><ul><li class="on"><span>看訊息</span><i aria-hidden="true"></i><small>開</small></li><li class="on"><span>傳訊息</span><i aria-hidden="true"></i><small>開</small></li><li><span>標記所有人</span><i aria-hidden="true"></i><small>關</small></li><li><span>管理訊息（可以刪別人的）</span><i aria-hidden="true"></i><small>關</small></li></ul></div>
+<div class="tlk"><p class="tlk__m">把我剛貼的那則「測試」刪掉</p><p class="tlk__b">刪不掉。Discord 回我：<code lang="en">Missing Permissions</code>（權限不足，錯誤碼 50013）</p></div>
+<p class="hwn">拿自己剛貼的測試留言，真的叫它刪一次，看到被擋下來，才算擋住了。以後真的要刪，它把連結貼給你，你看過，用自己的帳號刪。</p>
+{%- endcase -%}

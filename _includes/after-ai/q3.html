@@ -1,7 +1,7 @@
-{%- comment -%} 第 3 課：使用者故事地圖。兩種拿法，看走得到哪一步。--at＝走到第幾步（0–5） {%- endcomment -%}
+{%- comment -%} 第 3 課：使用者故事地圖。三種拿法，看走得到哪一步，第三種讓讀者自己拿。--at＝走到第幾步（0–5），-1 是還沒出發 {%- endcomment -%}
 {%- assign m = cs.story -%}
-<div class="act act--t"><div class="seg" role="group" aria-label="怎麼拿 6 張"><button type="button" data-pick="list" aria-pressed="false">照重要程度拿 6 張</button><button type="button" data-pick="map" aria-pressed="true">每一步先拿一張</button></div><p class="say2" id="smS" aria-live="polite">{{ m.say.map }}</p></div>
+<p class="lead2 lead2--0">每張卡片是一件要做的事，大小不一定一樣，這一版假設剛好做得完 6 張。卡片上的數字是大家排的重要程度，1 最重要。<span class="swp">由上往下看：黑底的 1 到 6，就是出國那張圖最上面的一排。</span></p>
+<div class="act act--t"><div class="seg" role="group" aria-label="怎麼拿 6 張"><button type="button" data-pick="list" aria-pressed="false">照重要程度拿</button><button type="button" data-pick="map" aria-pressed="true">每一步先拿一張</button><button type="button" data-pick="mine" aria-pressed="false">我自己拿</button></div><p class="say2" id="smS" aria-live="polite">{{ m.say.map }}</p></div>
 <div class="sm" id="sm" style="--at:5"><div class="sm__w" aria-hidden="true"><svg viewBox="0 0 40 62"><path d="M15 46l-5 15M25 46l5 15"/><path d="M6 46V30a14 14 0 0 1 28 0v16z" fill="#264b9d"/><circle cx="20" cy="10" r="8.500" fill="#fffdf9"/></svg></div>
-<ol>{% for s in m.steps %}{% assign k = forloop.index0 %}{% assign col = m.cards | where: 's', k | sort: 'p' %}<li data-s="{{ k }}"><h4><i>{{ forloop.index }}</i>{{ s }}</h4><ul>{% for x in col %}<li data-p="{{ x.p }}"{% if forloop.first %} class="on"{% endif %}><i>{{ x.p }}</i>{{ x.t }}</li>{% endfor %}</ul></li>{% endfor %}</ol></div>
-<p class="src2">卡片左上角的數字，是它在清單上的重要程度。</p>
+<ol>{% for s in m.steps %}{% assign k = forloop.index0 %}{% assign col = m.cards | where: 's', k | sort: 'p' %}<li data-s="{{ k }}"><h4><i>{{ forloop.index }}</i><span>{{ s }}<small>{{ m.whos[k] }}</small></span></h4><ul>{% for x in col %}<li data-p="{{ x.p }}"{% if forloop.first %} class="on"{% endif %}><label><input type="checkbox" disabled{% if forloop.first %} checked{% endif %}><i>{{ x.p }}</i><span>{{ x.t }}</span></label></li>{% endfor %}</ul></li>{% endfor %}</ol></div>
 <p class="nojs plain">{{ m.say.list }}</p>
