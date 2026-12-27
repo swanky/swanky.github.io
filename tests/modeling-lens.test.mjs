@@ -1,4 +1,4 @@
-// 模特兒課兩頁（課程頁、案例頁）：口令與學員原話逐字相同、照片與聲明齊全、不開訪客的鏡頭、兩頁同一套樣式、小卡帶得進洽詢表單。
+// 模特兒課（課程、案例、互拍練習）：口令與學員原話逐字相同、照片與聲明齊全、不開訪客的鏡頭、同一套樣式、小卡帶得進洽詢表單。
 // 站主 2026-12-25：「考慮對象是想要當模特兒的年輕女性，可能整體樣式與風格還是要跟其他技術教育訓練有所區隔」。
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,8 +8,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const read = (p) => readFileSync(join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
-const PAGES = ['education/modeling/index.html', 'education/modeling/cases/selfie-to-camera/index.html'];
-const [course, kase] = PAGES.map((p) => read(p).replaceAll('&nbsp;', ' ')), data = read('_data/modeling.yml');
+const PAGES = ['education/modeling/index.html', 'education/modeling/cases/selfie-to-camera/index.html', 'education/modeling/second-shot/index.html'];
+const [course, kase, practice] = PAGES.map((p) => read(p).replaceAll('&nbsp;', ' ')), data = read('_data/modeling.yml');
 const parts = ['proof', 'film', 'spread', 'sky', 'pen', 'case-art'].map((n) => read(`_includes/education/lens-${n}.html`)).join('\n');
 const cues = [...data.matchAll(/^ {2}- \{n: "(\d\d)", g: (\d), t: "(.+?)", say: "(.+?)", see: "(.+?)", fix: "(.+?)"\}$/gm)].map(([, n, g, t, say, see, fix]) => ({ n, g: Number(g), t, say, see, fix }));
 const front = (s) => s.match(/^---\n([\s\S]*?)\n---/)[1];
@@ -49,21 +49,35 @@ test('學員的三句回答一字不改；照片與回饋的聲明都在', () =>
 });
 
 test('先試一句只是畫面：不碰訪客的鏡頭，頁面上也講清楚', () => {
-  const js = read('assets/js/edu-lens.js');
-  assert.doesNotMatch(js, /getUserMedia|mediaDevices|ImageCapture|MediaRecorder|capture=/); assert.doesNotMatch(course + kase + parts, /type="file"|capture=|<video/);
+  const js = read('assets/js/edu-lens.js') + read('assets/js/edu-second-shot.js');
+  assert.doesNotMatch(js, /getUserMedia|mediaDevices|ImageCapture|MediaRecorder|capture=/); assert.doesNotMatch(course + kase + practice + parts, /type="file"|capture=|<video/);
   assert.ok(course.includes('這裡只是畫面，不會打開你的鏡頭，也不會拍照。'));
 });
 
-test('兩頁同一套樣式，也只有這兩頁用', () => {
-  for (const s of [course, kase]) { assert.match(front(s), /^skin: lens$/m); assert.match(s, /<main id="main" class="education-page hall lx" data-hall="model" data-pen>/); assert.doesNotMatch(s, /<link|<style|modeling-case/); }
+test('模特兒課、案例和互拍練習沿用同一套樣式', () => {
+  for (const s of [course, kase, practice]) { assert.match(front(s), /^skin: lens$/m); assert.match(s, /<main id="main" class="education-page hall lx" data-hall="model" data-pen>/); assert.doesNotMatch(s, /<link|<style|modeling-case/); }
   assert.match(read('_includes/head.html'), /page\.skin == 'lens'[\s\S]{0,120}edu-lens\.css/); assert.match(read('_includes/scripts.html'), /page\.skin == 'lens'[\s\S]{0,120}edu-lens\.js/);
 });
 
 test('紅筆取用的筆觸都有定義；沒有 JavaScript 或減少動態時直接畫好', () => {
   const ids = new Set([...parts.matchAll(/id="(pn-[\w-]+)"/g)].map((m) => m[1])), css = read('assets/css/edu-lens.css');
-  for (const m of (course + kase + parts + read('_includes/education/zone-end.html')).matchAll(/href="#(pn-[\w-]+)"/g)) assert.ok(ids.has(m[1]), `lens-pen.html 沒有 #${m[1]}`);
+  for (const m of (course + kase + practice + parts + read('_includes/education/zone-end.html')).matchAll(/href="#(pn-[\w-]+)"/g)) assert.ok(ids.has(m[1]), `lens-pen.html 沒有 #${m[1]}`);
   assert.match(css, /\.lx-js \.pn :is\(use, path\) \{[^}]*stroke-dashoffset/); assert.doesNotMatch(css, /^\.pn :is\(use, path\)/m);
   assert.match(css, /prefers-reduced-motion: reduce/);
+});
+
+test('互拍練習的分享連結不重複，每組都有兩句、看照片的方法和下一次嘗試', () => {
+  const pairs = front(practice).split(/^  - id: /m).slice(1);
+  // 已分享的網址要能繼續開到原來的練習。
+  assert.deepEqual(pairs.map(p => p.split('\n')[0]), ['eyes', 'hands', 'stance', 'smile', 'light']);
+  for (const pair of pairs) {
+    for (const key of ['label', 'first', 'second', 'compare', 'retry']) assert.match(pair, new RegExp(`^    ${key}: \\S`, 'm'));
+  }
+  assert.ok(course.includes('/education/modeling/second-shot/'));
+  assert.ok(read('llms.txt').includes(practice.match(/^description: (.+)$/m)[1]));
+  assert.ok(practice.includes('service=model_coaching'));
+  assert.doesNotMatch(practice, /免費試拍|免費拍攝/);
+  for (const term of ['女性一對一', '通常 3 小時', '依時數、場地和需求報價', '5 張精修數位照片', '法定代理人', '不保證接案']) assert.ok(practice.includes(term), term);
 });
 
 test('洽詢小卡能跟著捲：外層不可以是 overflow: hidden', () => {

@@ -76,12 +76,12 @@ test('跳著讀也看得懂：小標不用前文才懂的代號', () => {
 });
 
 test('每一頁讀到一半和讀完，都看得到企業培訓', () => {
-  const none = { '/education/': '自己有配課表', '/education/agentic-engineering/': '這一頁就是企業培訓', '/education/crypto/enterprise/': '這一頁就是企業培訓', '/education/modeling/': '模特兒的一對一課程，不推企業培訓', '/education/modeling/cases/selfie-to-camera/': '模特兒的案例' };
+  const none = { '/education/': '自己有配課表', '/education/agentic-engineering/': '這一頁就是企業培訓', '/education/crypto/enterprise/': '這一頁就是企業培訓', '/education/modeling/': '模特兒的一對一課程，不推企業培訓', '/education/modeling/cases/selfie-to-camera/': '模特兒的案例', '/education/modeling/second-shot/': '模特兒的互拍練習' };
   const miss = pages.filter((p) => !none[p.url] && !/education\/team-band\.html/.test(p.s) && !/education\/team-band\.html/.test(layouts[p.layout])).map((p) => p.f);
   assert.deepEqual(miss, [], '在兩個段落之間加 {% include education/team-band.html %}');
   assert.match(read('_layouts/default.html'), /include education\/zone-end\.html/);
   const off = Object.fromEntries(pages.filter((p) => val(p.fm, 'zone_end')).map((p) => [p.url, val(p.fm, 'zone_end')]));
-  assert.deepEqual(off, { '/education/agentic-engineering/': 'false', '/education/crypto/enterprise/': 'false', '/education/modeling/': 'next', '/education/modeling/cases/selfie-to-camera/': 'next' }, '只有這四頁不放頁尾的企業培訓');
+  assert.deepEqual(off, { '/education/agentic-engineering/': 'false', '/education/crypto/enterprise/': 'false', '/education/modeling/': 'next', '/education/modeling/cases/selfie-to-camera/': 'next', '/education/modeling/second-shot/': 'next' }, '只有企業課程與模特兒區不放頁尾的企業培訓');
   assert.match(read('education/index.html'), /'\/contact\/\?service=agentic_engineering_training&from=edu_hub_hero' \| relative_url/);
 });
 
