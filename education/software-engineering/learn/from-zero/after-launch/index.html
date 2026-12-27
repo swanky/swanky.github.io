@@ -135,11 +135,11 @@ chapter_js: from-zero.js
       <h2>報名頁半夜打不開，不該等到隔天才知道</h2>
     </div>
     <div class="ae-prose">
-      <p>週五半夜，伺服器出了狀況，報名頁打不開。這段時間想報名的人，只看到一片空白。</p>
+      <p>接下來換別的情況，人數不接前面那兩天。週五半夜，伺服器出了狀況，報名頁打不開。這段時間想報名的人，只看到一片空白。</p>
       <p>如果沒有人在看，最快要等到隔天早上，有訪客傳訊息給主辦人抱怨，大家才知道。中間這幾個小時，報不進來的人可能就不報了。</p>
       <p>解法是讓系統自己盯著。<b>監控</b>的意思是：讓系統自己盯著有沒有出狀況，例如每隔一段時間自動打開報名頁看看。<b>警報</b>的意思是：一出狀況，就自動通知負責的人，例如傳訊息到值班同事（當天輪到負責處理狀況的人）的手機。監控負責發現，警報負責叫人。</p>
     </div>
-    <figure class="fz-dg" data-dg aria-label="時間對比圖：同樣是週五半夜報名頁打不開。沒有監控時，報名頁打不開好幾個小時沒有人知道，要到週六早上 9:05 訪客傳訊息給主辦人抱怨才知道。有監控和警報時，監控每 5 分鐘自動打開一次，連續三次打不開，12:55 通知值班同事，他重新啟動伺服器，1:10 又能報名。">
+    <figure class="fz-dg" data-dg aria-label="時間對比圖：同樣是週五半夜報名頁打不開。沒有監控時，報名頁打不開好幾個小時沒有人知道，要到週六早上 9:05 訪客傳訊息給主辦人抱怨才知道。有監控和警報時，監控每 5 分鐘自動打開一次，連續三次打不開，12:55 通知值班同事，他把報名頁的程式重新啟動，1:10 又能報名。">
       <figcaption class="fz-dg__cap">同一個半夜出狀況，差在誰先知道<small>上排沒有監控，下排有監控＋警報（示意）</small></figcaption>
       <div class="fz-al-lanes">
         <p class="fz-al-lanes__tag">沒有監控</p>
@@ -173,7 +173,7 @@ chapter_js: from-zero.js
           </div>
           <div class="fz-n fz-n--ok">
             <p class="fz-n__h"><i class="bi bi-person-check" aria-hidden="true"></i><b>值班同事<small>起來處理</small></b></p>
-            <span>重新啟動伺服器，1:10 又能報名。</span>
+            <span>把報名頁的程式重新啟動，1:10 又能報名。</span>
           </div>
         </div>
       </div>
@@ -182,7 +182,7 @@ chapter_js: from-zero.js
       <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：半夜手機響了，那個人接下來做什麼？</div>
       <details class="ae-reveal"><summary>跟著值班同事走一遍</summary><div>
         <ol class="fz-flow" aria-label="值班同事收到通知之後做的四件事">
-          <li><b>看通知</b><span>上面寫著：報名頁打不開，從 12:40 開始。</span></li>
+          <li><b>看通知</b><span>上面寫著：報名頁打不開，從 12:45 開始。</span></li>
           <li><b>自己開一次</b><span>用手機打開報名頁，真的是一片空白。</span></li>
           <li><b>找最快恢復的做法</b><span>今天沒有新版本上線，所以不用退回。他連上伺服器，發現程式自己停了，把它重新啟動。</span></li>
           <li><b>確認，再留一行</b><span>打開報名頁，看得到表單了。在群組寫下幾點壞、幾點好、做了什麼，天亮再查它為什麼會停。</span></li>
@@ -195,7 +195,7 @@ chapter_js: from-zero.js
       <li><b><i class="bi bi-globe" aria-hidden="true"></i>打不打得開</b><span>每隔一段時間自動開一次報名頁，打不開就通知。</span><em>半夜整個停擺的情況靠它發現</em></li>
       <li><b><i class="bi bi-x-circle" aria-hidden="true"></i>送出有沒有失敗</b><span>訪客按了送出，伺服器卻沒收下來。失敗的次數突然變多，就通知。</span><em>畫面正常、其實報不進去的情況靠它發現</em></li>
       <li><b><i class="bi bi-hourglass-split" aria-hidden="true"></i>回應是不是變慢</b><span>平常按下送出一秒內有回覆，現在要等很久。慢到一個程度就通知。</span><em>訪客等不及關掉之前先發現</em></li>
-      <li><b><i class="bi bi-envelope" aria-hidden="true"></i>通知信有沒有寄出去</b><span>丙負責的通知信，寄出失敗的次數變多，就通知。</span><em>報名成功、卻沒收到信的情況靠它發現</em></li>
+      <li><b><i class="bi bi-envelope" aria-hidden="true"></i>確認信有沒有寄出去</b><span>丙負責的確認信，寄出失敗的次數變多，就通知。</span><em>報名成功、卻沒收到信的情況靠它發現</em></li>
     </ul>
     <p class="ae-tip"><b>警報不是越多越好。</b>每一點小事都叫人，值班的人很快就會習慣性忽略。只在「訪客真的會受影響」的時候叫人，警報才有用。</p>
     <p class="ae-key"><small>只記一句</small>監控讓系統自己盯著，警報在出事時自動叫人；出事不該等訪客來抱怨才知道。</p>
@@ -250,7 +250,7 @@ chapter_js: from-zero.js
         <div class="fz-n fz-n--ok">
           <p class="fz-n__h"><i class="bi bi-clipboard-check" aria-hidden="true"></i><b>事後檢討的寫法<small>示意</small></b></p>
           <dl class="fz-al-form">
-            <div><dt>經過</dt><dd>週六晚上報名頁提早關閉，週日想報名的人報不進來。</dd></div>
+            <div><dt>經過</dt><dd>第五幕那一次：週六一過半夜，報名頁就關了，週日想報名的人報不進來。</dd></div>
             <div><dt>恢復</dt><dd>上一版的截止日也是週六，退回去沒有用，所以直接改成週日，走一次部署管線上線，週日早上恢復。</dd></div>
             <div><dt>原因</dt><dd>截止日寫成週六；測試沒有檢查截止日。</dd></div>
             <div><dt>要改的事</dt><dd>補一條測試「週日晚上還能報名」（主辦人後來回覆：週日整天都收）；截止日改由主辦人在設定裡填寫並確認。</dd></div>
@@ -347,7 +347,7 @@ chapter_js: from-zero.js
       <h2>AI 寫得快，但有兩件事它替你做不了</h2>
     </div>
     <div class="ae-prose">
-      <p>下一梯次，主辦人想讓額滿後的人可以登記候補。史旺姬試著請 AI agent 加這個功能：「額滿之後，可以登記候補。」不到幾分鐘，它回報：「做好了，有人取消時，系統會自動把候補第一位補進名單。」</p>
+      <p>下一梯次，主辦人想讓額滿後的人可以登記候補。史旺姬試著請 AI agent 加這個功能：「額滿之後，可以登記候補。」才幾分鐘，它就回報：「做好了，有人取消時，系統會自動把候補第一位補進名單。」</p>
       <p>聽起來很好，可是不對。主辦人說過，候補由他人工確認，系統不自動遞補；他要的是「有人取消時通知我」。AI 不知道這條規則，因為沒有人告訴它。這跟史旺姬在第二幕自己猜的那一套一模一樣。</p>
     </div>
     <figure class="fz-dg" data-dg aria-label="對照圖：史旺姬交代 AI agent「額滿之後，可以登記候補」。AI 做的是有人取消時，系統自動把候補第一位補進名單；主辦人要的是候補由他人工確認、系統不自動遞補，有人取消時通知他。AI 不知道這條規則，因為沒有人告訴它。">
@@ -355,7 +355,7 @@ chapter_js: from-zero.js
       <div class="fz-al-vs">
         <p class="fz-al-vs__ask"><small>史旺姬交代 AI agent</small>「額滿之後，可以登記候補。」</p>
         <div class="fz-n fz-n--bad">
-          <p class="fz-n__h"><i class="bi bi-cpu" aria-hidden="true"></i><b>AI 做的<small>不到幾分鐘就回報「做好了」</small></b></p>
+          <p class="fz-n__h"><i class="bi bi-cpu" aria-hidden="true"></i><b>AI 做的<small>才幾分鐘就回報「做好了」</small></b></p>
           <span>有人取消時，系統會自動把候補第一位補進名單。</span>
         </div>
         <p class="fz-al-vs__ne" aria-hidden="true">≠</p>
@@ -375,7 +375,7 @@ chapter_js: from-zero.js
       <p>候補的程式是 AI 寫的，測試也是同一個 AI 寫的，跑完四條全過。拿主辦人說過的話，一條一條對「應該」那一行：</p>
       <p class="fz-fake__say"><b>主辦人說過</b>額滿了可以登記候補。有人取消時通知我，候補的人我自己打電話確認。同一個信箱只收一次。</p>
       <ol class="fz-fake__l">
-        <li><div><i class="bi bi-check-circle-fill" aria-hidden="true"></i><b>額滿之後，第 31 個人登記候補</b><span>應該：登記成功</span></div><p class="fz-fake__why">主辦人說額滿了可以登記，這一條沒問題。</p></li>
+        <li><div><i class="bi bi-check-circle-fill" aria-hidden="true"></i><b>額滿之後，第 31 個人改按「登記候補」</b><span>應該：登記成功</span></div><p class="fz-fake__why">主辦人說額滿了可以登記，這一條沒問題。</p></li>
         <li><div><i class="bi bi-check-circle-fill" aria-hidden="true"></i><b>名單裡有人取消</b><span>應該：主辦人收到通知</span></div><p class="fz-fake__why">他說有人取消要通知他，這一條沒問題。</p></li>
         <li data-bad><div><i class="bi bi-check-circle-fill" aria-hidden="true"></i><b>有人取消，候補名單上有 3 個人</b><span>應該：候補第一位自動進名單</span></div><p class="fz-fake__why"><b>就是這一條。</b>主辦人要自己打電話確認，沒有說要自動補。程式是 AI 猜的，「應該」也是它猜的，兩邊猜得一樣，就打勾了。</p></li>
         <li><div><i class="bi bi-check-circle-fill" aria-hidden="true"></i><b>同一個信箱登記兩次候補</b><span>應該：第二次擋下來</span></div><p class="fz-fake__why">同一個信箱只收一次，這一條沒問題。</p></li>
@@ -403,15 +403,15 @@ chapter_js: from-zero.js
       <p>前面看的是報名頁，還有 AI 交回來的東西。最後要看的是團隊自己：甲、乙、丙和史旺姬，做事有沒有越來越好？</p>
       <p>「最近好像比較順」是感覺，大家的感覺常常不一樣。老師建議看下面四個數得出來的東西：</p>
     </div>
-    <figure class="fz-dg" data-dg aria-label="量在哪裡的圖：沿著一個修改的旅程，標出四個數字各看哪裡。第 1 個是從存好檔到上線、訪客看到要多久，越短越好；第 2 個是兩次上線之間隔多久，越常越好；第 3 個是從警報響起到訪客又能報名花了多久，越短越好；第 4 個是上線十次有幾次需要退回上一版或緊急修正，要湊好幾次上線才算得出來，越低越好。下方：只追求上線得快，出事的比例可能變高；只追求不出事，可能好幾個月才敢上線一次；兩邊都顧到才算真的變好。">
+    <figure class="fz-dg" data-dg aria-label="量在哪裡的圖：沿著一個修改的旅程，標出四個數字各看哪裡。第 1 個是從提交到上線、訪客看到要多久，越短越好；第 2 個是兩次上線之間隔多久，越常越好；第 3 個是從出事開始到訪客又能報名花了多久，越短越好；第 4 個是上線十次有幾次需要退回上一版或緊急修正，要湊好幾次上線才算得出來，越低越好。下方：只追求上線得快，出事的比例可能變高；只追求不出事，可能好幾個月才敢上線一次；兩邊都顧到才算真的變好。">
       <figcaption class="fz-dg__cap">四個數字，各看這條路上的哪裡<small>第 4 個要湊好幾次上線才算得出來，所以另外框起來</small></figcaption>
       <ol class="fz-al-tl">
-        <li class="fz-al-tl__ev" data-col="1"><i class="bi bi-save" aria-hidden="true"></i><b>存好檔</b><small>把電話欄的星號拿掉</small></li>
-        <li class="fz-al-tl__sp" data-sp="1"><b><i class="fz-no">1</i>從存檔到上線要多久</b><em>越短越好</em></li>
+        <li class="fz-al-tl__ev" data-col="1"><i class="bi bi-save" aria-hidden="true"></i><b>提交</b><small>把電話欄的星號拿掉</small></li>
+        <li class="fz-al-tl__sp" data-sp="1"><b><i class="fz-no">1</i>從提交到上線要多久</b><em>越短越好</em></li>
         <li class="fz-al-tl__ev" data-col="2"><i class="bi bi-cloud-upload" aria-hidden="true"></i><b>上線</b><small>訪客看到</small></li>
         <li class="fz-al-tl__sp" data-sp="2"><b><i class="fz-no">2</i>多久上線一次</b><small>一週一次，還是一個月一次</small><em>越常越好，每次改得小一點</em></li>
         <li class="fz-al-tl__ev" data-col="3"><i class="bi bi-cloud-upload" aria-hidden="true"></i><b>下一次上線</b></li>
-        <li class="fz-al-tl__ev is-bad" data-col="4"><i class="bi bi-bell" aria-hidden="true"></i><b>警報響起</b></li>
+        <li class="fz-al-tl__ev is-bad" data-col="4"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><b>出事了</b></li>
         <li class="fz-al-tl__sp" data-sp="4"><b><i class="fz-no">3</i>出事後多久恢復</b><em>越短越好</em></li>
         <li class="fz-al-tl__ev is-ok" data-col="5"><i class="bi bi-person-check" aria-hidden="true"></i><b>訪客又能報名</b></li>
         <li class="fz-al-tl__sp" data-sp="3"><b><i class="fz-no">4</i>上線之後出事的比例</b><small>上線十次，有幾次需要退回上一版或緊急修正</small><em>越低越好</em></li>
@@ -440,7 +440,7 @@ chapter_js: from-zero.js
         <caption>社團網站的兩個月（數字是教材示意）</caption>
         <thead><tr><th scope="col">看什麼</th><th scope="col">上個月</th><th scope="col">這個月</th></tr></thead>
         <tbody>
-          <tr><td><b><i class="fz-no">1</i>從存檔到上線要多久</b></td><td data-th="上個月">4 天。星期一改好，等到星期五。</td><td data-th="這個月"><b>當天</b></td></tr>
+          <tr><td><b><i class="fz-no">1</i>從提交到上線要多久</b></td><td data-th="上個月">4 天。星期一改好，等到星期五。</td><td data-th="這個月"><b>當天</b></td></tr>
           <tr><td><b><i class="fz-no">2</i>多久上線一次</b></td><td data-th="上個月">一個月 3 次</td><td data-th="這個月"><b>一個月 5 次</b></td></tr>
           <tr><td><b><i class="fz-no">3</i>出事後多久恢復</b></td><td data-th="上個月">隔天放學才修好</td><td data-th="這個月"><b>20 分鐘</b>，先退回上一版</td></tr>
           <tr><td><b><i class="fz-no">4</i>上線之後出事的比例</b></td><td data-th="上個月">3 次壞了 2 次，大約 67%</td><td data-th="這個月">5 次壞了 1 次，<b>20%</b></td></tr>
@@ -449,6 +449,7 @@ chapter_js: from-zero.js
     </div>
     <div class="ae-prose ae-mt">
       <p>前兩個很像，差別在這裡：第 1 個問的是「一個修改要等多久」，第 2 個問的是「多久換一次新的」。</p>
+      <p>一個月才上線三、五次，多壞一次，比例就差很多。第 4 個數字要連看幾個月，不能只看一次就說變好了。</p>
     </div>
     <details class="ae-reveal ae-mt"><summary>放回報名頁，四個數字各是什麼意思</summary><div>
     <p class="edu-table-hint">表格可以左右滑動。</p>
@@ -456,9 +457,9 @@ chapter_js: from-zero.js
       <table class="edu-table fz-stack">
         <thead><tr><th scope="col">看什麼</th><th scope="col">在報名頁這件事裡的意思</th><th scope="col">變好是往哪個方向</th></tr></thead>
         <tbody>
-          <tr><td><b><i class="fz-no">1</i>一個修改從存檔到上線要多久</b></td><td data-th="在報名頁這件事裡的意思">把電話欄的星號拿掉，從存好檔到訪客看到，中間隔了多久。</td><td data-th="變好是往哪個方向">越短越好</td></tr>
+          <tr><td><b><i class="fz-no">1</i>一個修改從提交到上線要多久</b></td><td data-th="在報名頁這件事裡的意思">把電話欄的星號拿掉，從提交到訪客看到，中間隔了多久。</td><td data-th="變好是往哪個方向">越短越好</td></tr>
           <tr><td><b><i class="fz-no">2</i>多久上線一次</b></td><td data-th="在報名頁這件事裡的意思">一週上線一次，還是一個月才上線一次。</td><td data-th="變好是往哪個方向">越常越好，每次改得小一點</td></tr>
-          <tr><td><b><i class="fz-no">3</i>出事後多久恢復</b></td><td data-th="在報名頁這件事裡的意思">從警報響起，到訪客又能報名，花了多久。</td><td data-th="變好是往哪個方向">越短越好</td></tr>
+          <tr><td><b><i class="fz-no">3</i>出事後多久恢復</b></td><td data-th="在報名頁這件事裡的意思">從出事開始，到訪客又能報名，花了多久。</td><td data-th="變好是往哪個方向">越短越好</td></tr>
           <tr><td><b><i class="fz-no">4</i>上線之後出事的比例</b></td><td data-th="在報名頁這件事裡的意思">上線十次，有幾次需要退回上一版或緊急修正。</td><td data-th="變好是往哪個方向">越低越好</td></tr>
         </tbody>
       </table>

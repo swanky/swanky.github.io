@@ -39,7 +39,7 @@ const start = () => {
         q('left').textContent = left; q('name').textContent = people[who][0]; q('mail').textContent = people[who][1];
         const full = !left && !again; btn.setAttribute('aria-disabled', full); btn.textContent = full ? '已額滿' : '送出報名';
         next.hidden = !again && !full; next.textContent = full ? '從頭再來一次' : '換下一個人報名';
-        if (full) say('30 個名額都有人了，你是第 31 個人。', false);
+        if (full) say('前面 30 個人都報名成功。現在輪到第 31 個人，沒有名額了。', false);
       };
       press(btn, () => {
         const r = calc.send(left, again); ga('form'); if (r.say === 'full') return;

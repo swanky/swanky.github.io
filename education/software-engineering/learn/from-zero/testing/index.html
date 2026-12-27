@@ -91,7 +91,7 @@ chapter_js: from-zero.js
         <p>{% include se-learn/k.html n="seat-on" %}收下</p>
         <p>{% include se-learn/k.html n="seat-on" %}收下</p>
         <p>{% include se-learn/k.html n="seat-on" %}收下</p>
-        <p class="is-ok">{% include se-learn/k.html n="ok" %}擋下，顯示「已額滿」</p>
+        <p class="is-ok">{% include se-learn/k.html n="ok" %}擋對了，顯示「已額滿」</p>
         <p class="fz-ts-line__h">寫成「小於等於 30 才收」<small>錯的版本</small></p>
         <p>{% include se-learn/k.html n="seat-on" %}收下</p>
         <p>{% include se-learn/k.html n="seat-on" %}收下</p>
@@ -118,7 +118,7 @@ chapter_js: from-zero.js
       <h2>「我點過一遍沒問題」，為什麼還不夠</h2>
     </div>
     <div class="ae-prose">
-      <p>史旺姬寫好第一版，打開頁面，填上自己的名字和信箱，按下送出，看到「報名成功」。她很開心：「可以了！」老師問：「那第 31 個人呢？漏填姓名的人呢？」</p>
+      <p>第一版做好了。史旺姬打開頁面，填上自己的名字和信箱，按下送出，看到「報名成功」。她很開心：「可以了！」老師問：「那第 31 個人呢？漏填姓名的人呢？」</p>
       <p>自己點一遍有兩個問題。第一，人只會試自己想到的情況。史旺姬試的是最順的那一條路：欄位都填好、名額還很多。出錯的地方往往在她沒想到的那幾條路上。</p>
       <p>第二，每改一次就要重點一遍。今天點過沒問題，明天乙改了名額規則，昨天點過的那些都可能受影響。第二幕寫好的驗收條件，就是現成的清單。下面先拿其中七種情況來看：</p>
     </div>
@@ -358,9 +358,9 @@ for 誰, 已報名, 應該 in 題目:
       <p class="fz-dg__note">要改選單，只改那一個檔案，再建置一次，七百多頁一起換新。</p>
     </figure>
     <div class="ae-prose ae-mt">
-      <p>報名頁也一樣：甲的畫面要接上乙的規則和丙的寄信，接好了才是一個能跑的報名頁，才有東西可以測。</p>
+      <p>報名頁也一樣：甲的畫面要接上乙的規則和丙的寄信，接好了才是一個打得開的報名頁。合併是把三個人的程式碼放在一起，建置才把它們接起來。乙的規則可以自己先測；「按下送出，會不會收到信」要接好了才測得到。</p>
       <p>有了建置，再往前一步，就是<b>持續整合</b>（continuous integration）：每個人的修改頻繁併回共用的那一份，每次併入都自動建置、自動跑全部測試。誰的修改讓測試沒過，當天就知道，而且知道是哪一次修改。</p>
-      <p>是誰讓它自動的？倉庫裡的一個檔案。裡面寫兩件事：什麼時候開始、要跑哪些指令。GitHub 看到有人把修改送上來，就照這個檔案，開一台臨時的電腦把指令跑一遍。沒放這個檔案，就什麼都不會自己跑。這個網站自己就有一個：</p>
+      <p>是誰讓它自動的？倉庫裡的一個檔案。裡面寫兩件事：什麼時候開始、要跑哪些指令。GitHub 看到有人把修改送上來，就照這個檔案，開一台臨時的電腦把指令跑一遍。沒放這個檔案，測試就不會自己跑。這個網站自己就有一個：</p>
     </div>
     <figure class="fz-dg" data-dg aria-label="這個網站自己的自動測試設定檔，摘出兩段。什麼時候開始：有人把修改送上主線。要跑什麼：一行指令 npm test，把一千一百多條檢查跑一遍。">
       <figcaption class="fz-dg__cap">讓它自動跑的，就是倉庫裡的這個檔案<small>這個網站自己的 test.yml，摘出最重要的幾行</small></figcaption>
@@ -377,9 +377,10 @@ steps:
       <p class="fz-dg__note">真的檔案在<a href="https://github.com/swanky/swanky.github.io/blob/master/.github/workflows/test.yml" target="_blank" rel="noopener">這裡</a>，每一次跑的結果在<a href="https://github.com/swanky/swanky.github.io/actions/workflows/test.yml" target="_blank" rel="noopener">這裡</a>，打勾是過，打叉是沒過。</p>
     </figure>
     <div class="ae-prose ae-mt">
+      <p>前面那段 Python 也接得上去，要多做一件事。GitHub 看不懂「沒過」兩個字，它看的是程式結束時交回的數字：0 是沒問題，其他數字就打叉（<a href="https://docs.github.com/en/actions/how-tos/create-and-publish-actions/set-exit-codes" target="_blank" rel="noopener">官方說明</a>）。所以要在最後補上：有任何一條沒過，就用 <code>sys.exit(1)</code> 結束。再把 <code>npm test</code> 換成跑那個檔案的指令。整份設定檔怎麼寫，照<a href="https://docs.github.com/en/actions/tutorials/build-and-test-code/python" target="_blank" rel="noopener">官方的 Python 範例</a>改。</p>
       <p>報名頁裝上這個檔案之後，甲改好畫面、一合併，後面就會自己跑起來：</p>
     </div>
-    <figure class="fz-dg" data-dg aria-label="流程圖：甲把改好的報名表畫面合併回大家共用的那一份，接著自動建置，把甲、乙、丙的程式碼組裝成一個能跑的報名頁，再自動跑全部測試。「通知信寄得出去」這一條測試沒過，系統通知甲是他這次的修改造成的；甲當天對欄位名稱、修好，再合併一次，這次全部通過。文字版在圖的下面，可以展開。">
+    <figure class="fz-dg" data-dg aria-label="流程圖：甲把改好的報名表畫面合併回大家共用的那一份，接著自動建置，把甲、乙、丙的程式碼組裝成一個能跑的報名頁，再自動跑全部測試。「確認信寄得出去」這一條測試沒過，系統通知甲是他這次的修改造成的；甲當天對欄位名稱、修好，再合併一次，這次全部通過。文字版在圖的下面，可以展開。">
       <figcaption class="fz-dg__cap">一合併就自動組起來、測一遍；沒過，當天就回到甲手上<small>照 1 到 5 的編號看</small></figcaption>
       <div class="fz-ts-ci">
         <div class="fz-n fz-n--plain fz-ts-ci__p1">
@@ -405,7 +406,7 @@ steps:
         <p class="fz-ts-v fz-ts-v--bad fz-ts-ci__v1"><span>有一條沒過</span></p>
         <div class="fz-n fz-n--bad fz-ts-ci__p5">
           <i class="fz-no">4</i>
-          <p class="fz-n__h"><i class="bi bi-bell" aria-hidden="true"></i><b>通知<small>沒過的是「通知信寄得出去」</small></b></p>
+          <p class="fz-n__h"><i class="bi bi-bell" aria-hidden="true"></i><b>通知<small>沒過的是「確認信寄得出去」</small></b></p>
         </div>
         <p class="fz-ar fz-ar--l fz-ts-ci__a4"><span>告訴甲：是他這次的修改造成的</span></p>
         <div class="fz-n fz-n--plain fz-ts-ci__p6">
@@ -424,19 +425,19 @@ steps:
       <li><b>甲</b><span>把改好的報名表畫面，合併回大家共用的那一份。</span></li>
       <li><b>自動建置</b><span>把甲、乙、丙的程式碼組裝成一個能跑的報名頁。</span></li>
       <li><b>自動測試</b><span>全部測試跑一遍，連乙和丙寫的那些也一起跑。</span></li>
-      <li><b>通知</b><span>有一條沒過：「通知信寄得出去」。系統告訴甲，是他這次的修改造成的。</span></li>
+      <li><b>通知</b><span>有一條沒過：「確認信寄得出去」。系統告訴甲，是他這次的修改造成的。</span></li>
       <li><b>甲</b><span>當天就去對欄位名稱，修好之後再合併一次，這次全部通過。</span></li>
     </ol>
     </div></details>
     <div class="ae-prose ae-mt">
-      <p>寄信沒過，為什麼不是找丙？因為上一次合併還是全過的，這一次才沒過，中間只多了甲這一次修改。打開來看，他把這一行改掉了：</p>
+      <p>寄信沒過，為什麼不是找丙？因為上一次合併還是全過的，這一次才沒過，中間只多了甲送來的這一次修改。打開來看，他跟乙講好，把這一格的名稱從頭到尾換掉，忘了告訴丙：</p>
     </div>
-    <figure class="fz-dg" data-dg aria-label="因果圖：甲這次把欄位名稱從電子信箱改成信箱；丙的寄信程式還在找電子信箱，拿到的是空的，所以通知信寄不出去。">
+    <figure class="fz-dg" data-dg aria-label="因果圖：甲和乙講好，把欄位名稱從電子信箱改成信箱，忘了告訴丙；丙的寄信程式還在找電子信箱，拿到的是空的，所以確認信寄不出去。">
       <figcaption class="fz-dg__cap">改的是一個欄位名稱，壞的是丙的寄信</figcaption>
       <div class="fz-row fz-row--lab">
-        <div class="fz-n" data-c="history"><p class="fz-n__h"><i class="bi bi-window" aria-hidden="true"></i><b>甲這次改的<small>報名表的畫面</small></b></p><p class="fz-chg"><del>欄位名稱：電子信箱</del><ins>欄位名稱：信箱</ins></p></div>
+        <div class="fz-n" data-c="history"><p class="fz-n__h"><i class="bi bi-window" aria-hidden="true"></i><b>甲這次改的<small>畫面，和乙接收的那一格</small></b></p><p class="fz-chg"><del>欄位名稱：電子信箱</del><ins>欄位名稱：信箱</ins></p></div>
         <div class="fz-n" data-c="mcp" data-a="交給丙"><p class="fz-n__h"><i class="bi bi-envelope" aria-hidden="true"></i><b>丙的寄信程式<small>一個字都沒改</small></b></p><span>還在找「電子信箱」，拿到的是空的，不知道要寄給誰。</span></div>
-        <div class="fz-n fz-n--bad" data-a="所以"><p class="fz-n__h"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><b>「通知信寄得出去」沒過</b></p><span>甲把名稱改回來，或跟丙講好一起換。</span></div>
+        <div class="fz-n fz-n--bad" data-a="所以"><p class="fz-n__h"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><b>「確認信寄得出去」沒過</b></p><span>甲把名稱改回來，或跟丙講好一起換。</span></div>
       </div>
     </figure>
     <figure class="fz-dg" data-dg aria-label="對比圖：拖很久才合，一次要合的修改一大堆，出事的時候要從裡面找出是誰的哪一行，很花時間；每天小量地合，每次只差一點點，壞了也很好找。">
@@ -471,14 +472,14 @@ steps:
       <h2>小檢查多做，整條流程少做</h2>
     </div>
     <div class="ae-prose">
-      <p>測試有大有小。最小的只檢查一條規則，例如「已報名 30 人時不收」，跑得很快，可以寫很多條。最大的從打開頁面、填表、送出，一路走到收到通知信，最接近訪客真的在用的樣子。它跑得慢，壞的時候也比較難看出是哪一段出問題，所以少做幾條。</p>
+      <p>測試有大有小。最小的只檢查一條規則，例如「已報名 30 人時不收」，跑得很快，可以寫很多條。最大的從打開頁面、填表、送出，一路走到收到確認信，最接近訪客真的在用的樣子。它跑得慢，壞的時候也比較難看出是哪一段出問題，所以少做幾條。</p>
     </div>
-    <figure class="fz-dg" data-dg aria-label="兩層寬窄圖：下層寬，是小的規則檢查，一次只看一條規則，例如已報名 30 人時不收，跑得快，可以寫很多條，沒過的時候一眼就知道是哪條規則壞了，所以多做。上層窄，是從頭點到尾的流程，像訪客一樣打開頁面、填表、送出，一路走到收到通知信，最真實，但慢，壞了也要花時間找原因，所以少做，但一定要有。">
+    <figure class="fz-dg" data-dg aria-label="兩層寬窄圖：下層寬，是小的規則檢查，一次只看一條規則，例如已報名 30 人時不收，跑得快，可以寫很多條，沒過的時候一眼就知道是哪條規則壞了，所以多做。上層窄，是從頭點到尾的流程，像訪客一樣打開頁面、填表、送出，一路走到收到確認信，最真實，但慢，壞了也要花時間找原因，所以少做，但一定要有。">
       <figcaption class="fz-dg__cap">下面寬、上面窄：小檢查多做，整條流程少做<small>越寬，代表寫得越多條</small></figcaption>
       <div class="fz-ts-layers">
         <div class="fz-ts-layer fz-ts-layer--top" data-c="history">
           <p class="fz-n__h"><i class="bi bi-window" aria-hidden="true"></i><b>從頭點到尾的流程：少做<small>像訪客一樣把整個報名走完</small></b></p>
-          <div class="fz-ts-walk"><span>打開頁面</span><span>填表</span><span>送出</span><span>收到通知信</span></div>
+          <div class="fz-ts-walk"><span>打開頁面</span><span>填表</span><span>送出</span><span>收到確認信</span></div>
           <ul class="fz-chips"><li>最真實</li><li>但慢</li><li>壞了也要花時間找原因</li><li>少做，但一定要有</li></ul>
         </div>
         <div class="fz-ts-layer fz-ts-layer--base" data-c="prompt">
@@ -550,7 +551,7 @@ steps:
     </div>
     <div class="ae-widget ae-widget--flat ae-mt">
       <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：測試為什麼沒抓到？</div>
-      <details class="ae-reveal"><summary>測試全部通過，上線後才發現截止日寫成週六，主辦人說的明明是週日。</summary><div><b>測試只會照寫測試的人想的答案去比對。</b>如果寫測試的時候也以為是週六，測試就會跟程式一起錯，然後一起通過。截止日該是哪天，只有主辦人能回答，這要在第二幕就問清楚。</div></details>
+      <details class="ae-reveal"><summary>測試全部通過，上線後才發現截止日寫成週六，主辦人說的明明是週日。</summary><div><b>沒有一條測試在看截止日，當然全部通過。</b>就算有寫，寫的人如果也以為是週六，測試會跟程式一起錯，然後一起通過。截止日該是哪天，只有主辦人能回答，這要在第二幕就問清楚。</div></details>
       <details class="ae-reveal"><summary>測試全部通過，可以跟主辦人說「報名頁沒有 bug」嗎？</summary><div><b>不行。</b>只能說「我們寫下來的這些情況都照預期跑了」。沒寫到的情況、好不好用，測試都不知道。</div></details>
     </div>
     <p class="ae-key"><small>只記一句</small>測試全過，代表結果跟你寫的答案一樣；答案寫錯、沒想到的，要靠人去找。</p>
@@ -566,13 +567,13 @@ steps:
       <ul class="ae-quiz__opts">
         <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>新功能試過可以用，直接合併回共用的那一份</span></button></li>
         <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>把取消通知多試幾次，確定每次都會寄</span></button></li>
-        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>請主辦人確認通知信的字體大小</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>請主辦人看看信件的字體大小</span></button></li>
         <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>把整套自動測試重跑一次，連沒改到的部分一起檢查</span></button></li>
       </ul>
       <div class="ae-quiz__result" tabindex="-1" hidden>
         <strong data-ae-verdict></strong> 改了名額規則，可能連帶弄壞別的地方，這就是<strong>回歸</strong>。只有整套重跑，才抓得到「電話變成非填不可」這種沒人想到要試的問題。
         <ul class="ae-quiz__why">
-          <li><b>A</b>：只證明新功能能用，舊功能有沒有被弄壞還不知道。</li>
+          <li><b>A</b>：只證明新功能能用，舊功能有沒有被弄壞還不知道。合併以後，自動測試會抓到，可是那時候大家拿到的已經是壞的。</li>
           <li><b>B</b>：一直試同一條路，試得再多次，也看不到別條路壞了沒。</li>
           <li><b>C</b>：好不好看值得問，但跟「有沒有弄壞舊功能」是兩回事。</li>
         </ul>
