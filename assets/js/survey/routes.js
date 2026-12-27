@@ -10,7 +10,7 @@ export function judgeWork(picks) {
   return { level, big, small, left };
 }
 
-// 六道是非題：遇到第一個「不是」就停；stop＝停在第幾題，-1＝還沒停；maybe＝六題都「是」
+// 六道題：true＝往下走、false＝這裡就能停（按鈕上的字在 _data/advisory.yml 的 keep、halt）；stop＝停在第幾題，-1＝還沒停；maybe＝六題都往下走
 export function judgeChain(picks) {
   const stop = picks.findIndex((v) => v === false); const open = picks.findIndex((v) => v == null);
   return { stop: stop >= 0 && (open < 0 || stop < open) ? stop : -1, maybe: picks.every((v) => v === true), next: stop >= 0 && (open < 0 || stop < open) ? -1 : open };
@@ -29,5 +29,5 @@ export function briefWork(data, job, picks) {
 export function briefChain(data, job, picks) {
   const r = judgeChain(picks); if (r.stop < 0 && !r.maybe) return '';
   const q = data.quiz[r.stop];
-  return tail([...mine(job, '我想評估的情況'), ...(r.maybe ? ['六題都答「是」'] : [`停在第 ${r.stop + 1} 題：${q.q}不是`]), `頁面給的方向：${r.maybe ? data.verdicts.maybe.t : `${data.verdicts.stop.t}${q.use}`}`, '', '組織／團隊：', '目前階段（概念／評估／PoC／既有專案）：', '最想解決的問題：', '預計時程：']);
+  return tail([...mine(job, '我想評估的情況'), ...(r.maybe ? ['六題都過關'] : [`停在第 ${r.stop + 1} 題：${q.q}${q.halt || '不是'}`]), `頁面給的方向：${r.maybe ? data.verdicts.maybe.t : `${data.verdicts.stop.t}${q.use}`}`, '', '組織／團隊：', '目前階段（概念／評估／PoC／既有專案）：', '最想解決的問題：', '預計時程：']);
 }

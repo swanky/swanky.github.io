@@ -67,11 +67,11 @@ if (city) {
 }
 
 /* ---------- 清單 ---------- */
-const all = $('#all'); const box2 = $('#ca-q'); const chips = $$('.ca__t button'); const note = $('#ca-n'); const more = $('#ca-more'); const clear = $('#ca-x'); const STEP = 18; let kind = ''; let limit = STEP; let word = ''; let timer = 0; let count = 0;
+const all = $('#all'); const box2 = $('#ca-q'); const chips = $$('.ca__t button'); const note = $('#ca-n'); const more = $('#ca-more'); const clear = $('#ca-x'); const sum = $('#ca-s'); const every = $('#ca-all'); const STEP = 18; let kind = ''; let limit = STEP; let word = ''; let timer = 0; let count = 0;
 function list() {
   const words = word.toLowerCase().split(/\s+/).filter(Boolean); const hits = post.filter((p) => (!kind || p.topic === kind) && words.every((w) => p.text.includes(w))); count = hits.length;
   post.forEach((p) => { p.li.hidden = true; }); hits.slice(0, limit).forEach((p) => { p.li.hidden = false; });
-  more.hidden = count <= limit; more.textContent = `再看 ${Math.min(STEP, count - limit)} 篇`; clear.hidden = !words.length;
+  more.hidden = every.hidden = count <= limit; sum.textContent = count > limit ? `已顯示 ${limit} 篇，共 ${count} 篇` : count > STEP ? `${count} 篇都列出來了` : ''; more.textContent = `再看 ${Math.min(STEP, count - limit)} 篇`; clear.hidden = !words.length;
   note.textContent = count === post.length ? '' : count ? `找到 ${count} 篇` : `${kind ? '這個主題裡' : ''}沒有找到。換一個短一點的詞試試。`;
   chips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === kind)));
 }
@@ -86,6 +86,7 @@ chips.forEach((b) => b.addEventListener('click', () => { kind = b.dataset.f; lim
 box2.addEventListener('input', () => { word = box2.value; limit = STEP; list(); clearTimeout(timer); timer = setTimeout(() => { keep(); if (word.trim().length > 1) say('column_search', { topic: kind || 'all', results: count }); }, 1200); });
 clear.addEventListener('click', () => { kind = word = box2.value = ''; limit = STEP; list(); keep(); box2.focus(); });
 more.addEventListener('click', () => { const from = limit; limit += STEP; list(); keep(); const next = post.filter((p) => !p.li.hidden)[from]; if (next) $('a', next.li).focus({ preventScroll: true }); });
+every.addEventListener('click', () => { limit = post.length; look('row'); list(); keep(); $('.ca__n').scrollIntoView({ behavior: 'instant' }); say('advisory_decide', { place: 'column_look', choice: 'all' }); });
 $('#ca-l').addEventListener('click', () => keep());
 // 「看這一區全部」：同一頁裡切換；另開分頁時，網址自己帶著主題
 $$('[data-all]').forEach((a) => a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); kind = a.dataset.all; word = box2.value = ''; limit = STEP; list(); history.pushState(state(), '', a.href); all.scrollIntoView({ behavior: glide }); if (!e.detail) $('h2', all).focus({ preventScroll: true }); }));

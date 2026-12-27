@@ -1,6 +1,6 @@
 // climb.js — Agentic Engineering 系列頁：一座山、三段路、一篇一站。
 // 挑你的工作 → 亮出先讀的四站；往下捲 → 鏡頭跟著目前這一篇往上走。站的順序＝頁面清單的順序，不另存一份。
-import { Terrain } from './terrain.js?v=20261226-2';
+import { Terrain } from './terrain.js?v=20261227-1';
 
 const root = document.getElementById('climb'); const box = document.getElementById('cm-map'); const rows = [...root.querySelectorAll('[data-stop]')]; const parts = [...root.querySelectorAll('[data-part]')]; const asks = [...root.querySelectorAll('[data-role]')];
 const wide = matchMedia('(min-width: 1000px)'); const still = matchMedia('(prefers-reduced-motion: reduce)').matches; const n = rows.length; const { sin, PI } = Math;
@@ -40,10 +40,10 @@ map.marks.push((t) => {
   const q = want < 0 ? apart(wide.matches ? 38 : 30) : []; lamps.forEach((e, i) => { const s = q[mine.indexOf(i)] || at[i]; put(e, s); e.style.opacity = at[i].w < 0.8 ? 0 : 1; if (s !== at[i]) { const dx = at[i].x - s.x; const dy = at[i].y - s.y; e.style.setProperty('--d', `${Math.hypot(dx, dy).toFixed(1)}px`); e.style.setProperty('--r', `${Math.atan2(dy, dx).toFixed(3)}rad`); } }); flags.forEach((e, i) => { const s = at[heads[i]]; put(e, { x: s.x + 20, y: s.y }); e.style.opacity = now < -0.35 && !mine.some((k) => Math.abs(at[k].y - s.y) < 30 && at[k].x > s.x - 20 && at[k].x < s.x + 130) ? 1 : 0; }); if (near >= 0) put(tag, at[near]); tag.style.opacity = near >= 0 && now > -0.4 ? 1 : 0;
   if (over >= 0) put(tip, { x: Math.max(160, Math.min(t.w - 170, at[over].x)), y: at[over].y }); tip.style.opacity = over >= 0 ? 1 : 0;
 });
-let near = -1;
+let near = -1; const bar = document.createElement('p'); bar.className = 'cm__bar'; bar.append(document.createElement('b'), document.createElement('span'), document.createElement('i')); box.append(bar); // 手機：進了清單，山縮成這一條
 function paint() {
-  const reach = want < 0 ? n : near; lamps.forEach((e, i) => { const k = mine.indexOf(i); e.className = `cm__p${want < 0 && mine.length && k < 0 ? ' is-dim' : ''}${want >= 0 && i > reach ? ' is-next' : ''}${want < 0 && k >= 0 ? ' is-mine' : ''}${want >= 0 && i === near ? ' is-near' : ''}`; e.textContent = want < 0 && k >= 0 ? k + 1 : ''; });
-  rows.forEach((r, i) => r.classList.toggle('is-near', i === near)); tag.textContent = near < 0 ? '' : `第 ${near + 1} 站`; map.walk(want < 0 ? 1 : (near + 0.35) / (n - 0.3)); map.run(true);
+  const reach = want < 0 ? n : near; lamps.forEach((e, i) => { const k = mine.indexOf(i); e.className = `cm__p${want < 0 && mine.length && k < 0 ? ' is-dim' : ''}${want >= 0 && i > reach ? ' is-next' : ''}${want < 0 && k >= 0 ? ' is-mine' : ''}${want >= 0 && i === near ? ' is-near' : ''}`; e.textContent = want < 0 && k >= 0 ? i + 1 : ''; });
+  rows.forEach((r, i) => r.classList.toggle('is-near', i === near)); tag.textContent = near < 0 ? '' : `第 ${near + 1} 站`; if (near >= 0) { const s = heads.filter((h) => h <= near).length; bar.firstChild.textContent = `第 ${s} 段・${parts[s - 1].dataset.part}`; bar.children[1].textContent = `第 ${near + 1} 站／共 ${n} 站`; bar.style.setProperty('--p', ((near + 1) / n).toFixed(3)); } map.walk(want < 0 ? 1 : (near + 0.35) / (n - 0.3)); map.run(true);
 }
 function pick(i, by) {
   asks.forEach((b, k) => { b.setAttribute('aria-expanded', String(k === i)); document.getElementById(b.getAttribute('aria-controls')).classList.toggle('is-on', k === i); });
@@ -58,8 +58,15 @@ if (matchMedia('(hover: hover)').matches) {
 }
 
 // 捲到哪一篇，就走到哪一站
+let grid = false;
 function follow() {
+  if (grid) { root.classList.remove('is-in'); if (want !== -1 || near !== -1) { want = near = -1; paint(); } return; }
   const line = innerHeight * (wide.matches ? 0.5 : 0.62); let i = -1; rows.forEach((r, k) => { if (r.getBoundingClientRect().top < line) i = k; }); const end = root.getBoundingClientRect().bottom < innerHeight * 0.9; const go = end ? n : i; root.classList.toggle('is-in', i >= 0);
   if (go !== want || i !== near) { want = go; near = i; paint(); }
 }
+// 沿著山路讀，或排成大圖卡片；記住上次選的
+const looks = [...document.querySelectorAll('#cm-v button')]; const SIZE = rows[0].querySelector('img').sizes; document.getElementById('cm-v').hidden = false;
+function look(v) { grid = v === 'card'; root.classList.toggle('is-grid', grid); looks.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v))); rows.forEach((r) => { r.querySelector('img').sizes = grid ? '(max-width: 699px) 92vw, 420px' : SIZE; }); follow(); }
+looks.forEach((b) => b.addEventListener('click', () => { const y = b.getBoundingClientRect().top; look(b.dataset.v); scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' }); try { localStorage.setItem('series_look', b.dataset.v); } catch (e) { /* 不能存就只管這一次 */ } if (window.gtag) window.gtag('event', 'advisory_decide', { place: 'series_look', choice: b.dataset.v, from_page: location.pathname }); }));
+try { if (localStorage.getItem('series_look') === 'card') look('card'); } catch (e) { /* 讀不到就沿著山路 */ }
 addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow); pick(0); follow(); paint();

@@ -116,7 +116,7 @@ export class Terrain {
 
   fit() {
     const w = this.box.clientWidth; const h = this.box.clientHeight; if (!w || !h) return; const dpr = Math.min(window.devicePixelRatio || 1, w > 900 ? 1.6 : 2);
-    if (this.w === w && this.h === h && this.dpr === dpr) return; this.w = w; this.h = h; this.dpr = dpr; this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr); this.run(true);
+    if (this.w === w && this.h === h && this.dpr === dpr) return; this.w = w; this.h = h; this.dpr = dpr; this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr); if (this.m) this.draw((this.last || 0) / 1000); this.run(true); // 改了大小畫布會清空，當場補畫一次才不會閃
   }
 
   // 路線：一串 [x, y]，補成平滑的細點；go(0～1) 是走到哪裡

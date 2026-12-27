@@ -11,8 +11,8 @@ last_modified_at: 2026-12-27
 og_image: /assets/img/survey/og-column.jpg
 og_image_alt: 夜裡的一排高樓，每一扇亮著的窗都是一篇技術專欄文章的封面
 extra_head: |
-  <link href="/assets/css/survey.css?v=20261227-1" rel="stylesheet">
-  <link href="/assets/css/column.css?v=20261227-1" rel="stylesheet">
+  <link href="/assets/css/survey.css?v=20261227-2" rel="stylesheet">
+  <link href="/assets/css/column.css?v=20261227-2" rel="stylesheet">
 breadcrumbs:
   - name: 主頁
     url: /
@@ -45,6 +45,7 @@ breadcrumbs:
     </div>{% endfor %}
   </div>
   <a class="cl__new" href="{{ newest.url | relative_url }}">{% assign mini = newest.cover_image | replace: '.jpg', '-card.jpg' %}<img src="{% if cards contains mini %}{{ mini | relative_url }}{% else %}{{ newest.cover_image | relative_url }}{% endif %}" alt="" width="640" height="360" decoding="async"><span><b>剛寫好的一篇</b>{{ newest.title }}</span></a>
+  <p class="cl__h">點一個主題，先看我選的三篇</p>
   <ul class="cl__t" aria-label="挑一個主題">{% for t in towers %}<li><button type="button" data-topic="{{ t.id }}" aria-pressed="false"><b>{{ t.posts | size }}<small> 篇</small></b><span>{{ t.label | default: t.name }}</span></button></li>{% endfor %}</ul>
   <a class="cl__tip" id="cl-tip" tabindex="-1" aria-hidden="true" hidden><img alt="" width="256" height="144"><span></span></a>
 </section>
@@ -52,33 +53,35 @@ breadcrumbs:
 <section class="ss ss--map cs" id="series">
   <div class="s-in">
     <h2 class="s-h">四個系列，<wbr><em>照順序讀</em></h2><p class="s-p">想把一件事從頭弄懂，從系列開始；每個系列都排好了先後。</p>
-    <ol class="cs__l">{% for s in site.data.column.series %}<li><a href="{{ s.url | relative_url }}"><i><img src="{{ s.image | relative_url }}" alt="" width="640" height="360" loading="lazy" decoding="async"></i><span><h3>{{ s.name }}</h3>{{ s.line }}</span></a></li>{% endfor %}</ol>
+    <ol class="cs__l">{% for s in site.data.column.series %}<li><a href="{{ s.url | relative_url }}"><i><img src="{{ s.image | relative_url }}" alt="" width="640" height="360" loading="lazy" decoding="async"></i><span><h3>{{ s.name }}</h3>{{ s.line }}<b class="cs__g">{{ s.go | default: "閱讀系列" }}</b></span></a></li>{% endfor %}</ol>
   </div>
 </section>
 
 <section class="ss ss--cream ca" id="all">
   <div class="s-in">
-    <h2 class="s-h" tabindex="-1">全部 {{ posts | size }} 篇，<wbr><em>新的在前面</em></h2>
+    <h2 class="s-h" tabindex="-1">技術專欄共 {{ posts | size }}&nbsp;篇，<wbr><em>新的在前面</em></h2>
+    <p class="s-p">系列裡有幾篇收在 AI 學習分享，不在這張清單上，可以從<a href="#series">上面的四個系列</a>找。</p>
     <div class="ca__f">
       <p class="ca__q"><label for="ca-q">記得標題或關鍵字嗎？</label><input id="ca-q" type="search" placeholder="例如：驗收、NFT、Claude Code" autocomplete="off" enterkeyhint="search"></p>
-      <div class="ca__t" role="group" aria-label="只看一個主題"><button type="button" data-f="" aria-pressed="true">全部</button>{% for t in towers reversed %}<button type="button" data-f="{{ t.id }}" aria-pressed="false">{{ t.name }}</button>{% endfor %}</div>
+      <div class="ca__t" role="group" aria-label="只看一個主題"><button type="button" data-f="" aria-pressed="true">全部</button>{% for t in towers %}<button type="button" data-f="{{ t.id }}" aria-pressed="false">{{ t.name }}</button>{% endfor %}</div>
       <div class="ca__n"><p><span id="ca-n" role="status"></span><button type="button" id="ca-x" hidden>清除搜尋與篩選</button></p><div class="ca__v" role="group" aria-label="文章要怎麼排"><button type="button" data-v="card" aria-pressed="true"><i class="bi bi-grid-3x2-gap-fill" aria-hidden="true"></i>大圖卡片</button><button type="button" data-v="row" aria-pressed="false"><i class="bi bi-list-ul" aria-hidden="true"></i>列表</button></div></div>
     </div>
     <ol class="ca__l is-card" id="ca-l">
 {% for p in posts %}{% assign hit = site.data.column.topics | where_exp: "t", "t.posts contains p.slug" | first %}{% assign cover = p.cover_image | default: '/assets/img/survey/og-column.jpg' %}{% assign mini = cover | replace: '.jpg', '-mini.webp' | replace: '.jpeg', '-mini.webp' | replace: '.svg', '-mini.webp' %}{% unless minis contains mini %}{% assign mini = cover | replace: '.jpg', '-card.jpg' %}{% unless cards contains mini %}{% assign mini = cover %}{% endunless %}{% endunless %}{% assign big = cover | replace: '.jpg', '-card.jpg' | replace: '.jpeg', '-card.jpg' %}{% unless cards contains big %}{% assign big = cover %}{% endunless %}      <li data-t="{{ hit.id }}"><span class="ca__i"><img src="{{ mini | relative_url }}" srcset="{{ mini | relative_url }} 256w, {{ big | relative_url }} 640w" sizes="(max-width: 639px) 92vw, (max-width: 1099px) 46vw, 410px" alt="" width="640" height="360"{% if p.cover_position %} style="object-position: {{ p.cover_position }}"{% endif %} loading="lazy" decoding="async"></span><h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3><p>{{ p.description }}</p><p class="ca__m"><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%Y-%m-%d" }}</time><span>{{ hit.name }}</span></p></li>
 {% endfor %}    </ol>
-    <p class="sa ca__o"><button class="sb" type="button" id="ca-more" hidden>再看 18 篇</button></p>
+    <p class="ca__s" id="ca-s"></p>
+    <p class="sa ca__o"><button class="sb" type="button" id="ca-more" hidden>再看 18 篇</button><button class="sk cl__b" type="button" id="ca-all" hidden>用列表一次看完</button></p>
   </div>
 </section>
 
 <section class="ss ss--night ss--map ce">
   <div class="s-in">
-    <h2 class="s-h">讀到用得上的，<wbr><em>先拿去試</em>；<wbr>卡住了再來信</h2>
-    <p class="s-p">第一次來信免費，寫下你的情況和想解決的問題就好，不要附程式碼或機密。</p>
-    <p class="sa"><a class="sb" href="{{ '/contact/' | relative_url }}?service=technical&from=technical_articles" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'technical_articles',service:'technical',cta_position:'final',from_page:window.location.pathname});}">來信談談</a><a class="sb sb--o" href="{{ '/technical/' | relative_url }}">看顧問怎麼合作</a></p>
+    <h2 class="s-h">想把文章裡的方法，<wbr><em>用在你的團隊</em></h2>
+    <p class="s-p">剛要開始，或已經試過一輪，都可以來信。寫下想改善哪一段工作、現在怎麼做，我會先建議從哪裡開始。第一次來信免費，不要附程式碼或機密。</p>
+    <p class="sa"><a class="sb" href="{{ '/contact/' | relative_url }}?service=technical&from=technical_articles" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'technical_articles',service:'technical',cta_position:'final',from_page:window.location.pathname});}">免費來信洽詢</a><a class="sb sb--o" href="{{ '/technical/' | relative_url }}">看顧問怎麼合作</a></p>
     {% include contact-fallback.html service="technical" position="technical_articles" %}
   </div>
 </section>
 
 </main>
-<script type="module" src="{{ '/assets/js/survey/column.js' | relative_url }}?v=20261227-1" onerror="document.getElementById('city').classList.add('is-plain')"></script>
+<script type="module" src="{{ '/assets/js/survey/column.js' | relative_url }}?v=20261227-2" onerror="document.getElementById('city').classList.add('is-plain')"></script>

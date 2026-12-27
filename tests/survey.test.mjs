@@ -24,7 +24,7 @@ const ai = {
   verdicts: Object.fromEntries(all(aiText.slice(aiText.indexOf('\n  verdicts:')), /\n {4}(\w+):\n {6}t: (.+)\n {6}s: (.+)/g).map(([, k, t, s]) => [k, { t, s }])),
 };
 const web3 = {
-  quiz: all(quizOf(web3Text), /\n {6}q: (.+)\n {6}use: (.+)\n {6}why: (.+)/g).map(([, q, use, why]) => ({ q, use, why })),
+  quiz: all(quizOf(web3Text), /\n {6}q: (.+)\n(?: {6}keep: (.+)\n {6}halt: (.+)\n {6}when: (.+)\n)? {6}use: (.+)\n {6}why: (.+)/g).map(([, q, keep, halt, when, use, why]) => ({ q, keep, halt, when, use, why })),
   jobs: all(web3Text, /- \{ t: (.+?), stop: (-?\d), as: (.+?) \}/g).map(([, t, s, as]) => ({ t, as, stop: +s })),
   verdicts: { maybe: { t: web3Text.match(/maybe:\n {6}t: (.+)/)[1] }, stop: { t: web3Text.match(/stop:\n {6}t: (.+)/)[1] } },
 };
@@ -50,7 +50,7 @@ test('四題的 81 種答案：結論不會和訪客剛選的答案打架', () =
   }
 });
 
-test('六道是非題：碰到第一個「不是」才停，前面有沒答的就不下結論', () => {
+test('六道題：碰到第一個可以停的地方才停，前面有沒答的就不下結論', () => {
   assert.equal(web3.quiz.length, 6);
   assert.deepEqual(web3.jobs.map((j) => j.stop).sort((a, b) => a - b), [-1, 0, 1, 2, 3, 4]);
   for (const j of web3.jobs) {
@@ -63,6 +63,9 @@ test('六道是非題：碰到第一個「不是」才停，前面有沒答的�
   for (const q of web3.quiz) assert.match(q.use, /[\u4e00-\u9fff]$/, `「先考慮${q.use}」要接得順，結尾用中文`);
   for (const q of web3.quiz) assert.match(q.use, /^[\u4e00-\u9fff]/, `「先考慮${q.use}」要接得順，開頭用中文`);
   for (const j of web3.jobs) assert.ok(j.as && !/[。，]$/.test(j.as), `${j.t} 要寫明這樣答的前提`);
+  // 反問句（喬不攏嗎）配「是／不是」容易選反：題目正著問，選項不是「是／不是」的那一題，三個字要一起寫齊
+  for (const q of web3.quiz) { assert.doesNotMatch(q.q, /不攏|談不|不能.*嗎/, q.q); assert.ok([q.keep, q.halt, q.when].every(Boolean) || ![q.keep, q.halt, q.when].some(Boolean), q.q); }
+  assert.match(briefChain(web3, '', [true, true, true, true, false, null]), /停在第 5 題：.+保管嗎？可以\n頁面給的方向：先考慮找一方代管的資料庫/);
   assert.equal(web3.verdicts.stop.t, '先考慮', '出處的流程圖寫的是 CONSIDER，不能寫成「就夠了」');
 });
 
@@ -71,7 +74,7 @@ test('帶到洽詢頁的文字：沒有 undefined，不是例子就留空讓訪�
   assert.match(briefWork(ai, '', [1, 1, 1, 1]), /^我想先試的工作：\n/);
   assert.equal(briefWork(ai, '', [1, 1, 1, null]), '');
   assert.match(briefChain(web3, '', [false, null, null, null, null, null]), /^我想評估的情況：\n停在第 1 題：.+不是\n頁面給的方向：先考慮.+/);
-  assert.match(briefChain(web3, '跨公司的產品履歷', Array(6).fill(true)), /六題都答「是」\n頁面給的方向：可能值得往下評估/);
+  assert.match(briefChain(web3, '跨公司的產品履歷', Array(6).fill(true)), /六題都過關\n頁面給的方向：可能值得往下評估/);
 });
 
 test('首頁六題對到六座山頭，帶過去的錨點都在', () => {

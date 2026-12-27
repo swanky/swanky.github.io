@@ -14,7 +14,7 @@ og_image: /assets/img/survey/og-ai.jpg
 og_image_alt: 史旺姬拿著地圖指向前方，提燈的小機器人和拿登山杖的老師站在同一塊岩石上，遠處是藍色等高線畫出來的山谷
 nav_active: technical
 extra_head: |
-  <link href="/assets/css/survey.css?v=20261227-1" rel="stylesheet">
+  <link href="/assets/css/survey.css?v=20261227-2" rel="stylesheet">
 # FAQ：畫面上的問答與 FAQPage 結構化資料共用這一份（2026-11-13）。不寫價格、不寫客戶案例；
 # 「目前沒有公開的 AI 導入客戶案例」這句要保留，不拿 Web3 場次補 AI 成效。
 faq:
@@ -55,10 +55,10 @@ breadcrumbs:
 <section class="wk" id="walk" data-walk="ai" aria-labelledby="sv-h1">
   <div class="wk__a"><div class="s-in">
     <div class="wk__t">
-      <h1 id="sv-h1"><small>AI Agent 導入顧問</small>讓 AI Agent 進入<wbr><em>可交付的工程流程</em></h1>
+      <h1 id="sv-h1"><small>AI Agent 導入顧問・給技術團隊</small>讓 AI Agent 進入<wbr><em>可交付的工程流程</em></h1>
       <p class="wk__l">不是多裝一個工具，也不是追求一次產出更多程式碼。先找出適合團隊的 Agent 工作流程，再用小範圍實際試行檢查品質、風險與協作方式。</p>
       <p class="sa"><a class="sb" href="#workshop" onclick="if(window.gtag){gtag('event','service_page_click',{service:'agentic_engineering_training',cta_position:'hero',from_page:window.location.pathname});}">從 2–3 小時工作坊開始</a><a class="sb sb--o" href="{{ contact }}?service=ai_agent_consulting&from=hero" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'ai_agent_consulting_page',service:'ai_agent_consulting',cta_position:'hero',from_page:window.location.pathname});}">免費來信洽詢</a></p>
-      <p class="sa"><a class="sk" href="#route">先用四題量一件手上的工作</a></p>
+      <p class="sa"><a class="sk" href="#starting-points">查看三種合作方式</a><a class="sk" href="#route">用四題找出適合先交給 AI 的工作</a></p>
     </div>
     <img class="wk__f" src="{{ '/assets/img/survey/ridge-ai.webp' | relative_url }}" width="1200" height="878" alt="史旺姬拿著地圖指向前方，提燈的小機器人和拿登山杖的老師站在同一塊岩石上" fetchpriority="high">
   </div></div>
@@ -69,8 +69,8 @@ breadcrumbs:
   <div class="wk__b"><div class="s-in">
     <form class="wq" id="route" aria-labelledby="wq-h">
       <h2 id="wq-h">哪一件工作，<wbr>適合<em>先交給 AI</em>？</h2>
-      <p class="wq__l">拿一件手上的工作，走過四個路口。平地可以直接走，小坡要先準備，大坡就先停下來處理。</p>
-      <div class="wq__j" role="group" aria-label="先填好的例子"><span>先看例子，每一題都可以改：</span>{% for j in ad.jobs %}<button type="button" disabled data-job="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ j.t }}</button>{% endfor %}<button type="button" disabled data-job="-1" aria-pressed="false">換成我自己的</button></div>
+      <p class="wq__l">挑一件工作，看四件事：做完怎麼確認、做錯能不能復原、會碰到哪些資料、多久做一次。平路可以直接走，小坡要先準備，大坡就先停下來處理。</p>
+      <div class="wq__j" role="group" aria-label="先填好的例子"><button class="is-own" type="button" disabled data-job="-1" aria-pressed="false">評估我自己的工作</button><span>還沒想到要評估哪一件，先看例子，每一題都可以改：</span>{% for j in ad.jobs %}<button type="button" disabled data-job="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ j.t }}</button>{% endfor %}</div>
       {% for q in ad.quiz %}{% assign i = forloop.index0 %}<fieldset disabled>
         <legend><b>{{ forloop.index }}</b>{{ q.q }}</legend>{% if q.tip %}<p class="wq__t">{{ q.tip }}</p>{% endif %}
         {% for o in q.o %}<label><input type="radio" name="w-{{ q.id }}" value="{{ forloop.index0 }}"{% if ad.jobs[0].a[i] == forloop.index0 %} checked{% endif %}><svg viewBox="0 0 44 20" aria-hidden="true"><path d="{% if q.id == 'often' and forloop.last %}{{ slope[1] }}{% else %}{{ slope[forloop.index0] }}{% endif %}"/></svg><span><b>{{ o.t }}</b><small>{{ o.s }}</small></span></label>
@@ -96,7 +96,7 @@ breadcrumbs:
       <p class="s-p">我目前沒有公開的 AI 導入客戶案例，建議先從免費來信，或一場 2–3 小時工作坊開始，確認方法對得上再決定要不要往下走。</p>
       <div class="sfit" id="fit">
         <h3>誰適合找我</h3>
-        <p>先把範圍講清楚，再決定要不要往下談。適合，如果你的團隊：</p>
+        <p>先把範圍講清楚，再決定要不要往下談。你的團隊遇到下面任何一種，就適合：</p>
         <ul>
           <li>已經在用、或打算用 Claude Code、Codex 或其他 coding agent，但還不知道該先從哪一條工作流程開始。</li>
           <li>產出變快了，審查、測試與風險卻跟不上，想先小範圍試行，而不是一次全面推廣。</li>
@@ -133,6 +133,7 @@ breadcrumbs:
       {% for w in ad.ways %}<li><img src="{{ '/assets/img/survey/way-' | append: w.id | append: '.webp' | relative_url }}" width="900" height="600" alt="" loading="lazy" decoding="async"><h3>{{ w.name }}</h3><p>{{ w.text }}</p><p class="sy__t">{{ w.tag }}</p></li>
       {% endfor %}
     </ol>
+    <p class="sa sy__m"><a class="sb" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'ai_agent_consulting_page',service:'ai_agent_consulting',cta_position:'ways',from_page:window.location.pathname});}" href="{{ contact }}?service=ai_agent_consulting&from=ways">免費來信談 AI 導入</a><a class="sk" href="#quote">報價怎麼算</a></p>
   </div>
 </section>
 
@@ -166,6 +167,7 @@ breadcrumbs:
         <li>回覆建議的下一步：先辦工作坊，或直接談導入。</li>
       </ul>
       <p>深入的需求分析、具體方案與合作規劃屬付費服務。</p>
+      <p><a class="sk" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'ai_agent_consulting_page',service:'ai_agent_consulting',cta_position:'quote',from_page:window.location.pathname});}" href="{{ contact }}?service=ai_agent_consulting&from=quote">免費來信談 AI 導入</a></p>
     </div>
   </div>
 </section>
@@ -180,7 +182,7 @@ breadcrumbs:
     <h2 class="s-h">企業內訓，或帶團隊導入：<wbr>同一套方法，深度不同</h2>
     <p class="s-p">只想先讓團隊學會方法，可以從下面三種內訓深度選；要針對組織做評估、試行與規範，才是上面的顧問合作。完整九堂目前仍是試辦方案：教材與方法已經準備好，也在 2026 年 10 月完成一場企業內部 AI 入門分享，正式企業授課成果會在完成後再補。</p>
     <ol class="sd">
-      {% for f in ae_formats %}<li><h3>{{ f.name }}</h3><p class="sd__d">{{ f.duration }}</p><p><b>適合</b>{{ f.audience }}</p><p><b>帶走</b>{{ f.outcome }}</p></li>
+      {% for f in ae_formats %}<li><h3>{{ f.name }}{% if f.plain_name %}<small>{{ f.plain_name }}</small>{% endif %}</h3><p class="sd__d">{{ f.duration }}</p><p><b>適合</b>{{ f.audience }}</p><p><b>帶走</b>{{ f.outcome }}</p></li>
       {% endfor %}
     </ol>
     <p class="sa sd__m"><a class="sk" href="{{ '/education/agentic-engineering/' | relative_url }}">看完整培訓課綱與三種深度比較</a><a class="sk" href="{{ '/enterprise/' | relative_url }}">要轉寄給主管，用企業入口</a></p>
@@ -213,7 +215,6 @@ breadcrumbs:
         <h3>公開作品實例</h3>
         <p>個人公開的 AI 實作，可以直接操作或閱讀；它們不是企業客戶案例。</p>
         <p class="sa"><a class="sk" href="{% post_url 2026-07-11-hermes-agent-openrouter-video-generation %}">Hermes × OpenRouter：Agent 串接外部服務與產物驗證</a><a class="sk" href="{{ '/human-design/relationship/' | relative_url }}">人類圖合盤工具：複雜規則引擎與回歸測試</a></p>
-        <p class="sev__p"><img src="{{ '/assets/img/hermes-openrouter-video/pipeline.svg' | relative_url }}" width="1200" height="640" alt="Hermes Agent 串接 OpenRouter 非同步影片生成與驗證流程" loading="lazy" decoding="async"></p>
       </div>
       <div>
         <h3>深厚工程底子，才看得懂 AI Coding 的後半段</h3>
@@ -221,6 +222,7 @@ breadcrumbs:
         <p><strong>工具中立：</strong>Claude Code、Codex 或其他 coding agent 都只是工具。方案以流程、風險與可驗證成果為核心，不綁定單一品牌。</p>
       </div>
     </div>
+    <figure class="sev__p"><a href="{{ '/assets/img/hermes-openrouter-video/pipeline.svg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/hermes-openrouter-video/pipeline.svg' | relative_url }}" width="1200" height="640" alt="Hermes Agent 串接 OpenRouter 非同步影片生成與驗證流程" loading="lazy" decoding="async"></a><figcaption>Hermes × OpenRouter 影片產線：Agent 送出工作、等結果、下載，再逐項驗證。<a href="{% post_url 2026-07-11-hermes-agent-openrouter-video-generation %}">閱讀實作紀錄</a><span>點圖可以放大。</span></figcaption></figure>
   </div>
 </section>
 
@@ -234,12 +236,12 @@ breadcrumbs:
     <h2 class="s-h">從工作坊開始，<wbr>或直接談導入</h2>
     <p class="s-p">簡單說明目前遇到的問題與預計時程即可，不用先準備完整需求，也不要寄敏感資料。第一封信免費。</p>
     <div class="sz__g">
-      <div><h3>洽詢 2–3 小時導入工作坊</h3><p>適合想先讓團隊建立共同語言、挑出值得先試的工作流程。固定範圍、固定時數，價格於確認需求後提供。</p><a class="sb" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'ai_agent_consulting_page',service:'agentic_engineering_training',cta_position:'bottom',from_page:window.location.pathname});}" href="{{ contact }}?service=agentic_engineering_training&from=consulting_bottom">洽詢工作坊</a></div>
+      <div><h3>洽詢 2–3 小時導入工作坊</h3><p>適合想先讓團隊建立共同語言、挑出值得先試的工作流程。固定範圍、固定時數，價格於確認需求後提供。</p><a class="sb" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'ai_agent_consulting_page',service:'agentic_engineering_training',cta_position:'bottom',from_page:window.location.pathname});}" href="{{ contact }}?service=ai_workshop&from=consulting_bottom">洽詢工作坊</a></div>
       <div><h3>來信洽詢 AI Agent 導入</h3><p>我會先確認是否能協助，並回覆建議的下一步。深入需求分析、具體方案與合作規劃屬付費服務。</p><a class="sb" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'ai_agent_consulting_page',service:'ai_agent_consulting',cta_position:'bottom',from_page:window.location.pathname});}" href="{{ contact }}?service=ai_agent_consulting&from=bottom">免費來信洽詢</a></div>
     </div>
     {% include contact-fallback.html service="ai_agent_consulting" position="bottom" %}
   </div>
 </section>
 </main>
-<script type="module" src="{{ '/assets/js/survey/walk.js' | relative_url }}?v=20261226-2"></script>
+<script type="module" src="{{ '/assets/js/survey/walk.js' | relative_url }}?v=20261227-1"></script>
 <script type="module" src="{{ '/assets/js/survey/flow.js' | relative_url }}?v=20261226-1"></script>

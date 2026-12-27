@@ -166,15 +166,17 @@
 
   /**
    * Back to top button
+   * 手機：往下讀的時候收起來，才不會蓋住文字和按鈕；往上捲（想回頭找東西）才出現
    */
   let backtotop = select('.back-to-top')
   if (backtotop) {
+    const phone = window.matchMedia('(max-width: 991px)')
+    let last = 0
     const toggleBacktotop = () => {
-      if (window.scrollY > 100) {
-        backtotop.classList.add('active')
-      } else {
-        backtotop.classList.remove('active')
-      }
+      const y = window.scrollY
+      if (y > 100 && Math.abs(y - last) < 8) return
+      backtotop.classList.toggle('active', y > 100 && (!phone.matches || y < last))
+      last = y
     }
     window.addEventListener('load', toggleBacktotop)
     onscroll(document, toggleBacktotop)

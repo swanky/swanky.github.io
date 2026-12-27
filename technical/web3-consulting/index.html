@@ -14,7 +14,7 @@ og_image: /assets/img/survey/og-web3.jpg
 og_image_alt: 老師提著金色的燈，史旺姬捧著攤開的帳冊，腳邊是用鏈子串起來的三塊金磚，遠處是金色等高線畫出來的山谷
 nav_active: technical
 extra_head: |
-  <link href="/assets/css/survey.css?v=20261227-1" rel="stylesheet">
+  <link href="/assets/css/survey.css?v=20261227-2" rel="stylesheet">
 # FAQ：畫面上的問答與 FAQPage 結構化資料共用這一份
 faq:
   - q: 只有現實世界資產（RWA）問題才能洽詢嗎？
@@ -49,7 +49,7 @@ breadcrumbs:
       <h1 id="sv-h1"><small>Web3 技術顧問</small>從問題判斷、<wbr>技術可行性<wbr>到<em>顧問原型</em></h1>
       <p class="wk__l">接受各類 Web3 與區塊鏈應用問題，不限現實世界資產（RWA）。先判斷區塊鏈是否真的適用，再比較架構、供應商、風險與概念驗證（PoC）邊界；必要時以 AI 協作完成高階顧問原型。</p>
       <p class="sa"><a class="sb" href="{{ contact }}?service=web3_consulting&from=hero" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'web3_consulting_page',service:'web3_consulting',cta_position:'hero',from_page:window.location.pathname});}">免費來信洽詢 Web3 問題</a><a class="sb sb--o" href="#starting-points">查看合作方式</a></p>
-      <p class="sa"><a class="sk" href="#route">先用六題判斷該不該上鏈</a></p>
+      <p class="sa"><a class="sk" href="#topics">看可以洽詢的六類問題</a><a class="sk" href="#route">先用六題判斷該不該上鏈</a></p>
     </div>
     <img class="wk__f" src="{{ '/assets/img/survey/ridge-web3.webp' | relative_url }}" width="1200" height="940" alt="老師提著金色的燈，史旺姬捧著攤開的帳冊，腳邊是用鏈子串起來的三塊金磚" fetchpriority="high">
   </div></div>
@@ -60,12 +60,12 @@ breadcrumbs:
   <div class="wk__b"><div class="s-in">
     <form class="wq" id="route" aria-labelledby="wq-h">
       <h2 id="wq-h">這件事，<wbr><em>真的需要上鏈</em>嗎？</h2>
-      <p class="wq__l">六道是非題，一題一個路口。碰到第一個「不是」就可以停下來，那裡寫了先考慮什麼。</p>
-      <div class="wq__j" role="group" aria-label="先填好的例子"><span>先看例子，每一題都可以改：</span>{% for j in ad.jobs %}<button type="button" disabled data-job="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ j.t }}</button>{% endfor %}<button type="button" disabled data-job="-1" aria-pressed="false">換成我自己的</button></div>
+      <p class="wq__l">六道題，一題一個路口，照你的情況選。有更合適的做法，路上就會停下來，告訴你先考慮什麼。</p>
+      <div class="wq__j" role="group" aria-label="先填好的例子"><button class="is-own" type="button" disabled data-job="-1" aria-pressed="false">判斷我自己的情況</button><span>還沒想到要判斷哪一件，先看例子，每一題都可以改：</span>{% for j in ad.jobs %}<button type="button" disabled data-job="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ j.t }}</button>{% endfor %}</div>
       {% for q in ad.quiz %}<fieldset disabled>
         <legend><b>{{ forloop.index }}</b>{{ q.q }}</legend>
-        <div class="wq__yn"><label><input type="radio" name="w-{{ forloop.index }}" value="1" checked><span><b>是</b></span></label><label><input type="radio" name="w-{{ forloop.index }}" value="0"><span><b>不是</b></span></label></div>
-        <p class="wq__x"><b>不是的話，{{ ad.verdicts.stop.t }}{{ q.use }}。</b>{{ q.why }} <a href="#route-end">看結果</a></p>
+        <div class="wq__yn"><label><input type="radio" name="w-{{ forloop.index }}" value="1" checked><span><b>{{ q.keep | default: "是" }}</b></span></label><label><input type="radio" name="w-{{ forloop.index }}" value="0"><span><b>{{ q.halt | default: "不是" }}</b></span></label></div>
+        <p class="wq__x"><b>{{ q.when | default: "不是的話" }}，{{ ad.verdicts.stop.t }}{{ q.use }}。</b>{{ q.why }} <a href="#route-end">看結果</a></p>
       </fieldset>
       {% endfor %}
       <div class="wq__v" id="route-end" data-out="box" data-level="maybe">
@@ -98,6 +98,7 @@ breadcrumbs:
       {% for w in ad.ways %}<li><img src="{{ '/assets/img/survey/way-' | append: w.id | append: '.webp' | relative_url }}" width="900" height="600" alt="" loading="lazy" decoding="async"><h3>{{ w.name }}</h3><p>{{ w.text }}</p><p class="sy__t">{{ w.tag }}</p></li>
       {% endfor %}
     </ol>
+    <p class="sa sy__m"><a class="sb" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'web3_consulting_page',service:'web3_consulting',cta_position:'ways',from_page:window.location.pathname});}" href="{{ contact }}?service=web3_consulting&from=ways">免費來信洽詢 Web3 問題</a></p>
   </div>
 </section>
 
@@ -137,7 +138,7 @@ breadcrumbs:
     <div class="sev sev--r">
       <figure><img src="{{ '/assets/img/technical/itm-expo-booth.jpg' | relative_url }}" width="960" height="640" alt="技術展會攤位，展板說明物聯網的區塊鏈晶片解決方案" loading="lazy" decoding="async"><figcaption>參與區塊鏈新創 ITM（國際信任機器）的開發時，展出物聯網上鏈方案。<a href="{{ '/technical/' | relative_url }}#build-record">看得獎與團隊照片</a></figcaption></figure>
       <ol class="sl">
-        {% for r in site.data.advisory.record %}<li><h3>{{ r.name }}</h3><p>{{ r.text }}</p>{% if forloop.last %}<p>GMF 的近況見<a href="{{ '/technical/gmf-studio/' | relative_url }}">讓 AI 練習「不買」的實驗</a>。2026 年 12 月起，它也有一家<a href="https://gmf-studio-live.swanky-hsiao.workers.dev/" target="_blank" rel="noopener noreferrer">真的收款的小店</a>，AI 助理可以替人付款買照片。</p>{% endif %}</li>
+        {% for r in site.data.advisory.record %}<li><h3>{{ r.name }}</h3><p>{{ r.text }}</p>{% if r.url %}{% unless r.url contains page.url %}<p><a class="sk" href="{{ r.url | relative_url }}">{{ r.go }}</a></p>{% endunless %}{% endif %}{% if forloop.last %}<p>GMF 的近況見<a href="{{ '/technical/gmf-studio/' | relative_url }}">讓 AI 練習「不買」的實驗</a>。2026 年 12 月起，它也有一家<a href="https://gmf-studio-live.swanky-hsiao.workers.dev/" target="_blank" rel="noopener noreferrer">真的收款的小店</a>，AI 助理可以替人付款買照片。</p>{% endif %}</li>
         {% endfor %}
       </ol>
     </div>
@@ -150,13 +151,20 @@ breadcrumbs:
 {% include survey/faq.html title="Web3 顧問常見問題" more=faq_more %}
 
 <section class="ss ss--night ss--map sz" id="contact">
-  <div class="s-in">
-    <h2 class="s-h">先用 Email <em>免費來信</em>洽詢</h2>
-    <p class="s-p">簡單說明目前遇到的問題與預計時程即可，不用先準備完整架構，也不要寄敏感資料。我會先確認是否能協助，並回覆建議的下一步。</p>
-    <p class="sa sz__o"><a class="sb" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'web3_consulting_page',service:'web3_consulting',cta_position:'bottom',from_page:window.location.pathname});}" href="{{ contact }}?service=web3_consulting&from=bottom">免費來信洽詢</a><a class="sk" href="{{ '/technical/ai-agent-consulting/' | relative_url }}">問題其實是 AI？看 AI Agent 導入顧問</a></p>
-    {% include contact-fallback.html service="web3_consulting" position="bottom" %}
-    <p class="sz__n">深入需求分析、技術選項與具體建議屬付費服務。</p>
+  <div class="s-in sz__2">
+    <div>
+      <h2 class="s-h">先用 Email <em>免費來信</em>洽詢</h2>
+      <p class="s-p">簡單說明目前遇到的問題與預計時程即可，不用先準備完整架構，也不要寄敏感資料。我會先確認是否能協助，並回覆建議的下一步。</p>
+      <p class="sz__n">深入需求分析、技術選項與具體建議屬付費服務。</p>
+      <p class="sz__k"><a class="sk" href="{{ '/technical/ai-agent-consulting/' | relative_url }}">問題其實是 AI？看 AI Agent 導入顧問</a></p>
+    </div>
+    <div class="sz__c">
+      <h3>第一封信可以寫這些</h3>
+      <ul><li>你的組織</li><li>目前情況</li><li>想解決的問題</li><li>預計時程</li></ul>
+      <p class="sa"><a class="sb" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'web3_consulting_page',service:'web3_consulting',cta_position:'bottom',from_page:window.location.pathname});}" href="{{ contact }}?service=web3_consulting&from=bottom">免費來信洽詢 Web3 問題</a></p>
+      {% include contact-fallback.html service="web3_consulting" position="bottom" %}
+    </div>
   </div>
 </section>
 </main>
-<script type="module" src="{{ '/assets/js/survey/walk.js' | relative_url }}?v=20261226-2"></script>
+<script type="module" src="{{ '/assets/js/survey/walk.js' | relative_url }}?v=20261227-1"></script>

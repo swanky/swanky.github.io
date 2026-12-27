@@ -1,7 +1,7 @@
 /* 媒體報導（/press/，接在 survey.css 後面）：整頁是一張正在印的紙，從畫面底下的滾筒後面往上走。
-   .pr 機房、.pr__web 紙、.pr__roll 滾筒（assets/js/press.js 畫；--rh 露出多高）、.pf 第一版、.py 一年、.pe 一則、.pp 照片（--k 四色印到哪裡） */
-.sv--press { --ink: #1c1916; --news: #f3ead7; --in: clamp(20px, 3.9vw, 76px); --room: clamp(16px, 3.9vw, 88px); --big: 27svh; --rest: clamp(72px, 11.5svh, 128px); --b1: 54px; --b2: 62px; --b3: 74px; }
-html:has(.pr) { scroll-padding-bottom: calc(27svh + 28px); }
+   .pr 機房、.pr__web 紙、.pr__roll 滾筒（assets/js/press.js 畫；首屏 --big 高，往下讀縮成 --rest 一條邊，不擋內文）、.pf 第一版、.py 一年、.pe 一則、.pp 照片（--k 四色印到哪裡） */
+.sv--press { --ink: #1c1916; --news: #f3ead7; --in: clamp(20px, 3.9vw, 76px); --room: clamp(16px, 3.9vw, 88px); --big: 20svh; --rest: 48px; --b1: 34px; --b2: 40px; --b3: 48px; }
+html:has(.pr) { scroll-padding-bottom: calc(20svh + 28px); }
 
 /* ---------- 機房、紙、滾筒 ---------- */
 .pr { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding: 0; background: radial-gradient(80% 460px at 50% 0, #1b2c4d, transparent), repeating-linear-gradient(90deg, rgba(150, 180, 255, .045) 0 1px, transparent 1px 22px), #070c16; color: var(--ink); overflow: clip; }
@@ -22,7 +22,7 @@ html:has(.pr) { scroll-padding-bottom: calc(27svh + 28px); }
 .pr__m { position: absolute; left: calc((100% - min(1720px, 100% - 2 * var(--room))) / 2 + clamp(5px, 1.2vw, 20px)); bottom: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2.5px var(--news), 0 0 0 3.5px var(--c); opacity: 0; transition: opacity .2s; }
 
 /* ---------- 第一版 ---------- */
-.pf { display: grid; grid-template: "t p" auto "w p" 1fr / minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(14px, 2.6svh, 30px) clamp(30px, 4.6vw, 88px); padding: clamp(24px, 4.6svh, 56px) var(--in) clamp(48px, 7vw, 104px); }
+.pf { display: grid; grid-template: "t p" auto "w p" 1fr "c c" auto / minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(14px, 2.6svh, 30px) clamp(30px, 4.6vw, 88px); padding: clamp(24px, 4.6svh, 56px) var(--in) clamp(48px, 7vw, 104px); }
 .pf__t { grid-area: t; }
 .pf__p { grid-area: p; }
 .pf__w { grid-area: w; container-type: inline-size; }
@@ -40,7 +40,7 @@ html:has(.pr) { scroll-padding-bottom: calc(27svh + 28px); }
 .pp__i { position: relative; overflow: hidden; isolation: isolate; }
 .pp__i img { display: block; width: 100%; height: auto; }
 .pp figcaption { margin-top: 10px; color: #51493e; font-size: .92rem; line-height: 1.65; }
-.pr.is-live .pp__i::after { content: ""; position: absolute; inset: 0 0 auto; height: calc(100% + var(--b1) + var(--b2) + var(--b3)); background: linear-gradient(#3b2f28 0 var(--b3), #00f 0 calc(var(--b3) + var(--b2)), #0ff 0); mix-blend-mode: lighten; transform: translateY(var(--k, 120%)); }
+.pr.is-live .pp__i::after { content: ""; position: absolute; inset: 0 0 auto; height: calc(100% + var(--b1) + var(--b2) + var(--b3)); background: linear-gradient(#3b2f28 0 var(--b3), #00f 0 calc(var(--b3) + var(--b2)), #0ff 0); mix-blend-mode: lighten; transform: translateY(var(--k, 120%)); clip-path: inset(var(--c, 0px) 0 0); }
 
 /* ---------- 一年 ---------- */
 .py { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(28px, 4.4vw, 84px); margin: 0 var(--in) clamp(44px, 5vw, 88px); padding-top: clamp(26px, 3vw, 44px); }
@@ -67,8 +67,9 @@ html:has(.pr) { scroll-padding-bottom: calc(27svh + 28px); }
 .pk { display: inline-flex; align-items: center; min-height: 40px; color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: rgba(28, 25, 22, .32); text-underline-offset: 6px; }
 a.pk:hover { color: #a5281b; text-decoration-color: currentColor; }
 .pk--s { color: #1a51b5; text-decoration-color: rgba(26, 81, 181, .4); }
-.pk i { margin-left: 8px; padding: 1px 8px; border: 1px solid currentColor; border-radius: 3px; font-size: .84rem; font-style: normal; font-weight: 500; line-height: 1.5; }
-.pk.is-gone { color: #6a5f51; }
+.pk i { margin-left: 9px; padding: 1px 9px 2px; border-radius: 4px; background: #dfd2b6; font-size: .9rem; font-style: normal; font-weight: 700; line-height: 1.5; }
+.pk.is-gone { color: #6a5f51; text-decoration: none; }
+.pk.is-gone i { background: #a5281b; color: #fff; }
 span.pk { text-decoration: none; }
 .pe:target .pe__n { background: linear-gradient(transparent 58%, rgba(255, 201, 61, .85) 0); }
 
@@ -86,9 +87,10 @@ span.pk { text-decoration: none; }
 .pe--p .pe__t { padding-top: 14px; }
 .pe--p h3 { font-size: 1.62rem; }
 .pe--p > .pp--2 { margin-top: 26px; }
+.pp--tv .tk__v { border-radius: 6px; }
 .pe--p + .pe--p { padding-top: clamp(40px, 4.6vw, 70px); border-top: 1px solid rgba(28, 25, 22, .32); }
 .pe--p:has(+ .pe--p), .pe--p:last-child { border-bottom: 0; }
-.pr__c { margin: 0 var(--in) !important; padding: 20px 0 clamp(40px, 5vw, 72px); border-top: 1px solid var(--ink); max-width: none; font-size: 1rem; }
+.pf__c { grid-area: c; max-width: 62em; margin-top: 10px !important; padding-top: 16px; border-top: 1px solid rgba(28, 25, 22, .5); color: #51493e; font-size: 1rem; line-height: 1.8; }
 
 .pz { padding-top: clamp(56px, 6.4vw, 100px); border-top: 1px solid #26344f; background: linear-gradient(#0b1322, var(--night) 160px); }
 .pz .sa { margin: 28px 0 18px; }
@@ -96,8 +98,8 @@ span.pk { text-decoration: none; }
 @media (min-width: 900px) and (max-height: 760px) { .pf h1 { font-size: 3.4rem; } .pf__l { margin-top: 4px !important; font-size: 1.02rem; } }
 @media (max-width: 1099px) { .pe:not(.pe--p) { grid-template-columns: minmax(0, 1fr); row-gap: 10px; } .pe__d span { display: inline; } .pe__d span + span::before { content: "・"; } }
 @media (max-width: 899px) {
-  .sv--press { --big: 20svh; --rest: clamp(52px, 9svh, 84px); --room: 0px; --b1: 34px; --b2: 40px; --b3: 48px; --in: clamp(20px, 5.4vw, 40px); }
-  html:has(.pr) { scroll-padding-bottom: calc(20svh + 20px); }
+  .sv--press { --big: 14svh; --rest: 24px; --room: 0px; --b1: 24px; --b2: 28px; --b3: 34px; --in: clamp(20px, 5.4vw, 40px); }
+  html:has(.pr) { scroll-padding-bottom: calc(14svh + 20px); }
   .pf { display: block; padding-top: 24px; }
   .pf h1 { font-size: clamp(3rem, 15.4vw, 6rem); }
   .pf__l { margin-top: 6px !important; font-size: 1.04rem; }
@@ -107,6 +109,8 @@ span.pk { text-decoration: none; }
   .pf__p { margin: 18px calc(var(--in) * -1) 0 !important; }
   .pf__p figcaption { margin-inline: var(--in); }
   .pf__w { margin-top: 34px; }
+  .pf__c { margin-top: 28px !important; }
+  .pp--tv .tk__v { border-radius: 0; }
   .py { display: block; }
   .py__y { --ys: clamp(6rem, 31vw, 13rem); position: static; }
   .py__l { display: block; margin-top: 18px !important; }

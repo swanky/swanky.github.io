@@ -1,7 +1,8 @@
 // press.js — 媒體報導頁的印刷滾筒。紙（#pr-web）貼著滾筒背面往上走，所以滾筒正面看到的是還沒印的字，而且是反的。
 // 捲動多少，滾筒就轉多少：表面某一點對到紙上的位置＝接觸線的位置＋(at＋仰角)×半徑。沒有捲動就不重畫。
 // at 照實算是 π（半圈）；fit() 把它改小，讓首屏的滾筒正面剛好是接下來要印的大字，不會空著。
-// 滾筒表面的字與照片，讀頁面上 [data-ink] 與 .pp__i 的實際位置畫進貼圖；照片另外分四段疊色（CSS 的 --k）。
+// 滾筒表面的字與照片，讀頁面上 [data-ink] 與 .pp__i 的實際位置畫進貼圖；照片另外分四段疊色（CSS 的 --k），
+// 手一停就把看得到的部分印完，印完的不再上色（--c 蓋住已經印好的那幾列），所以停下來讀的時候，照片一定是完整的。
 const $ = (s, el = document) => el.querySelector(s); const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const pr = $('#web'); const web = $('#pr-web'); const roll = $('#pr-roll'); const hit = $('.pr__hit', roll);
 const still = matchMedia('(prefers-reduced-motion: reduce)'); const narrow = matchMedia('(max-width: 899px)');
@@ -22,7 +23,7 @@ function scan() {
       }
     }
   }
-  pics = $$('.pp__i', web).map((el, i) => { const r = el.getBoundingClientRect(); const old = pics[i]; return { el, img: $('img', el), plate: old && old.plate, x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height, k: null }; });
+  pics = $$('.pp__i', web).map((el, i) => { const r = el.getBoundingClientRect(); const old = pics[i]; return { el, img: $('img', el), plate: old && old.plate, x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height, k: null, got: old && old.h ? old.got * r.height / old.h : 0 }; });
   pr.classList.remove('is-scan');
 }
 // 照片做成網點版：越暗的地方綠色越亮，交給著色器換成大小不同的點
@@ -102,23 +103,30 @@ function tile(i) {
 /* ---------- 每一格 ---------- */
 let asked = 0; let marks = []; let bands = [0, 0, 0]; let rest = 100; let big = 200; let lastRh = -1; let at = 0.5;
 let more = 0; function ask() { if (!asked) asked = requestAnimationFrame(draw); }
-const moved = () => { more = 2; ask(); }; // Safari 有時會晚一格才把畫布換上，停下來後多畫兩格
+const moved = () => { more = 2; hot = performance.now(); ask(); }; // Safari 有時會晚一格才把畫布換上，停下來後多畫兩格
+let hot = 0; let tick = 0; const DRY = 260; // 停手多久開始把照片印完（毫秒）
+// 一張照片：edge 是從滾筒後面露出來的高度，got 是已經印完的高度。回傳還有沒有沒印完的
+function ink(p, edge, sum, step) {
+  const base = edge - sum; if (base > p.got) p.got = base; if (step) p.got = Math.min(Math.max(edge, p.got), p.got + step); const end = Math.min(edge, p.h); const v = edge < -40 || p.got >= p.h ? '' : `${Math.round(base)}px ${Math.round(Math.max(0, p.got - base))}px`;
+  if (v !== p.k) { p.k = v; if (v) { const [k, c] = v.split(' '); p.el.style.setProperty('--k', k); p.el.style.setProperty('--c', c); } else { p.el.style.removeProperty('--k'); p.el.style.removeProperty('--c'); } }
+  return edge > 0 && p.got < end;
+}
 function draw() {
   asked = 0; const vh = innerHeight; const box = roll.getBoundingClientRect(); const top = web.getBoundingClientRect().top; if (box.top > vh || box.bottom < 0) return;
   const s = still.matches ? 1 : clamp(scrollY / (vh * 0.7), 0, 1); const rh = Math.round(mix(big, rest, s * s * (3 - 2 * s)) * 2) / 2; const R = vh * (narrow.matches ? 0.24 : 0.34); const nip = box.bottom - rh;
   if (rh !== lastRh) { lastRh = rh; hit.style.height = `${rh}px`; if (marks.length) { const spot = [bands[0] / 2, bands[0] + bands[1] / 2, bands[0] + bands[1] + bands[2] / 2, bands[0] + bands[1] + bands[2] + 26]; marks.forEach((m, i) => { m.at = rh + spot[i]; m.style.transform = `translateY(${5 - m.at}px)`; }); } }
   const tail = top + paper.h - 12; for (const m of marks) { const my = box.bottom - m.at; const off = my > tail || my < top + 16; if (off !== m.off) { m.off = off; m.style.opacity = off ? 0 : 1; } }
-  if (!still.matches) for (const p of pics) { const t = top + p.y; const k = Math.round(nip - bands[0] - bands[1] - bands[2] - t); const v = t > vh + 40 || k > p.h ? null : `${k}px`; if (v !== p.k) { p.k = v; if (v) p.el.style.setProperty('--k', v); else p.el.style.removeProperty('--k'); } }
+  if (!still.matches) { const now = performance.now(); const step = now - hot > DRY ? Math.min(40, now - tick) * 0.3 : 0; tick = now; let wet = false; for (const p of pics) if (ink(p, nip - top - p.y, bands[0] + bands[1] + bands[2], step)) wet = true; if (wet) more = Math.max(more, 1); }
   if (gl) {
     const cy = box.height - rh + R; const Yc = box.top + cy - top; const lo = Yc + (at + Math.asin(clamp((R - rh) / R, -1, 1))) * R; const hi = Yc + (at + Math.PI / 2) * R;
     if (!still.matches) { const a = Math.floor(lo / TILE); const z = Math.floor(hi / TILE); for (let i = a; i <= z; i++) tile(i); ahead(Yc < was ? a - 1 : z + 1); was = Yc; }
     gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.res, cv.width, cv.height); gl.uniform1f(U.d, size.d); gl.uniform1f(U.R, R); gl.uniform1f(U.cy, cy); gl.uniform1f(U.Yc, still.matches ? 0 : Yc); gl.uniform1f(U.L, paper.l); gl.uniform1f(U.W, paper.w); gl.uniform1f(U.H, still.matches ? 0 : paper.h); gl.uniform1f(U.tile, TILE); gl.uniform1f(U.at, at); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  if (web.getAnimations && web.getAnimations().some((a) => a.playState === 'running' && a.currentTime >= 880)) more = 2; if (more-- > 0) ask();
+  if (web.getAnimations && web.getAnimations().some((a) => a.playState === 'running' && a.currentTime >= 880)) { more = 2; hot = performance.now(); } if (more-- > 0) ask();
 }
 function fit() {
   const vh = innerHeight; const cs = getComputedStyle(pr); const box = roll.getBoundingClientRect(); const probe = (n) => { hit.style.height = `var(${n})`; return hit.offsetHeight; }; big = still.matches ? probe('--rest') : probe('--big'); rest = probe('--rest'); lastRh = -1; bands = ['--b1', '--b2', '--b3'].map((n) => parseFloat(cs.getPropertyValue(n)));
-  scan(); const R = vh * (narrow.matches ? 0.24 : 0.34); const y0 = web.offsetTop + pr.offsetTop; const Yc = vh - big + R - y0; const next = runs.find((r) => r.y > Yc - R + 30 && r.h > (narrow.matches ? 34 : 90)); if (next) at = clamp((next.y + next.h / 2 - Yc) / R - 0.62, -0.95, 1.2);
+  scan(); const R = vh * (narrow.matches ? 0.24 : 0.34); const y0 = web.offsetTop + pr.offsetTop; const Yc = vh - big + R - y0; const next = runs.find((r) => r.y > Yc - R + 30 && r.h > (narrow.matches ? 34 : 90)); if (next) at = clamp((next.y + next.h / 2 - Yc) / R - Math.asin(clamp(1 - big * 0.52 / R, -1, 1)), -0.95, 1.2);
   if (gl) { const d = Math.max(1, Math.min(clamp(devicePixelRatio || 1, 1.7, 2), Math.sqrt(3.4e6 / (box.width * box.height)))); size = { w: box.width, h: box.height, vh, d }; const w = Math.round(box.width * d); const h = Math.round(box.height * d); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } room(); } ask();
 }
 try { if (start()) { roll.append(cv); cv.addEventListener('webglcontextlost', () => { gl = null; cv.remove(); roll.classList.remove('is-on'); }); } } catch (e) { gl = null; console.warn(e); }

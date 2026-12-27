@@ -1,7 +1,7 @@
 // walk.js — AI Agent 導入、Web3 技術顧問兩頁共用：走進地形。捲到哪一題，鏡頭就走到哪個路口；
-// AI 頁的答案讓路上的山坡隆起，Web3 頁第一個「不是」就轉出去。題目與結論在 _data/advisory.yml，判斷在 routes.js。
-import { Terrain } from './terrain.js?v=20261226-2';
-import { judgeWork, judgeChain, briefWork, briefChain, slopes } from './routes.js?v=20261226-1';
+// AI 頁的答案讓路上的山坡隆起，Web3 頁有更合適的做法就轉出去。題目與結論在 _data/advisory.yml，判斷在 routes.js。
+import { Terrain } from './terrain.js?v=20261227-1';
+import { judgeWork, judgeChain, briefWork, briefChain, slopes } from './routes.js?v=20261227-1';
 
 const root = document.getElementById('walk'); const kind = root.dataset.walk; const web3 = kind === 'web3';
 const data = JSON.parse(document.getElementById('walk-data').textContent); const n = data.quiz.length;
@@ -59,7 +59,7 @@ function paint(user) {
   jobs.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.job === job)));
   if (web3) {
     const r = judgeChain(a); const q = data.quiz[r.stop]; level = r.maybe ? 'maybe' : q ? 'stop' : 'open';
-    const gap = !q && !r.maybe && a.some((v, i) => i > r.next && v != null); title = r.maybe ? data.verdicts.maybe.t : q ? `${data.verdicts.stop.t}${q.use}` : gap ? `先回答第 ${r.next + 1} 題` : '走完六題，就知道下一步'; text = r.maybe ? data.verdicts.maybe.s : q ? q.why : gap ? '前面有一題還沒答，答完才看得出該不該停。' : '一題一題往下答，碰到第一個「不是」就可以停。';
+    const gap = !q && !r.maybe && a.some((v, i) => i > r.next && v != null); title = r.maybe ? data.verdicts.maybe.t : q ? `${data.verdicts.stop.t}${q.use}` : gap ? `先回答第 ${r.next + 1} 題` : '走完六題，就知道下一步'; text = r.maybe ? data.verdicts.maybe.s : q ? q.why : gap ? '前面有一題還沒答，答完才看得出該不該停。' : '一題一題往下答，有更合適的做法就可以先停。';
     rows.forEach((e, i) => { const off = r.stop >= 0 && i > r.stop; e.disabled = off; e.classList.toggle('is-off', off); e.classList.toggle('is-stop', i === r.stop); }); pins.forEach((p, i) => { p.dataset.k = i === n ? (r.maybe ? 'end' : '') : r.stop >= 0 && i > r.stop ? '' : a[i] === true ? '0' : a[i] === false ? '2' : ''; });
     const side = r.stop % 2 ? -1 : 1; const til = r.stop >= 0 ? r.stop : r.maybe ? n : r.next; const way = [[0, -1.5], [0.06, 0], ...AT.slice(0, Math.min(n, til + 1)), ...(r.maybe ? [END] : [])]; if (r.stop >= 0) { const [x, y] = AT[r.stop]; way.push([x + side * 0.7, y + 0.42], [x + side * 1.6, y + 0.5]); turn = [x + side * 0.92, y + 0.46]; exit.firstChild.textContent = q.use; } else turn = null; exit.hidden = !turn; map.route(way, true); map.walk(1);
     note = briefChain(data, name, a);
@@ -70,7 +70,7 @@ function paint(user) {
     note = briefWork(data, name, a);
   }
   out.box.dataset.level = level; out.title.textContent = title; out.text.textContent = text; out.todo.replaceChildren(...list(todo)); out.todo.hidden = !todo.length; if (out.head) { out.head.hidden = !todo.length; out.head.textContent = level === 'skip' ? '真的要做，得先處理這幾件事' : '動手之前先做'; }
-  out.tip.textContent = `${name ? `${name}：` : ''}${title}`; out.go.hidden = !note; out.go.textContent = '帶著這個結果來信';
+  out.tip.textContent = `${name ? `例子「${name}」：` : ''}${title}`; out.go.hidden = !note; out.go.textContent = '帶著這個結果來信';
   out.as.textContent = name ? `例子：${name}。前提是${data.jobs[job].as}。` : note ? '這是照你自己的答案算的。' : '';
   if (user && note && !asked) { asked = true; if (window.gtag) window.gtag('event', 'advisory_decide', { place: `${kind}_route`, choice: level, from_page: location.pathname }); }
 }

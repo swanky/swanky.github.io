@@ -14,7 +14,7 @@ breadcrumbs:
   - name: 洽詢合作
     url: /contact/
 extra_head: |
-  <link href="/assets/css/survey.css?v=20261227-1" rel="stylesheet">
+  <link href="/assets/css/survey.css?v=20261227-2" rel="stylesheet">
 ---
 
 {%- comment -%}左邊的圖跟著「想談的是」換（最下面的 PICS）：訪客看到的第一眼，要和剛才那一頁有關。樣式在 assets/css/survey.css 的 .ct。{%- endcomment -%}
@@ -57,20 +57,22 @@ extra_head: |
         <option value="ai_agent_consulting">AI Agent 導入顧問</option>
         <option value="web3_consulting">Web3 技術顧問</option>
         <option value="technical">其他技術顧問需求</option>
-        <option value="agentic_engineering_training">Agentic Engineering 企業培訓</option>
+        <option value="ai_workshop">AI 導入工作坊（2–3 小時）</option>
+        <option value="agentic_engineering_training">AI 寫程式企業培訓（Agentic Engineering）</option>
         <option value="web3_training">Web3 課程與企業內訓</option>
         <option value="ai_crypto_research">AI 研究流程應用模組／合作主辦講座</option>
         <option value="model_coaching">模特兒課程</option>
         <option value="commission_photography">委託拍攝／寫真書</option>
         <option value="photography">攝影或模特兒合作</option>
+        <option value="press">媒體採訪／邀稿</option>
         <option value="general" selected>其他／還不確定</option>
       </select>
     </div>
 
     <div class="contact-field">
       <label for="cf-message">想談的內容 <span class="hint">（必填）</span></label>
-      <p class="contact-safe" id="cf-safe" hidden>只寫情況和時程就好。請不要貼程式碼、架構圖、帳密、金鑰、錢包或其他機密資料。</p>
-      <textarea id="cf-message" name="fi-text-message" required maxlength="3000" placeholder="例如：我們團隊想試著把 AI 寫程式納入既有流程，但不知道從哪裡開始評估，預計下一季試行。"></textarea>
+      <p class="contact-safe" id="cf-safe">只寫情況和時程就好。請不要貼程式碼、架構圖、帳密、金鑰、錢包或其他機密資料。</p>
+      <textarea id="cf-message" name="fi-text-message" required maxlength="3000" aria-describedby="cf-safe" placeholder="例如：我們團隊想試著把 AI 寫程式納入既有流程，但不知道從哪裡開始評估，預計下一季試行。"></textarea>
     </div>
 
     <div class="contact-gotcha" aria-hidden="true">
@@ -81,13 +83,13 @@ extra_head: |
     <input type="hidden" name="fi-text-from_page" id="cf-from-page" value="">
     <input type="hidden" name="fi-text-source" id="cf-source" value="">
 
-    <button class="contact-submit sb" type="submit" id="cf-submit" disabled>送出</button>
+    <div class="ct__go"><button class="contact-submit sb" type="submit" id="cf-submit" disabled>送出</button><p class="contact-alt">不想填表單？直接寫信到 <a href="mailto:{{ site.email }}?subject={{ '合作洽詢' | url_encode }}">{{ site.email }}</a> 也可以。</p></div>
     <p class="contact-status" id="cf-status" role="status" aria-live="polite"></p>
   </form>
 
   <noscript>
     <style>.ct { --pic: url("/assets/img/survey/table.webp"); }</style>
-    <p class="contact-alt"><strong>這張表單需要瀏覽器執行 JavaScript 才能送出。</strong>如果送不出去，直接寫信到 <a href="mailto:{{ site.email }}">{{ site.email }}</a> 一樣可以，內容想寫什麼都行。</p>
+    <p class="contact-alt"><strong>這張表單需要瀏覽器執行 JavaScript 才能送出。</strong>如果送不出去，直接寫信到 <a href="mailto:{{ site.email }}">{{ site.email }}</a> 一樣可以，簡單說明目前的情況和時程就好。</p>
   </noscript>
 
   <ol class="ct__s" aria-label="送出以後">
@@ -95,8 +97,6 @@ extra_head: |
     <li><b>2 個工作天內回信</b>我會先確認幫不幫得上忙。</li>
     <li><b>再決定下一步</b>建議從哪裡開始，要不要往下談由你決定。</li>
   </ol>
-
-  <p class="contact-alt">不想填表單？直接寫信到 <a href="mailto:{{ site.email }}?subject={{ '合作洽詢' | url_encode }}">{{ site.email }}</a> 也可以。</p>
 
   <p class="contact-note">你填的內容會經由表單服務商 Forminit 轉送到史旺基的信箱，資料存放在歐盟（愛爾蘭）的伺服器，只用來回覆你這次的洽詢。</p>
   </div>
@@ -127,13 +127,15 @@ extra_head: |
     var HINTS = {
       ai_agent_consulting: '組織／團隊：\n聯絡人與職務：\n目前情境與要作的決策：\n最想解決的問題：\n預計時程：\n預算區間（選填）：\n\n請勿附上程式碼、架構圖、帳密或其他機密資料。',
       web3_consulting: '組織／團隊：\n聯絡人與職務：\n目前情境與要作的決策：\n最想解決的問題：\n目前階段（概念／評估／PoC／既有專案）：\n預計時程：\n預算區間（選填）：\n\n請勿附上程式碼、架構圖、錢包、帳密或其他機密資料。',
+      ai_workshop: '團隊角色、人數、希望時數與目前卡住的問題。',
       agentic_engineering_training: '團隊角色、人數、希望時數與目前卡住的問題。',
       web3_training: '團隊角色、人數、希望時數與目前想釐清的議題。',
       ai_crypto_research: '主辦單位、主要受眾、預估人數、希望形式與預計日期。',
       model_coaching: '是否已滿 18 歲、想改善的鏡頭表現、偏好風格與可配合時段。',
       // 委託拍攝：問題沿用攝影合作頁（/photography/commercial-works/）原本請來信說明的項目
       commission_photography: '用途：\n預計日期：\n地點：\n預計公開範圍：\n需要的影像：\n其他想先確認的事情：',
-      photography: '想嘗試的主題／風格：\n可配合時段：\n公開作品或社群連結（模特兒合作請附）：\n其他想先確認的事情：'
+      photography: '想嘗試的主題／風格：\n可配合時段：\n公開作品或社群連結（模特兒合作請附）：\n其他想先確認的事情：',
+      press: '題目：\n時間：\n會刊登或播出的地方：\n其他想先確認的事情：'
     };
 
     // 每一種服務自己的標題和開頭（2026-12-25 站主決定：訪客看到的第一段話，要和剛才那一頁有關）。
@@ -142,23 +144,25 @@ extra_head: |
       ai_agent_consulting: ['洽詢 AI Agent 導入顧問', '簡單說明目前遇到的問題和預計時程，不用先準備完整需求，也不要附上程式碼、帳密或其他機密資料。我會先確認幫不幫得上忙，再回覆建議的下一步。2 個工作天內回信，第一封信不收費。'],
       web3_consulting: ['洽詢 Web3 技術顧問', '簡單說明想評估什麼、目前走到哪一步和預計時程，不用先準備完整架構，也不要附上錢包、帳密或其他機密資料。我會先確認幫不幫得上忙，再回覆建議的下一步。2 個工作天內回信，第一封信不收費。'],
       technical: ['洽詢技術顧問', '不確定該找哪一種顧問也沒關係。簡單說明目前遇到的問題和預計時程，不用先交敏感資料。我會先確認幫不幫得上忙，再回覆建議的下一步。2 個工作天內回信，第一封信不收費。'],
+      ai_workshop: ['洽詢 AI 導入工作坊', '寫團隊角色、人數、希望的時數，還有現在卡在哪裡。我會先確認幫不幫得上忙，再建議從工作坊開始，或直接談導入評估。2 個工作天內回信，第一封信不收費。'],
       agentic_engineering_training: ['洽詢企業培訓', '寫團隊角色、人數、希望的時數，還有現在卡在哪裡。我會先確認幫不幫得上忙，再建議從哪一種開始。2 個工作天內回信，第一封信不收費。'],
       web3_training: ['洽詢 Web3 企業培訓', '寫團隊角色、人數、希望的時數，還有想先釐清哪件事。我會從三條路徑裡建議一條，再挑需要的模組。2 個工作天內回信，第一封信不收費。'],
       ai_crypto_research: ['洽談合作主辦講座', '寫主辦單位、主要受眾、預估人數、希望的形式和預計日期。我會先確認適不適合一起辦，2 個工作天內回信。'],
       model_coaching: ['洽詢模特兒課程', '寫幾句就好：最怕鏡頭裡的哪一件事、喜歡什麼感覺、什麼時候方便，還有是否已滿 18 歲。我會在 2 個工作天內回信。'],
       commission_photography: ['洽詢委託拍攝', '寫用途、日期、地點、預計公開範圍和需要的影像，不用先寫企劃。我會先確認這個案子適不適合一起做，再報價。2 個工作天內回信。'],
-      photography: ['洽詢攝影或模特兒合作', '寫想嘗試的主題或風格，還有可以配合的時間；模特兒合作請附上公開作品或社群連結。2 個工作天內回信。']
+      photography: ['洽詢攝影或模特兒合作', '寫想嘗試的主題或風格，還有可以配合的時間；模特兒合作請附上公開作品或社群連結。2 個工作天內回信。'],
+      press: ['媒體採訪或邀稿', '攝影、AI 和區塊鏈的題目都可以談。先告訴我題目、時間，還有會刊在哪裡。2 個工作天內回信。']
     };
     // 左邊那張圖：沿用各服務頁首屏的插畫或照片（圖檔在 survey.css 的 [data-pic]）
-    var PICS = { ai_agent_consulting: 'ai', web3_consulting: 'web3', agentic_engineering_training: 'team', web3_training: 'chain', ai_crypto_research: 'team', model_coaching: 'photo', commission_photography: 'photo', photography: 'photo' };
+    var PICS = { ai_agent_consulting: 'ai', web3_consulting: 'web3', ai_workshop: 'team', agentic_engineering_training: 'team', web3_training: 'chain', ai_crypto_research: 'team', model_coaching: 'photo', commission_photography: 'photo', photography: 'photo' };
     var wrapEl = document.getElementById('contact-wrap');
     var headEl = document.querySelector('.contact-wrap h1'), leadEl = document.querySelector('.contact-lead');
     var LEAD0 = [headEl.textContent, leadEl.textContent], boxEl = document.getElementById('cf-message'), HINT0 = boxEl.placeholder;
-    // 技術類的洽詢，保密提醒固定放在訊息欄上面：欄位先填好內容時，提示文字會看不到
-    var safeEl = document.getElementById('cf-safe'), TECH = /^(ai_agent_consulting|web3_consulting|technical|agentic_engineering_training|web3_training|ai_crypto_research)$/;
+    // 保密提醒固定放在訊息欄上面（欄位先填好內容時，提示文字會看不到）；談拍照和採訪用不到，才收起來
+    var safeEl = document.getElementById('cf-safe'), PLAIN = /^(model_coaching|commission_photography|photography|press)$/;
 
     function applyHint(key) {
-      var lead = LEADS[key] || LEAD0, tech = TECH.test(key);
+      var lead = LEADS[key] || LEAD0, tech = !PLAIN.test(key);
       boxEl.placeholder = HINTS[key] || HINT0;
       safeEl.hidden = !tech;
       if (tech) boxEl.setAttribute('aria-describedby', 'cf-safe'); else boxEl.removeAttribute('aria-describedby');

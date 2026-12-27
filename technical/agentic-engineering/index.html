@@ -5,12 +5,12 @@ seo_title: Agentic Engineering 系列｜帶團隊把 AI 導入軟體開發的方
 description: 史旺基的 Agentic Engineering 系列文章。從帶團隊導入 AI、ORID 引導法、SDD 規格驅動開發，到 Claude Code 實戰工作流——一套把 AI 當「高級實習生」帶領、用軟體工程紀律交付的完整方法。
 keywords: AgenticEngineering,ClaudeCode,AI開發,SDD,規格驅動開發,ORID,軟體工程,團隊導入AI,技術領導,史旺基,Swanky
 nav_active: technical
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-27
 og_image: /assets/img/survey/og-series.jpg
 og_image_alt: 夜裡的一座山，之字形山路上亮著一站一站的燈
 extra_head: |
-  <link href="/assets/css/survey.css?v=20261227-1" rel="stylesheet">
-  <link href="/assets/css/column.css?v=20261227-1" rel="stylesheet">
+  <link href="/assets/css/survey.css?v=20261227-2" rel="stylesheet">
+  <link href="/assets/css/column.css?v=20261227-2" rel="stylesheet">
 breadcrumbs:
   - name: 主頁
     url: /
@@ -18,9 +18,13 @@ breadcrumbs:
     url: /technical/
   - name: Agentic Engineering 系列
     url: /technical/agentic-engineering/
-# 依工作先挑四篇讀，順序＝建議的閱讀順序；頁面會另外標出那篇在全系列的第幾站（slug 都要在下面的 agentic_groups 裡）
+# 依工作先挑四篇讀，順序＝建議的閱讀順序；頁面會另外標出那篇在全系列的第幾站（slug 都要在下面的 agentic_groups 裡）。more：四篇下面的入口
 agentic_starts:
   - who: 我要帶團隊導入 AI
+    more:
+      - {t: 看企業培訓試辦方案, url: /education/agentic-engineering/}
+      - {t: 洽詢 AI 導入顧問, url: /technical/ai-agent-consulting/}
+      - {t: 兩個帶去開會的練習, url: "#next"}
     posts:
       - {slug: agentic-engineering-mindset, why: 先想通誰會用得好，再決定怎麼帶。}
       - {slug: ai-define-verify-problems, why: 寫程式變快以後，角色和責任怎麼變。}
@@ -39,6 +43,8 @@ agentic_starts:
       - {slug: harness-loop-graph-ai-agent-layers, why: 代理失敗了，先看是哪一層壞掉。}
       - {slug: eim1-sao-agent-control-plane, why: 放手之前，先問這四個問題。}
   - who: 我才剛開始用
+    more:
+      - {t: 免費的 AI 入門自學教材, url: /education/ai/learn/ai-basics/}
     posts:
       - {slug: claude-code-hot-wallet, why: 第一次用，不到兩小時做出一個熱錢包。}
       - {slug: claude-code-terminal-magic-guide, why: 顧好對話品質、控制用量，從這本指南開始。}
@@ -110,13 +116,17 @@ agentic_groups:
       <p class="cm__s">寫給要帶團隊用 AI 寫程式的主管，和每天跟 AI 一起工作的工程師。先想通，再學怎麼帶，最後動手：把 AI 當「高級實習生」帶領，用軟體工程紀律交付。</p>
       <h2 class="cm__ask" id="cm-ask">依你現在的工作，先讀這四篇</h2>
       <ul class="sq" aria-labelledby="cm-ask">{% for r in page.agentic_starts %}
-        <li><button type="button" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="cm-r{{ forloop.index0 }}" data-role="{{ forloop.index0 }}">{{ r.who }}</button><div class="sq__a{% if forloop.first %} is-on{% endif %}" id="cm-r{{ forloop.index0 }}"><div><ol class="cm__r">{% for p in r.posts %}{% assign hit = site.posts | where: "slug", p.slug | first %}{% for s in order %}{% if s == p.slug %}{% assign at = forloop.index0 %}{% endif %}{% endfor %}<li data-to="{{ at }}"><a href="{{ hit.url | relative_url }}">{{ hit.title }}</a><span><b>第 {{ at | plus: 1 }} 站</b>{{ p.why }}</span></li>{% endfor %}</ol></div></div></li>{% endfor %}
+        <li><button type="button" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="cm-r{{ forloop.index0 }}" data-role="{{ forloop.index0 }}">{{ r.who }}</button><div class="sq__a{% if forloop.first %} is-on{% endif %}" id="cm-r{{ forloop.index0 }}"><div><ol class="cm__r">{% for p in r.posts %}{% assign hit = site.posts | where: "slug", p.slug | first %}{% for s in order %}{% if s == p.slug %}{% assign at = forloop.index0 %}{% endif %}{% endfor %}<li data-to="{{ at }}" data-n="{{ at | plus: 1 }}"><a href="{{ hit.url | relative_url }}">{{ hit.title }}</a><span><b>第 {{ at | plus: 1 }} 站</b>{{ p.why }}</span></li>{% endfor %}</ol>{% if r.more %}<p class="cm__x">{% for m in r.more %}{% assign h = m.url | slice: 0, 1 %}<a class="sk" href="{% if h == '#' %}{{ m.url }}{% else %}{{ m.url | relative_url }}{% endif %}">{{ m.t }}</a>{% endfor %}</p>{% endif %}</div></div></li>{% endfor %}
       </ul>
     </div>
 
     <div class="cm__why">
       <p>在公司推 Claude Code 的這段時間，我觀察到一個違反直覺的現象：<strong>越懂軟體工程、越有專案管理底子的人，越能把 AI 用出價值</strong>。AI 沒有把所有人拉到同一條起跑線，它放大了一個人原本怎麼思考、怎麼拆解、怎麼判斷品質的差異。</p>
       {% assign two = page.agentic_groups[0].posts.size | plus: 1 %}{% assign three = two | plus: page.agentic_groups[1].posts.size %}<p>這個系列就是這套方法的完整記錄：從第 1 站的<strong>心法</strong>（為什麼建造者勝過衡量者）、第 {{ two }} 站的<strong>引導法</strong>（ORID、SDD 規格驅動開發），到第 {{ three }} 站的<strong>實戰工作流</strong>（Claude Code 的治理、設計、最佳實踐）。不是工具教學的集合，而是一套「慢即是快」的交付紀律。</p>
+    </div>
+    <div class="cm__go">
+      <p class="cm__gs">{% assign from = 1 %}{% for g in page.agentic_groups %}{% assign hh = g.heading | split: ' — ' %}<a class="sk" href="#part-{{ forloop.index }}">第 {{ from }} 站・{{ hh[0] }}</a>{% assign from = from | plus: g.posts.size %}{% endfor %}</p>
+      <div class="ca__v cm__v" id="cm-v" role="group" aria-label="文章要怎麼排" hidden><button type="button" data-v="road" aria-pressed="true"><i class="bi bi-signpost-split-fill" aria-hidden="true"></i>沿著山路讀</button><button type="button" data-v="card" aria-pressed="false"><i class="bi bi-grid-3x2-gap-fill" aria-hidden="true"></i>大圖卡片</button></div>
     </div>
 
     {% assign step = 0 %}{% for group in page.agentic_groups %}{% assign hh = group.heading | split: ' — ' %}
@@ -125,7 +135,7 @@ agentic_groups:
       <p><b>{{ hh[1] }}。</b>{{ group.intro }}</p>
     </div>
     <ol class="cm__l" start="{{ step | plus: 1 }}">{% for slug in group.posts %}{% assign step = step | plus: 1 %}{% assign hit = site.posts | where: "slug", slug | first %}{% assign cover = hit.cover_image %}{% assign mini = cover | replace: '.jpg', '-mini.webp' | replace: '.jpeg', '-mini.webp' | replace: '.svg', '-mini.webp' %}{% unless minis contains mini %}{% assign mini = cover %}{% endunless %}{% assign big = cover | replace: '.jpg', '-card.jpg' | replace: '.jpeg', '-card.jpg' %}{% unless cards contains big %}{% assign big = cover %}{% endunless %}
-      <li data-stop="{{ step }}"><span class="cm__i"><img src="{{ mini | relative_url }}" srcset="{{ mini | relative_url }} 256w, {{ big | relative_url }} 640w" sizes="(max-width: 999px) 26vw, 400px" alt="" width="640" height="360"{% if hit.cover_position %} style="object-position: {{ hit.cover_position }}"{% endif %} loading="lazy" decoding="async"></span><h3><a href="{{ hit.url | relative_url }}">{{ hit.title }}</a></h3><p>{{ hit.description }}</p><time datetime="{{ hit.date | date: '%Y-%m-%d' }}">{{ hit.date | date: "%Y-%m-%d" }}</time></li>{% endfor %}
+      <li data-stop="{{ step }}"><span class="cm__i"><img src="{{ mini | relative_url }}" srcset="{{ mini | relative_url }} 256w, {{ big | relative_url }} 640w" sizes="(max-width: 999px) 30vw, 420px" alt="" width="640" height="360"{% if hit.cover_position %} style="object-position: {{ hit.cover_position }}"{% endif %} loading="lazy" decoding="async"></span><h3><a href="{{ hit.url | relative_url }}">{{ hit.title }}</a></h3><p>{{ hit.description }}</p><time datetime="{{ hit.date | date: '%Y-%m-%d' }}">{{ hit.date | date: "%Y-%m-%d" }}</time></li>{% endfor %}
     </ol>{% endfor %}
   </div>
 </section>
@@ -152,4 +162,4 @@ agentic_groups:
 </section>
 
 </main>
-<script type="module" src="{{ '/assets/js/survey/climb.js' | relative_url }}?v=20261227-1"></script>
+<script type="module" src="{{ '/assets/js/survey/climb.js' | relative_url }}?v=20261227-2"></script>

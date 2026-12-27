@@ -5,12 +5,12 @@ seo_title: 媒體報導｜TIME、FHM、誠品提案、華視到動區動趨｜�
 description: "史旺基（蕭宇程）歷年媒體報導、新聞專訪、雜誌刊載與相關報導彙整，收錄華視、蘋果日報、民視、ETtoday、DIGIPHOTO、欣攝影、TIME Magazine、動區動趨等媒體對攝影作品、NFT策展與區塊鏈技術的報導。"
 keywords: "史旺基,媒體報導,新聞,華視,民視,動區動趨,DIGIPHOTO,欣攝影,TIME Magazine,PX3,IPA,NFT"
 nav_active: press
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-27
 og_image: /assets/img/press/og-press.jpg
 og_image_alt: 一張紅球照片從印刷滾筒後面印出來，旁邊是刊登過的媒體名稱
 extra_head: |
-  <link href="/assets/css/survey.css?v=20261227-1" rel="stylesheet">
-  <link href="/assets/css/press.css?v=20261226-1" rel="stylesheet">
+  <link href="/assets/css/survey.css?v=20261227-2" rel="stylesheet">
+  <link href="/assets/css/press.css?v=20261227-1" rel="stylesheet">
   <link rel="preload" as="image" type="image/webp" href="/assets/img/redball-960.webp" imagesrcset="/assets/img/redball-480.webp 480w, /assets/img/redball-960.webp 960w, /assets/img/redball-1600.webp 1600w" imagesizes="(max-width: 899px) 90vw, 43vw">
 breadcrumbs:
   - name: 主頁
@@ -39,12 +39,13 @@ breadcrumbs:
         {% for row in site.data.press.wall %}<p style="--n:{{ row.n }}">{% for n in row.names %}<a href="#{{ n.to }}" data-ink>{{ n.t }}</a> {% endfor %}</p>
         {% endfor %}
       </nav>
+      <p class="pf__c">為避免外部連結失效導致資料遺失，有 {{ saved }} 則報導已建立站內備份存檔。標示「站內存檔」的可以點進去讀完整內容；標示「網路存檔」的，連到外部網站備份下來的版本；標示「原文已失效」的，存檔時就打不開了，留著媒體、日期和標題。</p>
     </header>
     {% for y in site.data.press.years %}
-    <section class="py{% if y.list[0].photos %} py--p{% endif %}" id="y{{ forloop.index }}" aria-labelledby="yh{{ forloop.index }}">
+    <section class="py{% if y.list[0].photos or y.list[0].tv %} py--p{% endif %}" id="y{{ forloop.index }}" aria-labelledby="yh{{ forloop.index }}">
       <h2 class="py__y{% if y.cjk %} py__y--t{% endif %}" id="yh{{ forloop.index }}"><span data-ink>{{ y.year }}</span></h2>
       <ol class="py__l">
-        {% for e in y.list %}<li class="pe{% if e.photos %} pe--p{% endif %}" id="{{ e.id }}">
+        {% for e in y.list %}<li class="pe{% if e.photos or e.tv %} pe--p{% endif %}" id="{{ e.id }}">
           <div class="pe__b"><div class="pe__s">
             <p class="pe__n" data-ink>{{ e.source }}</p>
             <p class="pe__d"><span>{{ e.kind }}</span>{% if e.date %} <span>{{ e.date }}</span>{% endif %}{% if e.note %} <span>{{ e.note }}</span>{% endif %}{% if e.by %} <span>{{ e.by }}</span>{% endif %}</p>
@@ -58,12 +59,11 @@ breadcrumbs:
           {% for p in e.photos %}<figure class="pp pp--{{ forloop.index }}" style="--r:{{ p.w }}/{{ p.h }}">
             <div class="pp__i"><img src="{{ p.src | relative_url }}" width="{{ p.w }}" height="{{ p.h }}" alt="{{ p.alt }}" loading="lazy" decoding="async"></div>
             <figcaption>{{ p.cap }}</figcaption>
-          </figure>{% endfor %}
+          </figure>{% endfor %}{% if e.tv %}<figure class="pp pp--1 pp--tv" style="--r:16/9"><a class="tk__v" href="https://www.youtube.com/watch?v={{ e.tv }}" target="_blank" rel="noopener" data-tv="{{ e.tv }}"><img src="https://i.ytimg.com/vi/{{ e.tv }}/maxresdefault.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>在 <i class="bi bi-youtube" aria-hidden="true"></i> YouTube 觀看</span><b class="visually-hidden">{{ e.title }}</b></a></figure>{% endif %}
         </li>{% endfor %}
       </ol>
     </section>{% endfor %}
 
-    <p class="pr__c">為避免外部連結失效導致資料遺失，有 {{ saved }} 則報導已建立站內備份存檔。標示「站內存檔」的可以點進去讀完整內容；標示「原文已失效」的，存檔時就打不開了，留著媒體、日期和標題。</p>
   </div>
   <div class="pr__roll" id="pr-roll" aria-hidden="true"><i class="pr__hit"></i></div>
 </section>
@@ -72,9 +72,10 @@ breadcrumbs:
   <div class="s-in">
     <h2 class="s-h" id="pz-h">想採訪、邀稿或合作，<wbr><em>直接寫給我</em></h2>
     <p class="s-p">攝影、AI 和區塊鏈的題目都可以談。先告訴我題目、時間，還有會刊在哪裡。</p>
-    <p class="sa"><a class="sb" href="{{ '/contact/?service=general&from=press' | relative_url }}">寫給史旺基</a><a class="sk" href="{{ '/photography/awards/' | relative_url }}">攝影獲獎紀錄</a><a class="sk" href="{{ '/story/' | relative_url }}">史旺基的故事</a></p>
+    <p class="sa"><a class="sb" href="{{ '/contact/?service=press&from=press' | relative_url }}">寫給史旺基</a><a class="sk" href="{{ '/photography/awards/' | relative_url }}">攝影獲獎紀錄</a><a class="sk" href="{{ '/story/' | relative_url }}">史旺基的故事</a></p>
     {% include contact-fallback.html service="general" position="press_end" %}
   </div>
 </section>
 </main>
-<script type="module" src="{{ '/assets/js/press.js' | relative_url }}?v=20261226-1"></script>
+<script src="{{ '/assets/js/survey/page.js' | relative_url }}?v=20261226-1" defer></script>
+<script type="module" src="{{ '/assets/js/press.js' | relative_url }}?v=20261227-1"></script>
