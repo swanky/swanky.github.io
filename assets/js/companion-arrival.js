@@ -1,33 +1,18 @@
 // Keep first_touch intact. Only known referrals to their intended landing page count.
 (() => {
-  const routes = [
-    ['poteto_club', 'poteto_club', 'all-code-is-slop', '/technical/all-code-is-slop-verification-evidence/'],
-    ['poteto_club', 'poteto_club', 'game-feel', '/technical/xqc-ai-livestream/'],
-    ['gmf', 'agent_receipt', 'research', '/technical/gmf-studio/'],
-    ['marvel_atlas', 'reader_atlas', 'footer', '/readers/atlas/']
-  ];
-  for (const [key, path] of [
-    ['hands_study', '/photography/portrait-style/'],
-    ['needle', '/jinpingmei/comic/cast/'],
-    ['fan', '/games/plum/'],
-    ['pearl', '/jinpingmei/photobook/pan-jinlian-she-sees-it-first/'],
-    ['blue', '/photography/learn/'],
-    ['line', '/photography/swanky-ji-open-worlds/']
-  ]) {
-    const slots = ['pearl', 'blue', 'line'].includes(key) ? ['pair_' + key, 'essay_' + key] : [key];
-    for (const slot of slots) routes.push(['portrait_style_atlas', 'portrait_dialogue', slot, path]);
-  }
-
+  const route = document.currentScript?.dataset;
+  if (!route?.topics || route.path !== location.pathname || !window.gtag) return;
   const query = new URLSearchParams(location.search);
-  if (query.get('utm_medium') !== 'referral' || !window.gtag) return;
-  const entry = routes.find(([source, campaign, slot, path]) =>
-    path === location.pathname && source === query.get('utm_source') && campaign === query.get('utm_campaign') &&
-    (slot === query.get('utm_content') || (source === 'poteto_club' && 'en_' + slot === query.get('utm_content'))));
-  if (!entry) return;
-  const params = { companion: entry[0], topic: entry[2] };
+  if (query.get('utm_medium') !== 'referral' || route.source !== query.get('utm_source') ||
+      route.campaign !== query.get('utm_campaign')) return;
+  const content = query.get('utm_content');
+  const topic = route.topics.split(',').find(slot =>
+    slot === content || (route.englishAlias === 'true' && 'en_' + slot === content));
+  if (!topic) return;
+  const params = { companion: route.source, topic };
   window.gtag('event', 'site_arrival', params);
 
-  if (entry[2] === 'hands_study') {
+  if (topic === 'hands_study') {
     // Only the three original works in the exercise, once per page.
     const prints = document.querySelector('#prints');
     const follow = event => {

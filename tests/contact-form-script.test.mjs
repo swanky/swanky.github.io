@@ -24,9 +24,21 @@ test('送出攔截與成功事件都在', () => {
 });
 
 test('每一種服務都有自己的開頭；兩種企業培訓和課程頁結尾的邀請一字不差', () => {
-  const LEADS = new Function(`${src.match(/var LEADS = \{[\s\S]*?\n {4}\};/)[0]} return LEADS;`)(), read = (p) => readFileSync(fileURLToPath(new URL(`../${p}`, import.meta.url)), 'utf8');
-  const keys = [...src.matchAll(/<option value="([a-z0-9_]+)"/g)].map((m) => m[1]).filter((k) => k !== 'general');
-  assert.deepEqual(Object.keys(LEADS).sort(), keys.sort());
-  for (const [k, [h, p]] of Object.entries(LEADS)) { assert.ok(h.length <= 16 && p.includes('2 個工作天內回信'), k); assert.doesNotMatch(p, /元|NT|報價單/, k); }
-  assert.ok(read('education/agentic-engineering/index.html').includes(`來信${LEADS.agentic_engineering_training[1]}`)); assert.ok(read('education/crypto/enterprise.html').includes(`來信${LEADS.web3_training[1]}`));
+  const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+  const topics = JSON.parse(read('_data/contact_topics.json'));
+  const byId = Object.fromEntries(topics.map(t => [t.id, t]));
+  assert.deepEqual(topics.map(t => t.id), [
+    'ai_agent_consulting', 'web3_consulting', 'technical', 'ai_workshop', 'agentic_engineering_training',
+    'web3_training', 'ai_crypto_research', 'model_coaching', 'commission_photography', 'photography', 'press', 'general'
+  ]);
+  assert.match(src, /for topic in site\.data\.contact_topics/);
+  for (const { id, label, title, lead, hint } of topics) {
+    assert.ok(label, id);
+    if (id === 'general') continue;
+    assert.ok(title && title.length <= 16 && lead.includes('2 個工作天內回信'), id);
+    assert.doesNotMatch(lead, /元|NT|報價單/, id);
+    if (id !== 'technical') assert.ok(hint, id);
+  }
+  assert.ok(read('education/agentic-engineering/index.html').includes('來信' + byId.agentic_engineering_training.lead));
+  assert.ok(read('education/crypto/enterprise.html').includes('來信' + byId.web3_training.lead));
 });

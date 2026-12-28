@@ -30,12 +30,14 @@ test('手機主選單同步開關語意，並支援 Escape 關閉與焦點返回
 test('分類高亮使用有效屬性，攝影選單和總覽都能找歷年記錄', () => {
   const [navigation, overview] = header.split('<div id="site-overview"');
   assert.doesNotMatch(navigation, /(?:class|aria-current)=\\/);
+  const nav = JSON.parse(read('_data/navigation.json'));
   for (const section of ['photography', 'technical', 'education', 'nft']) {
-    assert.ok(navigation.includes(`nav_active == '${section}' %} class="active" aria-current="true"`), section);
+    assert.ok(nav.primary.includes(section) && nav.links[section].index_label, section);
   }
-  for (const area of [navigation, overview]) {
-    assert.ok(area.includes("'/photography/archive/' | relative_url"));
-  }
+  assert.match(navigation, /nav_active == section_id %\} class="active" aria-current="true"/);
+  assert.match(overview, /section\.overview_items \| default: section\.children/);
+  assert.equal(nav.links.archive.url, '/photography/archive/');
+  assert.ok(nav.links.works.children.includes('archive') && nav.links.photography.overview_items.includes('archive'));
 });
 
 test('手機分類展開狀態與鍵盤操作會隨抽屜開關同步', () => {

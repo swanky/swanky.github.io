@@ -29,9 +29,12 @@ test('十個練習都在原來的主題內，入口不再引用已撤下的讀�
 });
 
 test('比特幣專題與圖鑑都能從總覽和搜尋抵達', () => {
-  const header = read('_includes/header.html').split('id="site-overview"').at(-1);
+  const { links, overview } = JSON.parse(read('_data/navigation.json'));
+  assert.ok(overview.includes('more') && links.more.children.includes('readers'));
+  assert.ok(overview.includes('education') && links.education.children.includes('crypto') && links.crypto.children.includes('bitcoin'));
+  const targets = [links.bitcoin.url, links.readers.url];
   for (const path of ['/education/crypto/bitcoin-atlas/','/readers/atlas/']) {
-    assert.ok(header.includes(path));
+    assert.ok(targets.includes(path));
     assert.ok(read('llms.txt').includes('https://swanky.github.io'+path+')'));
   }
   assert.ok(read('education/crypto/bitcoin-atlas/index.html').includes('比特幣人物'));

@@ -8,7 +8,7 @@ h2 標題與 18px 規格受 tests/heading-hierarchy 鎖定；分區索引與 hea
       <div class="row">
 
         <div class="col-lg-5 footer-brand">
-          <a class="footer-logo" href="{{ '/' | relative_url }}" aria-label="回到首頁"><img src="{{ '/assets/img/Swanky_Logo_w.svg' | relative_url }}" alt="Swanky Studio 史旺基工作室" width="120" height="40" loading="lazy"></a>
+          <a class="footer-logo" href="{{ site.data.navigation.links.home.url | relative_url }}" aria-label="回到首頁"><img src="{{ '/assets/img/Swanky_Logo_w.svg' | relative_url }}" alt="Swanky Studio 史旺基工作室" width="120" height="40" loading="lazy"></a>
           <p class="footer-tagline">史旺基 Swanky Hsiao<br>得獎攝影師 × 大型電信業技術主管 × AI 與 Web3 教育者</p>
           <p class="footer-statement">攝影寫真、技術顧問、教育訓練與自我探索工具——同一個人的多重身分，都在這個網站交會。</p>
         </div>
@@ -17,17 +17,17 @@ h2 標題與 18px 規格受 tests/heading-hierarchy 鎖定；分區索引與 hea
           <h2>聯絡方式</h2>
           <p>熱愛攝影、研究區塊鏈，有什麼新奇有趣的項目嗎？任何合作歡迎洽詢聯繫。</p>
           <p>
-            <strong>Email:</strong> <a href="mailto:{{ site.email }}" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'footer_email',service:'general',cta_position:'footer',from_page:window.location.pathname});}">{{ site.email }}</a>
+            <strong>Email:</strong> <a href="mailto:{{ site.email | escape }}" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'footer_email',service:'general',cta_position:'footer',from_page:window.location.pathname});}">{{ site.email | escape }}</a>
           </p>
-          <a class="footer-cta" href="{{ '/contact/' | relative_url }}?service=general&from=footer" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'footer',service:'general',cta_position:'footer',from_page:window.location.pathname});}">來信洽詢合作</a>
+          <a class="footer-cta" href="{{ site.data.navigation.links.contact.url | relative_url }}?service=general&from=footer" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'footer',service:'general',cta_position:'footer',from_page:window.location.pathname});}">來信洽詢合作</a>
 
         </div>
 
         <div class="col-lg-3 col-md-6 footer-info">
           <h2>社群平台</h2>
           <div class="social-links mt-3">
-            {% for link in site.data.social_links %}
-            <a href="{{ link.url }}" class="{{ link.class }}" target="_blank" rel="noopener noreferrer" aria-label="{{ link.name }}"><i class="bx {{ link.icon }}"></i></a>
+            {% assign social_icons = site.data.social_links | where_exp: "profile", "profile.icon" %}{% for link in social_icons %}
+            <a href="{{ link.url | escape }}" class="{{ link.id }}" target="_blank" rel="noopener noreferrer" aria-label="{{ link.name | escape }}"><i class="bx {{ link.icon }}"></i></a>
             {% endfor %}
           </div>
           <p class="footer-substack mt-3">電子報：{% include substack-link.html placement="footer" text="Swanky Exposure（Substack）&nearr;" %}</p>
@@ -36,16 +36,10 @@ h2 標題與 18px 規格受 tests/heading-hierarchy 鎖定；分區索引與 hea
       </div>
 
       <nav class="footer-nav" aria-label="網站分區">
-        <a href="{{ '/story/' | relative_url }}">三個宇宙</a>
-        <a href="{{ '/photography/' | relative_url }}">攝影寫真</a>
-        <a href="{{ '/technical/' | relative_url }}">技術顧問</a>
-        <a href="{{ '/education/' | relative_url }}">教育訓練</a>
-        <a href="{{ '/explore/' | relative_url }}">自我探索</a>
-        <a href="{{ '/books/' | relative_url }}">古典文學</a>
-        <a href="{{ '/press/' | relative_url }}">媒體報導</a>
-        <a href="{{ '/nft/' | relative_url }}">NFT 策展</a>
-        <a href="{{ '/technical/articles/' | relative_url }}">專欄文章</a>
-        <a href="{{ '/feed.xml' | relative_url }}">RSS 訂閱</a>
+        {%- for section_id in site.data.navigation.footer -%}
+          {%- assign section = site.data.navigation.links[section_id] -%}
+          <a href="{{ section.url | relative_url }}">{{ section.label | escape }}</a>
+        {%- endfor %}
       </nav>
     </div>
   </div>

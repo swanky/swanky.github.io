@@ -18,7 +18,7 @@ routes = {
   "marvel" => %w[readers/atlas]
 }
 homes = routes.keys.to_h do |key|
-  home = key == "portrait" ? File.read("_data/portrait_style.yml")[/^home: (\S+)/, 1] : flags.fetch(key).fetch("home")
+  home = flags.fetch(key).fetch("home")
   [key, URI(home).host]
 end
 
@@ -28,9 +28,26 @@ def check(path, html, routes, homes, flags)
     homes.fetch(key) if flags["enabled"] && flags[key]["enabled"] && pages.include?(path)
   end.sort
   abort "#{path}: expected #{expected}, found #{hosts}" unless hosts == expected
+  landing = routes.keys.find do |key|
+    flags["enabled"] && flags[key]["enabled"] && flags[key].fetch("landings").key?("/#{path}/")
+  end
+  scripts = html.scan(/<script\b[^>]*companion-arrival\.js[^>]*>/)
+  abort "#{path}: unexpected arrival script count" unless scripts.size == (landing ? 1 : 0)
+  if landing
+    site = flags.fetch(landing)
+    topics = site.fetch("landings").fetch("/#{path}/").join(",")
+    script = scripts.first
+    { "path" => "/#{path}/", "source" => site.fetch("source"), "campaign" => site.fetch("campaign"), "topics" => topics }.each do |field, value|
+      abort "#{path}: bad #{field}" unless script.include?(%(data-#{field}="#{value}"))
+    end
+    abort "#{path}: bad alias" unless script.include?('data-english-alias="true"') == !!site["english_alias"]
+  end
   return unless routes.values.any? { |pages| pages.include?(path) }
 
   abort "#{path}: empty link" if html.match?(/<a\b[^>]*\bhref=["']["']/i)
+  if path == "photography/models" && html.match?(%r{<aside\b[^>]*>\s*</aside>})
+    abort "#{path}: empty aside after disabling portrait"
+  end
   anchors = {
     "technical/gmf-studio" => %w[counter receipt voices],
     "technical/all-code-is-slop-verification-evidence" => %w[pr-lab],
@@ -64,6 +81,27 @@ if ARGV.include?("--switches")
     end
     puts "disabled=#{disabled} pages=#{pages.size} OK"
   end
+  # The photography menu must still open a local reading page when lessons are hidden.
+  if Jekyll.env == "production"
+    require "nokogiri"
+    photo = pages.find { |p| p.url == "/photography/" }
+    links = site.data.fetch("navigation").fetch("links")
+    [false, true].each do |launched|
+      site.data["photo_learn"]["launched"] = launched
+      original = photo.content
+      doc = Nokogiri::HTML(Jekyll::Renderer.new(site, photo).run)
+      photo.content = original
+      parent = doc.css("#primary-navigation .dropdown > a").find { |a| a.at_css("span")&.text == links["reading"]["label"] }
+      target = links.fetch(launched ? "learn" : "notes").fetch("url")
+      abort "reading dropdown target" unless parent && parent["href"] == target
+      %w[#primary-navigation #site-overview].each do |id|
+        urls = doc.css("#{id} a").map { |a| a["href"] }
+        abort "photo lessons in #{id}" unless urls.include?(links["learn"]["url"]) == launched
+        abort "missing local study" unless urls.include?(links["portrait"]["url"]) && urls.include?(links["notes"]["url"])
+      end
+      puts "photo_learn=#{launched} menu and overview OK"
+    end
+  end
   exit
 end
 
@@ -77,7 +115,7 @@ Find.find("_site") do |file|
   path = file.delete_prefix("_site/").delete_suffix("/index.html")
   html = File.binread(file)
   count += 1
-  next unless paths.include?(path) || html.include?("chatgpt.site")
+  next unless paths.include?(path) || html.include?("chatgpt.site") || html.include?("companion-arrival.js")
   check(path, html, routes, homes, flags)
   seen << path
 end

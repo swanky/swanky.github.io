@@ -101,10 +101,10 @@ test('洽詢頁：認得兩個顧問頁帶來的答案，每種主題都有對�
   assert.ok(read('assets/js/survey/walk.js').includes('sessionStorage.setItem(`brief:${kind}_route`, note)'));
   // 程式沒跑起來時，不能讓瀏覽器自己把姓名和信箱送進網址
   assert.match(src, /<form [^>]*id="contact-form"[^>]*method="post"/); assert.match(src, /id="cf-submit" disabled>/); assert.ok(src.lastIndexOf('button.disabled = false;') > src.indexOf("form.addEventListener('submit'"));
-  const pics = new Function(`${src.match(/var PICS = \{.*?\};/s)[0]} return PICS;`)();
-  const topics = all(src, /<option value="([a-z0-9_]+)"/g).map((m) => m[1]);
-  for (const k of Object.keys(pics)) assert.ok(topics.includes(k), k);
-  for (const k of new Set([...Object.values(pics), 'table'])) { const rule = css.match(new RegExp(`\\.ct\\[data-pic=${k}\\] \\{ --pic: url\\("\\.\\./(.+?)"\\)`)); assert.ok(rule && existsSync(at(`assets/${rule[1]}`)), k); }
+  const topics = JSON.parse(read('_data/contact_topics.json'));
+  assert.deepEqual(topics.filter(t => t.hide_safety_note).map(t => t.id), ['model_coaching', 'commission_photography', 'photography', 'press']);
+  assert.equal(topics.filter(t => t.pic).length, 9);
+  for (const k of new Set(topics.map(t => t.pic || 'table'))) { const rule = css.match(new RegExp(`\\.ct\\[data-pic=${k}\\] \\{ --pic: url\\("\\.\\./(.+?)"\\)`)); assert.ok(rule && existsSync(at(`assets/${rule[1]}`)), k); }
   // 欄位名稱是表單服務商認的，改名會整封被退件
   for (const n of ['fi-text-name', 'fi-sender-email', 'fi-select-topic', 'fi-text-message', '_gotcha', 'fi-text-from_page', 'fi-text-source']) assert.ok(src.includes(`name="${n}"`), n);
 });
@@ -123,6 +123,15 @@ test('樣式與頁面引用的圖檔、程式都存在', () => {
   for (const [, u] of all(css, /url\("\.\.\/(.+?)"\)/g)) assert.ok(existsSync(at(`assets/${u}`)), u);
   for (const p of Object.values(PAGES)) for (const [, u] of all(full(p), /['"(](\/assets\/(?:img|css|js)\/[\w./-]+\.(?:webp|jpe?g|png|svg|css|js))/g)) assert.ok(existsSync(at(u.slice(1))), `${p} → ${u}`);
   for (const f of readdirSync(at('assets/js/survey'))) for (const [, u] of all(read(`assets/js/survey/${f}`), /from '\.\/([\w-]+\.js)/g)) assert.ok(existsSync(at(`assets/js/survey/${u}`)), `${f} → ${u}`);
+});
+
+test('八頁共用同一個 survey.css 版本，頁面只指定是否載入', () => {
+  const head = read('_includes/head.html');
+  assert.match(head, /if page\.use_survey %\}<link href="\{\{ '\/assets\/css\/survey\.css' \| relative_url \}\}\?v=[\w-]+"/);
+  for (const file of [...Object.values(PAGES), 'technical/articles.html', 'technical/agentic-engineering/index.html', 'press/index.html']) {
+    assert.match(read(file), /^use_survey: true$/m, file);
+    assert.doesNotMatch(read(file), /survey\.css\?v=/, file);
+  }
 });
 
 test('同一支共用檔在五頁用同一個版本號', () => {

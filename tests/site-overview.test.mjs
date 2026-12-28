@@ -9,6 +9,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const read = (path) => readFileSync(join(root, path), 'utf8');
 
 const header = read('_includes/header.html');
+const nav = JSON.parse(read('_data/navigation.json'));
+const links = nav.links;
 const head = read('_includes/head.html');
 const mainJs = read('assets/js/main.js');
 const css = read('assets/css/site-overview.css');
@@ -21,11 +23,13 @@ test('navbar 原樣保留，總覽面板是補充不是替代', () => {
 });
 
 test('總覽面板分組沿用 navbar 分類且資料驅動', () => {
-  for (const group of ['攝影寫真', '技術顧問', '教育訓練', '自我探索', '古典文學']) {
-    assert.ok(header.includes(`>${group}</a></h3>`), `缺少分組 ${group}`);
-  }
-  assert.match(header, /{% for t in nav_tools %}/, '自我探索工具需由資料檔生成');
-  assert.match(header, /{% for b in site\.data\.books %}/, '書單需由資料檔生成');
+  const groups = nav.overview.filter(key => key !== 'more');
+  assert.deepEqual(groups.map(key => links[key].label), ['攝影寫真', '技術顧問', '教育訓練', '自我探索', '古典文學']);
+  assert.ok(groups.every(key => nav.primary.includes(key)));
+  assert.match(header, /for section_id in nav\.primary/);
+  assert.match(header, /for section_id in nav\.overview/);
+  assert.match(header, /for t in nav_tools/, '自我探索工具需由資料檔生成');
+  assert.match(header, /for b in site\.data\.books/, '書單需由資料檔生成');
 });
 
 test('總覽面板具備舊瀏覽器退路與可及性狀態', () => {
@@ -42,20 +46,38 @@ test('總覽樣式表有掛進 head', () => {
 });
 
 test('主選單的漫畫只列在金瓶梅宇宙子選單內', () => {
-  const primary = header.split('<div id="site-overview"')[0];
-  const universe = primary.match(/<span>金瓶梅宇宙<\/span>[^]*?<\/a>\s*<ul>([^]*?)<\/ul>/)?.[1];
-  const comic = "'/jinpingmei/comic/' | relative_url";
-  assert.ok(universe?.includes(comic));
-  assert.equal(primary.split(comic).length - 1, 1);
+  assert.ok(nav.primary.includes('books') && links.books.children.includes('jinpingmei'));
+  assert.ok(links.jinpingmei.children.includes('comic'));
+  assert.equal(links.comic.url, '/jinpingmei/comic/');
+  assert.equal(links.comic.skip_transition, true);
+  assert.deepEqual(Object.keys(links).filter(id => links[id].children?.includes('comic')), ['jinpingmei']);
 });
 
-test('總覽與主選單都能直接回首頁、查找漫畫和攝影歷年記錄', () => {
-  const [primary, overview] = header.split('<div id="site-overview"');
-  for (const part of [primary, overview]) {
-    for (const path of ['/', '/jinpingmei/comic/', '/photography/archive/']) {
-      assert.ok(part.includes(`href="{{ '${path}' | relative_url }}`), path);
-    }
+test('三組導覽的代號都有目的地，攝影總覽可另排序，所有主選單入口都能從總覽找到', () => {
+  const walk = (ids, panel, depth = 0) => {
+    assert.ok(depth <= 2, '選單最多展開兩層');
+    assert.equal(new Set(ids).size, ids.length);
+    return ids.flatMap(id => {
+      const link = links[id];
+      assert.ok(link?.label, id);
+      if (link.target) assert.ok(link.children.includes(link.target), id);
+      const children = (panel && link.overview_items) || link.children;
+      if (id !== 'more') assert.match((link.target ? links[link.target] : link).url, /^\/(?!\/)/, id);
+      return [...(link.url ? [link.url] : []), ...(children ? walk(children, panel, depth + 1) : [])];
+    });
+  };
+  const primary = walk(nav.primary, false);
+  const overview = walk(nav.overview, true);
+  for (const list of [primary, overview]) {
+    assert.equal(list.length, new Set(list).size);
+    for (const path of ['/', '/jinpingmei/comic/', '/photography/archive/']) assert.ok(list.includes(path), path);
   }
+  assert.deepEqual(new Set(overview), new Set([...primary, '/readers/atlas/']));
+  assert.deepEqual(nav.footer, ['story', 'photography', 'technical', 'education', 'explore', 'books', 'press', 'nft', 'articles', 'feed']);
+  for (const id of nav.footer) assert.ok(links[id]?.url, id);
+  assert.equal(links.contact.url, '/contact/');
+  assert.deepEqual(Object.values(links).filter(link => link.url).map(link => link.url).sort(),
+    [...overview, '/contact/', '/feed.xml'].sort());
   assert.ok(!header.includes('class=\\"active'), '避免把反斜線寫入 HTML 屬性');
   assert.ok(header.includes('data-index="{{ \'/assets/data/site-pages.json\' | relative_url }}'));
   assert.match(read('_includes/scripts.html'), /assets\/js\/site-finder\.js/);

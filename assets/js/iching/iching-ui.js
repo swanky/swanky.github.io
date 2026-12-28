@@ -7,7 +7,7 @@ import { buildReading } from './iching-data-texts.js';
 import { buildHexSvg } from './iching-svg.js';
 import { recommendTopic, TOPICS } from '../tarot/tarot-spreads.js';
 import { $, setHTML, setText, show, on, gtag, esc } from '../core/core-dom.js';
-import { inquiryMailto } from '../core/core-funnel.js';
+import { inquiryMailto } from '../core/core-funnel.js?v=20261228';
 
 let lastCast = null;
 

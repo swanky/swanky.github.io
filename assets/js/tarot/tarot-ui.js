@@ -10,7 +10,7 @@ import { faceSvg, backSvg, DECKS, DECK_KEYS } from './tarot-card-image.js';
 import { exportReadingPng } from './tarot-export-svg.js';
 import { createOverlay } from './tarot-overlay.js';
 import { $, setHTML, setText, show, on, gtag, esc } from '../core/core-dom.js';
-import { inquiryMailto } from '../core/core-funnel.js';
+import { inquiryMailto } from '../core/core-funnel.js?v=20261228';
 import { buildMemo, memoFormHtml, readMemo, downloadMemoMarkdown, exportMemoPng, downloadReviewIcs } from './tarot-memo.js';
 import { addEntry } from './tarot-journal-store.js';
 

@@ -58,7 +58,7 @@ NFT策展       /nft/          ← separate mini-site, copied as-is (no layouts 
 - **文字**：`_data/advisory.yml`（合作方式、交付物、不做什麼、兩段互動的題目與結論、流程、公開成果、經歷）；資歷列表讀 `_data/enterprise_evidence.yml`，工作坊與培訓讀 `_data/courses/agentic_engineering.yml`。`ways` 的順序＝首屏沙盤的山頭順序（`hub.js` 的 `PEAKS`）。
 - **片段**：`_includes/survey/`（`process` 流程、`faq` 問答＋FAQPage、`evidence` 資歷、`workshop` 工作坊）。
 - **程式**：`assets/js/survey/`。`terrain.js` 即時地形（WebGL2，JS 的 `height()` 和 GLSL 的 `land()` 是同一條式子，要一起改）；`routes.js` 兩段互動的判斷（純函式，測試直接載入）；`hub.js` 首頁沙盤；`walk.js` AI 與 Web3 兩頁走進地形；`flow.js` AI 頁的瓶頸示意動畫；`page.js` 影片、換圖、複製重點。
-- **帶去洽詢頁**：按下「帶著這個結果來信」才把答案存進 `sessionStorage` 的 `brief:ai_route`、`brief:web3_route`（各存各的，不和教育區的 `edu_brief` 共用，才不會帶到別門課的舊內容）。看的是例子就寫「我參考的例子」，訪客自己的那一行留空。洽詢頁左邊的圖跟著主題換（頁面最下面的 `PICS`，圖檔在 `survey.css` 的 `.ct[data-pic]`）。
+- **帶去洽詢頁**：按下「帶著這個結果來信」才把答案存進 `sessionStorage` 的 `brief:ai_route`、`brief:web3_route`（各存各的，不和教育區的 `edu_brief` 共用，才不會帶到別門課的舊內容）。看的是例子就寫「我參考的例子」，訪客自己的那一行留空。洽詢頁左邊的圖跟著主題換（設定在 `_data/contact_topics.json` 的 `pic`，圖檔在 `survey.css` 的 `.ct[data-pic]`）。
 - **量測**：挑題目、按例子、作答都記 `advisory_decide`（`place`：`technical_hub`、`ai_route`、`web3_route`；`choice`：選了哪一題或得到哪個結論）。
 - **測試**：`tests/survey.test.mjs`。
 
@@ -117,9 +117,17 @@ Always use Jekyll's `relative_url` filter:
 
 ## Data Files (`_data/`)
 
+共用的 `survey.css` 由 `_includes/head.html` 統一載入和更新版本號。技術顧問、專欄列表、系列、企業內訓、洽詢與媒體報導等頁面設 `use_survey: true`，其他樣式依原本的 `extra_head` 追加。
+
 - `services.yml` — Homepage service cards (title, icon, color, description)
 - `divination_services.yml` — Self-discovery lab tool/service cards: `id, title, subtitle, category` (birth-map|inquiry|ritual|service|ethical-boundary), `status` (live|beta|coming-soon|manual-service|not-recommended), `visibility` (public|hidden|internal), `priority, phase, route, icon, input_type, use_cases, cta_label, note, related`; the `qimen` entry also carries `partner_cta {enabled,label,url}`. Public presentation fields only — internal scoring stays in the private plan doc. Rendered via `_includes/explore-category.html` + `explore-card.html`.
-- `social_links.yml` — Footer social media links (used via `{% for %}` loop)
+- `navigation.json` 共用主選單、網站總覽與頁尾。`links` 放名稱及路徑，`primary`、`overview`、`footer` 決定各自的順序。`children` 供選單和總覽共用。攝影區另以 `overview_items` 排序。課程、書單和探索工具仍由各自的資料檔產生。
+- `contact_topics.json` 控制 `/contact/` 的選項、標題、引言、填寫提示、插圖和保密提醒。`id` 也是舊連結的 `service` 和送出事件代號。
+- `social_links.yml` 保存公開帳號。有 `icon` 的帳號列在社群列，`homepage` 選出首頁結構化資料的帳號。故事頁的結構化資料使用全部帳號。
+- `companion_sites.json` 保存公開專站的 `home`、`enabled` 和回站規則。`portrait_style.yml` 只存五題的查詢條件，站內練習網址在 `navigation.json` 的 `links.portrait.url`。`poteto_reading.yml` 保存各篇的延伸閱讀。
+- `_config.yml` 的 `email`、`ga_measurement_id`、`forminit_id` 供模板讀取。工具從頁面上的 `site-contact` 取得信箱。`llms.txt` 的文字由人工維護，信箱由 Jekyll 代入。
+
+提交前跑 `npm test`。用正式環境建置後，跑 `npm run check:site` 驗證實際輸出。改到專站或攝影教學開關時，加跑 `JEKYLL_ENV=production bundle exec ruby tools/check-companion-sites.rb --switches`。
 
 ## Vendor Libraries (bundled in `assets/vendor/`)
 

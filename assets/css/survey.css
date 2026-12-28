@@ -585,7 +585,9 @@
   .ct__r { width: min(760px, 100% - var(--edge) - clamp(44px, 5vw, 92px)); margin-left: clamp(44px, 5vw, 92px); padding: clamp(34px, 6vh, 76px) 0 90px; }
 }
 @media (max-width: 999px) {
-  .ct__l::after { left: auto; top: 0; bottom: auto; width: 58%; height: 178px; -webkit-mask: linear-gradient(90deg, transparent, #000 46%), linear-gradient(0deg, transparent, #000 40%); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 46%), linear-gradient(0deg, transparent, #000 40%); mask-composite: intersect; }
+  /* 平板上不把 3:2 的桌面插圖拉寬，以免裁掉上方人物。 */
+  .ct[data-pic=photo] { --size: cover; }
+  .ct__l::after { left: auto; top: 0; bottom: auto; width: min(58%, 267px); height: 178px; -webkit-mask: linear-gradient(90deg, transparent, #000 46%), linear-gradient(0deg, transparent, #000 40%); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 46%), linear-gradient(0deg, transparent, #000 40%); mask-composite: intersect; }
   .ct__in, .ct__r { width: calc(100% - 40px); max-width: 720px; margin-inline: auto; }
   .ct__in { padding: 34px 0 30px; }
   .contact-wrap h1 { max-width: 7.2em; min-height: 100px; }

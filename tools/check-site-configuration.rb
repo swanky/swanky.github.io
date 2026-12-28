@@ -1,0 +1,129 @@
+# frozen_string_literal: true
+
+# Run after a production Jekyll build. Only reads local data and rendered files.
+require "cgi"
+require "date"
+require "json"
+require "nokogiri"
+require "uri"
+require "yaml"
+
+def page(path)
+  Nokogiri::HTML(File.read("_site#{path}index.html", encoding: "UTF-8"))
+end
+
+def hrefs(doc, selector)
+  doc.css(selector).map { |a| a["href"] }
+end
+
+def profiles(doc)
+  doc.css('script[type="application/ld+json"]').flat_map do |script|
+    record = JSON.parse(script.text)
+    record.fetch("@graph", [record])
+  end.select { |item| item.key?("sameAs") }
+end
+
+config = YAML.safe_load_file("_config.yml", aliases: true)
+nav = JSON.parse(File.read("_data/navigation.json"))
+topics = JSON.parse(File.read("_data/contact_topics.json"))
+social = YAML.safe_load_file("_data/social_links.yml")
+email = config.fetch("email")
+home = page("/")
+menu = hrefs(home, "#primary-navigation a")
+overview = hrefs(home, "#site-overview a")
+footer = hrefs(home, ".footer-nav a")
+
+learn_live = YAML.safe_load_file("_data/photo_learn.yml", permitted_classes: [Date], aliases: true).fetch("launched")
+nav.fetch("links").each do |id, item|
+  url = item["url"]
+  next unless url
+  next if id == "learn" && !learn_live
+  next if %w[feed contact].include?(id)
+
+  abort "missing from menu: #{url}" unless menu.include?(url) || id == "readers"
+  abort "missing from overview: #{url}" unless overview.include?(url)
+end
+
+expected_footer = nav.fetch("footer").map { |id| nav.fetch("links").fetch(id).fetch("url") }
+abort "footer order" unless footer == expected_footer
+targets = (menu + overview + footer).uniq
+targets.each do |target|
+  next if target == "mailto:#{email}" || target&.start_with?("https://")
+  abort "invalid target #{target.inspect}" unless target&.start_with?("/")
+  file = "_site" + target.split(/[?#]/).first
+  file += "index.html" if file.end_with?("/")
+  abort "#{target} has no local destination" unless File.file?(file)
+end
+
+{ "/" => "/", "/photography/" => "/photography/", "/technical/gmf-studio/" => "/technical/",
+  "/education/" => "/education/", "/human-design/" => "/explore/" }.each do |path, active|
+  abort "wrong active link on #{path}" unless hrefs(page(path), "#primary-navigation a[aria-current]") == [active]
+end
+puts "navigation menu=#{menu.size} overview=#{overview.size} footer=#{footer.size} targets=#{targets.size} OK"
+
+accounts = social.select { |s| s["homepage"] }.map { |s| s.fetch("url") }
+identities = profiles(home)
+abort "homepage identities" unless identities.map { |entity| entity["@type"] }.sort == %w[Organization Person]
+identities.each do |entity|
+  abort "homepage profile" unless entity["email"] == email && entity["sameAs"] == accounts
+end
+icons = social.select { |s| s["icon"] }.map { |s| s.fetch("url") }
+abort "footer profiles" unless hrefs(home, "#footer .social-links a") == icons
+%w[/story/ /story/classic/].each do |path|
+  abort "profile on #{path}" unless profiles(page(path)).map { |e| e["sameAs"] } == [social.map { |s| s.fetch("url") }]
+end
+%w[/human-design/ /human-design/relationship/ /tarot/draw/ /numerology/ /iching/].each do |path|
+  meta = page(path).css('meta[name="site-contact"]')
+  abort "missing contact on #{path}" unless meta.one? && meta.first["content"] == email
+end
+llms = File.read("_site/llms.txt")
+abort "llms.txt" unless llms.start_with?("# ") && llms.include?(email) && !llms.include?("{{")
+puts "social profiles, structured data, tool mail and llms.txt OK"
+
+survey_pages = %w[/technical/ /technical/articles/ /technical/agentic-engineering/
+                  /technical/ai-agent-consulting/ /technical/web3-consulting/ /enterprise/ /contact/ /press/]
+versions = survey_pages.map do |path|
+  styles = hrefs(page(path), 'link[rel="stylesheet"]')
+  shared = styles.select { |url| url.start_with?("/assets/css/survey.css?v=") }
+  abort "missing or duplicate survey stylesheet on #{path}" unless shared.one?
+  extra = styles.find { |url| url.match?(%r{/assets/css/(column|press)\.css}) }
+  abort "stylesheet order on #{path}" if extra && styles.index(extra) < styles.index(shared.first)
+  shared.first
+end
+abort "inconsistent survey stylesheet" unless versions.uniq.one?
+puts "shared stylesheet pages=#{versions.size} OK"
+
+contact = page("/contact/")
+options = contact.css("#cf-topic option")
+abort "default contact topic" unless contact.css("#cf-topic option[selected]").map { |o| o["value"] } == ["general"]
+abort "contact options" unless options.map { |o| o["value"] } == topics.map { |t| t.fetch("id") }
+options.zip(topics).each do |option, topic|
+  abort "contact label" unless option.text == topic.fetch("label")
+  %w[title lead hint pic].each do |key|
+    abort "#{topic['id']} #{key}" unless option["data-#{key}"] == topic[key].to_s
+  end
+  abort "safety note" unless (option["data-hide-safety"] == "true") == !!topic["hide_safety_note"]
+end
+abort "Forminit ID" unless contact.css("script").any? { |s| s.text.include?("var FORM_ID = #{config.fetch('forminit_id').to_json};") }
+
+# Check footer mail and service codes in compiled pages, including Liquid-generated CTAs.
+services = topics.map { |t| t.fetch("id") }
+files = Dir["_site/**/*.html"]
+count = 0
+files.each do |file|
+  next if file.start_with?("_site/nft/")
+  html = File.binread(file)
+  if html.include?('id="primary-navigation"')
+    abort "missing GA on #{file}" unless html.include?("gtag/js?id=#{config.fetch('ga_measurement_id')}")
+    abort "missing footer mail on #{file}" unless html.include?(%Q(href="mailto:#{email}"))
+  end
+  html.scan(%r{<a\b[^>]*\bhref=["'](/contact/\?[^"']+)["']}i).each do |match|
+    query = CGI.unescapeHTML(match.first.split("?", 2).last)
+    topic = URI.decode_www_form(query).to_h["service"]
+    next unless topic
+    abort "#{file}: unknown contact topic #{topic}" unless services.include?(topic)
+    count += 1
+  end
+end
+abort "no contact links found" if count.zero?
+puts "html=#{files.size} contact_topics=#{options.size} contact_links=#{count} OK"

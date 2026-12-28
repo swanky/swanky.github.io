@@ -365,7 +365,17 @@
     const spans = [], text = { box: [0, 0, 1, 1], on: 0 };
     listen(window, 'scroll', () => { moved = performance.now(); }, { passive: true });
     listen(window, 'pointermove', (e) => { if (e.pointerType === 'mouse') ptr = [e.clientX / W * 2 - 1, 1 - e.clientY / H * 2]; }, { passive: true });
-    const ghost = title.cloneNode(true); ghost.removeAttribute('id'); ghost.classList.add('ghost'); ghost.setAttribute('aria-hidden', 'true'); title.after(ghost);   // 事先模糊好的標題，和清楚的那份互相淡入淡出
+    // 模糊層只負責淡入淡出，頁面只保留一個主標題。
+    const ghost = title.cloneNode(true);
+    ghost.removeAttribute('id');
+    ghost.classList.add('ghost');
+    ghost.setAttribute('aria-hidden', 'true');
+    const heading = ghost.querySelector('h1');
+    const copy = document.createElement('div');
+    copy.className = 'ghost-name';
+    copy.textContent = heading.textContent;
+    heading.replaceWith(copy);
+    title.after(ghost);
 
     let afT = 0;
     const frameAt = (x, y, z, ms) => { af.style.cssText = `left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px`; af.classList.remove('on'); void af.offsetWidth; af.classList.add('on'); clearTimeout(afT); afT = setTimeout(() => af.classList.remove('on'), ms); };

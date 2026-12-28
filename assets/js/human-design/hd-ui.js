@@ -1,4 +1,5 @@
 // hd-ui.js — 表單與結果渲染（頁面入口 ES module）
+import { contactEmail, inquiryMailto } from '../core/core-funnel.js?v=20261228';
 import { computeChart, computeChartSamples, computeChartUncertainty } from './hd-engine.js';
 import { HdError } from './hd-astro.js';
 import { createBirthForm } from './hd-form.js';
@@ -271,7 +272,6 @@ function selectedReportTopic() {
   return document.querySelector('input[name="hd-report-topic"]:checked')?.value || 'career';
 }
 
-const REPORT_EMAIL = 'swanky.hsiao@gmail.com';
 
 // 申請信內容：郵件草稿與「複製申請內容」共用同一份，避免兩邊寫的不一樣。
 function buildReportMail() {
@@ -303,22 +303,21 @@ function buildReportMail() {
 
 function buildReportMailto() {
   const mail = buildReportMail();
-  if (!mail) return `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent('人類圖深度報告申請')}`;
-  return `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(mail.body)}`;
+  return mail ? inquiryMailto(mail.subject, mail.body) : inquiryMailto('人類圖深度報告申請');
 }
 
 // 備援：電腦沒有設定郵件程式時，mailto 按了不會有反應。改讓訪客複製內容，貼到自己的信箱寄出。
 async function copyReportRequest() {
   const mail = buildReportMail();
   if (!mail) return;
-  const text = `收件人：${REPORT_EMAIL}\n主旨：${mail.subject}\n\n${mail.body}`;
+  const text = `收件人：${contactEmail()}\n主旨：${mail.subject}\n\n${mail.body}`;
   let ok = true;
   try { await navigator.clipboard.writeText(text); } catch (_) { ok = false; }
   const box = $('hd-report-copy-text');
   if (box) { box.hidden = ok; box.value = ok ? '' : text; if (!ok) box.select(); }
   setText('hd-report-copy-status', ok
-    ? `✓ 已複製。貼到你的信箱，寄到 ${REPORT_EMAIL} 就完成申請。`
-    : `請複製下方文字，寄到 ${REPORT_EMAIL}。`);
+    ? `✓ 已複製。貼到你的信箱，寄到 ${contactEmail()} 就完成申請。`
+    : `請複製下方文字，寄到 ${contactEmail()}。`);
   gtag('event', 'hd_report_copy', { type: state.lastChart.type, topic: selectedReportTopic(), copied: ok });
 }
 

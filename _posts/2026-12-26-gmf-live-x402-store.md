@@ -277,7 +277,7 @@ keywords: ChatGPT 付款, AI 付款, AI 代理, Agentic Payment, x402, USDC, 穩
   </tbody>
 </table>
 
-都試過還是不行，把畫面寄給我：swanky.hsiao@gmail.com。別附上復原碼或密碼，任何人跟你要都不要給。
+都試過還是不行，把畫面寄給我：{{ site.email | escape }}。別附上復原碼或密碼，任何人跟你要都不要給。
 
 ## 背後就三張單子，靠兩套約定傳 {#plugs}
 

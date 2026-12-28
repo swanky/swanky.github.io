@@ -357,9 +357,11 @@ test('有人動手、複製、做完練習，都會記一次', () => {
 });
 
 test('入口都接上了', () => {
-  const head = read('_includes/header.html');
-  assert.equal(head.split(`'${URL_}'`).length - 1, 2, '導覽列和總覽面板各一條');
-  const sub = head.slice(head.indexOf('<span>軟體工程學習分享</span>')); assert.ok(sub.slice(0, sub.indexOf('</ul>')).includes(`'${URL_}'`), '導覽列要放在「軟體工程學習分享」下面一層');
+  const nav = JSON.parse(read('_data/navigation.json'));
+  for (const list of [nav.primary, nav.overview]) assert.ok(list.includes('education'));
+  assert.ok(nav.links.education.children.includes('software'));
+  assert.ok(nav.links.software.children.includes('superintelligence'));
+  assert.equal(nav.links.superintelligence.url, URL_);
   assert.match(page, /^redirect_from:\n  - \/education\/after-ai\/$/m, '舊網址要轉過來');
   for (const f of ['education/index.html', 'education/ai/index.html', 'education/software-engineering/index.html', '_includes/se-lib/more.html', '_layouts/se-topic.html', '_layouts/se-item.html']) { assert.ok(read(f).replaceAll('{{ S }}', '/education/software-engineering/').includes(URL_), `${f} 沒有連到這一頁`); assert.ok(!read(f).includes('/education/after-ai/'), `${f} 還連到舊網址`); }
   assert.ok(read('llms.txt').includes(`(https://swanky.github.io${URL_}): ${fm(page, 'description')}`));

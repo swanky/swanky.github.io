@@ -4,7 +4,7 @@
 import { computeNumerology } from './numerology-core.js';
 import { buildProfile } from './numerology-data-texts.js';
 import { $, setHTML, setText, show, on, gtag, esc } from '../core/core-dom.js';
-import { inquiryMailto } from '../core/core-funnel.js';
+import { inquiryMailto } from '../core/core-funnel.js?v=20261228';
 import { takeBirth } from '../core/core-birth-handoff.js';
 
 let last = null;

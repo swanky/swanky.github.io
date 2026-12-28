@@ -1,6 +1,7 @@
 // hd-composite-ui.js — 合盤頁入口（/human-design/relationship/）：雙人表單 wizard、合盤計算與結果渲染。
 // 計算全在瀏覽器內（computeChart×2 → computeComposite）；出生資料不上傳；
 // sessionStorage['hd:composite:a'] 僅存單人頁帶入的表單輸入（同裝置、關閉分頁即清）。
+import { inquiryMailto } from '../core/core-funnel.js?v=20261228';
 import { computeChart } from './hd-engine.js';
 import { HdError } from './hd-astro.js';
 import { toHumanDesignChart } from './hd-adapter.js';
@@ -318,14 +319,12 @@ function onShare() {
 }
 
 function onReportCta(pos) {
-  const subject = encodeURIComponent(`合盤深度報告申請｜${nameOf('a')} × ${nameOf('b')}`);
+  const subject = `合盤深度報告申請｜${nameOf('a')} × ${nameOf('b')}`;
   const relation = state.relation ? `關係情境：${state.relation}\n` : '';
-  const body = encodeURIComponent(
-    `你好，我想申請人類圖合盤深度報告（NT$1,080 早鳥）。\n\n雙方稱呼：${nameOf('a')} × ${nameOf('b')}\n${relation}\n（請回信附上兩人的出生年月日、時間與地點；或直接附上本頁下載的合盤圖卡檔案即可，圖卡已內含排盤所需資料。）`,
-  );
+  const body = `你好，我想申請人類圖合盤深度報告（NT$1,080 早鳥）。\n\n雙方稱呼：${nameOf('a')} × ${nameOf('b')}\n${relation}\n（請回信附上兩人的出生年月日、時間與地點；或直接附上本頁下載的合盤圖卡檔案即可，圖卡已內含排盤所需資料。）`;
   // 參數只放固定列舉：位置＋關係情境（下拉選單的固定選項）；稱呼等輸入不進 GA
   gtag('event', 'hd_relationship_report_cta', { position: pos, relation_context: state.relation || '(none)', unknown_time: !!state.anyUnknown });
-  location.href = `mailto:swanky.hsiao@gmail.com?subject=${subject}&body=${body}`;
+  location.href = inquiryMailto(subject, body);
 }
 
 // ---- boot ----

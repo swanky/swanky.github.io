@@ -29,12 +29,12 @@ description: 得獎攝影師、大型電信業技術主管、AI 與 Web3 教育�
 {% include first-touch.html %}
 
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-SB1R6G61LY"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_measurement_id }}"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-SB1R6G61LY');
+  gtag('config', '{{ site.ga_measurement_id }}');
 </script>
 
 <title>{{ page.title }} | {{ site.title }}</title>
@@ -73,7 +73,7 @@ description: 得獎攝影師、大型電信業技術主管、AI 與 Web3 教育�
 
 <link rel="preload" as="fetch" crossorigin media="(pointer:fine)" href="{{ '/assets/img/story/story-24350775633-1600.jpg' | relative_url }}">
 <link rel="preload" as="fetch" crossorigin media="(pointer:coarse)" href="{{ '/assets/img/photography/responsive/24350775633-960.jpg' | relative_url }}">
-<link href="{{ '/assets/css/story-scene.css' | relative_url }}?v=20261226-1" rel="stylesheet">
+<link href="{{ '/assets/css/story-scene.css' | relative_url }}?v=20261228-1" rel="stylesheet">
 
 <!-- JSON-LD：Person + BreadcrumbList -->
 <script type="application/ld+json">
@@ -87,7 +87,7 @@ description: 得獎攝影師、大型電信業技術主管、AI 與 Web3 教育�
       "jobTitle": "大型電信業技術主管",
       "url": "{{ page.url | absolute_url }}",
       "image": "{{ '/assets/img/story/story-about-portrait-1600.jpg' | absolute_url }}",
-      "sameAs": [{% for link in site.data.social_links %}"{{ link.url }}"{% unless forloop.last %},{% endunless %}{% endfor %},"https://swankyexposure.substack.com/"]
+      "sameAs": {{ site.data.social_links | map: "url" | jsonify }}
     },
     {
       "@type": "BreadcrumbList",
@@ -254,7 +254,7 @@ description: 得獎攝影師、大型電信業技術主管、AI 與 Web3 教育�
   </div>
   <p class="close">鏡頭、程式、鏈——說到底，都是我看世界的方式。如果你也有一個模糊但重要的想法，我們可以先從一封信開始，把它對焦。</p>
   <p>直接寫信也可以：<a href="mailto:{{ site.email }}?subject=合作洽詢" onclick="if(window.gtag){gtag('event','story_cta_click',{flow:'email'});}">{{ site.email }}</a></p>
-  <nav class="social" aria-label="社群連結">{% for link in site.data.social_links %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.name }}</a>{% endfor %}</nav>
+  <nav class="social" aria-label="社群連結">{% assign social_icons = site.data.social_links | where_exp: "profile", "profile.icon" %}{% for link in social_icons %}<a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.name | escape }}</a>{% endfor %}</nav>
 </section>
 
 </main>
@@ -264,6 +264,6 @@ description: 得獎攝影師、大型電信業技術主管、AI 與 Web3 教育�
   <p><button type="button" id="again">從頭再看一次</button><a class="only-live" href="?still">關掉動畫，看圖文版</a><a class="only-plain" href="?motion">看動畫版</a><a href="{{ '/story/classic/' | relative_url }}">看上一版</a></p>
 </footer>
 
-<script src="{{ '/assets/js/story/scene.js' | relative_url }}?v=20261226-1" data-cards="{{ '/assets/img/story/cards-' | relative_url }}" data-faces="{{ '/assets/img/tarot/' | relative_url }}" data-names="{{ '/assets/js/tarot/tarot-deck.js' | relative_url }}" defer onerror="storyPlain()"></script>
+<script src="{{ '/assets/js/story/scene.js' | relative_url }}?v=20261228-1" data-cards="{{ '/assets/img/story/cards-' | relative_url }}" data-faces="{{ '/assets/img/tarot/' | relative_url }}" data-names="{{ '/assets/js/tarot/tarot-deck.js' | relative_url }}" defer onerror="storyPlain()"></script>
 </body>
 </html>

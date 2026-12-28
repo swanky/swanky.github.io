@@ -9,146 +9,93 @@
   {% elsif page.categories contains 'photography' %}{% assign nav_active = 'photography' %}
   {% elsif page.categories contains 'technical' %}{% assign nav_active = 'technical' %}{% endif %}
 {% endif %}
+{% assign nav = site.data.navigation %}
+{% assign nav_links = nav.links %}
+{% if explore_navs contains nav_active %}{% assign nav_active = 'explore' %}{% endif %}
+{% if nav_active == 'jinpingmei' %}{% assign nav_active = 'books' %}{% endif %}
+{% assign learn_on = false %}
+{% if site.data.photo_learn.launched or jekyll.environment != 'production' %}{% assign learn_on = true %}{% endif %}
 <!-- ======= Header ======= -->
 <header id="header" class="fixed-top d-flex align-items-center{% if page.header_transparent %} header-transparent{% endif %}">
   <div class="container d-flex justify-content-between align-items-center">
 
     <div class="logo">
-      <a class="d-inline-flex align-items-center text-nowrap" aria-label="史旺基工作室首頁" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/Swanky_Logo_w.svg' | relative_url }}" alt="史旺基工作室" class="img-fluid">{% unless page.show_home_return %}<span class="d-lg-none ms-2 text-white small">主頁</span>{% endunless %}</a>
+      <a class="d-inline-flex align-items-center text-nowrap" aria-label="史旺基工作室首頁" href="{{ nav_links.home.url | relative_url }}"><img src="{{ '/assets/img/Swanky_Logo_w.svg' | relative_url }}" alt="史旺基工作室" class="img-fluid">{% unless page.show_home_return %}<span class="d-lg-none ms-2 text-white small">主頁</span>{% endunless %}</a>
     </div>
 
     <nav id="navbar" class="navbar" aria-label="主選單">
       <ul id="primary-navigation">
-        <li{% if page.show_home_return %} class="d-lg-none"{% endif %}><a {% if nav_active == 'home' %}class="active" aria-current="page" {% endif %}href="{{ '/' | relative_url }}">主頁</a></li>
-        <li><a {% if nav_active == 'story' %}class="active" aria-current="page" {% endif %}href="{{ '/story/' | relative_url }}">三個宇宙</a></li>
-        <li class="dropdown"><a href="{{ '/photography/' | relative_url }}"{% if nav_active == 'photography' %} class="active" aria-current="true"{% endif %}><span>攝影寫真</span> <i class="bi bi-chevron-down"></i></a>
-          <ul>
-            <li><a href="{{ '/photography/' | relative_url }}">總覽</a></li>
-            <li class="dropdown"><a href="{{ '/photography/personal-works/' | relative_url }}"><span>作品</span> <i class="bi bi-chevron-right"></i></a>
-              <ul>
-                <li><a href="{{ '/photography/gallery/' | relative_url }}">精選</a></li>
-                <li><a href="{{ '/photography/personal-works/' | relative_url }}">個人</a></li>
-                <li><a href="{{ '/photography/commercial-works/' | relative_url }}">商業</a></li>
-                <li><a href="{{ '/photography/swanky-ji-myths-in-the-making/' | relative_url }}">史旺姬《神話未完成》</a></li>
-                <li><a href="{{ '/photography/uniform-girl/' | relative_url }}">制服．女孩 × 史旺基</a></li>
-                <li><a href="{{ '/photography/archive/' | relative_url }}">歷年記錄</a></li>
-              </ul>
-            </li>
-            <li><a href="{{ '/photography/personal-photobook/' | relative_url }}">個人寫真／寫真書委託</a></li>
-            <li><a href="{{ '/photography/models/' | relative_url }}">虛擬模特兒經紀</a></li>
-            <li><a href="{{ '/photography/photo-albums/' | relative_url }}">出版</a></li>
-            <li><a href="{{ '/photography/awards/' | relative_url }}">獎項</a></li>
-            {%- comment -%} 閱讀：看懂寫真（教學）＋創作筆記（隨筆）合成一組；看懂寫真未上線時只剩創作筆記、父層改連筆記 {%- endcomment %}
-            {% assign learn_on = false %}{% if site.data.photo_learn.launched or jekyll.environment != 'production' %}{% assign learn_on = true %}{% endif %}
-            <li class="dropdown"><a href="{% if learn_on %}{{ '/photography/learn/' | relative_url }}{% else %}{{ '/photography/notes/' | relative_url }}{% endif %}"><span>閱讀</span> <i class="bi bi-chevron-right"></i></a>
-              <ul>
-                {% if learn_on %}<li><a href="{{ '/photography/learn/' | relative_url }}">看懂寫真</a></li>{% endif %}
-                <li><a href="{{ site.data.portrait_style.study | relative_url }}">女性人物風格圖鑑</a></li>
-                <li><a href="{{ '/photography/notes/' | relative_url }}">創作筆記</a></li>
-              </ul>
-            </li>
-          </ul>
-        </li>
-        <li class="dropdown"><a href="{{ '/technical/' | relative_url }}"{% if nav_active == 'technical' %} class="active" aria-current="true"{% endif %}><span>技術顧問</span> <i class="bi bi-chevron-down"></i></a>
-          <ul>
-            <li><a href="{{ '/technical/' | relative_url }}">總覽</a></li>
-            <li><a href="{{ '/technical/ai-agent-consulting/' | relative_url }}">AI Agent 導入顧問</a></li>
-            <li><a href="{{ '/technical/ai-visual-production/' | relative_url }}">AI 視覺內容製作</a></li>
-            <li><a href="{{ '/technical/web3-consulting/' | relative_url }}">Web3 技術顧問</a></li>
-            <li><a href="{{ '/technical/agentic-engineering/' | relative_url }}">Agentic Engineering 系列</a></li>
-            <li><a href="{{ '/technical/rwa/' | relative_url }}">現實世界資產（RWA）代幣化系列</a></li>
-            <li><a href="{{ '/technical/articles/' | relative_url }}">專欄文章</a></li>
-          </ul>
-        </li>
-        <li class="dropdown"><a href="{{ '/education/' | relative_url }}"{% if nav_active == 'education' %} class="active" aria-current="true"{% endif %}><span>教育訓練</span> <i class="bi bi-chevron-down"></i></a>
-          <ul>
-            <li><a href="{{ '/education/' | relative_url }}">總覽</a></li>
-            <li><a href="{{ '/education/agentic-engineering/' | relative_url }}">Agentic Engineering 企業培訓</a></li>
-            <li><a href="{{ '/education/crypto/enterprise/' | relative_url }}">Web3 企業培訓</a></li>
-            <li class="dropdown"><a href="{{ '/education/ai/' | relative_url }}"><span>AI 學習分享</span> <i class="bi bi-chevron-right"></i></a>
-              <ul>
-                <li><a href="{{ '/education/ai/' | relative_url }}">總覽</a></li>
-                {% for m in site.data.ai_learn.modules %}{% if m.status == 'published' and m.url contains '/education/ai/' %}<li><a href="{{ m.url | relative_url }}">{{ m.title | split: '：' | first }}</a></li>
-                {% endif %}{% endfor %}
-                <li><a href="{{ '/education/ai/wiki/' | relative_url }}">AI 知識庫</a></li>
-                <li><a href="{{ '/education/ai/prompt-cheatsheet/' | relative_url }}">台灣版提示詞小抄</a></li>
-              </ul>
-            </li>
-            <li class="dropdown"><a href="{{ '/education/software-engineering/' | relative_url }}"><span>軟體工程學習分享</span> <i class="bi bi-chevron-right"></i></a>
-              <ul>
-                <li><a href="{{ '/education/software-engineering/' | relative_url }}">總覽</a></li>
-                <li><a href="{{ '/education/software-engineering/timeline/' | relative_url }}">軟體工程時間軸</a></li>
-                <li><a href="{{ '/education/software-engineering/superintelligence/' | relative_url }}">超級智慧時代的軟體工程</a></li>
-                {% for x in site.data.se_topics.index %}<li><a href="{{ x.id | prepend: '/education/software-engineering/' | append: '/' | relative_url }}">{{ x.t }}</a></li>
-                {% endfor %}
-              </ul>
-            </li>
-            <li class="dropdown"><a href="{{ '/education/crypto/' | relative_url }}"><span>Web3 學習分享</span> <i class="bi bi-chevron-right"></i></a>
-              <ul>
-                <li><a href="{{ '/education/crypto/' | relative_url }}">總覽</a></li>
-                {% assign web3_units = site.data.ai_learn.modules | where_exp: 'm', "m.url contains '/education/crypto/'" | sort: 'station' %}{% for m in web3_units %}{% if m.status == 'published' %}<li><a href="{{ m.url | relative_url }}">{{ m.title | split: '：' | first }}</a></li>
-                {% endif %}{% endfor %}
-                <li><a href="{{ '/education/crypto/bitcoin-atlas/' | relative_url }}">比特幣人物與作品</a></li>
-                <li><a href="{{ '/education/crypto/wiki/' | relative_url }}">Web3 知識庫</a></li>
-              </ul>
-            </li>
-            <li><a href="{{ '/education/modeling/' | relative_url }}">模特兒鏡頭表現一對一</a></li>
-          </ul>
-        </li>
-        <li class="dropdown"><a href="{{ '/explore/' | relative_url }}"{% if explore_navs contains nav_active %} class="active" aria-current="true"{% endif %}><span>自我探索</span> <i class="bi bi-chevron-down"></i></a>
-          <ul>
-            <li><a href="{{ '/explore/' | relative_url }}">總覽</a></li>
-            {% for t in nav_tools %}<li><a href="{{ t.route | relative_url }}">{{ t.nav_label }}</a></li>
-            {% endfor %}
-          </ul>
-        </li>
-        {% comment %} 古典文學專區：金瓶梅宇宙（旗艦子站）＋古典小說書房（/books/ 通用層）；書單由 _data/books.yml 生成，加一本書免改本檔 {% endcomment %}
-        <li class="dropdown dropdown-inward"><a href="{{ '/books/' | relative_url }}"{% if nav_active == 'jinpingmei' or nav_active == 'books' %} class="active" aria-current="true"{% endif %}><span>古典文學</span> <i class="bi bi-chevron-down"></i></a>
-          <ul>
-            <li><a href="{{ '/books/' | relative_url }}">書房總覽</a></li>
-            <li class="dropdown"><a href="{{ '/jinpingmei/' | relative_url }}"><span>金瓶梅宇宙</span> <i class="bi bi-chevron-right"></i></a>
-              <ul>
-                <li><a href="{{ '/jinpingmei/' | relative_url }}">宇宙總覽</a></li>
-                <li><a href="{{ '/jinpingmei/comic/' | relative_url }}" data-skip-transition>金瓶梅詞話漫畫</a></li>
-                <li><a href="{{ '/jinpingmei/text/' | relative_url }}">原文書房</a></li>
-                <li><a href="{{ '/jinpingmei/guide/' | relative_url }}">新手導讀</a></li>
-                <li><a href="{{ '/jinpingmei/glossary/' | relative_url }}">詞語小典</a></li>
-                <li><a href="{{ '/jinpingmei/characters/' | relative_url }}">角色研究館</a></li>
-                <li><a href="{{ '/jinpingmei/photobook/' | relative_url }}">角色寫真館</a></li>
-                <li><a href="{{ '/jinpingmei/studio/' | relative_url }}">影像工作室</a></li>
-                <li><a href="{{ '/games/plum/' | relative_url }}">遊戲：金瓶異夢</a></li>
-              </ul>
-            </li>
-            {% for b in site.data.books %}{% unless b.flagship_url or b.status == 'planned' %}
-              {% assign nav_book_path = b.id | prepend: '/' | append: '/' %}
-              {% assign nav_comic_data = b.id | append: '_full' %}
-              <li class="dropdown"><a href="{{ nav_book_path | relative_url }}"><span>{{ b.title }}</span> <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
-                <ul>
-                  <li><a href="{{ nav_book_path | relative_url }}">{{ b.title }}總覽</a></li>
-                  <li><a href="{{ nav_book_path | append: 'text/' | relative_url }}">讀原文</a></li>
-                  <li><a href="{{ nav_book_path | append: 'characters/' | relative_url }}">查人物</a></li>
-                  {% if site.data[nav_comic_data].size > 0 %}<li><a href="{{ nav_book_path | append: 'comic/' | relative_url }}" data-skip-transition>{{ b.title }}漫畫</a></li>{% endif %}
-                </ul>
-              </li>
-            {% endunless %}{% endfor %}
-          </ul>
-        </li>
-        <li><a {% if nav_active == 'press' %}class="active" aria-current="page" {% endif %}href="{{ '/press/' | relative_url }}">媒體報導</a></li>
-        <li class="dropdown dropdown-inward"><a href="{{ '/nft/' | relative_url }}"{% if nav_active == 'nft' %} class="active" aria-current="true"{% endif %}><span>NFT 策展</span> <i class="bi bi-chevron-down"></i></a>
-          <ul>
-            <li><a href="{{ '/nft/' | relative_url }}">總覽</a></li>
-            <li><a href="{{ '/nft/uniform-clonex/' | relative_url }}">Uniform CloneX</a></li>
-            <li><a href="{{ '/nft/oursong/' | relative_url }}">制服女孩 NFT 系列</a></li>
-            <li><a href="{{ '/nft/photobook/seven-names-eight-presences/' | relative_url }}">角色寫真集</a></li>
-      </ul>
-        </li>
-        <li class="nav-contact"><a href="{{ '/contact/' | relative_url }}?service=general&from=mobile_nav" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'mobile_nav',service:'general',cta_position:'mobile_nav',from_page:window.location.pathname});}"><i class="bi bi-envelope" aria-hidden="true"></i> 合作洽詢</a></li>
+        {%- for section_id in nav.primary -%}
+          {%- assign section = nav_links[section_id] -%}
+          {%- if section.index_label -%}
+          <li class="dropdown{% if section.inward %} dropdown-inward{% endif %}">
+            <a href="{{ section.url | relative_url }}"{% if nav_active == section_id %} class="active" aria-current="true"{% endif %}><span>{{ section.label | escape }}</span> <i class="bi bi-chevron-down"></i></a>
+            <ul>
+              <li><a href="{{ section.url | relative_url }}">{{ section.index_label | escape }}</a></li>
+              {%- for item_id in section.children -%}
+                {%- assign item = nav_links[item_id] -%}
+                {%- if item.children -%}
+                  {%- assign parent_url = item.url -%}
+                  {%- if item.target %}{% assign parent_url = nav_links[item.target].url %}{% endif -%}
+                  {%- if item_id == 'reading' and learn_on == false %}{% assign parent_url = nav_links.notes.url %}{% endif -%}
+                  <li class="dropdown">
+                    <a href="{{ parent_url | relative_url }}"><span>{{ item.label | escape }}</span> <i class="bi bi-chevron-right"></i></a>
+                    <ul>
+                      {% if item.index_label %}<li><a href="{{ item.url | relative_url }}">{{ item.index_label | escape }}</a></li>{% endif %}
+                      {%- if item_id == 'ai' or item_id == 'crypto' -%}
+                        {%- assign units = site.data.ai_learn.modules | where_exp: 'm', "m.url contains item.url" -%}
+                        {%- if item_id == 'crypto' %}{% assign units = units | sort: 'station' %}{% endif -%}
+                        {%- assign prefix_size = item.url | size -%}
+                        {%- for m in units -%}
+                          {%- assign prefix = m.url | slice: 0, prefix_size -%}
+                          {% if m.status == 'published' and prefix == item.url %}<li><a href="{{ m.url | relative_url }}">{{ m.title | split: '：' | first | escape }}</a></li>{% endif %}
+                        {%- endfor -%}
+                      {%- endif -%}
+                      {%- for child_id in item.children -%}
+                        {%- if child_id == 'learn' and learn_on == false %}{% continue %}{% endif -%}
+                        {%- assign child = nav_links[child_id] -%}
+                        <li><a href="{{ child.url | relative_url }}"{% if child.skip_transition %} data-skip-transition{% endif %}>{{ child.label | escape }}</a></li>
+                      {%- endfor -%}
+                      {%- if item_id == 'software' -%}
+                        {% for x in site.data.se_topics.index %}<li><a href="{{ x.id | prepend: item.url | append: '/' | relative_url }}">{{ x.t }}</a></li>
+                        {%- endfor -%}
+                      {%- endif -%}
+                    </ul>
+                  </li>
+                {%- else -%}
+                  <li><a href="{{ item.url | relative_url }}">{{ item.label | escape }}</a></li>
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if section_id == 'explore' -%}
+                {% for t in nav_tools %}<li><a href="{{ t.route | relative_url }}">{{ t.nav_label }}</a></li>
+                {%- endfor -%}
+              {%- elsif section_id == 'books' -%}
+                {%- for b in site.data.books %}{% unless b.flagship_url or b.status == 'planned' -%}
+                  {%- assign nav_book_path = b.id | prepend: '/' | append: '/' -%}
+                  {%- assign nav_comic_data = b.id | append: '_full' -%}
+                  <li class="dropdown"><a href="{{ nav_book_path | relative_url }}"><span>{{ b.title }}</span> <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+                    <ul>
+                      <li><a href="{{ nav_book_path | relative_url }}">{{ b.title }}總覽</a></li>
+                      <li><a href="{{ nav_book_path | append: 'text/' | relative_url }}">讀原文</a></li>
+                      <li><a href="{{ nav_book_path | append: 'characters/' | relative_url }}">查人物</a></li>
+                      {% if site.data[nav_comic_data].size > 0 %}<li><a href="{{ nav_book_path | append: 'comic/' | relative_url }}" data-skip-transition>{{ b.title }}漫畫</a></li>{% endif %}
+                    </ul>
+                  </li>
+                {%- endunless %}{% endfor -%}
+              {%- endif -%}
+            </ul>
+          </li>
+          {%- else -%}
+          <li{% if section_id == 'home' and page.show_home_return %} class="d-lg-none"{% endif %}><a {% if nav_active == section_id %}class="active" aria-current="page" {% endif %}href="{{ section.url | relative_url }}">{{ section.label | escape }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+        <li class="nav-contact"><a href="{{ nav_links.contact.url | relative_url }}?service=general&from=mobile_nav" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'mobile_nav',service:'general',cta_position:'mobile_nav',from_page:window.location.pathname});}"><i class="bi bi-envelope" aria-hidden="true"></i> {{ nav_links.contact.label | escape }}</a></li>
       </ul>
       <button class="site-overview-trigger" type="button" popovertarget="site-overview" aria-expanded="false" aria-label="網站總覽與搜尋">
         <i class="bi bi-search" aria-hidden="true"></i><span>總覽</span>
       </button>
-      <a class="nav-cta" href="{{ '/contact/' | relative_url }}?service=general&from=nav" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'nav',service:'general',cta_position:'nav',from_page:window.location.pathname});}"><i class="bi bi-envelope" aria-hidden="true"></i> 合作洽詢</a>
-      {% if page.show_home_return %}<a class="nav-home-return" href="{{ '/' | relative_url }}">回主站</a>{% endif %}
+      <a class="nav-cta" href="{{ nav_links.contact.url | relative_url }}?service=general&from=nav" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'nav',service:'general',cta_position:'nav',from_page:window.location.pathname});}"><i class="bi bi-envelope" aria-hidden="true"></i> {{ nav_links.contact.label | escape }}</a>
+      {% if page.show_home_return %}<a class="nav-home-return" href="{{ nav_links.home.url | relative_url }}">回主站</a>{% endif %}
       <button class="mobile-nav-toggle" type="button" aria-label="開啟主選單" aria-controls="primary-navigation" aria-expanded="false">
         <i class="bi bi-list" aria-hidden="true"></i>
       </button>
@@ -163,7 +110,7 @@
 <div id="site-overview" class="site-overview" popover role="dialog" aria-labelledby="site-overview-title">
   <div class="site-overview__bar">
     <span class="site-overview__brand">SWANKY STUDIO ／ 網站總覽</span>
-    <a class="site-overview__contact" href="{{ '/contact/' | relative_url }}?service=general&from=site_overview" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'site_overview',service:'general',cta_position:'site_overview',from_page:window.location.pathname});}"><i class="bi bi-envelope" aria-hidden="true"></i> 合作洽詢</a>
+    <a class="site-overview__contact" href="{{ nav_links.contact.url | relative_url }}?service=general&from=site_overview" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'site_overview',service:'general',cta_position:'site_overview',from_page:window.location.pathname});}"><i class="bi bi-envelope" aria-hidden="true"></i> {{ nav_links.contact.label | escape }}</a>
     <button class="site-overview__close" type="button" popovertarget="site-overview" popovertargetaction="hide" autofocus>
       <span class="site-overview__close-label">關閉</span><span class="site-overview__close-x" aria-hidden="true">×</span>
     </button>
@@ -182,104 +129,45 @@
   </div>
 
   <nav class="site-overview__grid" aria-label="全站頁面索引">
-    <section>
-      <h3><a href="{{ '/photography/' | relative_url }}">攝影寫真</a></h3>
-      <div class="site-overview__links">
-        <a href="{{ '/photography/' | relative_url }}">總覽</a>
-        <a href="{{ '/photography/gallery/' | relative_url }}">精選作品</a>
-        <a href="{{ '/photography/personal-works/' | relative_url }}">個人作品</a>
-        <a href="{{ '/photography/commercial-works/' | relative_url }}">商業作品</a>
-        <a href="{{ '/photography/personal-photobook/' | relative_url }}">個人寫真／寫真書委託</a>
-        <a href="{{ '/photography/swanky-ji-myths-in-the-making/' | relative_url }}">史旺姬《神話未完成》</a>
-        <a href="{{ '/photography/uniform-girl/' | relative_url }}">制服．女孩 × 史旺基</a>
-        <a href="{{ '/photography/archive/' | relative_url }}">歷年記錄</a>
-        <a href="{{ '/photography/models/' | relative_url }}">虛擬模特兒經紀</a>
-        <a href="{{ '/photography/photo-albums/' | relative_url }}">出版</a>
-        <a href="{{ '/photography/awards/' | relative_url }}">獎項</a>
-        {% if site.data.photo_learn.launched or jekyll.environment != 'production' %}<a href="{{ '/photography/learn/' | relative_url }}">看懂寫真</a>{% endif %}
-        <a href="{{ site.data.portrait_style.study | relative_url }}">女性人物風格圖鑑</a>
-        <a href="{{ '/photography/notes/' | relative_url }}">創作筆記</a>
-      </div>
-    </section>
-
-    <section>
-      <h3><a href="{{ '/technical/' | relative_url }}">技術顧問</a></h3>
-      <div class="site-overview__links">
-        <a href="{{ '/technical/' | relative_url }}">總覽</a>
-        <a href="{{ '/technical/ai-agent-consulting/' | relative_url }}">AI Agent 導入顧問</a>
-        <a href="{{ '/technical/ai-visual-production/' | relative_url }}">AI 視覺內容製作</a>
-        <a href="{{ '/technical/web3-consulting/' | relative_url }}">Web3 技術顧問</a>
-        <a href="{{ '/technical/agentic-engineering/' | relative_url }}">Agentic Engineering 系列</a>
-        <a href="{{ '/technical/rwa/' | relative_url }}">RWA 代幣化系列</a>
-        <a href="{{ '/technical/articles/' | relative_url }}">專欄文章</a>
-      </div>
-    </section>
-
-    <section>
-      <h3><a href="{{ '/education/' | relative_url }}">教育訓練</a></h3>
-      <div class="site-overview__links">
-        <a href="{{ '/education/' | relative_url }}">總覽</a>
-        <a href="{{ '/education/agentic-engineering/' | relative_url }}">Agentic Engineering 企業培訓</a>
-        <a href="{{ '/education/crypto/enterprise/' | relative_url }}">Web3 企業培訓</a>
-        <a href="{{ '/education/ai/' | relative_url }}">AI 學習分享</a>
-        <a href="{{ '/education/ai/wiki/' | relative_url }}">AI 知識庫</a>
-        <a href="{{ '/education/ai/prompt-cheatsheet/' | relative_url }}">台灣版提示詞小抄</a>
-        <a href="{{ '/education/software-engineering/' | relative_url }}">軟體工程學習分享</a>
-        <a href="{{ '/education/software-engineering/timeline/' | relative_url }}">軟體工程時間軸</a>
-        <a href="{{ '/education/software-engineering/superintelligence/' | relative_url }}">超級智慧時代的軟體工程</a>
-        {% for x in site.data.se_topics.index %}<a href="{{ x.id | prepend: '/education/software-engineering/' | append: '/' | relative_url }}">{{ x.t }}</a>
-        {% endfor %}
-        <a href="{{ '/education/crypto/' | relative_url }}">Web3 學習分享</a>
-        <a href="{{ '/education/crypto/bitcoin-atlas/' | relative_url }}">比特幣人物與作品</a>
-        <a href="{{ '/education/crypto/wiki/' | relative_url }}">Web3 知識庫</a>
-        <a href="{{ '/education/modeling/' | relative_url }}">模特兒鏡頭表現一對一</a>
-      </div>
-    </section>
-
-    <section>
-      <h3><a href="{{ '/explore/' | relative_url }}">自我探索</a></h3>
-      <div class="site-overview__links">
-        <a href="{{ '/explore/' | relative_url }}">總覽</a>
-        {% for t in nav_tools %}<a href="{{ t.route | relative_url }}">{{ t.nav_label }}</a>
-        {% endfor %}
-      </div>
-    </section>
-
-    <section>
-      <h3><a href="{{ '/books/' | relative_url }}">古典文學</a></h3>
-      <div class="site-overview__links">
-        <a href="{{ '/books/' | relative_url }}">書房總覽</a>
-        {% for b in site.data.books %}{% unless b.flagship_url or b.status == 'planned' %}
-          {% assign nav_book_path = b.id | prepend: '/' | append: '/' %}
-          {% assign nav_comic_data = b.id | append: '_full' %}
-          <a href="{{ nav_book_path | relative_url }}">{{ b.title }}</a>
-          {% if site.data[nav_comic_data].size > 0 %}<a href="{{ nav_book_path | append: 'comic/' | relative_url }}" data-skip-transition>{{ b.title }}漫畫</a>{% endif %}
-        {% endunless %}{% endfor %}
-        <a href="{{ '/jinpingmei/' | relative_url }}">金瓶梅宇宙</a>
-        <a href="{{ '/jinpingmei/comic/' | relative_url }}">金瓶梅詞話漫畫</a>
-        <a href="{{ '/jinpingmei/text/' | relative_url }}">原文書房</a>
-        <a href="{{ '/jinpingmei/guide/' | relative_url }}">新手導讀</a>
-        <a href="{{ '/jinpingmei/glossary/' | relative_url }}">詞語小典</a>
-        <a href="{{ '/jinpingmei/characters/' | relative_url }}">角色研究館</a>
-        <a href="{{ '/jinpingmei/photobook/' | relative_url }}">角色寫真館</a>
-        <a href="{{ '/jinpingmei/studio/' | relative_url }}">影像工作室</a>
-        <a href="{{ '/games/plum/' | relative_url }}">遊戲：金瓶異夢</a>
-      </div>
-    </section>
-
-    <section>
-      <h3>更多</h3>
-      <div class="site-overview__links">
-        <a href="{{ '/' | relative_url }}">主站首頁</a>
-        <a href="{{ '/story/' | relative_url }}">三個宇宙</a>
-        <a href="{{ '/readers/atlas/' | relative_url }}">人物、團體與作品圖鑑</a>
-        <a href="{{ '/press/' | relative_url }}">媒體報導</a>
-        <a href="{{ '/nft/' | relative_url }}">NFT 策展</a>
-        <a href="{{ '/nft/uniform-clonex/' | relative_url }}">Uniform CloneX</a>
-        <a href="{{ '/nft/oursong/' | relative_url }}">制服女孩 NFT 系列</a>
-        <a href="{{ '/nft/photobook/seven-names-eight-presences/' | relative_url }}">NFT 角色寫真集</a>
-        <a href="mailto:{{ site.email }}">寫信聯絡</a>
-      </div>
-    </section>
+    {%- for section_id in nav.overview -%}
+      {%- assign section = nav_links[section_id] -%}
+      <section>
+        {%- if section.url -%}
+        <h3><a href="{{ section.url | relative_url }}">{{ section.label | escape }}</a></h3>
+        {%- else -%}
+        <h3>{{ section.label | escape }}</h3>
+        {%- endif -%}
+        <div class="site-overview__links">
+          {% if section.index_label %}<a href="{{ section.url | relative_url }}">{{ section.index_label | escape }}</a>{% endif %}
+          {%- if section_id == 'explore' -%}
+            {% for t in nav_tools %}<a href="{{ t.route | relative_url }}">{{ t.nav_label }}</a>
+            {%- endfor -%}
+          {%- elsif section_id == 'books' -%}
+            {%- for b in site.data.books %}{% unless b.flagship_url or b.status == 'planned' -%}
+              {%- assign nav_book_path = b.id | prepend: '/' | append: '/' -%}
+              {%- assign nav_comic_data = b.id | append: '_full' -%}
+              <a href="{{ nav_book_path | relative_url }}">{{ b.title }}</a>
+              {% if site.data[nav_comic_data].size > 0 %}<a href="{{ nav_book_path | append: 'comic/' | relative_url }}" data-skip-transition>{{ b.title }}漫畫</a>{% endif %}
+            {%- endunless %}{% endfor -%}
+          {%- endif -%}
+          {%- comment %} 總覽攤平兩層選單。攝影委託的順序不同，依 overview_items 顯示。 {% endcomment -%}
+          {%- assign panel_items = section.overview_items | default: section.children -%}
+          {%- for item_id in panel_items -%}
+            {%- if item_id == 'learn' and learn_on == false %}{% continue %}{% endif -%}
+            {%- assign item = nav_links[item_id] -%}
+            <a href="{{ item.url | relative_url }}">{{ item.overview_label | default: item.label | escape }}</a>
+            {%- for child_id in item.children -%}
+              {%- assign child = nav_links[child_id] -%}
+              <a href="{{ child.url | relative_url }}">{{ child.overview_label | default: child.label | escape }}</a>
+            {%- endfor -%}
+            {%- if item_id == 'software' -%}
+              {% for x in site.data.se_topics.index %}<a href="{{ x.id | prepend: item.url | append: '/' | relative_url }}">{{ x.t }}</a>
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {% if section_id == 'more' %}<a href="mailto:{{ site.email | escape }}">寫信聯絡</a>{% endif %}
+        </div>
+      </section>
+    {%- endfor -%}
   </nav>
 </div>

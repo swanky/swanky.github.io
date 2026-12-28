@@ -23,7 +23,7 @@ const NON_PUBLIC_DIRECTORIES = new Set([
 const RWA_ENTRY_FILES = [
   'technical/articles.html',
   'technical/rwa/index.html',
-  '_includes/header.html',
+  '_data/navigation.json',
 ];
 
 function collectPublicSourceFiles(directory) {

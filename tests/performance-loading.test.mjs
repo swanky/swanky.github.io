@@ -16,7 +16,8 @@ import { imageSize } from '../tools/build-image-dims.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = (p) => readFileSync(path.join(root, p), 'utf8');
-const gtagHtml = read('_includes/gtag.html');
+const gaId = read('_config.yml').match(/^ga_measurement_id: (G-[A-Z0-9]+)$/m)[1];
+const gtagHtml = read('_includes/gtag.html').replaceAll('{{ site.ga_measurement_id }}', gaId);
 const inline = [...gtagHtml.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
 
 // 極簡瀏覽器替身：只模擬 gtag.html 用到的 API。
@@ -59,7 +60,7 @@ test('gtag.html：inline 程式可解析，stub 在、HTML 裡沒有同步的 gt
   assert.doesNotThrow(() => new Function(inline));
   assert.match(inline, /function gtag\(\)\{dataLayer\.push\(arguments\);\}/);
   assert.doesNotMatch(gtagHtml, /<script[^>]*src="https:\/\/www\.googletagmanager\.com/);
-  assert.match(gtagHtml, /googletagmanager\.com\/gtag\/js\?id=G-SB1R6G61LY/);
+  assert.ok(gtagHtml.includes('googletagmanager.com/gtag/js?id=' + gaId));
   assert.match(gtagHtml, /\{% include first-touch\.html %\}/);
 });
 
@@ -69,7 +70,7 @@ test('gtag.js 尚未載入時，事件呼叫照樣進 dataLayer；正式網域�
   vm.runInContext("if (window.gtag) { gtag('event', 'contact_cta_click', { cta_type: 'hero' }); }", b.ctx);
   const cmds = JSON.parse(JSON.stringify(Array.from(b.win.dataLayer, (a) => Array.from(a))));
   assert.deepEqual(cmds.map((c) => c[0]), ['js', 'config', 'event']);
-  assert.equal(cmds[1][1], 'G-SB1R6G61LY');
+  assert.equal(cmds[1][1], gaId);
   assert.equal(cmds[2][1], 'contact_cta_click');
 
   const local = fakeBrowser({ hostname: '127.0.0.1' });
@@ -83,7 +84,7 @@ test('第一次互動就載入 gtag.js，且只插入一次', () => {
   b.fire('pointerdown');
   b.fire('scroll');
   assert.equal(b.appended.length, 1);
-  assert.match(b.appended[0].src, /gtag\/js\?id=G-SB1R6G61LY/);
+  assert.ok(b.appended[0].src.endsWith('gtag/js?id=' + gaId));
   assert.equal(b.appended[0].async, true);
 });
 

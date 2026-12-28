@@ -13,10 +13,10 @@
 {%- endcomment -%}
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
-(function(){var t=false;try{if(/[?&]ga_test=1/.test(location.search))sessionStorage.setItem('ga_test','1');t=sessionStorage.getItem('ga_test')==='1';}catch(e){}if(location.hostname === 'swanky.github.io'||t)gtag('config','G-SB1R6G61LY');})();
+(function(){var t=false;try{if(/[?&]ga_test=1/.test(location.search))sessionStorage.setItem('ga_test','1');t=sessionStorage.getItem('ga_test')==='1';}catch(e){}if(location.hostname === 'swanky.github.io'||t)gtag('config','{{ site.ga_measurement_id }}');})();
 (function(){var started=false,ready=false,waiters=[],acts=['pointerdown','keydown','touchstart','scroll','wheel'],o={capture:true,passive:true};
 function done(){ready=true;var w=waiters;waiters=[];w.forEach(function(f){f();});}
-function load(){if(started)return;started=true;acts.forEach(function(x){removeEventListener(x,load,o);});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-SB1R6G61LY';s.onload=s.onerror=done;document.head.appendChild(s);}
+function load(){if(started)return;started=true;acts.forEach(function(x){removeEventListener(x,load,o);});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id={{ site.ga_measurement_id }}';s.onload=s.onerror=done;document.head.appendChild(s);}
 acts.forEach(function(x){addEventListener(x,load,o);});
 function later(){setTimeout(function(){if(window.requestIdleCallback)requestIdleCallback(load,{timeout:2000});else load();},3500);}
 if(document.readyState==='complete')later();else addEventListener('load',later,{once:true});
@@ -28,8 +28,14 @@ if(u.origin===location.origin&&u.pathname===location.pathname&&u.search===locati
 e.preventDefault();var went=false,go=function(){if(!went){went=true;location.href=u.href;}};waiters.push(function(){setTimeout(go,150);});setTimeout(go,1500);load();});})();
 </script>
 {% include first-touch.html %}
-{% if site.data.companion_sites.enabled %}
-{% if page.url == '/technical/gmf-studio/' or page.url == '/technical/xqc-ai-livestream/' or page.url == '/technical/all-code-is-slop-verification-evidence/' or page.url == '/readers/atlas/' or page.url == '/photography/portrait-style/' or page.url == '/photography/learn/' or page.url == '/photography/swanky-ji-open-worlds/' or page.url == '/jinpingmei/photobook/pan-jinlian-she-sees-it-first/' or page.url == '/jinpingmei/comic/cast/' or page.url == '/games/plum/' %}
-<script defer src="{{ '/assets/js/companion-arrival.js' | relative_url }}?v=20261228"></script>
-{% endif %}
-{% endif %}
+{%- if site.data.companion_sites.enabled == true -%}
+  {%- for entry in site.data.companion_sites -%}
+    {%- assign companion = entry[1] -%}
+    {%- if companion.enabled == true and companion.landings[page.url] -%}
+      <script defer src="{{ '/assets/js/companion-arrival.js' | relative_url }}?v=20261228-2"
+        data-path="{{ page.url | relative_url | escape }}" data-source="{{ companion.source | escape }}"
+        data-campaign="{{ companion.campaign | escape }}" data-topics="{{ companion.landings[page.url] | join: ',' | escape }}"
+        {% if companion.english_alias %}data-english-alias="true"{% endif %}></script>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

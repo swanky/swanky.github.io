@@ -21,12 +21,12 @@ description: 得獎攝影師、大型電信業技術主管、AI 與 Web3 教育�
 <script>document.documentElement.classList.remove('no-js');</script>
 
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-SB1R6G61LY"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_measurement_id }}"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-SB1R6G61LY');
+  gtag('config', '{{ site.ga_measurement_id }}');
 </script>
 
 <title>{{ page.title }} | {{ site.title }}</title>
@@ -80,7 +80,7 @@ description: 得獎攝影師、大型電信業技術主管、AI 與 Web3 教育�
       "jobTitle": "大型電信業技術主管",
       "url": "{{ page.url | absolute_url }}",
       "image": "{{ '/assets/img/story/story-about-portrait-1600.jpg' | absolute_url }}",
-      "sameAs": [{% for link in site.data.social_links %}"{{ link.url }}"{% unless forloop.last %},{% endunless %}{% endfor %},"https://swankyexposure.substack.com/"]
+      "sameAs": {{ site.data.social_links | map: "url" | jsonify }}
     },
     {
       "@type": "BreadcrumbList",
@@ -442,21 +442,21 @@ description: 得獎攝影師、大型電信業技術主管、AI 與 Web3 教育�
       <span class="wcard-no">01</span>
       <h3>攝影委託</h3>
       <p>人像寫真、形象照、活動紀錄與商業攝影皆可預約。先聊聊你想留下的樣子，再談怎麼拍。</p>
-      <a class="btn-solid" href="mailto:swanky.hsiao@gmail.com?subject=攝影預約洽詢"
+      <a class="btn-solid" href="mailto:{{ site.email | escape }}?subject=攝影預約洽詢"
          onclick="if(window.gtag){gtag('event','story_cta_click',{flow:'photography'});}">來信預約</a>
     </article>
     <article class="wcard reveal tilt-surface">
       <span class="wcard-no">02</span>
       <h3>技術顧問</h3>
       <p>技術架構與 AI／Agentic Engineering 導入顧問。先對齊你的場景，再談怎麼做。</p>
-      <a class="btn-solid" href="mailto:swanky.hsiao@gmail.com?subject=技術顧問洽詢"
+      <a class="btn-solid" href="mailto:{{ site.email | escape }}?subject=技術顧問洽詢"
          onclick="if(window.gtag){gtag('event','story_cta_click',{flow:'technical'});}">來信聊聊</a>
     </article>
     <article class="wcard reveal tilt-surface">
       <span class="wcard-no">03</span>
       <h3>企業內訓</h3>
       <p>從 2–3 小時導入到完整培訓，把和 AI 協作的方法帶進你的團隊。</p>
-      <a class="btn-solid" href="mailto:swanky.hsiao@gmail.com?subject=企業內訓洽詢"
+      <a class="btn-solid" href="mailto:{{ site.email | escape }}?subject=企業內訓洽詢"
          onclick="if(window.gtag){gtag('event','story_cta_click',{flow:'training'});}">來信洽詢</a>
     </article>
   </div>
@@ -478,8 +478,8 @@ description: 得獎攝影師、大型電信業技術主管、AI 與 Web3 教育�
       <p class="manifesto">鏡頭、程式、鏈——說到底，都是我看世界的方式。</p>
       <p class="develop-note">如果你也有一個模糊但重要的想法，我們可以先從一封信開始，把它對焦。</p>
       <nav class="social-row" aria-label="社群連結">
-        {% for link in site.data.social_links %}
-        <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.name }}</a>
+        {% assign social_icons = site.data.social_links | where_exp: "profile", "profile.icon" %}{% for link in social_icons %}
+        <a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.name | escape }}</a>
         {% endfor %}
       </nav>
       <a class="btn-solid btn-home" href="{{ '/' | relative_url }}"

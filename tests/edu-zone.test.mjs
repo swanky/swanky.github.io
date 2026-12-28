@@ -260,7 +260,7 @@ test('插畫和小圖的檔案都在', () => {
 });
 
 test('洽詢連結帶的主題，洽詢頁都認得', () => {
-  const form = read('contact/index.html'), known = new Set(all(form, /<option value="([a-z0-9_]+)"/g)); assert.ok(known.size >= 8, `只抓到 ${known.size} 種`);
+  const form = read('contact/index.html'), known = new Set(JSON.parse(read('_data/contact_topics.json')).map(t => t.id)); assert.ok(known.size >= 8, `只抓到 ${known.size} 種`);
   const src = [...own.map((p) => [p.f, p.s]), ...walk('_includes/education').map((f) => [f, read(f)])], bad = src.flatMap(([f, s]) => all(s, /\/contact\/[^"]*?service=([a-z0-9_]+)/g).filter((x) => !known.has(x)).map((x) => `${f} ${x}`));
   assert.deepEqual(bad, []);
   assert.match(form, /edu_\(planner\|format\)/, '總入口的建議單和企業培訓頁的「談這一種」，都要把內容帶到洽詢頁');

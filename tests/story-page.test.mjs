@@ -47,6 +47,13 @@ test('/story/ 與上一版的對外身分、攝影出版說法正確', () => {
   }
 });
 
+test('景深動畫的模糊層不重複頁面標題', () => {
+  assert.equal((page.match(/<h1\b/g) || []).length, 1);
+  assert.match(scene, /ghost\.setAttribute\('aria-hidden', 'true'\)/);
+  assert.match(scene, /heading\.replaceWith\(copy\)[\s\S]*title\.after\(ghost\)/);
+  assert.match(sceneCss, /:is\(h1,\.ghost-name\)/);
+});
+
 test('/story/ 五幕、選單與動畫用的段落對得上', () => {
   const list = page.slice(page.indexOf('<ol id="plates">'), page.indexOf('<div id="af"'));
   const kinds = [...list.matchAll(/data-kind="(\w+)"/g)].map((m) => m[1]);
