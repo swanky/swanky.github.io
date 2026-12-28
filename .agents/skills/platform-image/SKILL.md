@@ -24,9 +24,9 @@ $dir = ".agents/skills/platform-image/scripts"
 
 ## 產圖
 
-使用本機 Codex 隨附的 imagegen CLI 直接連線至 OpenAI Images API。Claude Code 也可執行同一支 Python 程式，不必啟動 Codex 對話。生圖流程不開瀏覽器。
+使用本機 OpenAI Python SDK 直接連線至 OpenAI Images API。Claude Code 也可執行同一支 Python 程式，不必啟動 Codex 對話。生圖流程不開瀏覽器。
 
-每次任務首次付費前，核對[官方圖片指南](https://developers.openai.com/api/docs/guides/image-generation)與[模型清單](https://developers.openai.com/api/docs/models/all)，優先選擇最擅長精細構圖與參考圖編修的旗艦模型。2026 年 12 月 12 日核對後採用 `gpt-image-2.6-sunburst`，畫質固定為 `high`。若官方已有明確接替的旗艦，先更新 image.py 的 MODEL、核對最高畫質參數、驗證模型和預覽請求，再同步技能。不能只按版本號猜測。無法查證、無權存取或模型失敗時先說明，不自動降級。
+每次任務首次付費前，核對[官方圖片指南](https://developers.openai.com/api/docs/guides/image-generation)與[模型清單](https://developers.openai.com/api/docs/models/all)，優先選擇最擅長精細構圖與參考圖編修的旗艦模型。2026 年 12 月 27 日核對後採用 `gpt-image-2.6-sunburst`，預設使用最高畫質 `max`，構圖規劃採 `complexity=high`。兩個參數分別控制繪製品質和規劃程度。不要傳入舊模型的 `input_fidelity`。若官方已有明確接替的旗艦，先更新 image.py 的 MODEL、核對最高畫質參數、驗證模型和預覽請求，再同步技能。不能只按版本號猜測。無法查證、無權存取或模型失敗時先說明，不自動降級。
 
 ```powershell
 & $py -I -X utf8 -B "$dir/image.py" generate --prompt "晨霧中的台北街景" --out output/imagegen/taipei.png
@@ -35,9 +35,11 @@ $dir = ".agents/skills/platform-image/scripts"
 
 預設只檢查請求。使用者明確要求使用 API 額度產圖時，才在對應指令加上 `--spend`。每次一張，依指定張數執行。可加 `--size 1536x1024` 或重複指定 `--image`。對內容有幫助的參考圖與素材可直接上傳，不必逐張問；範圍與例外見 `AGENTS.md`「參考圖與素材的上傳授權」。遵守專案品牌參考圖要求，先檢視參考圖。不自動改走其他額度。完成後核對圖檔，交付路徑、模型、提示詞及張數。
 
+預覽和付費使用相同的參數與參考圖順序。預覽不讀金鑰，不能證明模型的成圖效果。批次處理先看第一張的原尺寸成圖，再繼續。需要逐張核算時，加入 `--receipt` 指定私有目錄內未使用的 .json 檔，保留回覆的規格、用量與原圖雜湊。核算時依[模型費率](https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst)分別計入文字輸入、圖片輸入及圖片輸出，與帳務實扣分開標示。缺用量、規格不合或有 `.png.pending` 時先停下來核對。程式停用自動重試，不覆寫舊稿。
+
 ## 本機設定
 
-本機已安裝專用環境。若換機，需 Windows、Python、Codex 的 `~/.codex/skills/.system/imagegen/scripts/image_gen.py`，再執行以下兩行。
+本機已安裝專用環境。若換機，需 Windows、Python 和支援 `max`、`complexity` 的 OpenAI SDK，再執行以下兩行。
 
 ```powershell
 python -I -m venv "$env:LOCALAPPDATA/platform-image/venv"
