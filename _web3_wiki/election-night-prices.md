@@ -16,7 +16,7 @@ takeaways:
   - 每二十分鐘一筆，看不到中間的起伏
 category: prediction
 order: 12
-verified: 2026-12-19
+verified: 2026-12-29
 permalink: /education/crypto/wiki/election-night-prices/
 nav_active: education
 related: [hit-rate-scorecard, win-probability-vs-vote-share, price-and-volume, uma-optimistic-oracle, taiwan-legal-boundary]
@@ -28,6 +28,9 @@ sources:
   - name: 中選會 12 月 18 日重行審定結果
     url: https://web.cec.gov.tw/central/article/66717
     note: 2026-12-19 查核。依雲林與花蓮地院重新計票結果更正票數，兩縣當選人不變。
+  - name: 公視：花蓮縣長選舉的選舉無效與當選無效之訴（2026-12-17）
+    url: https://news.pts.org.tw/article/840422
+    note: 媒體報導，2026-12-29 讀取。核對了提告日期、法院與兩項訴訟。
   - name: 中央選舉委員會，115 年選舉計票資訊查詢網站
     url: https://vote.cec.gov.tw/
     note: 2026-12-10 讀取。網站提供計票資料、各投票所結果下載與計票過程錄影。
@@ -49,7 +52,7 @@ sources:
 
 雲林在截止時約八成六，當晚大起大落，晚上七點四十分到十點之間三度穿過五成，十點四十分才跌到接近零。回頭看開票結果，前兩名只差 173 票。
 
-**開票夜之後，兩地法院重新計票。** [中央選舉委員會（中選會）12 月 18 日公布的結果](https://web.cec.gov.tw/central/article/66717)顯示，雲林的票差縮小到 150 票，花蓮從 357 票縮小到 238 票。當選人都是原先的開票第一名。讀當晚的走勢，仍要對照那時已經開出的票數，不能把幾週後才知道的結果算進去。
+**開票夜之後，兩地法院重新計票。** [中央選舉委員會（中選會）12 月 18 日公布的結果](https://web.cec.gov.tw/central/article/66717)顯示，雲林的票差縮小到 150 票，花蓮從 357 票縮小到 238 票。當選人都是原先的開票第一名。依公視報導，花蓮得票第二的候選人 12 月 17 日向花蓮地方法院提告，請法院判這次選舉無效，也請法院判當選人的當選無效；到 12 月 29 日還沒查到判決。讀當晚的走勢，仍要對照那時已經開出的票數，不能把幾週後才知道的結果算進去。
 
 平台價格由人工智慧（AI）工具整理，[尚未用平台資料逐筆核對]({{ '/technical/taiwan-election-polymarket-scorecard/' | relative_url }}#limits)。這次查核的是選舉結果，平台最終怎麼結案仍未查證。
 

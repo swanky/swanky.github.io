@@ -15,7 +15,7 @@ takeaways:
   - 再次有爭議，才由鎖住代幣的人投票
 category: prediction
 order: 14
-verified: 2026-12-10
+verified: 2026-12-29
 permalink: /education/crypto/wiki/uma-optimistic-oracle/
 nav_active: education
 related: [oracle-failures, tie-rules, ledger-guarantees, election-night-prices, taiwan-legal-boundary]
@@ -51,6 +51,9 @@ sources:
   - name: 全國法規資料庫，《公職人員選舉罷免法》第 69 條
     url: https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0020010&flno=69
     note: 2026-12-10 讀取。核對了重新計票的門檻與期限。
+  - name: 中央選舉委員會：重行審定雲林縣與花蓮縣縣長選舉結果（2026-12-18）
+    url: https://web.cec.gov.tw/central/article/66717
+    note: 2026-12-29 讀取。核對了兩縣重新計票後的票數與當選人。
 ---
 ## 白話說
 
@@ -93,4 +96,4 @@ sources:
 
 ## 在台灣
 
-選舉誰當選，由中央選舉委員會審定公告。依《公職人員選舉罷免法》第 69 條，前兩名差距在有效票數千分之三以內，次高票的人可以在投票日後七日內聲請重新計票，法院在二十日內完成。2026 年雲林（差 173 票）與花蓮（差 357 票）都已聲請，截至 2026 年 12 月 10 日尚無最終結果。市場那一題怎麼結案是另一套程序，兩者通常一致，但它們是兩件事。在台灣，這套機制是拿來了解的，不能拿選舉下注，見[在台灣只能看、不能玩]({{ '/education/crypto/wiki/taiwan-legal-boundary/' | relative_url }})。
+選舉誰當選，由中央選舉委員會審定公告。依《公職人員選舉罷免法》第 69 條，前兩名差距在有效票數千分之三以內，次高票的人可以在投票日後七日內聲請重新計票，法院在二十日內完成。2026 年雲林（原差 173 票）與花蓮（原差 357 票）都重新計票過，中選會 12 月 18 日公布的結果是差 150 票和 238 票，兩縣當選人都沒變。市場那一題怎麼結案是另一套程序，兩者通常一致，但它們是兩件事。在台灣，這套機制是拿來了解的，不能拿選舉下注，見[在台灣只能看、不能玩]({{ '/education/crypto/wiki/taiwan-legal-boundary/' | relative_url }})。

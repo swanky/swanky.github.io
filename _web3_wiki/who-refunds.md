@@ -16,7 +16,7 @@ takeaways:
   - 畫面沒回應先查帳，避免付兩次
 category: agent-pay
 order: 11
-verified: 2026-12-10
+verified: 2026-12-29
 permalink: /education/crypto/wiki/who-refunds/
 nav_active: education
 related: [ledger-guarantees, x402, payment-receipt-rights, stablecoin-usdc, agent-wallet-limits]
@@ -58,6 +58,9 @@ sources:
   - name: OpenAI〈Introducing ChatGPT Wallet〉
     url: https://openai.com/index/introducing-chatgpt-wallet/
     note: 2026-12-10 讀取，核對公告寫明保留卡片對合格爭議的既有保障。
+  - name: OpenAI 說明中心〈Making purchases with ChatGPT Wallet〉
+    url: https://help.openai.com/en/articles/20001654-making-purchases-with-chatgpt-wallet
+    note: 2026-12-29 讀取，核對頁首標示的暫時無法使用。
 ---
 ## 白話說
 
@@ -86,7 +89,7 @@ sources:
 - 提了爭議，錢未必回得來。要符合規則書（卡組織訂的規則）列的條件，也要看發卡銀行的條款與你手上的證據。
 - 穩定幣發行商能凍結，卻不能幫你追回。Circle（USDC 的發行公司）的條款保留封鎖特定[地址]({{ '/education/crypto/wiki/address/' | relative_url }})的權利，凍結限制的是之後的移轉，原本那筆不會自動回到你手上。
 - 畫面沒回應，款項可能已經到了。這時再留下同意付款的[簽名]({{ '/education/crypto/wiki/private-key-signature/' | relative_url }})，店家可能收到兩筆。先設好[支出上限]({{ '/education/crypto/wiki/agent-wallet-limits/' | relative_url }})，再搭配「先對帳、不重付」，才擋得住。
-- 讓代理代你刷卡，爭議機制還在。開發 ChatGPT 的 OpenAI 在購物付款功能 ChatGPT Wallet 的公告中寫明，保留卡片對合格爭議的既有保障。
+- 讓代理代你刷卡，爭議機制還在。開發 ChatGPT 的 OpenAI 在購物付款功能 ChatGPT Wallet 的公告中寫明，保留卡片對合格爭議的既有保障。這項功能在 2026 年 12 月 29 日查核時暫停使用。
 
 ## 自己查證
 
