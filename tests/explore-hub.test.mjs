@@ -22,3 +22,12 @@ test('explore and qimen pages carry no roadmap or placeholder promises', () => {
 test('explore feature links to the human design composite', () => {
   assert.match(read('explore/index.html'), /href="\{\{ '\/human-design\/relationship\/' \| relative_url \}\}"[^>]*hd_goto_composite',\{source:'explore_feature'\}/);
 });
+
+// 模板用哪個符號切，頁面就要用哪個符號寫。對不上時不會報錯，只會把幾條規則擠成一條（2026-07-04 到 12-29 都是這樣）。
+test('排盤規則說明的分隔符號，模板和各頁的寫法一致', () => {
+  const mark = read('_includes/tool-method-note.html').match(/include\.rules \| split: '(.)'/)[1];
+  for (const page of ['astrology', 'bazi', 'iching', 'numerology', 'qimen', 'qimen/tool', 'ziwei']) {
+    const rules = read(`${page}/index.html`).match(/tool-method-note\.html[^%]*? rules='([^']+)'/)[1];
+    assert.ok(rules.split(mark).length >= 3, `${page} 的規則沒有被「${mark}」切開`);
+  }
+});

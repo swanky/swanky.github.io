@@ -129,3 +129,11 @@ test('同一份寫真資料同步輸出到寫真館與角色個人頁', () => {
   assert.match(include, /if pbcols > 4/);
   assert.match(css, /repeat\(var\(--pb-cols, 3\), minmax\(0, 1fr\)\)/);
 });
+
+test('整本寫真集卡片印的人名欄位，資料裡真的有', () => {
+  const albums = [...fs.readFileSync(DATA_PATH, 'utf8').matchAll(/^\s+- data: (\w+)\r?\n\s+kind: json/gm)].map((m) => JSON.parse(read(`_data/${m[1]}.json`)));
+  assert.ok(albums.length >= 10);
+  for (const album of albums) assert.ok(album.model || album.character || album.models?.length, `${album.slug} 沒有人名`);
+  const line = read('jinpingmei/photobook/index.html').match(/assign alname = al\.model[^\n]*/)[0].split('assign alsubtitle')[0];
+  for (const key of new Set([...line.matchAll(/\bal\.(\w+)/g)].map((m) => m[1]))) assert.ok(albums.some((album) => album[key]?.length), `模板找 ${key}，沒有一本寫真集有這個欄位，人名會印成空白`);
+});

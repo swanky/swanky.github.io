@@ -216,6 +216,14 @@ test('兩個企業培訓頁都寫了能不能到公司上課，也都有高通�
 /* yml 裡「  - key: 值」這種清單，一列一個物件 */
 const rowsOf = (yml, key) => part(yml, key).split(/\n(?= {2}- )/).slice(1).map((r) => Object.fromEntries([...r.matchAll(/^ {2}(?:- | {2})(\w+): "?(.*?)"?$/gm)].map((m) => [m[1], m[2]])));
 
+/* 2026-12-27 把 AI 教學移到第一列，大廳用「第幾列」取的年資就變成「在大學教了 Web3 主題 年區塊鏈」（12-29 修） */
+test('企業證據用 id 找那一列，不用第幾列；大廳的授課年資取自東吳', () => {
+  const at = [...walk('education'), ...walk('enterprise'), ...walk('technical'), ...walk('_includes'), ...walk('_layouts'), 'index.html'].filter((f) => /\.(html|md)$/.test(f) && /enterprise_evidence\.rows\s*(\[|\.(first|last)\b|\|\s*(first|last)\b)/.test(read(f)));
+  assert.deepEqual(at, []);
+  assert.match(rowsOf(read('_data/enterprise_evidence.yml'), 'rows').find((r) => r.id === 'soochow').meta, /^\d+ 年$/);
+  assert.match(read('education/index.html'), /enterprise_evidence\.rows \| where: 'id', 'soochow' \| first/);
+});
+
 test('九堂課都有白話的說法，交付線每一道門都對得到一堂課', () => {
   const lessons = rowsOf(agentic, 'lessons'), gates = rowsOf(agentic, 'gates'); assert.equal(lessons.length, 9); assert.equal(gates.length, 5);
   for (const l of lessons) { assert.ok(l.plain && l.plain_take, `第 ${l.id} 堂少了 plain 或 plain_take`); assert.doesNotMatch(l.plain + l.plain_take, /[a-z]{4,}/i, `第 ${l.id} 堂的白話說法還有英文術語`); }
