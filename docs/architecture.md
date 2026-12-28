@@ -125,6 +125,7 @@ Always use Jekyll's `relative_url` filter:
 - `contact_topics.json` 控制 `/contact/` 的選項、標題、引言、填寫提示、插圖和保密提醒。`id` 也是舊連結的 `service` 和送出事件代號。
 - `social_links.yml` 保存公開帳號。有 `icon` 的帳號列在社群列，`homepage` 選出首頁結構化資料的帳號。故事頁的結構化資料使用全部帳號。
 - `companion_sites.json` 保存公開專站的 `home`、`enabled` 和回站規則。`portrait_style.yml` 只存五題的查詢條件，站內練習網址在 `navigation.json` 的 `links.portrait.url`。`poteto_reading.yml` 保存各篇的延伸閱讀。
+- `_config.yml` 的 `timezone` 固定為 `Asia/Taipei`。Windows 首次建置先跑 `bundle install`，取得 `tzinfo-data`。技術專欄沿用 Jekyll 分類清單的順序，發布時間相同時依原稿路徑降冪排列。`npm run check:site` 會將列表、文章與結構化資料的發布日期和原稿逐篇核對。
 - `_config.yml` 的 `email`、`ga_measurement_id`、`forminit_id` 供模板讀取。工具從頁面上的 `site-contact` 取得信箱。`llms.txt` 的文字由人工維護，信箱由 Jekyll 代入。
 
 提交前跑 `npm test`。用正式環境建置後，跑 `npm run check:site` 驗證實際輸出。改到專站或攝影教學開關時，加跑 `JEKYLL_ENV=production bundle exec ruby tools/check-companion-sites.rb --switches`。

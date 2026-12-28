@@ -11,6 +11,10 @@ const accounts = read('_data/social_links.yml');
 const email = config.match(/^email: (\S+)$/m)[1];
 const profiles = [...accounts.matchAll(/^  url: (https:\/\/\S+)$/gm)].map(m => m[1]);
 
+test('專欄發布日期採台北時區，本機與 Pages 從同一份設定建置', () => {
+  assert.deepEqual(config.match(/^timezone:.*$/gm), ['timezone: Asia/Taipei']);
+});
+
 // 讀取 Jekyll 頁面及自有程式。獨立 NFT 站與外部平台的歷史存檔不經 Liquid。
 function* sources(dir = '') {
   for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {

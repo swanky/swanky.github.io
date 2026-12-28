@@ -5,6 +5,7 @@ require "cgi"
 require "date"
 require "json"
 require "nokogiri"
+require "time"
 require "uri"
 require "yaml"
 
@@ -16,11 +17,15 @@ def hrefs(doc, selector)
   doc.css(selector).map { |a| a["href"] }
 end
 
-def profiles(doc)
+def structured_data(doc)
   doc.css('script[type="application/ld+json"]').flat_map do |script|
     record = JSON.parse(script.text)
     record.fetch("@graph", [record])
-  end.select { |item| item.key?("sameAs") }
+  end
+end
+
+def profiles(doc)
+  structured_data(doc).select { |item| item.key?("sameAs") }
 end
 
 config = YAML.safe_load_file("_config.yml", aliases: true)
@@ -79,6 +84,50 @@ end
 llms = File.read("_site/llms.txt")
 abort "llms.txt" unless llms.start_with?("# ") && llms.include?(email) && !llms.include?("{{")
 puts "social profiles, structured data, tool mail and llms.txt OK"
+
+# 直接比對原稿。只比列表與文章會漏掉兩者一起跨日的情況。
+articles = 0
+column = []
+Dir["_posts/*.{md,html}"].each do |source|
+  header = File.read(source, encoding: "bom|utf-8").split(/^---[ \t]*\r?$/, 3).fetch(1)
+  post = YAML.safe_load(header, permitted_classes: [Date, Time], aliases: true)
+  next if post["published"] == false
+
+  categories = post.fetch("categories")
+  slug = post["slug"] || File.basename(source, ".*")[11..]
+  path = post["permalink"] || "/#{categories.join("/")}/#{slug}/"
+  original = post.fetch("date")
+  # 只有日期的文章按台北午夜發布。有明確時區的時間戳則保留原始時刻。
+  stamp = original.is_a?(Time) ? original.getlocal("+08:00") : Time.iso8601("#{original}T00:00:00+08:00")
+  date = stamp.to_date.iso8601
+  doc = page(path)
+  byline = post["layout"] == "post" ? ".photo-post .section-title p" : ".article-meta"
+  abort "article date on #{path}" unless doc.at_css(byline)&.text&.strip&.start_with?(date)
+  og = doc.at_css('meta[property="article:published_time"]')
+  abort "article:published_time on #{path}" unless og && og["content"] == stamp.iso8601
+  published = structured_data(doc).filter_map { |item| item["datePublished"] }
+  abort "datePublished on #{path}" unless published == [stamp.iso8601]
+  column << [stamp, source, path] if categories.include?("technical")
+  articles += 1
+end
+
+# Jekyll 先按時間、再按原稿路徑由大到小排序。相同時刻發表的文章也要順序一致。
+expected_cards = column.sort.reverse.map do |stamp, _, path|
+  [path, stamp.to_date.iso8601, stamp.to_date.iso8601]
+end
+listing = page("/technical/articles/")
+cards = listing.css("#ca-l li").map do |item|
+  time = item.at_css("time")
+  [item.at_css("h3 a")["href"], time["datetime"], time.text]
+end
+abort "article card count: #{cards.size} vs #{column.size}" if cards.empty? || cards.size != column.size
+cards.zip(expected_cards).each_with_index do |(actual, expected), i|
+  abort "article card #{i + 1}: #{actual.inspect} vs #{expected.inspect}" unless actual == expected
+end
+abort "newest article" unless hrefs(listing, "a.cl__new") == [cards.first.first]
+latest = page("/technical/").css("ul.sm li a").map { |a| [a["href"], a.at_css("small").text] }
+abort "latest articles on /technical/" unless latest == cards.take(6).map { |card| card.take(2) }
+puts "publication dates posts=#{articles} technical_cards=#{cards.size} latest=#{latest.size} OK"
 
 survey_pages = %w[/technical/ /technical/articles/ /technical/agentic-engineering/
                   /technical/ai-agent-consulting/ /technical/web3-consulting/ /enterprise/ /contact/ /press/]
