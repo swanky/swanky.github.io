@@ -1,6 +1,11 @@
+{% if site.data.companion_sites.enabled and site.data.companion_sites.poteto.enabled %}
 {% assign reading = site.data.poteto_reading[include.entry] %}
 <aside class="article-source-link poteto-reading" aria-label="延伸閱讀">
   <p><strong>POTETO CLUB</strong> · Lauren Tan 獨立粉絲策展站</p>
   <p>{{ reading.question | escape }}</p>
-  <a href="https://poteto-club.betterazalea.chatgpt.site{{ reading.path }}?utm_source=swanky_studio&amp;utm_medium=referral&amp;utm_campaign=poteto_club&amp;utm_content={{ include.entry | uri_escape }}" target="_blank" rel="noopener">{{ reading.label | escape }}<span aria-hidden="true"> ↗</span><span class="visually-hidden">（另開分頁）</span></a>
+  <a href="{{ site.data.companion_sites.poteto.home }}{{ reading.path | remove_first: "/" }}?utm_source=swanky_studio&amp;utm_medium=referral&amp;utm_campaign=poteto_club&amp;utm_content={{ include.entry | uri_escape }}{{ reading.fragment }}" target="_blank" rel="noopener">{{ reading.label | escape }}<span aria-hidden="true"> ↗</span><span class="visually-hidden">（另開分頁）</span></a>
+  {% if include.entry == 'all-code-is-slop-verification-evidence' %}
+  <p class="mt-2 mb-0"><a href="{{ site.data.companion_sites.poteto.home }}columns/reading-the-pr-chart/?utm_source=swanky_studio&amp;utm_medium=referral&amp;utm_campaign=poteto_club&amp;utm_content=pr-chart#update" target="_blank" rel="noopener">對照三張投影片的數字 ↗<span class="visually-hidden">（另開分頁）</span></a></p>
+  {% endif %}
 </aside>
+{% endif %}

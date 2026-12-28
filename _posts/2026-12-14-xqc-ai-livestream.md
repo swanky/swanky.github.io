@@ -342,7 +342,7 @@ Lauren 喜歡先跳過規格，趕快做出一個能讓她挑毛病的東西。�
 
 如果只有開倒影時才重現，我會先縮小到這一段，用效能分析工具看顯示晶片把時間花在哪裡。如果兩版都卡，先查兩版共用的工作。至於玩家轉不轉得過去，回到前面的試玩，保留第一次轉錯、沒轉的紀錄。把回放跑得再穩，也替不了第一次握手把的人。
 
-這段影片和雨後倒影的觀察題，見 [POTETO CLUB 的遊戲手感更新](https://poteto-club.betterazalea.chatgpt.site/columns/game-feel/#update)。同一招也能拿來看團隊週報。試試[四起事故都還在，報表怎麼好看了 75%]({{ '/technical/all-code-is-slop-verification-evidence/' | relative_url }}#pr-lab)。本節資料查核於 2026 年 12 月 18 日。
+同一招也能拿來看團隊週報。試試[四起事故都還在，報表怎麼好看了 75%]({{ '/technical/all-code-is-slop-verification-evidence/' | relative_url }}#pr-lab)。本節資料查核於 2026 年 12 月 18 日。
 
 ## 帶回團隊，怎麼找出工具哪裡難用？ {#team}
 

@@ -392,7 +392,7 @@ Google 的做法可以當對照。《Software Engineering at Google》把測試�
 
 還有一個容易穿幫的地方。週日部署，週二才報案，算哪一週？我的做法是事故趨勢照建檔週看，部署風險回填到上線那週，標出資料截至哪一天。最近一週還在等遲來的通報，先保留判斷。**如果這張圖要用來決定能不能加快發布，我還要看結帳失敗的訂單數、總訂單數和受影響時間。** 四起事故全發生在半夜，和擋住午間尖峰結帳，我會做不同的決定。
 
-想看 Lauren 演講裡哪些體感指標往反方向走，去 [POTETO CLUB 對照三張投影片的數字與這次更新](https://poteto-club.betterazalea.chatgpt.site/columns/reading-the-pr-chart/#update)。換成遊戲，同樣的陷阱藏在[每秒 60 格的兩次轉彎]({{ '/technical/xqc-ai-livestream/' | relative_url }}#frame-lab)。本節資料查核於 2026 年 12 月 18 日。
+換成遊戲，同樣的陷阱藏在[每秒 60 格的兩次轉彎]({{ '/technical/xqc-ai-livestream/' | relative_url }}#frame-lab)。本節資料查核於 2026 年 12 月 18 日。
 
 ## 如果是我，會從這三件事開始 {#start}
 

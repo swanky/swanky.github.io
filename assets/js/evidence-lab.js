@@ -70,7 +70,21 @@ function init(section) {
         ' 毫秒落在慢格內，乙有 ' + values[1] + ' 毫秒。';
     }
   }
-  section.addEventListener('input', e => { if (e.target.matches('input')) update(); });
+  let counted = false;
+  section.addEventListener('input', e => {
+    if (!e.target.matches('input')) return;
+    const before = result.textContent;
+    update();
+    if (counted || e.target !== range || !e.isTrusted || before === result.textContent || !window.gtag) return;
+    counted = true;
+    const topic = isPR ? 'all-code-is-slop' : 'game-feel';
+    const flag = 'exercise_adjust:' + topic;
+    try {
+      if (sessionStorage.getItem(flag)) return;
+      sessionStorage.setItem(flag, '1');
+    } catch { /* With storage disabled, count once on this page. */ }
+    window.gtag('event', 'exercise_adjust', { topic });
+  });
   el('[data-reset]').addEventListener('click', () => {
     range.value = range.defaultValue;
     if (repeat) repeat.checked = false;

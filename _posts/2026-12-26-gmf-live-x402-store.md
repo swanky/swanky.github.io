@@ -13,7 +13,7 @@ cta_context: web3
 use_glightbox: true
 extra_head: |
   <link rel="stylesheet" href="/assets/css/article-fx.css?v=20261224">
-  <link rel="stylesheet" href="/assets/css/gmf-live-store.css?v=20261226j">
+  <link rel="stylesheet" href="/assets/css/gmf-live-store.css?v=20261228">
   <script src="/assets/js/article-fx.js?v=20261224" defer></script>
 related_posts:
   - x402-agent-commerce-field-guide
@@ -218,7 +218,7 @@ keywords: ChatGPT 付款, AI 付款, AI 代理, Agentic Payment, x402, USDC, 穩
 
 <div class="gl-copy">
   <div>
-    <p>檢查 Pinky 現在能不能用我的錢包付款，只檢查，不要付款：https://gmf-studio-live.swanky-hsiao.workers.dev</p>
+    <p>檢查 Pinky 現在能不能用我的錢包付款，只檢查，不要付款：<a href="https://gmf-studio-live.swanky-hsiao.workers.dev/">https://gmf-studio-live.swanky-hsiao.workers.dev</a></p>
   </div>
   <button type="button" hidden>複製這段</button>
 </div>
@@ -316,7 +316,7 @@ keywords: ChatGPT 付款, AI 付款, AI 代理, Agentic Payment, x402, USDC, 穩
 <summary>會用終端機的人：看店家的原始回應</summary>
 <div class="gl-copy">
   <div>
-    <p class="gl-json">curl -i -X POST https://gmf-studio-live.swanky-hsiao.workers.dev/api/v1/buy -H 'content-type: application/json' -d '{"sku":"pinky"}'</p>
+    <p class="gl-json"><code>curl -i -X POST https://gmf-studio-live.swanky-hsiao.workers.dev/api/v1/buy -H 'content-type: application/json' -d '{"sku":"pinky"}'</code></p>
   </div>
   <button type="button" hidden>複製這段</button>
 </div>
