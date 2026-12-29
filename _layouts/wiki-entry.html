@@ -61,12 +61,12 @@ layout: default
       <h1>{% include education/kt.html t=page.kt plain=page.title %}</h1>
       <p class="wk-summary">{% if kind == "term" %}<b>一句話</b>{% endif %}{{ page.summary }}</p>
 
-      {% if page.prereq %}
+      {% comment %}先排好再決定要不要放框：prereq 是空的陣列時 if 也算有值，會印出一個只有標題的空框{% endcomment %}
+      {% capture pre %}{% for pid in page.prereq %}{% assign t = entries | where: "wiki_id", pid | first %}{% if t %}<li><a href="{{ t.url | relative_url }}">{{ t.plain_title | default: t.title }}</a></li>{% endif %}{% endfor %}{% endcapture %}
+      {% if pre != '' %}
       <div class="wk-prereq">
         <b>先懂這幾個詞，會比較好讀</b>
-        <ul>
-          {% for pid in page.prereq %}{% assign t = entries | where: "wiki_id", pid | first %}{% if t %}<li><a href="{{ t.url | relative_url }}">{{ t.plain_title | default: t.title }}</a></li>{% endif %}{% endfor %}
-        </ul>
+        <ul>{{ pre }}</ul>
       </div>
       {% endif %}
 

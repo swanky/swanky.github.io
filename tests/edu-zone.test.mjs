@@ -305,6 +305,13 @@ test('對外文字不寫價格、不寫公司名，照品牌規則', () => {
   assert.doesNotMatch(read('_includes/education/zone-jsonld.html'), /worksFor/);
 });
 
+test('Web3 知識庫：沒有先備名詞的條目，不會印出只有標題的空框', () => {
+  // 空的陣列在 Liquid 的 if 裡也算有值；2026-12-29 發現 6 條印出空的「先懂這幾個詞」
+  assert.doesNotMatch(layouts['wiki-entry'], /if page\.prereq/, '先排好清單，有內容才放框'); assert.match(layouts['wiki-entry'], /\{% if pre != '' %\}\s*<div class="wk-prereq">/);
+  const wiki = pages.filter((p) => p.layout === 'wiki-entry'), ids = new Set(wiki.map((p) => val(p.fm, 'wiki_id')));
+  const lost = wiki.flatMap((p) => (val(p.fm, 'prereq') ?? '').replace(/[[\]]/g, '').split(',').map((x) => x.trim()).filter((x) => x && !ids.has(x)).map((x) => `${p.f} ${x}`)); assert.deepEqual(lost, [], '先備名詞對不到條目');
+});
+
 test('句子中間用的小元件，檔尾不能多一個換行', () => {
   // 檔尾的換行會變成連結後面的空格，手機上「，」「。」就會掉到下一行行首（2026-12-25 全區 117 處）
   for (const f of ['_includes/ai-learn/chref.html', '_includes/education/kt.html']) assert.match(read(f), /-%\}\s*$/, `${f}：最後一個標籤要寫成 -%}`);
