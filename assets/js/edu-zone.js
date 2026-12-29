@@ -78,10 +78,12 @@
     });
   };
   /* Safari 遇到 word-break: keep-all 只在空格換行，整句標題會衝出畫面右邊。先量一次，真的不換行才在標點後面補斷點。
-     不要直接寫進 HTML：Firefox 讀到寫好的斷點，會改斷在不自然的地方（2026-12-29 三種瀏覽器逐句比過）。 */
+     斷點用看不見的零寬空格，也不要寫進 HTML：Firefox 讀到 <wbr> 會改斷在不自然的地方，在彈性排版裡還會被當成獨立的一格（2026-12-29 三種瀏覽器比過）。 */
   const probe = document.createElement('p'); probe.textContent = '一，二'; probe.style.cssText = 'position:absolute;visibility:hidden;width:1px;margin:0;padding:0;border:0;font-size:10px;line-height:20px;word-break:keep-all';
   document.body.append(probe); const stuck = probe.offsetHeight < 30; probe.remove();
-  if (stuck) document.querySelectorAll('.ez-band__h').forEach((el) => { const s = el.textContent.match(/[^，、？]+[，、？]*/g) || []; el.textContent = ''; s.forEach((x, i) => el.append(...(i ? [document.createElement('wbr'), x] : [x]))); });
+  if (stuck) document.querySelectorAll('.ez-band__h, .pl__q label span, .one :is(b, small), .st__a a, .tx a, .lx-h__f b').forEach((el) => el.childNodes.forEach((n) => {
+    if (n.nodeType === 3) n.data = n.data.replace(/([，、。；：？！）」』》】])(?![，、。；：？！）」』》】\s]|$)/g, '$1\u200b').replace(/([^\s（「『《【\u200b])(?=[（「『《【])/g, '$1\u200b');
+  }));
   if (dict) { tidy(); if (document.fonts) document.fonts.ready.then(tidy); }
 
   if ('IntersectionObserver' in window) {

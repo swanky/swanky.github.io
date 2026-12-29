@@ -158,6 +158,12 @@ test('排隊動畫：同速不會堆積，寫得比查得快才會', () => {
   assert.equal(queueText(0), '沒有人排隊'); assert.equal(queueText(5), '排隊等檢查 5 件');
 });
 
+test('大標整句設了不換行，就不能靠 <wbr> 換行：只有 Chrome 會換，Safari、Firefox 會衝出畫面', () => {
+  const css = read('assets/css/survey.css'), nowrap = [...css.matchAll(/^\s*(\.[a-z]+) h1 \{[^}]*white-space: nowrap/gm)].map((m) => m[1].slice(1)); assert.deepEqual(nowrap, ['sh'], '新增整句不換行的大標時，把它的頁面也加進下面檢查');
+  const h1 = read('technical/index.html').match(/<h1 id="sv-h1">[\s\S]*?<\/h1>/)[0]; for (const m of h1.matchAll(/<wbr>/g)) assert.ok(h1.lastIndexOf('class="sh__w"', m.index) > 0, '<wbr> 要放在 .sh__w 裡');
+  assert.match(css, /\.sh h1 \.sh__w \{ white-space: normal; } \.sh__w i \{ font-style: normal; white-space: nowrap; }/);
+});
+
 test('程式沒載入時，題目是停用的例子，不會答案改了、結論不動', () => {
   for (const p of ['technical/ai-agent-consulting/index.html', 'technical/web3-consulting/index.html']) { const html = read(p); assert.doesNotMatch(html, /<fieldset>/, p); assert.doesNotMatch(html, /<button type="button" data-job/, p); assert.match(html, /data-out="as">例子：/, p); assert.match(html, /role="status" aria-atomic="true">/, p); }
 });

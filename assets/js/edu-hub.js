@@ -25,7 +25,7 @@
   if (pl) {
     const D = JSON.parse($('.pl__d', pl).textContent), form = $('.pl__q', pl), sheet = $('.pl__s', pl), o = (k) => $(`[data-o="${k}"]`, sheet), copy = $('.pl__c', pl), tab = $('.pl__bar', pl); form.hidden = false; copy.hidden = false;
     const PICK = { tool: ['01', '02', '04'], ship: ['05', '08', '09'], keep: ['04', '06', '07'] }, FALL = { tool: 0, ship: 1, keep: 0 }, TOP = ['主管與決策者', 'PM、企劃、行銷'], CODE = { A: '不要求寫程式。', B: '', C: '會有比較多系統與操作細節。' }; let touched = false;
-    const val = (n) => form.elements[n].value, label = (n) => $(`input[name=${n}]:checked + span`, form).textContent, least = (d) => parseInt(d, 10);
+    const val = (n) => form.elements[n].value, label = (n) => $(`input[name=${n}]:checked + span`, form).textContent.replace(/\u200b/g, ''), least = (d) => parseInt(d, 10);
     const plan = () => {
       const who = val('who'), why = val('why'), time = val('time');
       if (PICK[why]) {

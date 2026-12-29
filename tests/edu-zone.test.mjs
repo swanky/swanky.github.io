@@ -180,12 +180,14 @@ test('中段企業培訓帶的圖不裁切，字底下淡出', () => {
   assert.match(i, / mask: linear-gradient\(270deg, #000 min\(54%, var\(--in\)\), transparent min\(100%, var\(--out\)\)\);/); assert.match(i, /--in: .*cqw.*--out: .*cqw/);
 });
 
-test('中段企業培訓帶的標題，在 Safari 也會換行', () => {
-  // Safari 遇到 word-break: keep-all 只在空格換行，標點後面要由程式補斷點；沒補的時候，58 句有 40 句在手機上衝出畫面被切掉（12-29 修）
-  const js = read('assets/js/edu-zone.js'); assert.match(js, /if \(stuck\) document\.querySelectorAll\('\.ez-band__h'\)/); assert.ok(js.indexOf('if (stuck)') < js.indexOf('if (dict) { tidy()'), '要先補標點後面的斷點，再處理比一行還長的段落');
+test('不在字間換行的標題，在 Safari 也會換行', () => {
+  // Safari 遇到 word-break: keep-all 只在空格換行，標點後面要由程式補斷點；沒補的時候，培訓帶 58 句有 40 句、五個入口頁共五十處在手機上衝出畫面（12-29 修）
+  const js = read('assets/js/edu-zone.js'); const list = js.match(/if \(stuck\) document\.querySelectorAll\('([^']+)'\)/)[1]; for (const k of ['.ez-band__h', '.pl__q label span', '.one :is(b, small)', '.st__a a', '.tx a', '.lx-h__f b']) assert.ok(list.includes(k), k); assert.ok(js.indexOf('if (stuck)') < js.indexOf('if (dict) { tidy()'), '要先補標點後面的斷點，再處理比一行還長的段落');
   assert.match(js, /'main :is\([^)]*, \.ez-band__h\)'/, '一段比一行還長時，要補詞和詞中間的斷點');
   assert.match(read('assets/css/edu-zone.css').match(/\n\.ez-band__h \{([^}]*)\}/)[1], /word-break: keep-all; overflow-wrap: break-word;/, '程式沒跑時也不能衝出畫面');
   assert.doesNotMatch(read('_includes/education/team-band.html'), /<wbr>/, '斷點不要寫進 HTML：Firefox 會改斷在不自然的地方');
+  assert.match(read('assets/js/edu-hub.js'), /textContent\.replace\(\/\\u200b\/g, ''\)/, '補進去的零寬空格不能跟著帶進洽詢內容');
+  assert.match(read('assets/css/edu-hall.css'), /\n\.tx \{[^}]*\} \.tx a \{[^}]*word-break: keep-all; overflow-wrap: anywhere;/, '文章標題很長，欄位要縮得下去');
 });
 
 test('章節頁的段落不套疊，培訓帶才插得進中間', () => {
