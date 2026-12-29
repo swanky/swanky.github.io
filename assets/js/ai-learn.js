@@ -169,8 +169,30 @@
     }
     if (prev) prev.addEventListener('click', function () { if (i > 0) { i--; paint(); } });
     if (next) next.addEventListener('click', function () { i = i === steps.length - 1 ? loopTo : i + 1; paint(); });
+    /* 手機上一次只看一步（樣式在 ai-learn.css 第 19 節），想一次看完就按這顆。
+       2026-12-29 訪客試讀：四步都看完了才找到「下一步」，又得往回滑 */
+    var ctl = wrap.querySelector('.ae-steps-controls');
+    if (ctl && next) {
+      list.setAttribute('data-one', '');
+      var all = document.createElement('button');
+      all.type = 'button'; all.className = 'ae-steps-all'; all.textContent = '全部攤開（' + steps.length + ' 步）'; all.setAttribute('aria-pressed', 'false');
+      all.addEventListener('click', function () {
+        var on = !list.hasAttribute('data-all');
+        list.toggleAttribute('data-all', on); all.setAttribute('aria-pressed', on ? 'true' : 'false'); all.textContent = on ? '一次看一步' : '全部攤開（' + steps.length + ' 步）';
+      });
+      ctl.appendChild(all);
+    }
     paint();
   });
+
+  /* ---------- 手機：有連結的長出處收成一行，點開再看 ---------- */
+  if (window.matchMedia && matchMedia('(max-width: 640px)').matches) $all('.ae-source').forEach(safe('source', function (p) {
+    var n = p.querySelectorAll('a').length, t = p.textContent.trim();
+    if (!n || t.length < 60 || p.closest('details')) return;
+    var d = document.createElement('details'), s = document.createElement('summary');
+    d.className = 'ae-src'; s.textContent = '出處 ' + n + ' 筆' + (/示意|虛構/.test(t) ? '，例子是教材示意' : '');
+    p.parentNode.insertBefore(d, p); d.appendChild(s); d.appendChild(p);
+  }));
 
   /* ---------- 下一個 Token 抽籤＋溫度 ---------- */
   init('[data-ae-sampler]', 'sampler', function (box) {
