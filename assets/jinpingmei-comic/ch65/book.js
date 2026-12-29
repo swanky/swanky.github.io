@@ -1668,8 +1668,8 @@ window.comicChapters[65] = {
             ],
             "review": "checked"
           },
-          "width": 760,
-          "height": 504
+          "width": 1536,
+          "height": 1024
         }
       ]
     },

@@ -848,8 +848,8 @@ window.comicChapters[81] = {
               "chongzhen": "寧可賣了悔，休要悔了賣。"
             }
           },
-          "width": 756,
-          "height": 500
+          "width": 1536,
+          "height": 1024
         }
       ]
     },
