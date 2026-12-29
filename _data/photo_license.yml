@@ -1,0 +1,16 @@
+# 〈數位作品的授權與查證〉（/education/crypto/learn/photo-license/）查驗台的說明文字。
+# 文件內容、鑰匙、簽名和結果在 photo_license_signed.json，由 tools/build-photo-license.mjs 算出來，不要手改。
+# 鍵名用 bad，不用 no：YAML 會把沒加引號的 no 讀成「否」，頁面就少一句話、印章變成綠色。
+checks:
+  - {id: who, q: 誰給的, ok: 紙上寫的鑰匙，是史旺基公布的那一把, bad: 紙上寫的鑰匙，不是史旺基公布的那一把}
+  - {id: kept, q: 有沒有被改過, ok: 簽名對得上，是這把鑰匙簽的，簽完沒有人動過, bad: 簽名對不上，證明不了是那把鑰匙簽的}
+  - {id: same, q: 是不是這一張, ok: 照片的指紋，和授權書寫的一樣, bad: 照片的指紋，和授權書寫的不一樣}
+  - {id: use, q: 能不能印來賣, ok: 寫著「可以：印成商品販售」, bad: 寫著「不可以：印成商品販售」}
+skip: 前面沒過，寫什麼都不算
+# tone：ok＝可以用，mid＝文件是真的但這次不能用，bad＝退回
+cases:
+  - {id: a, from: 作者網站下載的, stamp: 可以印, tone: ok, why: 四項都過。史旺姬可以拿這張去印貼紙。}
+  - {id: b, from: 史旺姬以前拿到的, stamp: 不能賣, tone: mid, why: 授權書是真的，但當初答應的是放部落格。真的，不等於什麼都能做。}
+  - {id: c, from: 網拍賣家附的, stamp: 退回, tone: bad, why: 有人把「不可以」的「不」刪掉了。用看的很難發現，簽名一算就對不上。}
+  - {id: d, from: 陌生網站給的, stamp: 退回, tone: bad, why: 每個字都和 A 一樣，簽名也算得過。只是簽的那把鑰匙不是史旺基的，誰都能自己做一份。}
+  - {id: e, from: 照片是朋友轉傳的, stamp: 先要原檔, tone: mid, why: 授權書就是 A 那份，沒問題。照片的指紋對不上，可能只是重新存過，也可能被修過，跟作者拿原檔再比一次。}

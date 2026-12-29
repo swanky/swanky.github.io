@@ -1,0 +1,20 @@
+{%- comment -%}
+一張練習用授權書。d＝_data/photo_license_signed.json 裡的一份文件；mark＝true 時標上 1 到 4。
+紙上每一行就是簽名時的那一行字，一字不改（查驗台換文件時，assets/js/photo-license.js 照同樣的 data-l 換字）。
+{%- endcomment -%}
+{%- assign _s = site.data.photo_license_signed -%}{%- assign _l = include.d.text | newline_to_br | split: '<br />' -%}
+<div class="lic-cert"{% if include.id %} id="{{ include.id }}"{% endif %}>
+  <div class="lic-cert__h">
+    <p data-z="who">{% if include.mark %}<i class="lic-n" aria-hidden="true">1</i>{% endif %}<small>簽名的鑰匙</small><b data-key>{{ _s.keys[include.d.key].code }}</b></p>
+    <p data-z="kept">{% if include.mark %}<i class="lic-n" aria-hidden="true">2</i>{% endif %}<small>簽名</small><b data-sig>{{ include.d.sig | slice: 0, 12 }}…</b></p>
+    <svg class="lic-seal" viewBox="0 0 100 100" aria-hidden="true"><use href="#lic-paw"/><use class="lic-crack" href="#lic-crack"/></svg>
+  </div>
+  <div class="lic-cert__b">
+    <figure data-z="same">{% if include.mark %}<i class="lic-n" aria-hidden="true">3</i>{% endif %}<img src="{{ _s.photos[include.d.photo].src | relative_url }}" width="720" height="720" alt="白貓 Pinky，戴著紅黃藍條紋帽和圍巾，抬頭往上看" loading="lazy" decoding="async" data-photo></figure>
+    <div class="lic-cert__t">
+      {%- for x in _l -%}{%- assign _i = forloop.index0 -%}
+      <p data-l="{{ _i }}"{% if _i == 3 %} data-z="same"{% elsif _i == 4 or _i == 5 %} data-z="use"{% endif %}>{% if include.mark and _i == 4 %}<i class="lic-n" aria-hidden="true">4</i>{% endif %}<span>{{ x | strip }}</span></p>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>

@@ -20,6 +20,9 @@ permalink: /education/crypto/wiki/payment-receipt-rights/
 nav_active: education
 related: [x402, ledger-guarantees, who-refunds, x402-quote]
 deep:
+  - title: 互動實作：數位作品的授權與查證
+    url: /education/crypto/learn/photo-license/
+    note: 五份練習授權書，當場驗簽名、比對照片的檔案指紋，再看寫了哪些用途。
   - title: 專欄：AI 代理付款實戰指南（付款、收據、權利是三件事）
     url: /technical/x402-agent-commerce-field-guide/#layers
     note: 六種商品各需要做到哪一層，以及次數型套票為什麼不能只靠代幣。

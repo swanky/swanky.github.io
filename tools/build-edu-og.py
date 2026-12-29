@@ -72,6 +72,7 @@ PAGES = {
     '/education/crypto/wiki/': ('web3-wiki', K + 'hero.webp', 'web3', 'Web3 學習分享', 1),
     '/education/crypto/web3-essentials/': ('web3-essentials', K + 'path-start-from-zero.webp', 'web3', 'Web3 學習分享・文章導讀', 1),
     '/education/crypto/learn/wallet-and-exchange/': ('wallet-and-exchange', L + 'money-wallet-exchange/c4.webp', 'web3', 'Web3 學習分享・圖解', 1),
+    '/education/crypto/learn/photo-license/': ('photo-license', 'assets/img/photo-license/hero.webp', 'web3', 'Web3 學習分享・互動實作', 45),
     '/education/crypto/soochow/': ('soochow', 'education/crypto/img/swanky_crypto_class.jpg', 'web3', '教學紀錄', 30),
     '/education/crypto/trading/': ('trading', 'education/crypto/img/swanky_crypto_class.jpg', 'web3', '歷史課程紀錄', 30),
     '/education/crypto/defi/': ('defi', 'education/crypto/img/swanky_crypto_class.jpg', 'web3', '歷史課程紀錄', 30),
@@ -79,10 +80,11 @@ PAGES = {
 }
 # 主角在插畫下半部的：縮小一點、靠右放，看得到更多高度。slug → 露出的位置（百分比，0 是最上面）
 WIDE = {'w3-eip-erc': 4, 'w3-stablecoin': 12, 'ai-repeat-task': 3}
-# 軟體工程五篇圖解：整張插畫都要看得到（金字塔、管線就是主角），標題放左邊。se_slug → (大字（｜斷行）, 小字（｜斷行）)
+# 整張插畫都要看得到的（金字塔、管線、桌上的證書就是主角），標題放左邊。軟體工程五篇圖解用 se_slug，PAGES 用檔名 → (大字（｜斷行）, 小字（｜斷行）)
 SIDE = {
     'checking-vs-testing': ('分清檢查｜和測試', '才知道哪些｜該交給機器'), 'deployment-pipeline': ('部署管線', '程式上線前，｜要過哪幾關？'),
     'dora-metrics': ('DORA｜五項指標', '團隊交付｜快不快、穩不穩？'), 'essence-and-accident': ('打字變快｜之後', '難的那一半，｜為什麼還在？'),
+    'photo-license': ('數位作品的｜授權與查證', '照片付了錢，｜就能印成貼紙賣嗎？'),
     'test-pyramid': ('測試金字塔', '自動測試｜為什麼要分三層？'),
 }
 
@@ -126,7 +128,11 @@ def jobs():
         p = ROOT / (u.strip('/') + '/index.html')
         d = fm(p if p.exists() else ROOT / (u.strip('/') + '.html'))
         if not d.get('og_image'):
-            out.append(dict(u=u, slug=slug, kind='page', img=img, z=z, k=k, t=d['title'], s='', y=y))
+            if slug in SIDE:
+                t, s = SIDE[slug]
+                out.append(dict(u=u, slug=slug, kind='side', img=img, z=z, k=k, t=t.split('｜'), s=s.split('｜'), alt=f"{k.split('・')[0]}：{d['title']}"))
+            else:
+                out.append(dict(u=u, slug=slug, kind='page', img=img, z=z, k=k, t=d['title'], s='', y=y))
     for j in out:
         if j['kind'] == 'page':
             j['alt'] = f"{j['k'].split('・')[0]}：{re.sub(r'<[^>]+>', '', j['t'])}"
