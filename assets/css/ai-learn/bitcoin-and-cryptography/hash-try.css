@@ -1,0 +1,43 @@
+/* 自己算一次指紋：總覽和第一幕是兩句話對照，第三幕是接一個數字試挖礦題。
+   程式在 assets/js/hash-try.js；例子和結果先寫在 HTML，沒有 JavaScript 就只留例子、藏起按了沒反應的按鈕。
+   一串指紋排成兩行、每行 32 個字，字級跟著手機寬度縮，320px 寬也不會多斷一行。 */
+html:not(.ae-js) .hx-js { display: none !important; }
+.hx { margin: 0; }
+.hx-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1.8rem; }
+.hx-l { display: block; margin: 0 0 .35rem; font-weight: 800; color: var(--ae-navy); }
+.hx textarea, .hx input { display: block; border: 2.5px solid var(--ae-navy); border-radius: 12px; background: #fffdf5; color: var(--ae-ink); font: inherit; font-weight: 700; }
+.hx textarea { width: 100%; min-height: 4.6rem; padding: .6rem .8rem; line-height: 1.6; resize: vertical; }
+.hx :is(textarea, input):focus-visible { outline: 3px solid var(--ae-accent); outline-offset: 2px; }
+.hx-h { margin: .7rem 0 0; } .hx-h small { display: block; margin: 0 0 .1rem; font-size: .92rem; color: var(--ae-muted); }
+.hx-c { display: block; margin: 0; padding: 0; background: none; font-family: Consolas, 'Cascadia Mono', 'Segoe UI Mono', Menlo, monospace; font-size: clamp(.7rem, 3.95vw, 1.02rem); line-height: 1.75; color: #4b463d !important; overflow-wrap: anywhere; word-break: break-all; }
+.hx-c span { display: block; }
+.hx mark { padding: .12em 0; background: #ffe0d6; color: #8f2a1c; font-weight: 700; }
+
+/* 結果：深色一條，數字放大 */
+.hx-sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.8rem; margin: 1.2rem 0 0; padding: .8rem 1.1rem .9rem; border-radius: 14px; background: var(--ae-navy); color: #fff; }
+.hx-sum p { margin: 0; line-height: 1.6; } .hx-sum p:first-child { flex: 1 0 100%; font-weight: 800; }
+.hx-sum b { padding: 0 .1em; font-size: 1.9rem; line-height: 1.2; color: #ffd47a; font-variant-numeric: tabular-nums; }
+.hx-t { margin: 1.1rem 0 .5rem; font-weight: 700; color: var(--ae-ink); }
+.hx-b { display: flex; flex-wrap: wrap; gap: .5rem; }
+.hx-n { margin: .9rem 0 0; font-size: .95rem; line-height: 1.7; color: var(--ae-muted); }
+.hx-n + .hx-n { margin-top: .4rem; }
+
+/* 挖礦題：一行字接一個數字 */
+.hx-line { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .7rem; font-size: 1.2rem; font-weight: 800; color: var(--ae-navy); }
+.hx-line input { width: 6.4rem; min-height: 48px; padding: .3rem .5rem; font-size: 1.3rem; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+.hx-line .ae-btn { min-height: 48px; padding-inline: 1.5rem; font-size: 1.05rem; font-weight: 700; }
+.hx-r { min-height: 8.6rem; margin: 1rem 0 0; padding: .8rem 1rem .9rem; border: 2px dashed var(--ae-accent); border-radius: 14px; background: var(--ae-accent-soft); }
+.hx-r p { margin: 0 0 .5rem; line-height: 1.65; font-weight: 800; color: var(--ae-ink); }
+.hx[data-zeros]:not([data-zeros="0"]) .hx-r { border-style: solid; border-color: var(--ae-ok); background: var(--ae-ok-soft); }
+.hx[data-zeros]:not([data-zeros="0"]) .hx-r mark { background: #bfe6cf; color: #14553a; }
+.hx ul { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .4rem; }
+.hx-log li { display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; align-items: center; gap: .6rem; padding: .3rem .8rem; border-radius: 8px; background: #f1f4f7; color: var(--ae-body); }
+.hx-log code, .hx-dig code { font-family: Consolas, 'Cascadia Mono', 'Segoe UI Mono', Menlo, monospace; font-size: .95rem; color: #4b463d; }
+.hx-log li.is-hit { background: var(--ae-ok-soft); color: var(--ae-ok-ink); font-weight: 700; }
+.hx .hx-dig { gap: .7rem; } .hx-dig li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: center; gap: .3rem 1rem; line-height: 1.65; }
+.hx-dig b { color: var(--ae-ink); } .hx-dig code { display: block; } .hx-dig .ae-btn { min-height: 44px; }
+@media (max-width: 767px) {
+  .hx-two { grid-template-columns: 1fr; }
+  .hx-line .ae-btn { width: 100%; }
+  .hx-dig li { grid-template-columns: 1fr; }
+}

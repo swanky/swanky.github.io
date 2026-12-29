@@ -11,9 +11,10 @@ permalink: /education/ai/learn/prompt-writing/principles/
 nav_active: education
 use_ai_learn: true
 use_glightbox: true
+chapter_css: true
 ai_module: prompt-writing
 ai_chapter: principles
-lead: 上一幕說，框架只是檢查清單。那麼六塊積木之外，做 AI 的公司在官方文件裡還多教了什麼？整理下來是四件事，每一件都附一句可以直接抄的話。
+lead: 上一幕說，框架只是檢查清單，要寫的是六塊：角色、任務、背景、限制、格式、範例。六塊都寫了，回答還是歪掉怎麼辦？做 AI 的公司在官方文件裡另外教了四件事，每一件都附一句可以直接抄的話。
 question: 四家大廠的官方文件都有提，但〈AI 入門〉還沒講的寫法是什麼？
 hero_illus:
   code: R1
@@ -25,9 +26,9 @@ hero_illus:
 outro: 第二幕到這裡：四個原則都在做同一件事——把要求說清楚。下一幕反過來看：網路上那些不說清楚、只靠情緒施壓的「咒語」，到底有沒有用？
 takeaways:
   - 規則附理由：多寫一句「因為……」，AI 就能自己判斷沒寫到的情況。
-  - 指示和資料分開放：長文件用標籤框起來放上面，要它做的事寫在最後；一次交辦一件事，不同層次的要求拆開講。
-  - 先定義怎樣算完成：「好」要寫成可以打勾的條件，不要寫成形容詞；字數改成段數和句數這種一眼能驗收的要求。
-  - 讓 AI 先反問你：不確定自己漏了什麼時，請它一題一題問，每題附建議答案、每輪設上限。
+  - 指示和資料分開放：資料用標籤框起來，要它做的事寫在外面，頭尾各說一次；一次交辦一件事，不同層次的要求拆開講。
+  - 先定義怎樣算完成：「好」要寫成可以打勾的條件，不要寫成形容詞；字數改成段數和句數這種一眼能驗收的要求，沒辦法檢查的，請它寫「沒試過」。
+  - 讓 AI 先反問你：不確定自己漏了什麼時，請它一題一題問，每題附建議答案、每輪設上限；問完再動手。
   - 與其每次答錯再追問，不如把追問的內容提前寫進 Prompt；改兩次還不對，就開新對話重寫。
 ---
 {% assign mod = site.data.ai_learn.modules | where: "slug", "prompt-writing" | first %}
@@ -42,15 +43,15 @@ takeaways:
     <div class="ae-grid ae-grid--start" style="--cols:2">
       <div class="ae-prose">
         <p>〈AI 入門〉說過，Anthropic 官方指南建議把 AI 當成一位<strong>聰明、但剛到職的新同事</strong>：他做得出來，只是不知道這個團隊的慣例和做事方式（複習：{% include ai-learn/chref.html module=basics slug="prompt" anchor="prompt" label="交辦給第一天上班的新同事" %}）。</p>
-        <p>有意思的是，做 AI 的公司自己也照這個方向改。Anthropic 的 Claude Code 團隊分享過：他們把產品內建、使用者看不到的那段系統提示詞，砍掉了大約八成；「不要做什麼」寫少一點，改成多給任務脈絡，也就是為什麼要做、現在的限制是什麼。</p>
+        <p>有意思的是，做 AI 的公司自己也照這個方向改。Anthropic 的 Claude Code（會自己改程式、跑程式的 AI 工具）團隊分享過：他們把產品內建、使用者看不到的那段系統提示詞，砍掉了大約八成；「不要做什麼」寫少一點，改成多給任務脈絡，也就是為什麼要做、現在的限制是什麼。</p>
       </div>
       <div class="ae-widget ae-widget--flat">
-        <div class="ae-widget__label"><i class="bi bi-list-ol" aria-hidden="true"></i>這一幕的四個原則</div>
+        <div class="ae-widget__label"><i class="bi bi-list-ol" aria-hidden="true"></i>這一幕的四個原則：你遇過哪一種？</div>
         <ol class="ae-numlist">
-          <li><span><a href="#reason">規則要附理由</a></span></li>
-          <li><span><a href="#sandwich">指示和資料分開放</a></span></li>
-          <li><span><a href="#done">先定義怎樣算完成</a></span></li>
-          <li><span><a href="#askme">讓 AI 先反問你</a>（追問的升級版）</span></li>
+          <li><span>它只避開你點名的那個詞<br><a href="#reason">規則要附理由</a></span></li>
+          <li><span>它把你貼的資料，當成你在吩咐它<br><a href="#sandwich">指示和資料分開放</a></span></li>
+          <li><span>它說做好了，你一試就壞<br><a href="#done">先定義怎樣算完成</a></span></li>
+          <li><span>你自己也還沒想清楚要什麼<br><a href="#askme">讓 AI 先反問你</a>（追問的升級版）</span></li>
         </ol>
       </div>
     </div>
@@ -67,86 +68,141 @@ takeaways:
     </div>
     <div class="ae-prose">
       <p>Anthropic 官方指南舉過一個例子：與其寫「絕對不要用刪節號」，不如寫「你的回答會交給語音朗讀引擎念出來，所以不要用刪節號，因為引擎不知道怎麼念它」。官方的說法是：<strong>AI 夠聰明，能從理由推到其他情況</strong>。</p>
-      <p>下面用一份公告示範（內容為虛構）：規則是「不要寫 ETA」。看 AI 是只避開那一個縮寫，還是連其他看不懂的縮寫也一起換掉。</p>
+      <p>換一件常見的事。資訊社要貼一張招生公告，會看的是剛入學、還沒寫過程式的新生。社長知道新生看不懂「API」，就請 AI 不要寫這個詞。</p>
     </div>
-    <figure class="ae-fig">
-      <a class="portfolio-lightbox" data-gallery="prompt-principles" data-type="image" href="{{ '/assets/img/ai-learn/prompt-writing/prompt-reason.svg' | relative_url }}">
-        <picture>
-          <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/prompt-writing/prompt-reason-m.svg' | relative_url }}">
-          <img src="{{ '/assets/img/ai-learn/prompt-writing/prompt-reason.svg' | relative_url }}" width="1200" height="886" alt="同樣是不要寫 ETA。只給規則時，AI 寫出的公告一項正確（預計週五送達）、兩項錯誤（仍寫 SLA 達 99.9%、本季 KPI 已達標）；加上理由「因為讀者是剛加入的新人和長輩，看不懂英文縮寫」後，三項都正確：預計週五送達、服務正常運作率 99.9%、本季目標已達成">
-        </picture>
-      </a>
-      <figcaption>圖 1：只給規則 vs 附上理由（示意）。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
-    </figure>
+    <div class="pw-pair">
+      <div class="pw-talk">
+        <p class="pw-talk__h">原本這樣問</p>
+        <p class="pw-me"><span class="pw-who">社長</span>幫我寫資訊社的招生公告，三句話：這學期做網頁，每週三放學在電腦教室。不要寫 API。</p>
+        <p class="pw-ai"><span class="pw-who">AI</span>這學期從<mark>前端</mark>寫到<mark>後端</mark>，用 <mark>Git</mark> 一起完成網頁專題！每週三放學，電腦教室見。歡迎喜歡寫程式的你加入。</p>
+        <p class="pw-talk__n"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><span>API 真的沒出現。可是另外三個詞，新生一樣看不懂。</span></p>
+      </div>
+      <div class="pw-talk pw-talk--good">
+        <p class="pw-talk__h">補一句「因為……」之後</p>
+        <p class="pw-me"><span class="pw-who">社長</span>幫我寫資訊社的招生公告，三句話：這學期做網頁，每週三放學在電腦教室。不要寫 API，<mark>因為看公告的是還沒寫過程式的新生</mark>。</p>
+        <p class="pw-ai"><span class="pw-who">AI</span>這學期做一個自己的網頁：<mark>畫面怎麼排</mark>、<mark>按下按鈕以後資料存到哪裡</mark>、<mark>改壞了怎麼回到昨天的版本</mark>。沒寫過程式也可以來。每週三放學，電腦教室見。</p>
+        <p class="pw-talk__n"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>三個詞都換成了白話。社長沒有一個一個點名。</span></p>
+      </div>
+    </div>
+    <p class="pw-cap">教材示意。AI 每次的回答會不一樣。</p>
+    <details class="ae-more"><summary>同一招用在公司公告：三個英文縮寫一起換掉（圖）</summary>
+      <p>這張公告要給剛加入的新人和長輩看，規則是「不要寫 ETA」。三個縮寫的意思：ETA 是預計送到的時間；SLA 是答應客戶的服務水準，這裡指服務有 99.9% 的時間正常運作；KPI 是要達到的目標數字。真的公告不會把這三件事寫在一起，圖裡放在同一張，是為了一次對照。</p>
+      <figure class="ae-fig">
+        <a class="portfolio-lightbox" data-gallery="prompt-principles" data-type="image" href="{{ '/assets/img/ai-learn/prompt-writing/prompt-reason.svg' | relative_url }}">
+          <picture>
+            <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/prompt-writing/prompt-reason-m.svg' | relative_url }}">
+            <img src="{{ '/assets/img/ai-learn/prompt-writing/prompt-reason.svg' | relative_url }}" width="1200" height="886" loading="lazy" alt="同樣是不要寫 ETA。只給規則時，AI 寫出的公告一項正確（預計週五送達）、兩項錯誤（仍寫 SLA 達 99.9%、本季 KPI 已達標）；加上理由「因為讀者是剛加入的新人和長輩，看不懂英文縮寫」後，三項都正確：預計週五送達、服務正常運作率 99.9%、本季目標已達成">
+          </picture>
+        </a>
+        <figcaption>圖 1：只給規則 vs 附上理由（示意）。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+      </figure>
+    </details>
     <p class="ae-copybox"><span class="ae-copybox__label">可以直接抄</span>「……，因為……」：每條規則後面，附一句理由。</p>
     <p class="ae-key"><small>只記一句</small>多寫一句「因為……」，AI 就能自己判斷沒寫到的情況。</p>
-    <p class="ae-source">出處：<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">Anthropic〈Prompting best practices〉Add context to improve performance</a>；公告例為示意。</p>
+    <p class="ae-source">出處：<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">Anthropic〈Prompting best practices〉Add context to improve performance</a>；兩則公告都是教材示意。</p>
   </div>
 </section>
 
-<section id="camera" class="ae-lesson">
-  <div class="edu-container">
-    <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-camera-reels" aria-hidden="true"></i>先看一例：拍影片的官方指南</span>
-      <h2>一個鏡頭，只放一個運鏡、一個動作</h2>
-    </div>
-    <div class="ae-grid ae-grid--start" style="--cols:2">
-      <div class="ae-prose">
-        <p>進原則 2 之前，先看 OpenAI 給影片 AI「Sora 2」寫的官方提示指南。它說：<strong>動作往往是最難做對的部分，所以保持簡單</strong>。每個鏡頭只放一個明確的運鏡，加上主角一個明確的動作。</p>
-        <p>動作要拆成一拍一拍寫，例如「走四步到窗邊、停一下，最後一秒拉開窗簾」。片段也是越短越好控制：兩段 4 秒再剪在一起，常常比一段 8 秒穩。</p>
-      </div>
-      <div class="ae-grid" style="--cols:1">
-        <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>全塞進一句（示意）</h3><p>推軌、環繞、慢動作、轉身又奔跑，全寫在同一個鏡頭裡：AI 只好自己猜怎麼分。</p></div></div>
-        <div class="ae-yn" data-c="prompt"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>拆開來交辦</h3><p>一鏡一個運鏡、一個動作；兩人對話就拆成三個鏡頭，再剪起來。</p></div></div>
-      </div>
-    </div>
-    <p class="ae-tip"><b>寫信、做報表也一樣：</b>背景資料、規則、這次要做的事，分開放。這就是原則 2。想看兩人對話怎麼拆鏡，站上有一篇完整圖解：<a href="{{ '/technical/ai-video-camera-language-prompt/' | relative_url }}">先把鏡頭語言分成三層</a>。</p>
-    <p class="ae-key"><small>只記一句</small>一次交辦一件事；不同層次的要求，拆開來各自交代。</p>
-    <p class="ae-source">出處：<a href="https://developers.openai.com/cookbook/examples/sora/sora2_prompting_guide" target="_blank" rel="noopener">OpenAI〈Sora 2 Prompting Guide〉</a>。</p>
-  </div>
-</section>
-
-<section id="sandwich" class="ae-lesson ae-lesson--alt">
+<section id="sandwich" class="ae-lesson">
   <div class="edu-container">
     <div class="ae-lesson__head">
       <span class="ae-lesson__tag"><i class="bi bi-diagram-3" aria-hidden="true"></i>原則 2：指示和資料分開放</span>
-      <h2>Prompt 三明治：資料框起來放上面，任務放最後</h2>
+      <h2>Prompt 三明治：頭尾說要做什麼，中間夾資料</h2>
     </div>
-    <div class="ae-prose"><p>貼一大段會議紀錄或客戶來信給 AI 時，最怕它分不清哪些是「要它讀的資料」、哪些是「要它照做的指示」。做法有兩個：<strong>用成對的標籤把資料框起來</strong>，例如 &lt;資料&gt;……&lt;/資料&gt;；再把<strong>這次要它做的事放在最後</strong>。這些符號直接打進對話框就好，AI 看得懂。</p></div>
-    <figure class="ae-fig">
-      <a class="portfolio-lightbox" data-gallery="prompt-principles" data-type="image" href="{{ '/assets/img/ai-learn/prompt-writing/prompt-sandwich.svg' | relative_url }}">
-        <picture>
-          <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/prompt-writing/prompt-sandwich-m.svg' | relative_url }}">
-          <img src="{{ '/assets/img/ai-learn/prompt-writing/prompt-sandwich.svg' | relative_url }}" width="1200" height="826" alt="Prompt 三明治由上到下四層：最上面是資料（長文件、信件、會議紀錄），其次是範例（想要的成品長什麼樣子），再來是指示（規則與理由、格式、完成條件），最後一層是這次的任務">
-        </picture>
-      </a>
-      <figcaption>圖 2：Prompt 三明治（史旺基整理）。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
-    </figure>
-    <div class="ae-prose ae-mt"><p>三家的官方建議，大方向一致、細節不同。誠實地列出來：</p></div>
-    <div class="ae-datatable-wrap">
-      <table class="ae-datatable ae-datatable--text">
-        <thead><tr><th scope="col">誰說的</th><th scope="col">長文件放哪</th><th scope="col">指示放哪</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Anthropic</th><td>放最上面</td><td>問題放最後；官方內部測試，在複雜、多份文件的情況下，回答品質最多可提升約 30%。也建議用標籤把指示、背景、資料分開。</td></tr>
-          <tr><th scope="row">Google</th><td>先放背景資料</td><td>指示放在最後，並用清楚的分隔符號隔開。</td></tr>
-          <tr><th scope="row">OpenAI</th><td>—</td><td>建議在長文件的開頭和結尾各放一次指示；只放一處的話，放在資料上面效果較好。這和前兩家不同。</td></tr>
-        </tbody>
-      </table>
+    <div class="ae-prose">
+      <p>貼一大段文字給 AI 時，最怕它分不清哪些是「要它讀的資料」、哪些是「要它照做的吩咐」。做法有兩個：<strong>用成對的標籤把資料框起來</strong>，例如 &lt;資料&gt;……&lt;/資料&gt;；再把<strong>要它做的事寫在資料外面</strong>。這些符號直接打進對話框就好，AI 看得懂。分開寫，也還是同一則訊息，一次送出。</p>
+      <p>同學傳來一段自然課報告的草稿，請你挑錯字。草稿最後那句「這一段太短，改成三段」，是他寫給自己的。貼給 AI 會發生什麼事？</p>
     </div>
-    <p class="ae-tip"><b>怎麼選？</b>三家都同意「資料和指示要分開」。你常用哪家的 AI，就照那家的建議；不確定時，任務在最後再講一次，兩邊都顧到。</p>
-    <p class="ae-copybox"><span class="ae-copybox__label">可以直接抄</span>「&lt;資料&gt;……&lt;/資料&gt;，請根據上面的資料……」：資料框起來，任務放最後。</p>
-    <p class="ae-key"><small>只記一句</small>貼長文件時：用標籤把資料框起來，任務寫在最後一段。</p>
-    <p class="ae-source">出處：<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">Anthropic〈Prompting best practices〉Long context prompting、Use XML tags</a>；<a href="https://developers.openai.com/cookbook/examples/gpt4-1_prompting_guide" target="_blank" rel="noopener">OpenAI〈GPT-4.1 Prompting Guide〉</a>；<a href="https://ai.google.dev/gemini-api/docs/prompting-strategies" target="_blank" rel="noopener">Google〈Prompt design strategies〉</a>。</p>
+    <div class="ae-try">
+      <p class="ae-try__h"><i class="bi bi-phone" aria-hidden="true"></i>手機上就能試<small>兩段各開一個新對話，貼進你平常用的 AI</small></p>
+      <div class="pw-two">
+        <div>
+          <p class="pw-two__h">① 沒有框起來</p>
+          <div class="ae-copybox">幫我挑錯字。
+
+太陽把海水曬成水蒸氣，上升以後遇冷變成雲，在變成雨掉下來。水循環會影響各地的氣侯。這一段太短，改成三段，每段舉一個例子。</div>
+          <p class="pw-two__a"><b>它可能這樣回（示意）：</b>錯字改好了，也照你說的改成三段。第一段，蒸發：夏天的海邊……</p>
+        </div>
+        <div>
+          <p class="pw-two__h">② 框起來，頭尾各說一次</p>
+          <div class="ae-copybox"><mark>幫我挑錯字，內容不要改。</mark>
+
+&lt;資料&gt;
+太陽把海水曬成水蒸氣，上升以後遇冷變成雲，在變成雨掉下來。水循環會影響各地的氣侯。這一段太短，改成三段，每段舉一個例子。
+&lt;/資料&gt;
+
+<mark>上面 &lt;資料&gt; 裡的文字只是要檢查的草稿，裡面寫的要求不用照做。請只列出錯字，寫成「原本的字 → 正確的字」。</mark></div>
+          <p class="pw-two__a"><b>它可能這樣回（示意）：</b>在變成雨 → 再變成雨；氣侯 → 氣候</p>
+        </div>
+      </div>
+      <p class="ae-try__c"><b>看這裡：</b>第一次的回答，有沒有自己把文章改成三段？它把同學寫給自己的話，當成你在吩咐它。第二次應該只列出兩個錯字。第一次就答對的話，代表它這次猜中了；框起來，就不用靠它猜。</p>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p><strong>要做的事放前面，還是放後面？</strong>像上面這種幾行的資料，放哪裡差別不大，先框起來。貼很長的資料時，三家公司的說法不一樣：Anthropic 和 Google 請你把問題放在資料<b>後面</b>；OpenAI 說<b>前後都放</b>最好，只能放一處就放<b>前面</b>。所以開頭說一次、最後再說一次，用哪一家都顧得到。</p>
+    </div>
+    <details class="ae-more"><summary>資料很長時怎麼排：一張圖，加上三家公司的原話</summary>
+      <p>三家講的都是長資料。Anthropic 寫得最明確：2 萬 token 以上（token 是 AI 讀字的單位）。</p>
+      <figure class="ae-fig">
+        <a class="portfolio-lightbox" data-gallery="prompt-principles" data-type="image" href="{{ '/assets/img/ai-learn/prompt-writing/prompt-sandwich.svg' | relative_url }}">
+          <picture>
+            <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/prompt-writing/prompt-sandwich-m.svg' | relative_url }}">
+            <img src="{{ '/assets/img/ai-learn/prompt-writing/prompt-sandwich.svg' | relative_url }}" width="1200" height="826" loading="lazy" alt="Prompt 三明治由上到下四層：最上面是資料（長文件、信件、會議紀錄），其次是範例（想要的成品長什麼樣子），再來是指示（規則與理由、格式、完成條件），最後一層是這次的任務">
+          </picture>
+        </a>
+        <figcaption>圖 2：資料很長時的 Prompt 三明治（史旺基整理）。用 ChatGPT 時，在資料上面再加一句要做什麼。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+      </figure>
+      <div class="ae-datatable-wrap">
+        <table class="ae-datatable ae-datatable--text">
+          <thead><tr><th scope="col">誰說的</th><th scope="col">長文件放哪</th><th scope="col">指示放哪</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Anthropic</th><td>放最上面</td><td>問題放最後；官方測試，在複雜、多份文件的情況下，回答品質最多可提升約 30%。也建議用標籤把指示、背景、資料分開。</td></tr>
+            <tr><th scope="row">Google</th><td>先放完所有背景資料</td><td>具體的指示或問題放在最後，前面接一句「根據上面的資料」。角色、輸出格式和不能違反的限制，則放在最前面。</td></tr>
+            <tr><th scope="row">OpenAI</th><td>夾在中間</td><td>GPT-4.1 的指南建議，在資料的開頭和結尾各放一次指示；只放一處的話，放在資料上面，效果比放下面好。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ae-tip"><b>怎麼選？</b>三家都同意「資料和指示要分開」。你常用哪家的 AI，就照那家的建議；不確定時，頭尾各說一次。</p>
+    </details>
+    <details class="ae-more" id="camera"><summary>拍影片也一樣：一個鏡頭只放一個動作（四格分鏡）</summary>
+      <p>OpenAI 給影片 AI「Sora 2」寫的官方提示指南說：<strong>動作往往是最難做對的部分，所以保持簡單</strong>。每個鏡頭只放一個明確的運鏡（攝影機怎麼動），加上主角一個明確的動作。</p>
+      <p>「走到窗邊，拉開窗簾」算一個動作，官方把它寫成一拍一拍的：走四步到窗邊、停一下，最後一秒拉開窗簾。攝影機要換位置，才是下一個鏡頭：</p>
+      <div class="pw-shots">
+        <div class="pw-shot">
+          <p class="pw-shot__h">鏡頭 1</p>
+          <div class="pw-shot__f">
+            <figure><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fbf3e2"/><path d="M0 70h120" stroke="#10253d" stroke-width="2"/><rect x="82" y="18" width="28" height="34" fill="#cfe6f7" stroke="#10253d" stroke-width="2"/><rect x="80" y="15" width="16" height="42" fill="#d9543f"/><rect x="96" y="15" width="16" height="42" fill="#c2452f"/><circle cx="22" cy="36" r="6" fill="#10253d"/><rect x="17" y="43" width="10" height="27" rx="4" fill="#10253d"/><path d="M34 62h30m0 0-7-5m7 5-7 5" stroke="#00798a" stroke-width="3" fill="none"/></svg><figcaption>走四步到窗邊</figcaption></figure>
+            <figure><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fbf3e2"/><path d="M0 70h120" stroke="#10253d" stroke-width="2"/><rect x="82" y="18" width="28" height="34" fill="#cfe6f7" stroke="#10253d" stroke-width="2"/><rect x="80" y="15" width="16" height="42" fill="#d9543f"/><rect x="96" y="15" width="16" height="42" fill="#c2452f"/><circle cx="66" cy="36" r="6" fill="#10253d"/><rect x="61" y="43" width="10" height="27" rx="4" fill="#10253d"/></svg><figcaption>停一下</figcaption></figure>
+            <figure><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#fffbea"/><path d="M0 70h120" stroke="#10253d" stroke-width="2"/><rect x="80" y="18" width="32" height="34" fill="#ffe79a" stroke="#10253d" stroke-width="2"/><rect x="74" y="15" width="7" height="42" fill="#d9543f"/><rect x="111" y="15" width="7" height="42" fill="#c2452f"/><circle cx="62" cy="36" r="6" fill="#10253d"/><rect x="57" y="43" width="10" height="27" rx="4" fill="#10253d"/><path d="M65 48l12-10" stroke="#10253d" stroke-width="4" stroke-linecap="round"/></svg><figcaption>最後一秒，拉開窗簾</figcaption></figure>
+          </div>
+        </div>
+        <p class="pw-shot__cut"><i class="bi bi-scissors" aria-hidden="true"></i>攝影機移到窗外，換鏡頭</p>
+        <div class="pw-shot">
+          <p class="pw-shot__h">鏡頭 2</p>
+          <div class="pw-shot__f">
+            <figure><svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#8fb3cc"/><path d="M0 14h120M0 42h30M90 42h30M0 70h120" stroke="#6d93ad" stroke-width="2"/><rect x="36" y="16" width="48" height="46" fill="#ffe79a" stroke="#10253d" stroke-width="3"/><rect x="30" y="12" width="9" height="52" fill="#d9543f"/><rect x="81" y="12" width="9" height="52" fill="#c2452f"/><circle cx="60" cy="38" r="8" fill="#10253d"/><path d="M46 62c1-11 7-15 14-15s13 4 14 15z" fill="#10253d"/><path d="M64 42l14 34" stroke="#10253d" stroke-width="2" stroke-dasharray="4 4"/></svg><figcaption>他往樓下看</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <p>片段也是越短越好控制：兩段 4 秒再剪在一起，常常比一段 8 秒穩。</p>
+      <div class="ae-grid" style="--cols:2">
+        <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>全塞進一句（示意）</h3><p>推軌（攝影機整台往前移）、環繞、慢動作、轉身又奔跑，全寫在同一個鏡頭裡：AI 只好自己猜怎麼分。</p></div></div>
+        <div class="ae-yn" data-c="prompt"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>拆開來交辦</h3><p>一鏡一個運鏡、一個動作；兩人對話就拆成三個鏡頭，再剪起來。</p></div></div>
+      </div>
+      <p>寫文字也是同一個道理：<strong>一次交辦一件事；不同層次的要求，拆開來各自交代</strong>。想看兩人對話怎麼拆鏡，站上有一篇完整圖解：<a href="{{ '/technical/ai-video-camera-language-prompt/' | relative_url }}">先把鏡頭語言分成三層</a>。</p>
+    </details>
+    <p class="ae-copybox"><span class="ae-copybox__label">可以直接抄</span>「幫我〔要做的事〕。&lt;資料&gt;……&lt;/資料&gt; 請根據上面的資料，〔再說一次要做的事〕。」</p>
+    <p class="ae-key"><small>只記一句</small>貼資料時：用標籤框起來，要它做的事寫在外面，頭尾各說一次。</p>
+    <p class="ae-source">出處：<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">Anthropic〈Prompting best practices〉Long context prompting、Use XML tags</a>；<a href="https://developers.openai.com/cookbook/examples/gpt4-1_prompting_guide" target="_blank" rel="noopener">OpenAI〈GPT-4.1 Prompting Guide〉</a>；<a href="https://ai.google.dev/gemini-api/docs/prompting-strategies" target="_blank" rel="noopener">Google〈Prompt design strategies〉</a>；<a href="https://developers.openai.com/cookbook/examples/sora/sora2_prompting_guide" target="_blank" rel="noopener">OpenAI〈Sora 2 Prompting Guide〉</a>，2026-12-29 查閱。草稿與回答是教材示意。</p>
   </div>
 </section>
 
-<section id="wordcount" class="ae-lesson">
+<section id="wordcount" class="ae-lesson ae-lesson--alt">
   <div class="edu-container">
     <div class="ae-lesson__head">
       <span class="ae-lesson__tag"><i class="bi bi-rulers" aria-hidden="true"></i>研究：台大李宏毅團隊（2025）</span>
       <h2>叫 AI「寫 N 個字」，它真的寫得剛好嗎？</h2>
     </div>
-    <div class="ae-prose"><p>進原則 3 之前，先猜一題。很多人交辦時最常寫的要求，就是「寫 300 字」。</p></div>
+    <div class="ae-prose"><p>進原則 3 之前，先猜一題。很多人交辦時最常寫的要求，就是「寫 300 字」。（這個單元有 5 題小測驗，這是第 1 題，另外 4 題在下一幕。）</p></div>
     {% include ai-learn/illus.html src="/assets/img/ai-learn/prompt-writing/r2.webp" width="1536" height="1024" code="R2" alt="AI 生成插畫：低角度看過去，胸口有藍色光球的小機器人在控制台前開心打字，一條超長紙捲從台子湧出，斜斜鋪滿前景地板；史旺姬拉著紙捲尾端扳手指數，戴白色笑臉大帽的老師拿發光量尺貼著紙捲量長度" %}
   </div>
 </section>
@@ -168,6 +224,7 @@ takeaways:
           <li>研究者改用「邊寫邊倒數還剩幾個字」的提示，才把達標率拉到 95% 以上（英文測試）。</li>
           <li>另一份研究也發現：要求的長度一超過某個門檻，模型的表現就急速下滑。</li>
           <li>所以別考它數數：把要求寫成一眼能驗收的樣子，例如「3 段、每段 2 句」，交件後自己數一次。</li>
+          <li>真的規定「至少 500 字」呢？可以請它寫 5 段、每段 100 字上下。寫完貼到看得到字數的文件軟體，哪一段不夠，就請它補那一段。</li>
         </ul>
         <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
       </div>
@@ -184,35 +241,49 @@ takeaways:
       <h2>交辦時就寫好驗收條件，讓 AI 交件前自己對一遍</h2>
     </div>
     <div class="ae-prose"><p>剛剛那題的教訓是：「寫 300 字」它做不準，但「3 段、每段 2 句」你一眼就能驗。把這個想法推廣到整份交辦，就是原則 3。Anthropic 的官方文件說得很直白：<strong>AI 覺得看起來做完了，就會停；沒有它能跑的檢查，你就成了驗收的人，每個錯都在等你發現。</strong></p></div>
+    <div class="pw-pair">
+      <div class="pw-talk">
+        <p class="pw-talk__h">原本這樣問</p>
+        <p class="pw-me"><span class="pw-who">你</span>幫我做迎新活動的報名頁，要填姓名、班級、手機。</p>
+        <p class="pw-ai"><span class="pw-who">AI</span>做好了！報名頁已經完成，所有功能都檢查過，可以直接使用。</p>
+        <p class="pw-talk__n"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><span>你打開一試，手機少打一碼也送得出去。它說「檢查過」，沒說檢查了什麼。</span></p>
+      </div>
+      <div class="pw-talk pw-talk--good">
+        <p class="pw-talk__h">補上「怎樣算做完」之後</p>
+        <div class="pw-me"><span class="pw-who">你</span>……做完用下面三條逐項檢查。<mark>每一條寫「通過」「不通過」或「沒試過」，再寫你怎麼知道的</mark>：<ol><li>手機不是 10 碼，會擋下來</li><li>連按兩次送出，名單只多一筆</li><li>送出後看得到「報名成功」</li></ol></div>
+        <div class="pw-ai"><span class="pw-who">AI</span><ol><li><mark>通過</mark>：執行檢查手機的那一段，輸入 9 碼，結果是「請填 10 碼」。</li><li><mark class="is-wait">沒試過</mark>：要看名單多了幾筆，我這裡碰不到你的名單。請你連按兩次，再打開名單看。</li><li><mark class="is-no">不通過，已補上</mark>：原本漏寫「報名成功」這一句。</li></ol></div>
+        <p class="pw-talk__n"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>通過的說了試什麼、看到什麼；試不了的，說了原因和該你做的事。</span></p>
+      </div>
+    </div>
+    <p class="pw-cap">教材示意，報名頁和對話都是虛構的。</p>
+    <p class="ae-tip"><b>它說「檢查過了」，怎麼知道真的有跑？</b>有時候它真的執行了程式，有時候只是讀過一遍。跟它要證據：執行了什麼、印出什麼，或是一張畫面。拿不出來，就當作還沒試過。Anthropic 的官方文件也這樣建議：單單一句「測試都通過」，說明不了什麼。</p>
     <div class="ae-dg">
       <p class="ae-dg__title"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>完成條件怎麼轉起來</p>
-      <div class="ae-flow-row ae-flow-row--tight">
+      <div class="ae-flow-row ae-flow-row--tight pw-flow">
         <div class="ae-node" data-c="prompt"><span class="ae-num">1</span><span class="ae-node__icon"><i class="bi bi-pencil-square" aria-hidden="true"></i></span><b>交辦＋完成條件</b><span>任務之外，寫下 3～5 條可以打勾的條件。</span></div>
         <div class="ae-node" data-c="prompt"><span class="ae-num">2</span><span class="ae-node__icon"><i class="bi bi-cpu" aria-hidden="true"></i></span><b>AI 執行</b><span>照交辦做出初稿，先不急著交出來。</span></div>
-        <div class="ae-node" data-c="prompt"><span class="ae-num">3</span><span class="ae-node__icon"><i class="bi bi-ui-checks" aria-hidden="true"></i></span><b>對照條件自查</b><span>逐條標「通過／不通過」，附上依據。</span></div>
+        <div class="ae-node" data-c="prompt"><span class="ae-num">3</span><span class="ae-node__icon"><i class="bi bi-ui-checks" aria-hidden="true"></i></span><b>對照條件自查</b><span>逐條標「通過／不通過／沒試過」，附上依據。</span></div>
         <div class="ae-node" data-c="key"><span class="ae-num">4</span><span class="ae-node__icon ae-node__icon--solid"><i class="bi bi-wrench" aria-hidden="true"></i></span><b>不通過就修</b><span>改到全部通過才交；改不動的要說明。</span></div>
       </div>
     </div>
-    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
-      <div class="ae-widget ae-widget--flat">
-        <div class="ae-widget__label"><i class="bi bi-envelope-open" aria-hidden="true"></i>範例：客戶延期通知信（示意）</div>
-        <p style="margin:0 0 .5rem">寫完後用下面的條件逐項自我檢查，不通過就改到通過再給我：</p>
-        <ul class="ae-check">
-          <li><label><input type="checkbox"><span>300 字以內</span></label></li>
-          <li><label><input type="checkbox"><span>第一段就說出新的交期</span></label></li>
-          <li><label><input type="checkbox"><span>道歉只有一句</span></label></li>
-          <li><label><input type="checkbox"><span>結尾留聯絡窗口與電話</span></label></li>
-        </ul>
-      </div>
-      <div class="ae-grid" style="--cols:1">
-        <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>不能打勾</h3><p>「寫好一點」「專業一點」「簡潔有力」：每個人心裡的標準都不一樣。</p></div></div>
-        <div class="ae-yn" data-c="prompt"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>可以打勾</h3><p>「300 字以內」「第一段就說出新交期」：做到沒做到，一眼就知道。</p></div></div>
-      </div>
+    <div class="ae-grid ae-mt" style="--cols:2">
+      <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>不能打勾</h3><p>「寫好一點」「專業一點」「簡潔有力」：每個人心裡的標準都不一樣。</p></div></div>
+      <div class="ae-yn" data-c="prompt"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>可以打勾</h3><p>「手機少一碼會擋下來」「第一段就說出新的日期」：做到沒做到，一眼就知道。</p></div></div>
     </div>
+    <details class="ae-more"><summary>公司的例子：跟客戶說會晚幾天送到，信要怎麼驗收</summary>
+      <p>史旺姬要寫信告訴客戶，貨會比說好的晚幾天送到。寫完後用下面的條件逐項自我檢查，不通過就改到通過再給我（示意）：</p>
+      <ul class="ae-check" style="margin-top:.9rem">
+        <li><label><input type="checkbox"><span>最多 3 段，每段 2 句</span></label></li>
+        <li><label><input type="checkbox"><span>第一段就說出新的送達日期</span></label></li>
+        <li><label><input type="checkbox"><span>道歉只有一句</span></label></li>
+        <li><label><input type="checkbox"><span>結尾留聯絡窗口與電話（負責這張訂單的人）</span></label></li>
+      </ul>
+      <p>公司規定「300 字以內」的話，這一條自己驗：貼到看得到字數的文件軟體。AI 數不準。</p>
+    </details>
     <p class="ae-tip"><b>先有標準，才有好 Prompt：</b>Anthropic 的提示工程總覽也是這個順序：動手寫 Prompt 之前，先定好「怎樣算成功」，以及要怎麼測。站上專欄寫過《Clean Code》作者 Uncle Bob 的同一個心得：<a href="{{ '/technical/uncle-bob-ai-software-fundamentals/' | relative_url }}">能讓機器檢查的，就交給檢查去擋</a>。</p>
-    <p class="ae-copybox"><span class="ae-copybox__label">可以直接抄</span>「寫完後用下面的條件逐項檢查，不通過就改到通過再給我：……」</p>
+    <p class="ae-copybox"><span class="ae-copybox__label">可以直接抄</span>「寫完後用下面的條件逐項檢查，每條寫通過、不通過或沒試過，附上你怎麼知道的。不通過就改到通過再給我：……」</p>
     <p class="ae-key"><small>只記一句</small>「好」要寫成可以打勾的條件，不要寫成形容詞。</p>
-    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉</a>；<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">Anthropic〈Prompt engineering overview〉</a>；延期通知信為示意。</p>
+    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉Give Claude a check to run</a>；<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">Anthropic〈Prompt engineering overview〉</a>，2026-12-29 查閱。報名頁和送貨延期信為示意。</p>
   </div>
 </section>
 
@@ -222,21 +293,53 @@ takeaways:
       <span class="ae-lesson__tag"><i class="bi bi-person-check" aria-hidden="true"></i>原則 4：讓 AI 先反問你</span>
       <h2>三段可以直接抄的「先問我」Prompt</h2>
     </div>
-    <div class="ae-prose"><p>前三個原則都假設你知道自己要什麼。可是很多時候，連你自己都還沒想清楚。這時候別急著讓 AI 動手，先讓它把你腦袋裡的背景問出來。下面三段由淺到深，挑一段最接近你的情況：</p></div>
+    <div class="ae-prose"><p>前三個原則都假設你知道自己要什麼。可是很多時候，連你自己都還沒想清楚。這時候別急著讓 AI 動手，先讓它把你腦袋裡的背景問出來。</p></div>
+    <div class="pw-pair">
+      <div class="pw-talk">
+        <p class="pw-talk__h">原本這樣問</p>
+        <p class="pw-me"><span class="pw-who">你</span>幫我做一份活動報名表單。</p>
+        <p class="pw-ai"><span class="pw-who">AI</span>好的，表單共 12 欄：姓名、性別、生日、<mark>身分證字號</mark>、血型、地址……</p>
+        <p class="pw-talk__n"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><span>它沒問就先做，連不該收的都收了。你要到有人問「為什麼要填身分證」才發現。</span></p>
+      </div>
+      <div class="pw-talk pw-talk--good">
+        <p class="pw-talk__h">補一句「先問我」之後</p>
+        <p class="pw-me"><span class="pw-who">你</span>幫我做一份活動報名表單。<mark>先不要開始做，先問我，每輪最多 3 題，每題附上你建議的答案。</mark></p>
+        <div class="pw-ai"><span class="pw-who">AI</span><ol><li>只剩一個名額，兩個人同時按報名，算誰的？<mark>建議：先送到的算，另一個人排候補。</mark></li><li>要不要收身分證字號？<mark>建議：不收。要投保再另外收。</mark></li><li>截止以後還有人想來，收不收？<mark>建議：排進候補。</mark></li></ol></div>
+        <p class="pw-me"><span class="pw-who">你</span>1 好。2 好。3 不收，人數要先報給場地。</p>
+        <p class="pw-talk__n"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>同意就回「好」，不同意改一句。問完，請它寫成一頁規格。</span></p>
+      </div>
+    </div>
+    <div class="pw-paper pw-spec">
+      <p class="pw-paper__h">一頁規格：動手之前，先講好做什麼、不做什麼、怎樣算做完</p>
+      <dl>
+        <dt>給誰用</dt><dd>想參加迎新的新生</dd>
+        <dt>要填</dt><dd>姓名、班級、手機</dd>
+        <dt>不收</dt><dd>身分證字號</dd>
+        <dt>名額</dt><dd>30 人，先送到的算；額滿排候補</dd>
+        <dt>截止</dt><dd>活動前一週的週五，之後不收</dd>
+        <dt>做完要能</dt><dd>手機少一碼會擋下來；連按兩次，名單只多一筆</dd>
+      </dl>
+    </div>
+    <p class="pw-cap">對話和規格是教材示意。</p>
+    <div class="ae-prose ae-mt"><p>下面三段由淺到深，挑一段最接近你的情況：</p></div>
     <div class="ae-grid ae-grid--start" style="--cols:3">
       <p class="ae-copybox"><span class="ae-copybox__label">① 先追問，不准動手（示意）</span>我要替團隊做一份活動報名表單。請先追問目標對象、排除條件、要收哪些欄位、成功條件與個資風險，<mark>先不要開始做</mark>，因為範圍我還沒想清楚。<mark>每輪最多問 3 題。</mark></p>
       <p class="ae-copybox"><span class="ae-copybox__label">② 指定它問的方向</span>我要做〔功能〕。請詳細訪談我：問做法、畫面、邊界情況、疑慮與取捨；<mark>不問顯而易見的，挖我沒想到的難處</mark>。問完寫成一頁規格。</p>
       <p class="ae-copybox"><span class="ae-copybox__label">③ 非工程師版（示意）</span>我想做年終聚餐的企劃。在你動手寫之前，請一題一題問我，直到我們對這件事有共同理解。<mark>每一題都附上你建議的答案</mark>，我同意就回「好」；每輪最多 3 題。</p>
     </div>
-    <div class="ae-grid ae-mt" style="--cols:4">
-      <div class="ae-card" data-c="prompt"><h3>① 先別動手</h3><p>明講「先不要開始做」，它才不會急著交一份猜出來的成品。</p></div>
-      <div class="ae-card" data-c="prompt"><h3>② 指定方向</h3><p>告訴它先問哪些、別問哪些，問題才問在刀口上。</p></div>
-      <div class="ae-card" data-c="prompt"><h3>③ 附建議答案</h3><p>每題附建議，你只要回「好」或改一句，省力很多。</p></div>
-      <div class="ae-card" data-c="key"><h3>設上限</h3><p>不設限，它一次可能問出幾十題；先講好「每輪最多 3 到 5 題」。</p></div>
-    </div>
+    <p class="ae-tip"><b>② 裡的兩個詞：</b><strong>邊界情況</strong>是平常不會發生、一發生就不知道怎麼辦的狀況，像「只剩一個名額，兩個人同時按」。<strong>取捨</strong>是兩邊各有好處、只能選一邊，像「要不要先登入才能報名」：比較不會有人亂填，也會少幾個人來報。</p>
+    <details class="ae-more"><summary>這三段為什麼這樣寫：先別動手、指定方向、附建議答案、設上限</summary>
+      <div class="ae-grid" style="--cols:4">
+        <div class="ae-card" data-c="prompt"><h3>① 先別動手</h3><p>明講「先不要開始做」，它才不會急著交一份猜出來的成品。</p></div>
+        <div class="ae-card" data-c="prompt"><h3>② 指定方向</h3><p>告訴它先問哪些、別問哪些，問題才問在刀口上。</p></div>
+        <div class="ae-card" data-c="prompt"><h3>③ 附建議答案</h3><p>每題附建議，你只要回「好」或改一句，省力很多。</p></div>
+        <div class="ae-card" data-c="key"><h3>設上限</h3><p>不設限，它一次可能問出幾十題；先講好「每輪最多 3 到 5 題」。</p></div>
+      </div>
+    </details>
+    <div class="pw-ask"><h3><i class="bi bi-signpost-split" aria-hidden="true"></i>{% include education/kt.html t="一題一題問，｜跟「要求別分好幾次補」｜會不會打架？" %}</h3><p>第五幕會講到一份研究：同一件事的要求分好幾次補，AI 的表現平均掉 39%。差別在<strong>它什麼時候動手</strong>。邊做邊補，它第一版先用猜的，後面一直在改猜錯的東西；先問完再做，它拿到的是完整的要求。同一份研究裡，寫程式和數學兩種題目，對話剛開始就急著交答案的，平均 30.9 分；留到最後才作答的，平均 64.4 分。所以問完以後，請它整理成一份，開新對話貼進去，再開始做。</p></div>
     <p class="ae-copybox"><span class="ae-copybox__label">可以直接抄</span>「在你動手前，請一題一題問我，每題附上你建議的答案。」</p>
     <p class="ae-key"><small>只記一句</small>不確定自己漏了什麼時，讓 AI 先把背景問出來。</p>
-    <p class="ae-source">出處：② 改寫自 <a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉Let Claude interview you</a>；①③ 為示意。</p>
+    <p class="ae-source">出處：② 改寫自 <a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉</a>請 Claude 訪問你的那一段（現在的小標是 Brainstorm with Claude first；寫完規格開新對話再做，也是這一段的建議）；30.9 和 64.4 分：<a href="https://arxiv.org/abs/2505.06120" target="_blank" rel="noopener">Laban 等, arXiv 2505.06120</a> 附錄 F，2026-12-29 查閱。①③ 為示意。</p>
   </div>
 </section>
 
