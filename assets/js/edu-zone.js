@@ -63,7 +63,7 @@
   };
   const tidy = () => {
     const cut = [];
-    document.querySelectorAll('main :is(h1, h2, h3, b, strong, em, .kt, .hh__l, .ls__p)').forEach((el) => {
+    document.querySelectorAll('main :is(h1, h2, h3, b, strong, em, .kt, .hh__l, .ls__p, .ez-band__h)').forEach((el) => {
       const own = [...el.childNodes].filter((n) => n.nodeType === 3 && n.data.trim().length > 4); if (!own.length || getComputedStyle(el).wordBreak !== 'keep-all') return;
       own.forEach((n) => {
         const s = n.data.replace(/第 (?=\d)/g, '第\u00a0').replace(/(\d) (?=[年月日時分秒週天小堂幕件個頁場屆題種步條課人次本章站區張倍元萬億道套項層段集篇則行字級顆位歲成])/g, '$1\u00a0'); if (s !== n.data) n.data = s;
@@ -77,6 +77,11 @@
       if (lead) { const box = document.createElement('span'); box.className = 'kt kt--b'; from.before(box); while (box.nextSibling && (box.nextSibling.nodeType === 3 || box.nextSibling.nodeName === 'WBR')) box.append(box.nextSibling); }
     });
   };
+  /* Safari 遇到 word-break: keep-all 只在空格換行，整句標題會衝出畫面右邊。先量一次，真的不換行才在標點後面補斷點。
+     不要直接寫進 HTML：Firefox 讀到寫好的斷點，會改斷在不自然的地方（2026-12-29 三種瀏覽器逐句比過）。 */
+  const probe = document.createElement('p'); probe.textContent = '一，二'; probe.style.cssText = 'position:absolute;visibility:hidden;width:1px;margin:0;padding:0;border:0;font-size:10px;line-height:20px;word-break:keep-all';
+  document.body.append(probe); const stuck = probe.offsetHeight < 30; probe.remove();
+  if (stuck) document.querySelectorAll('.ez-band__h').forEach((el) => { const s = el.textContent.match(/[^，、？]+[，、？]*/g) || []; el.textContent = ''; s.forEach((x, i) => el.append(...(i ? [document.createElement('wbr'), x] : [x]))); });
   if (dict) { tidy(); if (document.fonts) document.fonts.ready.then(tidy); }
 
   if ('IntersectionObserver' in window) {

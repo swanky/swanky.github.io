@@ -173,6 +173,21 @@ test('標題不把詞拆成兩行：全區共用同一條規則，標了斷點�
   for (const l of ['ai-wiki', 'wiki-entry', 'se-diagram', 'ai-learn-chapter']) assert.match(layouts[l], /<h1>\{% include education\/kt\.html t=\w+\.kt plain=\w+\.title %\}<\/h1>/, l);
 });
 
+test('中段企業培訓帶的圖不裁切，字底下淡出', () => {
+  // 原本寫 52%，被 .education-page img 的 100% 蓋掉：四百多頁的字壓在圖上，平板最差對比只有 1.2（12-29 改成淡出）
+  const i = read('assets/css/edu-zone.css').match(/\n\.ez-band__i \{([^}]*)\}/)[1]; assert.match(read('assets/css/education.css'), /\.education-page img \{ max-width: 100%; \}/);
+  assert.match(i, /max-width: 100%;/, '寫別的值，有 education-page 的頁和沒有的頁會長得不一樣');
+  assert.match(i, / mask: linear-gradient\(270deg, #000 min\(54%, var\(--in\)\), transparent min\(100%, var\(--out\)\)\);/); assert.match(i, /--in: .*cqw.*--out: .*cqw/);
+});
+
+test('中段企業培訓帶的標題，在 Safari 也會換行', () => {
+  // Safari 遇到 word-break: keep-all 只在空格換行，標點後面要由程式補斷點；沒補的時候，58 句有 40 句在手機上衝出畫面被切掉（12-29 修）
+  const js = read('assets/js/edu-zone.js'); assert.match(js, /if \(stuck\) document\.querySelectorAll\('\.ez-band__h'\)/); assert.ok(js.indexOf('if (stuck)') < js.indexOf('if (dict) { tidy()'), '要先補標點後面的斷點，再處理比一行還長的段落');
+  assert.match(js, /'main :is\([^)]*, \.ez-band__h\)'/, '一段比一行還長時，要補詞和詞中間的斷點');
+  assert.match(read('assets/css/edu-zone.css').match(/\n\.ez-band__h \{([^}]*)\}/)[1], /word-break: keep-all; overflow-wrap: break-word;/, '程式沒跑時也不能衝出畫面');
+  assert.doesNotMatch(read('_includes/education/team-band.html'), /<wbr>/, '斷點不要寫進 HTML：Firefox 會改斷在不自然的地方');
+});
+
 test('章節頁的段落不套疊，培訓帶才插得進中間', () => {
   for (const p of pages.filter((x) => x.layout === 'ai-learn-chapter')) { let depth = 0; for (const m of p.s.matchAll(/<(\/?)section\b/g)) { depth += m[1] ? -1 : 1; assert.ok(depth <= 1 && depth >= 0, `${p.f} 的 <section> 裡面又有 <section>`); } assert.equal(depth, 0, p.f); }
 });

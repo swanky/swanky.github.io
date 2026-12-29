@@ -66,16 +66,17 @@ main :is(h1, h2):not(.hh h1), :is(.edu-hero__status, .wk-paths__body strong, mai
 .ez-band.is-in::before { animation: ez-run 2.6s .15s var(--ease-out, ease-out) both; }
 @keyframes ez-run { to { background-position: 0 0, 165% 0; } }
 .ez-band { container-type: inline-size; } .ez-band__in { position: relative; z-index: 2; display: flex; align-items: center; width: min(1180px, 100%); min-height: 264px; margin: 0 auto; padding: clamp(26px, 3cqw, 40px) clamp(20px, 3.4cqw, 48px); }
-.ez-band__i { position: absolute; top: 3px; right: 0; width: auto; height: calc(100% - 3px); max-width: 52%; aspect-ratio: 2.42; object-fit: cover; object-position: 62% 12%; -webkit-mask: linear-gradient(90deg, transparent, #000 46%); mask: linear-gradient(90deg, transparent, #000 46%); }
+/* 圖靠右、不裁切；淡出的距離從右邊算：--in 以內完整，到 --out 完全看不見，字底下才不會壓到圖。寬螢幕字離圖遠，就照圖寬淡出（54%～100%） */
+.ez-band__i { position: absolute; top: 3px; right: 0; width: auto; height: calc(100% - 3px); max-width: 100%; aspect-ratio: 2.42; object-fit: cover; object-position: 62% 12%; -webkit-mask: linear-gradient(270deg, #000 min(54%, var(--in)), transparent min(100%, var(--out))); mask: linear-gradient(270deg, #000 min(54%, var(--in)), transparent min(100%, var(--out))); --in: max(30cqw, 42cqw - 110px); --out: max(50cqw, 56cqw - 60px); }
 .ez-band__t { width: min(58%, 600px); min-width: 0; }
 .ez-band p { margin: 0; }
 /* 「這一頁還沒講完，往下還有」：讀到一半的頁面才有 */
 .ez-band__n { position: relative; z-index: 3; width: min(1180px, 100%); margin: 0 auto !important; padding: 0 clamp(20px, 3.4cqw, 48px); }
 .ez-band .ez-band__go, .ez-band .ez-band__go:hover { display: flex; align-items: center; gap: .7rem; min-height: 48px; padding: .7rem 0 .55rem; border-bottom: 1px solid rgba(190, 205, 255, .28); color: #dfe6ff; font-size: .98rem; line-height: 1.6; text-decoration: none; }
 .ez-band__n .bi { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--ez-gold); color: #232020; font-size: 1rem; }
-.ez-band__n b { color: #fff; font-weight: 700; }
+.ez-band__n b { color: #fff; font-weight: 700; } .ez-band__go span { text-shadow: 0 0 3px var(--ez-night), 0 1px 10px var(--ez-night); }
 .ez-band .ez-band__go:hover b { text-decoration: underline; text-underline-offset: 4px; }
-.ez-band__h { color: #fff; font-family: var(--font-display); font-size: clamp(1.4rem, 1rem + 1.35cqw, 2rem); font-weight: 600; line-height: 1.42; text-wrap: balance; word-break: keep-all; }
+.ez-band__h { color: #fff; font-family: var(--font-display); font-size: clamp(1.4rem, 1rem + 1.35cqw, 2rem); font-weight: 600; line-height: 1.42; text-wrap: balance; word-break: keep-all; overflow-wrap: break-word; }
 .ez-band__p { margin-top: 10px !important; font-size: 1rem; line-height: 1.75; color: #cbd5fb; text-shadow: 0 1px 10px var(--ez-night); }
 /* 「哪一堂｜課名」：排得下就用細線隔開，排不下換行時細線跟著消失（落在框外被裁掉） */
 .ez-band__p b, .ez-end__c > b { display: flex; flex-wrap: wrap; column-gap: 1.3em; overflow: hidden; color: var(--ez-gold); font-weight: 700; }
