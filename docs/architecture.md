@@ -30,7 +30,7 @@ default.html  →  head.html + header.html + {{ content }} + footer.html + scrip
 技術顧問      /technical/    → articles/ ai-agent-consulting/ (AI Agent 導入顧問 offer page, homepage-funnel CTA target) web3-consulting/ ai-visual-production/ agentic-engineering/ (Agentic 系列策展頁) rwa/
 教育訓練      /education/    → agentic-engineering/ (AI 企業培訓正式商品頁，含 #ai-research 應用情境模組) ai/ (免費 AI 學習入口) → learn/ai-basics/ (AI 入門自學教材：總覽＋history/ llm/ prompt/ mcp/ skill/ agent/ 六幕)
                              modeling/ crypto/ (enterprise soochow trading defi nft web3-essentials/)
-                             software-engineering/ (軟體工程學習分享：大廳、timeline/ 五十多年的時間軸、八大主題 testing…security、superintelligence/ 八課、九區總覽 events people techniques books play ai-views industry generations glossary、單則頁、五張圖解、learn/from-zero/ 六幕)
+                             software-engineering/ (軟體工程學習分享：大廳、timeline/ 五十多年的時間軸、九大主題 testing…economics、superintelligence/ 八課、九區總覽 events people techniques books play ai-views industry generations glossary、單則頁、五張圖解、learn/from-zero/ 六幕)
                              llms.txt (整區頁面清單，給 AI 檢索用，由 _data/edu_zone.yml 的 llms 分組產生)
                              claude-code/ → 轉址 agentic-engineering/（ADR 0003）；ai-crypto-research/ → 轉址 agentic-engineering/#ai-research（ADR 0005）
 給企業        /enterprise/   ← 可以轉寄給同事的一頁說明（和技術顧問線同一套樣式）

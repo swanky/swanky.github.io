@@ -107,7 +107,7 @@ const start = () => {
   /* 手機上，每一段先列「第一次接觸」的幾項，其他收起來；選了一類，就只列那一類。畫面寬的時候不收，樣式在 se-topic.css 的 759px 以下。
      2026-12-29 訪客試讀：連著三個畫面都是名字，八頁有五頁在這裡被關掉 */
   const phone = matchMedia('(max-width: 759px)');
-  const packs = all('.br__i, .rm__i, .led__i, .ho__i, .ar__i, .ds__i, .lane__g, .st', box).map((p) => {
+  const packs = all('.br__i, .rm__i, .led__i, .ho__i, .ar__i, .ds__i, .sp__i, .lane__g, .st', box).map((p) => {
     const more = document.createElement('button'); more.type = 'button'; more.className = 'mr'; more.hidden = true; p.append(more);
     return { p, more, its: cells.filter((b) => p.contains(b)), sub: all('.grp, .bay, .ar__s', p), open: false };
   });
