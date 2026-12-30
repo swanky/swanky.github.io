@@ -84,7 +84,15 @@ takeaways:
       <summary>往深一層：為什麼叫「挖礦」？題目長什麼樣子？兩台同時試到呢？</summary>
       <div>
         <p><b>為什麼叫「挖礦」？</b>比特幣論文拿淘金來比喻：淘金的人花力氣讓金子進入流通，比特幣花的是電腦的運算時間和電力。名字借自採金礦，實際上沒有挖出任何實體的東西。</p>
-        <p><b>題目。</b>比特幣論文寫，電腦要不斷換區塊裡的一個數字，讓整批內容算出來的數位指紋（上一幕的雜湊），開頭有規定數量的零。要找到很費工，要檢查卻只要算一次。區塊出得太快，題目就自動變難。</p>
+        <p><b>題目。</b>比特幣論文寫，電腦要不斷換區塊裡的一個數字，讓整批內容算出來的數位指紋（上一幕的雜湊），開頭有規定數量的零。拿「社長付 20 枚」這句話試，規定開頭要有 2 個零：</p>
+        <ol class="ae-numlist"><li><span>後面加 0：指紋是 3950ddce…，沒過</span></li><li><span>後面加 1：指紋是 a8b4568f…，沒過</span></li><li><span>一路加到 114：指紋是 001b89df…，過了</span></li></ol>
+        <p>要 3 個零，就得加到 1,068 才過。沒有捷徑，只能一個一個試；別人要檢查，拿 114 算一次就知道。真的比特幣要的零多得多，區塊出得太快，題目還會自動變難。會跑 Python 的話，自己試：</p>
+        <p class="ae-copybox"><span class="ae-copybox__label">Python（2026-12-31 實際跑過，印出 114）</span>import hashlib
+for n in range(5000):
+    h = hashlib.sha256(f"社長付 20 枚 {n}".encode()).hexdigest()
+    if h.startswith("00"):
+        print(n, h)
+        break</p>
         <p><b>兩台差不多同時試到呢？</b>就是上一幕的{% include ai-learn/chref.html module=mod slug="ledger" anchor="two-pages" label="甲和乙" %}：最後只留下一頁，另一頁作廢，寫那一頁的電腦領不到新幣。規則還多一道保險，剛領的新幣要再等 100 個區塊才能花。</p>
         <p><b>防偷改。</b>要改掉一批舊帳，得把那一批和後面每一批的題目全部重算，還要追過其他電腦往下記的進度。這份「算題花掉的工夫」，正式名稱叫<b>工作量證明</b>（Proof-of-Work）。前提是：大部分的運算能力在守規矩的電腦手上。</p>
         <p><b>那「確認後不能撤銷」還算數嗎？</b>Bitcoin.org 的常見問題寫了限度：掌握全網一半運算能力的人，就能擋下或撤銷最近的交易。社長多打一個零，靠一支手機辦不到；要手上的機器比全世界其他人加起來還多，而且只收得回「自己」剛付出去的錢，動不了別人的。越舊的紀錄，要重算的頁越多，也越難。{% include ai-learn/chref.html module=st2 slug="limits" anchor="majority" label="第 2 站第五幕" %}有一次完整的例子。</p>
@@ -229,8 +237,8 @@ takeaways:
       <h2>能讀、能寫，然後「能擁有」</h2>
     </div>
     <div class="ae-prose">
-      <p>國外同好的訊息裡沒有這個詞，可是史旺姬一查 USDT，搜尋結果裡就不停冒出「Web3」。為了不被這個詞嚇到，這裡花一段把它講清楚。</p>
-      <p>把錢、點數、紀念章都記在大家一起保管的帳本上，背後有一個更大的主張，叫 <a href="{{ '/education/crypto/wiki/web3/' | relative_url }}">Web3</a>。這個詞是 2014 年由以太坊的共同創辦人 Gavin Wood 提出的；以太坊是比特幣之外另一條公用的區塊鏈（見<a href="{{ '/education/crypto/wiki/public-chains/' | relative_url }}">知識庫</a>）。以太坊的官方網站把網路分成三代，點三個分頁看：</p>
+      <p>遊戲收掉以後，你花錢買的造型還算你的嗎？平常的遊戲，造型記在公司的電腦裡，公司關機就沒了。</p>
+      <p>要是改記在很多台電腦一起保管的那本帳上呢？公司關機了，「這件造型在誰名下」還查得到。史旺姬查 USDT 的時候，搜尋結果一直冒出來的那個詞，說的就是這個主張：錢、點數、紀念章、造型，都記在大家一起保管的帳本上。它叫 <a href="{{ '/education/crypto/wiki/web3/' | relative_url }}">Web3</a>。這個詞是 2014 年由以太坊的共同創辦人 Gavin Wood 提出的；以太坊是比特幣之外另一條公用的區塊鏈（見<a href="{{ '/education/crypto/wiki/public-chains/' | relative_url }}">知識庫</a>）。以太坊的官方網站把網路分成三代，點三個分頁看：</p>
     </div>
     <div class="ae-dg ae-tabs ae-tabs--wide" data-ae-tabs>
       <div role="tablist" aria-label="網路的三個時代">

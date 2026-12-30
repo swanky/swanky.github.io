@@ -189,8 +189,9 @@ takeaways:
       <p><b>不會少。</b>emit 只發一筆紀錄，沒有改餘額。前面說帳上的紀錄改不動，意思是這一行寫上去就擦不掉。寫進去的事是真是假，帳本不管，{% include ai-learn/chref.html module=st1 slug="ledger" anchor="limits" label="第 1 站第一幕" %}說過一次。</p><p>這份合約想把你的吸管幣改成 5 枚，也做得到，因為那本帳本來就是它自己的。可是你的社團點數記在另一份合約，它碰不到。</p></div></details>
     <div class="ae-try">
       <p class="ae-try__h"><i class="bi bi-phone" aria-hidden="true"></i>手機上就能看<small>不用錢包，也不用註冊</small></p>
-      <p><a href="https://repo.sourcify.dev/1/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2" target="_blank" rel="noopener">一份真的合約</a>（英文），負責把以太幣換成代幣。滑到黑色那一塊，在裡面往下找 <code>function transferFrom</code>。</p>
-      <p class="ae-try__c"><b>看這裡：</b>第一行檢查 <code>require(balanceOf[src] &gt;= wad)</code>，只問轉出的人夠不夠，沒有限定是誰。再下面的 <code>allowance</code>，是{% include ai-learn/chref.html module=mod slug="approvals" anchor="scope" label="第五幕" %}的授權額度。</p>
+      <p><a href="https://repo.sourcify.dev/1/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2" target="_blank" rel="noopener">一份真的合約</a>（英文），負責把以太幣換成代幣。它轉帳的那一段，第一行是 <code>require(balanceOf[src] &gt;= wad)</code>：src 是轉出的人，wad 是要轉幾枚。小蔡有 1,000 枚、想轉 300 枚，代進去就是 1,000 &gt;= 300，過。</p>
+      <p>想看原文：打開後滑到黑色那一塊，往下找 <code>transferFrom</code>；用電腦可以按 Ctrl＋F 直接找。</p>
+      <p class="ae-try__c"><b>看這裡：</b>這一行只問轉出的人夠不夠，沒有限定是誰。規則這樣寫，小蔡就賣得掉。再下面的 <code>allowance</code>，是{% include ai-learn/chref.html module=mod slug="approvals" anchor="scope" label="第五幕" %}的授權額度。</p>
     </div>
     <p class="ae-key"><small>只記一句</small>有幾枚看錢包；准不准賣，要看合約裡改餘額的那一段先檢查什麼。</p>
     <p class="ae-source">出處：ethereum.org〈<a href="https://ethereum.org/en/guides/how-to-id-scam-tokens/" target="_blank" rel="noopener">How to identify scam tokens</a>〉（合約可以禁止轉出、餘額由合約決定、Transfer 紀錄由合約產生）；ethereum.org〈<a href="https://ethereum.org/en/developers/docs/smart-contracts/verifying/" target="_blank" rel="noopener">Verifying smart contracts</a>〉（“the advertised contract code may be different from what runs on the blockchain”；“While the compiled bytecode for every smart contract is publicly available on the blockchain, low-level language is difficult to understand”；“a malicious actor can add deceiving comments or give misleading variable names”）；公開原始碼的網站 Sourcify 上的 WETH9 合約（以太坊主網 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2），僅作出處，不是推薦。以上 2026-12-31 查閱。吸管幣的程式是教材自己寫的，2026-12-31 用 Solidity 0.9.0 編譯、在本機模擬的以太坊環境（ethereumjs 10.2.0）跑過：買進成功、賣出退回、拿掉那一行就賣得掉、只發紀錄時餘額不變；沒有放上任何一條鏈。畫面、地址與數字為教材示意，不是任何一家的真實畫面，情境虛構。</p>
@@ -246,7 +247,7 @@ takeaways:
       <details class="ae-reveal"><summary>6. 要不要順便發社團迷因幣？</summary><div>這次不發。誰都能發、名字和熱度證明不了什麼；它解決不了社團的任何一件事，只多出一堆要防的坑。以後真有人提，先請對方答得出：哪一條鏈上的哪一個合約地址、買了准不准賣、誰能改規則、要大家按什麼授權，以及它到底要解決什麼。回去看 → <a href="#traps">這一幕：四種坑</a></div></details>
     </div>
     <div class="ae-prose ae-mt">
-      <p>前五題要服務商自己寫進提案。第一題，對方第一次是這樣回的：</p>
+      <p>服務商是社長找來寫合約、把紀念章放上去的人；提案就是他交來的說明書，寫他要做什麼、怎麼做、出事怎麼辦。前五題的答案，要他自己寫進去。第一題，他第一次是這樣回的：</p>
     </div>
     <div class="ae-dg" data-ae-chat>
       <p class="ae-dg__title"><i class="bi bi-chat-dots" aria-hidden="true"></i>社長和服務商的對話，按「看下一句」</p>

@@ -118,9 +118,9 @@ function init(root) {
   invite.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    copyText(invite.href, invite, '複製第二題的連結');
+    copyText(invite.href, invite, '複製下一題〈三個 A 能信嗎？〉的連結');
   });
-  invite.textContent = '複製第二題的連結';
+  invite.textContent = '複製下一題〈三個 A 能信嗎？〉的連結';
   let saved = {};
   try { saved = JSON.parse(sessionStorage.getItem(key)) || {}; } catch {}
   let answers = {};

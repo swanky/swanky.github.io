@@ -28,9 +28,9 @@ hero_illus:
 outro: 第四幕到這裡：借貸池的利息是借錢的人付的。小蔡那則「年化 24%」的廣告，利息又是誰付的？下一幕把收益拆開來看。
 takeaways:
   - 鏈上借錢不看信用，看擔保品：押進去的要比借到的值錢。
-  - 池子被借走的比例越高，利率通常越高；今天的利率明天可能不同。
   - 健康度跌破 1 就可能被清算，常見做法是別人替你還債、折價拿走擔保品。
   - 價格靠預言機送進來；價格錯了，合約照錯的價格清算。
+  - 池子被借走的比例越高，利率通常越高；今天的利率明天可能不同。
 ---
 {% assign mod = site.data.ai_learn.modules | where: "slug", "defi-and-stablecoins" | first %}
 {% assign st1 = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
@@ -69,45 +69,7 @@ takeaways:
   </div>
 </section>
 
-<section id="rate" class="ae-lesson ae-lesson--alt">
-  <div class="edu-container">
-    <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-percent" aria-hidden="true"></i>利率</span>
-      <h2>利率怎麼來：看池子被借走多少</h2>
-    </div>
-    <div class="ae-prose">
-      <p>同好借到的穩定幣，是從一個借貸池拿的。以太坊官方網站寫，常見的做法是資金池：出借的人把錢放進池子，借錢的人從池子借。池子裡的錢被借走的比例，叫<b>使用率</b>。</p>
-      <p>有一套借貸程式的文件寫，利率跟著使用率調整，而且分兩段：在一個預設的點以下，利率慢慢升；超過那個點，升得更快。不是每一套都這樣。</p>
-      <p>用一條示意規則算算看（不是任何真實服務的設定或報價）：使用率 70% 以下，借款年利率＝使用率 × 10%；超過 70% 以後，使用率每多 1 個百分點，借款年利率就多 1 個百分點。</p>
-    </div>
-    <div class="ae-datatable-wrap">
-      <table class="ae-datatable ae-datatable--text">
-        <caption class="visually-hidden">示意規則下，使用率與借款年利率的對照</caption>
-        <thead><tr><th scope="col">使用率</th><th scope="col">借款年利率</th><th scope="col">怎麼算</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">30%</th><td>3%</td><td>30% × 10%</td></tr>
-          <tr><th scope="row">60%</th><td>6%</td><td>60% × 10%</td></tr>
-          <tr><th scope="row">70%</th><td>7%</td><td>70% × 10%，轉折點</td></tr>
-          <tr><th scope="row">90%</th><td>27%</td><td>7% ＋ 多出的 20 個百分點</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="ae-prose ae-mt">
-      <p>存錢的人拿到的利息從哪來？文件寫，來自借款人付的利息，系統先扣下一部分。假設池子裡有 1,000 枚穩定幣、借走 600 枚，而且一整年都維持這樣：</p>
-    </div>
-    <p class="ae-copybox"><span class="ae-copybox__label">算式（示意數字，系統留一成也是示意）</span>使用率：600 ÷ 1,000 ＝ 60%，借款年利率 6%
-借款人一年付利息：600 × 6% ＝ 36 枚
-系統先留一成：36 × 10% ＝ 3.6 枚
-存錢的人分到：36 － 3.6 ＝ 32.4 枚，約是放進去 1,000 枚的 3.24%</p>
-    <div class="ae-prose ae-mt">
-      <p>如果很多人跑來借，借走 900 枚，使用率變 90%，借款年利率就跳到 27%。同好借的時候看到的利率，過幾天可能已經不同。</p>
-    </div>
-    <p class="ae-key"><small>只記一句</small>存錢的人拿的利息是借錢的人付的；池子被借走的越多，利率越高，今天的利率明天可能不同。</p>
-    <p class="ae-source">出處：ethereum.org〈<a href="https://ethereum.org/en/defi/" target="_blank" rel="noopener">Decentralized finance (DeFi)</a>〉（“Pool-based where lenders provide funds (liquidity) to a pool that borrowers can borrow from.”；頁面列有真實服務名稱，僅作出處，不是推薦）；一套借貸程式的官方文件：Aave V3〈<a href="https://aave.com/docs/aave-v3/overview" target="_blank" rel="noopener">Overview</a>〉（“Interest rates adjust with utilization.”；“V3 uses an interest rate model based on two slopes with an optimal utilization point: below the optimal point, borrow rates rise with the first slope; above it, they rise faster with the second slope.”；“Supplier yields are funded by borrower interest net of the reserve factor.”）、〈<a href="https://aave.com/docs/aave-v3/concepts/liquidity-pool" target="_blank" rel="noopener">Liquidity Pool</a>〉（使用率 “measures the proportion of assets currently borrowed against the total supplied in the pool”；“Higher utilization rates lead to higher interest rates”）（皆 2026-12-11 開啟原文核對；僅作出處，不是推薦）。「系統留一成」是本教材的說法，文件只寫存款人分到的，是扣掉一部分之後的利息；70%、10%、一成都是示意規則，不是該文件的參數；以 Node.js 自行驗算。</p>
-  </div>
-</section>
-
-<section id="health" class="ae-lesson">
+<section id="health" class="ae-lesson ae-lesson--alt">
   <div class="edu-container">
     <div class="ae-lesson__head">
       <span class="ae-lesson__tag"><i class="bi bi-speedometer2" aria-hidden="true"></i>健康度</span>
@@ -174,14 +136,14 @@ takeaways:
     <div class="ae-widget ae-widget--flat ae-mt">
       <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒</div>
       <details class="ae-reveal"><summary>價錢剛好停在 31.25 美元，這時有人送出清算，會成功嗎？</summary><div><b>不會。</b>那套程式的合約寫的條件是健康度「小於 1」，剛好等於 1 還不算，送出也會被退回。再跌 0.01 美元就不一樣了：4 × 31.24 × 0.8 ÷ 100 ＝ 0.99968，小於 1，放行。</div></details>
-      <details class="ae-reveal"><summary>甲幣沒有再跌，只有利息越欠越多，健康度也會低於 1 嗎？</summary><div><b>會。</b>除的是欠款，利息也算在裡面。甲幣一直停在 35 美元，打折後就一直是 112 美元；欠的從 100 慢慢長到超過 112，健康度就低於 1 了。用前面示意的年利率 6% 算，放著不還大約兩年。</div></details>
+      <details class="ae-reveal"><summary>甲幣沒有再跌，只有利息越欠越多，健康度也會低於 1 嗎？</summary><div><b>會。</b>除的是欠款，利息也算在裡面。甲幣一直停在 35 美元，打折後就一直是 112 美元；欠的從 100 慢慢長到超過 112，健康度就低於 1 了。用年利率 6% 算，放著不還大約兩年（利率怎麼來，這一幕最後一段講）。</div></details>
     </div>
     <p class="ae-key"><small>只記一句</small>健康度＝打折後的擔保品價值 ÷ 借款；跌破 1 就可能被清算。</p>
     <p class="ae-source">出處：一套借貸程式的官方文件：Aave〈<a href="https://aave.com/help/borrowing/liquidations" target="_blank" rel="noopener">Health Factor &amp; Liquidations</a>〉（說明中心；“Health Factor = (Total Collateral Value * Weighted Average Liquidation Threshold) / Total Borrow Value”；“a health factor below 1 signaling the risk of liquidation”；“To improve your health factor, you can either supply more collateral or repay part of your borrow position.”；“There is no universally "safe" health factor, as this depends on the volatility and correlation of your assets.”；該頁另列的管理工具僅作出處，不是推薦）、Aave V3〈<a href="https://aave.com/docs/aave-v3/overview" target="_blank" rel="noopener">Overview</a>〉（“The Health Factor moves with collateral and debt values (prices from oracles and accrued interest).”）（皆 2026-12-11 開啟原文核對；僅作出處，不是推薦）。等於 1 時不能清算，依那套程式公開的合約原始碼 <a href="https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/ValidationLogic.sol" target="_blank" rel="noopener">ValidationLogic.sol</a>（清算前要通過 “params.healthFactor &lt; HEALTH_FACTOR_LIQUIDATION_THRESHOLD”，這個門檻的值就是 1；2026-12-31 查閱）。打八折是本教材的示意比例；4 枚、50 美元、100 枚等數字為示意，以 Node.js 自行驗算。同好的借款為教材示意，情境虛構。</p>
   </div>
 </section>
 
-<section id="liquidation" class="ae-lesson ae-lesson--alt">
+<section id="liquidation" class="ae-lesson">
   <div class="edu-container">
     <div class="ae-lesson__head">
       <span class="ae-lesson__tag"><i class="bi bi-shield-exclamation" aria-hidden="true"></i>清算</span>
@@ -205,7 +167,7 @@ takeaways:
       <p class="ae-dg__title"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i>按「下一步」看一次清算（示意規則：最多還一半、獎勵 5%）</p>
       <div class="ae-steps">
         <div class="ae-step" data-status="第 1 步：健康度 0.96，可以被清算。"><span class="ae-num">1</span><h3>健康度跌破 1</h3><div class="ae-mini"><span class="ae-chip ae-chip--next">0.96</span></div><p>擔保品 4 枚 × 30 美元＝120 美元，借款 100。在這套程式裡，低於 1 就可以被清算，不等他補。</p></div>
-        <div class="ae-step" data-status="第 2 步：替他還 50 枚，是借款的一半。"><span class="ae-num">2</span><h3>清算人替他還 50 枚</h3><div class="ae-mini"><span class="ae-chip">借款 100 → 50</span></div><p>搶到第一個的清算人，自己拿出 50 枚穩定幣，替他還掉一半的債。</p></div>
+        <div class="ae-step" data-status="第 2 步：替他還 50 枚，是借款的一半。"><span class="ae-num">2</span><h3>清算人替他還 50 枚</h3><div class="ae-mini"><span class="ae-chip">借款 100 → 50</span></div><p>搶到第一個的清算人，自己拿出 50 枚穩定幣還進借貸池，替他還掉一半的債。同好的手上沒有收到錢。</p></div>
         <div class="ae-step" data-status="第 3 步：拿走 1.75 枚，值 52.5 美元。"><span class="ae-num">3</span><h3>清算人拿走 1.75 枚甲幣</h3><div class="ae-mini"><span class="ae-chip">50 × 1.05 ＝ 52.5 美元</span></div><p>還 50，拿走值 52.5 美元的擔保品：52.5 ÷ 30 ＝ 1.75 枚。多出的 2.5 美元就是清算獎勵。</p></div>
         <div class="ae-step" data-status="第 4 步：剩 2.25 枚、欠 50，健康度 1.08。"><span class="ae-num">4</span><h3>剩下的擔保品和借款</h3><div class="ae-mini"><span class="ae-chip">甲幣 2.25 枚（67.5 美元）</span><span class="ae-chip ae-chip--blue">健康度 1.08</span></div><p>67.5 × 0.8 ÷ 50 ＝ 1.08。他被拿走的擔保品，比被還掉的債多 2.5 美元；之後甲幣漲回來，那 1.75 枚也拿不回來。</p></div>
       </div>
@@ -234,7 +196,7 @@ takeaways:
   </div>
 </section>
 
-<section id="vs-margin" class="ae-lesson">
+<section id="vs-margin" class="ae-lesson ae-lesson--alt">
   <div class="edu-container">
     <div class="ae-lesson__head">
       <span class="ae-lesson__tag"><i class="bi bi-signpost-split" aria-hidden="true"></i>和強制平倉比</span>
@@ -266,7 +228,7 @@ takeaways:
   </div>
 </section>
 
-<section id="price-source" class="ae-lesson ae-lesson--alt">
+<section id="price-source" class="ae-lesson">
   <div class="edu-container">
     <div class="ae-lesson__head">
       <span class="ae-lesson__tag"><i class="bi bi-link-45deg" aria-hidden="true"></i>價格從哪來</span>
@@ -281,6 +243,45 @@ takeaways:
     <p class="ae-tip ae-tip--warn ae-mt"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><span><b>大跌時，清算會讓跌勢更重：</b>小雨那筆被賣掉以後，阿宏也跟著碰線，鏈上也會這樣。金融穩定委員會的報告寫，市場緊繃時，被清算的擔保品可能得在買家很少的市場裡硬賣，把價格壓得更低，還會波及其他人；智能合約自動處分擔保品，是這類市場往下崩時特別劇烈的主要原因之一。同好的甲幣，可能跌得比他預期的還快。</span></p>
     <p class="ae-key"><small>只記一句</small>健康度用的價格靠預言機送進來；價格錯了，合約照錯的價格清算。</p>
     <p class="ae-source">出處：ethereum.org〈<a href="https://ethereum.org/en/developers/docs/oracles/" target="_blank" rel="noopener">Oracles</a>〉（“If the oracle becomes corrupt, smart contracts will execute based on bad data.”；開發者文件，僅作出處，不是推薦）；ethereum.org〈<a href="https://ethereum.org/en/developers/docs/smart-contracts/security/" target="_blank" rel="noopener">Smart contract security</a>〉（“if the oracle is corrupted and sends incorrect information onchain, smart contracts will execute based on erroneous inputs”；預言機 “are open to manipulation”；開發者文件，僅作出處，不是推薦）；一套借貸程式的官方文件：Aave V3〈<a href="https://aave.com/docs/aave-v3/overview" target="_blank" rel="noopener">Overview</a>〉（“The Health Factor moves with collateral and debt values (prices from oracles and accrued interest).”；僅作出處，不是推薦）；金融穩定委員會〈<a href="https://www.fsb.org/uploads/P160223.pdf" target="_blank" rel="noopener">The Financial Stability Risks of Decentralised Finance</a>〉（PDF 第 24–25 頁：“If these liquidations occur under stressed conditions, collateral may be forcibly liquidated into a market with low liquidity, pushing collateral prices down further, and spreading contagion.”；PDF 第 5 頁：“The automatic liquidation of collateral in smart contracts … is a primary reason why deleveraging dynamics in DeFi can be especially disruptive.”）（皆 2026-12-11 開啟原文核對）。2026 年 3 月那一次：Aave 治理論壇的<a href="https://governance.aave.com/t/post-mortem-exchange-rate-misallignment-on-wsteth-core-and-prime-instances/24269" target="_blank" rel="noopener">事後檢討</a>（2026-03-11；價格低了約 2.85%、34 個帳戶）與<a href="https://governance.aave.com/t/direct-to-aip-wsteth-capo-oracle-incident-user-reimbursement/24275" target="_blank" rel="noopener">賠償提案</a>（2026-03-11；4 月 1 日的討論串裡，有人回報錢已經發下來，也有人說其中一筆少了）（皆 2026-12-31 查閱；僅作出處，不是推薦）。35 送成 30 為教材示意。同好的處境為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="rate" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-percent" aria-hidden="true"></i>利率</span>
+      <h2>利率怎麼來：看池子被借走多少</h2>
+    </div>
+    <div class="ae-prose">
+      <p>他還欠著的那筆，利息一直在算。這個利率沒有人每天在訂，是照公式算出來的。同好借到的穩定幣，是從一個借貸池拿的。以太坊官方網站寫，常見的做法是資金池：出借的人把錢放進池子，借錢的人從池子借。池子裡的錢被借走的比例，叫<b>使用率</b>。</p>
+      <p>有一套借貸程式的文件寫，利率跟著使用率調整，而且分兩段：在一個預設的點以下，利率慢慢升；超過那個點，升得更快。不是每一套都這樣。</p>
+      <p>用一條示意規則算算看（不是任何真實服務的設定或報價）：使用率 70% 以下，借款年利率＝使用率 × 10%；超過 70% 以後，使用率每多 1 個百分點，借款年利率就多 1 個百分點。</p>
+    </div>
+    <div class="ae-datatable-wrap">
+      <table class="ae-datatable ae-datatable--text">
+        <caption class="visually-hidden">示意規則下，使用率與借款年利率的對照</caption>
+        <thead><tr><th scope="col">使用率</th><th scope="col">借款年利率</th><th scope="col">怎麼算</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">30%</th><td>3%</td><td>30% × 10%</td></tr>
+          <tr><th scope="row">60%</th><td>6%</td><td>60% × 10%</td></tr>
+          <tr><th scope="row">70%</th><td>7%</td><td>70% × 10%，轉折點</td></tr>
+          <tr><th scope="row">71%</th><td>8%</td><td>過了轉折點，多 1 個百分點就加 1</td></tr>
+          <tr><th scope="row">90%</th><td>27%</td><td>90 － 70 ＝ 20，所以 7 ＋ 20</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>存錢的人拿到的利息從哪來？文件寫，來自借款人付的利息，系統先扣下一部分。假設池子裡有 1,000 枚穩定幣、借走 600 枚，而且一整年都維持這樣：</p>
+    </div>
+    <p class="ae-copybox"><span class="ae-copybox__label">算式（示意數字，系統留一成也是示意）</span>使用率：600 ÷ 1,000 ＝ 60%，借款年利率 6%
+借款人一年付利息：600 × 6% ＝ 36 枚
+系統先留一成：36 × 10% ＝ 3.6 枚
+存錢的人分到：36 － 3.6 ＝ 32.4 枚，約是放進去 1,000 枚的 3.24%</p>
+    <div class="ae-prose ae-mt">
+      <p>如果很多人跑來借，借走 900 枚，使用率變 90%，借款年利率就跳到 27%。同好借的時候看到的利率，過幾天可能已經不同。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>存錢的人拿的利息是借錢的人付的；池子被借走的越多，利率越高，今天的利率明天可能不同。</p>
+    <p class="ae-source">出處：ethereum.org〈<a href="https://ethereum.org/en/defi/" target="_blank" rel="noopener">Decentralized finance (DeFi)</a>〉（“Pool-based where lenders provide funds (liquidity) to a pool that borrowers can borrow from.”；頁面列有真實服務名稱，僅作出處，不是推薦）；一套借貸程式的官方文件：Aave V3〈<a href="https://aave.com/docs/aave-v3/overview" target="_blank" rel="noopener">Overview</a>〉（“Interest rates adjust with utilization.”；“V3 uses an interest rate model based on two slopes with an optimal utilization point: below the optimal point, borrow rates rise with the first slope; above it, they rise faster with the second slope.”；“Supplier yields are funded by borrower interest net of the reserve factor.”）、〈<a href="https://aave.com/docs/aave-v3/concepts/liquidity-pool" target="_blank" rel="noopener">Liquidity Pool</a>〉（使用率 “measures the proportion of assets currently borrowed against the total supplied in the pool”；“Higher utilization rates lead to higher interest rates”）（皆 2026-12-11 開啟原文核對；僅作出處，不是推薦）。「系統留一成」是本教材的說法，文件只寫存款人分到的，是扣掉一部分之後的利息；70%、10%、一成都是示意規則，不是該文件的參數；以 Node.js 自行驗算。</p>
   </div>
 </section>
 

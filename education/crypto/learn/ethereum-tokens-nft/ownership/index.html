@@ -178,9 +178,17 @@ https://photo-club.example/12.json</p>
     <div class="ae-prose">
       <p>很多人以為放法三就是「永久保存」：照片存在那麼多台電腦上，換了幹部也不怕。先看它怎麼替照片取位址。</p>
       <p>先想一個生活裡的例子。告訴朋友「那本書在我家書櫃第三層」，說的是<b>放在哪</b>：書一搬走，這句話就不準了。改說「找封底條碼是這一串的那本書」，說的就是<b>哪一本</b>：不管它在哪家書店，條碼都一樣，拿起來一對就知道是不是。差別在於，書的條碼是另外印上去的；下面這種位址，是直接從檔案內容算出來的。</p>
-      <p>一般的網址說的是「放在哪台機器的哪個資料夾」，機器搬家，網址就可能失效。有一種叫 IPFS 的存放網路換了一個做法：用檔案的內容算出一串位址，叫 <b>CID</b>（本教材叫它<b>內容指紋位址</b>）。它的官方文件寫，這串位址是根據內容的密碼學雜湊算出來的，也就是{% include ai-learn/chref.html module=st2 slug="fingerprint" anchor="three-traits" label="第 2 站第一幕" %}講的數位指紋；內容有任何不同，算出來的位址就不同。</p>
+      <p>一般的網址說的是「放在哪台機器的哪個資料夾」，機器搬家，網址就可能失效。有一種存放檔案的網路換了一個做法：看檔案的內容，直接算出一串位址。下面兩張都叫「燈塔.jpg」，右邊只調亮了一點：</p>
+    </div>
+    <div class="ae-scrs ae-mt">
+      <figure class="ae-scr"><p class="ae-scr__t">燈塔.jpg・原檔</p><p class="eo-img"><img src="{{ '/assets/img/web3-learn/ethereum-tokens-nft/lighthouse.jpg' | relative_url }}" width="480" height="336" loading="lazy" decoding="async" alt="燈塔插畫：傍晚的海邊，懸崖上一座紅白相間的燈塔亮著燈"></p><dl><div class="is-key"><dt>算出來的位址</dt><dd class="eo-cid">bafkreicowhp55saxzlr6jujqbmtjw6mww34eu4zat7qpgki6lx45elr5ci</dd></div></dl></figure>
+      <figure class="ae-scr"><p class="ae-scr__t">燈塔.jpg・調亮一點</p><p class="eo-img"><img src="{{ '/assets/img/web3-learn/ethereum-tokens-nft/lighthouse-brighter.jpg' | relative_url }}" width="480" height="336" loading="lazy" decoding="async" alt="同一張燈塔插畫，整張調亮了一點"></p><dl><div class="is-key"><dt>算出來的位址</dt><dd class="eo-cid">bafkreicq5bbnu6g6bwmceot6wgum6idepsvtq2zmtsxzrimd2uyuake3r4</dd></div></dl></figure>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>兩串都是 2026-12-31 用這兩個檔案真的算出來的。開頭 bafkrei 一樣，是因為那幾個字說的是「用哪一種格式和算法」；後面就完全不同了。</p>
+      <p>三個名字分清楚：存放網路叫 <b>IPFS</b>；算出來的那一串叫 <b>CID</b>（本教材叫它<b>內容指紋位址</b>），要找照片，拿的就是它；算的方法，是{% include ai-learn/chref.html module=st2 slug="fingerprint" anchor="three-traits" label="第 2 站第一幕" %}講的數位指紋，官方文件叫密碼學雜湊。內容有任何不同，算出來的位址就不同。</p>
       <p>所以拿到一個檔案，照同樣的方法再算一次，就驗得出是不是原來那一份。可是文件也寫，這串位址<b>不說檔案放在哪</b>。就像書的條碼：拿到一本書，對條碼就知道是不是那一本；現在哪一家書店還有貨，條碼不會告訴你。</p>
-      <p>那怎麼找到照片？拿這一串去問存放網路：「誰有這一份？」有存的電腦回話，把檔案傳過來。收到的人照同樣的方法再算一次，和手上那串一樣，就知道是原檔。<b>沒有人回話，照片就出不來。</b></p>
+      <p>那怎麼找到照片？拿左邊那一串去問存放網路：「誰有這一份？」有存的電腦回話，把檔案傳過來。收到的人照同樣的方法再算一次，和手上那串一樣，就知道是原檔；有人拿調亮的那張來冒充，算出來就對不上。<b>沒有人回話，照片就出不來。</b></p>
     </div>
     <div class="ae-widget ae-widget--flat ae-mt">
       <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：社長追問了三題</div>
