@@ -1,6 +1,9 @@
 // These rules describe this simulated order only. Amounts use hundredths of a coin.
 export function tryCharge(allowed, purpose, spent) {
-  if (purpose !== 'lookup') return [spent, '用途不符。即使只付 0.01 枚，訂金也要另外取得同意。'];
+  if (purpose === 'disguised') return [spent, '已擋下。這筆寫著「查詢費」，收款人卻是工作室，不在准付的名單上。付款工具會核對錢要給誰、付多少。'];
+  if (purpose !== 'lookup') return [spent, allowed && spent < 2
+    ? '已擋下，用途不符。額度還有 ' + ((2 - spent) / 100).toFixed(2) + ' 枚，可是只准拿來查詢。訂金要另外取得同意。'
+    : '已擋下，用途不符。即使只付 0.01 枚，訂金也要另外取得同意。'];
   if (!allowed) return [spent, '已擋下。這次只准免費問，先請客人核准查詢費。'];
   if (spent >= 2) return [spent, '已擋下第三筆。單筆 0.01 枚雖然合格，累計會到 0.03 枚，超過 0.02 枚。'];
   return [spent + 1, spent ? '已付第二筆，額度用完了。試試再查一次。' : '已付第一筆，還能再查一次。'];
@@ -27,7 +30,7 @@ function setUpDemos(root) {
   let spent = 0;
   function charge(purpose) {
     const [next, message] = purpose === 'reset'
-      ? [0, enabled() ? '按「查一次」試三次。' : '目前只准免費問，付費請求會被擋下。']
+      ? [0, enabled() ? '先按一次「查一次」，再試著付訂金。' : '目前只准免費問，付費請求會被擋下。']
       : tryCharge(enabled(), purpose, spent);
     spent = next;
     limits.querySelector('[data-paid]').textContent = (spent / 100).toFixed(2);
@@ -42,6 +45,7 @@ function setUpDemos(root) {
     : '目前只准免費問，已停用付費查詢。先前已付的金額保留。');
   limits.querySelector('[data-ask]').onclick = () => charge('lookup');
   limits.querySelector('[data-deposit]').onclick = () => charge('deposit');
+  limits.querySelector('[data-fake]').onclick = () => charge('disguised');
   limits.querySelector('[data-again]').onclick = () => charge('reset');
 
   const pay = root.querySelector('[data-recipient]');

@@ -6,6 +6,7 @@ description: 買幣的地方和保管的地方不一樣。用白話講清楚私�
 keywords: 加密貨幣錢包 交易所 差別,冷錢包 熱錢包 差別,USDT ERC20 TRC20 差別,私鑰,助記詞,託管錢包,虛擬資產服務法,KYC,史旺基
 permalink: /education/crypto/learn/wallet-and-exchange/
 nav_active: education
+use_ai_learn: true
 crumb: "錢包和交易所差在哪？"
 faq:
   - q: 加密貨幣錢包和交易所差在哪？
@@ -19,12 +20,24 @@ faq:
   - q: 第一次轉幣要注意什麼？
     a: 先確認收款端支援的幣種與網路，複製地址後核對開頭與結尾幾碼，再用最小金額試轉一次，確認對方收到後才轉剩下的金額。只用輸得起的錢。
 ---
-<main id="main" class="education-page">
+<main id="main" class="education-page ae-page">
   <style>
     .wx-fig{margin:0 auto 1.5rem;max-width:476px;background:#fff;border:1px solid var(--edu-line);border-radius:14px;padding:1rem}
     .wx-fig img{display:block;width:100%;height:auto}
     .wx-fig figcaption{font-size:.9rem;color:var(--edu-muted);margin-top:.5rem}
     @media (max-width: 575px){.wx-fig{padding:.5rem}}
+    .ae-page :is(.edu-card,.edu-outcome,.edu-timeline__item) h3{font-family:var(--font-display,Georgia,serif)}
+    .wx-h{margin:2.1rem 0 .6rem;font:700 1.34rem/1.45 var(--font-display,Georgia,serif)!important;color:var(--edu-ink);text-wrap:balance}
+    .wx-p{max-width:46rem;margin:0 0 1rem;line-height:1.85;color:var(--c-body,#4a463f)}
+    .wx-scrs{max-width:58rem}.wx-one{max-width:36rem;margin:1.2rem 0 1.4rem}
+    .ae-scr .is-ok{margin:0 -1rem;padding-inline:1rem!important;background:#e7f5ee}.ae-scr .is-ok dd{font-weight:700;color:#1f6f49}
+    .wx-t{width:100%;max-width:40rem;margin:0 0 1.2rem;border-collapse:collapse;background:#fff;font-size:.98rem;line-height:1.6}
+    .wx-t :is(th,td){padding:.6rem .75rem;border-bottom:1px solid var(--edu-line);text-align:left;vertical-align:top}
+    .wx-t thead th{background:#2d2924;color:#fff;font-size:.9rem}.wx-t tbody th{font-weight:700;color:var(--edu-ink)}
+    .wx-t--3{max-width:58rem}.wx-t--3 th:first-child{width:24%}.wx-nb{white-space:nowrap}
+    .edu-container>:is(.ae-source,.ae-src){margin-bottom:1.4rem}
+    .edu-container>.ae-reveal{max-width:46rem;background:#fff;border:1px solid var(--edu-line)}
+    @media (max-width: 575px){.wx-t{font-size:.94rem}.wx-t :is(th,td){padding:.55rem .55rem}.wx-goals{gap:10px}.wx-goals .edu-outcome{display:grid;grid-template-columns:1.6rem minmax(0,1fr);column-gap:.6rem;padding:.9rem 1rem}.wx-goals .edu-outcome i{grid-row:1/3}.wx-goals .edu-outcome h3{margin:.1rem 0 .15rem}}
     .edu-hero{min-height:auto}
     .edu-hero__grid{grid-template-columns:minmax(0,1fr)}
     .wx-tl{margin:0 0 1.5rem;padding:1.1rem 1.2rem;background:#fff;border:1px solid var(--edu-line);border-radius:14px}
@@ -45,7 +58,7 @@ faq:
 
   <section class="edu-section edu-section--compact">
     <div class="edu-container">
-      <div class="edu-callout edu-callout--blue"><strong>這篇怎麼來的？</strong>改寫自我在東吳大學區塊鏈課程「錢包與交易所」那一堂的教材，只保留觀念與台灣情境。文中的法規與數字都標了查核日期（最後查核 2026-11-14）；查不到可靠來源的地方會寫「未驗證」。講者從事虛擬資產相關技術工作，本文不構成投資或開戶建議，也不推薦任何特定平台。</div>
+      <div class="edu-callout edu-callout--blue"><strong>這篇怎麼來的？</strong>改寫自我在東吳大學區塊鏈課程「錢包與交易所」那一堂的教材，只保留觀念與台灣情境。文中的法規與數字都標了查核日期（主要在 2026-11-14 查核，2026-12-31 補查的另外標明）；查不到可靠來源的地方會寫「未驗證」。講者從事虛擬資產相關技術工作，本文不構成投資或開戶建議，也不推薦任何特定平台。</div>
       <div class="edu-callout" style="margin-top:1rem"><strong>想先弄懂為什麼？</strong>帳本怎麼記、私鑰為什麼不能給人、交易所到底在做什麼，五幕教材<a href="{{ '/education/crypto/learn/money-wallet-exchange/' | relative_url }}">〈Web3 入門：錢、錢包、交易所〉</a>從頭講起；這一頁接著講實際操作前要注意的事。</div>
     </div>
   </section>
@@ -53,14 +66,21 @@ faq:
   <section id="map" class="edu-section">
     <div class="edu-container">
       <header class="edu-section-head"><span class="edu-eyebrow">The Map</span><h2>先看一張圖：帳本是同一本，差別在私鑰在誰手上</h2><p>不管放在交易所還是自己的錢包，幣都記在同一本區塊鏈帳本上。真正的差別只有一個：私鑰在誰手上，出事時誰扛。</p></header>
-      <figure class="wx-fig"><img src="{{ '/assets/img/diagrams/wallet-and-exchange/custody.svg' | relative_url }}" width="440" height="900" alt="託管與自己保管的對照：上方是託管，你沒有私鑰，私鑰由交易所管理、交易所的資料庫記你的餘額、由交易所簽名，交易所倒閉或被駭就失去資產；下方是自己保管，私鑰在你的錢包裡、你自己簽名，私鑰遺失就無法找回。中間是兩邊共用的同一本區塊鏈帳本。" decoding="async"><figcaption>自製示意圖，改繪自東吳大學區塊鏈課程教材。</figcaption></figure>
+      <figure class="wx-fig"><img src="{{ '/assets/img/diagrams/wallet-and-exchange/custody.svg' | relative_url }}" width="440" height="900" alt="託管與自己保管的對照：上方是託管，你沒有私鑰，私鑰由交易所管理、交易所的資料庫記你的餘額、由交易所簽名，交易所倒閉或被駭，資產可能拿不回來；下方是自己保管，私鑰在你的錢包裡、你自己簽名，私鑰和助記詞都丟了就找不回。中間是兩邊共用的同一本區塊鏈帳本。" decoding="async"><figcaption>自製示意圖，改繪自東吳大學區塊鏈課程教材。</figcaption></figure>
+      <h3 class="wx-h">{% include education/kt.html t="圖裡有兩個地方在記帳，｜各寫了什麼？" %}</h3>
+      <p class="wx-p">假設你和同學用同一家交易所，你有 3 枚，同學有 2 枚。有一天，你把那 3 枚提到自己的錢包（沒算手續費）：</p>
+      <div class="ae-scrs wx-scrs">
+        <figure class="ae-scr"><p class="ae-scr__t">提出來之前</p><dl><div><dt>交易所自己記</dt><dd>你 3 枚<br>同學 2 枚</dd></div><div class="is-key"><dt>公開帳本記</dt><dd>交易所的地址：5 枚</dd></div></dl><figcaption>公開帳本上沒有你和同學的名字，也看不出誰有幾枚。這件事只有交易所的資料庫知道。</figcaption></figure>
+        <figure class="ae-scr"><p class="ae-scr__t">提到自己的錢包以後</p><dl><div><dt>交易所自己記</dt><dd>你 0 枚<br>同學 2 枚</dd></div><div class="is-key"><dt>公開帳本記</dt><dd>交易所的地址：2 枚<br>你的地址：3 枚</dd></div></dl><figcaption>公開帳本多了你的地址這一行，管這一行的鑰匙在你手上。</figcaption></figure>
+      </div>
+      <p class="ae-source">數字是教材示意。有的平台會把客人的幣合在一起放，見美國證券交易委員會〈<a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/crypto-asset-custody-basics-retail-investors-investor-bulletin-0" target="_blank" rel="noopener">Crypto Asset Custody Basics for Retail Investors</a>〉（“some custodians also may commingle crypto assets, instead of holding them individually for customers”），2026-12-31 查閱。</p>
     </div>
   </section>
 
   <section id="goals" class="edu-section edu-section--tint">
     <div class="edu-container">
       <header class="edu-section-head"><span class="edu-eyebrow">Learning Goals</span><h2>讀完這篇，你能做到五件事</h2></header>
-      <div class="edu-outcome-grid">
+      <div class="edu-outcome-grid wx-goals">
         <article class="edu-outcome"><i class="bi bi-key" aria-hidden="true"></i><h3>分清楚託管和冷熱</h3><p>託管看私鑰在誰手上；冷熱看私鑰有沒有碰到網路。</p></article>
         <article class="edu-outcome"><i class="bi bi-shield-lock" aria-hidden="true"></i><h3>守住助記詞</h3><p>知道助記詞為什麼不能截圖、不能給任何人。</p></article>
         <article class="edu-outcome"><i class="bi bi-building" aria-hidden="true"></i><h3>判斷平台</h3><p>知道台灣的平台要查什麼、本地與境外平台差在哪。</p></article>
@@ -85,7 +105,21 @@ faq:
     <div class="edu-container">
       <header class="edu-section-head"><span class="edu-eyebrow">02</span><h2>私鑰與助記詞：一組單字管住整個錢包</h2><p>私鑰很長，很難抄。圖中的錢包照 BIP39 的規則，先把隨機產生的數字編成 12、15、18、21 或 24 個英文單字，這組單字叫助記詞。錢包再用助記詞算出一串數字，叫做「種子」。</p></header>
       <figure class="wx-fig"><img src="{{ '/assets/img/diagrams/wallet-and-exchange/mnemonic.svg' | relative_url }}" width="440" height="924" alt="助記詞的產生順序：電腦先產生亂數，亂數編成 12 到 24 個單字的助記詞，助記詞算出種子，種子推導出許多私鑰，每把私鑰再算出地址。從地址、私鑰算不回助記詞；備份助記詞就等於備份整個錢包，所以誰拿到助記詞，誰就能動用資產。" loading="lazy" decoding="async"><figcaption>自製示意圖，改繪自東吳大學區塊鏈課程教材。依據 <a href="https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki" target="_blank" rel="noopener">BIP39</a> 與 <a href="https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki" target="_blank" rel="noopener">BIP32</a> 規格簡化。</figcaption></figure>
-      <p><strong>為什麼只備份一次，就能找回許多收款地址？</strong>圖裡從一份種子算出多把私鑰的那一步，照的是 <a href="{{ '/education/crypto/bitcoin-atlas/' | relative_url }}#pieter-wuille">Pieter Wuille 提出的 BIP32</a>。有了這些私鑰，錢包就能算出對應的地址。</p>
+      <h3 class="wx-h" id="recompute">{% include education/kt.html t="兩支手機，同一組單字，｜算出一樣的地址" %}</h3>
+      <p class="wx-p">手機壞了，新的那一支從來沒見過你的帳戶，怎麼找得回來？它把你抄下來的單字，照同一套步驟再算一次。下面是真的算出來的結果：</p>
+      <div class="ae-scrs wx-scrs">
+        <figure class="ae-scr"><p class="ae-scr__t">舊手機・建立錢包</p><dl><div><dt>12 個單字</dt><dd>test test test test test test test test test test test junk</dd></div><div class="is-key"><dt>第 1 個地址</dt><dd>0xf39F…2266</dd></div><div class="is-key"><dt>第 2 個地址</dt><dd>0x7099…79C8</dd></div></dl></figure>
+        <figure class="ae-scr"><p class="ae-scr__t">新手機・還原錢包</p><dl><div><dt>輸入單字</dt><dd>test test test test test test test test test test test junk</dd></div><div class="is-key"><dt>第 1 個地址</dt><dd>0xf39F…2266</dd></div><div class="is-key"><dt>第 2 個地址</dt><dd>0x7099…79C8</dd></div></dl><figcaption>幣一直記在帳本的這些地址上。單字對，鑰匙就算得回來。抄錯一個字，錢包可能說不對，也可能打開另一個空的錢包，所以抄完要核對一次。</figcaption></figure>
+      </div>
+      <div class="edu-callout"><strong>這組單字千萬不能拿來用。</strong>它是寫程式的人測試用的，公開寫在文件上。官方文件提醒，很可能有程式一直盯著這些地址，有人把錢轉進去，就馬上領走。</div>
+      <details class="ae-reveal"><summary>換手機時，哪個畫面才可以輸入這組單字？</summary><div>只有你自己打開的那一個：剛裝好錢包 App，按了「匯入」或「還原」，它才會問。App 自己到官方商店找，別點別人傳來的連結。網站、表單、客服，或突然跳出來的視窗要你輸入，一律不填。硬體錢包就在那支裝置上輸入，廠商也提醒，別打進電腦或手機的任何畫面。</div></details>
+      <details class="ae-reveal"><summary>社團三個幹部共用一筆社費，可以把這組單字貼在幹部群組嗎？</summary><div>不行。貼上去，群組裡每個人都拿到一把總鑰匙：誰都能一個人把錢轉光，有人手機被盜也一樣，帳上還看不出是誰轉的。要幾個人一起管，有一種錢包可以設成「三個人裡要兩個人同意，才轉得出去」，英文叫 multi-signature，像社團戶頭要兩個人一起蓋章。</div></details>
+      <details class="ae-more"><summary>打開看：抄錯一個字，錢包擋不擋得住；這套算法叫什麼</summary>
+      <div class="wx-one"><figure class="ae-scr"><p class="ae-scr__t">新手機・最後一個字抄錯</p><dl><div><dt>輸入單字</dt><dd>test test test test test test test test test test test ball</dd></div><div class="is-bad"><dt>第 1 個地址</dt><dd>0xc6D5…74bf</dd></div></dl><figcaption>和上面同一組單字，只有最後一個 junk 抄成 ball。錢包照樣打開，裡面卻不是你的錢包。</figcaption></figure></div>
+      <p class="wx-p">多數時候擋得住。12 個單字裡藏了一小段檢查碼，最後一個字換成別的，單字表 2,048 個字裡只有 128 個過得了檢查，換成別的字，錢包會直接說不對。ball 剛好過得了。</p>
+      <p class="wx-p">單字怎麼編，照的是 BIP39；圖裡從一份種子算出多把私鑰的那一步，照的是 <a href="{{ '/education/crypto/bitcoin-atlas/' | relative_url }}#pieter-wuille">Pieter Wuille 提出的 BIP32</a>。有了這些私鑰，錢包就能算出對應的地址。規格是公開的，所以換一家照同一套規格的錢包，也算得回來。</p>
+      </details>
+      <p class="ae-source">三組地址照 BIP39、BIP32 的步驟自己算出來，2026-12-31 跑過（Node.js 24.18）。第一組是測試工具公開的預設單字，見 <a href="https://getfoundry.sh/anvil/overview" target="_blank" rel="noopener">Foundry〈Anvil〉</a>（“The default mnemonic is: test test test test test test test test test test test junk”；“Default Anvil accounts are publicly known.”）；算出來的頭兩個地址和 <a href="https://hardhat.org/hardhat-network/docs/overview" target="_blank" rel="noopener">Hardhat 文件</a>印的 Account #0、#1 一字不差，同一頁警告 “there are probably bots monitoring these addresses on mainnet, waiting to withdraw any funds sent to them”。輸入的畫面，見 <a href="https://support.metamask.com/start/use-an-existing-wallet/" target="_blank" rel="noopener">MetaMask 說明</a>（剛裝好選 “I have an existing wallet”，或 “Import a wallet”）、<a href="https://support.ledger.com/article/360005514233-zd" target="_blank" rel="noopener">Ledger 說明</a>（“Never enter your Secret Recovery Phrase into Ledger Wallet, any software application, website, or computer.”）；幾個人一起管，見 <a href="https://bitcoin.org/en/secure-your-wallet" target="_blank" rel="noopener">Bitcoin.org〈Securing your wallet〉</a>（“an organization can give its members access to its treasury while only allowing a withdrawal if 3 of 5 members sign the transaction”）。皆 2026-12-31 查閱，僅作出處，不是推薦。</p>
       <div class="edu-card-grid edu-card-grid--two">
         <article class="edu-card"><h3>正確做法</h3><p>用紙筆抄下助記詞，核對一次，放在只有你知道、不怕潮濕的地方。重要資產可以抄兩份，分開放。</p></article>
         <article class="edu-card"><h3>常見錯誤</h3><p>截圖、存在雲端相簿、傳 LINE 給自己、存在記事本 App。這些地方只要被駭或被別人看到，整個錢包就跟著不見。</p></article>
@@ -96,19 +130,16 @@ faq:
 
   <section id="custody" class="edu-section">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">03</span><h2>託管與自己保管：你手上到底是什麼？</h2><p>把幣放在交易所，你看到的餘額，其實是平台欠你的一筆帳：你有權要求平台把幣還給你，但鑰匙在平台手上。自己保管則相反：沒有人能擋你，也沒有人能幫你。</p></header>
-      <p class="edu-table-hint">手機可左右滑動查看完整表格。</p>
-      <div class="edu-table-wrap"><table class="edu-table fz-stack">
-        <thead><tr><th>面向</th><th>託管（放在平台）</th><th>自己保管（自己握私鑰）</th></tr></thead>
-        <tbody>
-          <tr><td data-th="面向"><strong>私鑰在誰手上</strong></td><td data-th="託管（放在平台）">平台</td><td data-th="自己保管（自己握私鑰）">你自己</td></tr>
-          <tr><td data-th="面向"><strong>你手上有什麼</strong></td><td data-th="託管（放在平台）">帳號＋向平台提領的權利</td><td data-th="自己保管（自己握私鑰）">直接動用鏈上資產的能力</td></tr>
-          <tr><td data-th="面向"><strong>忘記密碼</strong></td><td data-th="託管（放在平台）">可以走客服流程重設</td><td data-th="自己保管（自己握私鑰）">沒有客服；只能靠助記詞</td></tr>
-          <tr><td data-th="面向"><strong>主要風險</strong></td><td data-th="託管（放在平台）">平台倒閉、被駭、被凍結、限制提領</td><td data-th="自己保管（自己握私鑰）">助記詞弄丟或外流、自己操作出錯</td></tr>
-          <tr><td data-th="面向"><strong>適合</strong></td><td data-th="託管（放在平台）">常買賣、金額小、還不熟操作</td><td data-th="自己保管（自己握私鑰）">長期持有、願意自己負責備份</td></tr>
-        </tbody>
-      </table></div>
+      <header class="edu-section-head"><span class="edu-eyebrow">03</span><h2>託管與自己保管：你手上到底是什麼？</h2><p>把幣放在交易所，你看到的餘額，其實是平台欠你的一筆帳：你有權要求平台把幣還給你，但鑰匙在平台手上。自己保管則相反：平台擋不了你，也沒有人能幫你找回弄丟的鑰匙。</p></header>
+      <table class="wx-t wx-t--3"><thead><tr><th scope="col">面向</th><th scope="col">託管（放在平台）</th><th scope="col">自己保管（自己握私鑰）</th></tr></thead><tbody>
+        <tr><th scope="row">私鑰在誰手上</th><td>平台</td><td>你自己</td></tr>
+        <tr><th scope="row">你手上有什麼</th><td>帳號＋向平台提領的權利</td><td>直接動用鏈上資產的能力</td></tr>
+        <tr><th scope="row">忘記密碼</th><td>可以走客服流程重設</td><td>沒有客服；只能靠助記詞</td></tr>
+        <tr><th scope="row">主要風險</th><td>平台倒閉、被駭、停用你的帳號、限制提領</td><td>助記詞弄丟或外流、自己操作出錯</td></tr>
+        <tr><th scope="row">適合</th><td>常買賣、金額小、還不熟操作</td><td>長期持有、願意自己負責備份</td></tr>
+      </tbody></table>
       <p style="margin-top:1.25rem">沒有哪一種絕對安全，只是把風險放在不同地方：託管是把風險交給平台的經營與內控，自己保管是把風險留在自己的備份紀律上。</p>
+      <p><strong>有一個例外。</strong>USDT 這類由公司發行的幣，就算鑰匙在你手上，發行的公司還是可以凍結你的地址。同一個錢包被凍結以後，哪些事做得到、哪一步會失敗，<a href="#frozen">第 7 段走一次</a>。</p>
     </div>
   </section>
 
@@ -116,39 +147,73 @@ faq:
     <div class="edu-container">
       <header class="edu-section-head"><span class="edu-eyebrow">04</span><h2>冷錢包與熱錢包：私鑰有沒有碰到網路</h2><p>冷熱和託管是兩個不同的問題，所以會組合出四種情況。交易所帳戶是「託管＋熱」；裝在手機上的錢包是「自己保管＋熱」；不連網的硬體錢包是「自己保管＋冷」。</p></header>
       <figure class="wx-fig"><img src="{{ '/assets/img/diagrams/wallet-and-exchange/hot-cold-custody.svg' | relative_url }}" width="440" height="896" alt="錢包四格：先依私鑰有沒有連網分成熱錢包與冷錢包兩組，每組再分託管與非託管。交易所帳戶是熱加託管，手機錢包是熱加非託管，平台離線金庫是冷加託管，硬體錢包是冷加非託管。" loading="lazy" decoding="async"><figcaption>自製示意圖，改繪自東吳大學區塊鏈課程教材。「平台離線金庫」是平台內部的保管方式，比例與做法依各平台揭露為準，使用者無法自行驗證。</figcaption></figure>
-      <div class="edu-card-grid edu-card-grid--two" style="margin-top:1.5rem">
-        <article class="edu-card"><h3>例子：零用錢包和保險箱</h3><p>熱錢包像隨身零用錢包：拿得快，也比較容易被偷。冷錢包像保險箱：安全，但每次開都麻煩。常見做法是日常小額放熱錢包，長期大額放冷錢包。</p></article>
-        <article class="edu-card"><h3>反例：用了硬體錢包就萬無一失？</h3><p>不是。私鑰放在硬體裡，遠端很難偷走；但如果你在假網站上按下「確認授權」，硬體錢包也會照你的指示簽名。冷錢包擋的是偷鑰匙，擋不住你自己被騙著簽字。</p></article>
+      <div class="edu-callout"><strong>例子：零用錢包和保險箱。</strong>熱錢包像隨身零用錢包：拿得快，也比較容易被偷。冷錢包像保險箱：安全，但每次開都麻煩。常見做法是日常小額放熱錢包，長期大額放冷錢包。</div>
+      <h3 class="wx-h" id="broken">摔壞了，救不救得回來？</h3>
+      <p class="wx-p">看抄助記詞的那張紙還在不在。手機和硬體錢包壞了，都可以換一支：</p>
+      <table class="wx-t"><thead><tr><th scope="col">摔壞的是</th><th scope="col">紙還在</th><th scope="col">紙也不見了</th></tr></thead><tbody>
+        <tr><th scope="row">手機</th><td>換一支手機，輸入單字，回得來</td><td>沒有別的備份，就回不來</td></tr>
+        <tr><th scope="row">硬體錢包</th><td>換一支新的，在它上面輸入單字，回得來</td><td>沒有別的備份，就回不來</td></tr>
+      </tbody></table>
+      <h3 class="wx-h">{% include education/kt.html t="反例：用了硬體錢包｜就萬無一失？" %}</h3>
+      <p class="wx-p">硬體錢包多半像一支隨身碟，有自己的小螢幕，用按鈕或觸控確認。它自己不上網，要接上電腦或手機才能用。假設你在一個假網站上按了「領取」：</p>
+      <div class="ae-scrs wx-scrs">
+        <figure class="ae-scr"><p class="ae-scr__t">電腦・假網站</p><dl><div><dt>網站寫的</dt><dd>免費領貼紙</dd></div><div><dt>你按了</dt><dd>領取</dd></div><div><dt>電腦做的</dt><dd>把要你簽的內容傳給硬體錢包</dd></div></dl></figure>
+        <figure class="ae-scr"><p class="ae-scr__t">硬體錢包・自己的小螢幕</p><dl><div class="is-bad"><dt>要你簽的</dt><dd>讓對方動用你的 USDT，數量不限</dd></div><div><dt>等你按</dt><dd>拒絕　／　同意</dd></div></dl><figcaption>按了同意，它才在裡面用鑰匙簽名，把簽好的結果傳回電腦。鑰匙一直沒有離開它。</figcaption></figure>
       </div>
+      <p class="wx-p">遠端很難偷走它裡面的鑰匙，可是你自己按了同意，它就照簽。按之前，看小螢幕上寫什麼，別照網站說的猜；只看到一串看不懂的代碼，就按拒絕。「讓對方動用」同意的是什麼，見第 3 站〈<a href="{{ '/education/crypto/learn/ethereum-tokens-nft/approvals/' | relative_url }}#not-one-transfer">授權</a>〉。</p>
+      <p class="ae-source">硬體壞了用助記詞還原，見美國證券交易委員會〈<a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/crypto-asset-custody-basics-retail-investors-investor-bulletin-0" target="_blank" rel="noopener">Crypto Asset Custody Basics for Retail Investors</a>〉（“allows you to restore your crypto wallet if you lose it or your private key, or its hardware or software is damaged or corrupted”）、<a href="https://support.ledger.com/article/14376101639197-zd" target="_blank" rel="noopener">Ledger〈How do I manage my assets if my device fails?〉</a>（“your assets are secure as long as you have your SRP”）；有些廠商另外賣備份服務，要事先設定。在裝置裡簽名，見 <a href="https://trezor.io/learn/basics/what-is-a-hardware-wallet" target="_blank" rel="noopener">Trezor〈What is a hardware wallet〉</a>（“the transaction details are sent to your hardware wallet, which then securely signs the transaction inside the device”；“Once the transaction is signed, it’s sent back to your connected device”）；看不懂的代碼，見 <a href="https://www.ledger.com/academy/topics/ledgersolutions/what-is-clear-signing" target="_blank" rel="noopener">Ledger〈What Is Clear Signing?〉</a>。皆 2026-12-31 查閱，僅作出處，不是推薦。兩張畫面為教材示意。</p>
     </div>
   </section>
 
   <section id="counterparty" class="edu-section">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">05</span><h2>交易所的對手方風險：平台出事時，你排在哪裡？</h2><p>放在交易所的幣，平台不一定一比一放著。平台如果挪用客戶資產、被駭或經營失敗，你的提領請求就可能拿不回來，或要等很久的清算程序。</p></header>
-      <div class="edu-callout edu-callout--rail"><strong>真實案例：FTX（2022 年）</strong>這家當時規模很大的國際交易所，在 2022-11-08（美國時間）停止處理國際站的提款，2022-11-11 在美國申請破產；後續調查指出客戶存款被轉到關係企業使用。來源：<a href="https://www.theblock.co/news/markets/2022-11-08-ftx-appears-to-have-stopped-processing-withdrawals-on-chain-data-show-184176" target="_blank" rel="noopener">The Block 2022-11-08</a>、<a href="https://news.bloombergtax.com/bankruptcy-law/ftx-commences-chapter-11-bankruptcy" target="_blank" rel="noopener">Bloomberg Tax 2022-11-11</a>（2026-11-14 查）。</div>
-      <figure class="wx-tl" data-dg style="margin-top:1.5rem">
-        <figcaption>FTX（2022 年）：從停止提款到申請破產</figcaption>
+      <header class="edu-section-head"><span class="edu-eyebrow">05</span><h2>交易所的對手方風險：平台出事時，你排在哪裡？</h2><p>你把幣交給平台、得靠它還你，它就是你的「對手方」。放在交易所的幣，平台不一定一比一放著。平台如果挪用客戶資產、被駭或經營失敗，你的提領請求就可能拿不回來，或要等很久的清算程序。</p></header>
+      <figure class="wx-tl" data-dg>
+        <figcaption>真實案例 FTX（2022 年），當時規模很大的國際交易所：從停止提款到申請破產</figcaption>
         <ol>
           <li>{% include education/wx-scene.html n="closed" %}<b>2022-11-08（美國時間）</b><strong>停止處理國際站的提款</strong></li>
           <li>{% include education/wx-scene.html n="court" %}<b>2022-11-11</b><strong>在美國申請破產</strong></li>
           <li class="is-why">{% include education/wx-scene.html n="moved" %}<b>後續調查指出</b><strong>客戶存款被轉到關係企業使用</strong></li>
         </ol>
-        <p class="wx-tl__note">第三格是事後查出來的原因，不是當天發生的事。來源見上方說明。</p>
+        <p class="wx-tl__note">第三格是事後查出來的原因，不是當天發生的事。來源：<a href="https://www.theblock.co/news/markets/2022-11-08-ftx-appears-to-have-stopped-processing-withdrawals-on-chain-data-show-184176" target="_blank" rel="noopener">The Block 2022-11-08</a>、<a href="https://news.bloombergtax.com/bankruptcy-law/ftx-commences-chapter-11-bankruptcy" target="_blank" rel="noopener">Bloomberg Tax 2022-11-11</a>（2026-11-14 查）。</p>
       </figure>
-      <div class="edu-card-grid" style="margin-top:1.5rem">
-        <article class="edu-card"><h3>平台倒閉</h3><p>你的餘額變成一筆債權，要排隊等清算，拿回多少、多久拿回都不確定。</p></article>
-        <article class="edu-card"><h3>被駭或凍結</h3><p>平台被駭、被主管機關限制，或因為法遵理由暫停提領，你只能等。</p></article>
+      <h3 class="wx-h" id="share-out">{% include education/kt.html t="平台倒了，｜先排隊的人先拿嗎？" %}</h3>
+      <p class="wx-p">一般客人之間沒有先後，照比例分。假設平台只剩 100 元，一共欠三個客人 200 元：</p>
+      <table class="wx-t"><thead><tr><th scope="col">客人</th><th scope="col">平台欠</th><th scope="col">分到</th></tr></thead><tbody>
+        <tr><th scope="row">你</th><td>100 元</td><td>50 元</td></tr>
+        <tr><th scope="row">同學</th><td>60 元</td><td>30 元</td></tr>
+        <tr><th scope="row">另一個人</th><td>40 元</td><td>20 元</td></tr>
+      </tbody></table>
+      <p class="wx-p">每個人拿回一半。分錢之前，要等法院選出來的管理人把公司剩下的東西找齊、換成錢。你要做的，是在期限內向管理人報上「平台欠我多少」，沒報就分不到。新聞裡的「債權」是公司欠你的那筆錢，「清算」是這一整套程序。拿回多少、多久拿回，都不確定；FTX 的客人等了兩年多，才<a href="{{ '/education/crypto/learn/money-wallet-exchange/exchange/' | relative_url }}#on-platform">第一次拿到錢</a>。</p>
+      <p class="ae-source">照台灣的<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0010006" target="_blank" rel="noopener">破產法</a>第 65 條（沒有在期限內申報，就分不到）、第 83 條（管理人）、第 139 條（照比例分配）整理；有抵押或依法優先的債主排在前面（第 108、112 條）。國外的公司照當地的法律。<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400163" target="_blank" rel="noopener">虛擬資產服務法</a>第 18 條寫，平台破產時，替客人保管的資產不算它的財產，不過這部法還沒施行。皆 2026-12-31 查閱。數字為教材示意。</p>
+      <div class="edu-card-grid edu-card-grid--two" style="margin-top:1.5rem">
+        <article class="edu-card"><h3>被駭或暫停提領</h3><p>平台被駭、被主管機關限制，或因為法規要求暫停提領，你只能等。</p></article>
         <article class="edu-card"><h3>規則改變</h3><p>平台可以下架幣種、調整提領網路或費用。長期不碰的資產，最好不要一直放在平台上。</p></article>
       </div>
     </div>
   </section>
 
-  {% include education/team-band.html %}
+  {% include education/team-band.html next="同學傳來一個交易所的名字，要去哪裡查它？" to="taiwan" %}
 
   <section id="taiwan" class="edu-section edu-section--tint">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">06</span><h2>{% include education/kt.html t="台灣情境：｜本地與境外平台｜怎麼判斷、｜KYC 與出入金" %}</h2><p>台灣的規範正在從「洗錢防制登記」走向「專法許可」。下面是 2026-11-14 查核時的狀態。</p></header>
+      <header class="edu-section-head"><span class="edu-eyebrow">06</span><h2>{% include education/kt.html t="台灣情境：｜同學傳來一個平台，｜去哪裡查它？" %}</h2><p>同學說：「這個 App 叫綠繡眼，有中文版，要不要一起用？」名字是教材編的，查的方法是真的。三件事，用手機查得完，不用註冊。</p></header>
+      <h3 class="wx-h">一、找公司全名，和它在哪一國</h3>
+      <p class="wx-p">有中文版，看不出它是哪一國的公司。打開網站最下面的「服務條款」，找這幾行。同樣叫綠繡眼，條款可能是下面任何一種：</p>
+      <div class="ae-scrs wx-scrs">
+        <figure class="ae-scr"><p class="ae-scr__t">服務條款・台灣的公司</p><dl><div class="is-key"><dt>公司全名</dt><dd>綠繡眼數位股份有限公司</dd></div><div><dt>統一編號</dt><dd>12345678</dd></div><div><dt>用哪國法律</dt><dd>中華民國法律</dd></div><div><dt>有爭議時</dt><dd>臺灣臺北地方法院</dd></div></dl><figcaption>出了事，在台灣談，照台灣的法律。</figcaption></figure>
+        <figure class="ae-scr"><p class="ae-scr__t">服務條款・國外的公司</p><dl><div class="is-key"><dt>公司全名</dt><dd>White-eye Global Ltd.</dd></div><div><dt>統一編號</dt><dd>沒有寫</dd></div><div class="is-bad"><dt>用哪國法律</dt><dd>某個海外島國的法律</dd></div><div class="is-bad"><dt>有爭議時</dt><dd>到當地仲裁，用英文進行</dd></div></dl><figcaption>想討回錢的時候，會用到最後兩行：你得照那一國的法律，去那裡談。仲裁是雙方約好，找第三人來裁決。</figcaption></figure>
+      </div>
+      <h3 class="wx-h">{% include education/kt.html t="二、拿公司全名，｜對金管會的名單" %}</h3>
+      <p class="wx-p">打開金管會證期局的<a href="https://www.sfb.gov.tw/ch/home.jsp?id=1053&amp;parentpath=0,8" target="_blank" rel="noopener">虛擬資產業者頁</a>，往下滑到「相關業者名單」。每一行是公司全名加統一編號，所以拿 App 的名字多半找不到。名單分三段：</p>
+      <figure class="ae-scr wx-one"><p class="ae-scr__t">證期局・相關業者名單（照官網的分法，示意）</p><dl><div class="is-key"><dt>第 1 段</dt><dd>已完成洗錢防制登記<br>綠繡眼數位股份有限公司（統一編號：12345678）</dd></div><div><dt>第 2 段</dt><dd>廢止登記：以前登記過，現在沒有了</dd></div><div><dt>第 3 段</dt><dd>沒完成登記，已經不能再提供服務</dd></div><div class="is-bad"><dt>三段都沒有</dt><dd>查不到登記。White-eye Global Ltd. 就是這一種</dd></div></dl></figure>
+      <p class="wx-p">沒有登記，照洗錢防制法就不能在台灣提供服務；國外的公司，要先在台灣設公司或分公司，再完成登記。登記過的，名單也不保證它不會倒。</p>
+      <h3 class="wx-h">三、找一句「客人的幣怎麼放」</h3>
+      <p class="wx-p">到條款或公告裡，找它怎麼保管客戶資產、有沒有和公司自己的錢分開。找不到，就當作它沒有說。</p>
+      <p class="ae-source"><a href="https://www.sfb.gov.tw/ch/home.jsp?id=1053&amp;parentpath=0,8" target="_blank" rel="noopener">金管會證期局〈提供虛擬資產服務之事業或人員〉</a>（名單 2026-12-28 更新，用手機打開看過）、<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0380131" target="_blank" rel="noopener">洗錢防制法</a>第 6 條（沒完成登記不得提供服務；境外的業者要先辦理公司或分公司設立登記，並完成洗錢防制登記），皆 2026-12-31 查閱。綠繡眼、兩份條款和統一編號都是教材編的。</p>
+      <h3 class="wx-h">{% include education/kt.html t="名單寫「登記」，｜新聞說的「許可」呢？" %}</h3>
+      <p class="wx-p">現在看登記。台灣的規範正在從「洗錢防制登記」走向「專法許可」：《虛擬資產服務法》在 <span class="wx-nb">2026-06-30</span> 三讀通過，施行以後才改看許可，施行日還沒有定（<span class="wx-nb">2026-11-14</span> 查核，<span class="wx-nb">2026-12-31</span> 又看過一次）。</p>
+      <details class="ae-more"><summary>打開看：三個日期畫成一張圖，加上條文內容和出處</summary>
       <figure class="wx-tl" data-dg>
         <figcaption>判斷平台要查什麼：現在看「登記」，專法施行後改看「許可」</figcaption>
         <ol>
@@ -156,9 +221,8 @@ faq:
           <li>{% include education/wx-scene.html n="law" %}<b>2026-06-30</b><strong>《虛擬資產服務法》三讀通過</strong><small>施行前，判斷依據仍是洗錢防制登記</small></li>
           <li class="is-open">{% include education/wx-scene.html n="permit" %}<b>施行日未定（由行政院另定）</b><strong>改看許可</strong><small>金管會預估最快 2027 年第一季上路；既有業者在施行後 12 個月內申請許可、21 個月內取得證照</small></li>
         </ol>
-        <p class="wx-tl__note">虛線框代表日期還沒確定。每一項的內容與來源見下表（2026-11-14 查）。</p>
+        <p class="wx-tl__note">虛線框代表日期還沒確定。每一項的條文內容和出處見下表（2026-11-14 查）。</p>
       </figure>
-      <p class="edu-table-hint">手機可左右滑動查看完整表格。</p>
       <div class="edu-table-wrap"><table class="edu-table fz-stack">
         <thead><tr><th>時間</th><th>發生什麼事</th><th>對你的意義</th><th>來源（查核日）</th></tr></thead>
         <tbody>
@@ -167,33 +231,40 @@ faq:
           <tr><td data-th="時間">施行日未定</td><td data-th="發生什麼事">施行日由行政院另定；金管會預估專法與子法最快 2027 年第一季同步上路。既有業者在施行後 12 個月內申請許可、21 個月內取得證照</td><td data-th="對你的意義">在那之前，判斷依據仍是洗錢防制登記</td><td data-th="來源（查核日）"><a href="https://www.cna.com.tw/news/afe/202606300370.aspx" target="_blank" rel="noopener">中央社 2026-06-30</a>、<a href="https://n.yam.com/Article/20261111523655" target="_blank" rel="noopener">蕃新聞 2026-11-11</a>（2026-11-14 查）</td></tr>
         </tbody>
       </table></div>
-
-      <div class="edu-card-grid" style="margin-top:1.5rem">
-        <article class="edu-card"><h3>判斷平台：先查三件事</h3><ul><li>能不能在金管會的資料裡查到它已完成登記（專法施行後改看許可）。</li><li>公司在哪個國家，出事時適用哪裡的法律、你要去哪裡求償。</li><li>有沒有公開說明客戶資產怎麼保管、是否和公司資產分開。</li></ul></article>
-        <article class="edu-card"><h3>本地平台和境外平台</h3><p>本地平台通常能直接綁定本人台灣銀行帳戶，用台幣買賣，受台灣規範管轄。境外平台幣種和商品通常較多，但若沒有在台灣完成登記，出事時台灣法規能幫你的有限。本頁不推薦任何特定平台，請自己比較。</p></article>
-        <article class="edu-card"><h3>KYC 實名驗證</h3><p>KYC 是平台確認「帳戶背後真的是你本人」，用來防止洗錢與冒名開戶。常見要準備身分證件、自拍核對、綁定本人銀行帳戶，審核可能要幾個工作天。各平台規定不同（未驗證：以各平台當下公告為準）。通過 KYC 是平台檢查你，不代表平台本身安全。</p></article>
-      </div>
+      </details>
+      <p class="wx-p" style="margin-top:1.5rem"><strong>本地平台和境外平台：</strong>本地平台通常能直接綁定本人台灣銀行帳戶，用台幣買賣，受台灣規範管轄。境外平台幣種和商品通常較多，但若沒有在台灣完成登記，出事時台灣法規能幫你的有限。本頁不推薦任何特定平台，請自己比較。</p>
+      <details class="ae-more"><summary>打開看：KYC 實名驗證要準備什麼，通過了代表什麼</summary>
+      <p class="wx-p">KYC 是平台確認「帳戶背後真的是你本人」，用來防止洗錢與冒名開戶。常見要準備身分證件、自拍核對、綁定本人銀行帳戶，審核可能要幾個工作天。各平台規定不同（未驗證：以各平台當下公告為準）。通過 KYC 是平台檢查你，不代表平台本身安全。法規怎麼寫、未滿十八歲過不過得了，見第 1 站〈<a href="{{ '/education/crypto/learn/money-wallet-exchange/exchange/' | relative_url }}#kyc">KYC：平台確認你是本人</a>〉。</p>
+      </details>
       <div class="edu-callout" style="margin-top:1.25rem"><strong>出入金要注意：</strong>台幣進出盡量走平台綁定的本人銀行帳戶。跟陌生人直接買賣（使用者之間交易）時，如果對方付款的錢來自詐騙，你的帳戶可能被銀行列為警示帳戶；只跟有交易紀錄的對象交易，金額不要大。</div>
     </div>
   </section>
 
   <section id="usdt-network" class="edu-section">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">07</span><h2>同一個 USDT，不同網路：選錯的後果</h2><p>USDT 是價格設計成貼近美元的穩定幣，常被拿來轉帳和計價。同一種 USDT 可以走在不同的區塊鏈上，就像同一筆錢可以走不同銀行的匯款系統。發送端和收款端，一定要選同一個網路，而且要以收款方儲值頁明確寫的網路名稱為準。</p></header>
-      <figure class="wx-fig"><img src="{{ '/assets/img/diagrams/wallet-and-exchange/usdt-network.svg' | relative_url }}" width="440" height="820" alt="USDT 選網路：同一個 USDT 可以走以太坊的 ERC20 或 Tron 鏈的 TRC20。0x 開頭的地址許多鏈共用，不能只看地址開頭判斷網路。收款方儲值頁寫 TRC20 時，發送端也選 TRC20 才會到帳；選成 ERC20，可能送不出去，或卡住、遺失。一律以收款方儲值頁寫的網路為準。" loading="lazy" decoding="async"><figcaption>自製示意圖，改繪自東吳大學區塊鏈課程教材。選錯網路時，可能根本送不出去，也可能卡住或遺失；能不能找回，要看收款平台願不願意、能不能協助處理。</figcaption></figure>
-      <p class="edu-table-hint">手機可左右滑動查看完整表格。</p>
-      <div class="edu-table-wrap"><table class="edu-table">
-        <thead><tr><th>網路選項</th><th>走哪條鏈</th><th>地址長相</th><th>手續費與到帳時間</th></tr></thead>
-        <tbody>
-          <tr><td><strong>ERC20</strong></td><td>以太坊</td><td>0x 開頭（BNB Chain、Polygon、Arbitrum 等鏈也都是 0x）</td><td rowspan="2">依平台轉出頁當下顯示為準；不同平台、不同時段差很多，本頁不列數字</td></tr>
-          <tr><td><strong>TRC20</strong></td><td>Tron 鏈（波場）</td><td>T 開頭</td></tr>
-        </tbody>
-      </table></div>
-      <div class="edu-card-grid" style="margin-top:1.5rem">
-        <article class="edu-card"><h3>地址開頭不能判斷網路</h3><p>以太坊、BNB Chain、Polygon、Arbitrum 等鏈的地址都是 0x 開頭，看前綴最多只能知道「是不是這一類鏈」。同樣是 0x 地址，也可能屬於不同的鏈；選錯一樣可能卡住或遺失。所以一律照收款方儲值頁寫的網路名稱選。</p></article>
-        <article class="edu-card"><h3>網路會變</h3><p>發行方會調整支援的鏈。Tether 2025-08-29 公告：USDT 在 Omni、Bitcoin Cash SLP、Kusama、EOS、Algorand 五條舊鏈上不再直接發行與贖回（原訂 2025-09-01 停止贖回並凍結，後改為不凍結、仍可在錢包間轉移）（<a href="https://tether.io/news/tether-provides-update-on-transition-plan-for-legacy-blockchains/" target="_blank" rel="noopener">Tether 官方公告</a>，2026-11-14 查）。每次轉帳都以兩端平台當下支援的網路為準。</p></article>
-        <article class="edu-card"><h3>USDT 可以被發行方凍結</h3><p>USDT 由公司發行，發行方可以凍結特定地址上的 USDT。例如 2026-01-11 曾在 Tron 鏈上凍結 5 個地址、合計超過 1.8 億美元的 USDT（<a href="https://www.theblock.co/post/385051/tether-freezes-182-million-usdt" target="_blank" rel="noopener">The Block 2026-01-12</a>，2026-11-14 查）。這代表「鏈上」不等於「沒有人能管」。</p></article>
+      <header class="edu-section-head"><span class="edu-eyebrow">07</span><h2>同一個 USDT，不同網路：選錯的後果</h2><p>USDT 是價格設計成貼近美元的穩定幣，常被拿來轉帳和計價。同一種 USDT 可以走在不同的區塊鏈上，就像同一筆錢可以走不同銀行的匯款系統。先看收款的人寫哪一個網路，你再選：</p></header>
+      <div class="ae-scrs wx-scrs">
+        <figure class="ae-scr"><p class="ae-scr__t">收款頁寫 TRC20</p><dl><div class="is-ok"><dt>你選 TRC20</dt><dd>到帳</dd></div><div class="is-bad"><dt>你選 ERC20</dt><dd>送不出去，或卡住、遺失</dd></div></dl></figure>
+        <figure class="ae-scr"><p class="ae-scr__t">收款頁寫 ERC20</p><dl><div class="is-bad"><dt>你選 TRC20</dt><dd>送不出去，或卡住、遺失</dd></div><div class="is-ok"><dt>你選 ERC20</dt><dd>到帳</dd></div></dl></figure>
       </div>
+      <p class="wx-p">兩個選項都能用，兩邊選得不一樣才會出事。發送端和收款端一定要選同一個網路，以收款方儲值頁明確寫的網路名稱為準。</p>
+      <details class="ae-more"><summary>打開看：收款的人寫 TRC20 時，整條路畫成一張圖</summary>
+      <figure class="wx-fig"><img src="{{ '/assets/img/diagrams/wallet-and-exchange/usdt-network.svg' | relative_url }}" width="440" height="820" alt="USDT 選網路：同一個 USDT 可以走以太坊的 ERC20 或 Tron 鏈的 TRC20。0x 開頭的地址許多鏈共用，不能只看地址開頭判斷網路。收款方儲值頁寫 TRC20 時，發送端也選 TRC20 才會到帳；選成 ERC20，可能送不出去，或卡住、遺失。一律以收款方儲值頁寫的網路為準。" loading="lazy" decoding="async"><figcaption>自製示意圖，改繪自東吳大學區塊鏈課程教材。選錯網路時，可能根本送不出去，也可能卡住或遺失；能不能找回，要看收款平台願不願意、能不能協助處理。</figcaption></figure>
+      </details>
+      <h3 class="wx-h">{% include education/kt.html t="只看地址，｜猜得出是哪個網路嗎？" %}</h3>
+      <table class="wx-t"><thead><tr><th scope="col">網路選項</th><th scope="col">走哪條鏈</th><th scope="col">地址長相</th></tr></thead><tbody>
+        <tr><th scope="row">ERC20</th><td>以太坊</td><td>0x 開頭（BNB Chain、Polygon、Arbitrum 等鏈也都是 0x）</td></tr>
+        <tr><th scope="row">TRC20</th><td>Tron 鏈（波場）</td><td>T 開頭</td></tr>
+      </tbody></table>
+      <p class="wx-p">猜不準。0x 開頭，最多只能知道「是不是這一類鏈」；同樣是 0x 地址，也可能屬於不同的鏈，選錯一樣可能卡住或遺失。所以一律照收款方儲值頁寫的網路名稱選。手續費與到帳時間，依平台轉出頁當下顯示為準；不同平台、不同時段差很多，本頁不列數字。</p>
+      <details class="ae-more"><summary>打開看：支援的網路會變，有五條鏈已經不再發行 USDT</summary>
+      <p class="wx-p">發行方會調整支援的鏈。Tether 2025-08-29 公告：USDT 在 Omni、Bitcoin Cash SLP、Kusama、EOS、Algorand 五條舊鏈上不再直接發行與贖回（原訂 2025-09-01 停止贖回並凍結，後改為不凍結、仍可在錢包間轉移）（<a href="https://tether.io/news/tether-provides-update-on-transition-plan-for-legacy-blockchains/" target="_blank" rel="noopener">Tether 官方公告</a>，2026-11-14 查）。每次轉帳都以兩端平台當下支援的網路為準。</p>
+      </details>
+      <h3 class="wx-h" id="frozen">{% include education/kt.html t="鑰匙在自己手上，｜USDT 還是可能被凍結" %}</h3>
+      <p class="wx-p">假設你的錢包自己保管，裡面有 20 枚 USDT，還有一點以太幣。有一天，發行 USDT 的公司把你的地址放進凍結名單。你拿著鑰匙，一件一件試：</p>
+      <figure class="ae-scr wx-one"><p class="ae-scr__t">你的錢包・地址被凍結以後</p><dl><div class="is-ok"><dt>看餘額</dt><dd>看得到，20 枚都在</dd></div><div class="is-ok"><dt>簽名</dt><dd>簽得過，鑰匙沒有錯</dd></div><div class="is-bad"><dt>送出 USDT</dt><dd>失敗，朋友一枚都收不到</dd></div><div class="is-ok"><dt>送出以太幣</dt><dd>照樣送得出去</dd></div><div class="is-bad"><dt>解除凍結</dt><dd>自己做不到，只有發行公司能改名單</dd></div></dl><figcaption>凍住的是 USDT 這一種幣。管 USDT 的程式每次轉帳都先查名單，以太幣沒有這份名單。</figcaption></figure>
+      <p class="wx-p">所以兩句話都成立：自己保管，平台擋不了你；USDT 是公司發行的，這一種幣還是歸發行公司管。這件事真的發生過，<span class="wx-nb">2026-01-11</span> 曾在 Tron 鏈上凍結 5 個地址、合計超過 1.8 億美元的 USDT（<a href="https://www.theblock.co/post/385051/tether-freezes-182-million-usdt" target="_blank" rel="noopener">The Block 2026-01-12</a>，2026-11-14 查）。「鏈上」不等於「沒有人能管」。</p>
+      <p class="ae-source">以太坊上 <a href="https://repo.sourcify.dev/1/0xdAC17F958D2ee523a2206206994597C13D831ec7" target="_blank" rel="noopener">USDT 合約的公開程式碼</a>：轉帳第一行就查付款地址（“require(!isBlackListed[msg.sender])”），加進名單和拿掉（addBlackList、removeBlackList）都只有合約的管理者能做，同一份程式還讓管理者可以把凍結地址裡的 USDT 歸零（destroyBlackFunds），2026-12-31 查閱。錢包與數量為教材示意。發行公司的條款怎麼寫，見第 4 站〈<a href="{{ '/education/crypto/learn/defi-and-stablecoins/issuer/' | relative_url }}#freeze">公司能凍結一個地址</a>〉。</p>
     </div>
   </section>
 
@@ -201,22 +272,42 @@ faq:
     <div class="edu-container">
       <header class="edu-section-head"><span class="edu-eyebrow">08</span><h2>第一次轉帳：先小額試轉</h2><p>區塊鏈上的轉帳送出就改不回來，沒有銀行可以幫你攔。多花一次手續費做測試，比轉錯整筆便宜得多。</p></header>
       <figure class="wx-fig"><img src="{{ '/assets/img/diagrams/wallet-and-exchange/first-transfer.svg' | relative_url }}" width="440" height="868" alt="第一次轉帳的四個步驟：一、開地址，接收端按儲值、選網路，複製收款地址；二、選同網路，兩端選同一個網路，以儲值頁寫的為準；三、核對頭尾，發送端貼上地址後核對前後 4 碼；四、先小額試轉，先轉最小金額試一次。全程只用輸得起的錢。" loading="lazy" decoding="async"><figcaption>自製示意圖，改繪自東吳大學區塊鏈課程教材。</figcaption></figure>
+      <h3 class="wx-h">{% include education/kt.html t="朋友只傳來一串地址，｜還少哪一格？" %}</h3>
+      <p class="wx-p">少了網路。請朋友打開自己的 App，回到「收款」那一頁（交易所多半寫「儲值」），把網路那一格一起傳來：</p>
+      <div class="ae-scrs wx-scrs">
+        <figure class="ae-scr"><p class="ae-scr__t">朋友的 App・收款</p><dl><div><dt>幣種</dt><dd>USDT</dd></div><div class="is-key"><dt>網路</dt><dd>TRC20</dd></div><div><dt>收款地址</dt><dd>T9xK…4mQe</dd></div></dl></figure>
+        <figure class="ae-scr"><p class="ae-scr__t">你的 App・送出</p><dl><div class="is-key"><dt>網路</dt><dd>TRC20</dd></div><div><dt>貼上地址</dt><dd>T9xK…4mQe</dd></div><div><dt>數量</dt><dd>先送最小金額</dd></div></dl><figcaption>網路照朋友那一格選。地址頭 4 碼、尾 4 碼對過，先送一小筆；朋友說收到了，再送剩下的。</figcaption></figure>
+        <figure class="ae-scr"><p class="ae-scr__t">地址被換掉的樣子</p><dl><div><dt>你複製的</dt><dd>T9xK…4mQe</dd></div><div class="is-bad"><dt>貼上變成</dt><dd>T4rW…9cZa</dd></div></dl><figcaption>有些惡意程式會偷換剪貼簿裡的地址。頭尾對不上，先停下來。</figcaption></figure>
+      </div>
+      <p class="wx-p">頭尾一樣，也還沒完全保險。有人會故意做一個頭尾和你朋友相同的地址，先轉一小筆給你，等你下次從舊紀錄裡複製錯。所以地址每次都跟收款的人重新拿；金額大的時候，中間也對幾個字。</p>
+      <p class="ae-source">頭尾相同的假地址，見 <a href="https://support.metamask.com/stay-safe/protect-yourself/wallet-and-hardware/address-poisoning-scams/" target="_blank" rel="noopener">MetaMask〈Address poisoning scams〉</a>（“pay particular attention to the middle characters, not just the start and end”），2026-12-31 查閱，僅作出處，不是推薦。三張畫面和地址為教材示意，和第 1 站用同一組。</p>
+      <details class="ae-more"><summary>打開看：四個步驟寫成文字，可以照著做</summary>
       <div class="edu-timeline">
         <div class="edu-timeline__item"><span class="edu-timeline__step">1</span><div><h3>在收款端開好地址</h3><p>選幣種、選網路，確認收款端支援這個組合，再複製地址。</p></div></div>
         <div class="edu-timeline__item"><span class="edu-timeline__step">2</span><div><h3>在發送端選同一個網路</h3><p>照收款方儲值頁寫的網路名稱選，名稱要完全一致。不要只看地址開頭判斷：許多鏈的地址都是 0x 開頭。</p></div></div>
         <div class="edu-timeline__item"><span class="edu-timeline__step">3</span><div><h3>核對地址前後幾碼</h3><p>有些惡意程式會偷換剪貼簿裡的地址，送出前對照頭尾 4 碼。</p></div></div>
         <div class="edu-timeline__item"><span class="edu-timeline__step">4</span><div><h3>先轉最小金額</h3><p>等收款端確認入帳，再轉剩下的金額。只用輸得起的錢。</p></div></div>
       </div>
+      </details>
     </div>
   </section>
 
   <section id="risks" class="edu-section">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">09</span><h2>兩個大坑：槓桿與詐騙</h2><p>錢包和交易所搞懂之後，最常讓人一次賠光的，不是技術問題，而是這兩件事。</p></header>
+      <header class="edu-section-head"><span class="edu-eyebrow">09</span><h2>兩個大坑：槓桿與詐騙</h2><p>錢包和交易所搞懂之後，最常讓人一次賠光的是這兩件事。</p></header>
+      <h3 class="wx-h">{% include education/kt.html t="只有一萬元，｜多出來的九萬是哪裡來的？" %}</h3>
+      <p class="wx-p">有一種幣，一枚 100 元。你有 10,000 元，畫面上有個按鈕寫「10 倍」。沒按和按了，差在這裡：</p>
+      <table class="wx-t"><thead><tr><th scope="col"></th><th scope="col">普通買</th><th scope="col">開 10 倍</th></tr></thead><tbody>
+        <tr><th scope="row">你拿出來</th><td>10,000 元</td><td>10,000 元</td></tr>
+        <tr><th scope="row">照幾枚算輸贏</th><td>100 枚</td><td>1,000 枚</td></tr>
+        <tr><th scope="row">每枚跌 10 元</th><td>賠 1,000 元</td><td>賠 10,000 元</td></tr>
+        <tr><th scope="row">你還剩</th><td>9,000 元</td><td>0 元</td></tr>
+      </tbody></table>
+      <p class="wx-p">多出來的 900 枚，有的是平台借錢給你買，有的只是約好照這個數量算輸贏。不管哪一種，九萬元都不會到你手上，賠的卻從你那一萬元扣。這就叫<strong>槓桿</strong>：用小本金，算大份量的輸贏。</p>
       <figure class="wx-fig"><img src="{{ '/assets/img/diagrams/wallet-and-exchange/leverage.svg' | relative_url }}" width="440" height="824" alt="槓桿算術示範：本金 10,000 元、價格往反方向走 10%。虧損等於本金乘以倍數乘以反向幅度：1 倍虧 1,000、剩 9,000；5 倍虧 5,000、剩 5,000；10 倍虧 10,000、本金歸零。算術示範，未計手續費與保證金規則。" loading="lazy" decoding="async"><figcaption>自製示意圖，改繪自東吳大學區塊鏈課程教材。數字為算術示範，不是市場資料。</figcaption></figure>
       <div class="edu-card-grid edu-card-grid--two">
-        <article class="edu-card"><h3>槓桿：賺賠都放大</h3><p>槓桿是用小本金開大部位。上圖是算術示範（未計手續費與平台保證金規則）：倍數越大，同樣 10% 的反向波動虧得越多，10 倍時本金歸零。</p>
-          <p>實際上，保證金不夠時平台會更早強制幫你結清，常常還沒到 10% 就出場。這是算術示範，不是市場資料。</p></article>
+        <article class="edu-card"><h3>槓桿：賺賠都放大</h3><p>上圖是算術示範（未計手續費與平台保證金規則）：倍數越大，同樣 10% 的反向波動虧得越多，10 倍時本金歸零。</p>
+          <p>實際上，保證金不夠時平台會更早強制幫你結清，常常還沒到 10% 就出場。第 1 站的<a href="{{ '/education/crypto/learn/money-wallet-exchange/judge/' | relative_url }}#leverage">〈槓桿〉</a>，用 1,000 元把這件事走了五步。</p></article>
         <article class="edu-card"><h3>詐騙：多半從「交出來」開始</h3><ul>
           <li><strong>要你的助記詞或私鑰</strong>：不管自稱客服、朋友、官方，一律是詐騙。</li>
           <li><strong>假網站、假 App</strong>：網址自己輸入，App 只從官方商店下載。</li>
@@ -224,6 +315,7 @@ faq:
           <li><strong>陌生空投與連結</strong>：不點、不連錢包、不簽任何授權。</li>
         </ul><p>懷疑遇到詐騙，可以打 165 反詐騙諮詢專線。</p></article>
       </div>
+      <p class="ae-source">借錢買，見美國證券交易委員會〈<a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-29" target="_blank" rel="noopener">Understanding Margin Accounts</a>〉（“your broker-dealer lends you cash”，說的是買證券）；只照數量算輸贏，見美國商品期貨交易委員會〈<a href="https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/understand_risks_of_virtual_currency.html" target="_blank" rel="noopener">Understand the Risks of Virtual Currency Trading</a>〉（“participants only fund futures contracts at a fraction of the underlying commodity price”；“may lose more than their initial investments”），皆 2026-12-31 查閱。數字為算術示範，不是市場資料。</p>
     </div>
   </section>
 

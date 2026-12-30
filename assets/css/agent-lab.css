@@ -8,6 +8,8 @@
 .al .edu-hero .ae-illus { display:block; margin:0; }
 .al .edu-hero .ae-illus img { display:block; width:100%; height:auto; border-radius:18px; }
 .al-wrap { width:min(930px,calc(100% - 40px)); margin:18px auto 0; padding-bottom:32px; font-size:1.075rem; line-height:1.85; }
+/* agent-lab.js 換幕時會直接跳到定位。平滑捲動同時在跑的話，兩個距離會疊在一起，有時多捲過頭五百到七百 px（2026-12-31 實測） */
+html:has(.al-wrap) { scroll-behavior:auto; }
 .al-wrap :is([id],figure) { scroll-margin-top:18px; }
 .al-map { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)) auto; gap:6px; border-bottom:1px solid var(--line); padding:10px 0 5px; }
 .al .al-map a { padding:10px 5px; min-height:48px; display:flex; align-items:center; justify-content:center; gap:6px; color:var(--ink); font-weight:700; text-decoration:none; font-size:.95rem; background:#faf5ea; border-radius:9px; }
@@ -171,4 +173,18 @@ body:has(.al-zoom[open]) { overflow:hidden; }
 @media print{
   .al .al-scene[hidden] { display:block!important; }
 }
+/* 手機畫面、程式：第一幕的前後對照（2026-12-31） */
+.al .ae-scrs { margin:18px 0 26px; }
+.al .ae-scr__t { margin:0; }
+.al .ae-scr .is-ok { margin:0 -1rem; padding-inline:1rem !important; background:#e7f5ee; }
+.al .ae-scr .is-ok dd { font-weight:700; color:#1f6f49; }
+/* 兩張輸出在手機也並排，才能一行對一行比 */
+.al .al-pair { grid-template-columns:1fr 1fr; gap:.8rem; }
+.al .al-pair .ae-scr__t { padding-inline:.7rem; }
+.al .al-pair dl { padding-inline:.7rem; }
+.al .al-pair dl > div { grid-template-columns:2.2em minmax(0,1fr); gap:.4rem; }
+.al .al-pair dl > div:is(.is-bad,.is-ok) { margin-inline:-.7rem; padding-inline:.7rem !important; }
+.al-code { margin:.6rem 0 1.1rem; padding:.8rem .9rem; overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); font:400 clamp(.8rem,3.6vw,.95rem)/1.7 Consolas,'Cascadia Mono','SF Mono',Menlo,'Microsoft JhengHei',monospace; }
+.al-code mark { padding:.05em .25em; border-radius:4px; background:#ffe08a; color:inherit; }
+.al-scene > details details { border-top:1px solid var(--line); }
 .al-copy { min-height:44px; font:inherit; color:var(--sea); border:none; background:none; text-decoration:underline; text-underline-offset:.2em; padding:4px 0; }

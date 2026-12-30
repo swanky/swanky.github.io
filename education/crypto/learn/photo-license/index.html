@@ -14,14 +14,15 @@ aliases: [照片授權, 授權書, 商用授權, 貓咪貼紙, Pinky, 數位簽�
 crumb: "授權與查證"
 ---
 {%- comment -%}
-順序：先選一次 → 全貌（一張授權書的四個地方）→ 三個道理 → 查驗台（五份練習文件，真的在瀏覽器裡算）→ 換成真的查一次 → 要不要放上區塊鏈 → 帶走。
+順序：先選一次 → 全貌（一張授權書的四個地方）→ 三個道理 → 查驗台（五份練習文件，真的在瀏覽器裡算）→ 換成真的查一次，沒有簽名怎麼決定送印 → 要不要放上區塊鏈 → 帶走。
+黃圈的 1 到 4 只留給授權書上的四個位置。三個道理用圖示認，不編號：兩組數字放在一起，讀者會以為要重記一次順序（2026-12-31 訪客試讀）。
 查驗台的文案在 _data/photo_license.yml；文件、鑰匙和簽名在 _data/photo_license_signed.json，由 tools/build-photo-license.mjs 產生。
 真的那一筆：交易、授權書原文、原檔指紋 2026-12-29 逐項核對過，tests/photo-license.test.mjs 會擋住改錯。
 {%- endcomment -%}
 {%- assign S = site.data.photo_license_signed -%}{%- assign D = site.data.photo_license -%}
 {%- assign img = '/assets/img/photo-license/' -%}
 {%- assign tx = 'https://basescan.org/tx/0xfed14707c74cf343e742858f3d3c27d592f739904c62e58b51c7d5cf366145b6' -%}
-<link rel="stylesheet" href="{{ '/assets/css/photo-license.css' | relative_url }}?v=1">
+<link rel="stylesheet" href="{{ '/assets/css/photo-license.css' | relative_url }}?v=2">
 <main id="main" class="lic">
 <script>document.documentElement.classList.add('lic-js')</script>
 <svg width="0" height="0" class="lic-defs" aria-hidden="true"><symbol id="lic-paw" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="38.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3.05"/><path d="M50 49c-11 0-20.5 10.5-20.5 19 0 6.5 5.5 9.3 11 8.3 3.8-.7 6.3-1.7 9.5-1.7s5.7 1 9.5 1.7c5.5 1 11-1.8 11-8.3 0-8.5-9.5-19-20.5-19z" fill="currentColor"/><ellipse cx="28.5" cy="47" rx="6.3" ry="8.6" transform="rotate(-24 28.5 47)" fill="currentColor"/><ellipse cx="41.5" cy="33.5" rx="6.8" ry="9.6" transform="rotate(-8 41.5 33.5)" fill="currentColor"/><ellipse cx="58.5" cy="33.5" rx="6.8" ry="9.6" transform="rotate(8 58.5 33.5)" fill="currentColor"/><ellipse cx="71.5" cy="47" rx="6.3" ry="8.6" transform="rotate(24 71.5 47)" fill="currentColor"/></symbol><symbol id="lic-crack" viewBox="0 0 100 100"><path d="M61 1 47 25l11 14-15 19 12 16-11 25" fill="none" stroke="var(--crack, #f8f0dc)" stroke-width="5.5" stroke-linejoin="round"/></symbol></svg>
@@ -40,14 +41,14 @@ crumb: "授權與查證"
 
 <section class="lic-3" id="three" aria-labelledby="threeh"><div class="lic-w">
   <h2 id="threeh"><span class="kt">同一張 Pinky，</span><span class="kt">出現在三個地方</span></h2>
-  <p class="lic-p">Pinky 是站主史旺基家以前養的貓，照片也是史旺基拍的。你會拿哪一張去印貼紙來賣？選一張，再看理由。</p>
+  <p class="lic-p">想賣貼紙的是實習生史旺姬，拍照的是站主史旺基，兩個人的名字只差一個字。Pinky 是史旺基家以前養的貓。你會拿哪一張去印貼紙來賣？選一張，再看理由。</p>
   <ol>
-    <li data-ok="0"><p class="lic-3__s"><b>Flickr 相簿</b><span>作者自己放的</span></p><img src="{{ img | append: 'pinky-practice.jpg' | relative_url }}" width="720" height="720" alt="白貓 Pinky，戴著紅黃藍條紋帽和圍巾" loading="lazy" decoding="async"><p class="lic-3__c">授權：CC BY-NC-SA 2.0<br>免費下載</p><button type="button">印這一張</button>
-      <div class="lic-3__w" tabindex="-1"><b>{% include se-topic/ic.html n="x" %}不能拿來賣</b><p>NC 是「非商業性」。標出拍攝者、不作商業用途，可以免費用。印成貼紙販售就超出範圍了。</p></div></li>
+    <li data-ok="0"><p class="lic-3__s"><b>Flickr 相簿</b><span>作者自己放的</span></p><img src="{{ img | append: 'pinky-practice.jpg' | relative_url }}" width="720" height="720" alt="白貓 Pinky，戴著紅黃藍條紋帽和圍巾" loading="lazy" decoding="async"><p class="lic-3__c">授權：CC BY-NC-SA 2.0<br>免費下載，能不能賣寫在上面那串</p><button type="button">印這一張</button>
+      <div class="lic-3__w" tabindex="-1"><b>{% include se-topic/ic.html n="x" %}不能拿來賣</b><p>「創用 CC」是大家共用的一套授權寫法，條件寫在字母裡。<strong>NC 是「非商業性」</strong>：可以免費用，印成貼紙來賣就超出範圍了。BY 是要標出拍攝者，SA 是改過再分享，要用同一種授權。</p><p>園遊會一張收五塊，只夠付印刷費，算不算商用？<a href="https://creativecommons.org/faq/#does-my-use-violate-the-noncommercial-clause-of-the-licenses" target="_blank" rel="noopener">創用 CC 的說明</a>是看實際情況和你的打算。拿不準，就先問作者。</p></div></li>
     <li data-ok="1"><p class="lic-3__s"><b>GMF 商店</b><span>作者自己開的</span></p><img src="{{ img | append: 'pinky-practice.jpg' | relative_url }}" width="720" height="720" alt="白貓 Pinky，戴著紅黃藍條紋帽和圍巾" loading="lazy" decoding="async"><p class="lic-3__c">附商用授權書<br>1 USDC（跟著美元走的數位貨幣），大約 1 美元</p><button type="button">印這一張</button>
       <div class="lic-3__w" tabindex="-1"><b>{% include se-topic/ic.html n="check" %}可以印來賣</b><p>授權書寫明可以商業使用、可以放進商品。照片檔本身不能單獨拿去轉賣。</p></div></li>
     <li data-ok="0"><p class="lic-3__s"><b>某個素材網</b><span>虛構的轉貼站</span></p><img src="{{ img | append: 'pinky-practice.jpg' | relative_url }}" width="720" height="720" alt="白貓 Pinky，戴著紅黃藍條紋帽和圍巾" loading="lazy" decoding="async"><p class="lic-3__c">攝影：史旺基<br>免費素材，歡迎使用</p><button type="button">印這一張</button>
-      <div class="lic-3__w" tabindex="-1"><b>{% include se-topic/ic.html n="x" %}不能拿來賣</b><p>名字沒寫錯，但誰都能打上去。照片不是轉貼的人的，他說「歡迎使用」不算數。</p></div></li>
+      <div class="lic-3__w" tabindex="-1"><b>{% include se-topic/ic.html n="x" %}不能拿來賣</b><p>名字沒寫錯，但誰都能打上去。照片不是轉貼的人的，對方說「歡迎使用」不算數。</p></div></li>
   </ol>
   <p class="lic-3__e">三張照片看起來一模一樣，差別在旁邊寫了什麼、是誰寫的。</p>
 </div></section>
@@ -57,7 +58,7 @@ crumb: "授權與查證"
   <div class="lic-map__g">
     <div class="lic-map__c">{% include photo-license/cert.html d=S.docs.a mark=true %}<p class="lic-map__m">練習用的授權書，不是真的授權。</p></div>
     <ol>
-      <li data-z="who"><i class="lic-n" aria-hidden="true">1</i><h3>誰給的？</h3><p>數位簽名要用一把「鑰匙」來簽，看是不是作者的那一把。紙上打的名字不算，誰都能打。</p></li>
+      <li data-z="who"><i class="lic-n" aria-hidden="true">1</i><h3>誰給的？</h3><p>數位簽名要用一把「鑰匙」來簽，看是不是作者的那一把。紙上的 {{ S.keys[S.published].code }} 只是代號，真正拿來簽的那一把，作者自己收著。紙上打的名字不算，誰都能打。</p></li>
       <li data-z="kept"><i class="lic-n" aria-hidden="true">2</i><h3>有沒有被改過？</h3><p>拿簽名算一次。文字改過一個字，簽名就對不上。</p></li>
       <li data-z="same"><i class="lic-n" aria-hidden="true">3</i><h3>是不是這一張？</h3><p>每個檔案都算得出一串「指紋」，拿來比對。看起來一樣的照片，檔案可能不同。</p></li>
       <li data-z="use"><i class="lic-n" aria-hidden="true">4</i><h3>能拿來做什麼？</h3><p>讀「可以」和「不可以」。這一項電腦替不了你，要自己讀。</p></li>
@@ -74,11 +75,12 @@ crumb: "授權與查證"
 
 <section class="lic-ide" id="ideas" aria-labelledby="ideh"><div class="lic-w">
   <h2 id="ideh">先懂三個道理</h2>
-  <ol><li><a href="#c1"><i aria-hidden="true">1</i><b>付款、收據、授權，各答一題</b><span><em class="lic-n" aria-hidden="true">4</em>「能拿來做什麼」為什麼要自己讀</span></a></li><li><a href="#c2"><i aria-hidden="true">2</i><b>簽名認鑰匙，不認名字</b><span><em class="lic-n" aria-hidden="true">1</em><em class="lic-n" aria-hidden="true">2</em>「誰給的」「有沒有被改過」怎麼查</span></a></li><li><a href="#c3"><i aria-hidden="true">3</i><b>指紋認檔案，不認長相</b><span><em class="lic-n" aria-hidden="true">3</em>「是不是這一張」怎麼查</span></a></li></ol>
+  <p class="lic-p">黃圈的 1 到 4，就是授權書上那四個位置。</p>
+  <ol><li><a href="#c1"><i aria-hidden="true">{% include se-topic/ic.html n="receipt-text" %}</i><b>付款、收據、授權，各答一題</b><span><em class="lic-n" aria-hidden="true">4</em>「能拿來做什麼」為什麼要自己讀</span></a></li><li><a href="#c2"><i aria-hidden="true">{% include se-topic/ic.html n="key-round" %}</i><b>簽名認鑰匙，不認名字</b><span><em class="lic-n" aria-hidden="true">1</em><em class="lic-n" aria-hidden="true">2</em>「誰給的」「有沒有被改過」怎麼查</span></a></li><li><a href="#c3"><i aria-hidden="true">{% include se-topic/ic.html n="fingerprint" %}</i><b>指紋認檔案，不認長相</b><span><em class="lic-n" aria-hidden="true">3</em>「是不是這一張」怎麼查</span></a></li></ol>
 </div></section>
 
 <article class="lic-c" id="c1" aria-labelledby="c1h"><div class="lic-w lic-c__g">
-  <div class="lic-c__t"><p class="lic-c__k"><i aria-hidden="true">1</i><span lang="en">Payment, receipt, licence</span></p><h3 id="c1h"><span class="kt">付款、收據、授權，</span><span class="kt">各答一題</span></h3>
+  <div class="lic-c__t"><p class="lic-c__k"><i aria-hidden="true">{% include se-topic/ic.html n="receipt-text" %}</i><span lang="en">Payment, receipt, licence</span></p><h3 id="c1h"><span class="kt">付款、收據、授權，</span><span class="kt">各答一題</span></h3>
     <p class="lic-c__d">付款紀錄說錢去了哪裡。收據說店家認了這筆。授權書才說你能拿照片做什麼。</p>
     <p>三張紙常常一起拿到，看起來像同一件事。圖裡是 12 月 26 日真的買 Pinky 的那一筆。公開帳本（區塊鏈）上有付款和收款的地址（像帳號的一串代號）、1 USDC、早上 8 點 22 分，就是找不到「Pinky」，也找不到「貼紙」。</p>
     <p>能不能印來賣，要看著作權人有沒有答應，通常就是拍照的人。答應寫在授權書上，就去授權書上找。</p></div>
@@ -94,12 +96,12 @@ crumb: "授權與查證"
     <figcaption>地址只留頭尾，授權書只摘重點。<a href="{{ tx }}" target="_blank" rel="noopener">打開這一筆付款紀錄</a></figcaption>
   </figure>
   <dl class="lic-c__x"><div><dt>{% include se-topic/ic.html n="triangle-alert" %}什麼時候不適用</dt><dd>有的店家把用途直接寫在收據上，那張紙就同時是兩種。看它寫了什麼，不看它叫什麼。</dd></div><div class="one"><dt>只記一句</dt><dd>付了錢，只證明付了錢。</dd></div></dl>
-  <div class="lic-c__e"><details><summary>往深一層</summary><p>沒寫到的用途怎麼算？著作權法第 37 條說，授權利用的地域、時間、內容、利用方法或其他事項，照雙方的約定；「其約定不明之部分，推定為未授權」。所以沒寫到就先當作沒答應，回頭問一聲。</p><p>Flickr 那張標的 CC BY-NC-SA 有三個條件。BY：標示拍攝者，附上授權條款的連結，改過要註明。NC：不作商業使用。SA：改作以後要分享，得用同一種授權。</p><p>x402 是讓程式按次付款的規則，賣方可以選擇開一張有簽名的收據。收據上寫的是取用的網址、付款人的地址、用哪一條鏈、開立時間，交易編號可寫可不寫。沒有一欄是「可以拿來做什麼」。圖裡那張收據是店家的訂單紀錄，不是這一種。</p></details>
-    <div class="lic-c__s"><b>出處</b><ul><li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&amp;flno=37" target="_blank" rel="noopener">全國法規資料庫：著作權法第 37 條</a></li><li><a href="https://creativecommons.org/licenses/by-nc-sa/2.0/deed.zh-hant" target="_blank" rel="noopener">Creative Commons：CC BY-NC-SA 2.0</a></li><li><a href="https://docs.x402.org/extensions/offer-receipt" target="_blank" rel="noopener">x402：Signed Offers &amp; Receipts</a></li></ul></div></div>
+  <div class="lic-c__e"><details><summary>往深一層：沒寫到的用途，算不算答應</summary><p>著作權法第 37 條說，授權利用的地域、時間、內容、利用方法或其他事項，照雙方的約定；「其約定不明之部分，推定為未授權」。所以沒寫到就先當作沒答應，回頭問一聲。</p><p>Flickr 那張標的 CC BY-NC-SA 有三個條件。BY：標示拍攝者，附上授權條款的連結，改過要註明。NC：不作商業使用。SA：改作以後要分享，得用同一種授權。</p><p>x402 是讓程式按次付款的規則，賣方可以選擇開一張有簽名的收據。收據上寫的是取用的網址、付款人的地址、用哪一條鏈、開立時間，交易編號可寫可不寫。沒有一欄是「可以拿來做什麼」。圖裡那張收據是店家的訂單紀錄，不是這一種。</p></details>
+    <details class="lic-c__s"><summary>出處 4 筆</summary><ul><li><a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0070017&amp;flno=37" target="_blank" rel="noopener">全國法規資料庫：著作權法第 37 條</a></li><li><a href="https://creativecommons.org/licenses/by-nc-sa/2.0/deed.zh-hant" target="_blank" rel="noopener">Creative Commons：CC BY-NC-SA 2.0</a></li><li><a href="https://creativecommons.org/faq/#does-my-use-violate-the-noncommercial-clause-of-the-licenses" target="_blank" rel="noopener">Creative Commons：怎麼算商業使用</a>（2026-12-31 查閱）</li><li><a href="https://docs.x402.org/extensions/offer-receipt" target="_blank" rel="noopener">x402：Signed Offers &amp; Receipts</a></li></ul></details></div>
 </div></article>
 
 <article class="lic-c" id="c2" aria-labelledby="c2h"><div class="lic-w lic-c__g">
-  <div class="lic-c__t"><p class="lic-c__k"><i aria-hidden="true">2</i><span lang="en">Digital signature</span></p><h3 id="c2h"><span class="kt">簽名認鑰匙，</span><span class="kt">不認名字</span></h3>
+  <div class="lic-c__t"><p class="lic-c__k"><i aria-hidden="true">{% include se-topic/ic.html n="key-round" %}</i><span lang="en">Digital signature</span></p><h3 id="c2h"><span class="kt">簽名認鑰匙，</span><span class="kt">不認名字</span></h3>
     <p class="lic-c__d">名字用打的，誰都能打。數位簽名用算的，要有那把鑰匙，而且是照著整份文字算。</p>
     <p>鑰匙是一對，都是一長串資料。私鑰只有簽的人有，拿來簽名。公開金鑰（簡稱公鑰）公布出去，讓大家拿來核對。用公鑰算一次：算得過，代表是那把私鑰簽的，簽完以後也沒有動過；算不過，就不能當真。</p>
     <p>第 1 號練習授權書只答應放部落格。動手改改看：刪掉一個「不」字，用看的幾乎看不出來，簽名馬上對不上。</p></div>
@@ -112,12 +114,15 @@ crumb: "授權與查證"
     <figcaption>每打一個字，你的瀏覽器就用公鑰重算一次。沒有傳到任何地方。</figcaption>
   </figure>
   <dl class="lic-c__x"><div><dt>{% include se-topic/ic.html n="triangle-alert" %}什麼時候不適用</dt><dd>簽名只認得鑰匙。鑰匙是不是本人的，要到本人公布的地方核對。私鑰被偷，小偷簽的一樣算得過。寫的是不是真話，它也不知道。</dd></div><div class="one"><dt>只記一句</dt><dd>名字用打的，<br>簽名用算的。</dd></div></dl>
-  <div class="lic-c__e"><details><summary>往深一層</summary><p>這裡用的是瀏覽器內建的 ECDSA。簽的時候，先把整份文字算成 SHA-256 指紋，再用 P-256 這條曲線的私鑰簽那個指紋。簽名是我們事先做好的，你的瀏覽器只拿公鑰來驗。以太坊的一般錢包用同一類方法，曲線換成 secp256k1，算指紋的方法換成 Keccak-256。授權書上的 {{ S.keys[S.published].code }}，是公鑰算成指紋以後的前八個字，方便人對照；程式比的是整把公鑰。</p><p>簽名不需要區塊鏈。記錄照片和影片從哪裡來的「內容憑證」（C2PA）也是這樣做：把來源和修改紀錄簽名，跟著檔案走。官方說明寫，它不依賴區塊鏈，要搭配也可以；它也不判斷內容是真是假。</p></details>
-    <div class="lic-c__s"><b>出處</b><ul><li><a href="{{ '/education/crypto/learn/bitcoin-and-cryptography/signature/' | relative_url }}">第 2 站〈簽名：證明是誰同意，不必把內容藏起來〉</a></li><li><a href="https://csrc.nist.gov/pubs/fips/186-5/final" target="_blank" rel="noopener">NIST：FIPS 186-5 數位簽名標準</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/verify" target="_blank" rel="noopener">MDN：SubtleCrypto.verify()</a></li><li>以太坊的曲線與雜湊：<a href="https://eips.ethereum.org/EIPS/eip-7951" target="_blank" rel="noopener">EIP-7951</a>、<a href="https://eips.ethereum.org/EIPS/eip-712" target="_blank" rel="noopener">EIP-712</a></li><li><a href="https://spec.c2pa.org/specifications/specifications/2.2/explainer/Explainer.html" target="_blank" rel="noopener">C2PA：Explainer</a></li></ul></div></div>
+  <div class="lic-c__e"><details><summary>往深一層：每打一個字，這一頁拿哪三樣東西去算</summary><p>三樣是框裡現在的文字、當初簽好的那一串簽名、史旺基的公鑰。算完只回一個答案：true 是對得上，false 是對不上。印章的顏色照這個答案換。</p>
+      <table class="lic-tf"><thead><tr><td></td><th scope="col">沒改過</th><th scope="col">刪掉「不」字</th></tr></thead><tbody><tr><th scope="row">文字</th><td>不可以：印成商品販售</td><td>可以：印成商品販售</td></tr><tr><th scope="row">簽名</th><td>{{ S.docs.b.sig | slice: 0, 8 }}…</td><td>一樣</td></tr><tr><th scope="row">公鑰</th><td>代號 {{ S.keys[S.published].code }}</td><td>一樣</td></tr><tr><th scope="row">答案</th><td class="ok">true</td><td class="no">false</td></tr></tbody></table>
+      <p>瀏覽器內建的這個功能叫 crypto.subtle.verify()。它先把整份文字算成一串指紋（下一個道理會講），再用公鑰核對：當初簽的是不是這一串。簽名是我們事先做好的，這一頁沒有私鑰，只能驗，不能簽。</p>
+      <p>算指紋的方法叫 SHA-256，簽名的方法叫 ECDSA，用的曲線叫 P-256。以太坊的一般錢包用同一類方法，曲線換成 secp256k1，算指紋的方法換成 Keccak-256。授權書上的 {{ S.keys[S.published].code }}，是公鑰算成指紋以後的前八個字，方便人對照；程式比的是整把公鑰。</p><p>簽名不需要區塊鏈。記錄照片和影片從哪裡來的「內容憑證」（C2PA）也是這樣做：把來源和修改紀錄簽名，跟著檔案走。官方說明寫，它不依賴區塊鏈，要搭配也可以；它也不判斷內容是真是假。</p></details>
+    <details class="lic-c__s"><summary>出處 5 筆</summary><ul><li><a href="{{ '/education/crypto/learn/bitcoin-and-cryptography/signature/' | relative_url }}">第 2 站〈簽名：證明是誰同意，不必把內容藏起來〉</a></li><li><a href="https://csrc.nist.gov/pubs/fips/186-5/final" target="_blank" rel="noopener">NIST：FIPS 186-5 數位簽名標準</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/verify" target="_blank" rel="noopener">MDN：SubtleCrypto.verify()</a></li><li>以太坊的曲線與雜湊：<a href="https://eips.ethereum.org/EIPS/eip-7951" target="_blank" rel="noopener">EIP-7951</a>、<a href="https://eips.ethereum.org/EIPS/eip-712" target="_blank" rel="noopener">EIP-712</a></li><li><a href="https://spec.c2pa.org/specifications/specifications/2.2/explainer/Explainer.html" target="_blank" rel="noopener">C2PA：Explainer</a></li></ul></details></div>
 </div></article>
 
 <article class="lic-c" id="c3" aria-labelledby="c3h"><div class="lic-w lic-c__g">
-  <div class="lic-c__t"><p class="lic-c__k"><i aria-hidden="true">3</i><span lang="en">File fingerprint (hash)</span></p><h3 id="c3h"><span class="kt">指紋認檔案，</span><span class="kt">不認長相</span></h3>
+  <div class="lic-c__t"><p class="lic-c__k"><i aria-hidden="true">{% include se-topic/ic.html n="fingerprint" %}</i><span lang="en">File fingerprint (hash)</span></p><h3 id="c3h"><span class="kt">指紋認檔案，</span><span class="kt">不認長相</span></h3>
     <p class="lic-c__d">把整個檔案算成 64 個英數字，就是它的指紋。檔案一樣，指紋就一樣；動過一點，就變成另一串。</p>
     <p>這兩張 Pinky，你看得出哪裡不同嗎？其中一張只是重新存過一次，指紋就變成另一串。</p>
     <p>所以授權書除了照片名稱，還寫了指紋。同名的檔案可以有很多個，照著指紋找，指得到確定的那一個。</p></div>
@@ -131,8 +136,8 @@ crumb: "授權與查證"
   </figure>
   <div class="lic-own__f" hidden><b>換你的照片試一次</b><label for="licf">{% include se-topic/ic.html n="image-down" %}選一張照片</label><input id="licf" type="file" accept="image/*"><label class="lic-own__w" for="lich">授權書上寫的指紋（有的標成 SHA-256），貼上來一起比。沒有就空著。<input id="lich" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="64 個英數字"></label><p role="status" data-mine>指紋在你的裝置上算，照片不會上傳。</p></div>
   <dl class="lic-c__x"><div><dt>{% include se-topic/ic.html n="triangle-alert" %}什麼時候不適用</dt><dd>指紋不同，只代表不是同一個檔案。截圖、裁切、通訊軟體壓縮都會變。是重新存過，還是被人修過，它分不出來，要回頭跟作者拿原檔。</dd></div><div class="one"><dt>只記一句</dt><dd>長得一樣，<br>不等於同一個檔案。</dd></div></dl>
-  <div class="lic-c__e"><details><summary>往深一層</summary><p>這裡用的是 SHA-256。檔案不管多大，算出來都是 256 個位元，寫成 64 個英數字。從指紋推不回照片，所以把指紋寫在授權書上，不會洩漏原檔。</p><p>指紋要從信得過的地方拿。有人把照片和指紋一起換掉，比對還是會通過。這一課把指紋寫進授權書，再把整份授權書簽名，就是為了擋這一招。</p></details>
-    <div class="lic-c__s"><b>出處</b><ul><li><a href="{{ '/education/crypto/learn/bitcoin-and-cryptography/fingerprint/' | relative_url }}">第 2 站〈指紋：改一個字，整串都變〉</a></li><li><a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final" target="_blank" rel="noopener">NIST：FIPS 180-4 安全雜湊標準</a></li></ul></div></div>
+  <div class="lic-c__e"><details><summary>往深一層：從指紋推得回照片嗎</summary><p>這裡用的是 SHA-256。檔案不管多大，算出來都是 256 個位元，寫成 64 個英數字。從指紋推不回照片，所以把指紋寫在授權書上，不會洩漏原檔。</p><p>指紋要從信得過的地方拿。有人把照片和指紋一起換掉，比對還是會通過。這一課把指紋寫進授權書，再把整份授權書簽名，就是為了擋這一招。</p></details>
+    <details class="lic-c__s"><summary>出處 2 筆</summary><ul><li><a href="{{ '/education/crypto/learn/bitcoin-and-cryptography/fingerprint/' | relative_url }}">第 2 站〈指紋：改一個字，整串都變〉</a></li><li><a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final" target="_blank" rel="noopener">NIST：FIPS 180-4 安全雜湊標準</a></li></ul></details></div>
 </div></article>
 
 <section class="lic-dsk" id="desk" aria-labelledby="deskh"><div class="lic-w">
@@ -159,46 +164,59 @@ crumb: "授權與查證"
   <p class="lic-dk__m">前兩項要一起過：紙上寫哪一把鑰匙，誰都能寫，簽名算得過才算數。</p>
 </div></section>
 
-{% include education/team-band.html next="換成真的查一次" to="real" %}
+{% include education/team-band.html next="換成真的授權書，它居然沒有簽名。這樣能不能拿去印？" to="real" %}
 
 <section class="lic-re" id="real" aria-labelledby="realh"><div class="lic-w lic-re__g">
   <div class="lic-re__p"><img src="{{ '/assets/img/technical/gmf-live-x402-store/pinky.jpg' | relative_url }}" width="1024" height="1024" alt="白貓 Pinky，戴著紅黃藍條紋帽和圍巾，抬頭往上看" loading="lazy" decoding="async"><p>Pinky，史旺基家以前養的貓。原檔 2336 × 2336。</p></div>
   <div><h2 id="realh"><span class="kt">換成真的，</span><span class="kt">再查一次</span></h2>
-    <p class="lic-p">史旺基開了一家網路商店 GMF，12 月 26 日請 ChatGPT 上門，用 1 USDC 買了這張 Pinky（<a href="{{ '/technical/gmf-live-x402-store/' | relative_url }}">過程寫在專欄</a>）。店家給的授權書是真的，照同樣順序查。</p>
+    <p class="lic-p">史旺基開了一家網路商店 GMF，12 月 26 日請 ChatGPT 上門，用 1 USDC 買了這張 Pinky。那天打進去的，就這一句：</p>
+    <figure class="lic-say"><p class="me">幫我買 Pinky，我會拿到什麼當作購買證明？NFT 嗎？</p><p>購買成功！已使用你的 Coinbase Wallet 支付 1 USDC，並收到 Pinky 的照片與商用授權書。</p>
+      <figcaption>真的對話，中間隔 13 秒，沒有人按付款。史旺基事先把一個專用的錢包接上 ChatGPT，設定每天最多花 10 美元；在這個數字以內，它可以直接付。<a href="{{ '/technical/gmf-live-x402-store/' | relative_url }}">過程和截圖寫在專欄</a>。</figcaption></figure>
+    <p>店家給的授權書是真的，照同樣順序查。它是一個純文字檔；對話裡問的 NFT，查完這一張再講。</p>
     <ol>
       <li><i class="lic-n" aria-hidden="true">1</i><div><h3>誰給的？<em class="mid">名字以外，還要另外對</em></h3><blockquote>授權人：史旺基（Swanky Hsiao），照片的拍攝者與著作權人</blockquote><p>這一行也是打上去的。可以另外對兩件事：授權書是從史旺基的店下載的，同一張照片也在<a href="https://www.flickr.com/photos/swanky-hsiao/2089504883/" target="_blank" rel="noopener">史旺基的 Flickr 相簿</a>。</p></div></li>
-      <li><i class="lic-n" aria-hidden="true">2</i><div><h3>有沒有被改過？<em class="no">從檔案看不出來</em></h3><p>這份授權書是純文字檔，沒有數位簽名。付款的錢包、日期和金額，可以拿交易編號去公開帳本對；「你可以」「你不可以」那幾行，要拿訂單編號去問店家。</p></div></li>
-      <li><i class="lic-n" aria-hidden="true">3</i><div><h3>是不是這一張？<em class="ok">拿到原檔就能算</em></h3><blockquote class="lic-mono">SHA-256：595f5c73c3d9c3f25d84365be9ffcebe98e859286776896cfac0c8eb38cd30f2</blockquote><p>你也買了這張的話，到<a href="#c3">道理 3 的「換你的照片試一次」</a>選原檔，對不對得上都會告訴你。</p></div></li>
-      <li><i class="lic-n" aria-hidden="true">4</i><div><h3>能拿來做什麼？<em class="ok">寫得很清楚</em></h3><blockquote>在全世界、沒有期限地使用這張照片，商業或非商業用途都可以。</blockquote><p>「你可以」裡也寫了放進商品，印成貼紙來賣在範圍內。不可以的是把照片檔單獨轉售、轉授權或免費散布，宣稱是自己拍的，把照片本身註冊成商標，還有用在違法的內容。範圍只有照片本身，畫面裡衣服、物品的商標和設計不算在內。</p><p>它還寫了練習那張沒有的一行：授權給誰。寫的是付款錢包的持有人；請 AI 或別人代買，就算給委託購買的人。朋友買的那張，不會自動變成你的。</p></div></li>
+      <li><i class="lic-n" aria-hidden="true">2</i><div><h3>有沒有被改過？<em class="no">從檔案看不出來</em></h3><p>這份授權書沒有數位簽名，用記事本打開就能改字。付款的錢包、日期和金額，可以拿交易編號去公開帳本對；「你可以」「你不可以」那幾行，帳本上沒有，要拿訂單編號去問店家。</p></div></li>
+      <li><i class="lic-n" aria-hidden="true">3</i><div><h3>是不是這一張？<em class="ok">拿到原檔就能算</em></h3><blockquote class="lic-mono">SHA-256：595f5c73c3d9c3f25d84365be9ffcebe98e859286776896cfac0c8eb38cd30f2</blockquote><p>你也買了這張的話，到<a href="#c3">〈指紋認檔案〉的「換你的照片試一次」</a>選原檔，對不對得上都會告訴你。</p></div></li>
+      <li><i class="lic-n" aria-hidden="true">4</i><div><h3>能拿來做什麼？<em class="ok">寫得很清楚</em></h3><blockquote>在全世界、沒有期限地使用這張照片，商業或非商業用途都可以。</blockquote><p>「你可以」裡也寫了放進商品，印成貼紙來賣在範圍內。它還寫了練習那張沒有的一行：授權給誰。寫的是付款錢包的持有人；請 AI 或別人代買，就算給委託購買的人。朋友買的那張，不會自動變成你的。</p><details><summary>打開看：它寫明不可以的事</summary><p>把照片檔單獨轉售、轉授權或免費散布，宣稱是自己拍的，把照片本身註冊成商標，還有用在違法的內容。範圍只有照片本身，畫面裡衣服、物品的商標和設計不算在內。</p></details></div></li>
     </ol>
+    <div class="lic-go" id="print"><h3><span class="kt">沒有簽名，</span><span class="kt">怎麼決定要不要送印？</span></h3>
+      <dl><div><dt>先看來源</dt><dd>自己從店裡下載的，沒有經過別人的手，直接讀最後那兩行。別人轉傳來的，先問店家。</dd></div><div><dt>再問店家</dt><dd>聯絡方式到店家自己的網站找。報上訂單編號，把要用的那一行貼過去，請店家回：是不是這樣寫。</dd></div><div><dt>最後讀兩行</dt><dd>「授權給誰」是你，「你可以」寫了你要做的事。兩行都對，送印。少一行，先不要印。</dd></div></dl>
+      <figure class="lic-say"><p class="me">你好，訂單 ○○○ 的授權書寫「可以放進商品」，這是你們的原文嗎？我想印 Pinky 貼紙，在市集賣。</p>
+        <ul><li><q>對，這張訂單就是這樣寫，印貼紙來賣可以。</q><span><b class="ok">可以印</b>哪張訂單、能做什麼，都答到了。</span></li><li><q>可以啊，歡迎使用！</q><span><b class="mid">再問一次</b>沒說是哪張訂單，也沒說能不能賣。</span></li><li><q>（三天沒有回）</q><span><b class="no">先不要印</b>沒有回覆，不能當作答應。</span></li></ul>
+        <figcaption>教材示意，不是真的對話。到 2026 年 12 月 30 日，這家店只收到一筆，是史旺基自己買的，還沒有客人來問的紀錄可以看。</figcaption></figure>
+      <p>印刷店問起，把授權書和店家的回覆一起給對方看；對方也可以拿訂單編號，自己去問店家。</p></div>
     <p class="lic-re__e">自己留著用，這份很清楚。要拿給不認識的人當證明，還少一個簽名。</p>
   </div>
 </div></section>
 
 <section class="lic-ch" id="chain" aria-labelledby="chainh"><div class="lic-w">
   <h2 id="chainh"><span class="kt">要不要</span><span class="kt">放上區塊鏈？</span></h2>
-  <p class="lic-p">到這裡，簽名和指紋都沒有用到區塊鏈。放上去以後多的是另一樣東西：一份大家都查得到、改了會留下紀錄的帳。</p>
-  <table>
+  <p class="lic-p">到這裡，簽名和指紋都沒有用到區塊鏈。放上去以後多的是另一樣東西：一份大家都查得到、改了會留下紀錄的帳。要有東西一直換手，才用得到它。</p>
+  <div class="lic-mv"><div><h3>換手的是什麼？</h3><p>換一個假設：史旺基改賣有編號的授權，條款寫「持有第 2 號的人，可以下載 Pinky、印成貼紙來賣」。哪一號歸誰，記在公開的帳上。</p><p>史旺姬買到第 2 號，賣了三個月，轉給學妹。這種記在帳上、有編號的數位憑證，叫 NFT。</p></div>
+    <figure><div><b>轉給學妹以前</b><p><span>史旺姬</span><i>照片檔</i><i class="on">第 2 號</i><em class="ok">可以印</em></p><p><span>學妹</span><i class="none">都沒有</i><em class="no">不能印</em></p></div><div><b>轉給學妹以後</b><p><span>史旺姬</span><i>照片檔</i><em class="no">不能再印</em></p><p><span>學妹</span><i>照片檔</i><i class="on">第 2 號</i><em class="ok">可以印</em></p></div>
+      <figcaption>換手的只有黃色那塊。照片檔還在史旺姬的電腦裡，誰也收不回來；「可以印來賣」跟著第 2 號，到了學妹手上。</figcaption></figure></div>
+  <table class="lic-ch__t">
     <thead><tr><td></td><th scope="col"><small>第一種</small>純文字授權書</th><th scope="col"><small>第二種</small>加上簽名</th><th scope="col"><small>第三種</small>再放上區塊鏈</th></tr></thead>
     <tbody>
       <tr><th scope="row">被改過，看得出來嗎</th><td data-h="純文字"><span class="no">看不出來</span></td><td data-h="加上簽名"><span class="ok">看得出來</span></td><td data-h="放上區塊鏈"><span class="ok">看得出來</span>寫在帳上的，更動都有紀錄</td></tr>
       <tr><th scope="row">是誰發的</th><td data-h="純文字">看從哪裡拿到</td><td data-h="加上簽名">看哪把鑰匙簽的</td><td data-h="放上區塊鏈">看哪個地址發的</td></tr>
-      <tr><th scope="row">轉過幾手，現在歸誰</th><td data-h="純文字"><span class="no">查不到</span></td><td data-h="加上簽名"><span class="no">查不到</span></td><td data-h="放上區塊鏈"><span class="ok">查得到</span>帳上有每次轉手，寫的是地址</td></tr>
-      <tr class="all"><th scope="row">發的人，真的有權利答應嗎</th><td colspan="3"><span class="no">三種都不知道</span>陌生人把別人的照片發成 NFT（記在帳上、有編號的數位憑證），帳本也會照樣記下來。要另外查。</td></tr>
+      <tr><th scope="row">第 2 號轉過幾手，現在歸誰</th><td data-h="純文字"><span class="no">查不到</span></td><td data-h="加上簽名"><span class="no">查不到</span></td><td data-h="放上區塊鏈"><span class="ok">查得到</span>帳上有每次轉手，寫的是地址</td></tr>
+      <tr class="all"><th scope="row">發的人，真的有權利答應嗎</th><td colspan="3"><span class="no">三種都不知道</span>陌生人把別人的照片發成 NFT，帳本也會照樣記下來。要另外查。</td></tr>
     </tbody>
   </table>
   <div class="lic-ch__g">
-    <div class="lic-ch__n"><h3>兩份都叫第 2 號，怎麼分？</h3><p>查驗台的 A 和 D 都寫第 2 號，光看編號分不出來。NFT 也一樣：編號要和發它的那個程式一起看，這個程式叫智能合約。</p>
-      <div class="lic-no" role="img" aria-label="史旺基的合約裡有第 1 號和第 2 號；陌生人的合約裡也可以有自己的第 1 號和第 2 號。"><p><b>史旺基的合約</b><i>1</i><i class="on">2</i></p><p><b>陌生人的合約</b><i>1</i><i class="on">2</i></p></div></div>
+    <div class="lic-ch__n"><h3>兩份都叫第 2 號，怎麼分？</h3><p>查驗台的 A 和 D 都寫第 2 號，光看編號分不出來。NFT 也一樣：隔天有人傳訊息給學妹，「Pinky 授權第 2 號，便宜賣你。」第 2 號明明在學妹手上。點開來比：</p>
+      <table class="lic-no"><thead><tr><td></td><th scope="col">學妹手上的</th><th scope="col">別人傳來的</th></tr></thead><tbody><tr><th scope="row">圖</th><td><img src="{{ img | append: 'pinky-practice.jpg' | relative_url }}" width="720" height="720" alt="白貓 Pinky" loading="lazy" decoding="async"></td><td><img src="{{ img | append: 'pinky-practice.jpg' | relative_url }}" width="720" height="720" alt="一樣的白貓 Pinky" loading="lazy" decoding="async"></td></tr><tr><th scope="row">名稱</th><td>Pinky 授權</td><td>Pinky 授權</td></tr><tr><th scope="row">編號</th><td>2</td><td>2</td></tr><tr class="k"><th scope="row">合約地址</th><td class="ok">0x3C9F…D41A</td><td class="no">0xE75b…90C2</td></tr></tbody></table>
+      <p>編號像座號，每一班都有 2 號；合約地址就是「哪一班」。發這些編號的程式叫智能合約，誰都能寫一個，從第 1 號開始發。在同一條鏈上，每一份合約的地址都不一樣。</p><p>這一行在錢包或 NFT 網站的詳細資料裡，英文寫 Contract Address。拿去對史旺基自己網站上公布的那一串：0x3C9F…D41A，學妹手上的才對。不要用傳訊息的人給的連結去對。</p></div>
     <div class="lic-ch__r"><h3>這一課的建議</h3><p class="lic-ch__b">自己留著用，文字寫清楚就夠。</p><p>要拿給不認識的人看，加上簽名。會一直轉手，買賣雙方又互不認識，再考慮放上區塊鏈。這是我們的判斷，不是規定。</p>
-      <details><summary>往深一層</summary><p>NFT 常用的 ERC-721 標準寫明：合約地址加上編號，在同一條以太坊鏈上才是獨一無二的。合約的 ownerOf 查得到某一號現在歸哪個地址，查不到那個人能拿圖做什麼。</p><p>圖通常不在帳上，帳上放的是一個說明用的網址。標準寫明這個網址可以改，說明資料和圖也可能跟著變。所以帳本記得住現在歸誰，不保證圖一直是同一張。</p><p>不想讓憑證轉手，也有標準可以用：ERC-5192 讓代幣鎖定以後，轉讓一律失敗。反過來，憑證轉手以後授權有沒有跟著走，要看授權條款怎麼寫。</p></details>
-      <ul class="lic-ch__s"><li><a href="{{ '/education/crypto/learn/ethereum-tokens-nft/ownership/' | relative_url }}">第 3 站〈擁有：紀念章的照片放在哪，你又擁有到哪裡〉</a></li><li><a href="https://eips.ethereum.org/EIPS/eip-721" target="_blank" rel="noopener">ERC-721 標準</a></li><li><a href="https://eips.ethereum.org/EIPS/eip-5192" target="_blank" rel="noopener">ERC-5192 標準</a></li></ul></div>
+      <details><summary>往深一層：帳上查得到什麼、查不到什麼</summary><p>NFT 常用的 ERC-721 標準寫明：合約地址加上編號，在同一條以太坊鏈上才是獨一無二的。合約的 ownerOf 查得到某一號現在歸哪個地址，查不到那個人能拿圖做什麼。</p><p>圖通常不在帳上，帳上放的是一個說明用的網址。標準寫明這個網址可以改，說明資料和圖也可能跟著變。所以帳本記得住現在歸誰，不保證圖一直是同一張。</p><p>不想讓憑證轉手，也有標準可以用：ERC-5192 讓代幣鎖定以後，轉讓一律失敗。反過來，憑證轉手以後授權有沒有跟著走，要看授權條款怎麼寫。</p></details>
+      <details class="lic-c__s"><summary>出處 5 筆</summary><ul><li><a href="{{ '/education/crypto/learn/ethereum-tokens-nft/standards/' | relative_url }}#same-name">第 3 站〈同名的代幣：認合約地址，不認名字〉</a></li><li><a href="{{ '/education/crypto/learn/ethereum-tokens-nft/ownership/' | relative_url }}">第 3 站〈擁有：紀念章的照片放在哪，你又擁有到哪裡〉</a></li><li><a href="https://eips.ethereum.org/EIPS/eip-721" target="_blank" rel="noopener">ERC-721 標準</a></li><li><a href="https://eips.ethereum.org/EIPS/eip-5192" target="_blank" rel="noopener">ERC-5192 標準</a></li><li><a href="https://support.metamask.com/manage-crypto/nfts/nft-tokens-in-your-metamask-wallet/" target="_blank" rel="noopener">MetaMask：在哪裡找 NFT 的合約地址</a>（2026-12-31 查閱）</li></ul></details></div>
   </div>
 </div></section>
 
 <section class="lic-tk" id="take" aria-labelledby="takeh"><div class="lic-w lic-tk__g">
   <div><h2 id="takeh"><span class="kt">下次有人給你</span><span class="kt">一張授權書</span></h2>
-    <ol><li><i aria-hidden="true">1</i>付了錢，只證明付了錢。</li><li><i aria-hidden="true">2</i>名字用打的，簽名用算的。</li><li><i aria-hidden="true">3</i>長得一樣，不等於同一個檔案。</li></ol>
+    <ol><li><i aria-hidden="true">{% include se-topic/ic.html n="receipt-text" %}</i>付了錢，只證明付了錢。</li><li><i aria-hidden="true">{% include se-topic/ic.html n="key-round" %}</i>名字用打的，簽名用算的。</li><li><i aria-hidden="true">{% include se-topic/ic.html n="fingerprint" %}</i>長得一樣，不等於同一個檔案。</li></ol>
     <p><b>趕時間就先看「能拿來做什麼」。</b>用途沒寫到你要做的事，另外三題查得再清楚也用不上。</p></div>
   <div class="lic-tk__p"><h3>四問查驗卡，帶回去用</h3><pre id="lick">作品或檔名：
 我要拿來做什麼：
@@ -211,13 +229,14 @@ crumb: "授權與查證"
 　 沒寫到、還要再問的：
 
 付款紀錄（只證明付過錢）：
-查的日期：</pre><button type="button" class="lic-b" data-copy="lick" hidden>{% include se-topic/ic.html n="copy" %}<span>複製這張卡</span></button></div>
+查的日期：</pre><button type="button" class="lic-b" data-copy="lick" hidden>{% include se-topic/ic.html n="copy" %}<span>複製這張卡</span></button>
+    <details><summary>換你把照片給別人用，授權書怎麼寫？</summary><p>至少寫五行：授權給誰；哪一張照片，檔名加上指紋（用<a href="#c3">「換你的照片試一次」</a>算）；可以做什麼；不可以做什麼；你是誰、怎麼聯絡你。從你平常用的信箱或帳號傳給對方，對方才知道是你給的。</p><p>想做到多一個空格就驗得出來，要再用鑰匙簽一次。電腦上的免費軟體 GnuPG 做得到，<a href="https://www.gnupg.org/gph/en/manual.html#AEN136" target="_blank" rel="noopener">它的手冊</a>寫明：簽過的文件只要被改動，驗證就不會通過（2026-12-31 查閱）。</p></details></div>
   <nav class="lic-tk__m" aria-label="再往下讀"><b>再往下讀</b>
     <a href="{{ '/education/crypto/learn/agent-payments-and-prediction/#receipt' | relative_url }}"><small>互動實作</small>小赫的第三幕：收到錢、收到貨，還差一張什麼？</a>
     <a href="{{ '/education/crypto/wiki/payment-receipt-rights/' | relative_url }}"><small>知識庫</small>付款、收據、使用權，各能證明什麼？</a>
     <a href="{{ '/education/software-engineering/superintelligence/evidence/' | relative_url }}"><small>軟體工程</small>同樣的查法，用在 AI 交來的東西：憑什麼相信它？</a></nav>
 </div></section>
-<div class="lic-fin"><div class="lic-w"><p>市集、史旺姬買照片和五份練習文件是本站編的。Pinky 的照片、授權書、付款紀錄，還有標了出處的法條與標準是真的。這一課講怎麼查，不是法律意見。</p><p>圖示：<a href="https://lucide.dev/license" target="_blank" rel="noopener license">Lucide，ISC 授權</a>。最後查核：{{ page.verified | date: '%Y-%m-%d' }}</p></div></div>
+<div class="lic-fin"><div class="lic-w"><p>市集、史旺姬買照片和五份練習文件是本站編的。問店家的對話、第 2 號轉手的故事、名稱和合約地址也是。Pinky 的照片、授權書、付款紀錄，還有標了出處的法條與標準是真的。這一課講怎麼查，不是法律意見。</p><p>圖示：<a href="https://lucide.dev/license" target="_blank" rel="noopener license">Lucide，ISC 授權</a>。最後查核：{{ page.verified | date: '%Y-%m-%d' }}</p></div></div>
 </main>
 <script type="application/json" id="licData">{"signed":{{ S | jsonify }},"checks":{{ D.checks | jsonify }},"skip":{{ D.skip | jsonify }},"cases":{{ D.cases | jsonify }},"base":{{ site.baseurl | default: '' | jsonify }}}</script>
-<script type="module" src="{{ '/assets/js/photo-license.js' | relative_url }}?v=1"></script>
+<script type="module" src="{{ '/assets/js/photo-license.js' | relative_url }}?v=2"></script>

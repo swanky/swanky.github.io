@@ -3,12 +3,30 @@
   {% include agent-lab-story.html id="trio" %}
   {% include agent-lab-story.html id="checkout" %}
   {% include agent-lab-story.html id="stock" %}
+  <div class="ae-scrs">
+    <figure class="ae-scr"><p class="ae-scr__t">小赫問出去的（示意）</p><dl><div><dt>問什麼</dt><dd>橘色加油棒 20 支，哪一家湊得出來？</dd></div><div><dt>付給誰</dt><dd>庫存資料商</dd></div><div class="is-key"><dt>付多少</dt><dd>0.01 USDC，從小錢包扣</dd></div></dl></figure>
+    <figure class="ae-scr"><p class="ae-scr__t">資料商回來的清單（示意）</p><dl><div><dt>甲店</dt><dd>剩 12 支</dd></div><div><dt>乙店</dt><dd>缺貨</dd></div><div class="is-key"><dt>丙店</dt><dd>剩 24 支，買 20 支含運 900 元</dd></div><div><dt>丁店</dt><dd>剩 8 支</dd></div><div><dt>戊店</dt><dd>今天沒有回報</dd></div></dl><figcaption>花了 0.01 USDC，大約三毛錢（以 1 美元約 32 元示意）。現在應援團擁有幾支加油棒？一支也沒有，20 支都還在丙店的架上。</figcaption></figure>
+  </div>
   {% include agent-lab-story.html id="approve" %}
-  {% include agent-lab-figure.html id="agent-payment-journey" %}
+  <h3>兩張收據，要去兩個地方找</h3>
+  <div class="ae-scrs">
+    <figure class="ae-scr"><p class="ae-scr__t">史旺基的信用卡帳單（示意）</p><dl><div><dt>12/18</dt><dd>早餐店　75 元</dd></div><div class="is-key"><dt>12/20</dt><dd>丙店運動用品　900 元</dd></div><div><dt>12/22</dt><dd>書店　320 元</dd></div></dl><figcaption>找不到那 0.01。小錢包和這張卡是分開的。</figcaption></figure>
+    <figure class="ae-scr"><p class="ae-scr__t">小錢包的轉帳紀錄（示意）</p><dl><div><dt>付給</dt><dd>資料商的地址 0x6B…e2</dd></div><div class="is-key"><dt>數量</dt><dd>0.01 USDC</dd></div><div><dt>交易編號</dt><dd>0x4e…a1</dd></div></dl><figcaption>把交易編號貼到查公開帳本的網站（區塊鏈瀏覽器），誰都看得到這一筆。上面沒寫買的是什麼，資料商給的收據要另外留。</figcaption></figure>
+  </div>
+  <details><summary>查庫存花的 0.01，要不要算進那一千元？</summary>
+    <p>看一開始怎麼約。這次說的是「加油棒含運最多一千元」，查詢費走另外撥的小錢包，所以不算。要是說的是「這件事總共最多一千元」，就得加進去；加油棒剛好一千元的話，加上查詢費就超過了。交代預算的時候，把「包不包含查詢費、手續費」一起講清楚。</p>
+  </details>
+  <details><summary>打開看：兩筆錢從頭到尾，畫成一張圖</summary>
+    {% include agent-lab-figure.html id="agent-payment-journey" %}
+  </details>
   <details><summary>兩張收據背後，銀行和區塊鏈各記了什麼？</summary>
+    <p>900 元這一邊，中間有兩家公司。發卡給史旺基的銀行，叫發卡機構。替丙店收款的那一家，叫收單機構。假設箱子少了兩支，丙店又不處理，史旺基就去問發卡銀行；銀行照規則查過、認為成立，再向收單那一家追款。圖裡的虛線，畫的就是這一步。</p>
+    <p>0.01 USDC 那一邊沒有這兩家，錢從小錢包直接到資料商的地址。要退，得由資料商另外轉一筆回來。</p>
     {% include agent-lab-figure.html id="ledger-two-worlds" %}
-    {% include agent-lab-figure.html id="pay-routes" %}
-    {% include agent-lab-figure.html id="agent-payment-crossovers" %}
+    <details><summary>再往下：代刷卡、驗卡、企業帳單，錢各從哪裡扣（名詞比較多）</summary>
+      {% include agent-lab-figure.html id="pay-routes" %}
+      {% include agent-lab-figure.html id="agent-payment-crossovers" %}
+    </details>
   </details>
   <p>現在換你當助理。把「只准查庫存」換成「只准問檔期」，看看哪一步該停。</p>
 {% when 'recipient' %}
@@ -42,7 +60,8 @@
     {% include agent-lab-figure.html id="trust-boundary" %}
   </details>
 {% when 'score' %}
-  <p>「我猜中 19 題，這樣算準嗎？」小赫把猜錯的地方圈起來。「先看有多篤定。你說有 51% 機會和 99% 機會，猜錯的代價應該一樣嗎？」</p>
+  <p>「我猜中 19 題，這樣算準嗎？」小赫把猜錯的地方圈起來。「先看有多篤定。兩個人都猜錯，一個說有九成把握，另一個說五五波，要扣一樣多分嗎？」</p>
+  <p>照這一幕的算法，九成把握的扣 0.81 分，五五波的只扣 0.25 分。怎麼算出來的，練習裡會走一次。</p>
   <p class="al-jump"><a href="#diagram-map">看命中地圖</a><a href="#diagram-brier">看失分</a><a href="#diagram-election-night">看開票夜</a></p>
 {% when 'rain' %}
   {% include agent-lab-story.html id="dispute" %}
