@@ -296,6 +296,8 @@
 .ae-step.is-seen { opacity: 1; }
 .ae-step :is(h3, h4) { font-size: 1.08rem; font-weight: 800; margin: .35rem 0 .3rem; color: var(--ae-navy); }
 .ae-step p { font-size: .9rem; line-height: 1.65; margin: 0; color: var(--ae-body); }
+/* 只有三步的，桌機排滿三欄，右邊不留一格空白（2026-12-30） */
+@media (min-width: 992px) { .ae-steps:has(> .ae-step:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .ae-steps-controls { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-top: 1rem; }
 .ae-steps-status { font-size: .95rem; font-weight: 700; color: var(--ae-navy); }
 .ae-steps:not([data-ready]) .ae-step { opacity: 1; }
@@ -752,7 +754,7 @@ a.ae-chapter-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px r
 .ae-flip__face { position: relative; inset: auto; grid-area: 1 / 1; }
 .ae-myths .ae-flip__face { min-height: 14rem; }
 /* 內文連結一律看得出能點 */
-.ae-page :is(p, li, td, span) > a:not([class]) { color: var(--c-ink, var(--ae-navy)); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.ae-page :is(p, li, td, span, .ae-reveal > div) > a:not([class]) { color: var(--c-ink, var(--ae-navy)); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
 .ae-quizband :is(p, li, td, span) > a:not([class]) { color: var(--ae-tip); }
 @media (min-width: 768px) { .ae-hero h1 { word-break: keep-all; text-wrap: balance; } }
 /* 一張圖：回程線左腳往上接到「你」；手機版 Agent 框標籤不蓋住箭頭 */
@@ -785,7 +787,8 @@ a.ae-chapter-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px r
 .ae-key { border-left-color: var(--ae-key-ink); }
 .ae-level { color: #256f4c; }
 .ae-tabs [role="tab"][aria-selected="true"] { background: var(--ae-llm-ink); border-color: var(--ae-llm-ink); color: #fff; }
-@media (min-width: 992px) { .ae-tabs--wide [data-ae-tab] { background: var(--ae-llm-ink); border-color: var(--ae-llm-ink); color: #fff; } }
+/* 桌機三欄全開時，JS 會拿掉 role="tab"，按鈕要自己有樣式，不然會變成瀏覽器預設的灰按鈕（2026-12-30） */
+@media (min-width: 992px) { .ae-tabs--wide [data-ae-tab] { display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .7rem 1rem; border: 2.5px solid var(--ae-llm-ink); border-radius: 14px; font: inherit; font-size: 1.02rem; font-weight: 800; background: var(--ae-llm-ink); border-color: var(--ae-llm-ink); color: #fff; } .ae-tabs--wide [data-ae-tab] .bi { font-size: 1.3rem; } }
 .ae-mini .ae-chip--blue, .ae-token { background: var(--ae-llm-ink); border-color: var(--ae-navy); }
 .ae-gloss__filter[aria-pressed="true"] { background: var(--c-ink, var(--ae-navy)); border-color: var(--c-ink, var(--ae-navy)); color: #fff; }
 /* 焦點框：深藍實線，所有背景上都看得到 */
@@ -929,7 +932,7 @@ html:not(.ae-js) .ae-page:not(.ae-js) .ae-flip__hint { display: none; }
 /* ===== 18. 手機上就能試（2026-12-29）：每一頁一個，貼進平常用的 AI 就看得到結果 ===== */
 .ae-try { margin: 1.6rem 0 0; padding: 18px 20px 16px; border: 2px solid var(--ae-ink); border-radius: 18px; background: var(--ae-accent-soft); color: var(--ae-ink); }
 .ae-try__h { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem; margin: 0; font: 700 1.2rem/1.4 var(--font-display, Georgia, serif); } .ae-try__h i { font-size: 1.05rem; color: var(--ae-accent-ink); } .ae-try__h small { font: 400 .95rem/1.5 var(--font-sans, sans-serif); color: var(--ae-body); }
-.ae-try .ae-copybox { margin-top: .7rem; } .ae-try__c { margin: .75rem 0 0; line-height: 1.7; } .ae-try__c b { color: var(--ae-accent-ink); }
+.ae-try .ae-copybox { margin-top: .7rem; } .ae-copy { min-height: 44px; margin-top: .55rem; } .ae-try__c { margin: .75rem 0 0; line-height: 1.7; } .ae-try__c b { color: var(--ae-accent-ink); }
 /* 圖已經講過的細節收起來，標題要說出打開會看到什麼 */
 .ae-more { margin: 1.1rem 0 0; } .ae-more > summary { display: inline-block; padding: .35rem 0; min-height: 44px; line-height: 2.1; font-weight: 700; color: var(--ae-ink); cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; } .ae-more > summary:hover { color: var(--ae-accent-ink); }
 
@@ -949,7 +952,7 @@ html:not(.ae-js) .ae-page:not(.ae-js) .ae-flip__hint { display: none; }
 .ae-scrs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.4rem; align-items: start; margin: 1.4rem 0; }
 .ae-scr { margin: 0; } .ae-scr > :not(figcaption) { background: #fff; border: 2px solid var(--ae-navy); border-width: 0 2px; }
 .ae-scr__t { margin: 0; padding: .7rem 1rem .6rem; border-top-width: 2px !important; border-radius: 18px 18px 0 0; background: var(--ae-navy) !important; color: #fff; font-size: .95rem; font-weight: 700; line-height: 1.5; }
-.ae-scr dl { margin: 0; padding: .3rem 1rem; } .ae-scr dl > div { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); gap: .6rem; padding: .55rem 0; border-top: 1px solid var(--ae-line); } .ae-scr dl > div:first-child { border-top: 0; }
+.ae-scr dl { margin: 0; padding: .3rem 1rem; overflow: hidden; } .ae-scr dl > div { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); gap: .6rem; padding: .55rem 0; border-top: 1px solid var(--ae-line); } .ae-scr dl > div:first-child { border-top: 0; }
 .ae-scr dt { font-size: .9rem; font-weight: 400; color: var(--ae-muted); } .ae-scr dd { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--ae-ink); overflow-wrap: anywhere; }
 .ae-scr .is-key, .ae-scr .is-bad { margin: 0 -1rem; padding-inline: 1rem !important; background: #fff4cf; } .ae-scr .is-key dd { font-weight: 700; } .ae-scr .is-bad { background: #fde8e6; } .ae-scr .is-bad dd { font-weight: 700; color: #a3241b; }
 .ae-scr__b { margin: 0; padding: .55rem 1rem 1rem; } .ae-scr__b::before { content: ""; } .ae-scr__b > span { display: block; padding: .6rem; border-radius: 10px; background: var(--ae-navy); color: #fff; font-weight: 700; text-align: center; }

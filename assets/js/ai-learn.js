@@ -66,10 +66,15 @@
   });
   safe('progress', paintProgress)();
 
-  /* ---------- 從別頁帶錨點進來：版面撐開後再對準一次（使用者已自行捲動就不搶） ---------- */
+  /* ---------- 從別頁帶錨點進來：版面撐開後再對準一次（使用者已自行捲動就不搶）；指到收合的段落就先打開 ---------- */
   safe('anchor', function () {
-    if (location.hash.length < 2) return;
-    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    function aim() {
+      var el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      for (var d = el && el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+      return el;
+    }
+    window.addEventListener('hashchange', function () { var el = aim(); if (el && el.closest('details')) el.scrollIntoView({ block: 'start' }); });
+    var target = aim();
     if (!target) return;
     var userMoved = false;
     var mark = function () { userMoved = true; };
@@ -577,6 +582,21 @@
       });
     });
     apply();
+  });
+
+  /* ---------- 「手機上就能試」和標了 data-copy 的框：一鍵複製整段（手機上很難選到一整段長文字）；data-copy 的值是複製完要說的話 ---------- */
+  if (navigator.clipboard && navigator.clipboard.writeText) init('.ae-try .ae-copybox, .ae-copybox[data-copy]', 'copy', function (box) {
+    var label = box.querySelector('.ae-copybox__label'), btn = document.createElement('button'), wait;
+    btn.type = 'button'; btn.className = 'ae-btn ae-copy';
+    btn.innerHTML = '<i class="bi bi-clipboard" aria-hidden="true"></i><span aria-live="polite">複製這一段</span>';
+    var said = btn.lastChild;
+    btn.addEventListener('click', function () {
+      var text = box.innerText;
+      if (label) text = text.replace(label.innerText, '');
+      navigator.clipboard.writeText(text.trim()).then(function () { said.textContent = box.getAttribute('data-copy') || '複製好了，貼進你的 AI'; }, function () { said.textContent = '這個瀏覽器不讓網頁複製，請長按文字選取'; });
+      clearTimeout(wait); wait = setTimeout(function () { said.textContent = '複製這一段'; }, 4000);
+    });
+    box.parentNode.insertBefore(btn, box.nextSibling);
   });
 
   /* ---------- 自我檢核計分（門檻依題數比例） ---------- */

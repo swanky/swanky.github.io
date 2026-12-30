@@ -13,6 +13,10 @@ use_ai_learn: true
 use_glightbox: true
 ai_module: bitcoin-and-cryptography
 ai_chapter: signature
+chapter_css: true
+chapter_js: sign-try.js
+band_next: 把收款地址貼在班群，別人查得到什麼？
+band_to: public-ledger
 lead: 第一幕的破口是：檔案和指紋一起被換，比對照樣過關。社長的直覺是「那就加密」。史旺姬翻比特幣的做法，發現它的帳一個字都沒加密，誰都能看；它用的是另一個工具：簽名。
 question: 社長說「把社展帳加密，就沒人能亂改」。這句話哪裡不對？
 hero_illus:
@@ -31,6 +35,7 @@ takeaways:
 ---
 {% assign mod = site.data.ai_learn.modules | where: "slug", "bitcoin-and-cryptography" | first %}
 {% assign st1 = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
+<link rel="stylesheet" href="{{ '/assets/css/ai-learn/bitcoin-and-cryptography/hash-try.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 
 <section id="two-jobs" class="ae-lesson">
   <div class="edu-container">
@@ -40,11 +45,20 @@ takeaways:
     </div>
     <div class="ae-prose">
       <p>社長的直覺很常見：「加密」聽起來就是保護，保護了就改不動。可是加密和簽名，解決的是兩個不同的問題。</p>
-      <p><b>加密</b>是把內容轉成別人看不懂的樣子，只有拿對鑰匙的人能還原。它回答的是「誰看得懂」。<b>簽名</b>不藏內容，內容攤開給大家看，另外附上一份只有本人算得出來的證明。它回答的是「是誰同意的、內容有沒有被改」。美國國家標準暨技術研究院（NIST）的定義寫得很清楚：數位簽名能證明來源、證明內容沒被改，但不負責保密。</p>
-      <p>簽名要用到第 1 站講過的一對鑰匙。{% include ai-learn/chref.html module=st1 slug="keys" anchor="deeper" label="第 1 站第三幕" %}說過：每個帳戶有一把保密的私鑰，和一把由私鑰算出來的<b>公開金鑰</b>。私鑰用來簽名；公開金鑰可以給任何人，別人拿它核對簽名，而且從公開金鑰推不回私鑰。</p>
-      <p>那<a href="{{ '/education/crypto/wiki/address/' | relative_url }}">地址</a>（給別人轉帳用的收款代號）呢？公開金鑰和地址不是同一個東西。以比特幣一種常見的收款方式為例，公開金鑰會再算成一串<b>指紋</b>（第一幕那種），地址就是這串指紋加上防打錯的檢查碼、換個寫法。所以三樣東西一路往前算：<b>私鑰 → 公開金鑰 → 公開金鑰的指紋，地址就是從這個指紋來的</b>；每一步都推不回上一步。比特幣還有其他收款方式，地址的算法不完全一樣，後面「公開金鑰什麼時候露出來」會再講。</p>
     </div>
-    <p class="ae-tip"><b>讀完你會用得到：</b>你會知道為什麼錢包每次收款都換一個新地址，以及帳整本公開、卻不寫名字，對你的隱私代表什麼。</p>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-yn" data-c="navy"><i class="bi bi-lock-fill" aria-hidden="true"></i><div><h3>加密：誰看得懂</h3><p>把內容轉成別人看不懂的樣子，只有拿對鑰匙的人能還原。適合「不想讓別人看到」的東西。</p></div></div>
+      <div class="ae-yn" data-c="history"><i class="bi bi-pen" aria-hidden="true"></i><div><h3>簽名：誰同意、有沒有被改</h3><p>內容攤開給大家看，另外附上一份只有本人算得出來的證明，誰都能核對。比特幣交易用的是這一種。</p></div></div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>美國國家標準暨技術研究院（NIST）的定義寫得很清楚：數位簽名能證明來源、證明內容沒被改，但不負責保密。</p>
+      <p>簽名要用到一對鑰匙，{% include ai-learn/chref.html module=st1 slug="keys" anchor="deeper" label="第 1 站第三幕" %}講過。名字有好幾個，平常你真的會複製給別人的，只有第一串：</p>
+    </div>
+    <div class="ae-scrs si-one">
+      <figure class="ae-scr"><p class="ae-scr__t">同學傳訊息問：「錢要轉到哪裡？」</p><dl><div class="is-key"><dt>地址</dt><dd>給他這一串。收款用的代號，像 1Cam…k7Q</dd></div><div><dt>公開金鑰</dt><dd>可以公開，別人拿它核對你的簽名。平常錢包會處理，不用自己複製</dd></div><div class="is-bad"><dt>私鑰、助記詞</dt><dd>誰來要都不給。簽名靠它，花錢也靠它</dd></div></dl><figcaption>公開金鑰由私鑰算出來，反過來推不回去。（教材示意）</figcaption></figure>
+    </div>
+    <details class="ae-reveal"><summary>往深一層：地址是怎麼從私鑰一路算出來的？</summary><div><p>以比特幣一種常見的收款方式為例，公開金鑰會再算成一串<b>指紋</b>（第一幕那種），<a href="{{ '/education/crypto/wiki/address/' | relative_url }}">地址</a>就是這串指紋加上防打錯的檢查碼、換個寫法。所以三樣東西一路往前算：<b>私鑰 → 公開金鑰 → 公開金鑰的指紋，地址就是從這個指紋來的</b>；每一步都推不回上一步。比特幣還有其他收款方式，地址的算法不完全一樣，後面「公開金鑰什麼時候露出來」會再講。</p></div></details>
+    <p class="ae-tip ae-mt"><b>讀完你會用得到：</b>你會知道為什麼錢包每次收款都換一個新地址，以及帳整本公開、卻不寫名字，對你的隱私代表什麼。</p>
     <figure class="ae-fig">
       <a class="portfolio-lightbox" data-gallery="bitcoin-and-cryptography-signature" data-type="image" href="{{ '/assets/img/diagrams/bitcoin-and-cryptography/btc-lock-vs-sign.svg' | relative_url }}">
         <picture>
@@ -54,10 +68,6 @@ takeaways:
       </a>
       <figcaption>圖：加密管「誰看得懂」，簽名管「誰同意、有沒有被改」；比特幣交易用的是簽名。依 NIST 詞彙表與 Web3 知識庫〈加密貨幣〉整理，自製示意圖。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
     </figure>
-    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
-      <div class="ae-yn" data-c="navy"><i class="bi bi-lock-fill" aria-hidden="true"></i><div><h3>加密</h3><p>內容藏起來，只有拿對鑰匙的人看得懂。適合「不想讓別人看到」的東西。</p></div></div>
-      <div class="ae-yn" data-c="history"><i class="bi bi-pen" aria-hidden="true"></i><div><h3>簽名</h3><p>內容攤開，誰都能拿公開金鑰核對是誰同意、有沒有被改。比特幣交易用的是這一種。</p></div></div>
-    </div>
     <div class="ae-prose ae-mt">
       <p>所以「加密貨幣」這個名字容易讓人誤會。知識庫〈<a href="{{ '/education/crypto/wiki/cryptocurrency/' | relative_url }}">加密貨幣</a>〉寫得很直接：「加密」說的是核對的方法，帳本身是公開的，每一筆轉帳誰都查得到。社長要的「沒人能亂改」，靠的不是把帳藏起來，而是讓每一筆都帶著簽名、誰都能核對。</p>
     </div>
@@ -104,9 +114,9 @@ takeaways:
     <div class="ae-dg" data-ae-steps data-loop-to="1">
       <p class="ae-dg__title"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i>按「下一步」，看社長的一筆登記怎麼被簽名、被核對</p>
       <div class="ae-steps">
-        <div class="ae-step" data-status="第 1 步：寫好登記。社長寫下：第 7 號作品已收件，投稿人與原檔指紋。"><span class="ae-num">1</span><h3>寫好登記</h3><div class="ae-mini"><i class="bi bi-journal-text" aria-hidden="true"></i><span class="ae-chip">第 7 號已收件</span></div><p>社長寫下：第 7 號作品已收件、投稿人是誰、原檔的指紋是哪一串。</p></div>
-        <div class="ae-step" data-status="第 2 步：算出指紋。把這筆登記整段算成一串指紋。"><span class="ae-num">2</span><h3>算出指紋</h3><div class="ae-mini"><i class="bi bi-hash" aria-hidden="true"></i><span class="ae-chip">整段登記的指紋</span></div><p>把這筆登記整段算成一串指紋。內容改一個字，這串就認不出來。</p></div>
-        <div class="ae-step" data-status="第 3 步：用私鑰簽。社長用自己的私鑰替這串指紋簽名，私鑰不離開他的裝置。"><span class="ae-num">3</span><h3>用私鑰簽</h3><div class="ae-mini"><i class="bi bi-key" aria-hidden="true"></i><span class="ae-chip ae-chip--next">只有社長簽得出來</span></div><p>社長用私鑰替這串指紋簽名。登記和簽名一起公開；私鑰留在他自己的裝置裡。</p></div>
+        <div class="ae-step" data-status="第 1 步：寫好登記。社長寫下：第 7 號作品已收件，投稿人與原檔指紋。"><span class="ae-num">1</span><h3>寫好登記</h3><div class="ae-mini"><i class="bi bi-journal-text" aria-hidden="true"></i><span class="ae-chip">原檔指紋 b81e4c27</span></div><p>社長寫下：第 7 號、投稿人是誰、原檔的指紋是哪一串。</p></div>
+        <div class="ae-step" data-status="第 2 步：再算一次指紋。這次連投稿人的名字也算進去，得到另外一串。"><span class="ae-num">2</span><h3>整筆再算一次指紋</h3><div class="ae-mini"><i class="bi bi-hash" aria-hidden="true"></i><span class="ae-chip">整筆指紋 f4f5bbe7</span></div><p>和上一步那串不一樣：這次連作品名、投稿人、原檔指紋一起算。改一個字，這串就認不出來。</p></div>
+        <div class="ae-step" data-status="第 3 步：用私鑰簽。社長用自己的私鑰替整筆的指紋簽名，私鑰不離開他的裝置。"><span class="ae-num">3</span><h3>用私鑰簽</h3><div class="ae-mini"><i class="bi bi-key" aria-hidden="true"></i><span class="ae-chip ae-chip--next">簽名 cb130edb…</span></div><p>社長用私鑰替「整筆指紋」那一串簽名。登記和簽名一起公開；私鑰留在他自己的裝置裡。</p></div>
         <div class="ae-step" data-status="第 4 步：任何社員核對。拿登記、簽名和社長的公開金鑰做一次檢查，結果只有過或不過。"><span class="ae-num">4</span><h3>任何社員核對</h3><div class="ae-mini"><i class="bi bi-people-fill" aria-hidden="true"></i><span class="ae-chip ae-chip--blue">過，或不過</span></div><p>任何社員拿登記、簽名和社長的公開金鑰，做一次檢查。結果只有兩種：過，或不過。</p></div>
       </div>
       <div class="ae-steps-controls">
@@ -115,10 +125,24 @@ takeaways:
         <span class="ae-steps-status" aria-live="polite"></span>
       </div>
     </div>
-    <div class="ae-prose ae-mt">
-      <p>回到第一幕的破口：有人把原檔和登記簿上的指紋一起換掉。現在每筆登記都帶著社長的簽名。換過的登記，指紋變了，原來的簽名核對不過；他想重新簽一次，手上沒有社長的私鑰。用自己的私鑰簽？那拿社長的公開金鑰一核對，照樣不過。</p>
+    <div class="ae-dg hx sx ae-mt" data-sign-try data-ok="yes" id="try">
+      <p class="ae-dg__title"><i class="bi bi-patch-check" aria-hidden="true"></i>換你當社員：這一筆，過還是不過？</p>
+      <div class="hx-js"><p class="hx-t">先猜，再按：</p><div class="hx-b"><button type="button" class="ae-btn" data-case="0" aria-pressed="true">社長簽的原本那筆</button><button type="button" class="ae-btn" data-case="1" aria-pressed="false">投稿人被偷改</button><button type="button" class="ae-btn" data-case="2" aria-pressed="false">偷改的人自己重簽</button><button type="button" class="ae-btn" data-case="3" aria-pressed="false">社長的私鑰被偷走</button></div></div>
+      <fieldset class="sx-k hx-js"><legend>你拿哪一把公開金鑰來驗？</legend><label><input type="radio" name="sx-key" value="boss" checked>社長在社課當面給的</label><label><input type="radio" name="sx-key" value="other">陌生帳號傳來的，說他是社長</label></fieldset>
+      <div class="sx-out"><b data-sx="say">過</b><p data-sx="why">內容沒被動過，而且是社長那把私鑰簽的。</p></div>
+      <div class="hx-two">
+        <div><label class="hx-l" for="sx-t">登記內容<span class="hx-js">（自己改一個字也行）</span></label><textarea id="sx-t" rows="2" readonly>第 7 號｜夕陽下的渡輪｜投稿人小芸｜原檔指紋 b81e4c27</textarea><p class="hx-h"><small>整筆的指紋，跟著內容自動算：</small><code class="hx-c" data-sx="hash"><span>f4f5bbe7211873476c04516d77f2c053</span><span>44a9f503e455a0e40df7f1767869afa4</span></code></p></div>
+        <div><p class="hx-l">附在後面的簽名</p><code class="hx-c" data-sx="sig"><span>cb130edb5bdaefd5788ccc4de0432331</span><span>a7d1bae68fdd3482c05b77169c90dd63</span><span>a3886775e0c269ca0897d43c9adcf65d</span><span>fec247c9def21e1837bd824b2f976fe6</span></code>
+          <p class="hx-n">你手上這把公開金鑰：<code data-sx="key">030b9e1fd9…a46245</code></p></div>
+      </div>
+      <p class="hx-n">簽名和鑰匙都是真的，用比特幣那一種算法簽的，私鑰沒有留下來。<span class="hx-js">你打的字只在這支手機或電腦裡算，不會傳出去。</span></p>
+      <p class="visually-hidden" aria-live="polite" data-sx="live"></p>
+      <script type="application/json">{"keys": {"boss": "030b9e1fd9a7ed6c4234402e35fc34354f75042bb52abaca8194007e972ea46245", "other": "031aef47686d5fe44513e042348675d154dc29a772e84c0d2e5c49218d466a0d4f"}, "cases": [{"text": "第 7 號｜夕陽下的渡輪｜投稿人小芸｜原檔指紋 b81e4c27", "sig": "cb130edb5bdaefd5788ccc4de0432331a7d1bae68fdd3482c05b77169c90dd63a3886775e0c269ca0897d43c9adcf65dfec247c9def21e1837bd824b2f976fe6", "boss": "內容沒被動過，而且是社長那把私鑰簽的。", "other": "這份簽名不是這把鑰匙的主人簽的。鑰匙拿錯，真的也會驗成不過。"}, {"text": "第 7 號｜夕陽下的渡輪｜投稿人阿哲｜原檔指紋 b81e4c27", "sig": "cb130edb5bdaefd5788ccc4de0432331a7d1bae68fdd3482c05b77169c90dd63a3886775e0c269ca0897d43c9adcf65dfec247c9def21e1837bd824b2f976fe6", "boss": "投稿人一改，整筆的指紋就變了，原來的簽名對不上。", "other": "內容被改過，這把鑰匙也不是社長的，對不上。"}, {"text": "第 7 號｜夕陽下的渡輪｜投稿人阿哲｜原檔指紋 b81e4c27", "sig": "ce8260a1dbabbcf97c184d994d33ec92731c948ecbc29e922b4355bd09682cef11936c42a019a57d11f3b02954baabddd22c0958d88bf4e45fcb347282f3176a", "boss": "偷改的人用自己的私鑰重簽了一份。你拿社長的公開金鑰來驗，對不上。", "other": "過了，可是這只證明「這把鑰匙的主人簽的」。鑰匙是陌生帳號給的，你驗到的是那個人，不是社長。"}, {"text": "第 7 號｜夕陽下的渡輪｜投稿人阿哲｜原檔指紋 b81e4c27", "sig": "73001eeab3c47c9a89c38107bb440fe152afb31a5521d67a90a7eb33ec2492e920ff895905392d095dd8122ca2edb96ff60451a2c482f369f3215c80f39cca57", "boss": "內容是假的，卻驗得過。簽名只看得出用了哪一把私鑰，看不出是誰按的。所以私鑰一外流，就要馬上通知大家換一把。", "other": "這份是用社長被偷走的私鑰簽的，拿別人的公開金鑰驗，對不上。"}]}</script>
     </div>
-    <p class="ae-tip ae-mt"><b>還剩一個前提：</b>大家手上的「社長的公開金鑰」，得是真的。所以它也要從可信的地方拿，例如社務會議上當面公布、每人各存一份。比特幣的做法是把這件事寫進帳裡：收款時，帳上就記下「這筆錢要由哪一把鑰匙簽，才能花」，核對的根據就在公開的帳本上。下面「公開金鑰什麼時候露出來」會再講。</p>
+    <div class="ae-prose ae-mt">
+      <p>這就補上了第一幕的破口：有人把原檔和登記簿上的指紋一起換掉。現在每筆登記都帶著社長的簽名。換過的登記，指紋變了，原來的簽名核對不過；他想重新簽一次，手上沒有社長的私鑰。用自己的私鑰簽？那拿社長的公開金鑰一核對，照樣不過。</p>
+    </div>
+    <p class="ae-tip ae-mt"><b>還剩一個前提：</b>大家手上的「社長的公開金鑰」，得是真的。所以它也要從可信的地方拿，例如社課當面給、每人各存一份。有人把暱稱改成「社長」再傳一把過來，你拿那把去驗，驗到的是他。比特幣的做法是把這件事寫進帳裡：收款時，帳上就記下「這筆錢要由哪一把鑰匙簽，才能花」，核對的根據就在公開的帳本上。下面「公開金鑰什麼時候露出來」會再講。</p>
     <p class="ae-key"><small>只記一句</small>簽名是替內容的指紋簽的：內容一改，簽名就不過；沒有私鑰，也簽不出新的。</p>
     <p class="ae-source">出處：<a href="https://csrc.nist.gov/glossary/term/digital_signature" target="_blank" rel="noopener">NIST 詞彙表〈digital signature〉</a>（依 NIST SP 800-107 的說法，數位簽名是先套用雜湊、再套用簽名運算的結果），2026-12-11 查；<a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">比特幣的原始論文</a>第 2 節（每位主人把上一筆交易與下一位主人的公開金鑰算成雜湊後簽名，同節附圖畫成兩者一起進入雜湊；收款人核對簽名），2026-12-11 下載全文核對；收款時帳上記下花費條件，見<a href="https://developer.bitcoin.org/devguide/transactions.html" target="_blank" rel="noopener">比特幣開發者指南〈Transactions〉</a>，2026-12-11 查。登記內容為教材示意，情境虛構。</p>
   </div>
@@ -138,7 +162,14 @@ takeaways:
       <li data-c="slate"><i class="bi bi-person-badge" aria-hidden="true"></i><span><b>不記名。</b>帳上沒有名字，只有一串串<a href="{{ '/education/crypto/wiki/address/' | relative_url }}">地址</a>（可以公開給別人的收款代號）。比特幣的原始論文說，隱私靠的就是這一點：大家看得到有人轉了多少給某人，卻不知道是誰。</span></li>
       <li data-c="key"><i class="bi bi-link-45deg" aria-hidden="true"></i><span><b>一直用同一個地址，收支會被連在一起。</b>同一個地址收了十筆、付了五筆，別人一查就能把這些串成一條線。哪天有人知道這個地址是你的，整條線就跟著曝光。</span></li>
     </ul>
-    <p class="ae-tip ae-mt"><b>每次收款用新地址：</b>Bitcoin.org 的常見問答建議這樣做，也說多數現在的錢包會自動替每次收款產生新地址，舊地址收到的錢仍然是你的。比特幣的原始論文也寫，每筆交易用一對新的鑰匙，讓別人難以把它們連到同一個人。不過論文同時提醒：一次把好幾筆收款合在一起花（手上沒有剛好的那一筆時常常得這樣做，第四幕會講），就會露出它們屬於同一個人。地址怎麼給、要選哪個網路，見錢包頁<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#usdt-network">同一個 USDT，不同網路</a>。</p>
+    <p class="ae-tip ae-mt"><b>每次收款用新地址：</b>Bitcoin.org 的常見問答建議這樣做，也說多數現在的錢包會自動替每次收款產生新地址，舊地址收到的錢仍然是你的。鑰匙變多了也不用一把一把記，錢包替你管，你要顧好的還是那一組助記詞。地址怎麼給、要選哪個網路，見錢包頁<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#usdt-network">同一個 USDT，不同網路</a>。</p>
+    <div class="ae-prose ae-mt">
+      <p>比特幣的原始論文也寫，每筆交易用一對新的鑰匙，讓別人難以把它們連到同一個人。</p>
+      <p>換了地址，還有一種情況會露餡。論文同時提醒：一次把好幾筆收款合在一起花（手上沒有剛好的那一筆時常常得這樣做，第四幕會講），就會露出它們屬於同一個人。別人看到的畫面會像這樣：</p>
+    </div>
+    <div class="ae-scrs si-one">
+      <figure class="ae-scr"><p class="ae-scr__t">查帳網頁・你付 60 給明信片攤</p><dl><div class="is-key"><dt>交出去</dt><dd>甲地址 30（昨天收的）<br>乙地址 50（今天收的）</dd></div><div><dt>去處</dt><dd>明信片攤 60<br>新地址 20，找回來的</dd></div></dl><figcaption>甲、乙並排在同一筆的「交出去」，別人就猜得到：兩個地址是同一個人的。（示意，數字好算就好，沒算手續費）</figcaption></figure>
+    </div>
     <p class="ae-key"><small>只記一句</small>比特幣的帳不記名但公開；一直用同一個地址，收支會被連在一起。</p>
     <p class="ae-source">出處：<a href="https://bitcoin.org/en/faq" target="_blank" rel="noopener">Bitcoin.org〈Frequently Asked Questions〉</a>（“Bitcoin is not anonymous”“leaves extensive public records”；多數錢包每次收款產生新地址，重複使用同一個地址讓別人更容易把付款連在一起），2026-12-11 讀原文核對；<a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">比特幣的原始論文</a>第 10 節（讓公開金鑰保持匿名；每筆交易用一對新的金鑰；多筆收款合併花費會露出屬於同一人），2026-12-11 下載全文核對。地址可以按地址查紀錄，見知識庫〈<a href="{{ '/education/crypto/wiki/address/' | relative_url }}">地址</a>〉。Bitcoin.org 是介紹比特幣的網站，自己聲明不是官方網站，見 <a href="https://bitcoin.org/en/about-us" target="_blank" rel="noopener">Bitcoin.org〈About us〉</a>（2026-12-11 查）。</p>
   </div>
@@ -151,20 +182,16 @@ takeaways:
       <h2>公開金鑰什麼時候露出來？要看收款方式</h2>
     </div>
     <div class="ae-prose">
-      <p><b>這一段是為第五幕的量子電腦問題鋪路，</b>細節多一點；趕時間可以先跳過，讀到第五幕再回來看。</p>
-      <p>前面說「拿公開金鑰核對簽名」。可是在比特幣的帳上，公開金鑰不一定一開始就看得到。有一種常見的收款方式是這樣的：收款時，帳上只記下這把公開金鑰的<b>指紋</b>；等到要花這筆錢，交易裡才附上完整的公開金鑰和簽名。每台電腦先檢查這把公開金鑰算出來的指紋，和當初記下的對不對得上，再核對簽名。</p>
-      <p>也有收款方式在收款時就把公開金鑰記在帳上，各種方式的差別，見專欄<a href="{{ '/technical/bitcoin-quantum-signatures/' | relative_url }}#keys">〈收款時，別人看得到哪把公鑰？〉</a>。</p>
+      <p><b>這一段是為第五幕的量子電腦問題鋪路，</b>趕時間可以先跳過，讀到第五幕再回來看。</p>
+      <p>前面說「拿公開金鑰核對簽名」。可是在比特幣的帳上，你的公開金鑰不一定一開始就看得到。拿一種常見的收款方式，跟著同一筆錢走兩天：</p>
     </div>
-    <div class="ae-datatable-wrap">
-      <table class="ae-datatable ae-datatable--text">
-        <caption class="visually-hidden">以一種常見的收款方式為例，公開金鑰在帳上什麼時候露出來</caption>
-        <thead><tr><th scope="col">什麼時候</th><th scope="col">帳上看得到什麼</th><th scope="col">為什麼</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">收到這筆錢時</th><td>公開金鑰的指紋</td><td>記下「之後要由哪一把鑰匙簽，才能花」</td></tr>
-          <tr><th scope="row">花掉這筆錢時</th><td>完整的公開金鑰＋簽名</td><td>讓每台電腦核對：鑰匙對得上指紋，簽名也過</td></tr>
-          <tr><th scope="row">花掉之後</th><td>這把公開金鑰一直留在公開的帳上</td><td>帳不會刪；同一把鑰匙若還控制別的款項，那些款項的公開金鑰也等於公開了</td></tr>
-        </tbody>
-      </table>
+    <div class="ae-scrs">
+      <figure class="ae-scr"><p class="ae-scr__t">今天：小安付 0.03 枚給你</p><dl><div><dt>誰簽名</dt><dd>小安，用小安的私鑰</dd></div><div><dt>附上</dt><dd>小安的公開金鑰＋小安的簽名</dd></div><div class="is-key"><dt>帳上記下</dt><dd>你的公開金鑰的指紋</dd></div></dl><figcaption>收款的你不用簽名。你的公開金鑰還沒露出來，帳上只有它的指紋，意思是「之後要由這把鑰匙簽，才能花」。</figcaption></figure>
+      <figure class="ae-scr"><p class="ae-scr__t">明天：你拿這筆付給小恩</p><dl><div><dt>誰簽名</dt><dd>你，用你的私鑰</dd></div><div class="is-key"><dt>附上</dt><dd>你的公開金鑰＋你的簽名</dd></div><div><dt>帳上記下</dt><dd>小恩的公開金鑰的指紋</dd></div></dl><figcaption>每台電腦檢查兩件事：你附上的公開金鑰，算出來的指紋和昨天記下的一樣嗎？再拿它驗你的簽名，過不過？</figcaption></figure>
+    </div>
+    <div class="ae-prose">
+      <p>花掉之後，你這把公開金鑰就一直留在公開的帳上，帳不會刪。同一把鑰匙要是還管著別的款項，那些款項的公開金鑰也等於公開了。</p>
+      <p>也有收款方式在收款時就把公開金鑰記在帳上，各種方式的差別，見專欄<a href="{{ '/technical/bitcoin-quantum-signatures/' | relative_url }}#keys">〈收款時，別人看得到哪把公鑰？〉</a>。</p>
     </div>
     <p class="ae-tip ae-mt"><b>這一段第五幕會用到：</b>公開金鑰露出來本身不危險，因為從公開金鑰推不回私鑰。但有人擔心未來的電腦能做到這件事，所以「公開金鑰露出多久」會變成一個問題。{% include ai-learn/chref.html module=mod slug="limits" anchor="which-layer" label="第五幕：量子電腦打到哪一層" %}會接著講。</p>
     <details class="ae-reveal ae-mt"><summary>往深一層：比特幣的簽名靠什麼數學？</summary><div>

@@ -13,7 +13,7 @@ use_ai_learn: true
 use_glightbox: true
 ai_module: skill-tour
 ai_chapter: loops
-lead: 週報不只一步：先整理筆記、再寫初稿、再檢查，最後才寄出。史旺姬想把幾支 Skill 串成一條流程，讓它自己做、自己檢查，而「寄出」那一步，要鎖在她自己手上。
+lead: AI 寫完東西，可以交給另一個 AI 挑錯，不過就自己改；接上信箱以後，它連信都寄得出去。那什麼時候該停？「寄出」那一步又該由誰按？這一幕拿史旺姬每週五要交的一頁報告，從頭走一遍。
 question: 幾支 Skill 串起來之後，怎麼讓它自己檢查、知道什麼時候該停，又不會擅自把信寄出去？
 hero_illus:
   code: L1
@@ -44,11 +44,12 @@ band_next: 說明書寫了「寄出前先問我」，AI 為什麼還是可能自
       <h2>寫的和評的分開，而且一定要寫停止條件</h2>
     </div>
     <div class="ae-prose">
-      <p>史旺姬在一家替人做活動服的小公司實習。每週五，她要把筆記整理成一頁週報，讓主管知道這週做了什麼、下週要做什麼、卡在哪裡。這週她把 12 則筆記貼給 AI，請它寫。第一稿有三個地方不對：兩句寫錯，一則漏掉。先自己找找看。</p>
+      <p>史旺姬在一家替人做活動服的小公司實習。和她一起做這個案子的同事叫阿哲。每週五，她要把筆記整理成一頁週報，讓主管知道這週做了什麼、下週要做什麼、卡在哪裡。主管看完會回一句話，例如「先問工廠，加背號一件多少錢」。這週她把 12 則筆記貼給 AI，請它寫。第一稿有三個地方不對：兩句寫錯，一則漏掉。先自己找找看。</p>
     </div>
     {% include ai-learn/weekly.html show="notes,draft" plain=true cap="週報每一句後面的小數字，是出自第幾則筆記。" %}
     <details class="ae-more"><summary>找完再打開：第一稿被退回哪三條</summary>
       {% include ai-learn/weekly.html show="draft,back" cap="紅底兩句，筆記裡找不到根據。漏掉的那一則，在第一稿上看不出來，要拿筆記一則一則對。" %}
+      <p><strong>第 9 則「打電話沒人接」也沒寫進去，為什麼不算漏？</strong>主管要知道的是結果，「社區還沒回」已經講到了。第 8 則「樣品洗過不掉字」，整頁沒有一句帶到，才算漏。</p>
     </details>
     <div class="ae-prose ae-mt"><p>退回這三條的，是另一個 AI。它沒參與寫稿，手上只有 12 則筆記、第一稿和一條規矩：週報寫的，筆記裡要找得到；筆記有的，週報不能漏。寫稿的 AI 照著改，改完再送檢查，過了才交給史旺姬。這樣一圈一圈自己轉，叫做 Loop（迴圈）。</p></div>
 <div class="ae-dg">
@@ -78,8 +79,8 @@ band_next: 說明書寫了「寄出前先問我」，AI 為什麼還是可能自
 
     <h3 class="ae-mt" style="color:var(--ae-navy)">第一個 AI 寫完，誰交給第二個？</h3>
     <div class="ae-grid ae-grid--start" style="--cols:2">
-      <div class="ae-card" data-c="slate"><div class="ae-card__icon"><i class="bi bi-phone" aria-hidden="true"></i></div><h3>手機、網頁的聊天視窗：你自己貼</h3><p>第二個對話不會自己冒出來。你複製週報，開新對話，貼上筆記、週報和檢查的規矩；它退回的幾條，再貼回第一個對話。每一圈都要你在場。前面的討論不用貼，它才像第一次看到的人。</p></div>
-      <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-pc-display" aria-hidden="true"></i></div><h3>電腦上的 Claude Code、Codex：它自己派</h3><p>你多講一句：「照格式寫週報。寫完交給另一個沒參與的 AI，對照完成條件檢查；不通過就改。」它會另外開一個 AI 去檢查，等結果回來再接著改。這句寫進說明書，下次就不用再講。</p></div>
+      <div class="ae-card" data-c="slate"><div class="ae-card__icon"><i class="bi bi-phone" aria-hidden="true"></i></div><h3>手機、網頁的聊天視窗：你自己貼</h3><p>第二個對話不會自己冒出來。你複製週報，開新對話，貼上筆記、週報和檢查的規矩；它退回的幾條，再貼回第一個對話。每一圈都要你在場。前面的討論不用貼。同一個 ChatGPT 也可以：開新對話時選「臨時對話」，看得到個人化選項就選「非個人化」，它這次不用記憶，才像第一次看到的人（<a href="https://help.openai.com/en/articles/8914046-temporary-chat-faq" target="_blank" rel="noopener">OpenAI 官方說明</a>，2026-12-30 查閱）。</p></div>
+      <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-laptop" aria-hidden="true"></i></div><h3>電腦上的 Claude Code、Codex：它自己派</h3><p>你多講一句：「照格式寫週報。寫完交給另一個沒參與的 AI，對照完成條件檢查；不通過就改。」它會另外開一個 AI 去檢查，等結果回來再接著改；要問你的時候，就停在同一個視窗裡問。史旺姬這次用的是這一種。這句寫進說明書，下次就不用再講。</p></div>
     </div>
 
     <h3 class="ae-mt" style="color:var(--ae-navy)">退回一次、改一次，算一輪</h3>
@@ -98,7 +99,7 @@ band_next: 說明書寫了「寄出前先問我」，AI 為什麼還是可能自
         </ul>
         <p style="margin:.75rem 0 0">沒寫停止條件，它可能一整晚都在重做同一件事。</p>
       </div>
-    <p class="ae-tip ae-mt"><b>兩個 AI 會不會一起漏掉？</b>會。所以最後史旺姬還要抽三句，自己翻回筆記對。看得出該抽哪一句，靠的是她懂這個案子。請 AI 寫程式也一樣：你看得懂它在做什麼，才知道哪裡要多試一次（史旺基的建議）。</p>
+    <p class="ae-tip ae-mt"><b>兩個 AI 會不會一起漏掉？</b>會。所以最後史旺姬還要抽查，兩個方向都要：從週報抽三句，翻回筆記找根據，抓得到編出來的；從筆記抽三則，到週報裡找，抓得到漏掉的。洗樣品那一則，只有從筆記這邊找才看得見。看得出該抽哪一句，靠的是她懂這個案子。請 AI 寫程式也一樣：你看得懂它在做什麼，才知道哪裡要多試一次（史旺基的建議）。</p>
     <details class="ae-more"><summary>打開看：為什麼要另外找檢查員、停止條件怎麼定，原作者怎麼說</summary>
       <div class="ae-prose">
 <p>〈Prompt 進階〉第一幕畫過一條時間線：從問一句、給資料、寫成說明書，走到設計一個會自己檢查的流程（複習：{% include ai-learn/chref.html module=pw slug="frameworks" anchor="loop" label="從一句神 Prompt 到設計流程" %}）。Addy Osmani 在〈Loop Engineering〉裡的說法是：<strong>與其一直當那個提示 AI 的人，不如把自己換掉，設計一個替你做這件事的系統。</strong>他也說，Skill 讓你不用像金魚一樣，每次對話都重新解釋同一套背景。</p>
@@ -124,7 +125,7 @@ band_next: 說明書寫了「寄出前先問我」，AI 為什麼還是可能自
         <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>把檢查條件放寬，讓它先過</span></button></li>
       </ul>
       <div class="ae-quiz__result" tabindex="-1" hidden>
-        <strong data-ae-verdict></strong> 答案是 C。同樣的結果出現兩次，代表再轉下去也學不到新東西，該把問題交回給人。
+        <strong data-ae-verdict></strong> 答案是 C。同樣的結果出現兩次，代表再轉下去也學不到新東西，該把問題交回給人。史旺姬回了一句「還沒定，寫未定」，下一圈就過了。
         <ul class="ae-quiz__why">
           <li><b>A 再跑一圈</b>：輸入沒變，結果通常也不會變，只是多花時間。</li>
           <li><b>B 自己檢查</b>：寫的人看過自己的理由，容易被說服；沒參與寫的檢查員才不會被牽著走。而且同樣的結果已經出現兩次，再檢查一次也不會變。</li>
@@ -145,7 +146,7 @@ band_next: 說明書寫了「寄出前先問我」，AI 為什麼還是可能自
       <h2>{% include education/kt.html t="把史旺姬的週報｜畫成一張流程圖" %}</h2>
     </div>
     <div class="ae-prose">
-      <p>停下來問的那一條，史旺姬回了一句「還沒定，寫未定」，下一圈就過了。把整件事畫出來，她從頭到尾只碰兩次手機：貼上筆記，和最後看過按「可以」。</p>
+      <p>停下來問的那一條，史旺姬回了一句「還沒定，寫未定」，下一圈就過了。把整件事畫出來，順利的時候，她只要出手兩次：貼上筆記，和最後看過按「可以」。這次多一次，是回答它的問題。</p>
       <p>圖上多了一支整理會議紀錄的 Skill，因為她開會的筆記也想這樣做。<strong>方塊是一支 Skill 或一個步驟，箭頭是交接，菱形是判斷或閘門。</strong></p>
     </div>
 <figure class="ae-fig">
@@ -178,7 +179,7 @@ band_next: 說明書寫了「寄出前先問我」，AI 為什麼還是可能自
       <span class="ae-lesson__tag"><i class="bi bi-diagram-2" aria-hidden="true"></i>五種接法，收成一張圖</span>
       <h2>同一場迎新，工作是你拆的，還是 AI 拆的？</h2>
     </div>
-    <div class="ae-prose"><p>週報流程圖用了其中三種接法。另外兩種叫「平行」和「主管分派」，看起來很像，差在工作是誰拆開的。拿資訊社辦迎新來比：</p></div>
+    <div class="ae-prose"><p>「接法」是方塊和方塊怎麼連。週報流程圖用了三種：串接、分流、評審；史旺姬按「可以」的那道閘門是關卡，不算接法。另外兩種叫「平行」和「主管分派」，看起來很像，差在工作是誰拆開的。拿資訊社辦迎新來比：</p></div>
     <figure class="ae-dg" data-dg>
       <figcaption class="ae-dg__title"><i class="bi bi-people" aria-hidden="true"></i>資訊社辦迎新，五種接法各長這樣</figcaption>
       <div class="lp-ways">
@@ -206,8 +207,7 @@ band_next: 說明書寫了「寄出前先問我」，AI 為什麼還是可能自
       </table>
     </div>
     </details>
-<p class="ae-tip"><b>官方的提醒：</b>能用簡單的，就不要用複雜的。先找最簡單的解法，真的需要時才加複雜度；有時候，根本不需要做成一整套流程。</p>
-<p class="ae-key"><small>只記一句</small>每支 Skill 是一個方塊，箭頭是交接：先畫出流程圖，再決定哪個方塊交給 AI、哪個閘門留給人。</p>
+<p class="ae-key"><small>只記一句</small>事先就知道怎麼分，用平行；要看情況才知道怎麼分，交給主管 AI 拆。</p>
     <p class="ae-source">出處：<a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic〈Building effective agents〉(2024-12-19)</a>（平行與主管分派的差別：2026-12-29 查閱）；迎新和辦公室的例子、評審優化的停止條件（兩次、三輪）為教材示意，不是 Anthropic 原文。</p>
   </div>
 </section>
@@ -236,9 +236,10 @@ band_next: 說明書寫了「寄出前先問我」，AI 為什麼還是可能自
       <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></div><h3>第二次：設在工具裡</h3><p>寄出、刪檔、付款這類收不回來的動作，在工具的權限設定裡改成「每次都要你按可以」。不是你設定的工具，就把這張清單交給負責設定的人。</p></div>
     </div>
     <h3 class="ae-mt" style="color:var(--ae-navy)">你用的 ChatGPT，鎖在哪裡？</h3>
+    <div class="ae-prose"><p>先看它有沒有接到你的信箱。用 Google 帳號登入，不等於接了 Gmail。到網頁版的設定，打開 Plugins 找 Gmail：還要你安裝或連接，就是沒接。</p></div>
     <ul class="ae-iconlist">
-      <li data-c="slate"><i class="bi bi-envelope-slash" aria-hidden="true"></i><span><b>沒接信箱：它寄不了。</b>信只寫在對話裡，要你自己複製去寄。</span></li>
-      <li data-c="key"><i class="bi bi-shield-lock" aria-hidden="true"></i><span><b>接了信箱：把權限調成每次都問。</b>在網頁版打開設定，進 Plugins 的 Permissions，選「Always ask」。它要寄信時可能會跳出一張確認卡；按「Deny」，這個動作就不做，信不會寄出去。看得到哪些選項，會因帳號和外掛而不同。</span></li>
+      <li data-c="slate"><i class="bi bi-envelope" aria-hidden="true"></i><span><b>沒接信箱：它寄不了。</b>信只寫在對話裡，要你自己複製去寄。</span></li>
+      <li data-c="key"><i class="bi bi-shield-lock" aria-hidden="true"></i><span><b>接了信箱：把權限調成每次都問。</b>一樣在 Plugins 裡，進 Permissions，選「Always ask」。它要寄信時可能會跳出一張確認卡；按「Deny」，這個動作就不做，信不會寄出去。看得到哪些選項，會因帳號和外掛而不同。</span></li>
     </ul>
     <details class="ae-more"><summary>打開看：Claude Code 的權限規則怎麼擋，和 Whitemon 的觀察</summary>
       <div class="ae-prose">
@@ -248,7 +249,7 @@ band_next: 說明書寫了「寄出前先問我」，AI 為什麼還是可能自
     </details>
 <p class="ae-tip"><b>每糾正一次，先想能不能變成一道檢查：</b>Lauren Tan 在 AI Engineer CODE 2026 的演講裡建議，每次糾正 AI 的時候，先想想這件事能不能變成一道對就過、錯就擋的檢查，而不是在說明文件裡再多加一行；寫在程式裡的檢查，每次結果都一樣，你也比較敢相信它。想看 Claude Code 怎麼設定「這些動作要先問我」，可以接著讀〈AI 寫程式上手〉的{% include ai-learn/chref.html module=cab slug="handoff" anchor="permission" label="要擋下發布，就設定工具權限" %}。</p>
 <p class="ae-key"><small>只記一句</small>重要的規則寫兩次：一次寫進說明書講理由，一次設在工具裡擋住。</p>
-    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">Claude Code Docs〈Configure permissions〉</a>；<a href="https://code.claude.com/docs/en/common-workflows" target="_blank" rel="noopener">Claude Code Docs〈Common workflows〉plan mode</a>；<a href="https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt" target="_blank" rel="noopener">OpenAI〈Managing app permissions in ChatGPT〉（2026-12-29 查閱）</a>；<a href="https://support.discord.com/hc/zh-tw/articles/10543994968087" target="_blank" rel="noopener">Discord〈頻道權限設定簡介〉（2026-12-29 查閱）</a>；<a href="https://x.com/0xWhitemon/status/2119430401701621865" target="_blank" rel="noopener">Whitemon〈Harness, Loop, Graph〉(X，2026-11-08)</a>；<a href="https://ai.engineer/code/2026/talks/lauren-tan" target="_blank" rel="noopener">Lauren Tan〈All Code Is Slop (Except Mine)〉AI Engineer CODE 2026（演講逐字稿約 1:04:37）</a>；說明書例句為教材示意。</p>
+    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">Claude Code Docs〈Configure permissions〉</a>；<a href="https://code.claude.com/docs/en/common-workflows" target="_blank" rel="noopener">Claude Code Docs〈Common workflows〉plan mode</a>；<a href="https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt" target="_blank" rel="noopener">OpenAI〈Managing app permissions in ChatGPT〉（2026-12-29 查閱）</a>、<a href="https://help.openai.com/en/articles/11487775-connectors-in-chatgpt" target="_blank" rel="noopener">〈Connected apps in ChatGPT〉（2026-12-30 查閱）</a>；<a href="https://support.discord.com/hc/zh-tw/articles/10543994968087" target="_blank" rel="noopener">Discord〈頻道權限設定簡介〉（2026-12-29 查閱）</a>；<a href="https://x.com/0xWhitemon/status/2119430401701621865" target="_blank" rel="noopener">Whitemon〈Harness, Loop, Graph〉(X，2026-11-08)</a>；<a href="https://ai.engineer/code/2026/talks/lauren-tan" target="_blank" rel="noopener">Lauren Tan〈All Code Is Slop (Except Mine)〉AI Engineer CODE 2026（演講逐字稿約 1:04:37）</a>；說明書例句為教材示意。</p>
   </div>
 </section>
 
@@ -259,8 +260,21 @@ band_next: 說明書寫了「寄出前先問我」，AI 為什麼還是可能自
       <h2>AI 採用階梯：每升一級，人的工作往上移一層</h2>
     </div>
     <div class="ae-prose">
-      <p>下午五點，十個 AI 把十份結果一起交回來，社長一個人看不完。後來多派一個檢查員 AI，先把有漏的退回去，社長只看剩下的兩份。「看不完」是瓶頸，「有漏先退回」是護欄。</p>
-      <p>打造 Claude Code、在 Anthropic 負責這個產品的 Boris Cherny，把各個團隊走過的過程畫成一張表，2026 年 7 月貼在 LinkedIn。他特別強調：<strong>每一級都不是多花點 AI 用量就能往前走；要升下一級，得先找出並拆掉下一組瓶頸，再建好下一組護欄。</strong></p>
+      <p>下午五點，十個 AI 把十份結果一起交回來，社長一個人看不完。後來多派一個檢查員 AI，先把有漏的八份退回去，社長只看剩下的兩份。「看不完」是<strong>瓶頸</strong>，「有漏先退回」是<strong>護欄</strong>。</p>
+      <p>可是退回去的八份改完，又一起送上來，社長還是看不完。這是下一個瓶頸。這次的護欄換成人：三位幹部先看，每人只交一頁給社長。瓶頸換了位置，社長的工作也往上移了一層。</p>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-people" aria-hidden="true"></i>資訊社辦迎新，社長一級一級往上（我的例子）</div>
+      <ul class="ae-iconlist">
+        <li data-c="slate"><i class="bi bi-person-check" aria-hidden="true"></i><span><b>第 1 級：</b>社長陪著一個 AI 寫公告，每一句都自己看。</span></li>
+        <li data-c="slate"><i class="bi bi-list-task" aria-hidden="true"></i><span><b>第 2 級：</b>十個 AI 同時做海報、名單、採買，全部等社長看。</span></li>
+        <li data-c="key"><i class="bi bi-diagram-3" aria-hidden="true"></i><span><b>第 3 級：</b>社長只交代活動、餐點、報名三位幹部。活動幹部那天請三個 AI 各想一個破冰遊戲，再請第四個檢查：超過 30 分鐘的退回，要買的東西買不到的退回。幹部自己看過，才交一頁給社長：三個遊戲、各幾分鐘、要買什麼。</span></li>
+        <li data-c="slate"><i class="bi bi-compass" aria-hidden="true"></i><span><b>第 4 級：</b>社長只給目標：這學期留住 30 個新生。要想的變成哪些事值得交出去、每一種配什麼檢查。</span></li>
+      </ul>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>這四級取自一張真的表。打造 Claude Code、在 Anthropic 負責這個產品的 Boris Cherny，把各個團隊走過的過程畫下來，2026 年 7 月貼在 LinkedIn。他特別強調：<strong>每一級都不是多花點 AI 用量就能往前走；要升下一級，得先找出並拆掉下一組瓶頸，再建好下一組護欄。</strong></p>
+      <p>表上第 3 級寫「約 100 個」，數的是同時在做事的 AI，那是寫程式的團隊才會碰到的量，例如一次修一百個小錯。辦迎新用不到那麼多。「管理者的管理者」就是上面的社長：幹部帶 AI，社長帶幹部；幹部也可以換成 AI。</p>
     </div>
 <figure class="ae-fig">
       <a class="portfolio-lightbox" data-gallery="skill-tour-loops" data-type="image" href="{{ '/assets/img/ai-learn/skill-tour/skill-adoption-steps.svg' | relative_url }}">
@@ -271,15 +285,6 @@ band_next: 說明書寫了「寄出前先問我」，AI 為什麼還是可能自
       </a>
       <figcaption>圖 3：AI 採用階梯。依 Boris Cherny〈Steps of AI Adoption〉(2026-07-16) 翻譯整理，只取角色、AI 數量與瓶頸三欄；AI 數量是原表的量級。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
     </figure>
-    <div class="ae-widget ae-widget--flat ae-mt">
-      <div class="ae-widget__label"><i class="bi bi-people" aria-hidden="true"></i>拿資訊社辦迎新來看（我的例子，不是原表的內容）</div>
-      <ul class="ae-iconlist">
-        <li data-c="slate"><i class="bi bi-person-check" aria-hidden="true"></i><span><b>第 1 級：</b>社長陪著一個 AI 寫公告，每一句都自己看。</span></li>
-        <li data-c="slate"><i class="bi bi-list-task" aria-hidden="true"></i><span><b>第 2 級：</b>十個 AI 同時做海報、名單、採買，全部等社長看。</span></li>
-        <li data-c="key"><i class="bi bi-diagram-3" aria-hidden="true"></i><span><b>第 3 級：</b>社長只交代活動、餐點、報名三位幹部，幹部各帶一批 AI，檢查過才往上交。幹部也換成 AI，就是表上的「管理者的管理者」；「約 100 個」數的是同時在做事的 AI。</span></li>
-        <li data-c="slate"><i class="bi bi-compass" aria-hidden="true"></i><span><b>第 4 級：</b>社長只給目標：這學期留住 30 個新生。要想的變成哪些事值得交出去、每一種配什麼檢查。</span></li>
-      </ul>
-    </div>
     <details class="ae-more"><summary>打開看：這張表的由來，和換成史旺姬的週報各是哪一級</summary>
       <div class="ae-prose">
 <p>打造 Claude Code、在 Anthropic 負責這個產品的 Boris Cherny，2026 年 7 月在 LinkedIn 分享：他看著各個團隊導入 AI，一直看到同樣的四個步驟，於是畫成一張表〈Steps of AI Adoption〉。表上其實有 0 到 4 共五級，第 0 級是「被擋住」，他說的四步是從那裡往上。</p>

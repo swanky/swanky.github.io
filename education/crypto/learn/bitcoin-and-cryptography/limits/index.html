@@ -13,6 +13,9 @@ use_ai_learn: true
 use_glightbox: true
 ai_module: bitcoin-and-cryptography
 ai_chapter: limits
+chapter_css: true
+band_next: 有新鎖了，為什麼不直接換？
+band_to: status
 lead: 前四幕拆完，史旺姬手上有四樣工具：指紋、簽名、算題、找零。報告前一天，她回頭檢查社長那則轉貼，也想到另一個問題：如果有人把大部分的機器都握在手上呢？
 question: 社長轉來的「量子電腦要破解比特幣」，到底威脅到哪一層？還有什麼是這套做法本來就擋不住的？
 hero_illus:
@@ -39,14 +42,25 @@ takeaways:
       <h2>握有過半算力的人，做得到和做不到的事</h2>
     </div>
     <p class="ae-tip ae-tip--warn"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><span><b>讀完你會用得到：</b>有人說「量子電腦快破解了，趕快把幣轉到我給的安全地址」，先停下來，那是要你轉幣的詐騙說法（完整說明在<a href="#three-questions">本幕最後一段</a>）。看到量子或算力新聞，本幕會教你先問三個問題：打到哪一層、做到了還是估算、規則和錢包改了沒。</span></p>
-    <div class="ae-prose">
+    <div class="ae-prose ae-mt">
       <p>社長看完前四幕的筆記，在群組追問：「比特幣沒有社長。那如果有人買下全世界一大半的挖礦機器，不就他說了算？」</p>
-      <p>{% include ai-learn/chref.html module=mod slug="mining" anchor="split" label="第三幕" %}講過，兩台電腦同時寫出下一頁時，大家跟著累積工作量最多的那條。所以掌握全網一半以上運算能力（常簡稱<b>算力</b>）的人，確實能比其他人加起來更快寫出新的頁，必要時還能另寫一條追過去。這種情況叫<b>多數算力攻擊</b>，常被叫成「51% 攻擊」：51% 就是「過半」的意思，只要比其他人加起來多一點點就算。不過過半不是一條硬線：開發者指南寫，不到一半算力的人也還有不小的機會做到這類攻擊，只是算力越少越難。</p>
+      <p>{% include ai-learn/chref.html module=mod slug="mining" anchor="split" label="第三幕" %}講過，兩台電腦同時寫出下一頁時，大家跟著累積工作量最多的那條。所以掌握全網一半以上運算能力（常簡稱<b>算力</b>）的人，確實能比其他人加起來更快寫出新的頁，必要時還能另寫一條追過去。這種情況叫<b>多數算力攻擊</b>，常被叫成「51% 攻擊」：51% 就是「過半」的意思，只要比其他人加起來多一點點就算。不過過半不是一條硬線：開發者指南寫，不到一半算力的人也還有不小的機會做到這類攻擊，只是算力越少越難，下面會算給你看。</p>
       <p>重點在後半句：寫得快，能拿來做什麼？Bitcoin.org 常見問答和比特幣的原始論文都把答案分成兩邊。</p>
     </div>
     <div class="ae-grid ae-grid--start" style="--cols:2">
       <div class="ae-yn" data-c="key"><i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i><div><h3>做得到：擋、撤最近的帳</h3><p>讓某些交易一直沒被收進區塊；把<b>自己</b>最近付出去的錢收回來，例如先付錢拿到貨，再用自己算的那條鏈蓋過去，讓那筆付款被撤銷。最近才確認的交易，因此可能被撤銷。</p></div></div>
       <div class="ae-yn" data-c="history"><i class="bi bi-shield-check" aria-hidden="true"></i><div><h3>做不到：動別人的幣、多發</h3><p>沒有私鑰，就簽不出別人的那筆交易（{% include ai-learn/chref.html module=mod slug="signature" anchor="public-key" label="第二幕" %}）。憑空多發新幣、多拿獎勵也不行：負責檢查帳本的每一台電腦（叫<b>節點</b>）不接受違規的區塊，算得再快，寫出來的頁也沒人收。</p></div></div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>「把付出去的錢收回來」聽起來很怪：賣家明明看過錢進來。跟著買鏡頭的 0.04 枚看一次：</p>
+    </div>
+    <div class="ae-scrs">
+      <figure class="ae-scr"><p class="ae-scr__t">賣家的手機・上午</p><dl><div><dt>收到</dt><dd>0.04 枚</dd></div><div><dt>記在</dt><dd>第 14 頁</dd></div><div class="is-key"><dt>確認</dt><dd>1 個</dd></div></dl><figcaption>錢進來了。賣家沒多等，把鏡頭寄出去。</figcaption></figure>
+      <figure class="ae-scr"><p class="ae-scr__t">買家自己寫的另一條</p><dl><div class="is-bad"><dt>第 14 頁</dt><dd>同一筆錢，付給他自己的另一個地址</dd></div><div><dt>後面幾頁</dt><dd>先寫好，藏著不公布</dd></div></dl><figcaption>他的機器比其他人加起來還快，寫得比公開的那條還長，再一次公布。</figcaption></figure>
+      <figure class="ae-scr"><p class="ae-scr__t">賣家的手機・下午</p><dl><div class="is-bad"><dt>收到</dt><dd>這筆不算了</dd></div><div><dt>原因</dt><dd>同一筆錢已經花在別處</dd></div><div><dt>鏡頭</dt><dd>在路上，追不回來</dd></div></dl><figcaption>大家改跟著累積工作量比較多的那條，賣家看到的也跟著變。（三張都是示意）</figcaption></figure>
+    </div>
+    <div class="ae-prose">
+      <p>和第三幕那次分岔差在哪？那次鏡頭款只是回去排隊，等下一頁再收；這次同一筆錢先付給了他自己，而{% include ai-learn/chref.html module=mod slug="change" anchor="no-balance" label="每筆收款只能花一次" %}，原本那筆就再也收不進來了。</p>
     </div>
     <figure class="ae-fig ae-mt">
       <a class="portfolio-lightbox" data-gallery="bitcoin-and-cryptography-limits" data-type="image" href="{{ '/assets/img/diagrams/bitcoin-and-cryptography/btc-majority-limits.svg' | relative_url }}">
@@ -58,15 +72,30 @@ takeaways:
       <figcaption>圖：多數算力搶到的是「寫下一頁」，拿不到別人的私鑰。依比特幣的原始論文第 11 節與 Bitcoin.org 常見問答整理。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
     </figure>
     <div class="ae-prose ae-mt">
-      <p>還有兩個限制。第一，<b>越舊的帳越費工</b>：要撤銷一筆交易，得把它後面的每一個區塊重算一遍，再追過其他人繼續往下寫的進度；帳越舊，要重算的越多，也得把過半算力握得越久。比特幣的原始論文算過的是另一種情況：算力不到一半的人，落後的區塊越多，追上的機率掉得越快。所以危險的門檻在「過半」。這正是{% include ai-learn/chref.html module=mod slug="mining" anchor="confirmations" label="第三幕的確認數" %}在保護的東西。第二，<b>這股力量不見得留得住</b>：常見問答寫，要一直握有它，得投入和全世界其他挖礦的人加起來一樣多的機器。比特幣的原始論文另外比較過兩條路：有這麼多算力的人，老老實實照規則挖新幣賺到的，可能比拿去騙人還多。</p>
+      <p>還有兩個限制。第一，<b>越舊的帳越難翻</b>：要撤銷一筆交易，得把它後面的每一頁重算一遍，再追過其他人繼續往下寫的進度。追不追得上，用你學過的機率就算得出來：</p>
+    </div>
+    <div class="ae-dg li-odds">
+      <p class="ae-dg__title"><i class="bi bi-bar-chart-line" aria-hidden="true"></i>已經落後 6 頁，還追得上的機會</p>
+      <ul>
+        <li style="--w:0.6%"><b>握有 10%</b><i aria-hidden="true"></i><span>0.0002%</span></li>
+        <li style="--w:0.6%"><b>握有 30%</b><i aria-hidden="true"></i><span>0.6%</span></li>
+        <li style="--w:30.0%"><b>握有 45%</b><i aria-hidden="true"></i><span>30%</span></li>
+        <li style="--w:78.7%"><b>握有 49%</b><i aria-hidden="true"></i><span>79%</span></li>
+        <li class="is-all" style="--w:100%"><b>過半</b><i aria-hidden="true"></i><span>100%，早晚追上</span></li>
+      </ul>
+      <p class="hx-n">照比特幣原始論文第 11 節的公式自己算：握有的比例是 q，就是 (q ÷ (1－q)) 自己乘 6 次。</p>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>所以不是 49% 就安全、51% 就完了。越接近一半，追得上的機會越大；過了一半，只要撐得夠久，早晚追得上。{% include ai-learn/chref.html module=mod slug="mining" anchor="confirmations" label="第三幕的確認數" %}保護的就是這件事：你多等幾頁，他就得多追幾頁。</p>
+      <p>第二，<b>這股力量不見得留得住</b>：常見問答寫，要一直握有它，得投入和全世界其他挖礦的人加起來一樣多的機器。比特幣的原始論文另外比較過兩條路：有這麼多算力的人，老老實實照規則挖新幣賺到的，可能比拿去騙人還多。</p>
     </div>
     <div class="ae-widget ae-widget--flat ae-mt">
       <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒</div>
       <details class="ae-reveal"><summary>攻擊者想撤銷一筆三天前的交易，他要做什麼？</summary><div><b>把那之後的每一頁全部重算，還要追過所有人。</b>平均十分鐘一個區塊，三天大約 432 個。這段時間其他電腦也沒停下來，他得一邊重算，一邊比全網其他人加起來更快。</div></details>
-      <details class="ae-reveal"><summary>既然偷不到別人的幣，誰最該擔心多數算力攻擊？</summary><div><b>剛收到錢、很快就交貨的人。</b>會被撤銷的是最近的交易。收款的人等越多個確認再交貨，這筆被撤銷的機會就越小；東西越貴，越值得多等一點。</div></details>
+      <details class="ae-reveal"><summary>既然偷不到別人的幣，誰最該擔心多數算力攻擊？</summary><div><b>剛收到錢、很快就交貨的人。</b>會被撤銷的是最近的交易。收款的人等越多個確認再交貨，這筆被撤銷的機會就越小；東西越貴，越值得多等一點：第三幕查到的建議是，金額大的至少等 6 個。</div></details>
     </div>
     <p class="ae-key"><small>只記一句</small>握有多數算力，搶到的是「寫下一頁」的權利，拿不到別人的私鑰。</p>
-    <p class="ae-source">出處：比特幣的原始論文〈<a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">Bitcoin: A Peer-to-Peer Electronic Cash System</a>〉第 6 節（貪心的攻擊者照規則挖新幣較划算的推論）、第 11 節（攻擊者無法憑空創造價值、拿走不屬於他的錢，只能試著改回自己最近付出的交易；在誠實算力佔多數的前提下，落後越多、追上機率呈指數下降）；Bitcoin.org〈<a href="https://bitcoin.org/en/faq" target="_blank" rel="noopener">常見問答</a>〉（Could users collude against Bitcoin?：不能沒有有效簽名就花幣、不能憑空產生比特幣、算力很強的挖礦者可以擋下或撤銷近期交易；How does mining help secure Bitcoin?：撤銷過去的交易要重寫之後所有區塊；How does Bitcoin mining work?：挖礦的人不能多給自己獎勵，節點會拒絕含無效資料的區塊；Can Bitcoin be regulated?：控制一半算力不保證留得住，那得投入和全世界其他挖礦的人一樣多）（皆 2026-12-11 查）。Bitcoin.org 自己聲明不是比特幣官方網站，見 <a href="https://bitcoin.org/en/about-us" target="_blank" rel="noopener">Bitcoin.org〈About us〉</a>（2026-12-11 查）；過半不是硬線，見比特幣開發者指南〈<a href="https://developer.bitcoin.org/devguide/block_chain.html" target="_blank" rel="noopener">Block Chain</a>〉（“even less than 50% of the hashing power still has a good chance of performing such attacks”，2026-12-11 開啟原文核對）。「三天約 432 個區塊」以平均十分鐘一塊估算，實際出塊時間有快有慢。知識庫：<a href="{{ '/education/crypto/wiki/bitcoin-value-and-mining/' | relative_url }}">比特幣的價格從哪來？挖礦在挖什麼？</a>。社長的提問為教材示意，情境虛構。</p>
+    <p class="ae-source">出處：比特幣的原始論文〈<a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">Bitcoin: A Peer-to-Peer Electronic Cash System</a>〉第 6 節（貪心的攻擊者照規則挖新幣較划算的推論）、第 11 節（攻擊者無法憑空創造價值、拿走不屬於他的錢，只能試著改回自己最近付出的交易；在誠實算力佔多數的前提下，落後越多、追上機率呈指數下降；同節公式：落後 z 塊時追上的機率，q 小於一半為 (q/p)^z，q 達到或超過一半為 1。上面五個數字以 z＝6 自行計算）；Bitcoin.org〈<a href="https://bitcoin.org/en/faq" target="_blank" rel="noopener">常見問答</a>〉（Could users collude against Bitcoin?：不能沒有有效簽名就花幣、不能憑空產生比特幣、算力很強的挖礦者可以擋下或撤銷近期交易；How does mining help secure Bitcoin?：撤銷過去的交易要重寫之後所有區塊；How does Bitcoin mining work?：挖礦的人不能多給自己獎勵，節點會拒絕含無效資料的區塊；Can Bitcoin be regulated?：控制一半算力不保證留得住，那得投入和全世界其他挖礦的人一樣多）（皆 2026-12-11 查）。Bitcoin.org 自己聲明不是比特幣官方網站，見 <a href="https://bitcoin.org/en/about-us" target="_blank" rel="noopener">Bitcoin.org〈About us〉</a>（2026-12-11 查）；過半不是硬線，見比特幣開發者指南〈<a href="https://developer.bitcoin.org/devguide/block_chain.html" target="_blank" rel="noopener">Block Chain</a>〉（“even less than 50% of the hashing power still has a good chance of performing such attacks”，2026-12-11 開啟原文核對）。「三天約 432 個區塊」以平均十分鐘一塊估算，實際出塊時間有快有慢。知識庫：<a href="{{ '/education/crypto/wiki/bitcoin-value-and-mining/' | relative_url }}">比特幣的價格從哪來？挖礦在挖什麼？</a>。社長的提問為教材示意，情境虛構。</p>
   </div>
 </section>
 
@@ -77,8 +106,16 @@ takeaways:
       <h2>量子電腦威脅的，是哪一層</h2>
     </div>
     <div class="ae-prose">
+      <p><b>先講結論：能破解比特幣密碼的量子電腦，現在還沒有</b>（2026-12 查核）。那大家在擔心什麼？</p>
       <p>回到社長轉來的那則標題：「量子電腦要破解比特幣了？」<b>量子電腦</b>是利用量子現象來運算的電腦，算某些題目的方法和手機、筆電完全不同。這則標題少了最重要的一個詞：破解的是<b>哪一樣</b>？</p>
-      <p>前四幕拆出來的工具，量子電腦對每一樣的影響差很多。美國國家標準暨技術研究院（NIST，訂定 SHA-256 標準的同一個機構）2016 年的報告整理過：如果造得出大型量子電腦，比特幣簽名所用的這一類方法會不再安全，也就是第二幕說的「從公開金鑰推不回私鑰」靠的那種數學，到時候可能推得回來；雜湊（數位指紋）則是把輸出加長就能應付，報告認為它在量子時代仍然可用。點下面三格分開看。</p>
+      <p>拿第二幕那一筆登記來指。帳上看得到三串，每一串的命運不一樣：</p>
+    </div>
+    <div class="ae-scrs li-one">
+      <figure class="ae-scr"><p class="ae-scr__t">社展帳・第 7 號那一筆</p><dl><div><dt>整筆的指紋</dt><dd>f4f5bbe7…69afa4<br><small>加長就能應付</small></dd></div><div class="is-bad"><dt>社長的公開金鑰</dt><dd>030b9e1f…a46245<br><small>最被擔心：可能推回私鑰</small></dd></div><div><dt>社長的簽名</dt><dd>cb130edb…976fe6<br><small>推得回私鑰，就冒簽得出來</small></dd></div></dl><figcaption>私鑰不在帳上，只在社長的手機裡。大家怕的，是有人拿看得到的公開金鑰把它推出來。</figcaption></figure>
+    </div>
+    <div class="ae-prose">
+      <p>這是美國國家標準暨技術研究院（NIST，訂定 SHA-256 標準的同一個機構）2016 年的報告整理的：如果造得出大型量子電腦，比特幣簽名所用的這一類方法會不再安全，第二幕說的「從公開金鑰推不回私鑰」，到時候可能推得回來；雜湊（數位指紋）則是把那一串加長就能應付，例如從 64 個字加到 128 個字，報告認為它在量子時代仍然可用。</p>
+      <p>前四幕有四樣工具，其中找零只是加減法，沒有密碼可以破。點下面，把另外三樣分開看：</p>
     </div>
     <div class="ae-dg ae-tabs ae-tabs--wide" data-ae-tabs>
       <div role="tablist" aria-label="量子電腦對三樣工具的影響">
@@ -86,7 +123,7 @@ takeaways:
         <button type="button" role="tab" id="btc-q-tab-2" aria-controls="btc-q-panel-2" aria-selected="false"><i class="bi bi-key" aria-hidden="true"></i>② 簽名</button>
         <button type="button" role="tab" id="btc-q-tab-3" aria-controls="btc-q-panel-3" aria-selected="false"><i class="bi bi-cpu" aria-hidden="true"></i>③ 挖礦</button>
       </div>
-      <div role="tabpanel" id="btc-q-panel-1" aria-labelledby="btc-q-tab-1"><div><h3>指紋：影響有限，不是不受影響</h3><p><b>量子電腦的影響（截至 2026-12）：</b>NIST 報告把雜湊列為「需要更長的輸出」，不是「不再安全」。量子電腦對「一個一個試」這類工作，只能做到比較溫和的加速，報告認為雜湊在量子時代仍然可用。</p><p>對社展帳來說，{% include ai-learn/chref.html module=mod slug="fingerprint" anchor="three-traits" label="第一幕" %}那三個特性仍然成立；要擔心的是指紋算法本身哪天被找出弱點，那是另一回事。</p></div></div>
+      <div role="tabpanel" id="btc-q-panel-1" aria-labelledby="btc-q-tab-1"><div><h3>指紋：影響有限，不是不受影響</h3><p><b>量子電腦的影響（截至 2026-12）：</b>NIST 報告把雜湊列為「需要更長的輸出」，也就是把算出來的那一串加長，不是「不再安全」。量子電腦對「一個一個試」這類工作，只能做到比較溫和的加速，報告認為雜湊在量子時代仍然可用。</p><p>對社展帳來說，{% include ai-learn/chref.html module=mod slug="fingerprint" anchor="three-traits" label="第一幕" %}那三個特性仍然成立；要擔心的是指紋算法本身哪天被找出弱點，那是另一回事。</p></div></div>
       <div role="tabpanel" id="btc-q-panel-2" aria-labelledby="btc-q-tab-2" hidden><div><h3>簽名：最被擔心的一關</h3><p><b>量子電腦的影響（截至 2026-12）：</b>NIST 報告寫，大型量子電腦能有效解開簽名方法背後的數學難題。換成第二幕的話，就是從<b>公開金鑰推回私鑰</b>。推得回來，別人就能冒你的名簽交易。</p><p>所以{% include ai-learn/chref.html module=mod slug="signature" anchor="when-exposed" label="第二幕：公開金鑰什麼時候露出來" %}那件事變得重要。比特幣社群一份改規則的提案（目前還是草案：還在討論、沒有生效）把風險分成兩種：公開金鑰在帳上<b>擺很久</b>（例如收款時就公開，或同一個地址一直重複用），攻擊的人有充分的時間慢慢算；另一種是花錢時，公開金鑰在等待確認的那段時間<b>短暫露出</b>。提案認為前一種可能最早出現。</p></div></div>
       <div role="tabpanel" id="btc-q-panel-3" aria-labelledby="btc-q-tab-3" hidden><div><h3>挖礦：教材的推論是加速有限</h3><p><b>這一格是教材的推論，比較細，趕時間可以先跳過。</b></p><p><b>量子電腦的影響（截至 2026-12）：</b>挖礦的題目也是一個一個試，和「找指紋」同一類。NIST 寫，量子電腦對這類搜尋是「平方根」等級的加速：{% include ai-learn/chref.html module=mod slug="mining" anchor="try-it" label="第三幕" %}平均要試 4,096 次的題目，理想上大約變成 64 次的量級。</p><p>看起來快很多，為什麼還說有限？NIST 接著寫，實際上這種加速必須一步接一步照順序算、硬體又貴，真正拿到的優勢會比「理想上」小很多。</p><p>NIST 那幾段談的是破解密碼的搜尋，沒有談挖礦；套到挖礦是本教材的推論。就算真有人因此算得比較快，效果也只是像手上多了算力；而第三幕講過，全網的題目難度每 2,016 個區塊會照實際速度自動調整。回到上一段：算力再多，也簽不出別人的簽名。</p></div></div>
     </div>
@@ -97,10 +134,10 @@ takeaways:
           <img src="{{ '/assets/img/diagrams/bitcoin-and-cryptography/btc-quantum-map.svg' | relative_url }}" width="1024" height="396" loading="lazy" alt="量子電腦對三樣工具的影響。指紋：影響有限，把指紋加長就能應付。簽名：最被擔心，若造得出夠大的量子電腦，可能從公開金鑰推回私鑰，公開金鑰露出越久風險越高。挖礦：教材推論加速有限，算得快也簽不出別人的簽名。底部寫著：截至 2026 年 12 月，Bitcoin.org 常見問答寫能破解比特幣密碼學的量子電腦還不存在；後量子標準已公布，比特幣怎麼換還在提案階段。">
         </picture>
       </a>
-      <figcaption>圖：同一則「量子電腦要破解比特幣」，打到三樣工具的程度差很多。依 NIST 報告、比特幣社群提案草案與 Bitcoin.org 常見問答整理（2026-12-11 查）；挖礦一格為教材推論。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+      <figcaption>圖：同一則「量子電腦要破解比特幣」，打到三樣工具的程度差很多。格子是排順序，看哪一樣最該擔心，不是量出來的倍數。依 NIST 報告、比特幣社群提案草案與 Bitcoin.org 常見問答整理（2026-12-11 查）；挖礦一格為教材推論。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
     </figure>
     <div class="ae-prose ae-mt">
-      <p><b>那現在有這種機器嗎？</b>Bitcoin.org 常見問答的回答是：能破解比特幣密碼學的量子電腦還不存在。這段在 2026 年 7 月改寫過，12 月 11 日查核時仍是這句。同一段也寫，大部分倚靠密碼學的系統都一樣會受影響，包括傳統的銀行系統；萬一量子電腦真的成了迫在眉睫的威脅，比特幣可以升級，改用後量子的方法（專為抵抗量子電腦設計的密碼方法，下一段細講）。</p>
+      <p><b>「現在還沒有」是誰說的？</b>Bitcoin.org 常見問答的回答是：能破解比特幣密碼學的量子電腦還不存在。這段在 2026 年 7 月改寫過，12 月 11 日查核時仍是這句。同一段也寫，大部分倚靠密碼學的系統都一樣會受影響，包括傳統的銀行系統；萬一量子電腦真的成了迫在眉睫的威脅，比特幣可以升級，改用後量子的方法（專為抵抗量子電腦設計的密碼方法，下一段細講）。</p>
       <p>新聞裡「幾分鐘就能破解」這類說法，常常來自研究在估算「需要多大的機器、要跑多久」。站上的專欄拆過 2026 年 12 月的一則新聞：研究團隊做的是資源估算，沒有實際從比特幣交易取回私鑰。</p>
     </div>
     <p class="ae-key"><small>只記一句</small>量子電腦最被擔心的，是從公開金鑰推回私鑰；指紋受的影響小得多，挖礦依教材的推論也是。</p>
@@ -115,9 +152,11 @@ takeaways:
       <h2>新鎖已經有了，比特幣還在討論怎麼換</h2>
     </div>
     <div class="ae-prose">
-      <p>社長又問：「那換一把量子電腦打不開的鎖不就好了？」換鎖的那一類方法叫<b>後量子密碼</b>：設計來同時擋住量子電腦和一般電腦的密碼方法，跑在現在的電腦和網路上就能用，不需要量子電腦。鎖已經有了，難的是怎麼換。下面是查得到日期的幾件事：</p>
-      <p><b>這條時間軸記的是進度，趕時間可以先跳過，</b>直接看時間軸下面那段結論。</p>
+      <p>社長又問：「那換一把量子電腦打不開的鎖不就好了？」換鎖的那一類方法叫<b>後量子密碼</b>：設計來同時擋住量子電腦和一般電腦的密碼方法，跑在現在的電腦和網路上就能用，不需要量子電腦。鎖已經有了，難的是怎麼換：比特幣沒有哪個人或組織能單獨改規則，要改得幾乎所有使用者都配合（{% include ai-learn/chref.html module=st1 slug="coins" anchor="why-price" label="第 1 站第二幕" %}也提過）。</p>
+      <p><b>那要每個人都按一次更新嗎？</b>照社群目前那份草案的寫法，不用。它是多加一種收款方式，沒有把舊的停掉。你更新了錢包、同學的手機半年沒開，他照理還是付得到你的新地址；只有自己也想用新方式收款，才得先更新。</p>
+      <p>所以看到「比特幣抗量子了」這類說法，先分清楚它指的是一套標準、一份還在討論的草案，還是全網已經照著跑的規則。</p>
     </div>
+    <details class="ae-more"><summary>打開看：2016 到 2026，查得到日期的五件事</summary>
     <ol class="ae-tl">
       <li data-c="navy"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2016-04</span><h3>標準機構先把問題寫清楚</h3><p>NIST 報告：大型量子電腦會讓今天常見的簽名方法不再安全，雜湊加長輸出即可。報告也提醒，今天這套密碼建設花了將近 20 年才普及，換掉它很費工，不管量子電腦哪年出現，都該現在開始準備。</p></div></li>
       <li data-c="navy"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2024-08-13</span><h3>第一批後量子標準公布</h3><p>NIST 公布三項標準：一項用來加密，兩項用來簽名，並呼籲系統管理者盡快開始換。</p></div></li>
@@ -125,12 +164,10 @@ takeaways:
       <li data-c="skill"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2026-07</span><h3>常見問答改寫量子那一段</h3><p>Bitcoin.org 常見問答改成：能破解比特幣密碼學的量子電腦還不存在；萬一威脅迫近，比特幣可以升級改用後量子方法。</p></div></li>
       <li data-c="key"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2026-12-11 查核</span><h3>那份提案仍是「草案」</h3><p>依當天的版本：提案新增一種收款方式，收款時不把公開金鑰擺在帳上，先減少「擺很久」的風險；它自己寫明<b>沒有</b>引進新的後量子簽名方法。狀態仍標示草案，最近一次修改在 2026 年 12 月 5 日。草案的意思是還在討論，沒有生效。</p></div></li>
     </ol>
-    <div class="ae-prose ae-mt">
-      <p>草案要變成全網的規則，還有很長一段路。比特幣沒有哪個人或組織能單獨改規則，要改得幾乎所有使用者都配合（{% include ai-learn/chref.html module=st1 slug="coins" anchor="why-price" label="第 1 站第二幕" %}也提過）。所以看到「比特幣抗量子了」這類說法，先分清楚它指的是一套標準、一份還在討論的草案，還是全網已經照著跑的規則。</p>
-    </div>
-    <p class="ae-tip"><b>想看更多：</b>那則新聞的完整拆解、公開金鑰在各種收款方式裡什麼時候露出來、舊款項怎麼搬家，在專欄〈<a href="{{ '/technical/bitcoin-quantum-signatures/' | relative_url }}">比特幣急跌，錢包被破解了嗎？</a>〉；換密碼為什麼不能等到被公開破解才開始，在專欄〈<a href="{{ '/technical/y2k-crypto-agility/' | relative_url }}">Y2K 有跨年期限，這次密碼遷移為什麼沒有午夜十二點？</a>〉。兩篇都用到比較多術語。</p>
+    </details>
+    <p class="ae-tip ae-mt"><b>想看更多：</b>那則新聞的完整拆解、公開金鑰在各種收款方式裡什麼時候露出來、舊款項怎麼搬家，在專欄〈<a href="{{ '/technical/bitcoin-quantum-signatures/' | relative_url }}">比特幣急跌，錢包被破解了嗎？</a>〉；換密碼為什麼不能等到被公開破解才開始，在專欄〈<a href="{{ '/technical/y2k-crypto-agility/' | relative_url }}">Y2K 有跨年期限，這次密碼遷移為什麼沒有午夜十二點？</a>〉。兩篇都用到比較多術語。</p>
     <p class="ae-key"><small>只記一句</small>後量子標準已經公布；比特幣要怎麼換，還在提案階段。</p>
-    <p class="ae-source">出處：NIST〈<a href="https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf" target="_blank" rel="noopener">Report on Post-Quantum Cryptography</a>〉（2016 年 4 月；後量子密碼的目標是同時抵抗量子與一般電腦、能與現有通訊協定和網路互通；現行公開金鑰建設花了將近 20 年部署，無論量子時代何時到來都必須現在開始準備）；NIST〈<a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards" target="_blank" rel="noopener">NIST Releases First 3 Finalized Post-Quantum Encryption Standards</a>〉（2024-08-13：FIPS 203 用於一般加密，FIPS 204、205 用於數位簽章）；〈<a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" target="_blank" rel="noopener">BIP 360</a>〉（文件標頭 Status: Draft、Assigned: 2024-12-18；「this proposal does not include the introduction of post-quantum signature schemes」；<a href="https://github.com/bitcoin/bips/commits/master/bip-0360.mediawiki" target="_blank" rel="noopener">修改紀錄</a>最近一筆 2026-12-05）；Bitcoin.org〈<a href="https://bitcoin.org/en/faq" target="_blank" rel="noopener">常見問答</a>〉（量子一段與 2026 年 7 月改寫紀錄；修改協定需要幾乎所有使用者配合）（以上皆 2026-12-11 查）。提案狀態會變動，請以當下打開的文件為準。</p>
+    <p class="ae-source">出處：NIST〈<a href="https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf" target="_blank" rel="noopener">Report on Post-Quantum Cryptography</a>〉（2016 年 4 月；後量子密碼的目標是同時抵抗量子與一般電腦、能與現有通訊協定和網路互通；現行公開金鑰建設花了將近 20 年部署，無論量子時代何時到來都必須現在開始準備）；NIST〈<a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards" target="_blank" rel="noopener">NIST Releases First 3 Finalized Post-Quantum Encryption Standards</a>〉（2024-08-13：FIPS 203 用於一般加密，FIPS 204、205 用於數位簽章）；〈<a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" target="_blank" rel="noopener">BIP 360</a>〉（文件標頭 Status: Draft、Assigned: 2024-12-18；「this proposal does not include the introduction of post-quantum signature schemes」；相容性一節寫舊錢包應可付款到這種新輸出、要收款才需更新的錢包與節點：“older wallets should be able to spend funds to SegWit version 2 outputs”，2026-12-30 讀原文；<a href="https://github.com/bitcoin/bips/commits/master/bip-0360.mediawiki" target="_blank" rel="noopener">修改紀錄</a>最近一筆 2026-12-05）；Bitcoin.org〈<a href="https://bitcoin.org/en/faq" target="_blank" rel="noopener">常見問答</a>〉（量子一段與 2026 年 7 月改寫紀錄；修改協定需要幾乎所有使用者配合）（以上皆 2026-12-11 查）。提案狀態會變動，請以當下打開的文件為準。</p>
   </div>
 </section>
 
@@ -143,21 +180,15 @@ takeaways:
     <div class="ae-prose">
       <p>史旺姬把社長那則標題重讀一次。她不打算判斷比特幣「安不安全」，只想知道這則新聞到底說了什麼。她寫下三個問題，打算報告時請社員以後轉貼前都先問一遍。這三題不回答要不要買、要不要賣。</p>
     </div>
-    <div class="ae-dg" data-ae-steps data-loop-to="1">
-      <p class="ae-dg__title"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i>按「下一步」，拿社長那則標題試一次</p>
-      <div class="ae-steps">
-        <div class="ae-step" data-status="第 1 步：打到哪一層？指紋、簽名、還是挖礦。「破解比特幣」沒說是哪一樣，先把它對回前四幕的工具。"><span class="ae-num">1</span><h3>打到哪一層？</h3><div class="ae-mini"><i class="bi bi-layers" aria-hidden="true"></i><span class="ae-chip">指紋・簽名・挖礦</span></div><p>「破解比特幣」沒說是哪一樣。對回前四幕：是指紋被找出弱點、簽名能被冒用，還是有人算得特別快？三種的後果差很多。</p></div>
-        <div class="ae-step" data-status="第 2 步：已經做到，還是估算？有沒有公開、可以檢驗的實際結果，還是在估算需要多大的機器。"><span class="ae-num">2</span><h3>做到了，還是估算？</h3><div class="ae-mini"><i class="bi bi-calculator" aria-hidden="true"></i><span class="ae-chip">實測或估算</span></div><p>有沒有人真的從帳上的公開金鑰推回私鑰，而且公開讓別人檢驗？還是研究在估算「要多大的機器、跑多久」？估算很重要，但它不是已經發生的事。</p></div>
-        <div class="ae-step" data-status="第 3 步：規則和錢包改了沒？提案是草案還是已經生效；錢包說明有沒有寫舊的款項怎麼處理。"><span class="ae-num">3</span><h3>規則和錢包改了沒？</h3><div class="ae-mini"><i class="bi bi-check2-square" aria-hidden="true"></i><span class="ae-chip ae-chip--next">草案不等於生效</span></div><p>新聞說的是一份提案、一套標準，還是全網已經照新規則跑？錢包跳出更新通知時，先讀說明：它寫的是只有之後的收款用新方式，還是連你原本的款項也處理了？要讀哪幾行，專欄〈<a href="{{ '/technical/bitcoin-quantum-signatures/#upgrade' | relative_url }}">錢包更新後，舊款項怎麼辦？</a>〉有完整的清單。</p></div>
-      </div>
-      <div class="ae-steps-controls">
-        <button type="button" class="ae-btn" data-step="prev">← 上一步</button>
-        <button type="button" class="ae-btn ae-btn--primary" data-step="next">下一步 →</button>
-        <span class="ae-steps-status" aria-live="polite"></span>
-      </div>
+    <div class="ae-widget ae-widget--flat">
+      <div class="ae-widget__label"><i class="bi bi-newspaper" aria-hidden="true"></i>標題只有一句：「量子電腦要破解比特幣了？」</div>
+      <p style="margin:0 0 .8rem">每一題先在心裡回答，再打開看史旺姬怎麼想。</p>
+      <details class="ae-reveal"><summary>① 打到哪一層？</summary><div><b>標題沒說。</b>是指紋被找出弱點、簽名能被冒用，還是有人算得特別快？三種的後果差很多。要是你剛剛答「簽名」，那是你自己補上去的，標題裡沒有這兩個字。</div></details>
+      <details class="ae-reveal"><summary>② 做到了，還是估算？</summary><div><b>也沒說。</b>有沒有人真的從帳上的公開金鑰推回私鑰，而且公開讓別人檢驗？還是研究在估算「要多大的機器、跑多久」？估算很重要，但它不是已經發生的事。</div></details>
+      <details class="ae-reveal"><summary>③ 規則和錢包改了沒？</summary><div><b>草案不等於生效。</b>新聞說的是一份提案、一套標準，還是全網已經照新規則跑？錢包跳出更新通知時，先讀說明：它寫的是只有之後的收款用新方式，還是連你原本的款項也處理了？要讀哪幾行，專欄〈<a href="{{ '/technical/bitcoin-quantum-signatures/#upgrade' | relative_url }}">錢包更新後，舊款項怎麼辦？</a>〉有完整的清單。</div></details>
     </div>
     <div class="ae-prose ae-mt">
-      <p>拿社長那則轉貼試一次：它只說「要破解」，沒說哪一層（第 1 題答不出來）；它也沒附任何實際結果（第 2 題答不出來）。兩題答不出來，就先當成「還沒說清楚的消息」，不必跟著緊張。</p>
+      <p>前兩題都答不出來，就先當成「還沒說清楚的消息」，不必跟著緊張。</p>
       <p>如果你手上真的有比特幣，平常就能做的有兩件：</p>
     </div>
     <ul class="ae-iconlist">
@@ -193,7 +224,7 @@ takeaways:
       <div class="ae-verdict" data-chat-after><strong>揭曉：</strong>社展有社團當主辦，「指紋＋簽名」就做到大半。比特幣多出來的挖礦，是替沒有主辦、誰都能加入的帳準備的，不是每本帳都需要它。</div>
     </div>
     <ol class="ae-numlist ae-mt">
-      <li><span><b>投稿的原檔被換過，看得出來嗎？</b>看得出來：同樣內容永遠同樣指紋，改一點點整串都變；但檔案和指紋一起被換就擋不住。回去看 → {% include ai-learn/chref.html module=mod slug="fingerprint" anchor="weak-spot" label="第一幕：指紋擋不住的事" %}</span></li>
+      <li><span><b>投稿的原檔被換過，看得出來嗎？</b>看得出來：同樣內容永遠同樣指紋，改一點點整串都變；但檔案和指紋放在同一個人改得到的地方，一起被換就擋不住，所以指紋清單要另外存，例如收件當天就貼到群組。回去看 → {% include ai-learn/chref.html module=mod slug="fingerprint" anchor="weak-spot" label="第一幕：指紋擋不住的事" %}</span></li>
       <li><span><b>登記是不是本人做的？要不要加密？</b>靠簽名證明是誰同意、有沒有被改；加密是把內容藏起來，是另一件事。比特幣的帳整本公開。回去看 → {% include ai-learn/chref.html module=mod slug="signature" anchor="two-jobs" label="第二幕：加密和簽名" %}</span></li>
       <li><span><b>誰寫下一頁？多久才算數？</b>比特幣靠算題決定誰寫；算不算數看後面又接了幾個區塊，要等幾個由收款的人決定。回去看 → {% include ai-learn/chref.html module=mod slug="mining" anchor="confirmations" label="第三幕：確認數" %}</span></li>
       <li><span><b>帳上的錢長什麼樣？手續費給誰？</b>帳上是一筆筆還沒花掉的收款；整筆交出去、多的找零，沒寫去處的差額就是手續費，歸挖礦的人。回去看 → {% include ai-learn/chref.html module=mod slug="change" anchor="change" label="第四幕：找零" %}</span></li>
@@ -202,7 +233,7 @@ takeaways:
     <div class="ae-prose ae-mt">
       <p>要不要「上鏈」，可以拿 Web3 知識庫的〈<a href="{{ '/education/crypto/wiki/web2-web3-five-questions/' | relative_url }}">五個問題，分清楚傳統金融和區塊鏈</a>〉來對照：誰記帳、誰能改帳、出錯誰能退、身分怎麼證明、誰判定結果。也記得{% include ai-learn/chref.html module=st1 slug="ledger" anchor="limits" label="第 1 站第一幕" %}那句話：帳本保證紀錄沒被偷改，不保證寫進去的內容符合現實。{% assign st3 = site.data.ai_learn.modules | where: "slug", "ethereum-tokens-nft" | first %}{% if st3 and st3.status == 'published' %}想知道帳上除了記錢還能跑程式之後多了什麼、NFT 到底擁有了什麼，接著讀第 3 站〈<a href="{{ st3.url | relative_url }}">以太坊、代幣與 NFT</a>〉。{% endif %}</p>
     </div>
-    <p class="ae-key"><small>只記一句</small>先問要防什麼，再挑工具：改不動靠指紋，冒用不了靠簽名，沒有主辦時才需要挖礦。</p>
+    <p class="ae-key"><small>只記一句</small>先問要防什麼，再挑工具：看出有沒有被改，靠指紋；證明是誰同意，靠簽名；沒有主辦的時候，才需要挖礦。</p>
     <p class="ae-source">史旺姬的報告是本教材的整理，故事與對話為教材示意，情境虛構。</p>
   </div>
 </section>

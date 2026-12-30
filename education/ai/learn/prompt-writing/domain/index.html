@@ -5,15 +5,17 @@ og_image_height: 630
 layout: ai-learn-chapter
 title: 行話：先懂，才唸得出咒語
 seo_title: 為什麼內行人問 AI 比較準？用行話寫 Prompt｜Prompt 進階
-description: 同一個 AI，內行人和外行人問出來差很多。用《哈利波特》的咒語當比喻，看寫 email、做簡報、做產品照、拍短影音、寫專利的行話與完成條件，以及不熟的領域怎麼先當學徒。
-keywords: Prompt行話,領域知識,BLUF,MECE,分鏡表,產品攝影Prompt,技術揭露書,哈利波特,史旺基
+description: 同一張會重複報名的報名表，三種講法，AI 修出來不一樣。看懂行話什麼時候有用、什麼時候用白話就夠，寫 email、做簡報、做產品照、拍短影音、寫專利各有哪些行話，以及怎麼知道真的做好了。
+keywords: Prompt行話,領域知識,冪等,完成條件,BLUF,MECE,分鏡表,產品攝影Prompt,技術揭露書,哈利波特,史旺基
 permalink: /education/ai/learn/prompt-writing/domain/
 nav_active: education
 use_ai_learn: true
+chapter_css: true
 ai_module: prompt-writing
 ai_chapter: domain
-lead: 上一幕的「咒語」是照抄來的網路話術，所以會過期。這一幕要講另一種咒語：內行人的行話。它不會過期，但要先懂，才唸得出來。
+lead: 上一幕的「咒語」是照抄來的網路話術，模型一換就可能失效。這一幕講內行人的行話。可是行話照著唸也不一定靈：我們拿一張報名表請 AI 修，丟給它一個很專業的詞，修出來跟只說「按鈕變灰」一模一樣。差在哪裡？
 question: 為什麼同一個 AI，內行人和外行人問出來的差這麼多？
+band_next: 把修好的報名程式故意弄壞，看測試抓不抓得到
 hero_illus:
   code: D1
   src: /assets/img/ai-learn/prompt-writing/d1.webp
@@ -21,27 +23,80 @@ hero_illus:
   height: 1024
   alt: AI 生成插畫：書桌高度看過去，桌上攤著一本發光的大書，書頁升起幾張青色圖示卡（相機鏡頭、場記板、信封、長條圖投影片、燈泡）；戴白色笑臉大帽的老師翻著書頁，史旺姬用發光筆指著其中一張卡解說，戴學士帽的小機器人捧著筆記本專心聽
   desc: 每個領域都有自己的咒語書
-outro: 第四幕到這裡：行話讓你說得準，完成條件讓你驗得了貨。可是每次交辦都要重新想一遍行話和條件，還是很累——最後一幕，把它們寫成一份可以一直重複用的模板。
+outro: 第四幕到這裡：行話讓你說得準，完成條件讓你驗得了貨。可是每次交辦都要重新想一遍，還是很累。最後一幕，把它們寫成一份可以一直重複用的模板。
 takeaways:
   - 魔杖人人拿得到，就像 AI 人人都能用；差別在你懂不懂這門魔法。
-  - 咒語就是行話：你說得出「BLUF」「MECE」「三點打光」，AI 才知道你要的是什麼。
-  - 懂行話，才驗得了貨：內行人寫 Prompt 的最後一行，一定是完成條件。
+  - 行話是一個詞包住一整組要求。只把詞丟給 AI，它會自己猜；懂了它在問什麼、決定好了，用白話講也行。
+  - 交辦時留一行完成條件：做什麼、應該看到什麼。沒跳紅字，不等於做對了。
   - 越專業的領域，AI 負責整理與起草，結論和簽核留給專業的人；圖片、影片要注意著作權、商標與肖像權。
   - 不熟的領域，先當學徒：請 AI 教你最該懂的詞，核對來源後，再用行話交辦。
 ---
 {% assign mod = site.data.ai_learn.modules | where: "slug", "prompt-writing" | first %}
 
-<section id="why" class="ae-lesson">
+<section id="form" class="ae-lesson">
   <div class="edu-container">
     <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-stars" aria-hidden="true"></i>第四幕開場：魔法要先懂</span>
+      <span class="ae-lesson__tag"><i class="bi bi-ui-checks-grid" aria-hidden="true"></i>第四幕開場：一張報名表</span>
+      <h2>{% include education/kt.html t="同一張報名表，｜三種講法，｜修出來不一樣" %}</h2>
+    </div>
+    <div class="ae-prose">
+      <p>行話是一個詞，裡面包著一整組要求。那把詞背起來、丟給 AI，不就好了嗎？我們試了一次。</p>
+      <p>資訊社做了一個活動報名頁。小安按「送出」沒反應，又按了一次，名單上就有兩個小安。我們把同一段程式交給同一個 AI，只換講法，再拿它改好的程式來按按看：</p>
+    </div>
+    <ol class="dm-asks">
+      <li class="dm-ask">
+        <p class="dm-ask__h">看到什麼，就說什麼</p>
+        <p class="pw-me"><span class="pw-who">你</span>有人按「送出」沒反應，又按了一次，名單就多一筆。請讓按鈕<mark>按下去以後變灰，不能再按</mark>。</p>
+        <p class="dm-ask__n">你說什麼，它就做什麼。頁面重新打開，按鈕又可以按了。</p>
+        <ul class="dm-res"><li class="ok"><span>連按兩次</span><b>1 筆</b></li><li class="no"><span>重新打開頁面再送</span><b>2 筆</b></li><li class="no"><span>借同學的手機再送</span><b>2 筆</b></li></ul>
+      </li>
+      <li class="dm-ask">
+        <p class="dm-ask__h">丟一個行話</p>
+        <p class="pw-me"><span class="pw-who">你</span>有人按「送出」沒反應，又按了一次，名單就多一筆。請讓「送出」<mark>做到冪等（idempotent）</mark>。</p>
+        <p class="dm-ask__n"><b>冪等</b>（冪唸「密」）：同一件事做一次和做很多次，結果都一樣。詞很專業，名單卻跟第一種一模一樣。</p>
+        <ul class="dm-res"><li class="ok"><span>連按兩次</span><b>1 筆</b></li><li class="no"><span>重新打開頁面再送</span><b>2 筆</b></li><li class="no"><span>借同學的手機再送</span><b>2 筆</b></li></ul>
+      </li>
+      <li class="dm-ask dm-ask--good">
+        <p class="dm-ask__h">懂了這個詞，用白話講</p>
+        <p class="pw-me"><span class="pw-who">你</span>有人按「送出」沒反應，又按了一次，名單就多一筆。請修好，<mark>用手機號碼認人</mark>。</p>
+        <p class="dm-ask__n">一個行話都沒用，三種情況全部擋住。它送出前會先查：這個號碼報過了嗎？</p>
+        <ul class="dm-res"><li class="ok"><span>連按兩次</span><b>1 筆</b></li><li class="ok"><span>重新打開頁面再送</span><b>1 筆</b></li><li class="ok"><span>借同學的手機再送</span><b>1 筆</b></li></ul>
+      </li>
+    </ol>
+    <p class="pw-cap">三種情況填的都是小安自己的名字和手機號碼。Claude Haiku 5.5，2026-12-30：第一種問 3 次，另外兩種各問 6 次，同一種講法每次的筆數都一樣。筆數是把它改好的程式放進我們寫的模擬程式裡按出來的。</p>
+    <div class="pw-ask"><h3><i class="bi bi-chat-quote" aria-hidden="true"></i>{% include education/kt.html t="詞用對了，｜為什麼沒有用？" %}</h3>
+      <p>冪等說的是「<b>同一件事</b>做幾次，結果都一樣」。可是怎樣才算同一件事？你沒說，AI 就自己猜：它替每一次報名編一個號碼，號碼一樣才算同一次。頁面重新打開，號碼換新的，小安就變成另一個人了。</p>
+      <p><b>那學行話做什麼？</b>懂了這個詞，你就知道自己還有一題沒回答：<b>怎樣算同一個人？</b>想好了，用白話講給 AI 聽就行。而且詞查得到，拿「冪等」去搜尋，找得到別人踩過的坑。</p>
+    </div>
+    <div class="pw-ask"><h3><i class="bi bi-person-check" aria-hidden="true"></i>{% include education/kt.html t="用手機號碼認人，｜就沒有漏洞了嗎？" %}</h3>
+      <p><b>兄妹共用媽媽的手機：</b>只能報一個。改成「號碼和姓名都一樣，才算同一個人」，兄妹都報得了；可是小安把名字打成「陳小安」，又會多一筆。兩種都有代價，要選哪一種，得由你決定。</p>
+      <p><b>兩支手機剛好同一秒送出：</b>我們也按了，三種講法都變成 2 筆。兩邊先查名單，都查到「還沒報過」，就都寫進去了。網頁自己擋不住，要請放名單的資料庫幫忙規定：同一個號碼只准有一列。</p>
+      <p><b>只說「幫我修報名表」呢？</b>試了 3 次，它都猜到要看手機號碼，三種情況都擋住。運氣不錯，可是有一次它順手規定手機一定要 09 開頭，用國外門號的同學就報不了名。沒看完它的說明，不會發現。</p>
+    </div>
+    <div class="ae-try">
+      <p class="ae-try__h"><i class="bi bi-phone" aria-hidden="true"></i>手機上就能試<small>不知道行話叫什麼，也不知道要先決定什麼，就這樣問</small></p>
+      <div class="ae-copybox">我做了一個活動報名頁。有人按「送出」沒反應，又按了一次，名單就出現兩筆一樣的。先不要寫程式，請告訴我：
+1. 「不管送幾次，結果都和送一次一樣」，工程師用哪個詞？中英文都寫，加一句白話。
+2. 除了連按兩次，還有哪些情況也會讓名單多一筆？列三種。
+3. 要做到這件事，我得先決定什麼？</div>
+      <p class="ae-try__c"><b>看這裡：</b>第 2 題有沒有一種是你沒想到的？第 3 題有沒有問你「怎樣算同一筆報名」？我們拿 Claude Haiku 5.5 試了三次，三次都把這一題排在第一個。答得出來，再叫它動手寫程式。</p>
+    </div>
+    <p class="ae-key"><small>只記一句</small>行話不是咒語，是提醒：這裡還有一題，要你先決定。</p>
+    <p class="ae-source">冪等的定義：<a href="https://developer.mozilla.org/en-US/docs/Glossary/Idempotent" target="_blank" rel="noopener">MDN〈Idempotent〉</a>，2026-12-30 查閱。報名頁為教材示意。給 AI 的程式裡只有姓名、手機兩格和一個「送出」，名單放在模擬的雲端。</p>
+  </div>
+</section>
+
+<section id="why" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-stars" aria-hidden="true"></i>魔法要先懂</span>
       <h2>沒學過魔法的人，拿到魔杖也施不了咒</h2>
     </div>
-    <div class="ae-prose"><p>魔杖人人都拿得到，就像 AI 人人都能用；差別在你懂不懂這門魔法。先用《哈利波特》裡三句大家最熟的咒語暖身。看正面的故事，想想它跟寫 Prompt 有什麼關係，再點卡片翻面。</p></div>
+    <div class="ae-prose"><p>魔杖人人都拿得到，就像 AI 人人都能用；差別在你懂不懂這門魔法。《哈利波特》裡有三句大家最熟的咒語，剛好對上寫 Prompt 的三件事。看正面的故事，想想有什麼關係，再點卡片翻面。</p></div>
     <div class="ae-traits">
       <div class="ae-flip"><div class="ae-flip__inner">
         <div class="ae-flip__face"><span class="ae-flip__num">1</span><h3>溫咖癲啦唯啊薩</h3><p>魔咒課第一次學飄浮咒：榮恩唸錯音、亂揮魔杖，羽毛動也不動；妙麗唸對、揮對，羽毛就飄起來了。</p><p class="ae-flip__hint">跟 Prompt 有什麼關係？點我翻面 ↻</p></div>
-        <div class="ae-flip__face ae-flip__face--back"><h3>行話要講對</h3><p>差一個詞，結果就差很多。「好看的照片」和「淺景深的特寫」，AI 收到的是兩件事。</p><p class="ae-flip__hint">再點一次翻回去</p></div>
+        <div class="ae-flip__face ae-flip__face--back"><h3>行話要講對</h3><p>差一個詞，結果就差很多。「好看的照片」和「淺景深的特寫」（靠很近拍，背景糊掉），AI 收到的是兩件事。</p><p class="ae-flip__hint">再點一次翻回去</p></div>
       </div></div>
       <div class="ae-flip"><div class="ae-flip__inner">
         <div class="ae-flip__face"><span class="ae-flip__num">2</span><h3>去去，武器走</h3><p>哈利面對敵人，要的是讓對方放下魔杖，不是傷人，所以他的招牌是繳械咒。</p><p class="ae-flip__hint">跟 Prompt 有什麼關係？點我翻面 ↻</p></div>
@@ -49,48 +104,89 @@ takeaways:
       </div></div>
       <div class="ae-flip"><div class="ae-flip__inner">
         <div class="ae-flip__face"><span class="ae-flip__num">3</span><h3>疾疾，護法現身</h3><p>光唸咒語，只會冒出一縷銀煙；要有一段夠強的快樂記憶，護法才會現身。</p><p class="ae-flip__hint">跟 Prompt 有什麼關係？點我翻面 ↻</p></div>
-        <div class="ae-flip__face ae-flip__face--back"><h3>放進你自己的東西</h3><p>照抄別人的神 Prompt 沒用，要放進你自己的需求、資料和標準：這是第一幕黃氣球的同一個道理。</p><p class="ae-flip__hint">再點一次翻回去</p></div>
+        <div class="ae-flip__face ae-flip__face--back"><h3>放進你自己的東西</h3><p>照抄別人的神 Prompt，抄不到他試過幾百次才挑出來的過程。要放進你自己的需求、資料和標準。</p><p class="ae-flip__hint">再點一次翻回去</p></div>
       </div></div>
     </div>
-    <p class="ae-key"><small>只記一句</small>上一幕的咒語是照抄的網路話術，會過期；這一幕的咒語是內行人的行話，要先懂才唸得出來。</p>
+    <p class="ae-key"><small>只記一句</small>上一幕的咒語是照抄的網路話術，會過期；這一幕的咒語是內行人的行話，懂了才唸得對。</p>
     <p class="ae-source">故事出自《哈利波特》系列小說（皇冠出版中文版）；咒語譯名依<a href="https://zh.wikipedia.org/zh-tw/%E5%93%88%E5%88%A9%E6%B3%A2%E7%89%B9%E4%B8%AD%E7%9A%84%E9%AD%94%E6%B3%95%E7%AC%A6%E5%92%92" target="_blank" rel="noopener">中文維基百科〈哈利波特中的魔法符咒〉</a>；魔法與 Prompt 的對應是史旺基的比喻。</p>
   </div>
 </section>
 
-<section id="office" class="ae-lesson ae-lesson--alt">
+<section id="office" class="ae-lesson">
   <div class="edu-container">
     <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-briefcase" aria-hidden="true"></i>每個領域都有自己的咒語書：辦公室篇</span>
-      <h2>寫信、做簡報、寫文件，也有咒語</h2>
+      <span class="ae-lesson__tag"><i class="bi bi-book" aria-hidden="true"></i>十二本咒語書，挑著看</span>
+      <h2>{% include education/kt.html t="每個領域，｜都有自己的咒語書" %}</h2>
     </div>
-    <div class="ae-grid" style="--cols:3">
-      <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-envelope" aria-hidden="true"></i></div><h3>寫 email：速速前</h3><p>🪄 召喚咒要專心想著你要的那樣東西，它才會飛過來。</p><p><b>行話：</b>BLUF（結論先講）、主旨標籤、收件人與副本的角色。</p></div>
-      <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-easel" aria-hidden="true"></i></div><h3>簡報：四個學院</h3><p>🪄 每個新生只進一個學院：不重複、不遺漏。</p><p><b>行話：</b>MECE（不重複、不遺漏）、金字塔原理（先講結論，再分層給理由）、結論式標題（標題就是結論）。</p></div>
-      <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></div><h3>文件：魔藥課本</h3><p>🪄 好的課本，照著步驟就做得出來，不用再去問老師。</p><p><b>行話：</b>目標讀者、文件類型、操作步驟。</p></div>
-      <div class="ae-card" data-c="navy"><div class="ae-card__icon"><i class="bi bi-graph-up" aria-hidden="true"></i></div><h3>資料分析：辨認假記憶</h3><p>🪄 魔法世界也怕被竄改的記憶：來源錯了，看再多次也看不到真相。</p><p><b>行話：</b>指標定義、資料來源與粒度、相關不等於因果。</p></div>
-      <div class="ae-card" data-c="navy"><div class="ae-card__icon"><i class="bi bi-file-earmark-medical" aria-hidden="true"></i></div><h3>合約：不破誓</h3><p>🪄 立誓時講定的每個條件，一字一句都算數，答應了就不能反悔。</p><p><b>行話：</b>責任上限、違約金、智財權歸屬。</p></div>
-      <div class="ae-card" data-c="navy"><div class="ae-card__icon"><i class="bi bi-wallet2" aria-hidden="true"></i></div><h3>金融：巫師銀行</h3><p>🪄 進金庫之前，要先驗明正身。</p><p><b>行話：</b>KYC（認識客戶）、可疑交易申報、清算與結算。</p></div>
+    <div class="ae-prose"><p>每一本打開都是三樣：一個咒語比喻、三四個行話、一條完成條件。不用全部看完，先打開你最近會用到的那一本。</p></div>
+    <h3 class="pw-sub">學校、社團就用得上</h3>
+    <div class="dm-books">
+      <details class="dm-book" open><summary><i class="bi bi-code-slash" aria-hidden="true"></i><span>程式開發：劫盜地圖</span></summary><div>
+        <p class="dm-book__m">🪄 開地圖、關地圖都有固定的說法；說「惡作劇完成」，地圖才會關上。</p>
+        <dl><div><dt>介面規格</dt><dd>收什麼、回什麼。收姓名和手機，回「報名成功」或「號碼不對」。</dd></div><div><dt>錯誤處理</dt><dd>出狀況時怎麼辦。手機少打一碼，跳出提示，不存進名單。</dd></div><div><dt>測試案例</dt><dd>做什麼、應該看到什麼，寫成一條。同一支手機按兩次，名單只有 1 筆。</dd></div></dl>
+        <p class="dm-book__ok"><i class="bi bi-check-square" aria-hidden="true"></i><span><b>完成條件：</b>測試全部通過，每種錯誤情況都有對應處理。沒跳紅字算不算通過？<a href="#checklist">下面有一段專門講</a>。</span></p>
+      </div></details>
+      <details class="dm-book"><summary><i class="bi bi-envelope" aria-hidden="true"></i><span>寫 email：速速前</span></summary><div>
+        <p class="dm-book__m">🪄 召喚咒要專心想著你要的那樣東西，它才會飛過來。</p>
+        <dl><div><dt>BLUF</dt><dd>Bottom Line Up Front，結論先講：要對方做什麼，放第一段。</dd></div><div><dt>主旨標籤</dt><dd>主旨開頭先標【需決定】或【僅供參考】。</dd></div><div><dt>收件人與副本的角色</dt><dd>收件人要回覆，副本只是讓他知道。</dd></div></dl>
+        <p class="dm-book__ok"><i class="bi bi-check-square" aria-hidden="true"></i><span><b>完成條件：</b>只讀主旨與第一段，就知道要誰在何時前做什麼。</span></p>
+      </div></details>
+      <details class="dm-book"><summary><i class="bi bi-easel" aria-hidden="true"></i><span>簡報：四個學院</span></summary><div>
+        <p class="dm-book__m">🪄 每個新生只進一個學院：不重複、不遺漏。</p>
+        <dl><div><dt>MECE</dt><dd>分類時不重複、不遺漏。照年級分組，每個人剛好在一組。</dd></div><div><dt>金字塔原理</dt><dd>先講結論，再分層給理由。</dd></div><div><dt>結論式標題</dt><dd>標題就是結論。「報名人數多了一倍」，比「報名狀況」好懂。</dd></div></dl>
+        <p class="dm-book__ok"><i class="bi bi-check-square" aria-hidden="true"></i><span><b>完成條件：</b>所有頁標題連起來讀，就是完整的論證。</span></p>
+      </div></details>
+      <details class="dm-book"><summary><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>文件：魔藥課本</span></summary><div>
+        <p class="dm-book__m">🪄 好的課本，照著步驟就做得出來，不用再去問老師。</p>
+        <dl><div><dt>目標讀者</dt><dd>寫給誰看，他已經會什麼。</dd></div><div><dt>文件類型</dt><dd>帶人做一次的教學，還是隨時翻的查詢表。</dd></div><div><dt>操作步驟</dt><dd>一步一個動作，做完看得到結果。</dd></div></dl>
+        <p class="dm-book__ok"><i class="bi bi-check-square" aria-hidden="true"></i><span><b>完成條件：</b>找一位目標讀者照著做，不用問人就能做完。</span></p>
+      </div></details>
+      <details class="dm-book"><summary><i class="bi bi-graph-up" aria-hidden="true"></i><span>資料分析：辨認假記憶</span></summary><div>
+        <p class="dm-book__m">🪄 魔法世界也怕被竄改的記憶：來源錯了，看再多次也看不到真相。</p>
+        <dl><div><dt>指標定義</dt><dd>這個數字怎麼算。「報名人數」算送出的，還是真的有來的？</dd></div><div><dt>資料來源</dt><dd>數字從哪裡來，誰記的。</dd></div><div><dt>粒度</dt><dd>一列代表什麼。社團名單一列一個人，小安算 1；一列一筆報名，小安報了兩場，就算 2。</dd></div><div><dt>相關不等於因果</dt><dd>兩件事一起發生，不代表一件造成另一件。發傳單那週報名變多，也可能是剛考完試。</dd></div></dl>
+        <p class="dm-book__ok"><i class="bi bi-check-square" aria-hidden="true"></i><span><b>完成條件：</b>各分項加總等於總數，別人照做算得出一樣的結果。</span></p>
+      </div></details>
+      <details class="dm-book"><summary><i class="bi bi-camera" aria-hidden="true"></i><span>攝影：路摸思</span></summary><div>
+        <p class="dm-book__m">🪄 魔杖點亮哪裡，你就看得見哪裡：光決定畫面。</p>
+        <dl><div><dt>焦段</dt><dd>鏡頭能拍多寬、拉多近，用 mm 表示；數字越大，拉得越近。</dd></div><div><dt>景深</dt><dd>前後多大的範圍是清楚的。淺景深就是主角清楚、背景糊。</dd></div><div><dt>三點打光</dt><dd>主光照亮主角，補光把暗的那面提亮，輪廓光從後面勾出邊。</dd></div></dl>
+        <p class="dm-book__ok"><i class="bi bi-check-square" aria-hidden="true"></i><span><b>完成條件：</b>光影方向一致、背景虛化程度符合指定。</span></p>
+      </div></details>
+      <details class="dm-book"><summary><i class="bi bi-film" aria-hidden="true"></i><span>影片：叱叱，荒唐</span></summary><div>
+        <p class="dm-book__m">🪄 奈威要先在腦中清楚想像出那個好笑的畫面，咒語才有效。</p>
+        <dl><div><dt>分鏡表</dt><dd>每個鏡頭拍什麼、拍幾秒，列成一張表。</dd></div><div><dt>景別</dt><dd>拍多大範圍：全身、半身，還是只拍臉。</dd></div><div><dt>運鏡</dt><dd>鏡頭怎麼動：推近、拉遠、跟著走。</dd></div><div><dt>前 3 秒的鉤子</dt><dd>讓人停下來、不滑走的第一個畫面。</dd></div></dl>
+        <p class="dm-book__ok"><i class="bi bi-check-square" aria-hidden="true"></i><span><b>完成條件：</b>秒數加總正確，每一鏡拍得出來，配樂有授權。</span></p>
+      </div></details>
+      <details class="dm-book"><summary><i class="bi bi-gem" aria-hidden="true"></i><span>品牌與智慧財產：雙雙製</span></summary><div>
+        <p class="dm-book__m">🪄 複製咒變出來的東西看起來一模一樣，但不是正版。</p>
+        <dl><div><dt>實質近似</dt><dd>兩件作品像到一個程度，可能被認定是抄的。</dd></div><div><dt>商標混淆</dt><dd>別人看了，以為是同一家出的。</dd></div><div><dt>授權範圍</dt><dd>對方准你用在哪裡、用多久。</dd></div></dl>
+        <p class="dm-book__ok"><i class="bi bi-check-square" aria-hidden="true"></i><span><b>完成條件：</b>Prompt 和成品都沒有他人的智慧財產，別人盲看不會說「像某某」。</span></p>
+      </div></details>
     </div>
-    <p class="ae-key"><small>只記一句</small>咒語就是行話：你會說「BLUF」「MECE」，AI 才知道你要的是什麼。</p>
-    <p class="ae-source">魔法與領域的對應是史旺基的比喻。</p>
-  </div>
-</section>
-
-<section id="pro" class="ae-lesson">
-  <div class="edu-container">
-    <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-palette" aria-hidden="true"></i>每個領域都有自己的咒語書：創作與專業篇</span>
-      <h2>做圖、做影片、寫專利，各有各的咒語</h2>
+    <h3 class="pw-sub" id="pro">工作上才會碰到，要請專業的人把關</h3>
+    <div class="dm-books">
+      <details class="dm-book"><summary><i class="bi bi-lightbulb" aria-hidden="true"></i><span>專利：破心護</span></summary><div>
+        <p class="dm-book__m">🪄 屏障咒罩住多大，就擋多大；罩錯地方，等於沒擋（這是史旺基的延伸比喻）。</p>
+        <p>假設有人發明了打翻也不會流出來的水壺。只寫「有這顆球的水壺」，別人改用別的機關就繞過去了；寫成「所有打不翻的水壺」，又很可能早就有人做過。</p>
+        <dl><div><dt>技術特徵</dt><dd>做到這件事，靠哪些設計。例：瓶口有一顆會自己彈回去的球。</dd></div><div><dt>請求項</dt><dd>寫明「有這幾樣特徵的水壺，別人要做得先經過我同意」。保護罩有多大，看這一段。</dd></div><div><dt>先前技術</dt><dd>申請以前，世界上已經公開的做法。</dd></div><div><dt>新穎性與進步性</dt><dd>跟以前的不一樣，而且懂這行的人也不會隨手就想到。</dd></div></dl>
+        <p class="dm-book__ok"><i class="bi bi-check-square" aria-hidden="true"></i><span><b>完成條件：</b>每個技術特徵在說明書都有支持。</span></p>
+      </div></details>
+      <details class="dm-book"><summary><i class="bi bi-heart" aria-hidden="true"></i><span>生物醫療：魔藥課</span></summary><div>
+        <p class="dm-book__m">🪄 材料差一點、步驟錯一步，整鍋就毀了。</p>
+        <dl><div><dt>PICO</dt><dd>把問題拆成對象、介入、對照、結果。血壓高的人（對象）每天走路（介入），跟沒走的人比（對照），血壓有沒有降（結果）？</dd></div><div><dt>研究設計</dt><dd>這份研究怎麼做的，例如有沒有隨機分組。</dd></div><div><dt>信賴區間</dt><dd>估出來的數字，附上可能落在的範圍；範圍越窄，估得越精確。</dd></div></dl>
+        <p class="dm-book__ok"><i class="bi bi-check-square" aria-hidden="true"></i><span><b>完成條件：</b>每篇引用的文獻都點開核對過，結論交給專業人員。</span></p>
+      </div></details>
+      <details class="dm-book"><summary><i class="bi bi-wallet2" aria-hidden="true"></i><span>金融：巫師銀行</span></summary><div>
+        <p class="dm-book__m">🪄 進金庫之前，要先驗明正身。</p>
+        <dl><div><dt>KYC</dt><dd>Know Your Customer，認識客戶：開戶前先確認你是誰。</dd></div><div><dt>可疑交易申報</dt><dd>看到像洗錢的交易，銀行要依法通報。</dd></div><div><dt>清算與結算</dt><dd>清算是算好誰該給誰多少，結算才真的把錢移過去。</dd></div></dl>
+        <p class="dm-book__ok"><i class="bi bi-check-square" aria-hidden="true"></i><span><b>完成條件：</b>門檻與期限都對照過法規原文。</span></p>
+      </div></details>
+      <details class="dm-book"><summary><i class="bi bi-file-earmark-medical" aria-hidden="true"></i><span>合約：不破誓</span></summary><div>
+        <p class="dm-book__m">🪄 立誓時講定的每個條件，一字一句都算數，答應了就不能反悔。</p>
+        <dl><div><dt>責任上限</dt><dd>出事時最多賠多少。</dd></div><div><dt>違約金</dt><dd>沒做到，要付多少。</dd></div><div><dt>智財權歸屬</dt><dd>做出來的東西算誰的。</dd></div></dl>
+        <p class="dm-book__ok"><i class="bi bi-check-square" aria-hidden="true"></i><span><b>完成條件：</b>每個風險都指得出條號，立場沒有寫反。</span></p>
+      </div></details>
     </div>
-    <div class="ae-grid" style="--cols:3">
-      <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-camera" aria-hidden="true"></i></div><h3>攝影：路摸思</h3><p>🪄 魔杖點亮哪裡，你就看得見哪裡：光決定畫面。</p><p><b>行話：</b>焦段、景深、三點打光（主光、補光、輪廓光）。</p></div>
-      <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-film" aria-hidden="true"></i></div><h3>影片：叱叱，荒唐</h3><p>🪄 奈威要先在腦中清楚想像出那個好笑的畫面，咒語才有效。</p><p><b>行話：</b>分鏡表、景別、運鏡、前 3 秒的鉤子。</p></div>
-      <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-gem" aria-hidden="true"></i></div><h3>品牌與智慧財產：雙雙製</h3><p>🪄 複製咒變出來的東西看起來一模一樣，但不是正版。</p><p><b>行話：</b>實質近似、商標混淆、授權範圍。</p></div>
-      <div class="ae-card" data-c="navy"><div class="ae-card__icon"><i class="bi bi-lightbulb" aria-hidden="true"></i></div><h3>專利：破心護</h3><p>🪄 屏障咒罩住多大，就擋多大；罩錯地方，等於沒擋（這是史旺基的延伸比喻）。</p><p><b>行話：</b>請求項、技術特徵、先前技術、新穎性與進步性。</p></div>
-      <div class="ae-card" data-c="navy"><div class="ae-card__icon"><i class="bi bi-heart" aria-hidden="true"></i></div><h3>生物醫療：魔藥課</h3><p>🪄 材料差一點、步驟錯一步，整鍋就毀了。</p><p><b>行話：</b>PICO（對象、介入、對照、結果）、研究設計、信賴區間。</p></div>
-      <div class="ae-card" data-c="navy"><div class="ae-card__icon"><i class="bi bi-code-slash" aria-hidden="true"></i></div><h3>程式開發：劫盜地圖</h3><p>🪄 開地圖、關地圖都有固定的說法；說「惡作劇完成」，地圖才會關上。</p><p><b>行話：</b>介面規格、錯誤處理、測試案例。</p></div>
-    </div>
-    <p class="ae-key"><small>只記一句</small>每一格的行話後面，都接著一條完成條件：內行人寫 Prompt 的最後一行，一定是完成條件。</p>
+    <p class="ae-key"><small>只記一句</small>行話後面都接著一條完成條件：先說得準，再驗得了貨。</p>
     <p class="ae-source">魔法與領域的對應是史旺基的比喻。</p>
   </div>
 </section>
@@ -99,14 +195,14 @@ takeaways:
   <div class="edu-container">
     <div class="ae-lesson__head">
       <span class="ae-lesson__tag"><i class="bi bi-image" aria-hidden="true"></i>史旺基的例子：女版馬份</span>
-      <h2>知道這個梗，才生得出這張圖</h2>
+      <h2>{% include education/kt.html t="哪一句，｜你閉上眼睛就畫得出來？" %}</h2>
     </div>
-    <div class="ae-prose"><p>2026 年 9 月底，網路突然流行「女版馬份」：把《哈利波特》裡的貴族反派學生，畫成女生版。想跟上這個梗，差別就在你懂不懂它：</p></div>
+    <div class="ae-prose"><p>2026 年 9 月底，網路突然流行「女版馬份」：把《哈利波特》裡的貴族反派學生，畫成女生版。先不看圖，各讀一次下面兩句，閉上眼睛想想她的樣子：</p></div>
     <div class="ae-grid ae-mt" style="--cols:2">
-      <div class="ae-yn" data-c="key"><i class="bi bi-emoji-neutral" aria-hidden="true"></i><div><h3>麻瓜版</h3><p>「畫一個魔法學院的女學生。」AI 只能亂猜，生出來的跟這個梗沒關係。</p></div></div>
-      <div class="ae-yn" data-c="prompt"><i class="bi bi-stars" aria-hidden="true"></i><div><h3>巫師版</h3><p>性別對調＋白金色長髮往後梳＋黑袍配綠銀條紋圍巾＋高傲的冷笑。抓 4～6 個對比強的特徵就夠，比寫一大段描述更穩。</p></div></div>
+      <div class="ae-yn" data-c="key"><i class="bi bi-emoji-neutral" aria-hidden="true"></i><div><h3>麻瓜版</h3><p>「畫一個魔法學院的女學生。」頭髮什麼顏色？她在笑嗎？你跟同學各想一個，不會是同一個人。AI 也只能亂猜。</p></div></div>
+      <div class="ae-yn" data-c="prompt"><i class="bi bi-stars" aria-hidden="true"></i><div><h3>巫師版</h3><p>性別對調＋白金色長髮往後梳＋黑袍配綠銀條紋圍巾＋高傲的冷笑。這次大家想的會很接近。抓 4～6 個對比強的特徵就夠，比寫一大段描述更穩。</p></div></div>
     </div>
-    <p class="ae-tip"><b>公開發布前，先想清楚原作的智慧財產權：</b>課堂練習和自己玩沒問題，要公開發布或商用，就要退回原創設計：不寫角色名、不畫原作的徽章。這個梗的來龍去脈和完整圖例，寫在站上專欄：<a href="{{ '/technical/malfoid-ai-character-consistency/' | relative_url }}">Malfoid 三週爆紅：AI 把「角色一致」從畫功變成資料準備</a>。</p>
+    <p class="ae-tip"><b>公開發布前，先想清楚原作的智慧財產權：</b>課堂練習和自己玩沒問題，要公開發布或商用，就要退回原創設計：不寫角色名、不畫原作的徽章。想看真的圖，和這個梗的來龍去脈，都在站上專欄：<a href="{{ '/technical/malfoid-ai-character-consistency/' | relative_url }}">Malfoid 三週爆紅：AI 把「角色一致」從畫功變成資料準備</a>。</p>
     <p class="ae-key"><small>只記一句</small>懂梗、懂行話，才抓得到那幾個關鍵特徵。</p>
     <p class="ae-source">出處：<a href="https://knowyourmeme.com/memes/malfoid-female-draco-malfoy" target="_blank" rel="noopener">Know Your Meme〈Malfoid〉</a>；<a href="https://www.fandompulse.com/p/malfoid-fan-art-trend-takes-over" target="_blank" rel="noopener">Fandom Pulse</a>。</p>
   </div>
@@ -116,9 +212,9 @@ takeaways:
   <div class="edu-container">
     <div class="ae-lesson__head">
       <span class="ae-lesson__tag"><i class="bi bi-arrow-left-right" aria-hidden="true"></i>麻瓜 vs 巫師</span>
-      <h2>同一件事，差在幾個行話和最後一行</h2>
+      <h2>同一件事，差在幾個行話和一行完成條件</h2>
     </div>
-    <div class="ae-prose"><p>四組前後對比，例子都是虛構的。每組先看麻瓜版，想想你會補什麼，再打開巫師版對照。注意巫師版的最後一行。</p></div>
+    <div class="ae-prose"><p>下面的例子都是虛構的。麻瓜是不會魔法的人，巫師是懂行話的人。每組先看麻瓜版，想想你會補什麼，再打開巫師版對照。巫師版都留了一行完成條件。</p></div>
     <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
       <div class="ae-widget ae-widget--flat">
         <div class="ae-widget__label"><i class="bi bi-camera" aria-hidden="true"></i>做圖片：同一張產品照</div>
@@ -133,18 +229,25 @@ takeaways:
             <li><b>構圖：</b>主體在右側三分線，左邊留白放標題</li>
             <li><b>完成條件：</b>只有一組陰影、背景確實虛化</li>
           </ul>
+          <div class="dm-shots" role="img" aria-label="示意圖：同一顆行動電源拍兩次。f/2.8 那張背景的瓶子和盆栽糊成一團，f/11 那張背景看得清楚">
+          <figure><svg viewBox="0 0 160 110" aria-hidden="true"><defs><filter id="dmBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter></defs><rect width="160" height="110" fill="#dfe8ee"/><g filter="url(#dmBlur)"><rect x="14" y="22" width="16" height="46" rx="4" fill="#2f8f83"/><rect x="18" y="12" width="8" height="12" fill="#2f8f83"/><rect x="38" y="34" width="20" height="34" rx="3" fill="#d9744a"/><path d="M118 68h26l-4-20h-18z" fill="#a8683f"/><path d="M131 48c-14-6-16-20-12-30 8 6 12 16 12 30zM131 48c12-6 16-16 13-28-9 5-13 14-13 28z" fill="#4d8b3f"/></g><rect y="68" width="160" height="42" fill="#b9c0c4"/><ellipse cx="86" cy="96" rx="36" ry="5" fill="#7e878c" opacity=".55"/><rect x="58" y="40" width="52" height="55" rx="8" fill="#fff" stroke="#8e99a0" stroke-width="1.5"/><circle cx="70" cy="51" r="2" fill="#00afc7"/><circle cx="77" cy="51" r="2" fill="#00afc7"/><rect x="77" y="84" width="14" height="5" rx="2" fill="#5b6670"/></svg><figcaption><b>f/2.8</b>背景糊掉，只看到主角</figcaption></figure>
+          <figure><svg viewBox="0 0 160 110" aria-hidden="true"><rect width="160" height="110" fill="#dfe8ee"/><g><rect x="14" y="22" width="16" height="46" rx="4" fill="#2f8f83"/><rect x="18" y="12" width="8" height="12" fill="#2f8f83"/><rect x="38" y="34" width="20" height="34" rx="3" fill="#d9744a"/><path d="M118 68h26l-4-20h-18z" fill="#a8683f"/><path d="M131 48c-14-6-16-20-12-30 8 6 12 16 12 30zM131 48c12-6 16-16 13-28-9 5-13 14-13 28z" fill="#4d8b3f"/></g><rect y="68" width="160" height="42" fill="#b9c0c4"/><ellipse cx="86" cy="96" rx="36" ry="5" fill="#7e878c" opacity=".55"/><rect x="58" y="40" width="52" height="55" rx="8" fill="#fff" stroke="#8e99a0" stroke-width="1.5"/><circle cx="70" cy="51" r="2" fill="#00afc7"/><circle cx="77" cy="51" r="2" fill="#00afc7"/><rect x="77" y="84" width="14" height="5" rx="2" fill="#5b6670"/></svg><figcaption><b>f/11</b>背景的東西看得清楚</figcaption></figure>
+        </div>
+          <p class="dm-small">只改光圈一個數字，差別就在背景（示意圖）。f 後面的數字越小，背景越糊。100mm 微距是拍小東西特寫用的；換成拍一個人或一間教室，這三個數字都要換，先問 AI「拍教室通常用哪個焦段」。AI 沒有真的鏡頭，看到這些字只是照著這類照片的樣子畫，畫完要自己看一眼背景。</p>
         </div></details>
       </div>
       <div class="ae-widget ae-widget--flat">
-        <div class="ae-widget__label"><i class="bi bi-envelope" aria-hidden="true"></i>寫 email：同一封延期通知</div>
-        <p class="ae-quote">麻瓜：「幫我寫一封信給合作部門，說我們系統要延期。」</p>
-        <p>給誰看？要對方做什麼？什麼時候前？AI 很可能寫成三段道歉、理由寫滿的長信，對方讀完回一句「所以要我做什麼？」，又多一輪。</p>
+        <div class="ae-widget__label"><i class="bi bi-envelope" aria-hidden="true"></i>寫 email：同一封要晚兩天的信</div>
+        <p class="ae-quote">麻瓜：「幫我寫一封信給學生會，說報名頁要晚一點。」</p>
+        <p>事情是這樣：資訊社答應星期五把報名頁交給學生會，學生會當天要公布活動。現在做不完，要晚兩天。這封信要對方做的事只有一件：同意改到星期日公布。只說「要晚一點」，AI 很可能寫成一長串道歉，對方讀完回一句「所以要我做什麼？」。</p>
         <details class="ae-reveal"><summary>看巫師版</summary><div>
-          <p style="margin:0 0 .4rem"><b>收件人：合作部門的主管；副本：我的主管（只需知悉）。</b></p>
+          <p class="ae-quote">信的開頭：「可以把活動公布日改成星期日嗎？麻煩星期四中午前回覆。我們的報名頁要晚兩天才做得完。」</p>
+          <p style="margin:.6rem 0 .4rem">第一句就是要對方做的事，接著講什麼時候回。這種寫法叫 <b>BLUF</b>。交辦的時候這樣寫：</p>
+          <p style="margin:0 0 .4rem"><b>收件人：學生會活動組長；副本：指導老師（只要知道就好）。</b></p>
           <ul>
-            <li><b>主旨：</b>開頭加標籤【需決定】或【僅供參考】，一句話講完要對方決定什麼、期限</li>
-            <li><b>第一段 BLUF：</b>結論、要對方做的事、期限，三句內</li>
-            <li><b>語氣：</b>對跨部門的主管，正式但不卑屈</li>
+            <li><b>主旨：</b>開頭加標籤【需決定】，一句話講完：報名頁改星期日公布，請星期四中午前回覆</li>
+            <li><b>第一段 BLUF：</b>結論、要對方做的事、期限，三句內；為什麼做不完放第二段</li>
+            <li><b>語氣：</b>客氣、直接，道歉一次就好</li>
             <li><b>長度：</b>手機一個畫面讀得完</li>
             <li><b>完成條件：</b>只讀主旨和第一段，就知道要做什麼、何時前要回</li>
           </ul>
@@ -164,25 +267,31 @@ takeaways:
           </ul>
         </div></details>
       </div>
+    </div>
+    <details class="ae-more"><summary>工作上才會碰到的一組：同一個專利構想</summary><div style="max-width:46rem">
       <div class="ae-widget ae-widget--flat">
         <div class="ae-widget__label"><i class="bi bi-lightbulb" aria-hidden="true"></i>專利：同一個構想</div>
-        <p class="ae-quote">麻瓜：「幫我寫一份專利，題目是用 AI 自動對帳。」</p>
-        <p>AI 可能直接寫出一份像模像樣的申請書：格式很像，請求項卻包山包海，引用的「先前技術」也沒人檢索過。交給專利師前，你自己也不知道哪裡該改。</p>
+        <p class="ae-quote">麻瓜：「幫我寫一份專利，題目是打翻也不會流出來的水壺。」</p>
+        <p>AI 可能直接寫出一份像模像樣的申請書：格式很像，請求項（別人不能做什麼）卻寫得包山包海，引用的先前技術（以前就有的做法）也沒人查過。交給專利師前，你自己也不知道哪裡該改。</p>
         <details class="ae-reveal"><summary>看巫師版</summary><div>
-          <p style="margin:0 0 .4rem"><b>準備技術揭露書草稿，交給智財部門與專利師評估。</b></p>
+          <p style="margin:0 0 .4rem"><b>準備技術揭露書（把發明講給專利師聽的說明）草稿，交給專利師評估。</b></p>
           <ul>
-            <li>用「<b>問題—手段—功效</b>」整理構想，逐一列出技術特徵</li>
+            <li>用「<b>問題—手段—功效</b>」整理構想：水壺打翻會濕書包—瓶口的球自己彈回去—倒著放也不漏；逐一列出技術特徵</li>
             <li>列出要自己去專利資料庫檢索的中英文關鍵字與分類號</li>
-            <li>示意一個<b>獨立項</b>和三個<b>附屬項</b>，標出區別特徵</li>
+            <li>示意一個<b>獨立項</b>（範圍最大的那一條）和三個<b>附屬項</b>（再加條件，範圍比較小），標出跟以前做法不一樣的地方</li>
             <li><b>限制：</b>不要宣稱已檢索、不要列專利號碼；不確定就標「待專利師確認」</li>
             <li><b>完成條件：</b>每個技術特徵，在說明裡都找得到對應段落</li>
           </ul>
         </div></details>
       </div>
+    </div></details>
+    <div class="pw-ask"><h3><i class="bi bi-question-circle" aria-hidden="true"></i>{% include education/kt.html t="打 BLUF，跟說｜「結論寫在第一句」，｜會不一樣嗎？" %}</h3>
+      <p>差一點點。上面那封信，兩種講法我們各試 3 次。說「結論寫在第一句」的三封，第一句都是「我們要延後」，第二句才請對方配合。打 BLUF 的三封，有兩封一開頭就請對方改到星期日、星期四中午前回覆。BLUF 的「結論」，指的是要對方做什麼。用白話把「第一句先寫要對方做什麼」講出來也可以。</p>
+      <p><b>完成條件一定要放最後嗎？</b>放前面也行。我們用社課公告試過，「剛好三句、第一句就有時間地點」放在最前面和最後面各 3 次，6 次都做到了。習慣放最後，是因為寫完上面那些，剛好回頭想一次：我要怎麼檢查？</p>
     </div>
-    <p class="ae-tip"><b>BLUF 是什麼？</b>Bottom Line Up Front，結論放第一段。<b>越專業的領域</b>，AI 負責整理與起草，結論和簽核留給專業的人。</p>
-    <p class="ae-key"><small>只記一句</small>巫師版的最後一行，一定是完成條件。</p>
-    <p class="ae-source">四組例子的產品、部門與構想皆為虛構示意；專利寫作入門可參考 <a href="https://www.wipo.int/edocs/pubdocs/en/wipo-pub-867-23-en-wipo-patent-drafting-manual.pdf" target="_blank" rel="noopener">WIPO Patent Drafting Manual（第二版）</a>。</p>
+    <p class="ae-tip"><b>AI 先寫，人點頭才算數。</b>校外活動通知可以請 AI 先寫好，集合時間和要不要家長同意書，得問過指導老師才能發出去。專利、醫療、合約也一樣：草稿給專業的人看過、同意了，才能用。</p>
+    <p class="ae-key"><small>只記一句</small>每次交辦，都留一行完成條件。</p>
+    <p class="ae-source">例子的產品、社團與構想皆為虛構示意；信件與公告用 Claude Haiku 5.5 試，2026-12-30；專利寫作入門可參考 <a href="https://www.wipo.int/edocs/pubdocs/en/wipo-pub-867-23-en-wipo-patent-drafting-manual.pdf" target="_blank" rel="noopener">WIPO Patent Drafting Manual（第二版）</a>。</p>
   </div>
 </section>
 
@@ -190,8 +299,61 @@ takeaways:
   <div class="edu-container">
     <div class="ae-lesson__head">
       <span class="ae-lesson__tag"><i class="bi bi-ui-checks" aria-hidden="true"></i>懂詞彙，才驗得了貨</span>
-      <h2>各領域的完成條件：都要寫成可以打勾的句子</h2>
+      <h2>{% include education/kt.html t="沒跳紅字，｜就是做好了嗎？" %}</h2>
     </div>
+    <div class="ae-prose"><p>程式那一本寫著「測試全部通過，每種錯誤情況都有對應處理」。打開報名頁按一按，沒跳紅字，可以打勾了嗎？</p>
+      <p>還不行。沒跳紅字，只表示程式沒有當掉；名單多一筆，也不會跳紅字。要先寫下<strong>應該看到什麼</strong>，再去按：</p></div>
+    <ol class="dm-press">
+      <li><b>填好，送一次</b><span>畫面出現「報名成功」，名單 1 筆</span></li>
+      <li><b>同一個號碼，再送一次</b><span>畫面出現「你已經報名過了」，名單還是 1 筆</span></li>
+      <li><b>手機故意少打幾碼（你決定只收 10 碼）</b><span>畫面出現「手機號碼要 10 碼」，名單還是 1 筆</span></li>
+    </ol>
+    <h3 class="pw-sub">{% include education/kt.html t="AI 說「測試全部通過」，｜怎麼知道是真的？" %}</h3>
+    <ol class="ae-numlist dm-nl">
+      <li><span>跟它要結果<small>「每一條寫出做了什麼、得到什麼、應該是什麼。」只回你「全部通過」，等於沒回答。程式和測試都是它寫的，會一起想錯，所以「應該是什麼」這一欄你自己先寫好，再叫它照著測。</small></span></li>
+      <li><span>故意弄壞一次<small>先把檔案複製一份，只在複製的那份上試，原本的不要動。把檢查手機幾碼的那兩行刪掉，再跑一次，這時應該有幾條變成「不通過」。還是全部通過，就表示測試根本沒在看這件事。</small></span></li>
+      <li><span>問清單漏了什麼<small>沒有辦法保證列完，AI 列的也一樣。照「使用的人會做哪些動作」想一遍：連按、打錯、留空、按上一頁、網路斷掉。再找一個沒看過這頁的同學，讓他亂按兩分鐘。他按出來的新狀況，就加一條。</small></span></li>
+    </ol>
+    <div class="dm-terms">
+      <div class="dm-term"><p>程式正常時，六條測試的結果</p><pre>通過  送一次，畫面：報名成功，應該 報名成功
+通過  送一次，名單：1，應該 1
+通過  再送一次，畫面：你已經報名過了，應該 你已經報名過了
+通過  再送一次，名單：1，應該 1
+通過  少打幾碼，畫面：手機號碼要 10 碼，應該 手機號碼要 10 碼
+通過  少打幾碼，名單：1，應該 1</pre></div>
+      <div class="dm-term"><p>在複製的那份刪掉兩行，再跑一次</p><pre>通過  送一次，畫面：報名成功，應該 報名成功
+通過  送一次，名單：1，應該 1
+通過  再送一次，畫面：你已經報名過了，應該 你已經報名過了
+通過  再送一次，名單：1，應該 1
+<mark>不通過  少打幾碼，畫面：報名成功，應該 手機號碼要 10 碼</mark>
+<mark>不通過  少打幾碼，名單：2，應該 1</mark></pre></div>
+    </div>
+    <p class="pw-cap">兩段都是實際執行的輸出（2026-12-30）。每一種情況都看兩件事：畫面說了什麼，名單有幾筆。弄壞以後抓得到，測試才算有用。</p>
+    <details class="ae-more"><summary>打開看：這六條測試的 Python 程式</summary>
+      <pre class="dm-code"><code>names = []
+
+def submit(name, phone):
+    if len(phone) != 10:
+        return "手機號碼要 10 碼"
+    for n in names:
+        if n["phone"] == phone:
+            return "你已經報名過了"
+    names.append({"name": name, "phone": phone})
+    return "報名成功"
+
+def check(title, got, want):
+    ok = "通過" if got == want else "不通過"
+    print(f"{ok}  {title}：{got}，應該 {want}")
+
+check("送一次，畫面", submit("小安", "0912345678"), "報名成功")
+check("送一次，名單", len(names), 1)
+check("再送一次，畫面", submit("小安", "0912345678"), "你已經報名過了")
+check("再送一次，名單", len(names), 1)
+check("少打幾碼，畫面", submit("阿哲", "09123"), "手機號碼要 10 碼")
+check("少打幾碼，名單", len(names), 1)</code></pre>
+      <p>存成 signup.py，執行 <code>python signup.py</code>。要弄壞的是 <code>if len(phone) != 10:</code> 和它下面那一行。</p>
+    </details>
+    <details class="ae-more"><summary>打開看：十二個領域的完成條件，放在同一張表</summary>
     <div class="ae-datatable-wrap">
       <table class="ae-datatable ae-datatable--text">
         <thead><tr><th scope="col">領域</th><th scope="col">最關鍵的詞</th><th scope="col">驗收重點</th></tr></thead>
@@ -211,8 +373,9 @@ takeaways:
         </tbody>
       </table>
     </div>
+    </details>
     <p class="ae-tip ae-tip--warn"><i class="bi bi-shield-exclamation" aria-hidden="true"></i><span><b>兩條紅線：</b>圖片、影片要注意著作權、商標、肖像權；專利、金融、醫療、合約，一定要專業人員把關，AI 的版本只是草稿。</span></p>
-    <p class="ae-key"><small>只記一句</small>完成條件要寫成可以打勾的句子，而且要用那個領域的行話寫。</p>
+    <p class="ae-key"><small>只記一句</small>完成條件要寫成可以打勾的句子：做什麼、應該看到什麼。</p>
     <p class="ae-source">對照表為史旺基整理（2026 年 10 月）。</p>
   </div>
 </section>
@@ -223,15 +386,27 @@ takeaways:
       <span class="ae-lesson__tag"><i class="bi bi-book" aria-hidden="true"></i>用 AI 擴大自己的專業</span>
       <h2>先當學徒：不熟的領域，讓 AI 當你的魔法老師</h2>
     </div>
-    <div class="ae-prose"><p>表格裡一定有你不熟的領域。不懂行話時，別硬著頭皮交辦，先把 AI 當老師，三步走：</p></div>
+    <div class="ae-prose"><p>總會碰到不熟的領域。不懂行話時，先別急著交辦，把 AI 當老師，三步走：</p></div>
     <div class="ae-dg">
-      <div class="ae-flow-row ae-flow-row--tight">
+      <div class="ae-flow-row ae-flow-row--tight pw-flow">
         <div class="ae-node" data-c="prompt"><span class="ae-num">1</span><span class="ae-node__icon"><i class="bi bi-person-badge" aria-hidden="true"></i></span><b>請 AI 當老師</b><span>先不叫它做事：「寫這類需求前，我最該懂的 10 個詞是什麼？外行最常漏講哪 5 個條件？」</span></div>
         <div class="ae-node" data-c="prompt"><span class="ae-num">2</span><span class="ae-node__icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span><b>用行話改寫需求</b><span>把白話需求交給它，用專業用語改寫，並列出它還需要你回答的問題；答不出來的，就是下一個要學的。</span></div>
-        <div class="ae-node" data-c="key"><span class="ae-num">3</span><span class="ae-node__icon ae-node__icon--solid"><i class="bi bi-search" aria-hidden="true"></i></span><b>核對來源、做成清單</b><span>到官方文件、法規資料庫、專業組織網站核對定義；再請它把完成條件整理成驗收清單，存下來下次用。</span></div>
+        <div class="ae-node" data-c="key"><span class="ae-num">3</span><span class="ae-node__icon ae-node__icon--solid"><i class="bi bi-search" aria-hidden="true"></i></span><b>核對來源、做成清單</b><span>AI 也會教錯，挑最關鍵的一兩個詞去查原文。查對了，再請它把完成條件整理成驗收清單，存下來下次用。</span></div>
       </div>
     </div>
-    <p class="ae-copybox"><span class="ae-copybox__label">可以直接抄</span>「我要請你幫忙做〔任務〕，但我不是這個領域的專業人員。開始前，請先列出我最該懂的 10 個專業詞彙，每個附上中英文、一句白話解釋，以及用了這個詞成品會有什麼不同。<mark>先不要開始做。</mark>」</p>
+    <h3 class="pw-sub">第 3 步去哪裡查？帶你查一個詞</h3>
+    <div class="pw-paper dm-look">
+      <dl>
+        <div><dt>AI 說的</dt><dd>冪等（idempotent）：「不管同一個操作做一次還是做很多次，結果都一樣」</dd></div>
+        <div><dt>怎麼找</dt><dd>搜尋「idempotent MDN」。MDN 是 Mozilla（做 Firefox 瀏覽器的組織）維護的網頁技術說明書，寫網站的人常查。</dd></div>
+        <div><dt>找到的原文</dt><dd>「送一次請求，和送好幾次一樣的請求，在伺服器上造成的效果相同。」它舉的反例是「新增一列」：呼叫幾次，就多幾列。（我們的翻譯）</dd></div>
+        <div><dt>怎麼對</dt><dd>① 意思一樣嗎？一樣。② 例子對得上嗎？對得上。「呼叫幾次就多幾列」，就是修好以前的報名頁：按兩次有 2 列。修好以後，按兩次還是 1 列。③ 有沒有 AI 沒說的？有：兩次的回覆可以不同。所以第二次跳出「你已經報名過了」，還是冪等。</dd></div>
+        <div><dt>拿它來檢查</dt><dd>開頭第二種講法，要的就是冪等。可是重新打開頁面再送，名單變 2 列，「造成的效果」就不同了。拿原文這一句去比，才看得出程式沒做到。</dd></div>
+      </dl>
+    </div>
+    <p class="ae-hint ae-mt" style="display:block">原文是英文，看不太懂也能查：把那段貼給<b>另一家</b>的 AI，只問「照這段說，剛剛那句話對還是錯？請指出是哪一句」，再回原文找那一句在不在。其他領域：程式查那個語言的官方文件，法律查全國法規資料庫，相機查原廠的說明書。</p>
+    <p class="ae-copybox" data-copy="複製好了，貼進你的 AI"><span class="ae-copybox__label">可以直接抄</span>「我要請你幫忙做〔任務〕，但我不是這個領域的專業人員。開始前，請先列出我最該懂的 10 個專業詞彙，每個附上中英文、一句白話解釋，以及用了這個詞成品會有什麼不同。<mark>先不要開始做。</mark>」</p>
     <p class="ae-key"><small>只記一句</small>先當學徒，再當巫師：學會行話，你就能指揮 AI 做原本不熟的事。</p>
+    <p class="ae-source">出處：<a href="https://developer.mozilla.org/en-US/docs/Glossary/Idempotent" target="_blank" rel="noopener">MDN〈Idempotent〉</a>（POST /add_row 的例子、回覆可以不同的說明都在同一頁），2026-12-30 查閱。</p>
   </div>
 </section>

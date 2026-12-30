@@ -13,7 +13,7 @@ use_ai_learn: true
 ai_module: skill-tour
 ai_chapter: six-moves
 chapter_css: true
-lead: 史旺姬每週要把一堆工作筆記整理成一頁週報，交給主管。她想請 AI 代勞，先去翻別人公開的說明書，看到好用的一行，就抄進自己那份。
+lead: 你請 AI「幫我檢查網頁」，它說沒問題，同學用手機打開卻找不到「送出」。別人公開的說明書，就多寫了那幾行你沒想到要講的話。這一幕抄六招回來，最後寫出自己的第一份。
 question: 別人寫得好的說明書，到底多寫了哪幾行？
 hero_illus:
   code: W1
@@ -52,8 +52,32 @@ takeaways:
     <p class="ae-copybox"><span class="ae-copybox__label">〈網頁驗收〉說明書節錄，改成白話</span>電腦和手機的寬度，各打開一次，各拍一張整頁的圖。
 打不開、頁面出錯、內容超出畫面寬度、圖片破掉，都算不合格。
 <mark>拍下來的圖要有人看，程式會漏掉版面的問題。</mark></p>
-    <div class="ae-prose ae-mt"><p>上面那一頁，我們真的做出來跑過一次（2026-12-29）。程式量完，電腦和手機都說通過；打開手機那張圖，「送出」不在上面。整顆按鈕都在框外，程式沒量到，用看的才看到。最後那一行，就是替這種時候寫的。</p>
+    <div class="ae-prose ae-mt"><p>上面那一頁，我們真的做出來跑過一次（2026-12-29）。程式量完，電腦和手機都說通過；打開手機那張圖，「送出」不在上面。</p>
+      <p><strong>按鈕都跑出去了，程式怎麼還說通過？</strong>手機畫面寬 390 點，程式量整頁內容多寬，也是 390，沒有超出。「送出」從第 392 點才開始，整顆在畫面外；外面的白框設成「超出就裁掉」，裁掉的部分不算進整頁的寬度（2026-12-30 照樣做一頁量的）。最後那一行，就是替這種時候寫的。</p>
       <p>打開網頁、量寬度，是這支 Skill 附的小程式在做。要量哪些、程式會漏掉什麼，得有人先看過網頁怎麼壞，才寫得出來。</p></div>
+    <details class="ae-more"><summary>打開看：自己寫一支，量寬度、拍圖（Python，不到二十行）</summary>
+      <p>電腦要有 Python 和 Chrome。先在終端機跑一次 <code>pip install playwright</code>，再把下面存成 <code>check.py</code>，換掉網址，跑 <code>python check.py</code>。</p>
+      <pre class="sm-code"><code>from playwright.sync_api import sync_playwright
+
+url = "http://127.0.0.1:8000/signup.html"   # 換成你的報名頁
+with sync_playwright() as p:
+    browser = p.chromium.launch(channel="chrome")
+    for name, w in [("電腦", 1280), ("手機", 390)]:
+        page = browser.new_page(viewport={"width": w, "height": 844})
+        page.goto(url)
+        wide = page.evaluate("document.documentElement.scrollWidth")
+        print(name, "畫面寬", w, "內容寬", wide, "不合格" if wide > w else "通過")
+        box = page.get_by_role("button", name="送出").bounding_box()
+        print("  送出：從", round(box["x"]), "到", round(box["x"] + box["width"]))
+        page.screenshot(path=name + ".png", full_page=True)
+    browser.close()</code></pre>
+      <p>拿那張壞掉的報名頁跑，印出來是這樣：</p>
+      <pre class="sm-code"><code>電腦 畫面寬 1280 內容寬 1280 通過
+  送出：從 392 到 512
+手機 畫面寬 390 內容寬 390 通過
+  送出：從 392 到 512</code></pre>
+      <p>寬度那一行說通過，「送出」那一行說它在 392 到 512，手機只有 390 寬。程式只量你叫它量的，所以多寫這兩行，再打開「手機.png」看一眼。（2026-12-30 實際跑過；安裝方式見 <a href="https://playwright.dev/python/docs/library" target="_blank" rel="noopener">Playwright 官方文件</a>）</p>
+    </details>
     <p class="ae-key"><small>只記一句</small>說明書比「幫我檢查」多寫了三件事：看哪裡、怎樣算壞掉、最後誰來看。</p>
     <p class="ae-source">出處：<a href="https://github.com/swanky/swanky.github.io/tree/master/.agents/skills/site-verify" target="_blank" rel="noopener">本站公開的 site-verify 說明書</a>（2026-12-29 查閱）。測試頁是為這一課做的，檢查程式印出的兩行是 <code>PASS desktop</code> 和 <code>PASS mobile</code>。社團的情節為教材示意。</p>
   </div>
@@ -65,7 +89,7 @@ takeaways:
       <span class="ae-lesson__tag"><i class="bi bi-journal-bookmark" aria-hidden="true"></i>從哪一支開始抄</span>
       <h2>不用從零寫：挑一支最像的，拿來改</h2>
     </div>
-    <div class="ae-prose"><p>史旺姬要寫的是「整理週報」的說明書。週報是每週一頁，讓主管知道這週做了什麼、下週要做什麼、卡在哪裡。這一幕她從別人那裡抄回六招，都落在總覽頁說過的那四格裡：</p></div>
+    <div class="ae-prose"><p>史旺姬要寫的是「整理週報」的說明書。週報是每週一頁，讓主管知道這週做了什麼、下週要做什麼、卡在哪裡。這一幕她從別人那裡抄回六招，放進說明書的四格。下圖的圈號是第幾招，點一下就跳過去看，所以每一格的號碼不會照順序。</p></div>
     <figure class="ae-dg sm-map" data-dg>
       <figcaption class="ae-dg__title"><i class="bi bi-journal-bookmark" aria-hidden="true"></i>六招各落在哪一格</figcaption>
       <div class="sm-map__grid">
@@ -84,7 +108,7 @@ takeaways:
           <a class="sm-move" href="#gate"><span class="sm-circ">③</span>「可以」只能人說</a>
         </div>
       </div>
-      <p class="ae-dg__caption">圈號是第幾招，不是順序，點一下就跳過去看。同一招可以放進兩格，所以 ⑤ 出現兩次。</p>
+      <p class="ae-dg__caption">同一招可以放進兩格，所以 ⑤ 出現兩次。</p>
     </figure>
     <h3 class="ae-mt" style="color:var(--ae-navy)">你要做的事，比較像哪一個？</h3>
     <div class="ae-grid ae-grid--start ae-mt" style="--cols:3">
@@ -142,7 +166,8 @@ takeaways:
       </div>
     </div>
     <h3 class="ae-mt" style="color:var(--ae-navy)">一則筆記有多長？她這週寫了 12 則</h3>
-    {% include ai-learn/weekly.html show="notes" cap="史旺姬在一家替人做活動服的小公司實習，這週的案子是社區運動會要的 120 件隊服。" %}
+    <div class="ae-prose"><p>先認識筆記裡的人。<b>史旺姬</b>在一家替人做活動服的小公司實習，<b>阿哲</b>是跟她一起做這個案子的同事。<b>社區</b>是客人，要辦運動會，訂了 120 件隊服。<b>布料廠</b>賣布，<b>工廠</b>把布做成衣服。加錢、改日期這種事，史旺姬不能自己答應，要先問<b>主管</b>，主管點頭，她再回覆社區。</p></div>
+    {% include ai-learn/weekly.html show="notes" cap="圖稿是衣服上要印的圖和字，要等社區說可以，工廠才能印。" %}
     <div class="ae-prose ae-mt"><p>12 則，一頁寫得下。碰到三、四十則的那種週，硬塞成一頁，每件事只剩半句；要不要分、照日期分還是照案子分，得由她決定，所以寫成「先問我」。30 是她自己抓的數字，你可以換成你的。</p></div>
     <div class="ae-try"><p class="ae-try__h"><i class="bi bi-phone" aria-hidden="true"></i>手機上就能試<small>貼進你平常用的 AI</small></p>
 <div class="ae-copybox">把下面幾則訊息整理成一則社課公告，三句以內。
@@ -219,7 +244,7 @@ takeaways:
           <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-cpu" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">AI：</span>「下下週二」是幾月幾號？這份沒有寫日期，我算不出來。</div></div>
         </div></div>
     </div>
-    <div class="ae-prose ae-mt"><p>第一個對話從頭到尾都知道是哪一週，不會覺得少了日期。<b>能不能讓 AI 自己去找人讀？</b>看你用什麼工具。這支官方說明書寫了兩種做法：在電腦上的 Claude Code，它可以自己派另一個沒看過前文的 AI 去讀，再把問題帶回來；在網頁的聊天視窗，就要你自己開新對話、貼過去。</p></div>
+    <div class="ae-prose ae-mt"><p>第一個對話從頭到尾都知道是哪一週，不會覺得少了日期。<b>能不能讓 AI 自己去找人讀？</b>看你用什麼工具。這支官方說明書寫了兩種做法：在電腦上的 Claude Code，它可以自己派另一個沒看過前文的 AI 去讀，再把問題帶回來；在網頁的聊天視窗，就要你自己開新對話、貼過去。</p><p><b>新對話還記得你是資訊社的，算路人嗎？</b>不太算。ChatGPT 開著「記憶」，新對話也會帶著它記得的事。想找真的路人，開新對話時選「臨時對話」，看得到個人化選項就選「非個人化」，這次它就不會用記憶（<a href="https://help.openai.com/en/articles/8914046-temporary-chat-faq" target="_blank" rel="noopener">OpenAI 官方說明</a>，2026-12-30 查閱）。</p></div>
     <p class="ae-key"><small>只記一句</small>陪你寫的 AI 讀得懂，不代表別人讀得懂；交出去前，找個沒看過前文的路人讀。</p>
     <p class="ae-source">出處：<a href="https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring" target="_blank" rel="noopener">anthropics/skills 的 doc-coauthoring</a>（三個階段與 Reader Testing，2026-11-29 查閱；兩種做法見 Testing Approach 一段，2026-12-29 查閱）。「陪你寫的 AI 知道太多」是史旺基的解讀；史旺姬的規則與兩個對話為教材示意。</p>
   </div>
@@ -267,7 +292,7 @@ takeaways:
       <span class="ae-lesson__tag"><i class="bi bi-question-diamond" aria-hidden="true"></i>偷第 4 招：不知道就寫「未定」</span>
       <h2>同一份會議筆記，差在說明書裡的一句話</h2>
     </div>
-    <div class="ae-prose"><p>官方的「會後追蹤」Skill 會把<b>還沒解決的問題</b>單獨列出來；「客戶回覆草稿」Skill 會另列<b>寄出前要再確認的事</b>。它們都在做同一件事：<strong>不確定的地方，明明白白空著，而不是補一個看起來很像的答案。</strong>下面用一份虛構的筆記看差別。</p></div>
+    <div class="ae-prose"><p>社長去問老師能不能借教室，老師說：「可以，日期再喬。」社長回群組，就不能寫「星期五借到了」。AI 整理筆記也會碰到同樣的事，它很容易順手補一個看起來很像的日期。<strong>所以說明書要先講好：沒寫到的，就空著。</strong></p><p>下面這份筆記，是和客人開完會記的，「交付」就是把做好的東西交給客人。</p></div>
     <figure class="ae-dg" data-dg>
       <figcaption class="ae-dg__title"><i class="bi bi-question-diamond" aria-hidden="true"></i>同一份會議筆記，差在說明書裡的一句話</figcaption>
       <div class="sm-fork">
@@ -280,7 +305,8 @@ takeaways:
       </div>
       <p class="ae-dg__caption">教材虛構情境，不是實測結果。</p>
     </figure>
-    <details class="ae-more"><summary>打開看：兩份輸出逐句對照</summary>
+    <details class="ae-more"><summary>打開看：兩份輸出逐句對照，和官方說明書怎麼寫這一條</summary>
+<p>官方的「會後追蹤」Skill 會把<b>還沒解決的問題</b>單獨列出來；「客戶回覆草稿」Skill 會另列<b>寄出前要再確認的事</b>。兩支都把不確定的地方留給人看。</p>
 <div class="ae-grid ae-grid--start" style="--cols:2">
       <div class="ae-yn" data-c="slate"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>說明書沒寫這一句</h3><ul class="ae-iconlist"><li data-c="slate"><i class="bi bi-journal-text" aria-hidden="true"></i><span>筆記原文：「交付日期再約」</span></li><li data-c="slate"><i class="bi bi-chat-left-text" aria-hidden="true"></i><span>追蹤信寫成：「我們將於下週五前交付」</span></li><li data-c="slate"><i class="bi bi-person-check" aria-hidden="true"></i><span>筆記沒寫負責人，它自己填了史旺姬</span></li></ul><p><b>看起來很完整，其實是猜的。</b></p></div></div>
       <div class="ae-yn" data-c="mcp"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>寫了「沒提到的一律寫未定」</h3><ul class="ae-iconlist"><li data-c="mcp"><i class="bi bi-calendar-check" aria-hidden="true"></i><span>交付日：未定（筆記原文：日期再約）</span></li><li data-c="mcp"><i class="bi bi-person-check" aria-hidden="true"></i><span>負責人：未定</span></li><li data-c="mcp"><i class="bi bi-list-check" aria-hidden="true"></i><span>最後另列「待確認事項」兩條</span></li></ul><p><b>空著的地方，就是你要去問的地方。</b></p></div></div>
@@ -297,9 +323,10 @@ takeaways:
       <span class="ae-lesson__tag"><i class="bi bi-rulers" aria-hidden="true"></i>偷第 5、6 招：寫成檢查得了的</span>
       <h2>「要專業」沒辦法檢查；「每頁最多五點、每句附出處」可以</h2>
     </div>
+<div class="ae-yn" data-c="mcp"><i class="bi bi-rulers" aria-hidden="true"></i><div><h3>⑤ 感覺換成數字</h3><ul class="ae-iconlist"><li data-c="mcp"><i class="bi bi-clipboard-data" aria-hidden="true"></i><span>「簡報要專業」→ 每頁最多 5 點，字不小於 18 級</span></li><li data-c="mcp"><i class="bi bi-chat-left-text" aria-hidden="true"></i><span>「信客氣一點」→ 300 字內，第一段講結論，道歉一句</span></li><li data-c="mcp"><i class="bi bi-signpost-2" aria-hidden="true"></i><span>「看情況」→ 三種情況各給一個例子</span></li></ul></div></div>
     <figure class="ae-dg" data-dg>
-      <figcaption class="ae-dg__title"><i class="bi bi-rulers" aria-hidden="true"></i>寫成檢查得了的：你和 AI 都能逐項打勾；空著可以，不准編</figcaption>
-      <div class="sm-two">
+      <figcaption class="ae-dg__title"><i class="bi bi-rulers" aria-hidden="true"></i>「要好看」和「每頁最多 5 點」，差在能不能打勾</figcaption>
+      <div class="sm-two sm-two--1">
         <div class="sm-panel">
           <p class="sm-panel__label"><span class="sm-circ">⑤</span>感覺換成數字</p>
           <div class="sm-lanes">
@@ -309,6 +336,23 @@ takeaways:
               <ol><li>你和 AI 都能逐項打勾</li><li class="is-end">它才改得動，你也驗得了</li></ol></div>
           </div>
         </div>
+      </div>
+    </figure>
+    <h3 class="ae-mt" style="color:var(--ae-navy)">第 6 招：沒寫到的寫「未定」，算出來的標「推斷」</h3>
+    <div class="ae-widget" data-ae-sort>
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>分分看（教材示意）</div>
+      <h3>主管看完週報，問了四件事</h3>
+      <p class="sm-ask">照那 12 則筆記，每一件該寫「未定」，還是標「推斷」？</p>
+      <div class="ae-sort__items">
+        <div class="ae-sort__item" data-answer="tbd"><strong>檢討會誰主持？</strong><p class="sm-q">第 11 則：主管說下週要開檢討會。沒說誰主持。</p><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="tbd" aria-pressed="false">寫「未定」</button><button type="button" class="ae-btn" data-pick="guess" aria-pressed="false">標「推斷」</button></div><p class="ae-sort__feedback" hidden><b></b> 筆記裡沒有人名，寫誰都是編的。寫「未定」，放進待確認事項。</p></div>
+        <div class="ae-sort__item" data-answer="guess"><strong>隊服最快哪天做得完？</strong><p class="sm-q">第 3 則：布到齊才開工，120 件要做 7 天。<br>第 6 則：下一批布下週二到。</p><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="tbd" aria-pressed="false">寫「未定」</button><button type="button" class="ae-btn" data-pick="guess" aria-pressed="false">標「推斷」</button></div><p class="ae-sort__feedback" hidden><b></b> 下週二布到，再做滿 7 天，最快是下下週二。沒有人這樣說過，是兩則加起來算的：標「推斷」，附上第 3、6 則。</p></div>
+        <div class="ae-sort__item" data-answer="tbd"><strong>新的報價單哪天送？</strong><p class="sm-q">第 12 則：新的報價單還沒做。</p><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="tbd" aria-pressed="false">寫「未定」</button><button type="button" class="ae-btn" data-pick="guess" aria-pressed="false">標「推斷」</button></div><p class="ae-sort__feedback" hidden><b></b> 只知道還沒做，沒有任何一則提到日期。寫「未定」。</p></div>
+        <div class="ae-sort__item" data-answer="tbd"><strong>社區沒回圖稿，是不是不滿意？</strong><p class="sm-q">第 9 則：打電話去社區，沒人接。<br>第 10 則：社區還是沒回圖稿。</p><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="tbd" aria-pressed="false">寫「未定」</button><button type="button" class="ae-btn" data-pick="guess" aria-pressed="false">標「推斷」</button></div><p class="ae-sort__feedback" hidden><b></b> 可能在忙，可能沒看到信，也可能不滿意。根據不夠，只能寫「還沒回，原因未定」。差多少才夠，看下一段。</p></div>
+      </div>
+    </div>
+    <figure class="ae-dg ae-mt" data-dg>
+      <figcaption class="ae-dg__title"><i class="bi bi-signpost-split" aria-hidden="true"></i>剛剛那四題，照這三條分</figcaption>
+      <div class="sm-two sm-two--1">
         <div class="sm-panel">
           <p class="sm-panel__label"><span class="sm-circ">⑥</span>推得的判斷標「推斷」</p>
           <div class="sm-tree">
@@ -323,22 +367,11 @@ takeaways:
         </div>
       </div>
     </figure>
-<div class="ae-yn" data-c="mcp"><i class="bi bi-rulers" aria-hidden="true"></i><div><h3>⑤ 感覺換成數字</h3><ul class="ae-iconlist"><li data-c="mcp"><i class="bi bi-clipboard-data" aria-hidden="true"></i><span>「簡報要專業」→ 每頁最多 5 點，字不小於 18 級</span></li><li data-c="mcp"><i class="bi bi-chat-left-text" aria-hidden="true"></i><span>「信客氣一點」→ 300 字內，第一段講結論，道歉一句</span></li><li data-c="mcp"><i class="bi bi-signpost-2" aria-hidden="true"></i><span>「看情況」→ 三種情況各給一個例子</span></li></ul><p><b>你和 AI 都能逐項打勾。</b>「要好看」它沒辦法檢查，只會挑最安全的寫法；換成數得出來的條件，它才改得動，你也驗得了。</p></div></div>
+    <div class="ae-yn ae-mt" data-c="tip"><i class="bi bi-calendar3" aria-hidden="true"></i><div><h3>「下下週二」是怎麼數出來的？</h3><p>下週二收到布，隔天週三開工：三、四、五、六、日、一、二，做滿 7 天，剛好是下下週二。這裡藏了兩個假設：<b>工廠週末也上班；下一批布補得滿剩下的 40 件。</b>兩件事筆記都沒寫，猜錯一件，日子就往後跑。所以標了「推斷」，最好把假設也寫出來：「假設下一批有 40 件的量」。主管看到，就知道要再問布料廠一句。</p></div></div>
     <details class="ae-more"><summary>打開看：官方的〈訪談意見歸納〉怎麼標推斷</summary>
 <div class="ae-yn" data-c="llm"><i class="bi bi-bookmark-star" aria-hidden="true"></i><div><h3>⑥ 推得的判斷標「推斷」</h3><ul class="ae-iconlist"><li data-c="llm"><i class="bi bi-search" aria-hidden="true"></i><span>官方「訪談意見歸納」Skill（<code>synthesize-research</code>）：每個發現附證據和出處，再標信心程度高、中、低</span></li><li data-c="llm"><i class="bi bi-signpost-split" aria-hidden="true"></i><span>互相矛盾的意見要點出來，不替你挑一邊</span></li><li data-c="llm"><i class="bi bi-journal-check" aria-hidden="true"></i><span>筆記沒寫的事實填「未定」；從筆記推得的判斷才標「推斷」，而且要附依據</span></li></ul><p><b>空著可以，不准編。</b></p></div></div>
     </details>
 <p class="ae-tip ae-mt"><b>「未定」和「推斷」要分清楚：</b>沒寫到的事實，貼上「推斷」兩個字也不能交；只有從筆記推得出來的判斷，才標「推斷」並附上是哪幾則筆記。⑤ 的完整做法在〈Prompt 進階〉：{% include ai-learn/chref.html module=pw slug="principles" anchor="done" label="先定義怎樣算完成" %}。</p>
-    <div class="ae-widget" data-ae-sort>
-      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>分分看（教材示意）</div>
-      <h3>主管看完週報，問了四件事</h3>
-      <p class="sm-ask">照那 12 則筆記，每一件該寫「未定」，還是標「推斷」？</p>
-      <div class="ae-sort__items">
-        <div class="ae-sort__item" data-answer="tbd"><strong>檢討會誰主持？</strong><p class="sm-q">第 11 則：主管說下週要開檢討會。沒說誰主持。</p><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="tbd" aria-pressed="false">寫「未定」</button><button type="button" class="ae-btn" data-pick="guess" aria-pressed="false">標「推斷」</button></div><p class="ae-sort__feedback" hidden><b></b> 筆記裡沒有人名，寫誰都是編的。寫「未定」，放進待確認事項。</p></div>
-        <div class="ae-sort__item" data-answer="guess"><strong>隊服最快哪天做得完？</strong><p class="sm-q">第 3 則：布到齊才開工，120 件要做 7 天。<br>第 6 則：下一批布下週二到。</p><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="tbd" aria-pressed="false">寫「未定」</button><button type="button" class="ae-btn" data-pick="guess" aria-pressed="false">標「推斷」</button></div><p class="ae-sort__feedback" hidden><b></b> 下週二布到齊，再做 7 天，最快是下下週二。沒有人這樣說過，是兩則加起來算的：標「推斷」，附上第 3、6 則。</p></div>
-        <div class="ae-sort__item" data-answer="tbd"><strong>新的報價單哪天送？</strong><p class="sm-q">第 12 則：新的報價單還沒做。</p><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="tbd" aria-pressed="false">寫「未定」</button><button type="button" class="ae-btn" data-pick="guess" aria-pressed="false">標「推斷」</button></div><p class="ae-sort__feedback" hidden><b></b> 只知道還沒做，沒有任何一則提到日期。寫「未定」。</p></div>
-        <div class="ae-sort__item" data-answer="tbd"><strong>社區沒回圖稿，是不是不滿意？</strong><p class="sm-q">第 9 則：打電話去社區，沒人接。<br>第 10 則：社區還是沒回圖稿。</p><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="tbd" aria-pressed="false">寫「未定」</button><button type="button" class="ae-btn" data-pick="guess" aria-pressed="false">標「推斷」</button></div><p class="ae-sort__feedback" hidden><b></b> 可能在忙，可能沒看到信，也可能不滿意。根據不夠，只能寫「還沒回，原因未定」。差多少才夠，看下一段。</p></div>
-      </div>
-    </div>
     <p class="ae-copybox ae-mt"><span class="ae-copybox__label">史旺姬的說明書多兩行</span>進度、計畫、問題，<mark>各 1 到 3 句</mark>。<br>每一句<mark>標出來自哪一則筆記</mark>；推得的判斷標「推斷」並附依據。</p>
 <p class="ae-key"><small>只記一句</small>你和 AI 都能逐項打勾的，才叫標準；空著可以，不准編。</p>
     <p class="ae-source">出處：<a href="https://github.com/anthropics/knowledge-work-plugins/tree/main/product-management/skills/synthesize-research" target="_blank" rel="noopener">anthropics/knowledge-work-plugins 的 synthesize-research</a>（Evidence、Confidence level、點出矛盾）；「各 1 到 3 句」出自 <a href="https://github.com/anthropics/skills/blob/main/skills/internal-comms/examples/3p-updates.md" target="_blank" rel="noopener">anthropics/skills 的 internal-comms 3p-updates 範例</a>（皆 2026-11-29 查閱）。⑤ 的三個例子與分分看為教材示意。</p>
@@ -351,23 +384,27 @@ takeaways:
       <span class="ae-lesson__tag"><i class="bi bi-signpost-split" aria-hidden="true"></i>第 6 招再練一次</span>
       <h2>多了哪一則筆記，才可以寫「推斷」？</h2>
     </div>
-    <div class="ae-prose"><p>社區一直沒回圖稿。能不能在週報寫「推斷：他們不滿意」？看手上有哪幾則筆記。</p></div>
+    <div class="ae-prose"><p>社區一直沒回圖稿。能不能在週報寫「推斷：他們不滿意，所以沒回」？看手上有哪幾則筆記。</p></div>
     <figure class="ae-dg" data-dg>
       <figcaption class="ae-dg__title"><i class="bi bi-signpost-split" aria-hidden="true"></i>同一件事，筆記多一則，寫法就不一樣</figcaption>
-      <div class="sm-ev">
+      <div class="sm-ev sm-ev--3">
         <div class="sm-ev__one" data-c="slate"><p class="sm-ev__h">只有這兩則</p>
           <ul><li><i>9</i>打電話去社區，沒人接。</li><li><i>10</i>社區還是沒回圖稿。</li></ul>
-          <p class="sm-ev__why">忙、沒看到信、不滿意，都說得通</p>
+          <p class="sm-ev__why">在忙、沒看到信、不滿意，都說得通</p>
           <p class="sm-ev__out">社區還沒回圖稿。原因：<b>未定</b></p></div>
-        <div class="sm-ev__one" data-c="mcp"><p class="sm-ev__h">再多一則</p>
-          <ul><li><i>9</i>打電話去社區，沒人接。</li><li><i>10</i>社區還是沒回圖稿。</li><li class="is-new"><i>新</i>社區的人說，領口的字還是太小。</li></ul>
-          <p class="sm-ev__why">最說得通的，是字還要再改</p>
-          <p class="sm-ev__out">圖稿可能要再改一次。<b data-t="推斷">推斷</b><small>依第 10 則和新的那一則</small></p></div>
+        <div class="sm-ev__one" data-c="tip"><p class="sm-ev__h">多了一句抱怨</p>
+          <ul><li class="is-new"><i>新</i>社區的人說，領口的字還是太小。</li></ul>
+          <p class="sm-ev__why">字要再改，有根據了。為什麼一直沒回圖稿，還是不知道</p>
+          <p class="sm-ev__out">圖稿可能要再改一次。<b data-t="推斷">推斷</b><small>依新的那一則</small>沒回的原因：<b>未定</b></p></div>
+        <div class="sm-ev__one" data-c="mcp"><p class="sm-ev__h">多問了一通電話</p>
+          <ul><li class="is-new"><i>新</i>打到社區辦公室：信昨天才看到，圖稿還沒打開。</li></ul>
+          <p class="sm-ev__why">圖都還沒看，「不滿意」可以劃掉了</p>
+          <p class="sm-ev__out">社區昨天才看到信，圖稿還沒打開。<small>筆記寫了的事，不用標推斷</small></p></div>
       </div>
-      <p class="ae-dg__caption">教材示意。「新」那一則是假設的，史旺姬這週的筆記裡沒有。</p>
+      <p class="ae-dg__caption">教材示意。兩則「新」都是假設的，史旺姬這週的筆記裡沒有。</p>
     </figure>
-    <div class="ae-prose ae-mt"><p>同學回訊息變慢也一樣。只看到慢，他可能在忙，可能睡著了，也可能在生氣，寫不出原因。他昨天說過「那件事我還在氣」，才有根據說他在生氣。</p>
-      <p>分不出來的時候，把筆記拿給別人看，請他猜原因。他猜出兩三種，就寫「未定」；他想到的和你一樣，才標「推斷」，再寫清楚是哪幾則讓你這樣想。這是史旺基建議的分法。</p></div>
+    <div class="ae-prose ae-mt"><p>同學回訊息變慢也一樣。只看到慢，可能在忙，可能睡著了，也可能在生氣，寫不出原因。昨天說過「那件事我還在氣」，才有根據說是在生氣。</p>
+      <p>分不出來的時候，最快的是去問一句，像第三格那樣。來不及問，就把筆記拿給別人看，請對方猜原因：猜出你漏想的，就寫「未定」。兩個人猜的一樣，也可能一起猜錯，所以標「推斷」一定要寫是哪幾則讓你這樣想，看的人才能自己判斷。這是史旺基建議的分法。</p></div>
     <p class="ae-key"><small>只記一句</small>說得通的原因不只一種，就寫「未定」；標「推斷」，要指得出是哪幾則筆記。</p>
   </div>
 </section>
@@ -402,13 +439,16 @@ takeaways:
     </figure>
     <h3 class="ae-mt" style="color:var(--ae-navy)">照第二版寫出來的週報</h3>
     {% include ai-learn/weekly.html show="final" cap="句子後面的小數字，是出自第幾則筆記。檢討會沒說誰主持，寫了「未定」；做完的日子是算出來的，標了「推斷」和第 3、6 則。" %}
+    <div class="ae-yn ae-mt" data-c="llm"><i class="bi bi-person-plus" aria-hidden="true"></i><div><h3>交件前，新對話挑出這兩句</h3>
+      <ul class="ae-iconlist"><li data-c="llm"><i class="bi bi-question-circle" aria-hidden="true"></i><span><b>「下下週二」是幾月幾號？</b>史旺姬改成「隊服最快要 6 月 16 日（下下週二）才做得完」。</span></li><li data-c="llm"><i class="bi bi-question-circle" aria-hidden="true"></i><span><b>「重新報價」大概要多少錢？</b>筆記裡沒有，留在「要你決定的事」，等主管說要做再去問工廠。</span></li></ul>
+      <p>這張問題清單另外附給史旺姬看，不放進給主管的那一頁。只補一個日期，不用再找第三個對話；整段重寫過，才再找一個沒看過的讀一次。（教材示意）</p></div></div>
     <details class="ae-more"><summary>打開對照：她貼進去的 12 則筆記</summary>
     {% include ai-learn/weekly.html show="notes" cap="每一則在上面那一頁都找得到。" %}
     </details>
     <details class="ae-more"><summary>打開抄走：第二版說明書全文，和六招各在哪一行</summary>
 <div class="ae-grid ae-grid--start" style="--cols:2">
       <div>
-        <p class="ae-copybox"><span class="ae-copybox__label">史旺姬的週報 Skill（示意）</span>【什麼時候用】
+        <p class="ae-copybox" data-copy="複製好了，貼到備忘錄"><span class="ae-copybox__label">史旺姬的週報 Skill（示意）</span>【什麼時候用】
 當我說「整理週報」「幫我寫這週進度」「進度彙整」的時候。
 
 【步驟與例外】

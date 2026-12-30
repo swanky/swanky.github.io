@@ -96,7 +96,8 @@ const start = () => {
       };
       input.readOnly = false; input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); one(); } });
       w.querySelector('[data-do="try"]').addEventListener('click', one);
-      say.textContent = `先猜：接上 ${input.value}，指紋的開頭會是 0 嗎？`; out.textContent = '按「算一次」，指紋會出現在這裡。'; // 還沒按之前，答案先收起來
+      say.textContent = `先猜：接上 ${input.value}，指紋的開頭會是 0 嗎？`; out.replaceChildren(el('i', '', '按「算一次」，指紋會出現在這裡。')); // 還沒按之前，答案先收起來
+      w.querySelectorAll('[data-dig]').forEach((b, i) => { q(`dig${b.dataset.dig}`).textContent = ['先猜：要試幾次才會中？', '多一個 0，會多試幾倍？', '再多一個呢？'][i] || ''; });
       w.querySelectorAll('[data-dig]').forEach((b) => b.addEventListener('click', () => {
         const want = +b.dataset.dig, from = performance.now(), r = dig(line, want), ms = performance.now() - from, avg = 16 ** want;
         q(`dig${want}`).replaceChildren(el('b', '', `試了 ${num(r.tries)} 次`), `，接上 ${r.n} 才中，花了${ms < 1 ? '不到 1 毫秒' : ` ${num(Math.round(ms))} 毫秒`}。平均要 ${num(avg)} 次，這次運氣${r.tries < avg ? '好一點' : '差一點'}。`, el('code', '', `${r.hash.slice(0, 16)}…`));

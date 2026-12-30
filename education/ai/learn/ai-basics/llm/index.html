@@ -13,7 +13,7 @@ use_ai_learn: true
 ai_module: ai-basics
 ai_chapter: llm
 chapter_css: true
-band_next: 律師交給法官 6 個 AI 編的判例，後來是誰發現的
+band_next: OpenAI 有一個做好了、一開始卻不敢完整公開的 AI
 lead: 上一幕，機器開始從資料裡自己學，但 AlphaGo 只會下棋這一件事。這一幕，機器開始學「語言」，而語言幾乎能拿來做所有事。
 question: ChatGPT 為什麼好像什麼都懂？它其實在做什麼？又有哪些地方要小心？
 hero_illus:
@@ -130,7 +130,18 @@ takeaways:
       </div>
       <p class="ae-dg__caption">教材示意，沒有拿真的模型來量。「20 萬分之 1」是這樣算的：假設它認得 20 萬種拼圖塊（GPT-4o 大約是這個數目），還沒練習時，每一塊的機會都一樣。</p>
     </figure>
-    <div class="ae-prose ae-mt"><p>練習的方法很像克漏字：把文章的下一塊遮起來，讓它猜，再打開對答案。每對一輪，就把<strong>全部的旋鈕各轉一點點</strong>，讓正確的那一塊下次機率高一些。沒有哪一顆旋鈕專門管「光」，每一塊的機率都是所有旋鈕一起算出來的。</p></div>
+    <div class="ae-prose ae-mt"><p>練習的方法很像克漏字：把文章的下一塊遮起來，讓它猜，再打開對答案，然後轉旋鈕，讓正確的那一塊下次機率高一些。「光」的機率是整組旋鈕一起算出來的，<strong>別題用的也是同一組</strong>。只顧著一題轉，別題會跟著變：</p></div>
+    <figure class="ae-dg llm-two">
+      <figcaption class="ae-dg__title"><i class="bi bi-sliders" aria-hidden="true"></i>縮小成兩顆旋鈕、兩題填空，轉一次看看</figcaption>
+      <table>
+        <thead><tr><td></td><th scope="col">只顧「光」<small>甲轉 1 格<br>乙轉 2 格</small></th><th scope="col">兩題一起顧<small>甲轉 2 格<br>乙轉 1 格</small></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">床前明月 → 光</th><td data-d="up"><small>50% →</small> 78% ▲</td><td data-d="up"><small>50% →</small> 73% ▲</td></tr>
+          <tr><th scope="row">珍珠奶 → 茶</th><td data-d="down"><small>50% →</small> 44% ▼</td><td data-d="up"><small>50% →</small> 56% ▲</td></tr>
+        </tbody>
+      </table>
+      <p class="ae-dg__caption">教材示意，每題只有兩個答案可以選，所以都從 50% 開始。甲往右轉，兩題都變好；乙往右轉，「光」變好、「茶」變差。兩題一起顧，就會多轉甲、少轉乙。真的訓練一次拿一大批句子，找讓整批平均變好的轉法，轉一小步，再換下一批。</p>
+    </figure>
     <div class="ae-grid ae-mt" style="--cols:2">
       <div class="ae-yn" data-c="llm"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>適合交給它</h3><p>寫、改、摘要、翻譯、發想點子、整理格式。</p></div></div>
       <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>別把它當百科全書</h3><p>重要數字、規定、法律判例，要自己對照出處。回答完整，不代表每一句都查過。</p></div></div>
@@ -155,14 +166,16 @@ takeaways:
         <span class="ae-hint">一句話在 AI 眼中＝一排拼圖塊，它每次只猜最後那個「？」（切法是示意，實際依模型而定）</span>
       </div>
     </div>
-    <div class="ae-grid ae-mt" style="--cols:4">
+    <div class="ae-grid ae-mt" style="--cols:3">
       <div class="ae-card" data-c="llm"><div class="ae-card__icon"><i class="bi bi-puzzle-fill" aria-hidden="true"></i></div><h3>是什麼</h3><p>AI 不是一個字一個字讀，而是把句子切成一塊塊拼圖。常見的詞是一塊，罕見的字可能被切成好幾塊。</p></div>
-      <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-cash" aria-hidden="true"></i></div><h3>也是計費的依據</h3><p>像手機的通話秒數：你貼進去的字和 AI 回的字都算 Token，<b style="color:var(--ae-key-ink)">講越多、算越多</b>。實際費用看工具和方案。</p></div>
-      <div class="ae-card" data-c="llm"><div class="ae-card__icon"><i class="bi bi-calculator" aria-hidden="true"></i></div><h3>中文怎麼換算</h3><p>GPT-3 時代每個中文字約 <span class="ae-stat">1.5<small> 個</small></span>；GPT-4o 平均只要 <span class="ae-stat">0.6<small> 個</small></span>：常見的兩三個字會合成一塊（實測估計，依文字內容和模型而定）。</p></div>
+      <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-cash" aria-hidden="true"></i></div><h3>聊天要照它付錢嗎？</h3><p>ChatGPT 免費版不會照 Token 收你錢。聊太長，先遇到的是「這個對話滿了」，開新的就好。<b style="color:var(--ae-key-ink)">自己寫程式去呼叫模型（API），才照 Token 收費</b>，貼進去的和它回的都算。</p></div>
       <div class="ae-card" data-c="tip"><div class="ae-card__icon">🍓</div><h3>經典笑話</h3><p>先自己數：<b>strawberry</b> 有幾個 r？</p><details class="ae-reveal"><summary>打開答案</summary><div>3 個。你打「strawberry 有幾個 r？」，GPT-4o 收到的是 <b>st｜raw｜berry</b> 三塊（2026-12-29 實測），看不到一個一個的字母，所以數字母常出錯。</div></details></div>
     </div>
-    <p class="ae-key"><small>只記一句</small>Token 決定 AI 一次讀得了多少、要付多少錢。</p>
-    <p class="ae-source">出處：<a href="https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens" target="_blank" rel="noopener">OpenAI Help Center〈What are tokens〉</a>；markhuang.ai 中文 Token 實測。</p>
+    <details class="ae-more"><summary>中文字怎麼換算成 Token</summary>
+      <div class="ae-prose"><p>拿這個網站的 12 篇文章、大約 11.7 萬個中文字來量：GPT-3 的切法，平均一個字要 <strong>2.2 塊</strong>；GPT-4 是 1.5 塊；GPT-4o 只要 <strong>0.9 塊</strong>，因為常見的兩三個字會合成一塊（2026-12-30 實測，換一批文字、換一個模型，數字會變）。</p><p>切法看的是哪些字常常連在一起出現，不看詞意。上面那一句拿 GPT-4o 的切法真的切一次，得到「今｜天天｜氣｜真｜好」五塊（2026-12-30 實測）。</p></div>
+    </details>
+    <p class="ae-key"><small>只記一句</small>Token 決定 AI 一次讀得了多少；自己寫程式呼叫它的時候，也照這個收錢。</p>
+    <p class="ae-source">出處：<a href="https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens" target="_blank" rel="noopener">OpenAI Help Center〈Understanding and counting tokens〉</a>、<a href="https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq" target="_blank" rel="noopener">〈ChatGPT Free Tier FAQ〉</a>（2026-12-30 查閱）；<a href="https://github.com/openai/tiktoken" target="_blank" rel="noopener">OpenAI tiktoken</a>（OpenAI 公開的切字程式，這一段的塊數都用它量）。</p>
   </div>
 </section>
 
@@ -187,7 +200,14 @@ takeaways:
         <span class="ae-steps-status" aria-live="polite"></span>
       </div>
     </div>
-    <div class="ae-prose ae-mt"><p>重點在做完第 4 步還要回去：接上「好」以後，它把「今天天氣真好」整句重看一次，才猜下一塊。</p><p>一塊一塊猜，寫得出一整支聊天機器人的程式嗎？寫得出，靠的也是這一步。每猜一塊，前面寫過的每一行都會再看一次，所以第 1 行取的名字，到第 200 行還用得對。前面多到放不下的時候才會開始忘，下面的<a href="#context">「辦公桌」</a>會講。</p></div>
+    <div class="ae-prose ae-mt"><p>重點在做完第 4 步還要回去：接上「好」以後，它把「今天天氣真好」整句重看一次，才猜下一塊。</p><p>一塊一塊猜，寫得出一整支聊天機器人的程式嗎？寫得出，靠的也是這一步。每猜一塊，前面寫過的每一行都會再看一次。看得到，不保證照用，才三行的程式也可能把名字接錯：</p></div>
+    <figure class="llm-slip">
+      <pre><code>signup_list = ["阿哲", "小雨"]
+for name in <mark>signups</mark>:
+    print(name)</code></pre>
+      <figcaption>第 1 行叫 signup_list，第 2 行接成 signups。放在這裡讀起來也很順，就可能被抽中。跑起來會停在第 2 行：<code>name 'signups' is not defined</code>（教材示意）。它改過的程式貼回來以前，先搜一次你原本取的名字還在不在。</figcaption>
+    </figure>
+    <div class="ae-prose"><p>前面多到放不下的時候，它還會開始忘，下面的<a href="#context">「辦公桌」</a>會講。</p></div>
     <p class="ae-key"><small>只記一句</small>流暢的回答，是幾百次「猜下一個 Token」累積出來的。</p>
     <p class="ae-source">出處：<a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al. (2017) arXiv 1706.03762</a>；OpenAI tiktoken（cl100k_base 約 10 萬、o200k_base 約 20 萬個 Token）。</p>
   </div>
@@ -207,7 +227,7 @@ takeaways:
           <p class="ae-dg__caption">示意數字，不是實際模型輸出；此例每個候選剛好是一個字，「…」代表其他候選。</p>
         </div>
         <div>
-          <label for="ae-temp" style="font-weight:800;color:var(--ae-navy)"><i class="bi bi-thermometer-half" aria-hidden="true"></i> 籤筒搖多大力（Temperature 溫度）</label>
+          <label for="ae-temp" style="font-weight:800;color:var(--ae-navy)"><i class="bi bi-thermometer-half" aria-hidden="true"></i> 冷門的籤放幾支（Temperature 溫度）</label>
           <input id="ae-temp" class="ae-range" type="range" min="0.2" max="2" step="0.1" value="1">
           <div class="ae-range-labels"><span>低溫・穩定</span><span>高溫・多變</span></div>
           <p data-temp-label style="margin:.5rem 0 1rem;color:var(--ae-llm-ink);font-weight:800"></p>
@@ -236,12 +256,22 @@ takeaways:
       <span class="ae-lesson__tag"><i class="bi bi-book-half" aria-hidden="true"></i>那它怎麼學會這樣接？</span>
       <h2>從會接龍到會聽話：三段訓練</h2>
     </div>
-    <div class="ae-prose"><p>如果它只是在接龍，為什麼知道要回答我，還會照我的要求翻譯或整理？因為它被教過怎麼當助理——可以想成「先自學、再上課、再被批改」。點每一段看細節。</p></div>
+    <div class="ae-prose"><p>如果它只是在接龍，為什麼知道要回答我，還會照我的要求翻譯或整理？因為它被教過怎麼當助理。先看教之前和教之後差多少：</p></div>
+    <figure class="ae-dg">
+      <figcaption class="ae-dg__title"><i class="bi bi-patch-question" aria-hidden="true"></i>先選一個：這兩個回答，你比較喜歡哪一個？</figcaption>
+      <p class="llm-ask"><b>你說</b>用幾句話，跟 6 歲小孩解釋登月。</p>
+      <div class="ae-grid ae-grid--start" style="--cols:2">
+        <div class="llm-ans"><b>甲的回答</b><p>跟 6 歲小孩解釋重力理論。<br>用幾句話，跟 6 歲小孩解釋相對論。<br>跟 6 歲小孩解釋大霹靂理論。<br>跟 6 歲小孩解釋演化。</p></div>
+        <div class="llm-ans"><b>乙的回答</b><p>有人去了月球，把看到的東西拍下來，傳回地球，所以我們大家都看得到。</p></div>
+      </div>
+      <details class="ae-reveal"><summary>選好了，看是誰寫的</summary><div>甲是還沒上課的 <b>GPT-3</b>，它把你的話當成考卷的第一題，接著往下出題：接龍接得很順，就是沒有回答你。乙是上過課的 <b>InstructGPT</b>。兩段都是 OpenAI 在 2022 年 1 月公布的真實輸出，中文是我們翻的。<br>你剛剛做的那個選擇，就是下面第 ③ 段在做的事：OpenAI 請人看同一題的幾個回答，照喜歡的程度排名次。</div></details>
+    </figure>
+    <div class="ae-prose ae-mt"><p>從甲變成乙，中間上了三段課，可以想成「先自學、再上課、再被批改」。點每一段看細節。</p></div>
     <div class="ae-dg ae-tabs ae-tabs--wide" data-ae-tabs>
       <div role="tablist" aria-label="三段訓練">
         <button type="button" role="tab" id="ae-tab-1" aria-controls="ae-panel-1" aria-selected="true"><i class="bi bi-book" aria-hidden="true"></i>① 預訓練</button>
         <button type="button" role="tab" id="ae-tab-2" aria-controls="ae-panel-2" aria-selected="false"><i class="bi bi-chat-dots" aria-hidden="true"></i>② 指令微調</button>
-        <button type="button" role="tab" id="ae-tab-3" aria-controls="ae-panel-3" aria-selected="false"><i class="bi bi-award" aria-hidden="true"></i>③ 人類回饋（RLHF）</button>
+        <button type="button" role="tab" id="ae-tab-3" aria-controls="ae-panel-3" aria-selected="false"><i class="bi bi-award" aria-hidden="true"></i>③ 人挑比較好的</button>
       </div>
       <div role="tabpanel" id="ae-panel-1" aria-labelledby="ae-tab-1">
         <div>
@@ -253,7 +283,7 @@ takeaways:
       </div>
       <div role="tabpanel" id="ae-panel-2" aria-labelledby="ae-tab-2" hidden>
         <div>
-          <h3>再上課：看大量「問題 → 好回答」的示範</h3>
+          <h3>再上課：看大量問答示範</h3>
           <p>像老師示範：你說「翻成英文」，它學會提供翻譯，而不是接著再出一個題目。</p>
           <p class="ae-tip"><b>學會：</b>問什麼，答什麼</p>
         </div>
@@ -261,23 +291,15 @@ takeaways:
       </div>
       <div role="tabpanel" id="ae-panel-3" aria-labelledby="ae-tab-3" hidden>
         <div>
-          <h3>再被批改：人類回饋</h3>
-          <p>三個小步驟：① 請人替不同回答排名次；② 用排名訓練出會打分的「AI 裁判」；③ 模型照裁判的分數反覆練習（強化學習）。</p>
+          <h3>再被批改：人挑出比較喜歡的回答</h3>
+          <p>三個小步驟：① 請人替不同回答排名次；② 用排名訓練出會打分的「AI 裁判」；③ 模型照裁判的分數反覆練習（強化學習）。這一套叫 RLHF，中文是人類回饋強化學習。也有些回饋改由 AI 依一份原則清單來給。</p>
           <p class="ae-tip"><b>學會：</b>有禮貌、會拒絕危險要求</p>
-          <p>也有些回饋改由 AI 依一份原則清單來給。</p>
+          <p><b>你平常按的讚和倒讚呢？</b>也算給回饋。OpenAI 的說明寫，個人方案就算在設定裡關掉「拿對話去訓練」，按下讚或倒讚，那一整段對話還是可能拿去訓練模型。</p>
         </div>
         <div class="ae-mini"><i class="bi bi-list-ol" aria-hidden="true"></i><span class="ae-chip">人排名次</span><i class="bi bi-arrow-right" aria-hidden="true"></i><span class="ae-chip ae-chip--blue">AI 裁判</span><i class="bi bi-arrow-right" aria-hidden="true"></i><span class="ae-chip">± 反覆練</span></div>
       </div>
     </div>
-    <figure class="ae-dg">
-      <figcaption class="ae-dg__title"><i class="bi bi-patch-question" aria-hidden="true"></i>先猜：同一句話，哪一個回答是上過課的模型寫的？</figcaption>
-      <p class="llm-ask"><b>你說</b>用幾句話，跟 6 歲小孩解釋登月。</p>
-      <div class="ae-grid ae-grid--start" style="--cols:2">
-        <div class="llm-ans"><b>甲的回答</b><p>跟 6 歲小孩解釋重力理論。<br>用幾句話，跟 6 歲小孩解釋相對論。<br>跟 6 歲小孩解釋大霹靂理論。<br>跟 6 歲小孩解釋演化。</p></div>
-        <div class="llm-ans"><b>乙的回答</b><p>有人去了月球，把看到的東西拍下來，傳回地球，所以我們大家都看得到。</p></div>
-      </div>
-      <details class="ae-reveal"><summary>揭曉</summary><div><b>乙。</b>甲是還沒上課的 GPT-3，它把你的話當成考卷的第一題，接著往下出題：接龍接得很順，就是沒有回答你。乙是上過課的 InstructGPT。兩段都是 OpenAI 在 2022 年 1 月公布的真實輸出，中文是我們翻的。</div></details>
-    </figure>
+    <details class="ae-more"><summary>往深一層：被教過的小模型贏過大它一百多倍的，還有會先打草稿的模型</summary>
     <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
       <figure class="ae-dg" style="margin:0">
         <figcaption class="ae-dg__title"><i class="bi bi-trophy" aria-hidden="true"></i>2022/3 InstructGPT：被教過，比長得大重要</figcaption>
@@ -294,8 +316,9 @@ takeaways:
         <p>回答前先打一段草稿，再作答，所以比較慢、也比較貴：<b>想得越久，用的 Token 越多</b>。</p>
       </div>
     </div>
+    </details>
     <p class="ae-key"><small>只記一句</small>ChatGPT 會聊天，不只因為「大」，也因為被「教過怎麼當助理」。</p>
-    <p class="ae-source">出處：<a href="https://openai.com/index/instruction-following/" target="_blank" rel="noopener">OpenAI〈Aligning language models to follow instructions〉(2022-01-27)</a>，登月那一題的兩個回答（2026-12-29 查閱）；<a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">Ouyang et al. (2022) arXiv 2203.02155</a>；<a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener">Bai et al. (2022) Constitutional AI, arXiv 2212.08073</a>；OpenAI〈Introducing ChatGPT〉；OpenAI o1 System Card (2024-09-12)。</p>
+    <p class="ae-source">出處：<a href="https://openai.com/index/instruction-following/" target="_blank" rel="noopener">OpenAI〈Aligning language models to follow instructions〉(2022-01-27)</a>，登月那一題的兩個回答（2026-12-29 查閱）；<a href="https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance" target="_blank" rel="noopener">OpenAI Help Center〈How your data is used to improve model performance〉</a>，讚和倒讚（2026-12-30 查閱）；<a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">Ouyang et al. (2022) arXiv 2203.02155</a>；<a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener">Bai et al. (2022) Constitutional AI, arXiv 2212.08073</a>；OpenAI〈Introducing ChatGPT〉；OpenAI o1 System Card (2024-09-12)。</p>
   </div>
 </section>
 
@@ -306,6 +329,7 @@ takeaways:
       <h2>從「不敢完整公開」，到兩個月估計一億人在用</h2>
     </div>
     <div class="ae-prose">
+      <p>這一段是五格年表。想先看律師交出假判例的那件事，<a href="#lawyer">直接跳到那一段</a>。</p>
       <p>剛剛看到的<strong>教它當助理</strong>，是兩條路裡的一條。另一條是<strong>越做越大</strong>：讀更多資料、加更多參數。兩條路一起走，2022 年底突然變得很好用。看一下先後就好，年份不用背。</p>
     </div>
     <ol class="ae-tl">
@@ -426,6 +450,7 @@ takeaways:
       <h2>Context window：AI 的辦公桌，桌面就這麼大</h2>
     </div>
     <div class="ae-prose"><p>你說的話、貼的檔案、它先前的回答、讀進來的手冊、工具查回來的資料，都要放到這張桌上，才能成為這一次回答的依據。而且<strong>模型本身不記得你說過什麼</strong>：是 App 每一輪都把整疊內容交給它重讀一次。</p></div>
+    <p class="ae-tip"><b>先看格子：</b>下面的 7 格是示意，一份東西占一格，跟你還能問幾次沒有關係。真的算的是 Token：回一個「好」是 1 塊；貼 100 行程式，大約 700 到 1,400 塊（拿這個網站的三支程式量的，GPT-4o 的切法，2026-12-30）。</p>
     <div class="ae-dg" data-ae-desk="7" data-init='[{"label":"🟥 最早的要求：全文不超過 1 頁","size":1,"color":"#d9543f","kind":"first"},{"label":"📕 Skill 手冊（第五幕）","size":1,"color":"#f26d5b","kind":"rule"},{"label":"💬 第 1 輪對話","size":1,"color":"#2878d0","kind":"chat"},{"label":"🔧 工具查回來的資料（第四幕）","size":1,"color":"#53a88b","kind":"tool"}]'>
       <p class="ae-dg__title"><i class="bi bi-hand-index" aria-hidden="true"></i>辦公桌模擬器：一直往桌上放東西，看看會發生什麼事</p>
       <div class="ae-desk">
@@ -451,19 +476,17 @@ takeaways:
           <p class="ae-desk__log" aria-live="polite"></p>
         </div>
       </div>
-      <div class="ae-desk__tips">
-        <div class="ae-widget__label"><i class="bi bi-clipboard-check" aria-hidden="true"></i>管好桌面的四招</div>
+      <details class="ae-more ae-desk__tips"><summary>管好桌面的四招</summary>
         <ol class="ae-numlist" style="grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem">
           <li>換主題就開新對話</li>
           <li>聊久了：先請它摘要，再帶到新對話</li>
           <li>長文件只貼相關的段落</li>
           <li>常用的工作規則，寫成手冊（第五幕的 Skill）</li>
         </ol>
-      </div>
+      </details>
       <p class="ae-dg__caption">桌上的東西：滿了，最舊的會被擠掉或被自動摘要（依 App 而定）；就算沒滿，長內容的中段也容易被看漏。開新對話，桌子就清空（除非 App 另外開了「記憶」功能）。</p>
     </div>
-    <p class="ae-tip"><b>7 格是示意，</b>跟你真的能傳幾次沒有關係。真的算的是 Token：回一個「好」是 1 塊；貼 100 行程式，大約 700 到 1,400 塊（拿這個網站自己的三支程式量的，GPT-4o 的切法，2026-12-29）。</p>
-    <div class="ae-prose ae-mt"><p>你遇過嗎？聊到後來，它忘了「剛剛不是說要一頁以內」。一直在原地提醒它，桌子還是一樣擠，先請它整理、搬到新對話比較有用。搬之前有一件事要自己做：</p></div>
+    <div class="ae-prose ae-mt"><p>聊到後來，它忘了「剛剛不是說要一頁以內」。<strong>怎麼知道它開始漏看了？</strong>沒有固定的次數。整個對話裝滿時，ChatGPT 會直接說滿了；還沒滿也可能漏看，可以試著問它：「我最早提的要求有哪幾條？」少一條，就該整理、搬到新對話了。一直在原地提醒它，桌子還是一樣擠。搬之前有一件事要自己做：</p></div>
     <figure class="ae-dg">
       <figcaption class="ae-dg__title"><i class="bi bi-box-seam" aria-hidden="true"></i>搬家前對一次：它整理的五點，漏了哪一條？</figcaption>
       <div class="ae-grid ae-grid--start" style="--cols:2">
@@ -473,9 +496,8 @@ takeaways:
       <details class="ae-reveal"><summary>漏掉的是</summary><div><b>「全文不超過 1 頁」。</b>後面兩小時都在聊攤位，沒再提到頁數，它就沒寫進去。自己補成第六點，再貼到新對話。</div></details>
       <p class="ae-dg__caption">教材示意。請它整理，可以這樣說：「把目前確定的結論、還不能改的要求，整理成五點。」整理完，滑回第一則訊息，一條一條對。</p>
     </figure>
-    <div class="ae-prose ae-mt"><p>記得一件事就好：<strong>重要的要求，要讓它在這一次的對話裡看得到。</strong></p></div>
-    <p class="ae-key"><small>只記一句</small>AI 本身不帶記憶，每次都重讀整張桌子。管好桌面，回答就穩。</p>
-    <p class="ae-source">出處：<a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Liu et al. (2023) Lost in the Middle, arXiv 2307.03172</a>。</p>
+    <p class="ae-key"><small>只記一句</small>AI 本身不帶記憶，每次都重讀整張桌子。重要的要求，要讓它在這一次的對話裡看得到。</p>
+    <p class="ae-source">出處：<a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Liu et al. (2023) Lost in the Middle, arXiv 2307.03172</a>；<a href="https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq" target="_blank" rel="noopener">OpenAI Help Center〈ChatGPT Free Tier FAQ〉</a>，對話裝滿時會看到什麼（2026-12-30 查閱）。</p>
   </div>
 </section>
 
@@ -512,33 +534,40 @@ takeaways:
       <span class="ae-lesson__tag"><i class="bi bi-flag-fill" aria-hidden="true"></i>真實案例：2023 年美國紐約</span>
       <h2>律師用 ChatGPT 找判例，交出 6 個根本不存在的案子</h2>
     </div>
-    <div class="ae-grid" style="--cols:2;align-items:start">
-      <div class="ae-dg" data-ae-chat style="margin:0">
-        <p class="ae-dg__title"><i class="bi bi-chat-dots" aria-hidden="true"></i>情境重現（依法院文件改寫）</p>
+    <div class="ae-prose"><p>一位乘客搭飛機時，膝蓋被送餐的金屬推車撞傷，告了航空公司。航空公司請法院駁回，理由是他超過兩年的期限才告。乘客的律師想主張「航空公司破產的那段時間不算」，就得找<strong>判例</strong>：以前的法院碰到類似的事，是怎麼判的。</p></div>
+    <div class="ae-grid ae-mt" style="--cols:2;align-items:start">
+      <div class="ae-dg" style="margin:0">
+        <p class="ae-dg__title"><i class="bi bi-chat-dots" aria-hidden="true"></i>照時間看一次（依法院文件改寫）</p>
         <div class="ae-chat">
-          <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-fill" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">律師：</span>幫我找航空公司乘客受傷求償的判例。</div></div>
-          <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-cpu" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">AI：</span>可參考 Varghese v. China Southern Airlines 等案例……（看起來非常專業）</div></div>
-          <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-fill" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">律師：</span>這些案子是真的嗎？</div></div>
-          <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-cpu" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">AI：</span>是的，這些案例確實存在，可以在法律資料庫查到。</div></div>
+          <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-fill" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">律師：</span>給我幾個判例：航空公司破產的話，提告的期限會暫停。</div></div>
+          <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-cpu" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">AI：</span>Varghese v. China Southern Airlines……（案名、書號、「判決寫道」的引文都有，看起來非常專業）</div></div>
+          <div class="ae-chat__msg llm-beat"><p><b>3 月 1 日</b>他把這些案名、書號和引文寫進書狀，交給法院。判決全文，他手上一份都沒有。</p><p><b>3 月 15 日</b>航空公司的律師逐一去查，大部分都找不到。法官自己去查，也有好幾個找不到。</p></div>
+          <div class="ae-chat__msg llm-beat"><p><b>4 月 11 日</b>法官要他把判決的影本交出來。</p><p><b>4 月 25 日</b>他交出一疊「判決」，還是 ChatGPT 寫的，而且只有片段。</p><p><b>5 月 4 日</b>法官要求說明：為什麼不該受罰。</p></div>
+          <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-fill" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">律師：</span>Varghese 是真的案子嗎？其他幾個呢？</div></div>
+          <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-cpu" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">AI：</span>是真的案子。其他幾個也是真的，在 Westlaw、LexisNexis 這些法律資料庫都查得到。</div></div>
         </div>
-        <div class="ae-steps-controls"><button type="button" class="ae-btn ae-btn--primary" data-chat-next>看下一句 →</button></div>
-        <div class="ae-verdict" data-chat-after><strong>⚖️ 後來呢？</strong>這場官司叫 Mata v. Avianca（真的案子），但律師交出去的 Varghese 等 6 個判例，全是 ChatGPT 編的。法官判兩位律師與事務所罰款 <span class="ae-money">5,000 美元</span>。</div>
+        <div class="ae-verdict"><strong>⚖️ 6 月 22 日　</strong>這場官司叫 Mata v. Avianca，是真的案子；他交出去的 Varghese 等 6 個判例，全是 ChatGPT 編的。寫書狀的律師、簽名的律師和事務所，合計罰 <span class="ae-money">5,000 美元</span>，還要寫信告訴那位乘客，和名字被假判決冒用的每一位法官。</div>
       </div>
       <div>
-        <p class="ae-tip" style="margin-top:1rem"><b>📌 注意：</b>罰款是因為律師「沒查證就交出去」，被質疑後還堅持；不是因為用了 AI。</p>
+        <figure class="ae-dg llm-cite">
+          <figcaption class="ae-dg__title"><i class="bi bi-search" aria-hidden="true"></i>他第一次交出去的，是一行一行這樣的字</figcaption>
+          <p class="llm-cite__line"><span data-k="a">Varghese v. China Southern Airlines Co., Ltd.,</span> <span data-k="b">925 F.3d 1339</span> <span data-k="c">(11th Cir. 2019)</span></p>
+          <ul class="llm-cite__key">
+            <li data-k="a"><b>誰告誰</b>Varghese 告中國南方航空。v. 是 versus。</li>
+            <li data-k="b"><b>書號：印在哪一本、第幾頁</b>《聯邦判例彙編》第三輯，第 925 冊第 1339 頁。拿去查的就是這一段。</li>
+            <li data-k="c"><b>哪個法院、哪一年判的</b>第十一巡迴上訴法院，2019 年。</li>
+          </ul>
+          <p class="llm-cite__got"><b>照理會翻到</b>同一個案名，底下寫著兩邊各說了什麼、法官怎麼決定。</p>
+          <p class="llm-cite__got llm-cite__got--no"><b>實際翻到</b>另一件官司，J.D. v. Azar。第十一巡迴上訴法院的書記官也回覆：沒有這個案子。</p>
+        </figure>
+        <p class="ae-tip"><b>📌 注意：</b>罰款是因為律師「沒查證就交出去」，被質疑後還堅持；不是因為用了 AI。</p>
       </div>
     </div>
     {% include ai-learn/illus.html src="/assets/img/ai-learn/ai-basics/l3.webp" width="1536" height="1024" code="L3" alt="AI 生成插畫：藍色光球吐出一疊看起來很專業、邊緣卻正在碎掉的半透明文件；史旺姬拿放大鏡皺眉檢查，戴白色笑臉大帽的老師把一本真正的厚書推到她面前" %}
-    <div class="ae-prose ae-mt"><p>最值得注意的是：律師不是完全沒有問。他追問了「這些案子是真的嗎？」，AI 仍然說是真的。AI 說「我確定」，不能替我們完成專業責任。</p></div>
-    <figure class="ae-dg">
-      <figcaption class="ae-dg__title"><i class="bi bi-search" aria-hidden="true"></i>是誰發現的？對方的律師先去查</figcaption>
-      <div class="ae-flow-row ae-flow-row--tight">
-        <div class="ae-node" data-c="navy"><span class="ae-node__icon"><i class="bi bi-person-badge" aria-hidden="true"></i></span><b>對方的律師</b><span>3 月 15 日回覆法院：你們引用的判例，大部分都找不到。</span></div>
-        <div class="ae-node" data-c="key"><span class="ae-node__icon"><i class="bi bi-hammer" aria-hidden="true"></i></span><b>法官</b><span>自己也去查，一樣找不到。4 月要他們把判決交出來。</span></div>
-        <div class="ae-node" data-c="slate"><span class="ae-node__icon"><i class="bi bi-building" aria-hidden="true"></i></span><b>上訴法院的書記官</b><span>確認：我們沒有判過 Varghese 這個案子。</span></div>
-      </div>
-    </figure>
-    <div class="ae-prose ae-mt"><p>真的判決有法院、案號、兩邊各說了什麼、法官怎麼決定，從頭到尾是同一件事。律師交上來的 Varghese 呢？開頭是 Susan 替一位死者求償，接著主角換成 Anish，因為機位超賣上不了飛機，最後停在半路，沒有結論。照它寫的書號翻過去，是另一件案子。</p><p>律師後來跟法院說，「是真的嗎」這一句，是被法官追問以後才拿去問 ChatGPT 的。那時判例早就交出去了。</p></div>
+    <div class="ae-prose ae-mt"><p>他要的是「支持這個說法的判例」，它就接出支持的。真的判例講的剛好相反：這種兩年期限，破產也不會暫停。6 月 22 日，乘客的官司也被駁回。</p><p>最後那句「是真的案子嗎」，他 6 月跟法院說，是看到 5 月 4 日的命令以後才問的，那時判例早就交出去了。法官認為他前後說法對不上。</p></div>
+    <details class="ae-more"><summary>4 月 25 日交出去的假判決，讀起來像什麼？</summary>
+      <div class="ae-prose"><p>開頭是 Susan 替一位死者求償，接著主角換成 Anish，因為機位超賣上不了飛機，最後停在半路，沒有結論。上面印的案號拿去查，是別人的官司。掛名的三位法官都真有其人，其中一位卻屬於另一個巡迴法院。</p></div>
+    </details>
     <div class="ae-widget">
       <div class="ae-widget__label"><i class="bi bi-shield-check" aria-hidden="true"></i>三個保護自己的方法</div>
       <ol class="ae-numlist ae-numlist--row">
@@ -548,10 +577,11 @@ takeaways:
       </ol>
       <p style="margin:1rem 0 0;color:var(--ae-body)">問另一個 AI，或再問同一個 AI 一次，都不能代替你自己看原文。</p>
       <p style="margin:1rem 0 0;color:var(--ae-body)"><b>怎麼看得出它真的有去查？</b>上網查過的回答，句子旁邊可能會附來源，點下去就打開那一頁。打得開，那一頁也真的有它說的那句話，才算查過。網址打不開，就當它是接出來的。</p>
-      <p style="margin:1rem 0 0;color:var(--ae-body)"><b>臺灣的判決去哪裡查？</b>司法院的<a href="https://judgment.judicial.gov.tw/FJUD/default.aspx" target="_blank" rel="noopener">裁判書系統</a>，不用登入。在檢索格打案號，官網的例子是「105訴123」，查得到就看得到全文。查不到，就先別用。</p>
+      <p style="margin:1rem 0 0;color:var(--ae-body)"><b>沒看過的 Python 用法去哪裡查？</b>到 <a href="https://docs.python.org/zh-tw/3/search.html" target="_blank" rel="noopener">Python 官方文件的搜尋</a>打名字。打 <code>removeprefix</code>，會列出 <code>str.removeprefix</code>，點進去看得到怎麼用；多一條底線打成 <code>remove_prefix</code>，一筆都沒有。內建的功能這裡都查得到，別人寫的套件要看那個套件自己的文件。</p>
+      <details class="ae-more"><summary>臺灣的判決去哪裡查？</summary><p style="margin:.3rem 0 0;color:var(--ae-body)">司法院的<a href="https://judgment.judicial.gov.tw/FJUD/default.aspx" target="_blank" rel="noopener">裁判書系統</a>，不用登入。這裡打的是<strong>案號</strong>，法院收案時編的號碼，跟上面那種「印在第幾頁」的書號不一樣。官網的例子是「105訴123」，就是 105 年度訴字第 123 號。查不到，就先別用。</p></details>
     </div>
     <p class="ae-key"><small>只記一句</small>AI 說「我確定」不代表它是對的。越重要的事，越要自己查證。</p>
-    <p class="ae-source">出處：<a href="https://www.abajournal.com/web/article/lawyers-who-doubled-down-and-defended-chatgpts-fake-cases-must-pay-5k-judge-says" target="_blank" rel="noopener">Mata v. Avianca, Inc., S.D.N.Y. (2023-06-22)</a>；<a href="https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF" target="_blank" rel="noopener">法院裁定全文</a>（第 5～6、10～11、19～20 頁）；<a href="https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt" target="_blank" rel="noopener">OpenAI Help Center〈Searching the web with ChatGPT〉</a>。以上 2026-12-29 查閱。</p>
+    <p class="ae-source">出處：<a href="https://www.abajournal.com/web/article/lawyers-who-doubled-down-and-defended-chatgpts-fake-cases-must-pay-5k-judge-says" target="_blank" rel="noopener">Mata v. Avianca, Inc., S.D.N.Y. (2023-06-22)</a>；<a href="https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF" target="_blank" rel="noopener">法院裁定全文</a>（第 3～11、16～20、33～34 頁和附錄 B，中文是我們翻的）、<a href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.55.0_2.pdf" target="_blank" rel="noopener">駁回乘客那件官司的裁定</a>（第 5～7 頁），2026-12-30 查閱；<a href="https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt" target="_blank" rel="noopener">OpenAI Help Center〈Searching the web with ChatGPT〉</a>；其餘 2026-12-29 查閱。</p>
   </div>
 </section>
 
@@ -564,10 +594,10 @@ takeaways:
     <figure class="ae-dg" style="margin-top:0">
       <div class="ae-rag">
         <div class="ae-rag__closed">
-          <h3><i class="bi bi-book" aria-hidden="true"></i>閉卷考：只憑記憶</h3>
+          <h3><i class="bi bi-book" aria-hidden="true"></i>閉卷考：只靠練習時讀過的</h3>
           <div class="ae-mini" style="background:#fff"><i class="bi bi-cpu" aria-hidden="true"></i><span class="ae-chip ae-chip--next">答案？</span></div>
           <ul class="ae-xlist"><li>截止日後的事不知道</li><li>沒讀過你們社團的請假規定</li><li>想不起來就亂編</li></ul>
-          <p class="ae-dg__caption">像沒帶課本就上台報告。</p>
+          <p class="ae-dg__caption">像沒帶課本就上台報告。「床前明月光」這種句子，練習時讀過太多次，已經在旋鈕裡，開新對話也還在；你今天說的「全文不超過 1 頁」只放在桌上，開新對話就沒了。</p>
         </div>
         <div class="ae-rag__open">
           <h3><i class="bi bi-book-half" aria-hidden="true" style="color:var(--ae-mcp)"></i>開卷考：RAG＝先查再答</h3>
@@ -581,34 +611,36 @@ takeaways:
           <div class="ae-tip ae-tip--warn" style="margin-top:1.25rem"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><span><b>開卷也可能翻錯頁：</b>找錯段落，照樣會答錯。出處還是要點開看。</span></div>
         </div>
       </div>
+      <p class="ae-dg__caption">RAG 拆開是 Retrieval、Augmented、Generation，不用背英文，記成「找資料、補進去、再回答」就好。</p>
     </figure>
-    <div class="ae-prose ae-mt">
-      <p>RAG 拆開是 Retrieval、Augmented、Generation，不用背英文，記成「找資料、補進去、再回答」就好。</p>
-    </div>
     <figure class="ae-dg">
-      <figcaption class="ae-dg__title"><i class="bi bi-folder2-open" aria-hidden="true"></i>走一次：「我明天不能去怎麼辦」，它怎麼找到對的那一段</figcaption>
+      <figcaption class="ae-dg__title"><i class="bi bi-folder2-open" aria-hidden="true"></i>走一次：社長放檔案，社員來問</figcaption>
       <ol class="ae-numlist llm-walk">
-        <li><b>檔案是人放的。</b><span>社長先把〈請假規定〉和〈社費通知〉放進社團的 AI 問答。沒放進去的，它一樣找不到。</span></li>
-        <li><b>你問：「我明天不能去怎麼辦」。</b><span>兩份檔案裡都沒有這句話，用搜尋框找，0 筆。</span></li>
-        <li><b>它改比意思，看哪一段比較像。</b><span class="ae-bars llm-sim">
-          <span class="ae-bar"><span class="ae-bar__label">缺席要先請假</span><span class="ae-bar__track"><span class="ae-bar__fill" style="--w:52%"></span></span><span class="ae-bar__value">0.52</span></span>
-          <span class="ae-bar"><span class="ae-bar__label">社費下週收</span><span class="ae-bar__track"><span class="ae-bar__fill" style="--w:35%"></span></span><span class="ae-bar__value">0.35</span></span>
-        </span></li>
-        <li><b>把比較像的那一段夾進來，照著回答。</b><span>「要先請假。出處：〈請假規定〉第 2 條。」你點開第 2 條，看到「缺席要先請假」，才照做。</span></li>
+        <li><b>社長放檔案，把連結貼給大家。</b><span>在 Gemini Notebook（Google 的工具，以前叫 NotebookLM）上傳〈請假規定〉和〈社費通知〉，按「共用」，複製連結，貼到社團群組。沒放進去的，它一樣找不到。</span></li>
+        <li><b>社員點連結，用 Google 帳號登入，在「對話」裡問。</b><span>下面兩句，檔案裡都沒有一模一樣的字，用搜尋框找，0 筆。</span></li>
+        <li><b>它改比意思，看哪一段比較像。</b><span>換一句問問看，排第一的會換人：</span>
+          <div class="llm-swap" data-ae-tabs>
+            <div role="tablist" aria-label="換一句問問看"><button type="button" class="ae-btn" role="tab" id="llm-q-1" aria-controls="llm-p-1" aria-selected="true">我明天不能去怎麼辦</button><button type="button" class="ae-btn" role="tab" id="llm-q-2" aria-controls="llm-p-2" aria-selected="false">我明天要繳多少錢</button></div>
+            <div role="tabpanel" id="llm-p-1" aria-labelledby="llm-q-1"><div class="ae-bars llm-sim"><div class="ae-bar is-top"><span class="ae-bar__label">缺席要先請假</span><span class="ae-bar__track"><span class="ae-bar__fill" style="--w:52%"></span></span><span class="ae-bar__value">0.52</span></div><div class="ae-bar"><span class="ae-bar__label">社費三百元，下週收</span><span class="ae-bar__track"><span class="ae-bar__fill" style="--w:38%"></span></span><span class="ae-bar__value">0.38</span></div></div><p><b>它回答</b>要先請假。出處：〈請假規定〉第 2 條。</p></div>
+            <div role="tabpanel" id="llm-p-2" aria-labelledby="llm-q-2" hidden><div class="ae-bars llm-sim"><div class="ae-bar"><span class="ae-bar__label">缺席要先請假</span><span class="ae-bar__track"><span class="ae-bar__fill" style="--w:47%"></span></span><span class="ae-bar__value">0.47</span></div><div class="ae-bar is-top"><span class="ae-bar__label">社費三百元，下週收</span><span class="ae-bar__track"><span class="ae-bar__fill" style="--w:65%"></span></span><span class="ae-bar__value">0.65</span></div></div><p><b>它回答</b>三百元，下週收。出處：〈社費通知〉。</p></div>
+          </div></li>
+        <li><b>點開出處，對一次。</b><span>真的翻到第 2 條寫著「缺席要先請假」，才照做。</span></li>
       </ol>
-      <p class="ae-dg__caption">社團的情境是教材示意。0.52 和 0.35 是 2026-12-29 真的算出來的，滿分 1 代表兩句話一模一樣。</p>
+      <p class="ae-dg__caption">社團、檔案和回答是教材示意。分數是拿一個公開的小模型真的算的（2026-12-30），滿分 1 代表兩句話一模一樣，Gemini Notebook 裡面不一定這樣算。要用它，得登入 Google 帳號，年齡也要符合 Google 的規定。</p>
     </figure>
-    <details class="ae-more"><summary>往深一層：0.52 和 0.35 是怎麼算的</summary>
-      <div class="ae-prose"><p>把每一句話交給一個專門的小模型，它會把一句話換成一串數字，這串數字叫<strong>向量</strong>（embedding）。意思越像的兩句話，兩串數字的方向越接近，分數就越高。這裡用的是公開模型 <a href="https://huggingface.co/BAAI/bge-small-zh-v1.5" target="_blank" rel="noopener">bge-small-zh-v1.5</a>，一句話換成 512 個數字。</p>
-      <p>同樣三句話，我們又拿另外兩個公開模型各算一次。排名都一樣，分數卻差很多：<a href="https://huggingface.co/intfloat/multilingual-e5-small" target="_blank" rel="noopener">multilingual-e5-small</a> 給 0.87 和 0.83，<a href="https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2" target="_blank" rel="noopener">paraphrase-multilingual-MiniLM-L12-v2</a> 給 0.54 和 0.29。所以分數只能在同一個模型裡比高低，不能訂一條「超過 0.5 就算找到」到處用。</p>
+    <details class="ae-more"><summary>往深一層：它怎麼知道「不能去」和「缺席」有關？</summary>
+      <div class="ae-prose"><p>靠一個專門比意思的小模型。它練習的材料是一對一對的句子：意思相近的兩句，要算出靠近的結果；不相干的，要離得遠。練過很多對以後，字不一樣、意思像的句子也會靠在一起。</p>
+      <p>算的時候，一句話會換成一串數字，叫<strong>向量</strong>（embedding），兩串數字的方向越接近，分數越高。這裡用的是公開模型 <a href="https://huggingface.co/BAAI/bge-small-zh-v1.5" target="_blank" rel="noopener">bge-small-zh-v1.5</a>，一串有 512 個數字。</p>
+      <p>我們又拿另外兩個公開模型各算一次「不能去」那一句。排名都一樣，分數卻差很多：<a href="https://huggingface.co/intfloat/multilingual-e5-small" target="_blank" rel="noopener">multilingual-e5-small</a> 給 0.87 和 0.83，<a href="https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2" target="_blank" rel="noopener">paraphrase-multilingual-MiniLM-L12-v2</a> 給 0.54 和 0.23。換成問錢的那一句，三個模型都改選〈社費通知〉。所以分數只能在同一個模型裡比高低，不能訂一條「超過 0.5 就算找到」到處用。</p>
       <p>實際的系統也常把比意思和比關鍵字合起來用：查規定的意思靠前者，查一個案號、一個人名，靠後者。</p></div>
     </details>
     <div class="ae-prose ae-mt">
       <p>你自己也可以做一次最簡單的開卷：在 ChatGPT 輸入框按「＋」把檔案傳上去，再問問題。手機和免費版都能傳文件，每天能傳幾個依方案而定。</p>
+      <p>想讓大家直接在 Discord 裡問，就要自己寫機器人：收到問題、找段落、連同問題交給模型、把回答貼回頻道。頭尾兩步，第四幕的<a href="{{ '/education/ai/learn/ai-basics/mcp/' | relative_url }}#bot">「你的 Discord 機器人」</a>有程式可以看；交給模型那一步要申請 API 金鑰，多半照 Token 收費。</p>
       <p>RAG 能減少幻覺，但不保證每次都對。它附出處，是讓你方便點開核對的。</p>
     </div>
     <p class="ae-key"><small>只記一句</small>RAG＝先查資料、再回答：減少幻覺，也讓 AI 能用上內部資料。</p>
-    <p class="ae-source">出處：<a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Lewis et al. (2020) arXiv 2005.11401</a>；<a href="https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt" target="_blank" rel="noopener">OpenAI Help Center〈Uploading files, audio, and videos to ChatGPT〉</a>（2026-12-29 查閱）。</p>
+    <p class="ae-source">出處：<a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Lewis et al. (2020) arXiv 2005.11401</a>；<a href="https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt" target="_blank" rel="noopener">OpenAI Help Center〈Uploading files, audio, and videos to ChatGPT〉</a>（2026-12-29 查閱）；Gemini Notebook 說明<a href="https://support.google.com/gemininotebook/answer/16206563?hl=zh-Hant" target="_blank" rel="noopener">〈在 Gemini Notebook 建立筆記本〉</a>、<a href="https://support.google.com/gemininotebook/answer/16164461?hl=zh-Hant" target="_blank" rel="noopener">〈瞭解 Gemini Notebook〉</a>（2026-12-30 查閱）。</p>
   </div>
 </section>
 
