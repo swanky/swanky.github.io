@@ -1,0 +1,113 @@
+/* 〈版本控制與自動測試：GitHub 實作〉/education/software-engineering/learn/first-pull-request/
+   共用的示意元件在 from-zero/shared.css；這裡只放這一頁自己的：GitHub 畫面示意、步驟、小模擬。 */
+@import url("from-zero/shared.css");
+
+/* 首屏：先紅叉、再綠勾 */
+.fp-row { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr) auto; gap: .6rem; align-items: center; padding: .6rem .7rem; border-radius: 8px; font-size: .98rem; }
+.fp-row b { color: #1c1a17; line-height: 1.35; } .fp-row b small { display: block; font-weight: 400; font-size: .82rem; color: #5f5b53; } .fp-row span { font-size: .88rem; font-weight: 700; }
+.fp-row.is-bad { background: #fbe9e6; } .fp-row.is-bad span { color: #8c2415; }
+.fp-row.is-ok { background: #e7f3ea; } .fp-row.is-ok span { color: #1d5a2e; }
+.fp-m { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #1d7a3e; color: #fff; font-style: normal; }
+.fp-m::before { content: ""; width: .74rem; height: .4rem; border: solid #fff; border-width: 0 0 3px 3px; transform: translateY(-.1rem) rotate(-45deg); }
+.is-bad > .fp-m { background: #b42318; } .is-bad > .fp-m::before { width: .85rem; height: .85rem; border: 0; transform: rotate(45deg); background: linear-gradient(#fff, #fff) center / 100% 3px no-repeat, linear-gradient(#fff, #fff) center / 3px 100% no-repeat; }
+.is-run > .fp-m { background: #bf8700; } .is-run > .fp-m::before { width: .55rem; height: .55rem; border: 0; border-radius: 50%; background: #fff; transform: none; }
+
+/* 路線圖 */
+.fp-fig { margin: 1.4rem 0 0; } .fp-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--ae-line); border-radius: 14px; background: #fff; }
+.fp-fig figcaption { margin: .55rem 0 0; font-size: .88rem; line-height: 1.7; color: var(--ae-muted); }
+
+/* 三個道理 */
+.fp-why { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 1.4rem; counter-reset: why; }
+.fp-why li { counter-increment: why; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0 .9rem; }
+.fp-why li::before { content: counter(why); grid-row: 1 / span 2; font: 700 2.1rem/1.1 var(--font-display, Georgia, serif); color: #b07a00; }
+.fp-why h3 { margin: 0; font-size: 1.2rem; font-weight: 800; line-height: 1.5; color: var(--ae-ink); }
+.fp-why p { margin: .3rem 0 0; line-height: 1.85; color: var(--ae-body); }
+@media (min-width: 992px) { .fp-why { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem; } .fp-why li { display: block; } .fp-why li::before { display: block; margin-bottom: .4rem; } }
+
+/* 小模擬 */
+.fp-sim { margin: 1.4rem 0 0; padding: clamp(1rem, 2.4vw, 1.6rem); border: 2px solid #1c1a17; border-radius: 16px; background: #fff; box-shadow: 8px 8px 0 rgba(28, 26, 23, .08); display: grid; gap: 1.2rem; }
+.fp-sim p { margin: 0; }
+.fp-sim__q { display: grid; gap: .45rem; }
+.fp-sim__q > p { font-weight: 800; color: #1c1a17; } .fp-sim__q > p small { font-weight: 400; font-size: .88rem; color: #5f5b53; }
+.fp-sim__b { display: flex; flex-wrap: wrap; gap: .5rem; }
+.fp-sim__b button { min-height: 46px; padding: .4rem 1.05rem; border: 2px solid #1c1a17; border-radius: 10px; background: #fff; color: #1c1a17; font: inherit; font-weight: 700; cursor: pointer; }
+.fp-sim__b button[aria-pressed="true"] { background: #1c1a17; color: #fffdf9; } .fp-sim__b button:focus-visible { outline: 3px solid #1d5fa8; outline-offset: 2px; }
+.fp-sim__c { padding: .8rem 1rem; border-radius: 10px; background: #f6f3ec; font-family: ui-monospace, SFMono-Regular, Consolas, "Microsoft JhengHei", monospace; font-size: .95rem; line-height: 1.8; color: #1c1a17; overflow-wrap: anywhere; }
+.fp-sim__c mark { padding: 0 .2em; border-radius: 4px; background: #ffe9ad; color: inherit; font-weight: 700; }
+.fp-sim__o { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); gap: .35rem .7rem; align-items: center; padding: .9rem 1rem 1rem; border-radius: 12px; }
+.fp-sim__o.is-ok { background: #e7f3ea; } .fp-sim__o.is-bad { background: #fbe9e6; }
+.fp-sim__o b { font-size: 1.15rem; } .fp-sim__o.is-ok b { color: #1d5a2e; } .fp-sim__o.is-bad b { color: #8c2415; }
+.fp-sim__o code { grid-column: 1 / -1; font-size: 1rem; background: none; padding: 0; color: #1c1a17; overflow-wrap: anywhere; } .fp-sim__o span { grid-column: 1 / -1; line-height: 1.75; color: #3a3631; }
+.fp-sim:not(.is-on) .fp-sim__live { display: none; } .fp-sim.is-on .fp-sim__off { display: none; }
+@media (min-width: 992px) { .fp-sim.is-on { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 1.4rem 2.2rem; align-items: start; } .fp-sim__live { display: grid; gap: 1.2rem; align-content: start; } }
+@media (max-width: 991px) { .fp-sim__live { display: grid; gap: 1.1rem; } }
+
+/* 三個檔：貼在用得到的那一步 */
+.fp-code { font-family: ui-monospace, SFMono-Regular, Consolas, "Microsoft JhengHei", monospace !important; font-size: .95rem !important; line-height: 1.75 !important; overflow-wrap: anywhere; } .fp-code .ae-copybox__label { font-family: var(--font-sans, sans-serif); }
+.fp-say { margin: .9rem 0 0; line-height: 1.85; color: var(--ae-body); } .fp-say b { color: var(--ae-ink); }
+.fp-lines { margin: .6rem 0 0; padding: 0; list-style: none; } .fp-lines li { padding: .5rem 0; border-top: 1px solid var(--ae-line); line-height: 1.75; color: var(--ae-body); } .fp-lines code { display: inline-block; margin-right: .5rem; font-weight: 700; color: var(--ae-ink); background: none; padding: 0; }
+.fp-code--s { font-size: .86rem !important; } .fp-code mark { padding: .18em 0; background: #fff0b8; color: inherit; }
+.fp-steps .ae-copybox { margin: .7rem 0 0; } .fp-steps .ae-copy { margin: .5rem 0 0; } .fp-steps .ae-reveal { margin: .9rem 0 0; background: #fff; border: 1px solid var(--ae-line); } .fp-steps .ae-reveal > summary { color: var(--ae-ink); }
+.ae-reveal .fp-lines { margin: 0; } .ae-reveal .fp-lines li:first-child { border-top: 0; padding-top: 0; }
+
+/* 按鈕上的英文 */
+.fp-words { display: grid; gap: 0; margin: 1rem 0 0; padding: 0; } .fp-words > div { display: grid; grid-template-columns: 9.2rem minmax(0, 1fr); gap: .9rem; padding: .55rem 0; border-top: 1px solid var(--ae-line); } .fp-words > div:last-child { border-bottom: 1px solid var(--ae-line); }
+.fp-words dt { font-weight: 800; color: var(--ae-ink); } .fp-words dt small { display: block; font-weight: 400; font-size: .88rem; color: var(--ae-muted); } .fp-words dd { margin: 0; line-height: 1.7; color: var(--ae-body); }
+@media (min-width: 992px) { .fp-words { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.6rem; } }
+
+/* 八個步驟 */
+.fp-steps { list-style: none; margin: 2rem 0 0; padding: 0; counter-reset: step; }
+.fp-steps > li { counter-increment: step; position: relative; padding: 0 0 2.6rem; scroll-margin-top: 90px; }
+.fp-steps h3 { display: grid; grid-template-columns: 2.7rem minmax(0, 1fr); gap: .8rem; align-items: center; margin: 0; font-size: 1.28rem; font-weight: 800; line-height: 1.45; color: var(--ae-ink); }
+.fp-steps h3::before { content: counter(step); display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: #1c1a17; color: #fffdf9; font-size: 1.2rem; }
+.fp-steps > li.is-red h3::before { background: #b42318; } .fp-steps > li.is-green h3::before { background: #1d7a3e; }
+.fp-do { margin: .8rem 0 0; padding: 0 0 0 1.25rem; } .fp-do li { margin: .35rem 0; line-height: 1.85; color: var(--ae-body); } .fp-do li b, .fp-see b { color: var(--ae-ink); }
+.fp-steps code, .fp-say code, .fp-duo__t code, .fp-after code, .ae-reveal code { padding: .08em .4em; border-radius: 5px; background: #efeae0; color: #1c1a17; font-size: .93em; white-space: nowrap; }
+.fp-steps code, .fp-stuck code, .fp-say code, .fp-lines code, .fp-sim__o code { font-family: ui-monospace, SFMono-Regular, Consolas, "Noto Sans TC", "Microsoft JhengHei", monospace; }
+.fp-copy { display: flex; align-items: center; gap: .45rem; min-height: 44px; margin: .45rem 0 .2rem; padding: .35rem 1rem; border: 2px solid #1c1a17; border-radius: 10px; background: #fff; color: #1c1a17; font: inherit; font-weight: 700; cursor: pointer; } .fp-copy:hover { background: #fff8e6; } .fp-copy:focus-visible { outline: 3px solid #1d5fa8; outline-offset: 2px; } .fp-copy[hidden] { display: none; }
+.fp-see { margin: .9rem 0 0; padding: .75rem 1rem; border-left: 5px solid #e5a300; background: #fff8e6; line-height: 1.8; color: var(--ae-body); } .fp-see b:first-child { display: block; font-size: .9rem; color: #8a5d00; }
+@media (min-width: 992px) { .fp-steps > li { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 0 2.6rem; align-items: start; padding-bottom: 3.4rem; } .fp-steps h3 { grid-column: 1 / -1; } .fp-steps .fp-ui { margin-top: 1rem; } }
+
+/* GitHub 畫面示意：只排出要看的那幾個字，不照抄整個畫面 */
+.fp-ui { margin: 1.1rem 0 0; } .fp-ui__w { border: 1px solid #c9cfd6; border-radius: 12px; overflow: hidden; background: #fff; color: #1f2328; font-size: .95rem; line-height: 1.6; box-shadow: 0 10px 24px -16px rgba(31, 35, 40, .5); }
+.fp-ui figcaption { margin: .45rem 0 0; font-size: .84rem; line-height: 1.6; color: var(--ae-muted); }
+.fp-ui__h { margin: 0; padding: .55rem .9rem; border-bottom: 1px solid #d8dee4; background: #f6f8fa; font-weight: 700; font-size: .92rem; }
+.fp-ui__b { padding: .9rem; display: grid; gap: .6rem; } .fp-ui__b p { margin: 0; }
+.fp-ui__f { display: grid; gap: .2rem; } .fp-ui__f small { font-size: .84rem; color: #59636e; } .fp-ui__f span { padding: .42rem .7rem; border: 1px solid #c9cfd6; border-radius: 7px; background: #fff; }
+.fp-ui__o { display: grid; grid-template-columns: 1.2rem minmax(0, 1fr); gap: .55rem; align-items: start; color: #59636e; } .fp-ui__o::before { content: ""; width: 1.05rem; height: 1.05rem; margin-top: .22rem; border: 2px solid #8c959f; border-radius: 50%; background: #fff; }
+.fp-ui__o.is-on { color: #1f2328; font-weight: 700; } .fp-ui__o.is-on::before { border: 5px solid #0969da; }
+.fp-ui__t { display: flex; justify-content: space-between; align-items: center; font-weight: 700; } .fp-ui__t i { padding: .1rem .75rem; border-radius: 999px; background: #0969da; color: #fff; font-style: normal; font-size: .88rem; }
+.fp-ui__g { justify-self: start; padding: .42rem 1rem; border-radius: 7px; background: #1f883d; color: #fff; font-weight: 700; } .fp-ui__g--dim { background: #59636e; }
+.fp-ui__l { list-style: none; margin: 0; padding: 0; } .fp-ui__l li { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); gap: .6rem; align-items: center; padding: .5rem .9rem; border-top: 1px solid #d8dee4; } .fp-ui__l li:first-child { border-top: 0; } .fp-ui__l li > small { grid-column: 2; margin-top: -.45rem; color: #59636e; } .fp-ui__l .bi { font-size: 1.1rem; color: #59636e; text-align: center; }
+.fp-ui__log { margin: 0; padding: .8rem .9rem; background: #1b1f24; color: #e6edf3; font-family: ui-monospace, SFMono-Regular, Consolas, "Microsoft JhengHei", monospace; font-size: .92rem; line-height: 1.75; overflow-wrap: anywhere; } .fp-ui__log b { color: #ff9b8e; } .fp-ui__log b.is-ok { color: #7ee2a0; }
+.fp-ui__d { margin: 0; font-family: ui-monospace, SFMono-Regular, Consolas, "Microsoft JhengHei", monospace; font-size: .92rem; line-height: 1.7; } .fp-ui__d span { display: block; padding: .15rem .9rem; overflow-wrap: anywhere; } .fp-ui__d .del { background: #ffebe9; } .fp-ui__d .add { background: #dafbe1; } .fp-ui__d .fn { background: #f6f8fa; font-weight: 700; }
+
+.fp-ui__w > img { display: block; width: 100%; height: auto; }
+.fp-ui__w--2 { margin-top: .7rem; } .fp-ui__g--on { background: #fff; color: #1f2328; border: 1px solid #59636e; } .fp-ui__g--off { background: #eef1f4; color: #767f89; border: 1px dashed #c9cfd6; font-weight: 400; }
+
+/* 真畫面：示範倉庫的截圖和 GitHub 官方說明的圖，照原本的字級顯示，不放大 */
+.fp-pics { min-width: 0; } .fp-real { margin: 1.1rem 0 0; } .fp-real img { display: block; width: 100%; height: auto; border: 1px solid #c9cfd6; border-radius: 10px; background: #fff; } .fp-real figcaption { margin: .4rem 0 0; font-size: .84rem; line-height: 1.6; color: var(--ae-muted); }
+@media (min-width: 992px) { .fp-pics--row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 2.6rem; align-items: flex-start; } .fp-pics--row .fp-real { flex: 1 1 0; margin-top: 1.6rem; } }
+
+/* AI 寫的考題：左邊印出來的字，右邊怎麼看 */
+.fp-duo .fp-row { margin: 0; border-radius: 0; } .fp-duo__t p { margin: 1.1rem 0 0; line-height: 1.85; color: var(--ae-body); } .fp-duo__t b { color: var(--ae-ink); }
+.fp-duo code, .ae-reveal code { font-family: ui-monospace, SFMono-Regular, Consolas, "Noto Sans TC", "Microsoft JhengHei", monospace; }
+@media (min-width: 992px) { .fp-duo { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 0 2.6rem; align-items: start; } }
+
+/* 步驟的開頭：先給看第三步的結果 */
+.fp-lead { display: grid; gap: 1.1rem; } .fp-lead .fp-ui { margin: 0; }
+@media (min-width: 992px) { .fp-lead { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: .4rem 2.6rem; align-items: start; } .fp-lead > :first-child, .fp-lead > :last-child { grid-column: 1; } .fp-lead .fp-ui { grid-column: 2; grid-row: 1 / span 2; } }
+
+/* 只有手機看得到：換到電腦再做 */
+.fp-phone { margin-bottom: 1.3rem; } @media (min-width: 992px) { .fp-phone { display: none; } }
+
+.fp-after { margin: .9rem 0 0; }
+
+/* 八個英文字收著，忘了再打開 */
+.fp-gloss { background: #fff; border: 1px solid var(--ae-line); } .fp-gloss > summary { color: var(--ae-ink); } .fp-gloss .fp-words { margin-top: .4rem; }
+
+/* 做完了 */
+.fp-done { margin: .4rem 0 0; padding: 1.2rem 1.3rem 1.3rem; border-radius: 16px; background: #1c1a17; color: #fffdf9; } .fp-done h3 { margin: 0 0 .5rem; font-size: 1.25rem; font-weight: 800; color: #fffdf9; } .fp-done ul { margin: 0; padding: 0 0 0 1.2rem; } .fp-done li, .fp-done p { line-height: 1.85; color: rgba(255, 253, 249, .88); } .fp-done p { margin: .7rem 0 0; } .fp-done b { color: #ffd36b; }
+
+.fp-stuck .ae-reveal { background: #fff; border: 1px solid var(--ae-line); } .fp-stuck .ae-reveal > summary { color: var(--ae-ink); }
+.fp-next { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.2rem 0 0; }
