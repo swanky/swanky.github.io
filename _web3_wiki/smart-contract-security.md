@@ -10,11 +10,11 @@ needs: 知道智能合約是什麼就能讀
 prereq: [smart-contract, blockchain]
 takeaways:
   - 合約通常改不了，任何人都能呼叫
-  - The DAO 是整個網路改規則才救回
+  - The DAO 的錢，要大部分電腦一起換版本才搬得回來
   - 稽核過不等於沒有漏洞
 category: basics
 order: 24
-verified: 2026-12-11
+verified: 2026-12-31
 permalink: /education/crypto/wiki/smart-contract-security/
 nav_active: education
 related: [defi-how-it-works, stablecoin-types, ledger-guarantees, who-refunds, oracle-failures]
@@ -25,6 +25,9 @@ sources:
   - name: "以太坊官方網站〈Ethereum history〉"
     url: https://ethereum.org/en/history/
     note: 2026-12-11 讀取。核對 2016 年 7 月 20 日 DAO 分叉：一個不安全的 DAO 合約被駭、流出超過 360 萬 ETH；分叉把資金移到只有「提領」一個功能的新合約，每 100 枚 DAO 代幣可領回 1 ETH；這個做法由以太坊社群投票，任何持有 ETH 的人都能投，分叉決定獲得超過 85% 的票；部分礦工認為這不是協定本身的缺陷而拒絕分叉，後來形成 Ethereum Classic。以上各點（360 萬、7 月 20 日、每 100 枚 DAO 換 1 ETH、85%、Ethereum Classic）都在該頁「DAO fork」段落逐字對到。
+  - name: "以太坊改進提案〈EIP-779: Hardfork Meta: DAO Fork〉"
+    url: https://eips.ethereum.org/EIPS/eip-779
+    note: 2026-12-31 讀取。核對這次分叉沒有改協定（原文 the DAO Fork did not change the protocol; all EVM opcodes, transaction format, block structure, and so on remained the same），是把一份名單上的合約帳戶餘額一次搬到一個只能提領的合約（irregular state change）。
   - name: "以太坊官方文件〈Upgrading smart contracts〉"
     url: https://ethereum.org/en/developers/docs/smart-contracts/upgrading/
     note: 2026-12-11 讀取。核對合約設計上不可變、部署後不能更新邏輯；後來出現多種升級模式；可升級等於放棄不可變，使用者必須信任開發者不會任意修改。
@@ -49,9 +52,9 @@ sources:
 
 2016 年，[以太坊]({{ '/education/crypto/wiki/public-chains/' | relative_url }})上一個叫 The DAO 的合約裡，放著大量以太幣（ETH）。以太坊官方網站的歷史頁寫，這個不安全的合約被駭，流出超過 360 萬枚以太幣。安全文件把它歸為重入攻擊：對方的程式回頭再呼叫有漏洞的合約，用這種方式能把合約裡的錢掏空。
 
-合約自己修不好。以太坊社群為此投票，持有以太幣的人都能投，超過 85% 的票同意讓整個網路改用新版規則，這種做法叫分叉（fork）。2016 年 7 月 20 日新規則上路，把那個合約裡的錢移到一個只有「提領」功能的新合約，原本的參與者每 100 枚 DAO 代幣可領回 1 枚以太幣。部分礦工（替帳本記帳的電腦主人）認為錯在那份合約，以太坊的規則本身沒有問題，拒絕改版，他們繼續使用的那條鏈後來叫 Ethereum Classic。
+合約自己修不好。以太坊社群為此投票，持有以太幣的人都能投，超過 85% 的票同意換上新版軟體，這種做法叫分叉（fork）。2016 年 7 月 20 日，換了版的電腦在約好的那一個區塊，把名單上那些合約裡的錢一次搬到一個只有「提領」功能的新合約，帳本的其他規則都沒有改。原本的參與者每 100 枚 DAO 代幣可領回 1 枚以太幣。部分礦工（替帳本記帳的電腦主人）認為錯在那份合約，以太坊的規則本身沒有問題，拒絕搬這筆錢，他們繼續使用的那條鏈後來叫 Ethereum Classic。
 
-這次是整個網路改規則才把錢救回，而且有人不同意。之後的合約出錯，不能預期會有同樣的處理。
+這次靠大部分電腦一起換版本，才把錢搬回來，而且有人不同意。之後的合約出錯，不能預期會有同樣的處理。
 
 ## 往深一層
 

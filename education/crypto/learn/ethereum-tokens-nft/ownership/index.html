@@ -146,7 +146,8 @@ https://photo-club.example/12.json</p>
     <details class="ae-more"><summary>打開看：把一張照片整個寫進帳本，要多少手續費</summary>
     <div class="ae-prose">
       <p>用{% include ai-learn/chref.html module=mod slug="gas" anchor="more-work" label="第二幕" %}那組好算的數字：每單位 5 gwei，1 枚以太幣當 10 萬元，不是現價。</p>
-      <p>最直接的寫法，是存進合約的儲存格，一格放 32 個位元組。一張 200 KB 的照片有 204,800 個位元組，要 6,400 格。寫一個新的格子收 22,100 單位（2026 年底的規則），全部是 141,440,000 單位，也就是 0.7072 枚，<b>70,720 元</b>。</p>
+      <p>最直接的寫法，是存進合約的儲存格，一格放 32 個位元組。一張 200 KB 的照片有 204,800 個位元組，要 6,400 格。寫一個新的格子收 22,100 單位（2026 年底的規則），光是寫這些格子就要 141,440,000 單位，也就是 0.7072 枚，<b>70,720 元</b>。把照片送進去的資料費還沒算。</p>
+        <p>一筆也送不完：2026 年底的規則，一筆交易最多 16,777,216 單位（<a href="https://eips.ethereum.org/EIPS/eip-7825" target="_blank" rel="noopener">EIP-7825</a>），這張照片至少要拆成 9 筆。</p>
       <p>第二幕裡，阿凱領一枚章是 24 元。四十張照片都這樣寫進去，要 283 萬元左右。</p>
     </div>
     </details>
@@ -185,7 +186,7 @@ https://photo-club.example/12.json</p>
       <figure class="ae-scr"><p class="ae-scr__t">燈塔.jpg・調亮一點</p><p class="eo-img"><img src="{{ '/assets/img/web3-learn/ethereum-tokens-nft/lighthouse-brighter.jpg' | relative_url }}" width="480" height="336" loading="lazy" decoding="async" alt="同一張燈塔插畫，整張調亮了一點"></p><dl><div class="is-key"><dt>算出來的位址</dt><dd class="eo-cid">bafkreicq5bbnu6g6bwmceot6wgum6idepsvtq2zmtsxzrimd2uyuake3r4</dd></div></dl></figure>
     </div>
     <div class="ae-prose ae-mt">
-      <p>兩串都是 2026-12-31 用這兩個檔案真的算出來的。開頭 bafkrei 一樣，是因為那幾個字說的是「用哪一種格式和算法」；後面就完全不同了。</p>
+      <p>兩串都是 2026-12-31 用這兩個檔案真的算出來的。開頭 bafkrei 一樣，是因為那幾個字說的是「用哪一種格式和算法」；第八個字都是 c 是碰巧，再往後就完全不同了。</p>
       <p>三個名字分清楚：存放網路叫 <b>IPFS</b>；算出來的那一串叫 <b>CID</b>（本教材叫它<b>內容指紋位址</b>），要找照片，拿的就是它；算的方法，是{% include ai-learn/chref.html module=st2 slug="fingerprint" anchor="three-traits" label="第 2 站第一幕" %}講的數位指紋，官方文件叫密碼學雜湊。內容有任何不同，算出來的位址就不同。</p>
       <p>所以拿到一個檔案，照同樣的方法再算一次，就驗得出是不是原來那一份。可是文件也寫，這串位址<b>不說檔案放在哪</b>。就像書的條碼：拿到一本書，對條碼就知道是不是那一本；現在哪一家書店還有貨，條碼不會告訴你。</p>
       <p>那怎麼找到照片？拿左邊那一串去問存放網路：「誰有這一份？」有存的電腦回話，把檔案傳過來。收到的人照同樣的方法再算一次，和手上那串一樣，就知道是原檔；有人拿調亮的那張來冒充，算出來就對不上。<b>沒有人回話，照片就出不來。</b></p>
