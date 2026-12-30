@@ -13,7 +13,10 @@ use_ai_learn: true
 use_glightbox: true
 ai_module: money-wallet-exchange
 ai_chapter: coins
-lead: 上一幕知道帳是大家一起記的。這一幕打開帳本，看上面記的東西：第一個出現的比特幣、朋友要收的 USDT，還有攝影社想發的一枚紀念章。它們都叫「幣」，用途卻差很多。
+chapter_css: true
+band_next: 收到 10 枚 USDT，怎麼可能只有 9.8 美元？
+band_to: stablecoin
+lead: 社長轉帳以前，大家得先弄懂對方要收的是什麼。這一幕打開帳本，看上面記的東西：第一個出現的比特幣、對方要收的 USDT，還有攝影社想發的一枚紀念章。讀完你會算：收到 10 枚 USDT，怎麼可能只有 9.8 美元。
 question: 帳本上記的「一枚」，到底是什麼？USDT 跟比特幣是同一種東西嗎？
 hero_illus:
   code: C2
@@ -26,10 +29,12 @@ outro: 第二幕到這裡：USDT 是一種想貼近美元的代幣。下一幕�
 takeaways:
   - 比特幣是第一種加密貨幣，總量上限 2,100 萬枚；挖礦是電腦比賽搶記帳權。
   - 代幣是帳本上的單位，可以代表錢，也可以代表點數或票券；NFT 每一枚都有自己的編號。
-  - 美元穩定幣的「一美元」是目標，不是保證。
+  - 美元穩定幣的「一美元」是目標，不是保證；10 枚 USDT，可能只換到 9.8 美元。
   - Web3 的「擁有」是帳上記著誰持有；東西還能不能用，帳本管不到。
 ---
 {% assign mod = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
+{% assign st2 = site.data.ai_learn.modules | where: "slug", "bitcoin-and-cryptography" | first %}
+{% assign st4 = site.data.ai_learn.modules | where: "slug", "defi-and-stablecoins" | first %}
 
 <section id="bitcoin" class="ae-lesson">
   <div class="edu-container">
@@ -38,21 +43,29 @@ takeaways:
       <h2>比特幣：第一種照這個想法做出來的錢</h2>
     </div>
     <div class="ae-prose">
-      <p>上一幕那本「大家一起記的帳」，最早是為了比特幣（Bitcoin，縮寫 BTC）設計的。比特幣是照這個想法做出來的第一種錢，後來同類的東西，統稱<a href="{{ '/education/crypto/wiki/cryptocurrency/' | relative_url }}">加密貨幣</a>。</p>
+      <p>上面那張圖，綠色、牽著光繩的那疊，就是 USDT 這一類，國外同好要收的東西；金色的像比特幣，史旺姬手上的是紀念章。三種都記在上一幕那種「大家一起記的帳」上，而這種帳最早是為了比特幣（Bitcoin，縮寫 BTC）設計的，所以從它講起。急著看 USDT，可以<a href="#stablecoin">先跳過去</a>。</p>
+      <p>比特幣是照這個想法做出來的第一種錢，後來同類的東西，統稱<a href="{{ '/education/crypto/wiki/cryptocurrency/' | relative_url }}">加密貨幣</a>。</p>
     </div>
+    <details class="ae-more"><summary>打開看：比特幣的兩個數字，2,100 萬枚和一億分之一枚</summary>
     <div class="ae-card" data-c="llm"><div class="ae-card__icon"><i class="bi bi-gem" aria-hidden="true"></i></div><h3>比特幣的兩個數字</h3><p><b>總量上限 2,100 萬枚。</b>新的比特幣照寫死的規則慢慢發出來，發的速度每隔一段時間砍一半，總數不會超過 2,100 萬枚。</p><p><b>可以拆到一億分之一枚。</b>所以付 0.01 枚、0.0005 枚都可以。最小的單位叫 satoshi。</p></div>
+    </details>
     <div class="ae-prose ae-mt">
-      <p>它怎麼出現的？看下面四件事。前三件回得到當時留下的原始紀錄；第四件出自 Bitcoin.org（一個介紹比特幣的網站，自己聲明不是官方網站）的說明：</p>
+      <p>它怎麼出現的？看下面四件事。前三件回得到當時的原始紀錄；第四件出自 Bitcoin.org（介紹比特幣的網站，自己聲明不是官方網站）：</p>
     </div>
     <ol class="ae-tl">
       <li data-c="navy"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2008</span><h3>一篇論文寄到郵件群組</h3><p>10 月 31 日（美國東部時間），署名中本聰（Satoshi Nakamoto）的作者在一個討論密碼學的郵件群組貼出比特幣論文，第一個重點就是「用點對點網路（電腦之間直接互連，不經過中央主機）防止花兩次」。</p></div></li>
-      <li data-c="navy"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2009</span><h3>帳本的第一頁</h3><p>比特幣帳本的第一個區塊，上面記的時間是 1 月 3 日。這個區塊裡還寫著一行英文字，是一份報紙的名字、那一天的日期，和一句銀行紓困的標題（原文見本段出處）。</p></div></li>
+      <li data-c="navy"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2009</span><h3>帳本的第一頁</h3><p>比特幣帳本的第一個區塊（編號是 0），上面記的時間是 1 月 3 日，換成台灣時間是 4 日凌晨，就是上一幕手機上翻到的那一頁。這個區塊裡還寫著一行英文字，是一份報紙的名字、那一天的日期，和一句銀行紓困的標題（原文見本段出處）。</p></div></li>
       <li data-c="navy"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2010</span><h3>一萬枚換披薩</h3><p>5 月，一位使用者在比特幣論壇徵求「用一萬枚比特幣換幾個披薩，大概兩個大的」；5 月 22 日，他回報：已經用一萬枚比特幣換到披薩了。</p></div></li>
       <li data-c="navy"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2010 年底</span><h3>中本聰離開</h3><p>Bitcoin.org 的常見問題寫，中本聰在 2010 年底離開這個專案，沒有透露多少關於自己的事；之後由很多開發者接手。</p></div></li>
     </ol>
-    <p class="ae-tip ae-mt"><b>一萬枚換披薩，是賺還是賠？</b>這題沒有答案，也不是這一幕要你算的。重點是：比特幣的價格不是誰訂的，是有人願意拿東西來換才有的。往下讀兩段就知道為什麼。</p>
+    <div class="ae-try"><p class="ae-try__h"><i class="bi bi-phone" aria-hidden="true"></i>手機上就能看<small>不用錢包，也不用註冊</small></p>
+      <p>打開<a href="https://mempool.space/tx/a1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d" target="_blank" rel="noopener">換披薩的那一筆</a>（畫面是簡體中文或英文）。它寫在第 57,043 頁，時間是台灣的 5 月 23 日凌晨 2:16，美國還在 22 日。按最下面的「查看更多详细信息」（See more details），滑到「输入与输出」（Inputs &amp; Outputs），就看得到 10,000 枚。</p>
+      <p class="ae-try__c"><b>看這裡：</b>整頁找不到「披薩」，帳上只有代號和枚數。換到披薩是當事人在論壇上說的，想看他怎麼開口，點下面出處的第三筆。</p></div>
+    <details class="ae-more"><summary>打開看：一萬枚換披薩，是賺還是賠？</summary>
+      <div class="ae-prose"><p>這題沒有答案，也不是這一幕要你算的。重點是：比特幣的價格不是誰訂的，是有人願意拿東西來換才有的。往下讀兩段就知道為什麼。</p></div>
+    </details>
     <p class="ae-key"><small>只記一句</small>比特幣是第一種加密貨幣，總量上限 2,100 萬枚，可以拆到一億分之一枚。</p>
-    <p class="ae-source">出處：<a href="https://www.metzdowd.com/pipermail/cryptography/2008-October/014810.html" target="_blank" rel="noopener">中本聰在 cryptography 郵件群組的貼文〈Bitcoin P2P e-cash paper〉</a>（標示 Fri Oct 31 14:10:00 EDT 2008，內文 “Double-spending is prevented with a peer-to-peer network.”）；<a href="https://raw.githubusercontent.com/bitcoin/bitcoin/master/src/kernel/chainparams.cpp" target="_blank" rel="noopener">Bitcoin Core 原始碼 chainparams.cpp</a>（第一個區塊的時間戳記 1231006505，換算為 2009-01-03 UTC，以及 “The Times 03/Jan/2009 Chancellor on brink of second bailout for banks”）；<a href="https://bitcointalk.org/index.php?topic=137.0" target="_blank" rel="noopener">比特幣論壇〈Pizza for bitcoins?〉</a>（May 18, 2010 “I'll pay 10,000 bitcoins for a couple of pizzas.. like maybe 2 large ones”；May 22, 2010 “I just want to report that I successfully traded 10,000 bitcoins for pizza.”）；<a href="https://bitcoin.org/en/faq" target="_blank" rel="noopener">Bitcoin.org 常見問題</a>〈Who created Bitcoin?〉（“Satoshi left the project in late 2010 without revealing much about himself.”）；<a href="https://bitcoin.org/en/about-us" target="_blank" rel="noopener">Bitcoin.org〈About bitcoin.org〉</a>（“Bitcoin.org is not Bitcoin's official website.”）。以上皆 2026-12-11 開啟原文核對。2,100 萬枚與一億分之一枚見 <a href="{{ '/education/crypto/wiki/cryptocurrency/' | relative_url }}">Web3 知識庫〈加密貨幣〉</a>。</p>
+    <p class="ae-source">出處：<a href="https://www.metzdowd.com/pipermail/cryptography/2008-October/014810.html" target="_blank" rel="noopener">中本聰在 cryptography 郵件群組的貼文〈Bitcoin P2P e-cash paper〉</a>（標示 Fri Oct 31 14:10:00 EDT 2008，內文 “Double-spending is prevented with a peer-to-peer network.”）；<a href="https://raw.githubusercontent.com/bitcoin/bitcoin/master/src/kernel/chainparams.cpp" target="_blank" rel="noopener">Bitcoin Core 原始碼 chainparams.cpp</a>（第一個區塊的時間戳記 1231006505，換算為 2009-01-03 UTC，以及 “The Times 03/Jan/2009 Chancellor on brink of second bailout for banks”）；<a href="https://bitcointalk.org/index.php?topic=137.0" target="_blank" rel="noopener">比特幣論壇〈Pizza for bitcoins?〉</a>（May 18, 2010 “I'll pay 10,000 bitcoins for a couple of pizzas.. like maybe 2 large ones”；May 22, 2010 “I just want to report that I successfully traded 10,000 bitcoins for pizza.”）；<a href="https://bitcoin.org/en/faq" target="_blank" rel="noopener">Bitcoin.org 常見問題</a>〈Who created Bitcoin?〉（“Satoshi left the project in late 2010 without revealing much about himself.”）；<a href="https://bitcoin.org/en/about-us" target="_blank" rel="noopener">Bitcoin.org〈About bitcoin.org〉</a>（“Bitcoin.org is not Bitcoin's official website.”）。以上皆 2026-12-11 開啟原文核對。換披薩那一筆寫在第 57,043 個區塊，見 <a href="https://braiins.com/blog/bitcoin-pizza-day-mining-facts" target="_blank" rel="noopener">Braiins〈Bitcoin Pizza Day Mining Facts〉</a>；查帳網頁上的時間、頁碼和枚數，2026-12-31 以手機寬度開啟 mempool.space 核對。2,100 萬枚與一億分之一枚見 <a href="{{ '/education/crypto/wiki/cryptocurrency/' | relative_url }}">Web3 知識庫〈加密貨幣〉</a>。</p>
   </div>
 </section>
 
@@ -67,17 +80,27 @@ takeaways:
       <p>答案是比賽。很多台電腦同時算一道題，這道題沒有捷徑，只能一直換數字去試，很耗電。先算出答案的電腦，取得把下一批交易記進帳本的權利；其他電腦檢查答案和每一筆交易都沒問題，就接受這一批。這就是<b><a href="{{ '/education/crypto/wiki/bitcoin-value-and-mining/' | relative_url }}">挖礦</a></b>。</p>
       <p>贏的電腦有兩筆收入：系統發給它的一筆新幣，加上這一批交易付的手續費。新的比特幣，就是這樣一點一點發出來的；每隔一段時間，每一批發的新幣砍一半，所以總數會停在 2,100 萬枚以內。</p>
     </div>
-    <p class="ae-tip"><b>為什麼叫「挖礦」？</b>比特幣論文拿淘金來比喻：淘金的人花力氣讓金子進入流通，比特幣花的是電腦的運算時間和電力。名字借自採金礦，實際上沒有挖出任何實體的東西。</p>
-    <details class="ae-reveal ae-mt">
-      <summary>往深一層：題目長什麼樣子？為什麼這能防偷改？</summary>
+    <details class="ae-reveal">
+      <summary>往深一層：為什麼叫「挖礦」？題目長什麼樣子？兩台同時試到呢？</summary>
       <div>
+        <p><b>為什麼叫「挖礦」？</b>比特幣論文拿淘金來比喻：淘金的人花力氣讓金子進入流通，比特幣花的是電腦的運算時間和電力。名字借自採金礦，實際上沒有挖出任何實體的東西。</p>
         <p><b>題目。</b>比特幣論文寫，電腦要不斷換區塊裡的一個數字，讓整批內容算出來的數位指紋（上一幕的雜湊），開頭有規定數量的零。要找到很費工，要檢查卻只要算一次。區塊出得太快，題目就自動變難。</p>
-        <p><b>防偷改。</b>要改掉一批舊帳，得把那一批和後面每一批的題目全部重算，還要追過其他電腦往下記的進度。這份「算題花掉的工夫」，正式名稱叫<b>工作量證明</b>（Proof-of-Work）。前提是：大部分的運算能力在守規矩的電腦手上。Bitcoin.org 的常見問題也寫了它的限度：掌握全網一半運算能力的人，就能擋下或撤銷最近的交易。</p>
-        <p><b>減半。</b>比特幣的程式一開始每一批發 50 枚，每 21 萬個區塊減半一次，程式註解寫大約每 4 年一次。</p>
+        <p><b>兩台差不多同時試到呢？</b>就是上一幕的{% include ai-learn/chref.html module=mod slug="ledger" anchor="two-pages" label="甲和乙" %}：最後只留下一頁，另一頁作廢，寫那一頁的電腦領不到新幣。規則還多一道保險，剛領的新幣要再等 100 個區塊才能花。</p>
+        <p><b>防偷改。</b>要改掉一批舊帳，得把那一批和後面每一批的題目全部重算，還要追過其他電腦往下記的進度。這份「算題花掉的工夫」，正式名稱叫<b>工作量證明</b>（Proof-of-Work）。前提是：大部分的運算能力在守規矩的電腦手上。</p>
+        <p><b>那「確認後不能撤銷」還算數嗎？</b>Bitcoin.org 的常見問題寫了限度：掌握全網一半運算能力的人，就能擋下或撤銷最近的交易。社長多打一個零，靠一支手機辦不到；要手上的機器比全世界其他人加起來還多，而且只收得回「自己」剛付出去的錢，動不了別人的。越舊的紀錄，要重算的頁越多，也越難。{% include ai-learn/chref.html module=st2 slug="limits" anchor="majority" label="第 2 站第五幕" %}有一次完整的例子。</p>
+        <p><b>減半。</b>比特幣的程式一開始每一批發 50 枚，每 21 萬個區塊減半一次，程式註解寫大約每 4 年一次。把 2,100 萬枚當成一整條，每一輪都塗掉剩下的一半，加起來就是：</p>
+        <ol class="cn-half">
+          <li><span>第 1 輪</span><i style="--w:50%"></i><b>1,050 萬</b></li>
+          <li><span>第 2 輪</span><i style="--w:75%"></i><b>1,575 萬</b></li>
+          <li><span>第 3 輪</span><i style="--w:87.5%"></i><b>1,837.5 萬</b></li>
+          <li><span>第 4 輪</span><i style="--w:93.75%"></i><b>1,968.75 萬</b></li>
+          <li><span>第 5 輪</span><i style="--w:96.875%"></i><b>2,034.375 萬</b></li>
+        </ol>
+        <p>越塗越滿，但不會超過 2,100 萬枚。一輪一輪的算式在{% include ai-learn/chref.html module=st2 slug="change" anchor="halving" label="第 2 站第四幕" %}。</p>
       </div>
     </details>
     <p class="ae-key"><small>只記一句</small>挖礦＝電腦比賽算題、搶下一批帳的記帳權；贏的領新幣加手續費。</p>
-    <p class="ae-source">出處：<a href="{{ '/education/crypto/wiki/bitcoin-value-and-mining/' | relative_url }}">Web3 知識庫〈比特幣的價格從哪來？挖礦在挖什麼？〉</a>（依比特幣論文第 4、6 節、Bitcoin.org 常見問題與 Bitcoin Core 原始碼查核）。</p>
+    <p class="ae-source">出處：<a href="{{ '/education/crypto/wiki/bitcoin-value-and-mining/' | relative_url }}">Web3 知識庫〈比特幣的價格從哪來？挖礦在挖什麼？〉</a>（依比特幣論文第 4、6 節、Bitcoin.org 常見問題與 Bitcoin Core 原始碼查核）；作廢那一頁的新幣不算、新幣要等 100 個區塊，見<a href="https://developer.bitcoin.org/devguide/block_chain.html" target="_blank" rel="noopener">比特幣開發者指南〈Block Chain〉</a>（“it cannot be spent (used as an input) for at least 100 blocks”，2026-12-31 查閱）；只收得回自己付出去的錢，見<a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">比特幣論文</a>第 11 節（2026-12-31 查閱）。各輪累積量照減半規則自行計算。</p>
   </div>
 </section>
 
@@ -116,24 +139,30 @@ takeaways:
     </div>
     <div class="ae-prose">
       <p>帳本上不只能記錢。有人把點數、票券、演唱會的對號座位也記上去，這些帳上的單位叫<a href="{{ '/education/crypto/wiki/token/' | relative_url }}">代幣</a>。每一種代幣能拿來做什麼，要看發行它的人訂的規則；帳本只記「誰有幾枚」。</p>
-      <p>嚴格說，比特幣是比特幣那本帳自己的幣，朋友要的 USDT 才是另外發在帳上的代幣。不過它們都是帳上記的單位，可以用同一個問題來分：<b>一枚換另一枚，有沒有差？</b></p>
+      <p>一本帳通常有自己的幣，其他的是後來有人發上去的。對方要用的那本帳叫 Tron，翻開其中一頁，像這樣：</p>
     </div>
-    <div class="ae-grid ae-grid--start" style="--cols:2">
-      <div class="ae-card" data-c="llm"><div class="ae-card__icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></div><h3>能互換</h3><p>每一枚都一樣。你給我一枚、我還你另一枚，誰都不吃虧，記帳只要數「幾枚」。比特幣、USDT 都是這一類。</p></div>
-      <div class="ae-card" data-c="tip"><div class="ae-card__icon"><i class="bi bi-award" aria-hidden="true"></i></div><h3>獨一無二（NFT）</h3><p>每一枚都有自己的編號，不能直接互換。記帳時要記「哪一枚歸誰」。這種每一枚都不一樣的代幣叫 <a href="{{ '/education/crypto/wiki/nft/' | relative_url }}">NFT</a>，正式的中文名稱是「非同質化代幣」。</p></div>
+    <div class="ae-scrs cn-one">
+      <figure class="ae-scr"><p class="ae-scr__t">Tron 這本帳・其中一頁</p><dl><div><dt>自己的幣</dt><dd>有人轉出 5 枚 TRX</dd></div><div class="is-key"><dt>後來發的</dt><dd>社長轉 20 枚 USDT 給國外同好</dd></div><div class="is-key"><dt>後來發的</dt><dd>某個社團的點數，30 點給社員</dd></div></dl><figcaption>TRX 是這本帳本來就有的；USDT 是 Tether 公司後來發上去的，這種才叫代幣。比特幣那本帳，自己的幣就是比特幣。（教材示意，真的帳上寫的是代號，不寫名字。）</figcaption></figure>
     </div>
+    <div class="ae-prose ae-mt">
+      <p>自己的幣也好，代幣也好，都是帳上記的單位，可以用同一個問題來分：<b>一枚換另一枚，有沒有差？</b></p>
+    </div>
+    <ul class="ae-iconlist">
+      <li data-c="llm"><i class="bi bi-arrow-repeat" aria-hidden="true"></i><span><b>能互換。</b>同一種幣，每一枚都一樣。你給我一枚 USDT，我還你另一枚 USDT，誰都不吃虧，記帳只要數「幾枚」。比特幣換比特幣也是。（一枚 USDT 可換不到一枚比特幣，那是兩種幣。）</span></li>
+      <li data-c="tip"><i class="bi bi-award" aria-hidden="true"></i><span><b>獨一無二（NFT）。</b>每一枚都有自己的編號，不能直接互換。記帳時要記「哪一枚歸誰」。這種每一枚都不一樣的代幣叫 <a href="{{ '/education/crypto/wiki/nft/' | relative_url }}">NFT</a>，正式的中文名稱是「非同質化代幣」。</span></li>
+    </ul>
     <div class="ae-widget ae-mt" data-ae-sort>
       <div class="ae-widget__label"><i class="bi bi-controller" aria-hidden="true"></i>分分看</div>
       <h3>攝影社這次會碰到的四樣東西，各屬於哪一類？</h3>
       <div class="ae-sort__items">
         <div class="ae-sort__item" data-answer="same"><strong>比特幣</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="same" aria-pressed="false">能互換</button><button type="button" class="ae-btn" data-pick="unique" aria-pressed="false">獨一無二</button></div><p class="ae-sort__feedback" hidden><b></b> 你的 0.01 枚和我的 0.01 枚沒有差別，記帳只要數幾枚。</p></div>
-        <div class="ae-sort__item" data-answer="same"><strong>朋友要收的 USDT</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="same" aria-pressed="false">能互換</button><button type="button" class="ae-btn" data-pick="unique" aria-pressed="false">獨一無二</button></div><p class="ae-sort__feedback" hidden><b></b> 20 枚 USDT 不管是哪 20 枚，都一樣。朋友只在乎收到幾枚。</p></div>
+        <div class="ae-sort__item" data-answer="same"><strong>國外同好要收的 USDT</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="same" aria-pressed="false">能互換</button><button type="button" class="ae-btn" data-pick="unique" aria-pressed="false">獨一無二</button></div><p class="ae-sort__feedback" hidden><b></b> 20 枚 USDT 不管是哪 20 枚，都一樣。對方只在乎收到幾枚。</p></div>
         <div class="ae-sort__item" data-answer="unique"><strong>攝影社發給每位團員、背面印著流水號的數位紀念章</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="same" aria-pressed="false">能互換</button><button type="button" class="ae-btn" data-pick="unique" aria-pressed="false">獨一無二</button></div><p class="ae-sort__feedback" hidden><b></b> 每一枚有自己的編號，七號就是七號，可以查到七號現在記在誰名下。</p></div>
         <div class="ae-sort__item" data-answer="unique"><strong>演唱會的對號座位電子票券</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="same" aria-pressed="false">能互換</button><button type="button" class="ae-btn" data-pick="unique" aria-pressed="false">獨一無二</button></div><p class="ae-sort__feedback" hidden><b></b> 搖滾區第一排和最後一排不一樣，每一張都對應一個座位，不能隨便換。</p></div>
       </div>
     </div>
     <div class="ae-prose ae-mt">
-      <p>再加一個問題：這枚代幣<b>代表的是錢，還是某樣東西</b>？兩個問題交叉，四樣東西就各有位置了。圖裡另外放了一個例子「社團點數」：假設攝影社發點數給幫忙的人，一點換一卷底片，每一點都一樣，所以能互換，代表的卻是東西。</p>
+      <p>再加一個問題：這枚代幣<b>代表的是錢，還是某樣東西</b>？兩個問題交叉，四樣東西就各有位置了。圖裡多放一個例子「社團點數」：假設攝影社發點數給幫忙的人，一點換一卷底片。每一點都一樣，所以能互換；可是它只能跟攝影社換底片，別家店不收，所以代表的是東西。比特幣沒有指定換什麼，誰肯收都行，就放在「當錢用」那邊。</p>
     </div>
     <figure class="ae-fig">
       <a class="portfolio-lightbox" data-gallery="money-wallet-exchange-coins" data-type="image" href="{{ '/assets/img/diagrams/money-wallet-exchange/mwe-token-axes.svg' | relative_url }}">
@@ -146,27 +175,50 @@ takeaways:
     </figure>
     <p class="ae-tip ae-tip--warn ae-mt"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><span><b>拿到 NFT，不等於拿到作品：</b>紀念章上的圖，通常放在帳本以外的地方，帳上只記「哪一枚歸誰」。持有七號紀念章，不會自動拿到那張圖的著作權或使用權；能不能印成明信片賣，要看攝影者另外給了什麼授權。</span></p>
     <p class="ae-key"><small>只記一句</small>代幣是帳上的單位；能互換的只數幾枚，NFT 要看是哪一枚。</p>
-    <p class="ae-source">出處：<a href="{{ '/education/crypto/wiki/token/' | relative_url }}">Web3 知識庫〈代幣〉</a>（依以太坊官方文件 ERC-20、ERC-721 查核：代幣可代表點數、票券、法定貨幣等；NFT 適合收藏品與演唱會對號座位）、<a href="{{ '/education/crypto/wiki/nft/' | relative_url }}">〈NFT〉</a>（依 ERC-721 規格與美國著作權局、專利商標局 2024 年報告查核）。紀念章與社團點數為教材示意，情境虛構。</p>
+    <p class="ae-source">出處：<a href="{{ '/education/crypto/wiki/token/' | relative_url }}">Web3 知識庫〈代幣〉</a>（依以太坊官方文件 ERC-20、ERC-721 查核：代幣可代表點數、票券、法定貨幣等；NFT 適合收藏品與演唱會對號座位）、<a href="https://developers.tron.network/docs/token-standards-overview" target="_blank" rel="noopener">Tron 官方文件〈Token standards overview〉</a>（“TRX is the native token of the TRON network, not a token standard.”）與 <a href="https://tether.to/en/supported-protocols/" target="_blank" rel="noopener">Tether〈Supported Protocols〉</a>（USDT 以 TRC20 發在 Tron 上），2026-12-31 查閱、<a href="{{ '/education/crypto/wiki/nft/' | relative_url }}">〈NFT〉</a>（依 ERC-721 規格與美國著作權局、專利商標局 2024 年報告查核）。帳本那一頁、紀念章與社團點數為教材示意，情境虛構。</p>
   </div>
 </section>
 
 <section id="stablecoin" class="ae-lesson">
   <div class="edu-container">
     <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-cash-stack" aria-hidden="true"></i>朋友要的那一種</span>
+      <span class="ae-lesson__tag"><i class="bi bi-cash-stack" aria-hidden="true"></i>對方要收的那一種</span>
       <h2>USDT：想貼近一美元的代幣</h2>
     </div>
     <div class="ae-prose">
-      <p>現在回到朋友那句「我收 USDT」。USDT 是一種<a href="{{ '/education/crypto/wiki/stablecoin/' | relative_url }}">穩定幣</a>：發行的人設法讓它的價格貼近某個目標，USDT 的目標是一枚貼近一美元。發行它的是一家叫 Tether 的公司。</p>
-      <p>關鍵在「設法」兩個字。一美元是它想維持的價格，不是保證。Tether 的條款寫，USDT 不由任何政府支持；要直接找 Tether 把幣換回美元，得先成為它驗證過的客戶，還有最低金額等條件。其他人想換回錢，只能賣給市場，拿到多少，看當下有人願意出多少。</p>
+      <p>現在回到國外同好那句「我收 USDT」。USDT 是一種<a href="{{ '/education/crypto/wiki/stablecoin/' | relative_url }}">穩定幣</a>：發行的人設法讓它的價格貼近某個目標，USDT 的目標是一枚貼近一美元。發行它的是一家叫 Tether 的公司。</p>
+      <p>關鍵在「設法」兩個字：一美元是它想維持的價格，沒有人保證。看它真的發生一次。這批底片打了折，國外同好退回 10 枚 USDT，社長當天就想換成美元：</p>
     </div>
+    <div class="ae-scrs cn-two">
+      <figure class="ae-scr"><p class="ae-scr__t">社長的錢包・收到退款</p><dl><div><dt>收到</dt><dd>10 枚 USDT</dd></div><div><dt>狀態</dt><dd>1 個確認</dd></div></dl><figcaption>帳上記的是枚數，沒有寫值多少美元。</figcaption></figure>
+      <figure class="ae-scr"><p class="ae-scr__t">當天賣掉，換成美元</p><dl><div><dt>賣出</dt><dd>10 枚 USDT</dd></div><div><dt>一枚換到</dt><dd>0.98 美元</dd></div><div class="is-key"><dt>拿到</dt><dd>10 × 0.98 ＝ 9.8 美元</dd></div></dl><figcaption>那天願意買的人，一枚只出 0.98（假設的數字）。手續費還要另外扣。</figcaption></figure>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>為什麼不直接找 Tether 換 10 美元？因為社長換不了。Tether 的條款寫，要先成為它驗證過的客戶；費用頁寫，一次最少 10 萬美元。其他人只能賣給市場，拿到多少，看當下有人願意出多少。USDT 也不由任何政府支持。</p>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：社員問了兩個問題</div>
+      <details class="ae-reveal"><summary>說好每人 20 美元，那到底要轉幾枚？</summary><div><b>先問清楚對方要收「20 枚」，還是「值 20 美元」。</b>要 20 枚，就轉 20 枚，之後一枚值多少是對方的事。要換到手滿 20 美元，一枚只值 0.98 的那天，就得轉大約 20.41 枚（20 ÷ 0.98）。</div></details>
+      <details class="ae-reveal"><summary>Tether 做了什麼，大家才肯出接近一美元？</summary><div><b>它答應驗證過的客戶，一枚換回一美元，費用另計。</b>條款還寫，每一枚背後都放著等值的資產。市面上一枚只賣 0.98 美元時，這些客戶就有賺頭：低價買進，拿去跟 Tether 換一美元。買的人多了，價格就被拉近一美元。{% include ai-learn/chref.html module=st4 slug="peg" anchor="pull-back" label="第 4 站第一幕" %}有一次完整的算式。</div></details>
+    </div>
+    <details class="ae-more"><summary>打開看：「一枚就是一美元」和「一枚設法貼近一美元」，差在哪</summary>
     <div class="ae-grid ae-grid--start" style="--cols:2">
       <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>「一枚就是一美元」</h3><p>把目標當成保證。假設今天每枚只能換 0.98 美元，十枚就只有 9.8 美元，還沒算手續費。</p></div></div>
       <div class="ae-yn" data-c="ok"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>「一枚設法貼近一美元」</h3><p>知道一美元是目標。要算成美元時，先問：今天找誰換、對方出多少、要付多少費用。</p></div></div>
     </div>
-    <p class="ae-tip ae-mt"><b>還有一件事，下一幕會用到：</b>同一個名字的幣，可以在好幾本帳（好幾條區塊鏈）上各發各的、各記各的。每一枚只記在其中一本上，不會同時出現在兩本帳裡。朋友那句「走 TRC20」，說的就是要用哪一本。收款時要先講好用哪一本帳，這件事{% include ai-learn/chref.html module=mod slug="keys" anchor="decode" label="第三幕" %}會拆開來講。</p>
+    </details>
+    <div class="ae-prose ae-mt">
+      <p><b>還有一件事，下一幕會用到：</b>同一個名字的幣，可以在好幾本帳（好幾條區塊鏈）上各發各的、各記各的，每一枚只記在其中一本。手機上要看哪裡，才知道是哪一本？</p>
+    </div>
+    <div class="ae-scrs cn-two">
+      <figure class="ae-scr"><p class="ae-scr__t">社長的錢包・轉出</p><dl><div><dt>幣</dt><dd>USDT</dd></div><div class="is-key"><dt>網路</dt><dd>TRC20</dd></div><div><dt>收款地址</dt><dd>T……</dd></div><div><dt>數量</dt><dd>20</dd></div></dl><figcaption>兩格分開填。「走 TRC20」填在<b>網路</b>那格，說的是記在哪一本帳；那串 T…… 是那本帳上的地址。</figcaption></figure>
+      <figure class="ae-scr"><p class="ae-scr__t">對方的錢包・餘額</p><dl><div class="is-key"><dt>USDT</dt><dd>20 枚，在 Tron（TRC20）</dd></div><div><dt>USDT</dt><dd>0 枚，在以太坊</dd></div></dl><figcaption>名字一樣，兩本帳各算各的。看幣名旁邊寫的是哪個網路。</figcaption></figure>
+    </div>
+    <div class="ae-prose">
+      <p>地址開頭的 T 像是提示，可是有些網路共用同一種地址，光看地址不一定分得出來，所以收款時要先講好用哪一本帳。{% include ai-learn/chref.html module=mod slug="keys" anchor="decode" label="第三幕" %}會拆開來講。</p>
+    </div>
     <p class="ae-key"><small>只記一句</small>美元穩定幣的「一美元」是目標，不是保證；以 USDT 來說，也沒有政府擔保。</p>
-    <p class="ae-source">出處：<a href="{{ '/education/crypto/wiki/stablecoin/' | relative_url }}">Web3 知識庫〈穩定幣〉</a>、<a href="{{ '/education/crypto/wiki/stablecoin-types/' | relative_url }}">〈穩定幣都說自己值一美元，它們靠什麼撐住？〉</a>（依 Tether〈Terms of Service〉查核：要成為 Tether 驗證過的客戶才能兌回、有最低金額要求、不由任何政府支持）、<a href="{{ '/education/crypto/wiki/public-chains/' | relative_url }}">〈以太坊、Base、Solana：這些「鏈」是什麼〉</a>（同名的幣可能在好幾條鏈上）；「走 TRC20」指的是哪一條鏈，見<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#usdt-network">錢包與交易所入門〈同一個 USDT，不同網路〉</a>。0.98 美元為假設數字。想一步步練習怎麼判斷，讀知識庫路徑〈<a href="{{ '/education/crypto/wiki/is-one-coin-one-dollar/' | relative_url }}">同學說「一枚就是一美元」，今天一定換得到嗎？</a>〉。</p>
+    <p class="ae-source">出處：<a href="{{ '/education/crypto/wiki/stablecoin/' | relative_url }}">Web3 知識庫〈穩定幣〉</a>、<a href="{{ '/education/crypto/wiki/stablecoin-types/' | relative_url }}">〈穩定幣都說自己值一美元，它們靠什麼撐住？〉</a>（依 Tether〈Terms of Service〉查核：要成為 Tether 驗證過的客戶才能兌回、有最低金額要求、不由任何政府支持）、<a href="{{ '/education/crypto/wiki/public-chains/' | relative_url }}">〈以太坊、Base、Solana：這些「鏈」是什麼〉</a>（同名的幣可能在好幾條鏈上）；「走 TRC20」指的是哪一條鏈，見<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#usdt-network">錢包與交易所入門〈同一個 USDT，不同網路〉</a>。Tether〈<a href="https://tether.to/en/legal/" target="_blank" rel="noopener">Terms of Service</a>〉（“you must be a verified customer of Tether”、“1 USD for 1 USD₮”扣掉費用、每枚由等值準備支持）與〈<a href="https://tether.to/en/fees/" target="_blank" rel="noopener">Fees</a>〉（最少 100,000 USD），2026-12-31 查閱；低買再兌回把價格拉近，見<a href="https://www.federalreserve.gov/econres/notes/feds-notes/primary-and-secondary-markets-for-stablecoins-20240223.html" target="_blank" rel="noopener">美國聯準會研究人員的短文</a>（“Direct customers of stablecoin issuers can engage in arbitrage trading”），2026-12-31 查閱。0.98 美元為假設數字，手機畫面為教材示意。想一步步練習怎麼判斷，讀知識庫路徑〈<a href="{{ '/education/crypto/wiki/is-one-coin-one-dollar/' | relative_url }}">同學說「一枚就是一美元」，今天一定換得到嗎？</a>〉。</p>
   </div>
 </section>
 
@@ -177,7 +229,7 @@ takeaways:
       <h2>能讀、能寫，然後「能擁有」</h2>
     </div>
     <div class="ae-prose">
-      <p>朋友的訊息裡沒有這個詞，可是史旺姬一查 USDT，搜尋結果裡就不停冒出「Web3」。為了不被這個詞嚇到，這裡花一段把它講清楚。</p>
+      <p>國外同好的訊息裡沒有這個詞，可是史旺姬一查 USDT，搜尋結果裡就不停冒出「Web3」。為了不被這個詞嚇到，這裡花一段把它講清楚。</p>
       <p>把錢、點數、紀念章都記在大家一起保管的帳本上，背後有一個更大的主張，叫 <a href="{{ '/education/crypto/wiki/web3/' | relative_url }}">Web3</a>。這個詞是 2014 年由以太坊的共同創辦人 Gavin Wood 提出的；以太坊是比特幣之外另一條公用的區塊鏈（見<a href="{{ '/education/crypto/wiki/public-chains/' | relative_url }}">知識庫</a>）。以太坊的官方網站把網路分成三代，點三個分頁看：</p>
     </div>
     <div class="ae-dg ae-tabs ae-tabs--wide" data-ae-tabs>
@@ -190,7 +242,10 @@ takeaways:
       <div role="tabpanel" id="mwe-coins-panel-2" aria-labelledby="mwe-coins-tab-2" hidden><div><h3>Web2：能讀也能寫（2004 至今）</h3><p>你可以發文、上傳照片，但帳號是平台開給你的，內容放在公司那裡。平台可以改規則、停權，關站時東西跟著不見。</p></div></div>
       <div role="tabpanel" id="mwe-coins-panel-3" aria-labelledby="mwe-coins-tab-3" hidden><div><h3>Web3：能讀、能寫、還能擁有</h3><p>把「誰擁有什麼」記在很多台電腦共同保管的帳本上，不交給單獨一家公司。史旺姬的紀念章記在誰名下，帳上查得到，不只存在攝影社的電腦裡。</p></div></div>
     </div>
-    <p class="ae-tip ae-mt"><b>「擁有」擁有到哪裡？</b>假設你在遊戲裡買了一件造型，照 Web3 的做法，「這件造型屬於哪個帳戶」記在公開的帳本上。可是遊戲關了以後，這件造型還有沒有地方穿，帳本管不到。以太坊官網自己也列了 Web3 目前的限制：手續費對很多人來說太貴、使用門檻高、要另外學，而且整個圈子目前主要還靠一般公司的平台運作。</p>
+    <p class="ae-tip ae-mt"><b>「擁有」擁有到哪裡？</b>假設你在遊戲裡買了一件造型，照 Web3 的做法，「這件造型屬於哪個帳戶」記在公開的帳本上。可是遊戲關了以後，這件造型還有沒有地方穿，帳本管不到。能不能帶去別的遊戲？要看那個遊戲認不認它、有沒有畫出它的樣子，帳本只記著它在你名下。</p>
+    <details class="ae-more"><summary>打開看：以太坊官網自己列出來的 Web3 限制</summary>
+      <div class="ae-prose"><p>手續費對很多人來說太貴、使用門檻高、要另外學，而且整個圈子目前主要還靠一般公司的平台運作。</p></div>
+    </details>
     <p class="ae-key"><small>只記一句</small>Web3 的「擁有」是帳上記著誰持有；東西還能不能用，帳本管不到。</p>
     <p class="ae-source">出處：<a href="https://ethereum.org/en/web3/" target="_blank" rel="noopener">ethereum.org〈What is Web3 and why is it important?〉</a>與 <a href="{{ '/education/crypto/wiki/web3/' | relative_url }}">Web3 知識庫〈Web3〉</a>（2026-12-11 查核：三個時代與年份、2014 年由 Gavin Wood 提出、頁面自列的限制）。遊戲造型為教材示意，情境虛構。</p>
   </div>
@@ -200,11 +255,11 @@ takeaways:
   <div class="edu-container">
     <div class="ae-quiz" data-ae-quiz="B">
       <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗 2／5：第二幕</span></div>
-      <p class="ae-quiz__q">攝影社的財務把收到的 10 枚 USDT，直接在帳上記成「10 美元」。下面哪一句最準？</p>
+      <p class="ae-quiz__q">國外同好退回的 10 枚 USDT 到了。管社費的財務打開社費表，在金額那一欄直接填「10 美元」。下面哪一句最準？</p>
       <ul class="ae-quiz__opts">
         <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>沒問題，USDT 由政府保證一枚等於一美元</span></button></li>
         <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>要另外確認：今天換回美元時，每枚實際能換多少</span></button></li>
-        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>應該記成 10 枚比特幣才對</span></button></li>
+        <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>應該填成 10 枚比特幣才對</span></button></li>
         <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>穩定幣的價格不會變動，所以永遠不用確認</span></button></li>
       </ul>
       <div class="ae-quiz__result" tabindex="-1" hidden>

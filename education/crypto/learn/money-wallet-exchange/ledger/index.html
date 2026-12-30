@@ -13,7 +13,10 @@ use_ai_learn: true
 use_glightbox: true
 ai_module: money-wallet-exchange
 ai_chapter: ledger
-lead: 朋友說「我收 USDT」，史旺姬的第一個問題不是 USDT 是什麼，而是：錢轉過去以後，記在哪裡？這一幕不碰任何幣，只看一件事：一本帳怎麼在沒有銀行的情況下，讓大家都相信。
+chapter_css: true
+band_next: 兩台電腦抄得不一樣，要聽誰的？
+band_to: two-pages
+lead: 朋友說「我收 USDT」。USDT 是對方指定要收的一種幣，下一幕再拆。史旺姬先問更前面的一件事：沒有銀行，錢轉過去以後，記在哪裡？這一幕看的是，一本帳怎麼在沒有銀行的情況下，讓大家都相信。
 question: 你用手機轉錢給朋友，是誰在記這筆帳？如果沒有銀行，帳要誰來記？
 hero_illus:
   code: C1
@@ -25,11 +28,12 @@ hero_illus:
 outro: 第一幕到這裡：帳不一定要銀行記。下一幕看帳上記的是什麼：比特幣、USDT，還有一枚紀念章。
 takeaways:
   - 手機付款的帳由銀行或支付公司記；區塊鏈是很多台電腦各自保管、互相核對同一本帳。
-  - 數位的錢最怕被花兩次；共用帳本讓先記進去的那筆算數。
+  - 數位的錢最怕被花兩次；共用帳本讓先記進去的那筆算數。兩台電腦抄得不一樣，就聽後面接得比較長的那一串。
   - 一筆轉帳要經過送出、檢查、記進帳本，確認後就不能撤銷，只能請對方退。
   - 鏈上保證紀錄沒被偷改，不保證寫進去的事是真的。
 ---
 {% assign mod = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
+{% assign st2 = site.data.ai_learn.modules | where: "slug", "bitcoin-and-cryptography" | first %}
 
 <section id="story" class="ae-lesson">
   <div class="edu-container">
@@ -45,7 +49,7 @@ takeaways:
       <div class="ae-chat">
         <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-circle" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">國外同好：</span>每人 20 美元，我收 <mark>USDT</mark>，走 <mark>TRC20</mark>，地址是 <mark>T……</mark>（一串英文和數字）。</div></div>
         <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-fill" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">史旺姬：</span>（心裡想）USDT 是一種錢嗎？跟美元一樣嗎？</div></div>
-        <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-fill" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">史旺姬：</span>「走 TRC20」是走哪裡？她說的「地址」，就是那串 T 開頭的字，先當成收款代號吧。這串字給了別人會怎樣？</div></div>
+        <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-fill" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">史旺姬：</span>「走 TRC20」是走哪裡？對方說的「地址」，就是那串 T 開頭的字，先當成收款代號吧。這串字給了別人會怎樣？</div></div>
         <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-fill" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">史旺姬：</span>最奇怪的是：沒有銀行，錢轉過去以後，<mark>到底是誰在記這筆帳？</mark></div></div>
       </div>
       <div class="ae-steps-controls"><button type="button" class="ae-btn ae-btn--primary" data-chat-next>看下一句 →</button></div>
@@ -61,7 +65,7 @@ takeaways:
       <li><span><b>要拿到 USDT，通常會經過的交易所在做什麼？</b>{% include ai-learn/chref.html module=mod slug="exchange" label="第四幕：交易所" %}</span></li>
       <li><span><b>同一個群組跳出「跟老師買幣保證獲利」，怎麼判斷？</b>{% include ai-learn/chref.html module=mod slug="judge" label="第五幕：判斷" %}</span></li>
     </ol>
-    <p class="ae-key"><small>只記一句</small>先別急著問 USDT 是什麼。先問：這筆帳是誰在記？</p>
+    <p class="ae-key"><small>只記一句</small>USDT 是對方指定要收的一種幣，下一幕講。先弄懂：這筆帳是誰在記？</p>
     <p class="ae-source">史旺姬的故事與對話為教材示意，情境虛構。</p>
   </div>
 </section>
@@ -76,14 +80,14 @@ takeaways:
       <p>你用手機轉 500 元給朋友。按下確認之後，你的餘額少了 500，朋友的多了 500。你們兩個都沒有動手記帳，數字卻自己變了。</p>
       <p>記這筆帳的，是銀行或支付公司。帳在它們那裡，你看到的餘額，是它們告訴你的數字。你相信這個數字，是因為你相信它們。</p>
       <p>史旺姬這次碰到的情況不一樣。朋友要收的是一種<a href="{{ '/education/crypto/wiki/cryptocurrency/' | relative_url }}">加密貨幣</a>：只存在網路上的幣，帳不靠銀行記，改由很多台電腦照同一套數學規則，核對每一筆轉帳。</p>
+      <p>「加密」兩個字容易讓人以為帳被藏起來了。其實它說的是核對的方法；帳本身是公開的，每一筆轉帳誰都查得到。</p>
     </div>
+    <details class="ae-more"><summary>打開看：手機付款和加密貨幣轉帳，排在一起比</summary>
     <div class="ae-grid ae-grid--start" style="--cols:2">
       <div class="ae-card" data-c="navy"><div class="ae-card__icon"><i class="bi bi-building" aria-hidden="true"></i></div><h3>手機付款</h3><p>銀行或支付公司替雙方記下這筆轉帳。帳只有它們有一份，餘額由它們說了算。</p></div>
       <div class="ae-card" data-c="history"><div class="ae-card__icon"><i class="bi bi-hdd-network" aria-hidden="true"></i></div><h3>加密貨幣轉帳</h3><p>沒有銀行居中。很多台電腦共同維護一本帳，照同一套規則檢查每一筆；帳是公開的，每一筆都查得到。</p></div>
     </div>
-    <div class="ae-prose ae-mt">
-      <p>「加密」兩個字容易讓人以為帳被藏起來了。其實它說的是核對的方法；帳本身是公開的，每一筆轉帳誰都查得到。</p>
-    </div>
+    </details>
     <p class="ae-key"><small>只記一句</small>手機付款的帳在銀行手上；加密貨幣的帳，由很多台電腦一起記。</p>
     <p class="ae-source">出處：<a href="{{ '/education/crypto/wiki/cryptocurrency/' | relative_url }}">Web3 知識庫〈加密貨幣〉</a>（依 Bitcoin.org 常見問題與〈How does Bitcoin work?〉查核）。想看更完整的對照，可以讀<a href="{{ '/education/crypto/wiki/web2-web3-five-questions/' | relative_url }}">〈五個問題，分清楚傳統金融和區塊鏈〉</a>。</p>
   </div>
@@ -106,8 +110,12 @@ takeaways:
       <details class="ae-reveal"><summary>沒有銀行，但有一本很多人共用、公開的帳本</summary><div><b>帳本擋。</b>大家看的是同一本帳：哪一筆先記進去，就是哪一筆算數；同一枚錢的第二筆，在帳上會被認出是重複的，直接被拒。這一段往下讀。</div></details>
     </div>
     <div class="ae-prose ae-mt">
-      <p>這正是比特幣當初要解決的問題。比特幣是第一種加密貨幣，它是什麼、怎麼出現的，下一幕再講；這裡只看它的帳。2008 年，一位署名中本聰（Satoshi Nakamoto）的作者發表了比特幣的論文，一開頭就把這件事當成要解決的問題：如果還得靠銀行這類大家信得過的中間人（論文叫「可信任的第三方」）來防止花兩次，這種不經過金融機構、直接付給對方的電子現金，主要的好處就沒了。論文也說，常見的做法是找一個中央機構檢查每一筆，就像銀行一樣；問題是整套錢的命運，就全繫在那一家身上。</p>
+      <p>銀行願意幫忙擋，不是很好嗎？平常是。麻煩出在只能靠它：假設社長要付底片錢的那個晚上，銀行的系統剛好停機維護，錢就轉不出去；哪天這家銀行不讓攝影社用了，全社的錢都卡住。</p>
+      <p>2008 年，一位署名中本聰（Satoshi Nakamoto）的作者發表了比特幣的論文，想做一種不經過銀行、直接付給對方的電子現金。比特幣是第一種加密貨幣，下一幕再細講；這裡只看一個問題：少了銀行，花兩次誰來擋？</p>
     </div>
+    <details class="ae-more"><summary>打開看：論文開頭怎麼說「全靠一家」的麻煩</summary>
+      <div class="ae-prose"><p>論文寫，如果還得靠銀行這類大家信得過的中間人（論文叫「可信任的第三方」）來防止花兩次，直接付給對方的電子現金，主要的好處就沒了。常見的做法是找一個中央機構檢查每一筆，就像銀行一樣；問題是整套錢的命運，就全繫在那一家身上。</p></div>
+    </details>
     <figure class="ae-fig">
       <a class="portfolio-lightbox" data-gallery="money-wallet-exchange-ledger" data-type="image" href="{{ '/assets/img/diagrams/money-wallet-exchange/mwe-double-spend.svg' | relative_url }}">
         <picture>
@@ -129,21 +137,24 @@ takeaways:
       <h2>很多台電腦各抄一本，互相核對</h2>
     </div>
     <div class="ae-prose">
-      <p>沒有銀行，帳要誰記？比特幣的答案是：大家一起記。</p>
-      <p>想像攝影社的公帳。平常只有總務記，他記錯或偷改，別人很難發現。換個做法：每個社員都抄一本一模一樣的帳。每收一筆錢，大家照同一套規則檢查，沒問題才一起記下來。有人想偷改自己那一本，馬上就和其他人的對不起來。</p>
-      <p>把「社員」換成很多台互不認識的電腦，就是<a href="{{ '/education/crypto/wiki/blockchain/' | relative_url }}">區塊鏈</a>。花兩次的問題也在這裡解決：所有電腦看的是同一本帳，同一枚錢先記進去的那筆算數，第二筆會被認出已經花過，不收。</p>
+      <p>沒有銀行，帳要誰記？寫轉帳 App 的人嗎？App 只替你送出指示、把帳上的數字顯示出來，帳不在它那裡。比特幣的答案是：大家一起記。</p>
+      <p>想像攝影社的公帳。平常只有總務一個人記，記錯或偷改，別人很難發現。換個做法：每個社員都抄一本一模一樣的帳。每收一筆錢，大家照同一套規則檢查，沒問題才一起記下來。有人想偷改自己那一本，馬上就和其他人的對不起來。</p>
+      <p>把「社員」換成很多台互不認識的電腦，就是<a href="{{ '/education/crypto/wiki/blockchain/' | relative_url }}">區塊鏈</a>。花兩次的問題也在這裡解決：所有電腦看的是同一本帳，同一枚錢先記進去的那筆算數，第二筆會被認出已經花過，不收。要是兩台電腦收到的先後剛好相反呢？<a href="#two-pages">等一下演給你看</a>。</p>
       <p>這一幕會反覆用到三個詞：</p>
     </div>
     <ul class="ae-iconlist">
       <li data-c="history"><i class="bi bi-layers" aria-hidden="true"></i><span><b>區塊鏈。</b>一本由很多台電腦各自保管、互相核對的帳本。新的紀錄每隔一段時間集成一批，叫一個「區塊」；每一批接在上一批後面，連成一長串，所以叫區塊鏈。</span></li>
       <li data-c="navy"><i class="bi bi-hdd-network" aria-hidden="true"></i><span><b>節點。</b>負責存帳和檢查的電腦，就是比喻裡每個各自抄帳、對帳的社員。</span></li>
-      <li data-c="tip"><i class="bi bi-link-45deg" aria-hidden="true"></i><span><b>鏈上、上鏈、鏈下。</b>記在這本帳上的事叫「鏈上」；把一件事記到帳上叫「上鏈」；帳本以外的世界，例如底片寄了沒，叫「鏈下」。</span></li>
+      <li data-c="tip"><i class="bi bi-link-45deg" aria-hidden="true"></i><span><b>上鏈、鏈上、鏈下。</b>拿底片錢來說：社長把這筆轉帳記到帳上，這個動作叫「上鏈」；記好以後，誰都能在「鏈上」查到它；底片寄了沒，帳上不會寫，那是「鏈下」的事。</span></li>
     </ul>
+    <div class="ae-try"><p class="ae-try__h"><i class="bi bi-phone" aria-hidden="true"></i>手機上就能看<small>不用錢包，也不用註冊</small></p>
+      <p>比特幣這本帳，現在就翻得開。打開<a href="https://mempool.space/block/000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f" target="_blank" rel="noopener">它的第 0 頁</a>（畫面是簡體中文或英文），找「时间戳」（Timestamp）那一格：2009-01-04 02:15:05，台灣時間的凌晨兩點多。</p>
+      <p class="ae-try__c"><b>再按一下：</b>標題那個 0 的左邊有個箭頭 <b aria-hidden="true">‹</b>，按下去就翻到第 1 頁，再按是第 2 頁。2026-12-31 查的時候，這本帳寫到第 982,322 頁，每一頁都接在上一頁後面。</p></div>
     <div class="ae-prose ae-mt">
       <p>區塊鏈也不只一條。比特幣是一本帳，還有好幾本別的帳，規則各訂各的、各記各的（見<a href="{{ '/education/crypto/wiki/public-chains/' | relative_url }}">知識庫〈這些「鏈」是什麼〉</a>）。這件事第三幕會用到。</p>
     </div>
     <p class="ae-key"><small>只記一句</small>區塊鏈＝很多台電腦各抄一本、互相核對的帳；先記進去的那筆算數。</p>
-    <p class="ae-source">出處：<a href="{{ '/education/crypto/wiki/blockchain/' | relative_url }}">Web3 知識庫〈區塊鏈〉</a>（依以太坊官方文件〈Intro to Ethereum〉〈Nodes and clients〉查核）；「先記的算數」見比特幣論文第 2 節。社團公帳為教材示意，情境虛構。</p>
+    <p class="ae-source">出處：<a href="{{ '/education/crypto/wiki/blockchain/' | relative_url }}">Web3 知識庫〈區塊鏈〉</a>（依以太坊官方文件〈Intro to Ethereum〉〈Nodes and clients〉查核）；「先記的算數」見比特幣論文第 2 節。第 0 頁的時間、翻頁箭頭和目前頁數，2026-12-31 以手機寬度開啟 <a href="https://mempool.space/" target="_blank" rel="noopener">mempool.space</a> 核對。社團公帳為教材示意，情境虛構。</p>
   </div>
 </section>
 
@@ -154,16 +165,16 @@ takeaways:
       <h2>從按下送出，到正式記進帳本</h2>
     </div>
     <div class="ae-prose">
-      <p>假設攝影社的社長要把大家湊的錢轉給國外同好。請帳本記下「這筆錢從我這裡轉給他」的那道指示，叫一筆<a href="{{ '/education/crypto/wiki/transaction-id/' | relative_url }}">交易</a>。它從送出到算數，大致會走五步：</p>
+      <p>假設攝影社的社長要把大家湊的錢轉給國外同好。請帳本記下「這筆錢從我這裡轉給對方」的那道指示，叫一筆<a href="{{ '/education/crypto/wiki/transaction-id/' | relative_url }}">交易</a>。它從送出到算數，大致會走五步。社長只動手做第一步，後面四步手機就放在桌上：</p>
     </div>
     <div class="ae-dg" data-ae-steps data-loop-to="1">
       <p class="ae-dg__title"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i>按「下一步」，看社長的這筆轉帳怎麼被記進帳本</p>
       <div class="ae-steps">
-        <div class="ae-step" data-status="第 1 步：送出。社長在手機上按下確認，這道轉帳指示送了出去，同時拿到一串交易編號。"><span class="ae-num">1</span><h3>送出</h3><div class="ae-mini"><i class="bi bi-phone" aria-hidden="true"></i><span class="ae-chip ae-chip--next">拿到交易編號</span></div><p>社長按下確認，轉帳指示送出去。這時就有一串專屬的交易編號，可以拿來查進度；但錢還沒到。</p></div>
-        <div class="ae-step" data-status="第 2 步：廣播。這筆指示被傳給網路上的很多台電腦。"><span class="ae-num">2</span><h3>廣播</h3><div class="ae-mini"><i class="bi bi-broadcast" aria-hidden="true"></i><span class="ae-chip">傳給很多台電腦</span></div><p>「廣播」就是把這道指示一次傳給網路上的很多台電腦（節點），像在群組裡對大家喊一聲。它們收到後，排隊等著被記進帳本。</p></div>
-        <div class="ae-step" data-status="第 3 步：檢查。每台電腦照同一套規則檢查：這筆錢是不是真的屬於社長、有沒有已經花過。"><span class="ae-num">3</span><h3>檢查</h3><div class="ae-mini"><i class="bi bi-search" aria-hidden="true"></i><span class="ae-chip">有沒有花過？</span></div><p>每台電腦照同一套規則各自檢查：這筆錢是不是社長的、是不是已經花過。有問題的，不收。</p></div>
-        <div class="ae-step" data-status="第 4 步：記進一批。檢查過的交易被打包成一個區塊，接到帳本最後面。"><span class="ae-num">4</span><h3>記進一批</h3><div class="ae-mini"><i class="bi bi-layers" aria-hidden="true"></i><span class="ae-chip ae-chip--blue">打包成一個區塊</span></div><p>檢查過的交易和別人的交易一起打包成一批（一個區塊），接到帳本最後面。其他電腦再確認這一批沒問題，才接受它。</p></div>
-        <div class="ae-step" data-status="第 5 步：確認。交易被收進區塊，得到第 1 個確認；後面每再接一個新的區塊，就多 1 個確認，也更難改。確認夠多之後，沒有人能替你撤銷。"><span class="ae-num">5</span><h3>確認</h3><div class="ae-mini"><i class="bi bi-check2-circle" aria-hidden="true"></i><span class="ae-chip ae-chip--next">正式記進帳本</span></div><p>第 4 步是這一批被接到帳本最後面，這時交易得到第 1 個「確認」。第 5 步是其他電腦接受了它，繼續在後面接新的區塊；每多接一個，就多 1 個確認，這一筆也越難改。要等幾個確認才算數，由收款的人決定。確認累積夠多之後，實際上就改不回來了，也沒有客服能替你撤銷。</p></div>
+        <div class="ae-step" data-status="第 1 步：送出。社長填好、按下送出，手機上多出一串交易編號，狀態寫著等待中。"><span class="ae-num">1</span><h3>送出</h3><figure class="ae-scr ld-scr"><p class="ae-scr__t">社長的手機・剛送出</p><dl><div><dt>幣</dt><dd>USDT</dd></div><div><dt>走哪裡</dt><dd>TRC20</dd></div><div><dt>收款代號</dt><dd>T……</dd></div><div><dt>交易編號</dt><dd>7c1e…a94d</dd></div><div class="is-key"><dt>狀態</dt><dd>等待中</dd></div></dl><figcaption>訊息裡的三樣東西，在手機上各填一格。按下送出，馬上拿到一串專屬的交易編號，可以拿來查進度；這時錢還沒到。</figcaption></figure></div>
+        <div class="ae-step" data-status="第 2 步：廣播。這筆指示被傳給網路上的很多台電腦。"><span class="ae-num">2</span><h3>廣播</h3><div class="ae-mini"><i class="bi bi-broadcast" aria-hidden="true"></i><span class="ae-chip">傳給很多台電腦</span></div><p>「廣播」就是把這道指示一次傳給網路上的很多台電腦（節點），像在群組裡對大家喊一聲。每台收到後，先讓它排隊，等著記進帳本。</p><p class="ld-ph"><i class="bi bi-phone" aria-hidden="true"></i>社長的手機：<b>等待中</b></p></div>
+        <div class="ae-step" data-status="第 3 步：檢查。每台電腦照同一套規則檢查：這筆錢是不是真的屬於社長、有沒有已經花過。"><span class="ae-num">3</span><h3>檢查</h3><div class="ae-mini"><i class="bi bi-search" aria-hidden="true"></i><span class="ae-chip">有沒有花過？</span></div><p>每台電腦照同一套規則各自檢查：這筆錢是不是社長的、是不是已經花過。有問題的，不收。</p><p class="ld-ph"><i class="bi bi-phone" aria-hidden="true"></i>社長的手機：<b>等待中</b></p></div>
+        <div class="ae-step" data-status="第 4 步：記進一批。檢查過的交易被打包成一個區塊，接到帳本最後面，社長這筆有了第 1 個確認。"><span class="ae-num">4</span><h3>記進一批</h3><div class="ae-mini"><i class="bi bi-layers" aria-hidden="true"></i><span class="ae-chip ae-chip--blue">打包成一個區塊</span></div><p>檢查過的交易和別人的交易一起打包成一批（一個區塊），接到帳本最後面。其他電腦檢查這一批沒問題，才接受它。這樣算 1 個「確認」。</p><p class="ld-ph"><i class="bi bi-phone" aria-hidden="true"></i>社長的手機：<b>1 個確認</b></p></div>
+        <div class="ae-step" data-status="第 5 步：確認數自己往上加。後面每再接一個新的區塊，就多 1 個確認，也更難改。確認夠多之後，沒有人能替你撤銷。"><span class="ae-num">5</span><h3>確認數自己往上加</h3><div class="ae-mini"><span class="ae-chip">1</span><i class="bi bi-arrow-right" aria-hidden="true"></i><span class="ae-chip">2</span><i class="bi bi-arrow-right" aria-hidden="true"></i><span class="ae-chip">3</span></div><p>沒有人再按什麼。後面每多接一批，數字就自己加 1，這一筆也越難改。要等到幾個才算「收到了」，由收款的人決定。累積夠多之後，實際上就改不回來了，也沒有客服能替你撤銷。</p><p class="ld-ph"><i class="bi bi-phone" aria-hidden="true"></i>社長的手機：<b>2、3、4 個確認……</b></p></div>
       </div>
       <div class="ae-steps-controls">
         <button type="button" class="ae-btn" data-step="prev">← 上一步</button>
@@ -175,12 +186,48 @@ takeaways:
       <p>第 1 步拿到的交易編號很好用：就像掛號信的追蹤號碼，貼進查帳用的網頁，就能看到這筆交易處理到哪一步、轉到哪個收款代號、轉了多少。顯示「等待中」或「失敗」，都還不能算對方收到了。</p>
       <p>送出交易通常還要付一筆<b>手續費</b>，是請網路處理這道指示的費用；怎麼算，各條鏈不一樣，<a href="{{ '/education/crypto/wiki/transaction-id/' | relative_url }}">交易編號那一條</a>有算例，這裡先不展開。</p>
     </div>
-    <p class="ae-key"><small>只記一句</small>送出、廣播、檢查、記進一批、確認。有了編號不等於到帳，確認了才算數。</p>
-    <p class="ae-source">出處：<a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">比特幣論文</a>第 5 節列出的網路運作步驟（交易廣播給所有節點、節點把交易收進區塊、只接受交易都有效且沒花過的區塊、在被接受的區塊後面繼續接下一個；2026-12-11 核對）；<a href="{{ '/education/crypto/wiki/transaction-id/' | relative_url }}">Web3 知識庫〈交易與交易編號〉</a>（依以太坊官方文件〈Transactions〉〈Block explorers〉查核：送出時就產生編號、狀態分等待中、失敗、成功）。例子為教材示意，情境虛構。</p>
+    <p class="ae-key"><small>只記一句</small>送出、廣播、檢查、記進一批，確認數再一個一個往上加。有了編號不等於到帳，確認了才算數。</p>
+    <p class="ae-source">出處：<a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">比特幣論文</a>第 5 節列出的網路運作步驟（交易廣播給所有節點、節點把交易收進區塊、只接受交易都有效且沒花過的區塊、在被接受的區塊後面繼續接下一個；2026-12-11 核對）；<a href="{{ '/education/crypto/wiki/transaction-id/' | relative_url }}">Web3 知識庫〈交易與交易編號〉</a>（依以太坊官方文件〈Transactions〉〈Block explorers〉查核：送出時就產生編號、狀態分等待中、失敗、成功）；<a href="https://developer.bitcoin.org/devguide/payment_processing.html" target="_blank" rel="noopener">比特幣開發者指南〈Payment Processing〉</a>（“For each block, the transaction gains one confirmation”，2026-12-31 查閱）。例子與手機畫面為教材示意，情境虛構。</p>
   </div>
 </section>
 
-<section id="no-undo" class="ae-lesson ae-lesson--alt">
+<section id="two-pages" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-signpost-split" aria-hidden="true"></i>兩本對不起來</span>
+      <h2>兩台電腦抄得不一樣，要聽誰的？</h2>
+    </div>
+    <div class="ae-prose">
+      <p>每台電腦各抄各的，收到消息的先後也不一樣。社長這筆剛送出去，甲電腦收到了，乙電腦還沒收到；偏偏這時候，兩台幾乎同時寫出了第 100 頁（一頁就是一批，也就是一個區塊）。帳本只能留一個第 100 頁，怎麼選？每本帳規則不同，這裡拿比特幣的當例子：</p>
+    </div>
+    <div class="ae-dg ae-mt" data-ae-steps data-loop-to="1">
+      <p class="ae-dg__title"><i class="bi bi-signpost-split" aria-hidden="true"></i>跟著社長這一筆走：兩支手機怎麼從不一樣，變回一樣</p>
+      <div class="ae-steps">
+        <div class="ae-step" data-status="第 1 步：甲、乙同時寫出第 100 頁，兩支手機看到的不一樣。"><span class="ae-num">1</span><h3>同時寫出第 100 頁</h3><div class="ld-lane"><b>甲</b><span class="ld-pg is-pay">第 100 頁<small>有社長這筆</small></span></div><div class="ld-lane"><b>乙</b><span class="ld-pg">第 100 頁<small>沒有</small></span></div><div class="ld-phs"><p class="ld-ph"><i class="bi bi-phone" aria-hidden="true"></i>社長的手機：<b>1 個確認</b></p><p class="ld-ph"><i class="bi bi-phone" aria-hidden="true"></i>對方的手機：<b>等待中</b></p></div><p>先收到哪一頁，就先抄哪一頁。社長的手機先看到甲的，對方的手機先看到乙的。</p></div>
+        <div class="ae-step" data-status="第 2 步：有人寫出第 101 頁，剛好接在乙的後面。乙那一串比較長。"><span class="ae-num">2</span><h3>第 101 頁接在乙後面</h3><div class="ld-lane"><b>甲</b><span class="ld-pg is-pay">第 100 頁<small>有社長這筆</small></span></div><div class="ld-lane"><b>乙</b><span class="ld-pg">第 100 頁<small>沒有</small></span><span class="ld-pg is-new">第 101 頁<small>沒有</small></span></div><div class="ld-phs"><p class="ld-ph"><i class="bi bi-phone" aria-hidden="true"></i>社長的手機：<b>1 個確認</b></p><p class="ld-ph"><i class="bi bi-phone" aria-hidden="true"></i>對方的手機：<b>等待中</b></p></div><p>有人寫出下一頁。它只能接在其中一頁後面，這次剛好是乙。乙那一串變得比較長。</p></div>
+        <div class="ae-step" data-status="第 3 步：大家改抄比較長的那一串，甲的第 100 頁不算了。社長這筆變回等待中。"><span class="ae-num">3</span><h3>大家改抄比較長的</h3><div class="ld-lane"><b>甲</b><span class="ld-pg is-pay is-off">第 100 頁<small>有社長這筆</small></span></div><div class="ld-lane"><b>乙</b><span class="ld-pg">第 100 頁<small>沒有</small></span><span class="ld-pg">第 101 頁<small>沒有</small></span></div><div class="ld-phs"><p class="ld-ph"><i class="bi bi-phone" aria-hidden="true"></i>社長的手機：<b>等待中</b></p><p class="ld-ph"><i class="bi bi-phone" aria-hidden="true"></i>對方的手機：<b>等待中</b></p></div><p>甲那一頁不算了，社長這筆回去排隊，變回等待中。錢沒有不見，也沒有花兩次。</p></div>
+        <div class="ae-step" data-status="第 4 步：社長這筆被寫進第 102 頁，1 個確認。後面每多一頁，就多 1 個確認。"><span class="ae-num">4</span><h3>寫進第 102 頁</h3><div class="ld-lane"><b>乙</b><span class="ld-pg">第 100 頁<small>沒有</small></span><span class="ld-pg">第 101 頁<small>沒有</small></span><span class="ld-pg is-pay is-new">第 102 頁<small>有社長這筆</small></span></div><div class="ld-phs"><p class="ld-ph"><i class="bi bi-phone" aria-hidden="true"></i>社長的手機：<b>1 個確認</b></p><p class="ld-ph"><i class="bi bi-phone" aria-hidden="true"></i>對方的手機：<b>1 個確認</b></p></div><p>社長這筆又被收進來，兩支手機看到的一樣了。後面每多一頁，就多 1 個確認。</p></div>
+      </div>
+      <div class="ae-steps-controls">
+        <button type="button" class="ae-btn" data-step="prev">← 上一步</button>
+        <button type="button" class="ae-btn ae-btn--primary" data-step="next">下一步 →</button>
+        <span class="ae-steps-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>沒有哪一台電腦說了算，大家聽的是<b>後面接得比較長的那一串</b>。「比較長」的精確說法是<b>累積的工作量比較多</b>：為了寫出這一串，花掉的運算比較多。一頁怎麼搶、工作量怎麼比，{% include ai-learn/chref.html module=st2 slug="mining" anchor="split" label="第 2 站的第三幕" %}接著講。</p>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：史旺姬又想到兩件事</div>
+      <details class="ae-reveal"><summary>要是兩頁寫的，是同一枚錢付給兩個不同的人呢？</summary><div><b>一樣，看留下來的是哪一頁。</b>假設甲頁寫「付給攝影社」，乙頁寫「付給另一個人」，花的是同一枚錢。留下的是乙，付給攝影社的那筆就不收了，因為這枚錢在帳上已經花掉。</div></details>
+      <details class="ae-reveal"><summary>那收錢的人要等幾個確認，才能說「收到了」？</summary><div><b>自己決定。</b>最新的一頁偶爾會像甲那樣被換掉，所以金額越大，通常等越多個。比特幣平均約 10 分鐘多一頁，常聽到的 6 個確認大約是一小時。這是習慣，沒有硬性規定。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>兩台電腦抄得不一樣，就聽後面接得比較長的那一串；另一頁不算，裡面的轉帳通常回去排隊。</p>
+    <p class="ae-source">出處：<a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">比特幣論文</a>第 5 節（兩個版本同時出現時，先做先收到的那個，等下一個區塊接上去再改跟比較長的：“the nodes that were working on the other branch will then switch to the longer one”）、第 4 節（“the longest chain, which has the greatest proof-of-work effort invested in it”）；比特幣開發者指南〈<a href="https://developer.bitcoin.org/devguide/block_chain.html" target="_blank" rel="noopener">Block Chain</a>〉（“nodes usually use the first block they see”）、〈<a href="https://developer.bitcoin.org/devguide/p2p_network.html" target="_blank" rel="noopener">P2P Network</a>〉（“Transactions which are mined into blocks that later become stale blocks may be added back into the memory pool.”）、〈<a href="https://developer.bitcoin.org/devguide/payment_processing.html" target="_blank" rel="noopener">Payment Processing</a>〉（只有 1 個確認時 “the most recent block gets replaced fairly often by accident”；6 個 “somewhat arbitrary”，約一小時）；<a href="https://bitcoin.org/en/faq" target="_blank" rel="noopener">Bitcoin.org 常見問答</a>（“Every user is free to determine at what point they consider a transaction sufficiently confirmed”）。以上 2026-12-31 查閱。甲、乙、第 100 頁和兩支手機為教材示意。</p>
+  </div>
+</section>
+
+<section id="no-undo" class="ae-lesson">
   <div class="edu-container">
     <div class="ae-lesson__head">
       <span class="ae-lesson__tag"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>轉錯了怎麼辦</span>
@@ -190,17 +237,20 @@ takeaways:
       <p>網購刷卡，貨一直沒來，你可以拿著訂單請發卡銀行處理，符合條件時，銀行可以把款項退回。因為帳在銀行和卡片組織手上，它們有權改。</p>
       <p>區塊鏈上的轉帳不一樣。帳由很多台電腦共同核對，沒有哪一家能單獨把已經確認的那筆劃掉。轉錯了、轉多了，唯一的辦法是請收到錢的人，另外再轉一筆回來；帳上會留下一去一回兩筆。</p>
     </div>
+    <details class="ae-reveal"><summary>手機還寫著「等待中」，就發現多打了一個零，來得及嗎？</summary><div><b>有機會，沒有保證。</b>以比特幣來說，有些錢包可以補送一筆手續費更高的新交易，把還在排隊的那筆換掉。要錢包有這個功能，還要趕在它寫進帳本以前。寫進去就換不了；別本帳也不一定有這種做法。</div></details>
+    <details class="ae-more"><summary>打開看：和網購刷卡排在一起比，還有論文為什麼想要「很難撤銷」</summary>
     <div class="ae-grid ae-grid--start" style="--cols:2">
       <div class="ae-yn" data-c="navy"><i class="bi bi-credit-card" aria-hidden="true"></i><div><h3>網購刷卡</h3><p>帳在銀行與卡片組織手上。貨沒到，可以拿訂單和證據提出爭議；符合規則，發卡銀行能把款項退回。</p></div></div>
       <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>區塊鏈轉帳</h3><p>確認後不能撤銷，也沒有客服能幫你撤。要拿回來，只能請收款的人另外轉一筆退給你。</p></div></div>
     </div>
-    <p class="ae-tip ae-mt"><b>比特幣論文怎麼看這件事：</b>靠金融機構居中的付款，做不到完全不能撤銷，因為機構免不了要處理爭議。論文要的是一套靠密碼學證明、不靠信任的付款方式，讓雙方直接交易、不需要銀行這類中間人；它也寫到，很難撤銷的交易可以保護賣方不被詐騙。</p>
+      <div class="ae-prose ae-mt"><p>比特幣論文寫，靠金融機構居中的付款，做不到完全不能撤銷，因為機構免不了要處理爭議。論文要的是一套靠密碼學證明、不靠信任的付款方式，讓雙方直接交易、不需要銀行這類中間人；它也寫到，很難撤銷的交易可以保護賣方不被詐騙。</p></div>
+    </details>
     <p class="ae-key"><small>只記一句</small>確認後不能撤銷，只能請收款的人退回來。按下送出之前，就是最後一次檢查的機會。</p>
-    <p class="ae-source">出處：<a href="{{ '/education/crypto/wiki/who-refunds/' | relative_url }}">Web3 知識庫〈付款出錯，誰能把錢退回來？〉</a>（依 Visa 規則與 Bitcoin.org 常見問題查核）、<a href="{{ '/education/crypto/wiki/cryptocurrency/' | relative_url }}">〈加密貨幣〉</a>；<a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">比特幣論文</a>第 1 節（“Completely non-reversible transactions are not really possible, since financial institutions cannot avoid mediating disputes.”“Transactions that are computationally impractical to reverse would protect sellers from fraud”，2026-12-11 核對）。</p>
+    <p class="ae-source">出處：<a href="{{ '/education/crypto/wiki/who-refunds/' | relative_url }}">Web3 知識庫〈付款出錯，誰能把錢退回來？〉</a>（依 Visa 規則與 Bitcoin.org 常見問題查核）、<a href="{{ '/education/crypto/wiki/cryptocurrency/' | relative_url }}">〈加密貨幣〉</a>；<a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">比特幣論文</a>第 1 節（“Completely non-reversible transactions are not really possible, since financial institutions cannot avoid mediating disputes.”“Transactions that are computationally impractical to reverse would protect sellers from fraud”，2026-12-11 核對）；等待中換一筆的做法見比特幣改進提案 <a href="https://github.com/bitcoin/bips/blob/master/bip-0125.mediawiki" target="_blank" rel="noopener">BIP 125</a>（送出的人可以用手續費較高的新交易，換掉還沒進區塊的那筆；節點「可以」照做，不是一定，2026-12-31 查閱）。</p>
   </div>
 </section>
 
-<section id="limits" class="ae-lesson">
+<section id="limits" class="ae-lesson ae-lesson--alt">
   <div class="edu-container">
     <div class="ae-lesson__head">
       <span class="ae-lesson__tag"><i class="bi bi-shield-check" aria-hidden="true"></i>帳本保證了什麼</span>
@@ -215,14 +265,15 @@ takeaways:
       <details class="ae-reveal"><summary>社長幾點幾分轉了多少錢出去</summary><div><b>查得到。</b>拿交易編號去查，時間、金額、轉給哪個收款代號，都在帳上，而且事後很難被偷改。</div></details>
       <details class="ae-reveal"><summary>收錢的人，是不是群組裡那位國外同好本人</summary><div><b>查不到。</b>帳上記的是一串收款代號，不記名字。那串代號是誰的，帳本不知道。</div></details>
       <details class="ae-reveal"><summary>那批底片寄出了沒</summary><div><b>查不到。</b>這是鏈下的事，要看寄件紀錄、物流單號，或對方的信用。</div></details>
+      <details class="ae-reveal"><summary>我把收款代號貼到班群，同學能查我收過多少錢嗎</summary><div><b>查得到。</b>帳是公開的，拿那串代號去查，收過幾筆、各收多少都看得到。帳上不寫名字，可是你一貼出來，大家就知道這串是你的。{% include ai-learn/chref.html module=st2 slug="signature" anchor="public-ledger" label="第 2 站的第二幕" %}會細講。</div></details>
     </div>
     <p class="ae-tip ae-mt"><b>想再練一次：</b>知識庫有一條三步的小路徑〈<a href="{{ '/education/crypto/wiki/did-the-seller-ship/' | relative_url }}">賣家說「鏈上有紀錄」，能證明他寄貨了嗎？</a>〉，用網購的情境把這件事走一遍。</p>
     <p class="ae-key"><small>只記一句</small>鏈上保證「紀錄沒被偷改」，不保證「寫進去的事是真的」。</p>
-    <p class="ae-source">出處：<a href="{{ '/education/crypto/wiki/ledger-guarantees/' | relative_url }}">Web3 知識庫〈公開帳本能證明什麼？〉</a>（依以太坊官方文件〈Nodes and clients〉〈Transactions〉查核）。例子為教材示意，情境虛構。</p>
+    <p class="ae-source">出處：<a href="{{ '/education/crypto/wiki/ledger-guarantees/' | relative_url }}">Web3 知識庫〈公開帳本能證明什麼？〉</a>（依以太坊官方文件〈Nodes and clients〉〈Transactions〉查核）；代號貼出去查得到什麼，見 <a href="https://bitcoin.org/en/you-need-to-know" target="_blank" rel="noopener">Bitcoin.org〈Some things you need to know〉</a>（“anyone can see the balance and transactions of any Bitcoin address”，2026-12-31 查閱）。例子為教材示意，情境虛構。</p>
   </div>
 </section>
 
-<section id="deeper" class="ae-lesson ae-lesson--alt">
+<section id="deeper" class="ae-lesson">
   <div class="edu-container">
     <div class="ae-lesson__head">
       <span class="ae-lesson__tag"><i class="bi bi-compass" aria-hidden="true"></i>往深一層</span>
@@ -236,12 +287,13 @@ takeaways:
       <div>
         <p><b>第一，每一批都帶著上一批的指紋。</b>把一批紀錄的內容丟進一種固定的算法，會算出一串代碼，內容改一個字，算出來的代碼就完全不同。這串代碼像數位的指紋，正式名稱叫<b>雜湊</b>（hash）。比特幣論文寫，每一批的指紋裡都包含前一批的指紋，於是一批扣一批，串成一條鏈。</p>
         <p>想偷改很久以前的一筆，那一批的指紋就變了，後面每一批記著的「前一批指紋」都會對不上。</p>
-        <p><b>第二，改了還得重做後面所有的工作，而且要追過大家。</b>論文接著寫，要改掉某一批，得把那一批和它後面每一批的「工作」全部重做一遍（這份工作是什麼，第二幕講挖礦時會說），還要追上並超過其他誠實的電腦。只要大部分的運算能力在守規矩的電腦手上，這就很難做到。</p>
+        <p><b>第二，改了還得重做後面所有的工作，而且要追過大家。</b>論文接著寫，要改掉某一批，得把那一批和它後面每一批的「工作」全部重做一遍（這份工作是什麼，第二幕講挖礦時會說），還要追上並超過其他誠實的電腦。</p>
+        <p>要追多久？全世界的機器一起算，平均約 10 分鐘寫出一頁。假設有人的機器佔全部的一成，自己重算一頁，平均要 100 分鐘；這 100 分鐘裡，另外九成的機器又寫了大約 9 頁。補完 1 頁，反而落後更多。只要大部分的運算能力在守規矩的電腦手上，這就很難做到。</p>
         <p>所以「很難偷改」不是「不可能」，而是「要付出極大的代價，而且要多數人站在你這邊」。</p>
       </div>
     </details>
     <p class="ae-key"><small>只記一句</small>每批帳都記著上一批的指紋；改一筆舊帳，後面整串都對不上。</p>
-    <p class="ae-source">出處：<a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">比特幣論文</a>第 3 節（“Each timestamp includes the previous timestamp in its hash, forming a chain”）、第 4 節（2026-12-11 核對）；<a href="{{ '/education/crypto/wiki/bitcoin-value-and-mining/' | relative_url }}">Web3 知識庫〈比特幣的價格從哪來？挖礦在挖什麼？〉</a>「往深一層」。</p>
+    <p class="ae-source">出處：<a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">比特幣論文</a>第 3 節（“Each timestamp includes the previous timestamp in its hash, forming a chain”）、第 4 節（2026-12-11 核對）；<a href="{{ '/education/crypto/wiki/bitcoin-value-and-mining/' | relative_url }}">Web3 知識庫〈比特幣的價格從哪來？挖礦在挖什麼？〉</a>「往深一層」。100 分鐘和 9 頁，是用「平均約 10 分鐘一頁」算的示意。</p>
   </div>
 </section>
 
@@ -249,7 +301,7 @@ takeaways:
   <div class="edu-container">
     <div class="ae-quiz" data-ae-quiz="C">
       <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗 1／5：第一幕</span></div>
-      <p class="ae-quiz__q">攝影社的社長轉帳給國外同好，交易已經確認。五分鐘後，他發現金額多打了一個零。下面哪個做法，最可能把多轉的錢拿回來？</p>
+      <p class="ae-quiz__q">攝影社的社長轉帳給國外同好，交易已經確認。五分鐘後，社長發現金額多打了一個零。下面哪個做法，最可能把多轉的錢拿回來？</p>
       <ul class="ae-quiz__opts">
         <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>打電話請區塊鏈的客服把這筆撤銷</span></button></li>
         <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>等幾天，帳本會自動更正</span></button></li>
