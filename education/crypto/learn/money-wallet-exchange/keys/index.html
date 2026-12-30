@@ -13,8 +13,10 @@ use_ai_learn: true
 use_glightbox: true
 ai_module: money-wallet-exchange
 ai_chapter: keys
-lead: 朋友說「地址是 T……」。史旺姬想：地址給了別人，對方會不會把錢拿走？這一幕把錢包拆開來看：裡面沒有錢，只有一把鑰匙。
-question: 朋友給了一串地址，這串字為什麼可以公開？什麼東西是誰來要都不能給的？
+band_next: 抄助記詞的那張紙被人拍到了，還來得及做什麼？
+band_to: seed
+lead: 國外同好說「地址是 T……」。史旺姬想：地址給了別人，對方會不會把錢拿走？這一幕把錢包拆開來看：裡面沒有錢，只有一把鑰匙。
+question: 對方給了一串地址，這串字為什麼可以公開？什麼東西是誰來要都不能給的？
 hero_illus:
   code: C3
   src: /assets/img/web3-learn/money-wallet-exchange/c3.webp
@@ -30,6 +32,8 @@ takeaways:
   - 鑰匙在平台手上，出事找平台；在自己手上，平台擋不了你，也沒人能幫你。
 ---
 {% assign mod = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
+{% assign st2 = site.data.ai_learn.modules | where: "slug", "bitcoin-and-cryptography" | first %}
+{% assign st4 = site.data.ai_learn.modules | where: "slug", "defi-and-stablecoins" | first %}
 
 <section id="no-coins" class="ae-lesson">
   <div class="edu-container">
@@ -41,10 +45,10 @@ takeaways:
       <p>「錢包」這個名字很容易讓人想成皮夾：幣放在裡面，手機掉了，幣就跟著掉了。史旺姬一開始也這樣想。</p>
       <p>其實幣不在手機裡。{% include ai-learn/chref.html module=mod slug="ledger" anchor="shared-ledger" label="第一幕" %}說過，每個帳戶有多少幣、收過付過哪幾筆，都記在很多台電腦共同保管的那本帳上。<a href="{{ '/education/crypto/wiki/wallet/' | relative_url }}">錢包</a>是一個工具，常見的是手機程式，它負責兩件事：替你讀帳，以及保管一把能動用帳戶的鑰匙。這把鑰匙叫<b>私鑰</b>。你按下確認時，錢包用它替你送出轉帳指示。</p>
     </div>
-    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+    <details class="ae-more ae-mt"><summary>打開看：錢包做的事、不做的事</summary><div class="ae-grid ae-grid--start" style="--cols:2">
       <div class="ae-yn" data-c="history"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>錢包做的事</h3><p>讀帳本，告訴你帳戶裡還有多少；保管私鑰；在你按下確認時，替你送出轉帳指示。</p></div></div>
       <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>錢包不做的事</h3><p>把幣裝進手機。幣一直記在帳本上，換一個錢包程式，也能打開同一個帳戶。</p></div></div>
-    </div>
+    </div></details>
     <div class="ae-card ae-mt" data-c="prompt">
       <div class="ae-card__icon"><i class="bi bi-book" aria-hidden="true"></i></div>
       <h3>比喻：圖書館的借閱畫面</h3>
@@ -63,20 +67,31 @@ takeaways:
       <h2>一句收款訊息裡，哪些能公開、哪些絕不能給</h2>
     </div>
     <div class="ae-prose">
-      <p>回到朋友那句話：「每人 20 美元，我收 USDT，走 TRC20，地址是 T……」。前兩幕已經解開一半：帳是大家一起記的，USDT 是{% include ai-learn/chref.html module=mod slug="coins" anchor="stablecoin" label="第二幕" %}講過的美元穩定幣。剩下的兩段，TRC20 和那串 T 開頭的字，都跟錢包有關。</p>
-      <p>那串 T 開頭的字，就是第一幕說的收款代號，正式名稱叫<a href="{{ '/education/crypto/wiki/address/' | relative_url }}">地址</a>：一串可以公開給別人的收款代號，你照著它把幣轉過去。它本來就是要給人的，就像收款時給人的銀行帳號。只知道地址的人，動不了這個帳戶。不過帳本是公開的，知道地址的人查得到這個地址的收支紀錄。</p>
-      <p>TRC20 是<b>網路名稱</b>，說的是這筆要記在哪一本帳上。第一幕的區塊鏈不只一本，<a href="{{ '/education/crypto/wiki/public-chains/' | relative_url }}">以太坊</a>是一本，TRC20 指的是另一本叫 Tron 的鏈。同一個名字的 USDT，可以在好幾本帳上各記各的。所以收款時要講好兩件事：哪一本帳，加上那一本帳上的地址。像匯款要給銀行名稱加帳號，少一樣都到不了。</p>
-      <p>選錯網路，後果不只是「沒到」。錢包頁整理的情況是：可能根本送不出去，也可能卡住或遺失；能不能找回，要看收款的平台願不願意、能不能協助處理。而且有些網路用的是同一種地址，光看地址填得進去，看不出選對了沒有。所以一律照收款方寫明的網路名稱選，細節見錢包頁<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#usdt-network">同一個 USDT，不同網路</a>。</p>
+      <p>回到國外同好那句話：「每人 20 美元，我收 USDT，走 TRC20，地址是 T……」。前兩幕已經解開一半：帳是大家一起記的，USDT 是{% include ai-learn/chref.html module=mod slug="coins" anchor="stablecoin" label="第二幕" %}講過的美元穩定幣。剩下的兩段，TRC20 和那串 T 開頭的字，都跟錢包有關。</p>
+      <p>那串 T 開頭的字，就是第一幕說的收款代號，正式名稱叫<a href="{{ '/education/crypto/wiki/address/' | relative_url }}">地址</a>：一串可以公開給別人的收款代號，你照著它把幣轉過去。它本來就是要給人的，就像收款時給人的銀行帳號。只知道地址的人，動不了這個帳戶。</p>
+      <p>不過帳本是公開的。你把地址貼到班群，同學就查得到它收過、付過哪幾筆，每筆多少、對方是哪個地址。帳上不寫名字，可是你一貼，大家就知道這個地址是你的；有人認得對方的地址，連付給誰都看得出來（{% include ai-learn/chref.html module=st2 slug="signature" anchor="public-ledger" label="第 2 站" %}會細講）。</p>
+      <p>TRC20 是<b>網路名稱</b>，說的是這筆要記在哪一本帳上。第一幕的區塊鏈不只一本，<a href="{{ '/education/crypto/wiki/public-chains/' | relative_url }}">以太坊</a>是一本，TRC20 指的是另一本叫 Tron 的鏈。對方的訊息寫 TRC20，你打開錢包，看到的字可能不完全一樣：</p>
+    </div>
+    <div class="ae-scrs">
+      <figure class="ae-scr"><p class="ae-scr__t">國外同好傳來的</p><dl><div><dt>幣</dt><dd>USDT</dd></div><div class="is-key"><dt>走</dt><dd>TRC20</dd></div><div><dt>地址</dt><dd>T……</dd></div></dl><figcaption>對方只寫了 TRC20，沒有提到 Tron。</figcaption></figure>
+      <figure class="ae-scr"><p class="ae-scr__t">你的錢包・選網路</p><dl><div class="is-key"><dt><i class="bi bi-check-circle-fill" aria-hidden="true"></i> 選這個</dt><dd>Tron（TRC20）</dd></div><div><dt><i class="bi bi-circle" aria-hidden="true"></i> 別選</dt><dd>Ethereum（ERC20）</dd></div></dl><figcaption>TRC20 是 Tron 上代幣的規格名稱，大家常拿它稱呼這條網路，所以選單只寫 Tron 也是同一條。ERC20 通常指以太坊，是另一本帳。（教材示意，不是任何一家的真實畫面）</figcaption></figure>
+    </div>
+    <div class="ae-prose">
+      <p>對不出是哪一條，先問收款的人，別猜。同一個名字的 USDT，可以在好幾本帳上各記各的，所以收款時要講好兩件事：哪一本帳，加上那一本帳上的地址。像匯款要給銀行名稱加帳號，少一樣都到不了。</p>
+      <p>選錯網路，後果不只是「沒到」：可能根本送不出去，也可能卡住或遺失；能不能找回，要看收款的平台願不願意、能不能協助處理。而且有些網路用的是同一種地址，光看地址填得進去，看不出選對了沒有。所以一律照收款方寫明的網路名稱選。更多網路怎麼分，見另一頁〈錢包和交易所差在哪？〉的<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#usdt-network">同一個 USDT，不同網路</a>。</p>
     </div>
     <figure class="ae-fig">
       <a class="portfolio-lightbox" data-gallery="money-wallet-exchange-keys" data-type="image" href="{{ '/assets/img/diagrams/money-wallet-exchange/mwe-message-decode.svg' | relative_url }}">
         <picture>
           <source media="(max-width: 767px)" srcset="{{ '/assets/img/diagrams/money-wallet-exchange/mwe-message-decode-m.svg' | relative_url }}">
-          <img src="{{ '/assets/img/diagrams/money-wallet-exchange/mwe-message-decode.svg' | relative_url }}" width="1040" height="528" loading="lazy" alt="把收款訊息拆成四段：每人 20 美元是要付多少，USDT 是哪一種幣，TRC20 是網路名稱，說的是記在 Tron 鏈這一本帳上，T 開頭那串是朋友的收款地址，這四段都可以公開。訊息裡沒有、也絕對不給的是私鑰和助記詞。">
+          <img src="{{ '/assets/img/diagrams/money-wallet-exchange/mwe-message-decode.svg' | relative_url }}" width="1040" height="528" loading="lazy" alt="把收款訊息拆成四段：每人 20 美元是要付多少，USDT 是哪一種幣，TRC20 是網路名稱，說的是記在 Tron 鏈這一本帳上，T 開頭那串是對方的收款地址，這四段都可以公開。訊息裡沒有、也絕對不給的是私鑰和助記詞。">
         </picture>
       </a>
-      <figcaption>圖：付款的人只需要網路名稱和地址；私鑰和助記詞誰來要都不給。依知識庫〈地址〉〈以太坊、Base、Solana：這些「鏈」是什麼〉〈私鑰與簽名〉整理。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+      <figcaption>圖：金額和哪一種幣已經講好了，付款的人只差「送去哪裡」：網路名稱加地址。私鑰和助記詞跟收款無關，誰來要都不給。依知識庫〈地址〉〈以太坊、Base、Solana：這些「鏈」是什麼〉〈私鑰與簽名〉整理。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
     </figure>
+    <div class="ae-prose ae-mt">
+      <p>圖的最下面有個還沒介紹的名字：<b>助記詞</b>。它是一組英文單字，建立錢包時給你的備份。別人在自己的手機上輸入這組單字，就能打開你的錢包，把幣轉走。</p>
+    </div>
     <div class="ae-widget ae-mt" data-ae-sort>
       <div class="ae-widget__label"><i class="bi bi-controller" aria-hidden="true"></i>分分看</div>
       <h3>朋友說「為了收款，傳給我」。下面每一樣，可以給還是不能給？</h3>
@@ -88,9 +103,8 @@ takeaways:
         <div class="ae-sort__item" data-answer="keep"><strong>錢包程式的解鎖密碼</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="give" aria-pressed="false">可以給</button><button type="button" class="ae-btn" data-pick="keep" aria-pressed="false">不能給</button></div><p class="ae-sort__feedback" hidden><b></b> 解鎖密碼是用來打開你手機上的錢包程式，不是收款要用的東西。付款的人用不到，就沒有理由給。</p></div>
       </div>
     </div>
-    <p class="ae-tip ae-mt"><b>實際收款前：</b>TRC20、ERC20 這些網路名稱怎麼選、為什麼不能只看地址開頭判斷是哪一本帳，錢包頁有整理好的做法：<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#usdt-network">同一個 USDT，不同網路</a>。</p>
     <p class="ae-key"><small>只記一句</small>地址和網路名稱可以給人；私鑰和助記詞誰來要都不給。</p>
-    <p class="ae-source">出處：知識庫〈<a href="{{ '/education/crypto/wiki/address/' | relative_url }}">地址</a>〉〈<a href="{{ '/education/crypto/wiki/public-chains/' | relative_url }}">以太坊、Base、Solana：這些「鏈」是什麼</a>〉〈<a href="{{ '/education/crypto/wiki/private-key-signature/' | relative_url }}">私鑰與簽名</a>〉（2026-12-11 查核；公開帳本可以按地址查紀錄、有些網路共用同一種地址，見〈地址〉）；TRC20 走 Tron 鏈、選錯網路可能送不出去或卡住、遺失，見錢包頁<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#usdt-network">同一個 USDT，不同網路</a>（2026-11-14 查核）。收款訊息為教材示意，情境虛構。</p>
+    <p class="ae-source">出處：知識庫〈<a href="{{ '/education/crypto/wiki/address/' | relative_url }}">地址</a>〉〈<a href="{{ '/education/crypto/wiki/public-chains/' | relative_url }}">以太坊、Base、Solana：這些「鏈」是什麼</a>〉〈<a href="{{ '/education/crypto/wiki/private-key-signature/' | relative_url }}">私鑰與簽名</a>〉（2026-12-11 查核；公開帳本可以按地址查紀錄、有些網路共用同一種地址，見〈地址〉）；TRC20 是 Tron 上代幣的規格，見 <a href="https://developers.tron.network/docs/trc20" target="_blank" rel="noopener">Tron 官方文件〈TRC-20〉</a>；發行 USDT 的公司把它列為 “TRC20 Token via Tron Blockchain”，見 <a href="https://tether.to/en/supported-protocols/" target="_blank" rel="noopener">Tether〈Supported Protocols and Integration Guidelines〉</a>（皆 2026-12-31 查閱）；選錯網路可能送不出去或卡住、遺失，見〈錢包和交易所差在哪？〉的<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#usdt-network">同一個 USDT，不同網路</a>（2026-11-14 查核）。收款訊息為教材示意，情境虛構。</p>
   </div>
 </section>
 
@@ -102,7 +116,8 @@ takeaways:
     </div>
     <div class="ae-prose">
       <p>地址可以公開，那別人怎麼知道一筆轉出真的是帳戶主人同意的？靠的是<a href="{{ '/education/crypto/wiki/private-key-signature/' | relative_url }}">簽名</a>。</p>
-      <p>假設你要轉 2 枚給朋友。你按下確認時，錢包用私鑰針對「轉 2 枚給朋友」這份指示，算出一份證明，叫簽名。指示和簽名一起送出去，第一幕講過的<b>節點</b>（負責存帳和檢查的電腦）會拿來核對：這份指示，是不是用這個帳戶的私鑰簽的？核對的人不用看到私鑰，就能確認。</p>
+      <p>假設你要轉 2 枚給朋友。你按下確認時，錢包用私鑰針對「轉 2 枚給朋友」這份指示，算出一份證明，叫簽名。指示和簽名一起送出去，第一幕講過的<b>節點</b>（負責存帳和檢查的電腦）會拿來核對：這份指示，是不是用這個帳戶的私鑰簽的？</p>
+      <p>節點看不到你的私鑰。它拿來核對的，是跟私鑰成對的另一把：<b>公開金鑰</b>，可以給任何人看。把指示、簽名、公開金鑰放在一起算，結果只有過或不過。沒有配對的私鑰，湊不出一份會過的簽名；所以一過，就知道是用你的私鑰簽的。</p>
     </div>
     <div class="ae-dg" data-ae-steps data-loop-to="1">
       <p class="ae-dg__title"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i>按「下一步」看一筆轉帳怎麼被簽名、被核對</p>
@@ -110,7 +125,7 @@ takeaways:
         <div class="ae-step" data-status="第 1 步：寫好指示。錢包畫面寫著轉 2 枚給朋友，收款地址和網路都填好了。"><span class="ae-num">1</span><h3>寫好指示</h3><div class="ae-mini"><span class="ae-chip">轉 2 枚給朋友</span></div><p>畫面上寫著收款地址、網路和金額。這是你要同意的內容。</p></div>
         <div class="ae-step" data-status="第 2 步：用私鑰簽名。你按下確認，錢包用私鑰針對這份指示算出簽名，私鑰本身不送出去。"><span class="ae-num">2</span><h3>用私鑰簽名</h3><div class="ae-mini"><i class="bi bi-key" aria-hidden="true"></i><span class="ae-chip ae-chip--next">簽名綁在這份內容上</span></div><p>你按下確認，錢包用私鑰替「這一份」指示算出簽名。私鑰留在錢包裡，不跟著送出去。</p></div>
         <div class="ae-step" data-status="第 3 步：送出。指示和簽名一起送到很多台電腦。"><span class="ae-num">3</span><h3>送出</h3><div class="ae-mini"><i class="bi bi-broadcast" aria-hidden="true"></i><span class="ae-chip">指示＋簽名</span></div><p>指示和簽名一起送出去，很多台電腦都會收到。</p></div>
-        <div class="ae-step" data-status="第 4 步：節點核對。簽名和指示對得上，才會被記進帳本。"><span class="ae-num">4</span><h3>節點核對</h3><div class="ae-mini"><i class="bi bi-shield-check" aria-hidden="true"></i><span class="ae-chip ae-chip--blue">對得上才收</span></div><p>節點拿指示和簽名核對。對得上，這筆才會被記進帳本；對不上就不收。</p></div>
+        <div class="ae-step" data-status="第 4 步：節點核對。拿指示、簽名和公開金鑰一起算，對得上才會被記進帳本。"><span class="ae-num">4</span><h3>節點核對</h3><div class="ae-mini"><i class="bi bi-shield-check" aria-hidden="true"></i><span class="ae-chip ae-chip--blue">對得上才收</span></div><p>節點拿指示、簽名和你的公開金鑰一起算。對得上，這筆才會被記進帳本；對不上就不收。</p></div>
       </div>
       <div class="ae-steps-controls">
         <button type="button" class="ae-btn" data-step="prev">← 上一步</button>
@@ -130,12 +145,12 @@ takeaways:
       </a>
       <figcaption>圖：簽名擋得住「半路被改」，擋不住「你自己沒看清楚就簽」。依知識庫〈私鑰與簽名〉的例子重新設計。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
     </figure>
-    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+    <details class="ae-more ae-mt"><summary>打開看：簽名擋得住什麼、擋不住什麼</summary><div class="ae-grid ae-grid--start" style="--cols:2">
       <div class="ae-yn" data-c="history"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>簽名擋得住的</h3><p>簽好之後，別人偷改金額或收款地址。內容一改，簽名就對不上。</p></div></div>
       <div class="ae-yn" data-c="key"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><div><h3>簽名擋不住的</h3><p>你自己沒看清楚就按確認。電腦只看得出是哪把鑰匙簽的，看不出拿著手機的是誰、心裡想的是多少。</p></div></div>
-    </div>
+    </div></details>
     <p class="ae-key"><small>只記一句</small>簽名把你的同意綁在「這一筆」上；按確認之前，先看清楚收款地址和金額。</p>
-    <p class="ae-source">出處：知識庫〈<a href="{{ '/education/crypto/wiki/private-key-signature/' | relative_url }}">私鑰與簽名</a>〉（依 <a href="https://ethereum.org/en/developers/docs/accounts/" target="_blank" rel="noopener">ethereum.org〈Ethereum accounts〉</a>、<a href="https://bitcoin.org/en/how-it-works" target="_blank" rel="noopener">Bitcoin.org〈How does Bitcoin work?〉</a>，2026-12-11 查核）。轉帳金額為教材示意。</p>
+    <p class="ae-source">出處：知識庫〈<a href="{{ '/education/crypto/wiki/private-key-signature/' | relative_url }}">私鑰與簽名</a>〉（依 <a href="https://ethereum.org/en/developers/docs/accounts/" target="_blank" rel="noopener">ethereum.org〈Ethereum accounts〉</a>、<a href="https://bitcoin.org/en/how-it-works" target="_blank" rel="noopener">Bitcoin.org〈How does Bitcoin work?〉</a>，2026-12-11 查核）；拿公開金鑰核對簽名，見<a href="https://developer.bitcoin.org/devguide/transactions.html" target="_blank" rel="noopener">比特幣開發者指南〈Transactions〉</a>（“This lets the pubkey script verify that Bob owns the private key which created the public key”），2026-12-31 查閱。轉帳金額為教材示意。</p>
   </div>
 </section>
 
@@ -146,17 +161,28 @@ takeaways:
       <h2>助記詞：一組單字，就能還原整個錢包</h2>
     </div>
     <div class="ae-prose">
-      <p>私鑰是一長串很難抄的資料。所以很多錢包在建立時，會給你一組 12 到 24 個英文單字，叫<b>助記詞</b>。換手機、手機壞了，用這組單字就能在新的錢包程式裡還原同一個帳戶。以太坊官方網站寫得很直接：這是你還原錢包的唯一方法。</p>
-      <p>反過來說，誰拿到這組單字，誰就能還原你的錢包，用你的私鑰簽名。它不是一把鑰匙，是能打開所有抽屜的總鑰匙。</p>
+      <p>私鑰是一長串很難抄的資料。所以很多錢包在建立時，會給你一組 12 到 24 個英文單字，叫<b>助記詞</b>。換手機、手機壞了，在新的錢包程式裡輸入這組單字，就能打開同一個帳戶。可是錢包只看單字對不對，不管輸入的人是誰：</p>
+    </div>
+    <div class="ae-scrs">
+      <figure class="ae-scr"><p class="ae-scr__t">你的新手機・還原錢包</p><dl><div><dt>輸入</dt><dd>你抄下的 12 個單字</dd></div><div><dt>打開的是</dt><dd>你的帳戶</dd></div><div class="is-key"><dt>餘額</dt><dd>20 USDT，都還在</dd></div></dl><figcaption>舊手機壞了也沒關係，幣一直記在帳本上。</figcaption></figure>
+      <figure class="ae-scr"><p class="ae-scr__t">別人的手機・還原錢包</p><dl><div><dt>輸入</dt><dd>照片裡那 12 個單字</dd></div><div><dt>打開的是</dt><dd>也是你的帳戶</dd></div><div class="is-bad"><dt>接下來</dt><dd>按下送出，20 枚全部轉走</dd></div></dl><figcaption>抄助記詞的那張紙被人拍到，就會變成這樣。對方不用碰你的手機，也不用知道解鎖密碼。（教材示意）</figcaption></figure>
+    </div>
+    <div class="ae-prose">
+      <p>私鑰像一個抽屜的鑰匙，助記詞是打得開所有抽屜的總鑰匙。誰拿到，誰就能還原你的錢包，用你的私鑰簽名，帳本照收。</p>
     </div>
     <p class="ae-tip ae-tip--warn ae-mt"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><span><b>誰來要都不給：</b>自稱客服、官方、朋友，說要「幫你驗證帳戶」「幫你解鎖」，一開口要助記詞或私鑰，就是詐騙的訊號。以太坊官方網站寫：為了安全，你永遠不需要分享復原用的單字。</span></p>
     <ul class="ae-iconlist ae-mt">
-      <li data-c="slate"><i class="bi bi-pencil" aria-hidden="true"></i><span><b>抄在紙上。</b>以太坊官方的建議是寫下來、收在安全的地方。</span></li>
-      <li data-c="slate"><i class="bi bi-laptop" aria-hidden="true"></i><span><b>不要存在電腦裡。</b>同一份建議也寫了這一句。截圖、存雲端、傳訊息給自己，都屬於這一類。</span></li>
-      <li data-c="slate"><i class="bi bi-signpost-split" aria-hidden="true"></i><span><b>怎麼抄、怎麼核對、放在哪裡。</b>錢包頁有完整做法：<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#seed">私鑰與助記詞</a>。</span></li>
+      <li data-c="slate"><i class="bi bi-pencil" aria-hidden="true"></i><span><b>抄在紙上，離線收好。</b>以太坊官方網站的建議是寫下來，備份不連網、不給別人看。要是這組單字是你唯一的備份，弄丟又進不了錢包，客服也沒辦法替你重設。</span></li>
+      <li data-c="slate"><i class="bi bi-camera" aria-hidden="true"></i><span><b>不要拍照，也不要存進手機、電腦或雲端。</b>截圖、傳訊息給自己，都屬於這一類。</span></li>
+      <li data-c="slate"><i class="bi bi-signpost-split" aria-hidden="true"></i><span><b>怎麼抄、怎麼核對、放在哪裡。</b>完整做法在〈錢包和交易所差在哪？〉的<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#seed">私鑰與助記詞</a>。</span></li>
     </ul>
+    <div class="ae-prose ae-mt">
+      <h3>那張紙被拍到了，還來得及做什麼？</h3>
+      <p>幣還在，就搶在對方前面轉走。先在信得過的手機或電腦上建一個<b>新的錢包</b>，拿到另一組新的助記詞；再把舊錢包剩下的幣，全部轉到新錢包的地址。之後對方輸入舊的單字，打開的是空帳戶。</p>
+      <p>只改解鎖密碼沒有用，對方是在自己的手機上輸入。在原來的錢包裡多開一個帳戶也沒有用，舊的那組單字一樣打得開。已經被轉走的，沒有人能從帳上撤回；這時跑來說「付費就幫你追回」的，以太坊官方網站提醒，幾乎可以確定是第二個騙局。</p>
+    </div>
     <p class="ae-key"><small>只記一句</small>誰拿到助記詞，誰就是這個錢包的主人；任何人來要都不給。</p>
-    <p class="ae-source">出處：<a href="https://ethereum.org/en/wallets/" target="_blank" rel="noopener">ethereum.org〈Ethereum wallets〉</a>（復原單字是還原錢包的唯一方法；寫下來收好、不要存在電腦裡），2026-12-11 查；<a href="https://ethereum.org/en/security/" target="_blank" rel="noopener">ethereum.org〈Security〉</a>（永遠不需要分享復原單字）經知識庫〈<a href="{{ '/education/crypto/wiki/age-limits-and-scams/' | relative_url }}">「保證獲利」的邀請怎麼判斷</a>〉2026-12-11 查核；12 到 24 個單字見錢包頁<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#seed">私鑰與助記詞</a>（依 BIP39 規格，2026-11-14 查核）；詐騙手法見知識庫〈<a href="{{ '/education/crypto/wiki/age-limits-and-scams/' | relative_url }}">「保證獲利」的邀請怎麼判斷</a>〉。</p>
+    <p class="ae-source">出處：<a href="https://ethereum.org/en/wallets/" target="_blank" rel="noopener">ethereum.org〈Ethereum wallets〉</a>（“Anyone with these words can restore the accounts in that wallet.”“Keep your backup offline and private. Never share your phrase.”；用別種備份方式的錢包，照它的說明做）、<a href="https://ethereum.org/en/guides/how-to-use-a-wallet/" target="_blank" rel="noopener">〈How to use a wallet〉</a>（復原單字是唯一備份時，弄丟了客服不能重設）、<a href="https://ethereum.org/en/security/" target="_blank" rel="noopener">〈Security〉</a>（不需要分享復原單字）、<a href="https://ethereum.org/en/community/support/scams/" target="_blank" rel="noopener">〈Scam help &amp; reporting〉</a>（把剩下的資金轉到有新復原單字的新錢包，同一個錢包裡新開的帳戶不安全；沒有人能撤回區塊鏈上的交易，收費代追幾乎可以確定是第二次詐騙）；不要拍照、不要放雲端，見 <a href="https://bitcoin.org/en/faq" target="_blank" rel="noopener">Bitcoin.org〈FAQ〉</a>（皆 2026-12-31 查閱）；12 到 24 個單字見〈錢包和交易所差在哪？〉的<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#seed">私鑰與助記詞</a>（依 BIP39 規格，2026-11-14 查核）；詐騙手法見知識庫〈<a href="{{ '/education/crypto/wiki/age-limits-and-scams/' | relative_url }}">「保證獲利」的邀請怎麼判斷</a>〉（2026-12-11 查核）。</p>
   </div>
 </section>
 
@@ -167,8 +193,9 @@ takeaways:
       <h2>鑰匙在平台手上，還是在自己手上</h2>
     </div>
     <div class="ae-prose">
-      <p>到這裡你會發現，真正重要的問題只有一個：鑰匙在誰手上。</p>
-      <p>有些服務替你保管鑰匙，最常見的是下一幕要講的交易所。這叫<b>託管</b>：你手上是一個帳號，和向平台提領的權利；以太坊官方網站提醒，這等於把保管權交給平台。鑰匙在自己手上，叫<b>自己保管</b>：沒有人能擋你動用自己的幣，也沒有人能幫你找回弄丟的鑰匙。例外是 USDT 這類由公司發行的幣：發行的公司可以凍結特定地址，見錢包頁<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#usdt-network">同一個 USDT，不同網路</a>。</p>
+      <p>手機壞了、忘記密碼、提供服務的公司倒了，各要找誰？先看鑰匙在誰手上。</p>
+      <p>有些服務替你保管鑰匙，最常見的是下一幕要講的交易所。這叫<b>託管</b>：你手上是一個帳號，和向平台提領的權利；以太坊官方網站提醒，這等於把保管權交給平台。鑰匙在自己手上，叫<b>自己保管</b>：沒有人能擋你動用自己的幣，也沒有人能幫你找回弄丟的鑰匙。</p>
+      <p>例外是 USDT 這類由公司發行的幣：發行的公司可以凍結特定地址。拿前面那 2 枚來說：你的地址要是被凍結，簽名還是核對得過，因為鑰匙沒錯。可是管 USDT 的那份程式會先查名單，看到付款的地址在上面，這筆就失敗，朋友一枚都收不到。簽名照樣算數，只是這種幣轉不轉得動，還要看發行公司的規則（{% include ai-learn/chref.html module=st4 slug="issuer" anchor="freeze" label="第 4 站" %}看條款怎麼寫，實際凍結過的例子見〈錢包和交易所差在哪？〉的<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#usdt-network">同一個 USDT，不同網路</a>）。</p>
     </div>
     <div class="ae-widget ae-widget--flat ae-mt">
       <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：下面三種狀況，託管和自己保管，各要找誰？</div>
@@ -177,10 +204,10 @@ takeaways:
       <details class="ae-reveal"><summary>提供服務的公司倒了</summary><div><b>託管：</b>鑰匙在平台手上，平台財務出問題，你放在上面的幣就有風險，可能要排隊等處理。<b>自己保管：</b>錢包程式的公司不保管你的幣。它倒了，你可以換一個錢包程式，用助記詞打開同一個帳戶。</div></details>
     </div>
     <div class="ae-prose ae-mt">
-      <p>所以該問的不是哪一種比較安全，而是出事那天你靠的是誰：託管靠平台撐得住，自己保管靠你的備份還在。完整的對照表在錢包頁的<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#custody">託管與自己保管</a>，一張圖看兩者差在哪，見<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#map">先看一張圖</a>。另外常聽到的冷錢包、熱錢包，問的是另一件事：鑰匙有沒有碰到網路，見<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#cold-hot">冷錢包與熱錢包</a>。</p>
+      <p>出事那天，託管靠的是平台撐得住，自己保管靠的是你的備份還在。〈錢包和交易所差在哪？〉有完整的<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#custody">對照表</a>和<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#map">一張圖</a>。常聽到的<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#cold-hot">冷錢包、熱錢包</a>，問的是另一件事：鑰匙有沒有碰到網路。</p>
     </div>
     <p class="ae-key"><small>只記一句</small>鑰匙在平台手上，出事找平台；在自己手上，平台擋不了你，也沒人能幫你。</p>
-    <p class="ae-source">出處：<a href="https://ethereum.org/en/wallets/" target="_blank" rel="noopener">ethereum.org〈Ethereum wallets〉</a>（錢包供應商不保管你的資金；中心化交易所的帳號可以用一般方式找回；把幣放在交易所，等於信任它保管，交易所財務出問題時資金有風險），2026-12-11 查；換錢包程式打開同一個帳戶，見知識庫〈<a href="{{ '/education/crypto/wiki/wallet/' | relative_url }}">錢包</a>〉；託管對照見錢包頁<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#custody">託管與自己保管</a>；USDT 發行方可以凍結特定地址，見錢包頁<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#usdt-network">同一個 USDT，不同網路</a>（皆 2026-11-14 查核）。</p>
+    <p class="ae-source">出處：<a href="https://ethereum.org/en/wallets/" target="_blank" rel="noopener">ethereum.org〈Ethereum wallets〉</a>（錢包供應商不保管你的資金；中心化交易所的帳號可以用一般方式找回；把幣放在交易所，等於信任它保管，交易所財務出問題時資金有風險），2026-12-11 查；換錢包程式打開同一個帳戶，見知識庫〈<a href="{{ '/education/crypto/wiki/wallet/' | relative_url }}">錢包</a>〉；託管對照見〈錢包和交易所差在哪？〉的<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#custody">託管與自己保管</a>；USDT 發行方可以凍結特定地址，見同一頁的<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#usdt-network">同一個 USDT，不同網路</a>（皆 2026-11-14 查核）；被凍結的地址轉不出去，見<a href="https://repo.sourcify.dev/1/0xdAC17F958D2ee523a2206206994597C13D831ec7" target="_blank" rel="noopener">以太坊上 USDT 合約的公開程式碼</a>（轉帳的第一行就檢查付款地址在不在黑名單上：<code>require(!isBlackListed[msg.sender])</code>），2026-12-31 查閱。</p>
   </div>
 </section>
 
@@ -193,13 +220,19 @@ takeaways:
     <div class="ae-prose">
       <p>這一段給想知道「為什麼」的人，跳過不影響後面幾幕。</p>
     </div>
-    <details class="ae-reveal ae-mt"><summary>私鑰、公開金鑰、地址，三樣東西怎麼連在一起</summary><div>
+    <details class="ae-reveal ae-mt"><summary>私鑰、公開金鑰、地址怎麼連在一起？節點又拿哪一份來核對？</summary><div>
       <p>每個帳戶有一對金鑰：保密的私鑰，以及由私鑰算出來的<b>公開金鑰</b>。公開金鑰可以給任何人，別人靠它核對簽名；從公開金鑰推不回私鑰。</p>
-      <p>地址又是從公開金鑰算出來的。以以太坊為例，把公開金鑰經過一種固定的運算，取結果的一段，前面加上「0x」，就是地址。比特幣用另一套規則，地址長得不一樣。</p>
+      <p>地址又是從公開金鑰算出來的。以以太坊為例，把公開金鑰經過一種固定的運算，只留結果的最後一段，前面加上「0x」，就是地址。只留一段，原來的就猜不回去：像我只告訴你「兩個數加起來，個位數是 7」，可能是 3＋4，也可能是 28＋19。比特幣用另一套規則，地址長得不一樣。</p>
       <p>所以三樣東西一路相連：私鑰 → 公開金鑰 → 地址，每一步都只能往前算、不能往回推。把地址給人，不會洩漏私鑰；只有私鑰要藏好。助記詞在這條路的更前面：錢包用它算出私鑰，從私鑰也推不回助記詞。</p>
+      <p>算地址和核對簽名，節點兩件都要做。公開金鑰能核對簽名，知道這份指示是不是用配對的私鑰簽的；把同一把公開金鑰算成地址，才知道那把鑰匙管的是不是付款的這個帳戶。拿前面的 2 枚和 20 枚再看一次，節點手上有這些：</p>
+      <div class="ae-scrs">
+        <figure class="ae-scr"><p class="ae-scr__t">節點收到的・半路被改</p><dl><div><dt>指示</dt><dd>轉 20 枚給朋友</dd></div><div><dt>簽名</dt><dd>你替「轉 2 枚給朋友」簽的那份</dd></div><div><dt>公開金鑰</dt><dd>你的，算成地址也是付款的帳戶</dd></div><div class="is-bad"><dt>結果</dt><dd>不過，不收</dd></div></dl><figcaption>指示和簽名說的是兩份不同的內容。</figcaption></figure>
+        <figure class="ae-scr"><p class="ae-scr__t">節點收到的・你沒看清楚</p><dl><div><dt>指示</dt><dd>轉 20 枚給朋友</dd></div><div><dt>簽名</dt><dd>你替「轉 20 枚給朋友」簽的那份</dd></div><div><dt>公開金鑰</dt><dd>你的，算成地址也是付款的帳戶</dd></div><div class="is-key"><dt>結果</dt><dd>過，照收 20 枚</dd></div></dl><figcaption>三樣都對得起來，節點沒有理由擋。</figcaption></figure>
+      </div>
+      <p>想自己改一個字，看它從過變成不過，{% include ai-learn/chref.html module=st2 slug="signature" anchor="try" label="第 2 站的簽名練習" %}用手機就能按。</p>
     </div></details>
     <p class="ae-key"><small>只記一句</small>私鑰 → 公開金鑰 → 地址，只能往前算；給出地址，推不回私鑰。</p>
-    <p class="ae-source">出處：<a href="https://ethereum.org/en/developers/docs/accounts/" target="_blank" rel="noopener">ethereum.org〈Ethereum accounts〉</a>（公開金鑰由私鑰產生、推不回私鑰；地址取公開金鑰 Keccak-256 雜湊的最後 20 個位元組），經知識庫〈<a href="{{ '/education/crypto/wiki/address/' | relative_url }}">地址</a>〉〈<a href="{{ '/education/crypto/wiki/private-key-signature/' | relative_url }}">私鑰與簽名</a>〉2026-12-11 查核；助記詞算出私鑰、反推不回，見錢包頁<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#seed">私鑰與助記詞</a>（依 BIP39、BIP32 規格）。</p>
+    <p class="ae-source">出處：<a href="https://ethereum.org/en/developers/docs/accounts/" target="_blank" rel="noopener">ethereum.org〈Ethereum accounts〉</a>（公開金鑰由私鑰產生、推不回私鑰；地址取公開金鑰 Keccak-256 雜湊的最後 20 個位元組），經知識庫〈<a href="{{ '/education/crypto/wiki/address/' | relative_url }}">地址</a>〉〈<a href="{{ '/education/crypto/wiki/private-key-signature/' | relative_url }}">私鑰與簽名</a>〉2026-12-11 查核；節點核對公開金鑰算出的指紋、也核對簽名，見<a href="https://developer.bitcoin.org/devguide/transactions.html" target="_blank" rel="noopener">比特幣開發者指南〈Transactions〉</a>，以太坊可以從簽名算回公開金鑰，見上面的〈Ethereum accounts〉（皆 2026-12-31 查閱）；助記詞算出私鑰、反推不回，見〈錢包和交易所差在哪？〉的<a href="{{ '/education/crypto/learn/wallet-and-exchange/' | relative_url }}#seed">私鑰與助記詞</a>（依 BIP39、BIP32 規格）。</p>
   </div>
 </section>
 

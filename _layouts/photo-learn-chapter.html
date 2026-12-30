@@ -49,7 +49,9 @@ layout: home
       <div class="pl-ch-hero-grid">
         <div class="pl-ch-hero-copy">
           <p class="pl-ch-badges"><span class="pl-ch-badge pl-ch-badge--unit">{{ unit.code }}・{{ unit.title }}</span><span class="pl-ch-badge">第 {{ cur_n }} 章</span>{% if page.minutes %}<span class="pl-ch-badge">約 {{ page.minutes }} 分鐘</span>{% endif %}</p>
-          <h1>{{ page.title }}</h1>
+          {%- comment -%}標題只在標點旁邊換行，人名、書名不會被切成兩行；要自己指定斷點就在 front matter 寫 title_kt，用「｜」分開{%- endcomment -%}
+          {%- assign h1_t = page.title | replace: '：', '：｜' | replace: '，', '，｜' | replace: '、', '、｜' | replace: '《', '｜《' | replace: '「', '｜「' %}
+          <h1>{% if page.title_kt %}{% include education/kt.html t=page.title_kt %}{% else %}{% include education/kt.html t=h1_t %}{% endif %}</h1>
           {% if page.lead %}<p class="pl-ch-lead">{{ page.lead }}</p>{% endif %}
         </div>
         {% if page.gains %}
@@ -77,11 +79,23 @@ layout: home
         <section class="pl-ch-sources" id="sources" aria-labelledby="pl-ch-sources-title">
           <h2 id="pl-ch-sources-title">本章出處</h2>
           <p class="pl-ch-sources-note">事實都來自下面這些頁面，每一條都實際打開核對過；標「我的看法」的段落，是我自己的判斷。他人作品只以小圖作評論引用，附原作連結與版權標示；權利人若希望移除，請來信。</p>
+          <details class="pl-ch-src" open>
+          <summary>{{ page.sources | size }} 條出處，每一條查了什麼</summary>
           <ol>
             {% for s in page.sources %}
             <li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a><span>{{ s.by }}{% if s.note %}｜{% include autolink-note.html text=s.note %}{% endif %}</span></li>
             {% endfor %}
           </ol>
+          </details>
+          <script>
+          /* 手機先收起來（清單很長，讀者讀到這裡就關頁）；點內文的「出處」會打開。沒有 JS 時照樣全部看得到 */
+          (function () {
+            var d = document.querySelector('.pl-ch-src');
+            if (!d) return;
+            if (window.matchMedia('(max-width: 767px)').matches && location.hash !== '#sources') d.open = false;
+            document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href="#sources"]')) d.open = true; });
+          })();
+          </script>
         </section>
         {% endif %}
       </div>

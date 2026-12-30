@@ -34,6 +34,9 @@ const start = async () => {
   /* 記下哪一段有人動手，同一段只記第一次；事件名稱和學習區其他互動一致 */
   const used = new Set(), ga = (item) => { if (window.gtag && !used.has(item)) { used.add(item); window.gtag('event', 'se_topic_play', { topic: 'photo_license', item }); } };
 
+  /* 出處：桌機直接攤開，手機先收成一行 */
+  if (matchMedia('(min-width: 901px)').matches) all('.lic-c__s').forEach((d) => { d.open = true; });
+
   /* 先選一張：選了才揭曉，三張的理由一起打開 */
   const three = $('.lic-3');
   all('button', three).forEach((b) => b.addEventListener('click', () => { const li = b.closest('li'); three.classList.add('done'); li.classList.add('pick'); $('.lic-3__w', li).focus({ preventScroll: true }); ga('pick'); }));

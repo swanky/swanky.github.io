@@ -73,6 +73,16 @@ test('哪些是編的、哪些是真的，頁面有說清楚', () => {
   for (const s of ['市集是假設的情境', '練習用的授權書，不是真的授權。', '文件和鑰匙是練習用的，計算是真的。', '市集、史旺姬買照片和五份練習文件是本站編的。', '不是法律意見']) assert.ok(page.includes(s), s);
 });
 
+test('黃圈的數字只標授權書上的四個位置，三個道理不編號', () => {
+  // 2026-12-31 訪客試讀：兩組 1、2、3 擺在一起，讀者以為要重記一次順序
+  assert.doesNotMatch(page, /<i aria-hidden="true">[1-3]<\/i>/); assert.ok(page.includes('黃圈的 1 到 4，就是授權書上那四個位置。'));
+});
+
+test('ChatGPT 去買的那一段，和專欄寫的一致', () => {
+  const post = read('_posts/2026-12-26-gmf-live-x402-store.md');
+  for (const [a, b] of [['中間隔 13 秒', '它 13 秒就買好了'], ['設定每天最多花 10 美元', '我設一天 10 美元'], ['這家店只收到一筆，是史旺基自己買的', '買家和店家都是我']]) { assert.ok(page.includes(a), a); assert.ok(post.includes(b), b); }
+});
+
 test('手機上圖在文字下面，內文不能寫「右邊」「左邊」', () => {
   const text = page.replace(/\{%-? comment[\s\S]*?endcomment -?%\}/g, '').replace(/<[^>]+>/g, '');
   assert.doesNotMatch(text + yml.replace(/^#.*$/gm, ''), /[左右]邊/);

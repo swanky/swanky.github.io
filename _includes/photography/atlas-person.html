@@ -4,6 +4,9 @@
     p：_data/photo_atlas/<id>.yml 的內容（欄位見該資料夾 README.md）
     num：兩位數編號（目錄順序）
     single：true＝一人一頁（名字、年份已經在頁首 h1，這裡不重複）；false＝多人同頁（模特兒圖鑑）
+    next：多人同頁時的下一位人物資料；有給就在段尾寫「往下滑，下一位」
+  順序（2026-12-31 訪客試讀後調整）：為什麼值得看 → 生平收成一行 → 作品 → 帶走什麼 → 影音 → 延伸閱讀。
+    讀者想先看到照片；影片和延伸閱讀放在「帶走什麼」前面，會讓人以為這一頁結束了。
   由 _layouts/photo-learn-atlas.html 呼叫；版面樣式在 assets/css/photo-learn.css「圖鑑」段。
 {%- endcomment -%}
 {%- assign p = include.p -%}
@@ -14,8 +17,8 @@
   <div class="photo-author-shell">
     <header class="atlas-person-head{% if p.portrait %} has-portrait{% endif %}">
       <div class="atlas-person-id">
-        <p class="atlas-person-num" aria-hidden="true">{{ include.num }}</p>
         {%- unless include.single %}
+        <p class="atlas-person-num" aria-hidden="true">{{ include.num }}</p>
         <p class="atlas-person-theme">{{ p.theme }}</p>
         <h2 id="{{ p.id }}-name">{% if p.zh %}{{ p.zh }}<span class="atlas-person-orig">{{ p.name }}</span>{% else %}{{ p.name }}{% endif %}</h2>
         {%- if p.life or p.place or p.zh_note %}
@@ -33,10 +36,13 @@
     </header>
 
     <div class="post-content pl-ch-body atlas-body">
-      <{{ atlas_hn }} class="atlas-h">生平：只寫查得到的</{{ atlas_hn }}>
-      {{ p.bio }}
+      <details class="atlas-fold" id="bio-{{ p.id }}">
+        <summary>這一位的生平（只寫查得到的）</summary>
+        {{ p.bio }}
+      </details>
 
       <{{ atlas_hn }} class="atlas-h">作品導覽<small>{{ p.works.size }} 件</small></{{ atlas_hn }}>
+      {% if p.pair %}{% include photography/look-pair.html list=p.works nums=p.pair.nums tags=p.pair.tags stack=p.pair.stack ask=p.pair.ask answer=p.pair.answer %}{% endif %}
       {% if p.works_intro %}<p>{{ p.works_intro }}</p>{% endif %}
       {% if p.figure %}
       <figure class="atlas-figure">
@@ -46,21 +52,8 @@
         <figcaption>{{ p.figure.caption }}{% if page.use_glightbox %}<span class="atlas-zoom">點圖放大</span>{% endif %}</figcaption>
       </figure>
       {% endif %}
-      {% include photography/learn-works.html works=p.works %}
+      {% include photography/learn-works.html works=p.works skip=p.pair.nums fold_note=p.works_tail %}
       {% if p.works_after %}{{ p.works_after }}{% endif %}
-
-      {% if p.videos %}
-      <{{ atlas_hn }} class="atlas-h">影音<small>{{ p.videos.size }} 支</small></{{ atlas_hn }}>
-      <div class="atlas-videos">
-      {%- for v in p.videos %}
-        {%- if v.link_only %}
-      <p class="atlas-video-link"><a href="https://www.youtube.com/watch?v={{ v.id }}" target="_blank" rel="noopener"><i class="bi bi-play-circle" aria-hidden="true"></i>{{ v.title }}<span class="visually-hidden">（另開新頁）</span></a><small>{{ v.channel }}・{{ v.length }}・{{ v.lang }}{% if v.note %}。{{ v.note }}{% endif %}</small></p>
-        {%- else %}
-      {% include photography/learn-video.html id=v.id title=v.title channel=v.channel channel_url=v.channel_url length=v.length lang=v.lang note=v.note thumb=v.thumb %}
-        {%- endif %}
-      {%- endfor %}
-      </div>
-      {% endif %}
 
       <{{ atlas_hn }} class="atlas-h">拍照的人可以帶走什麼</{{ atlas_hn }}>
       <div class="pl-mine atlas-take"><b>我的看法</b>
@@ -70,6 +63,21 @@
           {%- endfor %}
         </ol>
       </div>
+      {% if p.take_after %}{{ p.take_after }}{% endif %}
+
+      {% if p.videos %}
+      {% if p.videos_fold %}<details class="atlas-fold"><summary>{{ p.videos_fold }}</summary>{% else %}<{{ atlas_hn }} class="atlas-h">影音<small>{{ p.videos.size }} 支</small></{{ atlas_hn }}>{% endif %}
+      <div class="atlas-videos">
+      {%- for v in p.videos %}
+        {%- if v.link_only %}
+      <p class="atlas-video-link"><a href="https://www.youtube.com/watch?v={{ v.id }}" target="_blank" rel="noopener"><i class="bi bi-play-circle" aria-hidden="true"></i>{{ v.title }}<span class="visually-hidden">（另開新頁）</span></a><small>{{ v.channel }}・{{ v.length }}・{{ v.lang }}{% if v.note %}。{{ v.note }}{% endif %}</small></p>
+        {%- else %}
+      {% include photography/learn-video.html id=v.id title=v.title channel=v.channel channel_url=v.channel_url length=v.length lang=v.lang note=v.note thumb=v.thumb %}
+        {%- endif %}
+      {%- endfor %}
+      </div>
+      {% if p.videos_fold %}</details>{% endif %}
+      {% endif %}
 
       {%- capture rel_html -%}
         {%- for r in p.related %}
@@ -107,7 +115,7 @@
       {%- endcapture -%}
       {%- assign rel_html = rel_html | strip -%}
       {% if rel_html != '' %}
-      <{{ atlas_hn }} class="atlas-h">在這個專區繼續讀</{{ atlas_hn }}>
+      <{{ atlas_hn }} class="atlas-h">{% if include.single %}在這個專區繼續讀{% else %}多讀這一位{% endif %}</{{ atlas_hn }}>
       <ul class="atlas-related">
         {{ rel_html }}
       </ul>
@@ -122,6 +130,9 @@
           {%- endfor %}
         </ol>
       </details>
+      {%- if include.next %}
+      <a class="atlas-nextup" href="#{{ include.next.id }}"><small>往下滑，下一位</small><b>{% if include.next.zh %}{{ include.next.zh }} {% endif %}{{ include.next.name }}</b><span>{{ include.next.theme }}</span></a>
+      {%- endif %}
       <p class="atlas-back"><a href="#main">{% if include.single %}↑ 回到頁首{% else %}↑ 回到本冊目錄{% endif %}</a></p>
     </div>
   </div>

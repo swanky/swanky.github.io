@@ -12,7 +12,7 @@ layout: home
        上一位／下一位與名冊順序照目錄頁的 people_ids。人物 status: review 時，正式站這頁只留導回目錄的連結。
   共用欄位：
     eyebrow / lead：首屏（單人頁不用寫，自動用人物的 theme 與年份地點）
-    curation：頁首策展說明 [{title, text}]（目錄頁與多人頁）
+    curation：這本圖鑑怎麼編 [{title, text}]（目錄頁與多人頁；2026-12-31 訪客試讀後改排在人物後面，讀者先看到人）
     people_ids：人物 id 清單（順序＝頁面順序），每位的資料放 _data/photo_atlas/<id>.yml（一人一檔，
       欄位說明見 _data/photo_atlas/README.md）。相容：頁面若仍自帶 people[] 陣列（舊寫法）也能渲染。
       人物檔可加 status：published（缺省）｜review。review 只在 jekyll.environment != 'production' 渲染。
@@ -97,7 +97,7 @@ layout: home
           <h1>{{ page.title }}</h1>
           <p class="pl-ch-lead">{{ page.lead }}</p>
         </div>
-        <nav class="atlas-index" aria-label="這本圖鑑收了誰">
+        <nav class="atlas-index{% if atlas_mode == 'index' %} atlas-index--dup{% endif %}" aria-label="這本圖鑑收了誰">
           <p class="atlas-index-title">本冊收錄 {{ atlas_people.size }} 位{% if atlas_mode == 'index' %}，一人一頁{% endif %}</p>
           <ol>
             {%- for p in atlas_people %}
@@ -110,20 +110,6 @@ layout: home
     </div>
   </header>
 
-  {% if page.curation and atlas_mode != 'single' %}
-  <section class="photo-author-light atlas-curation" aria-labelledby="atlas-curation-title">
-    <div class="photo-author-shell">
-      <p class="photo-author-eyebrow">Curator's Note</p>
-      <h2 id="atlas-curation-title" class="atlas-section-title">這本圖鑑怎麼編</h2>
-      <ol class="atlas-curation-list">
-        {%- for c in page.curation %}
-        <li><b>{{ c.title }}</b><p>{{ c.text }}</p></li>
-        {%- endfor %}
-      </ol>
-    </div>
-  </section>
-  {% endif %}
-
   {%- if atlas_mode == 'index' %}
   <section class="photo-author-light atlas-roster-sec" aria-labelledby="atlas-roster-title">
     <div class="photo-author-shell">
@@ -133,20 +119,35 @@ layout: home
         {%- for p in atlas_people %}
         <li class="atlas-roster-item" id="{{ p.id }}">
           <a class="atlas-roster-link" href="{{ page.url | append: p.id | append: '/' | relative_url }}">
+            {%- if p.when %}<span class="atlas-roster-when">{{ p.when }}</span>{% endif %}
             <span class="atlas-roster-num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
             <span class="atlas-roster-who">
               <small class="atlas-roster-theme">{{ p.theme }}</small>
               <b class="atlas-roster-name">{% if p.zh %}{{ p.zh }}<span>{{ p.name }}</span>{% else %}{{ p.name }}{% endif %}</b>
               {%- if p.life or p.place %}<span class="atlas-roster-meta">{{ p.life }}{% if p.life and p.place %}・{% endif %}{{ p.place }}</span>{% endif %}
             </span>
+            {%- assign w = nil -%}{%- if p.card -%}{%- assign card_i = p.card | minus: 1 -%}{%- assign w = p.works[card_i] -%}{%- else -%}{%- for x in p.works -%}{%- if w == nil and x.img -%}{%- assign w = x -%}{%- endif -%}{%- endfor -%}{%- endif %}
+            {%- if w %}<span class="atlas-roster-fig"><img src="{{ w.img | relative_url }}" width="{{ w.img_w }}" height="{{ w.img_h }}" alt="{% if w.alt %}{{ w.alt | escape }}{% else %}{{ p.name }}{% if w.title contains '〈' %}{{ w.title | escape }}{% else %}〈{{ w.title | escape }}〉{% endif %}（{{ w.year }}，{{ w.where }}{% unless w.where contains '展覽頁' %}館藏{% endunless %}）{% endif %}" loading="lazy" decoding="async"><span class="atlas-roster-look">{{ w.look | split: '。' | first }}。</span></span>{% endif %}
             <span class="atlas-roster-view"><b>為什麼值得看・我的看法</b>{{ p.view }}</span>
             <span class="atlas-roster-go">作品導覽 {{ p.works.size }} 件{% if p.videos %}・影音 {{ p.videos.size }} 支{% endif %}<em>讀這一位<span aria-hidden="true"> →</span></em></span>
           </a>
+          {%- if w %}<p class="atlas-roster-credit">{{ w.title }}，{{ w.year }}。{{ w.where }}{% unless w.where contains '展覽頁' %}藏{% endunless %}。{{ w.credit }}。<a href="{{ w.url }}" target="_blank" rel="noopener">看原作<span class="visually-hidden">（另開新頁）</span></a></p>{% endif %}
         </li>
         {%- endfor %}
       </ol>
     </div>
   </section>
+  {%- if page.compare %}
+  <section class="photo-author-light atlas-compare" aria-labelledby="atlas-compare-title">
+    <div class="photo-author-shell">
+      <h2 id="atlas-compare-title" class="atlas-section-title">{{ page.compare.title }}</h2>
+      <div class="post-content pl-ch-body atlas-body">
+        {% include photography/look-pair.html list=page.compare.works nums="1,2" kicker="" ask=page.compare.ask answer=page.compare.answer %}
+        <p>{{ page.compare.after }}</p>
+      </div>
+    </div>
+  </section>
+  {%- endif %}
   {%- elsif atlas_mode == 'single' %}
   {%- if me %}
   {% include photography/atlas-person.html p=me num=me_num single=true %}
@@ -154,9 +155,28 @@ layout: home
   {%- else %}
   {%- for p in atlas_people %}
   {%- assign num = forloop.index | prepend: '0' | slice: -2, 2 -%}
-  {% include photography/atlas-person.html p=p num=num single=false %}
+  {%- assign next_i = forloop.index -%}{%- assign next_person = nil -%}{%- if next_i < atlas_people.size -%}{%- assign next_person = atlas_people[next_i] -%}{%- endif %}
+  {% include photography/atlas-person.html p=p num=num single=false next=next_person %}
   {%- endfor %}
   {%- endif %}
+
+  {%- comment -%} 編輯說明放在人物後面：讀者先看到照片，再看這本圖鑑怎麼編（2026-12-31 訪客試讀）。 {%- endcomment %}
+  {% if page.curation and atlas_mode != 'single' %}
+  <section class="photo-author-light atlas-curation" aria-labelledby="atlas-curation-title">
+    <div class="photo-author-shell">
+      <p class="photo-author-eyebrow">Curator's Note</p>
+      <h2 id="atlas-curation-title" class="atlas-section-title">這本圖鑑怎麼編</h2>
+      <details class="pl-works-more"><summary>{% for c in page.curation %}{{ c.title }}{% unless forloop.last %}・{% endunless %}{% endfor %}</summary>
+      <ol class="atlas-curation-list">
+        {%- for c in page.curation %}
+        <li><b>{{ c.title }}</b><p>{{ c.text }}</p></li>
+        {%- endfor %}
+      </ol>
+      </details>
+    </div>
+  </section>
+  {% endif %}
+
 
   <section class="photo-author-section pl-ch-next atlas-foot" aria-labelledby="atlas-foot-title">
     <div class="photo-author-shell">

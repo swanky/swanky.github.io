@@ -17,12 +17,14 @@ course_workload: PT1H15M
 course_module: money-wallet-exchange
 ---
 {% assign mod = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
+{% assign st3 = site.data.ai_learn.modules | where: "slug", "ethereum-tokens-nft" | first %}
 {% capture progress_keys %}{% for ch in mod.chapters %}{% if ch.status == 'published' %}{{ mod.slug }}/{{ ch.slug }},{% endif %}{% endfor %}{% endcapture %}
+<link rel="stylesheet" href="{{ '/assets/css/ai-learn/money-wallet-exchange/hub.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 <main id="main" class="education-page ae-page" data-act="history">
   <section class="edu-hero">
     <div class="edu-container edu-hero__grid edu-hero__grid--hc">
       <div class="edu-hero__content">
-        <span class="edu-hero__status">免費自學教材・第 1 站・不需要任何背景・五幕，每幕約 15 分鐘</span>
+        <span class="edu-hero__status">免費自學教材・第 1 站・不需要任何背景・一共五幕，一次讀一幕就好，約 15 分鐘</span>
         <span class="edu-eyebrow">Web3 from Zero</span>
         <h1>{% include education/kt.html t=mod.kt %}</h1>
         <p class="edu-hero__lead">{{ mod.subtitle }}。</p>
@@ -37,55 +39,65 @@ course_module: money-wallet-exchange
     </div>
   </section>
 
-  <section class="edu-section edu-section--compact">
-    <div class="edu-container">
-      <div class="edu-callout edu-callout--blue"><strong>這份教材適合誰？</strong>{{ mod.audience }}這是 Web3 學習分享的第一份教材，也就是上面寫的「第 1 站」；後面幾站還在整理。想直接查單一名詞，可以用 <a href="{{ '/education/crypto/wiki/' | relative_url }}">Web3 知識庫</a>。{{ mod.origin }}講者從事虛擬資產相關技術工作，本教材不構成投資或開戶建議，也不推薦任何特定平台。</div>
-    </div>
-  </section>
-
-  <section class="edu-section edu-section--tint">
+  <section id="message" class="edu-section edu-section--tint">
     <div class="edu-container">
       <header class="edu-section-head"><span class="edu-eyebrow">One Example</span><h2>一句收款訊息，為什麼看不懂？</h2><p>史旺姬（史旺基的原創虛擬角色，在這份教材裡是公司新來的實習生）參加的攝影社，要跟國外同好合買一批底片。對方在群組裡傳來一句話。（故事為虛構）</p></header>
       <div class="ae-dg" style="margin:0 0 1.5rem">
         <p class="ae-dg__title"><i class="bi bi-chat-dots" aria-hidden="true"></i>攝影社群組裡的一則訊息</p>
         <div class="ae-chat">
-          <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-circle" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">國外同好：</span>每人 20 美元，我收 <mark>USDT</mark>，走 <mark>TRC20</mark>，地址是 <mark>T……</mark>（一串英文和數字）。</div></div>
+          <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-circle" aria-hidden="true"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">國外同好：</span><mark><b class="mh-n" aria-hidden="true">1</b>每人 20 美元</mark>，我收 <mark><b class="mh-n" aria-hidden="true">2</b>USDT</mark>，走 <mark><b class="mh-n" aria-hidden="true">3</b>TRC20</mark>，地址是 <mark><b class="mh-n" aria-hidden="true">4</b>T……</mark>（一串英文和數字）。</div></div>
         </div>
       </div>
-      <div class="ae-grid" style="--cols:3">
-        <div class="ae-card" data-c="llm"><div class="ae-card__icon"><i class="bi bi-cash-stack" aria-hidden="true"></i></div><h3>「USDT 是什麼？」</h3><p>它是錢嗎？一枚就等於一美元嗎？跟常聽到的比特幣是同一種東西嗎？</p></div>
-        <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-signpost-split" aria-hidden="true"></i></div><h3>「TRC20 是哪裡？」</h3><p>錢不是轉給一個人就好了嗎？為什麼還要講「走」哪一條？走錯了會怎樣？</p></div>
-        <div class="ae-card" data-c="mcp"><div class="ae-card__icon"><i class="bi bi-key" aria-hidden="true"></i></div><h3>「那串 T…… 給了會怎樣？」</h3><p>地址就這樣貼在群組裡，別人看到了，會不會把錢拿走？哪些東西才是絕對不能給的？</p></div>
+      <h3 class="mh-h">先拆開來：剛好填滿手機上的四格</h3>
+      <p class="mh-p">這次由攝影社社長付錢。打開轉這種錢用的手機程式（叫<b>錢包</b>），畫面上有四格要填，那句話的每一段各填一格：</p>
+      <div class="mh-two">
+        <div class="ae-scrs">
+          <figure class="ae-scr"><p class="ae-scr__t">社長的錢包・轉出</p><dl><div><dt><b class="mh-n">1</b>數量</dt><dd>20 枚</dd></div><div><dt><b class="mh-n">2</b>幣</dt><dd>USDT</dd></div><div><dt><b class="mh-n">3</b>網路</dt><dd>TRC20</dd></div><div><dt><b class="mh-n">4</b>收款地址</dt><dd>T……</dd></div></dl><figcaption>教材示意，不是任何一家的真實畫面。紅色數字，和說明的號碼一樣。</figcaption></figure>
+        </div>
+        <ol class="ae-numlist mh-parts">
+          <li><span><b>說好 20 美元，就是轉 20 枚嗎？</b>帳上只記「幾枚」，不記美元。社長先問了：一枚只換得到 0.99 美元的那天，20 枚是 19.8 美元，算少付嗎？對方回：說好收 20 枚，就照 20 枚。{% include ai-learn/chref.html module=mod slug="coins" anchor="stablecoin" label="第二幕：一枚為什麼不一定是一美元" %}</span></li>
+          <li><span><b>USDT 是錢嗎？跟比特幣是同一種東西嗎？</b>有人拿它來付錢，但它不是哪一國發的：發行的是一家叫 Tether 的公司，想讓一枚貼近一美元。跟比特幣是兩種東西。{% include ai-learn/chref.html module=mod slug="coins" label="第二幕：帳上記的是什麼" %}</span></li>
+          <li><span><b>轉給一個人就好了，為什麼還要講「走」哪一條？</b>因為 USDT 發在好幾本帳上，付的人和收的人要選同一本；TRC20 指的是 Tron 那一本。地址貼錯，是轉給了別人；網路選錯，可能送不出去，也可能卡住或遺失。{% include ai-learn/chref.html module=mod slug="keys" anchor="decode" label="第三幕：把那句話整句拆開" %}</span></li>
+          <li><span><b>地址就這樣貼在群組裡，別人會不會把錢拿走？</b>不會。它像銀行帳號，本來就是給人轉錢用的；別人查得到收支，動不了裡面的幣。絕對不能給的是私鑰和助記詞。{% include ai-learn/chref.html module=mod slug="keys" anchor="signature" label="第三幕：怎樣才算你同意" %}</span></li>
+        </ol>
       </div>
+      <p class="mh-q">四格都會填了，還有三件事，那句話裡沒寫：</p>
+      <ol class="ae-numlist mh-parts mh-parts--more">
+        <li><span><b>這筆帳是誰在記？轉錯了找誰？</b>{% include ai-learn/chref.html module=mod slug="ledger" label="第一幕：帳本" %}</span></li>
+        <li><span><b>手上沒有 USDT，要去哪裡換？放在那裡，還算自己的嗎？</b>{% include ai-learn/chref.html module=mod slug="exchange" label="第四幕：交易所" %}</span></li>
+        <li><span><b>群組裡有人接著說「保證獲利」，怎麼辦？</b>{% include ai-learn/chref.html module=mod slug="judge" label="第五幕：判斷" %}</span></li>
+      </ol>
       <p class="ae-key"><small>只記一句</small>讀懂這句話，要先知道帳是誰記的、鑰匙在誰手上。</p>
     </div>
   </section>
 
   <section class="edu-section">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">How to Read</span><h2>這份教材怎麼看</h2><p>五幕照順序讀最順，每一幕都接著上一幕，解開那句訊息的下一段。趕時間的話，先讀第三幕和第五幕：一幕講什麼東西不能給，一幕講怎麼判斷詐騙。</p></header>
-      <div class="ae-grid" style="--cols:3">
-        <div class="ae-card" data-c="tip"><div class="ae-card__icon"><i class="bi bi-patch-check" aria-hidden="true"></i></div><h3>不用開戶，也不用買幣</h3><p>從頭到尾不教開戶、不推薦平台、不給投資建議。故事裡的史旺姬也一枚都沒買，只把那句話讀懂。</p></div>
-        <div class="ae-card" data-c="tip"><div class="ae-card__icon"><i class="bi bi-book" aria-hidden="true"></i></div><h3>名詞當場解釋</h3><p>每個名詞第一次出現時，旁邊就有一句白話；多數名詞還連到 Web3 知識庫的完整說明。忘了可以回到這一頁最下面的名詞小抄查。</p></div>
-        <div class="ae-card" data-c="tip"><div class="ae-card__icon"><i class="bi bi-ui-checks" aria-hidden="true"></i></div><h3>每一幕都有題目</h3><p>讀到一半會請你「先想 10 秒」，每一幕結尾有一題小測驗。答錯會告訴你回去看哪一段。</p></div>
-      </div>
-      <div class="ae-mt">
-        <p style="font-weight:800;color:var(--ae-navy);margin:0 0 .7rem">學完之後，你能做到這五件事：</p>
-        <ol class="ae-goals">
+      <header class="edu-section-head"><span class="edu-eyebrow">How to Read</span><h2>這份教材怎麼看</h2><p>五幕照順序讀最順，每一幕都接著上一幕，解開那句訊息的下一段。趕時間的話，先讀{% include ai-learn/chref.html module=mod slug="keys" label="第三幕" %}和{% include ai-learn/chref.html module=mod slug="judge" label="第五幕" %}：一幕講什麼東西不能給，一幕講怎麼判斷詐騙。</p></header>
+      <ul class="mh-how">
+        <li><i class="bi bi-patch-check" aria-hidden="true"></i><span><b>不用開戶，也不用買幣。</b>從頭到尾不教開戶、不推薦平台、不給投資建議。故事裡的史旺姬也一枚都沒買，只把那句話讀懂。</span></li>
+        <li><i class="bi bi-book" aria-hidden="true"></i><span><b>名詞當場解釋。</b>每個名詞第一次出現時，旁邊就有一句白話；多數名詞還連到 Web3 知識庫的完整說明。忘了就翻這一頁下面的<a href="#glossary">名詞小抄</a>。</span></li>
+        <li><i class="bi bi-ui-checks" aria-hidden="true"></i><span><b>每一幕都有題目。</b>讀到一半會請你「先想 10 秒」，每一幕結尾有一題小測驗。答錯會告訴你回去看哪一段。</span></li>
+      </ul>
+      <details class="ae-more ae-mt"><summary>打開看：學完之後，你能做到的五件事</summary>
+        <ol class="ae-goals" style="--goal-min: 18rem">
           <li><b>1</b>說出沒有銀行的時候，帳是怎麼記的</li>
           <li><b>2</b>分得出比特幣、穩定幣、NFT</li>
           <li><b>3</b>說出地址、私鑰、助記詞，哪一個能給人</li>
           <li><b>4</b>說出放在交易所上的，到底是什麼</li>
           <li><b>5</b>看到「保證獲利」，知道先做什麼</li>
         </ol>
-      </div>
+      </details>
+      <div class="edu-callout edu-callout--blue ae-mt"><strong>這份教材適合誰？</strong>{{ mod.audience }}
+        <p style="margin:.6rem 0 0">Web3 學習分享一共五站，這是第 1 站，五站現在都讀得到，可以從<a href="{{ '/education/crypto/' | relative_url }}">五站的總覽</a>挑。想直接查單一名詞，可以用 <a href="{{ '/education/crypto/wiki/' | relative_url }}">Web3 知識庫</a>。</p>
+        <p style="margin:.6rem 0 0">{{ mod.origin }}講者從事虛擬資產相關技術工作，本教材不構成投資或開戶建議，也不推薦任何特定平台。</p></div>
       <p class="ae-origin ae-mt">閱讀進度、勾選紀錄只存在你這台裝置的瀏覽器裡。</p>
     </div>
   </section>
 
   <section id="chapters" class="edu-section edu-section--tint">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">Five Acts</span><h2>五幕：從一本帳，走到自己會判斷</h2><p>前四幕各解開那句訊息的一段：帳誰記、帳上記什麼、鑰匙在誰手上、交易所做什麼。第五幕把它們用在一件事上：看到價格消息和「保證獲利」時怎麼判斷。</p></header>
+      <header class="edu-section-head"><span class="edu-eyebrow">Five Acts</span><h2>五幕：從一本帳，走到自己會判斷</h2><p>前四幕各解開那句訊息的一段：第一幕講帳誰記，第二幕講 USDT，第三幕講 TRC20、地址和不能給人的鑰匙，第四幕講 USDT 要去哪裡換。第五幕把它們用在一件事上：看到價格消息和「保證獲利」時怎麼判斷。</p></header>
       <ol class="ae-chapters">
         {% for ch in mod.chapters %}
         <li>
@@ -104,11 +116,11 @@ course_module: money-wallet-exchange
     </div>
   </section>
 
-  {% include education/team-band.html %}
+  {% include education/team-band.html next="轉錯帳收得回來嗎？直接看答案，還有一份不用先上課的小抄" to="self-check" %}
 
   <section id="self-check" class="edu-section">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">Self Check</span><h2>自我檢核：我真的懂了嗎？</h2><p>不看教材，你能回答這 5 題嗎？答得出來就打勾；不確定就打開參考答案對照，意思對就算過。說不出來，就回到旁邊標的那一幕重讀。</p></header>
+      <header class="edu-section-head"><span class="edu-eyebrow">Self Check</span><h2>自我檢核：我真的懂了嗎？</h2><p>還沒讀也沒關係，直接打開參考答案，就是五個短答案。讀過的人，試試不看教材能不能回答：答得出來就打勾，不確定就打開來對照，意思對就算過；說不出來，回到旁邊標的那一幕重讀。</p></header>
       <div data-ae-check="{{ mod.slug }}" data-ae-check-low="先回到各幕最後的「帶走這幾句」，和每段的「只記一句」重看起。">
       <ol class="ae-check">
         <li><label><input type="checkbox"><span>用自己的話說：手機轉帳和區塊鏈轉帳，各是誰在記帳？為什麼後者轉錯了收不回來？</span></label>
@@ -119,10 +131,12 @@ course_module: money-wallet-exchange
           <details class="ae-reveal"><summary>參考答案</summary><div>比特幣和 USDT 都是一枚換一枚都一樣的幣；紀念章若做成 NFT，每一枚都有自己的編號，獨一無二。USDT 想貼近一美元，那是目標，不是保證；實際換得到多少，要看當下的條件。</div></details></li>
         <li><label><input type="checkbox"><span>地址、私鑰、助記詞、錢包密碼，哪一樣可以給別人？</span></label>
           <p class="ae-check__back">回去看 → {% include ai-learn/chref.html module=mod slug="keys" label="第三幕：錢包" %}</p>
-          <details class="ae-reveal"><summary>參考答案</summary><div>只有地址可以給，它本來就是給人收款用的。私鑰能替你簽名動用帳戶，助記詞能還原整個錢包，錢包密碼也是保護它們的一道門，這三樣誰來要都不給。</div></details></li>
+          <details class="ae-reveal"><summary>參考答案</summary><div>只有地址可以給，它本來就是給人收款用的。私鑰能替你簽名動用帳戶，助記詞能還原整個錢包，錢包密碼也是保護它們的一道門，這三樣誰來要都不給。<p style="margin:.6rem 0 0"><b>都沒給，只是在網站上按了「同意」呢？</b>也可能出事。那一下有時簽的是授權，讓別人的程式之後可以代你把幣轉走。{% include ai-learn/chref.html module=st3 slug="approvals" label="第 3 站第五幕" %}有兩張畫面可以比。</p></div></details></li>
         <li><label><input type="checkbox"><span>放在交易所的 100 枚，和放在自己錢包的 100 枚，出事時差在哪？</span></label>
           <p class="ae-check__back">回去看 → {% include ai-learn/chref.html module=mod slug="exchange" label="第四幕：交易所" %}</p>
-          <details class="ae-reveal"><summary>參考答案</summary><div>放在交易所的，是平台欠你的一筆帳，鑰匙在平台手上；平台倒閉、被駭或暫停提領時，你只能排隊等。放在自己錢包的，鑰匙在你手上，平台擋不了你（USDT 這類由公司發行的幣例外，發行的公司可以凍結特定地址），但鑰匙弄丟了也沒人幫得了你。</div></details></li>
+          <details class="ae-reveal"><summary>參考答案</summary><div>放在交易所的，是平台欠你的一筆帳，鑰匙在平台手上；平台倒閉、被駭或暫停提領時，你只能排隊等。放在自己錢包的，鑰匙在你手上，平台擋不了你（USDT 這類由公司發行的幣例外，發行的公司可以凍結特定地址），但鑰匙弄丟了也沒人幫得了你。
+            <p style="margin:.6rem 0 .2rem"><b>拿社長那 20 枚 USDT 來說，誰動得了它？</b></p>
+            <div class="mh-who"><p><b>社長：</b>幣放在自己的錢包時，要用社長的私鑰才轉得走。</p><p><b>交易所：</b>幣放在它那裡時，由它轉出，也可能暫停提領。</p><p><b>發 USDT 的 Tether：</b>可以凍結特定地址，讓裡面的 USDT 轉不出去。發幣和開交易所，是兩門不同的生意。</p></div></div></details></li>
         <li><label><input type="checkbox"><span>群組有人說「保證獲利」，你會先查哪三件事？如果要你先繳錢才能領錢呢？</span></label>
           <p class="ae-check__back">回去看 → {% include ai-learn/chref.html module=mod slug="judge" label="第五幕：判斷" %}</p>
           <details class="ae-reveal"><summary>參考答案</summary><div>先查誰說的、他有沒有好處、原始資料在哪，任何一關答不出來就先停。要先繳錢才能領錢，是假投資詐騙的固定手法：停止付款，撥 165。</div></details></li>
@@ -134,7 +148,21 @@ course_module: money-wallet-exchange
 
   <section id="glossary" class="edu-section edu-section--tint">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">Cheat Sheet</span><h2>名詞小抄：一句話＋一個比喻</h2><p>標了星號的是必記的；其他聽過、知道回哪裡查就好。可以搜尋，也可以只看某一幕。有條目的名詞，完整解釋在 <a href="{{ '/education/crypto/wiki/' | relative_url }}">Web3 知識庫</a>。</p></header>
+      <header class="edu-section-head"><span class="edu-eyebrow">Cheat Sheet</span><h2>名詞小抄：一句話＋一個比喻</h2><p>要看懂那句收款訊息，先認得這六個就夠。有條目的名詞，完整解釋在 <a href="{{ '/education/crypto/wiki/' | relative_url }}">Web3 知識庫</a>。</p></header>
+      {% assign terms = site.data.ai_learn.glossary | where: "module", mod.slug %}
+      {% assign first6 = "區塊鏈（鏈上）,穩定幣,錢包,地址,私鑰與簽名,助記詞" | split: "," %}
+      <div class="ae-gloss__list">
+        {% for name in first6 %}{% assign g = terms | where: "term", name | first %}{% assign gch = mod.chapters | where: "slug", g.chapter | first %}
+        <article class="ae-term" data-c="{{ gch.color }}">
+          <h3>{{ g.term }}</h3>
+          <p>{{ g.text }}</p>
+          <p class="ae-term__metaphor">{{ g.metaphor }}</p>
+          {% capture more %}在{{ gch.act }}讀更多 →{% endcapture %}<p class="ae-term__link">{% include ai-learn/chref.html module=mod slug=g.chapter label=more %}</p>
+        </article>
+        {% endfor %}
+      </div>
+      <details class="ae-more ae-mt"><summary>打開看：全部 {{ terms.size }} 個名詞，可以搜尋，也可以只看某一幕</summary>
+      <p class="mh-p">標了星號的是必記的；其他聽過、知道回哪裡查就好。</p>
       <div data-ae-gloss>
         <div class="ae-gloss__tools">
           <input type="search" class="ae-gloss__search" placeholder="搜尋名詞或比喻，例如：社團公帳、總鑰匙" aria-label="搜尋名詞">
@@ -144,7 +172,6 @@ course_module: money-wallet-exchange
           <span class="ae-gloss__count" aria-live="polite"></span>
         </div>
         <div class="ae-gloss__list">
-          {% assign terms = site.data.ai_learn.glossary | where: "module", mod.slug %}
           {% for g in terms %}{% assign gch = mod.chapters | where: "slug", g.chapter | first %}
           <article class="ae-term" data-chapter="{{ g.chapter }}"{% if g.star %} data-star{% endif %} data-c="{{ gch.color }}">
             <h3>{% if g.star %}<span class="star"><i class="bi bi-star-fill" aria-hidden="true"></i><span class="visually-hidden">必記</span></span> {% endif %}{{ g.term }}</h3>
@@ -155,6 +182,7 @@ course_module: money-wallet-exchange
           {% endfor %}
         </div>
       </div>
+      </details>
     </div>
   </section>
 

@@ -6,7 +6,7 @@ og_image_alt: "AI 生成插畫：傾斜的平衡桿一端寶石光芒黯淡、�
 layout: ai-learn-chapter
 title: 借貸：押得比借得多，跌了會怎樣
 seo_title: 鏈上借錢怎麼運作？擔保品、健康度與清算用小數字算一次
-description: 鏈上借錢不看信用，只看擔保品，押進去的要比借出來的值錢。利率怎麼隨池子被借走的比例變、擔保夠不夠怎麼算、擔保品跌到多少會被清算，以及清算時別人怎麼替你還一部分債、折價拿走你的擔保品；它和強制平倉差在哪。算例都是很小的示意數字。
+description: 鏈上借錢不看信用，只看擔保品，押進去的要比借到的值錢。利率怎麼隨池子被借走的比例變、擔保夠不夠怎麼算、擔保品跌到多少會被清算，以及清算時別人怎麼替你還一部分債、折價拿走你的擔保品；它和強制平倉差在哪。算例都是很小的示意數字。
 keywords: DeFi 借貸,鏈上借錢,擔保品,超額抵押,使用率,借款利率,健康度,Health Factor,清算是什麼,清算獎勵,強制平倉,預言機,零基礎,史旺基
 permalink: /education/crypto/learn/defi-and-stablecoins/lending/
 nav_active: education
@@ -14,8 +14,10 @@ use_ai_learn: true
 use_glightbox: true
 ai_module: defi-and-stablecoins
 ai_chapter: lending
-lead: 備忘第 4 題。第 2 站第四幕用比特幣買二手鏡頭的那位國外同好傳來截圖：他押了幾枚幣、借出穩定幣付了一筆款，現在畫面上的「健康度」一直往下掉。史旺姬沒有登入、沒有連錢包，只看截圖上的數字。
-question: 國外同好把幣押進一個借貸程式、借出穩定幣付款，現在畫面一直跳警示。押進去的東西跌了會怎樣？
+lead: 備忘第 4 題。國外同好要付一筆款，又不想賣掉手上的幣，就把幣押著，跟一個借貸程式借了穩定幣去付。現在那個程式的畫面上，「健康度」一直往下掉，他傳來兩張截圖。史旺姬沒有登入、沒有連錢包，只看截圖上的數字。
+question: 國外同好把幣押著借錢付款，現在畫面一直跳警示。押進去的東西跌了會怎樣？
+band_next: 有人替同好還了 50 枚，順手拿走他 1.75 枚甲幣，憑什麼？
+band_to: liquidation
 hero_illus:
   code: C4
   src: /assets/img/web3-learn/defi-and-stablecoins/c4.webp
@@ -25,10 +27,10 @@ hero_illus:
   desc: 押的那一端變輕，桿子就往借的那一端倒
 outro: 第四幕到這裡：借貸池的利息是借錢的人付的。小蔡那則「年化 24%」的廣告，利息又是誰付的？下一幕把收益拆開來看。
 takeaways:
-  - 鏈上借錢不看信用，看擔保品：押進去的要比借出來的值錢。
-  - 池子被借走的比例越高，利率通常越高；今天的利率明天可能不同。
+  - 鏈上借錢不看信用，看擔保品：押進去的要比借到的值錢。
   - 健康度跌破 1 就可能被清算，常見做法是別人替你還債、折價拿走擔保品。
   - 價格靠預言機送進來；價格錯了，合約照錯的價格清算。
+  - 池子被借走的比例越高，利率通常越高；今天的利率明天可能不同。
 ---
 {% assign mod = site.data.ai_learn.modules | where: "slug", "defi-and-stablecoins" | first %}
 {% assign st1 = site.data.ai_learn.modules | where: "slug", "money-wallet-exchange" | first %}
@@ -41,16 +43,206 @@ takeaways:
       <span class="ae-lesson__tag"><i class="bi bi-lock" aria-hidden="true"></i>押得比借得多</span>
       <h2>程式不認識你，只看你押了什麼</h2>
     </div>
-    <p class="ae-tip"><b>讀完這一幕，你能：</b>看懂借貸畫面上「擔保品價值」「借款」「健康度」三個數字的關係，算出擔保品跌到多少會碰線。</p>
-    <p class="ae-tip ae-mt"><b>所以對你有什麼差別：</b>鏈上借錢，健康度跌破 1 就可能被清算（擔保品被拿去抵債），程式不會先等你補錢，而且清算時你被拿走的擔保品，會比替你還掉的債多一截；打算下個月還也來不及。利率今天看到的，明天可能不同。</p>
-    <div class="ae-prose ae-mt">
-      <p>{% include ai-learn/chref.html module=st2 slug="change" label="第 2 站第四幕" %}那位國外同好，這次傳來的截圖上有三個數字：擔保品價值、借款、健康度。史旺姬先問最基本的一題：為什麼要押東西？</p>
-      <p>跟銀行借錢，銀行會看你的收入和信用。鏈上的借貸程式不認識你，也不看信用；它只看你押了什麼。借錢時押進合約、擔保你會還錢的資產，叫<b>擔保品</b>。以太坊官方網站寫，這類借款改要借款人提供擔保品，借不還，出借的一方會自動拿到它。金融穩定委員會 2023 年的報告寫，這類借貸靠擔保品、不評估借款人的信用，參與的人通常互不知道身分；因為缺少彼此信任的關係，借款幾乎都用加密資產足額擔保，平台也常要求擔保品比借款值錢。</p>
-      <p>押進去的比借出來的值錢，就是{% include ai-learn/chref.html module=mod slug="peg" anchor="three-ways" label="第一幕" %}提過的<b>超額抵押</b>。一套借貸程式的官方文件寫，它的每一筆借款都超額抵押，擔保品的價值必須高於借款。這一幕用小數字算給你看。</p>
-      <p>還有一點和銀行貸款不同：同一份報告寫，這類借款沒有約定的到期日，隨時可以還；那套借貸程式的文件也寫，只要一直維持超額抵押，借款就一直開著。反過來說，擔保不夠的時候，也不會等到哪一天才處理，後面會看到。</p>
+    <div class="ae-prose">
+      <p>傳截圖來的，是{% include ai-learn/chref.html module=st2 slug="change" label="第 2 站第四幕" %}那位用比特幣買二手鏡頭的國外同好。第一張是他借錢那天，第二張是今天。</p>
     </div>
-    <p class="ae-key"><small>只記一句</small>鏈上借錢不看信用，看擔保品：押進去的要比借出來的值錢。</p>
-    <p class="ae-source">出處：ethereum.org〈<a href="https://ethereum.org/en/defi/" target="_blank" rel="noopener">Decentralized finance (DeFi)</a>〉（“the borrower must put up collateral that the lender will automatically receive if their loan is not repaid.”；頁面列有真實服務名稱，僅作出處，不是推薦）；金融穩定委員會〈<a href="https://www.fsb.org/uploads/P160223.pdf" target="_blank" rel="noopener">The Financial Stability Risks of Decentralised Finance</a>〉（2023-02-16；PDF 第 17 頁、報告頁碼 13：“rely on collateral rather than an assessment of borrowers’ creditworthiness. The identities of the participants are typically unknown.”；PDF 第 18 頁、報告頁碼 14：“DeFi loans have no specified maturity (sometimes they are referred as being “perpetual”) and can be repaid at any time. Because of the lack of a trusted counterparty relationship … DeFi loans are almost always fully secured with crypto-assets as collateral.”；“lending platforms often require over-collateralisation”）；一套借貸程式的官方文件：Aave V3〈Overview〉（aave.com；“Positions are always over-collateralized, meaning the collateral value must exceed the borrowed amount.”；“Borrowers can repay at any time, and positions remain open as long as over-collateralization is maintained.”；僅作出處，不是推薦）（皆 2026-12-11 開啟原文核對）。知識庫：〈<a href="{{ '/education/crypto/wiki/defi/' | relative_url }}">DeFi（去中心化金融）</a>〉。同好的截圖為教材示意，情境虛構。</p>
+    <div class="ae-widget ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-search" aria-hidden="true"></i>先找 10 秒：哪幾格變了，哪幾格沒變？</div>
+      <div class="ae-scrs">
+        <figure class="ae-scr"><p class="ae-scr__t">借貸程式・借錢那天</p><dl><div><dt>押著</dt><dd>甲幣 4 枚</dd></div><div><dt>甲幣一枚</dt><dd>50 美元</dd></div><div><dt>擔保品</dt><dd>200 美元</dd></div><div><dt>借款</dt><dd>100 美元</dd></div><div><dt>健康度</dt><dd>1.6</dd></div></dl><figcaption>借到的 100 枚穩定幣，當天就拿去付款了。</figcaption></figure>
+        <figure class="ae-scr"><p class="ae-scr__t">借貸程式・今天</p><dl><div><dt>押著</dt><dd>甲幣 4 枚</dd></div><div><dt>甲幣一枚</dt><dd>35 美元</dd></div><div><dt>擔保品</dt><dd>140 美元</dd></div><div><dt>借款</dt><dd>100 美元</dd></div><div class="is-bad"><dt>健康度</dt><dd>1.12<br>小心，離清算很近了</dd></div></dl><p class="ae-scr__b"><span>補押擔保品</span><span style="margin-top:.5rem">先還一部分</span></p><figcaption>警示底下那兩顆按鈕，就是補救的地方。</figcaption></figure>
+      </div>
+      <details class="ae-reveal"><summary>找好了，看答案</summary><div><b>變的是價錢，還有跟著價錢算的兩格。</b>甲幣一枚從 50 掉到 35 美元，同樣 4 枚只值 140 美元了，健康度也從 1.6 掉到 1.12。押了幾枚、借了多少，都沒變。</div></details>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p><b>手上有 200 美元的幣，要付的只有 100，為什麼不賣掉一半就好？</b>賣掉最單純：付完款剩 2 枚，誰也不欠。可是他想把 4 枚都留著，所以拿去押，改用借的。以太坊官方網站介紹借款時也寫到這種用法：不用賣掉手上的幣，就有錢可以付款。</p>
+      <p>留著 4 枚有代價。從那天起他欠 100 枚穩定幣，利息一直算；甲幣一跌，還會像今天這樣跳警示。</p>
+      <p>跟銀行借錢，銀行會看你的收入和信用。鏈上的借貸程式不認識你，只看你押了什麼。借錢時押進合約、擔保自己會還的東西，叫<b>擔保品</b>，截圖上就是那 4 枚甲幣。人跑了，程式也找不到人要，所以押進去的要比借到的值錢，這叫<b>超額抵押</b>（{% include ai-learn/chref.html module=mod slug="peg" anchor="three-ways" label="第一幕" %}提過）。也沒有約定哪一天要還：擔保夠，就能一直借著；不夠，馬上會有人來處理。</p>
+    </div>
+    <details class="ae-more"><summary>打開看：以太坊官網和國際組織的報告怎麼寫</summary><div class="ae-prose">
+      <p>以太坊官方網站寫，這類借款改要借款人提供擔保品，借不還，出借的一方會自動拿到它。金融穩定委員會 2023 年的報告寫，這類借貸靠擔保品、不評估借款人的信用，參與的人通常互不知道身分；因為缺少彼此信任的關係，借款幾乎都用加密資產足額擔保，平台也常要求擔保品比借款值錢。同一份報告寫，這類借款沒有約定的到期日，隨時可以還。</p>
+      <p>一套借貸程式的官方文件也寫，它的每一筆借款都超額抵押，擔保品的價值必須高於借款；只要一直維持超額抵押，借款就一直開著。</p>
+    </div></details>
+    <p class="ae-tip ae-mt"><b>讀完這一幕，你能：</b>看懂「擔保品」「借款」「健康度」三個數字的關係，算出擔保品跌到多少會碰線。</p>
+    <p class="ae-key"><small>只記一句</small>鏈上借錢不看信用，看擔保品：押進去的要比借到的值錢。</p>
+    <p class="ae-source">出處：ethereum.org〈<a href="https://ethereum.org/en/defi/" target="_blank" rel="noopener">Decentralized finance (DeFi)</a>〉（“the borrower must put up collateral that the lender will automatically receive if their loan is not repaid.”；“Borrowing can give you access to the funds you need without needing to sell your ETH”，這一句 2026-12-31 查閱；頁面列有真實服務名稱，僅作出處，不是推薦）；金融穩定委員會〈<a href="https://www.fsb.org/uploads/P160223.pdf" target="_blank" rel="noopener">The Financial Stability Risks of Decentralised Finance</a>〉（2023-02-16；PDF 第 17 頁、報告頁碼 13：“rely on collateral rather than an assessment of borrowers’ creditworthiness. The identities of the participants are typically unknown.”；PDF 第 18 頁、報告頁碼 14：“DeFi loans have no specified maturity (sometimes they are referred as being “perpetual”) and can be repaid at any time. Because of the lack of a trusted counterparty relationship … DeFi loans are almost always fully secured with crypto-assets as collateral.”；“lending platforms often require over-collateralisation”）；一套借貸程式的官方文件：Aave V3〈<a href="https://aave.com/docs/aave-v3/overview" target="_blank" rel="noopener">Overview</a>〉（“Positions are always over-collateralized, meaning the collateral value must exceed the borrowed amount.”；“Borrowers can repay at any time, and positions remain open as long as over-collateralization is maintained.”；僅作出處，不是推薦）（皆 2026-12-11 開啟原文核對）。知識庫：〈<a href="{{ '/education/crypto/wiki/defi/' | relative_url }}">DeFi（去中心化金融）</a>〉。兩張截圖為教材示意，不是任何一家的真實畫面，情境虛構；警示和兩個補救辦法的說法，參考一套借貸程式公開的<a href="https://github.com/aave/interface/blob/main/src/locales/en/messages.po" target="_blank" rel="noopener">介面文字檔</a>（“Be careful - You are very close to liquidation. Consider depositing more collateral or paying down some of your borrowed positions”，2026-12-31 查閱；僅作出處，不是推薦）。</p>
+  </div>
+</section>
+
+<section id="health" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-speedometer2" aria-hidden="true"></i>健康度</span>
+      <h2>健康度：擔保夠不夠，用一個數字看</h2>
+    </div>
+    <div class="ae-prose">
+      <p>今天那張截圖上的 1.12 怎麼來的？拿同一張截圖上的數字，三步就算得出來：</p>
+    </div>
+    <ol class="ae-numlist ae-mt">
+      <li><span><b>押著的值多少：</b>4 枚 × 35 美元 ＝ 140 美元。</span></li>
+      <li><span><b>先打個折：</b>140 × 0.8 ＝ 112 美元。那套程式替每種擔保品訂了一個比例，這裡假設打八折。</span></li>
+      <li><span><b>除以借款：</b>112 ÷ 100 ＝ 1.12。借的 100 枚穩定幣，以每枚 1 美元計。</span></li>
+    </ol>
+    <div class="ae-prose ae-mt">
+      <p>有一套借貸程式的文件把這個數字叫 Health Factor，這裡叫<b>健康度</b>，用來看擔保夠不夠。<b>低於 1，就可能被清算。</b>各套借貸程式的算法和名稱不一定一樣。</p>
+      <p>先猜一下：甲幣一枚跌到幾美元，健康度會掉到 1？</p>
+    </div>
+    <div class="ae-dg" data-ae-steps data-loop-to="1">
+      <p class="ae-dg__title"><i class="bi bi-graph-down" aria-hidden="true"></i>每按一次「下一步」，甲幣換一個價錢；看「健康度」掉到多少</p>
+      <div class="ae-steps">
+        <div class="ae-step" data-status="第 1 步：每枚 50 美元，健康度 1.6。"><span class="ae-num">1</span><h3>每枚 50 美元</h3><div class="ae-mini"><span class="ae-chip">擔保品 200 美元</span><span class="ae-chip ae-chip--blue">健康度 1.6</span></div><p>200 × 0.8 ÷ 100 ＝ 1.6，離 1 還很遠。</p></div>
+        <div class="ae-step" data-status="第 2 步：每枚 35 美元，健康度 1.12。"><span class="ae-num">2</span><h3>跌到每枚 35 美元</h3><div class="ae-mini"><span class="ae-chip">擔保品 140 美元</span><span class="ae-chip ae-chip--blue">健康度 1.12</span></div><p>140 × 0.8 ÷ 100 ＝ 1.12。畫面開始跳警示。</p></div>
+        <div class="ae-step" data-status="第 3 步：每枚 31.25 美元，健康度剛好 1。"><span class="ae-num">3</span><h3>跌到每枚 31.25 美元</h3><div class="ae-mini"><span class="ae-chip">擔保品 125 美元</span><span class="ae-chip ae-chip--next">健康度 1.0</span></div><p>125 × 0.8 ÷ 100 ＝ 1，剛好在線上；再跌一點就低於 1。</p></div>
+        <div class="ae-step" data-status="第 4 步：每枚 30 美元，健康度 0.96，低於 1。"><span class="ae-num">4</span><h3>跌到每枚 30 美元</h3><div class="ae-mini"><span class="ae-chip">擔保品 120 美元</span><span class="ae-chip ae-chip--next">健康度 0.96</span></div><p>120 × 0.8 ÷ 100 ＝ 0.96，低於 1：這時別人就可以來清算。</p></div>
+      </div>
+      <div class="ae-steps-controls">
+        <button type="button" class="ae-btn" data-step="prev">← 上一步</button>
+        <button type="button" class="ae-btn ae-btn--primary" data-step="next">下一步 →</button>
+        <span class="ae-steps-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>答案是 31.25 美元。反過來算就有：4 枚 × 價錢 × 0.8 ＝ 100，價錢＝31.25。</p>
+      <p><b>今天還有 1.12，他可以做什麼？</b>文件寫了兩個辦法，就是截圖上那兩顆按鈕。補押 1 枚甲幣（值 35 美元），或先還 20 枚穩定幣，健康度都會回到 1.4。不過文件也提醒，沒有哪一個健康度數字，對每一種擔保品都算安全，要看它的價格起伏多大。</p>
+    </div>
+    <figure class="ae-fig ae-mt">
+      <a class="portfolio-lightbox" data-gallery="defi-and-stablecoins-lending" data-type="image" href="{{ '/assets/img/diagrams/defi-and-stablecoins/ds-health-line.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/diagrams/defi-and-stablecoins/ds-health-line-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/diagrams/defi-and-stablecoins/ds-health-line.svg' | relative_url }}" width="1040" height="640" loading="lazy" alt="上半段：甲幣每枚 50、35、31.25、30 美元時，健康度分別是 1.6、1.12、1.0、0.96；1.0 處畫一條紅線，低於 1 可被清算。下半段：清算三步。清算人替借款人還 50 枚穩定幣；拿走值 52.5 美元的甲幣，也就是 1.75 枚；借款人剩 2.25 枚甲幣、借款 50，健康度回到 1.08。打八折、最多還一半與 5% 獎勵是示意規則，以一套借貸程式的文件為例。">
+        </picture>
+      </a>
+      <figcaption>圖：上半段是這一段的四個價格，下半段是下一段要講的清算。規則與數字都是示意，依一套借貸程式的官方文件整理（2026-12-11 查）。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <div class="ae-prose ae-mt">
+      <p><b>打掉的那兩成，是留給誰的？</b>拿兩個價錢來比就看得出來：</p>
+    </div>
+    <div class="ae-datatable-wrap">
+      <table class="ae-datatable ae-datatable--text">
+        <caption class="visually-hidden">甲幣一枚 31.25 美元和 25 美元時，賣掉 4 枚拿到多少、打八折後算多少、還完剩多少</caption>
+        <thead><tr><th scope="col">甲幣一枚</th><th scope="col">31.25 美元</th><th scope="col">25 美元</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">4 枚賣掉</th><td>125 美元</td><td>100 美元</td></tr>
+          <tr><th scope="row">打八折後</th><td>100 美元</td><td>80 美元</td></tr>
+          <tr><th scope="row">欠的</th><td>100 美元</td><td>100 美元</td></tr>
+          <tr><th scope="row">健康度</th><td>1，在這裡畫線</td><td>0.8</td></tr>
+          <tr><th scope="row">賣掉還完</th><td><b>還多 25 美元</b></td><td><b>一點都不剩</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>等到 25 美元才處理，再跌一點就不夠還了。所以那 25 美元的緩衝，是替把錢放進池子的人留的；對同好來說，代價是更早碰線。（這是本教材的說法，文件只寫每種擔保品有一個比例。）</p>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒</div>
+      <details class="ae-reveal"><summary>價錢剛好停在 31.25 美元，這時有人送出清算，會成功嗎？</summary><div><b>不會。</b>那套程式的合約寫的條件是健康度「小於 1」，剛好等於 1 還不算，送出也會被退回。再跌 0.01 美元就不一樣了：4 × 31.24 × 0.8 ÷ 100 ＝ 0.99968，小於 1，放行。</div></details>
+      <details class="ae-reveal"><summary>甲幣沒有再跌，只有利息越欠越多，健康度也會低於 1 嗎？</summary><div><b>會。</b>除的是欠款，利息也算在裡面。甲幣一直停在 35 美元，打折後就一直是 112 美元；欠的從 100 慢慢長到超過 112，健康度就低於 1 了。用年利率 6% 算，放著不還大約兩年（利率怎麼來，這一幕最後一段講）。</div></details>
+    </div>
+    <p class="ae-key"><small>只記一句</small>健康度＝打折後的擔保品價值 ÷ 借款；跌破 1 就可能被清算。</p>
+    <p class="ae-source">出處：一套借貸程式的官方文件：Aave〈<a href="https://aave.com/help/borrowing/liquidations" target="_blank" rel="noopener">Health Factor &amp; Liquidations</a>〉（說明中心；“Health Factor = (Total Collateral Value * Weighted Average Liquidation Threshold) / Total Borrow Value”；“a health factor below 1 signaling the risk of liquidation”；“To improve your health factor, you can either supply more collateral or repay part of your borrow position.”；“There is no universally "safe" health factor, as this depends on the volatility and correlation of your assets.”；該頁另列的管理工具僅作出處，不是推薦）、Aave V3〈<a href="https://aave.com/docs/aave-v3/overview" target="_blank" rel="noopener">Overview</a>〉（“The Health Factor moves with collateral and debt values (prices from oracles and accrued interest).”）（皆 2026-12-11 開啟原文核對；僅作出處，不是推薦）。等於 1 時不能清算，依那套程式公開的合約原始碼 <a href="https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/ValidationLogic.sol" target="_blank" rel="noopener">ValidationLogic.sol</a>（清算前要通過 “params.healthFactor &lt; HEALTH_FACTOR_LIQUIDATION_THRESHOLD”，這個門檻的值就是 1；2026-12-31 查閱）。打八折是本教材的示意比例；4 枚、50 美元、100 枚等數字為示意，以 Node.js 自行驗算。同好的借款為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="liquidation" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-shield-exclamation" aria-hidden="true"></i>清算</span>
+      <h2>健康度低於 1：別人替你還債，折價拿走擔保品</h2>
+    </div>
+    <div class="ae-prose">
+      <p>甲幣跌到 30 美元，同好的健康度變成 0.96。他正在睡覺，什麼都沒按。可是有人寫了程式整天盯著，像這樣：</p>
+    </div>
+    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+      <figure class="ae-scr"><p class="ae-scr__t">清算人的程式・正在盯的借款</p><dl><div><dt>0x71…C4</dt><dd>健康度 1.85</dd></div><div><dt>0x2E…90</dt><dd>健康度 1.03</dd></div><div class="is-bad"><dt>0x8A…1F</dt><dd>健康度 0.96，可以清算</dd></div></dl><figcaption>帳本是公開的，哪個地址押了多少、借了多少，誰都查得到。看得到地址，看不到是誰。</figcaption></figure>
+      <ol class="ae-numlist">
+        <li><span><b>誰都可以動手。</b>健康度低於 1，任何人都能來當<b>清算人</b>。</span></li>
+        <li><span><b>替他還債，拿走擔保品。</b>替同好還掉一部分，拿走等值的甲幣。</span></li>
+        <li><span><b>再多拿一點。</b>多拿的叫<b>清算獎勵</b>，等於打折買到甲幣，所以有人搶著做。</span></li>
+      </ol>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>這整件事叫<b>清算</b>：擔保不夠時，擔保品被拿去抵債。這是其中一套借貸程式的規則，文件寫一次能替他還多少有上限，依健康度和借款大小而定。這裡用兩條示意規則：這次最多替他還一半，清算人多拿 5%。</p>
+    </div>
+    <div class="ae-dg" data-ae-steps data-loop-to="1">
+      <p class="ae-dg__title"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i>按「下一步」看一次清算（示意規則：最多還一半、獎勵 5%）</p>
+      <div class="ae-steps">
+        <div class="ae-step" data-status="第 1 步：健康度 0.96，可以被清算。"><span class="ae-num">1</span><h3>健康度跌破 1</h3><div class="ae-mini"><span class="ae-chip ae-chip--next">0.96</span></div><p>擔保品 4 枚 × 30 美元＝120 美元，借款 100。在這套程式裡，低於 1 就可以被清算，不等他補。</p></div>
+        <div class="ae-step" data-status="第 2 步：替他還 50 枚，是借款的一半。"><span class="ae-num">2</span><h3>清算人替他還 50 枚</h3><div class="ae-mini"><span class="ae-chip">借款 100 → 50</span></div><p>搶到第一個的清算人，自己拿出 50 枚穩定幣還進借貸池，替他還掉一半的債。同好的手上沒有收到錢。</p></div>
+        <div class="ae-step" data-status="第 3 步：拿走 1.75 枚，值 52.5 美元。"><span class="ae-num">3</span><h3>清算人拿走 1.75 枚甲幣</h3><div class="ae-mini"><span class="ae-chip">50 × 1.05 ＝ 52.5 美元</span></div><p>還 50，拿走值 52.5 美元的擔保品：52.5 ÷ 30 ＝ 1.75 枚。多出的 2.5 美元就是清算獎勵。</p></div>
+        <div class="ae-step" data-status="第 4 步：剩 2.25 枚、欠 50，健康度 1.08。"><span class="ae-num">4</span><h3>剩下的擔保品和借款</h3><div class="ae-mini"><span class="ae-chip">甲幣 2.25 枚（67.5 美元）</span><span class="ae-chip ae-chip--blue">健康度 1.08</span></div><p>67.5 × 0.8 ÷ 50 ＝ 1.08。他被拿走的擔保品，比被還掉的債多 2.5 美元；之後甲幣漲回來，那 1.75 枚也拿不回來。</p></div>
+      </div>
+      <div class="ae-steps-controls">
+        <button type="button" class="ae-btn" data-step="prev">← 上一步</button>
+        <button type="button" class="ae-btn ae-btn--primary" data-step="next">下一步 →</button>
+        <span class="ae-steps-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="ae-widget ae-widget--flat ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>先想 10 秒：同一秒，大家都按了</div>
+      <details class="ae-reveal"><summary>兩個清算人同時送出，程式認哪一個？</summary><div><b>認排在前面的那一筆。</b>同一頁帳裡的交易有先後，一筆一筆照順序做。第一筆替他還了 50 枚、拿走 1.75 枚甲幣；輪到第二筆時，健康度已經回到 1.08，不符合「小於 1」，整筆退回。它已經收進這一頁帳，手續費照扣（{% include ai-learn/chref.html module=st3 slug="gas" anchor="more-work" label="第 3 站第二幕" %}講過）。</div></details>
+      <details class="ae-reveal"><summary>同好剛好醒來，也在同一秒還錢，來得及嗎？</summary><div><b>一樣看誰排在前面。</b>這時他只要先還 5 枚，健康度就回到 1.01（96 ÷ 95）。他那筆排在前面，清算就會被退回；清算排在前面，那 1.75 枚已經是別人的了。</div></details>
+    </div>
+    <details class="ae-more"><summary>打開看：別套程式怎麼清算，還有新聞裡另一種「清算」</summary>
+      <div class="ae-prose"><p>「別人替你還債、折價拿走擔保品」只是其中一套程式的做法，清算不是每一套都這樣。另外兩種一手說法，各一句：</p></div>
+      <ul class="ae-iconlist ae-mt">
+        <li data-c="slate"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span><b>程式自動處分。</b>金融穩定委員會的報告寫，借款人要隨時維持擔保要求，在規定的幾小時或幾分鐘內沒有補足，擔保品就被自動處分。</span></li>
+        <li data-c="slate"><i class="bi bi-basket" aria-hidden="true"></i><span><b>拿去拍賣，加收罰金。</b>{% include ai-learn/chref.html module=mod slug="peg" anchor="three-ways" label="第一幕" %}講的「押更多」那種穩定幣，背後那套系統的文件寫，擔保不足時，擔保品會被自動移走，隨即開拍賣換回穩定幣，每種擔保品另有清算罰金。</span></li>
+      </ul>
+      <p class="ae-tip ae-mt"><b>同一個詞，兩件事：</b>這一站說的「清算」，只指擔保品被拿去抵債。新聞裡說的款項清算，指錢真的轉到該收的人手上，是另一件事，見知識庫〈<a href="{{ '/education/crypto/wiki/settlement/' | relative_url }}">結算</a>〉。</p>
+    </details>
+    <p class="ae-tip ae-mt"><b>所以對你有什麼差別：</b>程式不會先等你補錢，被拿走的擔保品，還比替你還掉的債多一截。打算下個月還，也來不及。</p>
+    <p class="ae-key"><small>只記一句</small>健康度低於 1 就可能被清算；在這套程式裡，是別人替你還一部分債、折價拿走你的擔保品。</p>
+    <p class="ae-source">出處：一套借貸程式的官方文件：Aave〈<a href="https://aave.com/help/borrowing/liquidations" target="_blank" rel="noopener">Health Factor &amp; Liquidations</a>〉（說明中心；“A liquidation in the Aave Protocol occurs when a borrower's health factor falls below 1”；“During liquidation, the liquidator repays debt on behalf of the borrower and receives an equivalent value plus a liquidation bonus from the borrower's collateral.”；“Liquidations are permissionless, meaning any network participant can initiate the process”；清算人 “submit transactions with high priority in the attempt to be first to execute the liquidation”；要搶得到，多半得靠自己寫的程式：“successful liquidations often necessitate custom-coded bots or scripts that automate monitoring and execution”；可清算的上限依健康度與擔保品、借款的金額而定，例如健康度高於 0.95 且擔保品與債務各至少 2,000 美元時最多 50%，金額較小或健康度更低時可到 100%；本例金額很小，「最多還一半」與 5% 都是本教材的示意規則，不是該文件對這個例子的規定）；另一套借貸程式的官方文件：Compound v2〈<a href="https://docs.compound.xyz/v2/comptroller/" target="_blank" rel="noopener">Comptroller</a>〉（“A non-zero shortfall value indicates the account is currently below his/her collateral requirement and is subject to liquidation.”；Liquidation Incentive：“The additional collateral given to liquidators as an incentive to perform liquidation of underwater accounts.”）；金融穩定委員會〈<a href="https://www.fsb.org/uploads/P160223.pdf" target="_blank" rel="noopener">The Financial Stability Risks of Decentralised Finance</a>〉（PDF 第 18 頁：“borrowers must meet the collateral requirements at all times within a predetermined range of hours or minutes and, if additional collateral is not provided, the collateral is automatically liquidated.”）；第一幕那種穩定幣背後系統的官方文件：Sky 開發者文件〈<a href="https://developers.skyeco.com/protocol/vaults/collateral-liquidation/" target="_blank" rel="noopener">Collateral Liquidation</a>〉（“a liquidation is the automatic transfer of collateral from an insufficiently collateralized Vault”；“an auction is started promptly to sell the transferred collateral …”；參數 chop：“Liquidation Penalty per collateral”）（皆 2026-12-11 開啟原文核對；協定文件皆僅作出處，不是推薦）。知識庫：〈<a href="{{ '/education/crypto/wiki/defi-how-it-works/' | relative_url }}">沒有銀行行員，鏈上的借錢和換幣是誰在處理？</a>〉、〈<a href="{{ '/education/crypto/wiki/stablecoin-types/' | relative_url }}">穩定幣都說自己值一美元，它們靠什麼撐住？</a>〉。清算人怎麼找到可以清算的借款，見 ethereum.org〈<a href="https://ethereum.org/en/developers/docs/mev/" target="_blank" rel="noopener">Maximal extractable value (MEV)</a>〉（“Searchers compete to parse blockchain data as fast as possible to determine which borrowers can be liquidated and be the first to submit a liquidation transaction”）；同一頁帳裡的交易有先後，見 ethereum.org〈<a href="https://ethereum.org/en/developers/docs/blocks/" target="_blank" rel="noopener">Blocks</a>〉（“transactions within blocks are strictly ordered as well”）（皆 2026-12-31 查閱）。清算人的畫面與三個地址為教材示意；清算算例以 Node.js 自行驗算，同好的借款情境虛構。</p>
+  </div>
+</section>
+
+<section id="vs-margin" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-signpost-split" aria-hidden="true"></i>和強制平倉比</span>
+      <h2>清算完他還欠 50 枚：和第 1 站的強制平倉差在哪</h2>
+    </div>
+    <div class="ae-prose">
+      <p>{% include ai-learn/chref.html module=st1 slug="judge" anchor="leverage" label="第 1 站第五幕〈判斷〉" %}的小雨，放 1,000 元、開 10 倍，押 10,000 元「會漲」。價格跌了 7.5%，平台沒問過小雨，直接動手。同好也沒有人先問過他。把兩個人最後的畫面放在一起看：</p>
+    </div>
+    <div class="ae-widget ae-mt">
+      <div class="ae-widget__label"><i class="bi bi-search" aria-hidden="true"></i>先找 10 秒：哪一個已經結束，哪一個還沒？</div>
+      <div class="ae-scrs">
+        <figure class="ae-scr"><p class="ae-scr__t">小雨的手機・平台動手以後</p><dl><div><dt>押「會漲」</dt><dd>10,000 元，全部賣掉了</dd></div><div><dt>拿回</dt><dd>250 元</dd></div><div class="is-key"><dt>這筆押注</dt><dd>整筆結束</dd></div></dl><figcaption>之後漲跌，都和小雨沒關係了。</figcaption></figure>
+        <figure class="ae-scr"><p class="ae-scr__t">同好的手機・清算以後</p><dl><div><dt>還押著</dt><dd>甲幣 2.25 枚</dd></div><div><dt>還欠</dt><dd>50 枚穩定幣</dd></div><div class="is-key"><dt>這筆借款</dt><dd>還開著，健康度 1.08</dd></div></dl><figcaption>利息照算。就算不計利息，甲幣跌到 27.77 美元，又會再來一次。</figcaption></figure>
+      </div>
+      <details class="ae-reveal"><summary>他還欠 50 枚，為什麼這筆借款沒有一起結束？</summary><div><b>因為補到夠了，就先停。</b>這個例子裡，清算人一次最多替他還一半。還完健康度回到 1.08，不低於 1，別人就不能再動他；剩下的 50 枚還是他欠的，2.25 枚也還是他押著的。健康度掉得更低，或金額很小的時候，那套程式的文件也允許一次全部還掉。<br>小雨那邊，平台要的是整筆押注趕快結束：10,000 元的份量全賣掉，賠的從小雨的 1,000 元扣，剩多少還多少。</div></details>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>平台對小雨做的事，叫<b>強制平倉</b>：虧到<b>保證金</b>（小雨自己放進去的 1,000 元）快扛不住，平台就把整個<b>部位</b>（押上去的總金額 10,000 元）結清。鏈上清算誰都可以動手，做的是替你還一部分債、折價拿走一部分擔保品。</p>
+    </div>
+    <details class="ae-more"><summary>打開看：強制平倉和鏈上清算，逐項比五件事</summary><ul class="ae-iconlist ae-mt">
+      <li data-c="slate"><i class="bi bi-check2-circle" aria-hidden="true"></i><span><b>一樣：不等你同意。</b>兩邊都是擔保不夠就動手。</span></li>
+      <li data-c="slate"><i class="bi bi-check2-circle" aria-hidden="true"></i><span><b>一樣：漲回來也要不回去。</b>小雨的押注已經結束；同好被拿走的 1.75 枚也拿不回來。</span></li>
+      <li data-c="key"><i class="bi bi-people" aria-hidden="true"></i><span><b>不一樣：誰動手。</b>小雨那邊是平台；鏈上任何人都能當清算人，通常是搶先送出交易的那一個。</span></li>
+      <li data-c="key"><i class="bi bi-scissors" aria-hidden="true"></i><span><b>不一樣：做到哪裡。</b>強制平倉把整筆結清；鏈上清算替你還一部分債，用打折的價格拿走一部分擔保品，剩下的借款還開著。</span></li>
+      <li data-c="key"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span><b>不一樣：規則寫在哪。</b>平台有自己訂的保證金規則；鏈上的寫在合約和那套程式公開的文件裡。</span></li>
+    </ul></details>
+    <p class="ae-key"><small>只記一句</small>強制平倉和鏈上清算都不等你同意；差在誰動手，以及是結清部位，還是替你還債、折價拿走擔保品。</p>
+    <p class="ae-source">出處：強制平倉見{% include ai-learn/chref.html module=st1 slug="judge" anchor="leverage" label="第 1 站第五幕〈判斷〉" %}；鏈上清算見上一段出處（Aave〈<a href="https://aave.com/help/borrowing/liquidations" target="_blank" rel="noopener">Health Factor &amp; Liquidations</a>〉：“Liquidations are permissionless”；清算人 “submit transactions with high priority in the attempt to be first to execute the liquidation”，2026-12-11 開啟原文核對；僅作出處，不是推薦）。健康度 0.95 以下，或擔保品、借款任一邊不到 2,000 美元時，那份文件允許一次還到 100%，見同一頁。兩張畫面為教材示意；27.77 美元由 50 ÷ 0.8 ÷ 2.25 ≈ 27.78 算出，低於它健康度就小於 1。對照為本教材整理。</p>
+  </div>
+</section>
+
+<section id="price-source" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-link-45deg" aria-hidden="true"></i>價格從哪來</span>
+      <h2>健康度用的價格，是預言機送進來的</h2>
+    </div>
+    <div class="ae-prose">
+      <p>算健康度要用甲幣的價格，可是合約讀不到帳本以外的事。{% include ai-learn/chref.html module=st3 slug="contract" anchor="three-questions" label="第 3 站第一幕〈合約〉" %}說過，有一種程式專門替合約送外面的消息進來，叫<a href="{{ '/education/crypto/wiki/oracle/' | relative_url }}">預言機</a>；送進來的資料錯了，合約就照錯的資料辦。甲幣現在一枚多少錢，也是這樣送進來的。</p>
+      <p>假設甲幣今天其實是 35 美元，預言機卻送成 30。照 35 算，健康度是 1.12，沒事；程式手上只有 30，算出來是 0.96，清算就放行了。擔保其實夠的人，1.75 枚一樣被拿走。</p>
+      <p><b>後來查出是弄錯的，幣還得回來嗎？</b>那 1.75 枚已經記在別人名下，合約不會自己倒回去。要不要賠、錢從哪裡來，得由管這套程式的人決定。2026 年 3 月就真的發生過：一套借貸程式的價格設定沒對齊，把一種幣算低了大約 2.85%，34 個帳戶因此被清算。負責風險的團隊公開檢討，接著有人提案，從那套程式的公庫撥錢賠給他們。</p>
+    </div>
+    <details class="ae-more"><summary>打開看：價格來源還會怎麼出錯</summary><div class="ae-prose"><p>以太坊官方文件寫，預言機被竄改，合約就會照錯的資料執行。鏈上的價格來源還可能被操縱，見知識庫〈<a href="{{ '/education/crypto/wiki/defi-how-it-works/' | relative_url }}">沒有銀行行員，鏈上的借錢和換幣是誰在處理？</a>〉；知識庫〈<a href="{{ '/education/crypto/wiki/oracle-failures/' | relative_url }}">裁判也會出錯</a>〉則用預測市場的另一類例子，講送進帳本的資料怎麼出錯。</p></div></details>
+    <p class="ae-tip ae-tip--warn ae-mt"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><span><b>大跌時，清算會讓跌勢更重：</b>小雨那筆被賣掉以後，阿宏也跟著碰線，鏈上也會這樣。金融穩定委員會的報告寫，市場緊繃時，被清算的擔保品可能得在買家很少的市場裡硬賣，把價格壓得更低，還會波及其他人；智能合約自動處分擔保品，是這類市場往下崩時特別劇烈的主要原因之一。同好的甲幣，可能跌得比他預期的還快。</span></p>
+    <p class="ae-key"><small>只記一句</small>健康度用的價格靠預言機送進來；價格錯了，合約照錯的價格清算。</p>
+    <p class="ae-source">出處：ethereum.org〈<a href="https://ethereum.org/en/developers/docs/oracles/" target="_blank" rel="noopener">Oracles</a>〉（“If the oracle becomes corrupt, smart contracts will execute based on bad data.”；開發者文件，僅作出處，不是推薦）；ethereum.org〈<a href="https://ethereum.org/en/developers/docs/smart-contracts/security/" target="_blank" rel="noopener">Smart contract security</a>〉（“if the oracle is corrupted and sends incorrect information onchain, smart contracts will execute based on erroneous inputs”；預言機 “are open to manipulation”；開發者文件，僅作出處，不是推薦）；一套借貸程式的官方文件：Aave V3〈<a href="https://aave.com/docs/aave-v3/overview" target="_blank" rel="noopener">Overview</a>〉（“The Health Factor moves with collateral and debt values (prices from oracles and accrued interest).”；僅作出處，不是推薦）；金融穩定委員會〈<a href="https://www.fsb.org/uploads/P160223.pdf" target="_blank" rel="noopener">The Financial Stability Risks of Decentralised Finance</a>〉（PDF 第 24–25 頁：“If these liquidations occur under stressed conditions, collateral may be forcibly liquidated into a market with low liquidity, pushing collateral prices down further, and spreading contagion.”；PDF 第 5 頁：“The automatic liquidation of collateral in smart contracts … is a primary reason why deleveraging dynamics in DeFi can be especially disruptive.”）（皆 2026-12-11 開啟原文核對）。2026 年 3 月那一次：Aave 治理論壇的<a href="https://governance.aave.com/t/post-mortem-exchange-rate-misallignment-on-wsteth-core-and-prime-instances/24269" target="_blank" rel="noopener">事後檢討</a>（2026-03-10；價格低了約 2.85%、34 個帳戶；兩篇的日期都照世界標準時間）與<a href="https://governance.aave.com/t/direct-to-aip-wsteth-capo-oracle-incident-user-reimbursement/24275" target="_blank" rel="noopener">賠償提案</a>（2026-03-11；4 月 1 日的討論串裡，有人回報錢已經發下來，也有人說其中一筆少了）（皆 2026-12-31 查閱；僅作出處，不是推薦）。35 送成 30 為教材示意。同好的處境為教材示意，情境虛構。</p>
   </div>
 </section>
 
@@ -61,8 +253,9 @@ takeaways:
       <h2>利率怎麼來：看池子被借走多少</h2>
     </div>
     <div class="ae-prose">
-      <p>同好借出來的穩定幣，是從一個借貸池借的。以太坊官方網站寫，常見的做法是資金池：出借的人把錢放進池子，借錢的人從池子借。池子裡的錢被借走的比例，叫<b>使用率</b>。一套借貸程式的文件寫，利率跟著使用率調整，而且分兩段：使用率在一個預設的點以下，利率慢慢升；超過那個點，升得更快。這種兩段式是那一套程式文件寫的設計，不是每一套借貸程式都這樣。</p>
-      <p>用一條示意規則算算看：使用率 70% 以下，借款年利率＝使用率 × 10%；超過 70% 以後，使用率每多 1 個百分點，借款年利率就多 1 個百分點。</p>
+      <p>他還欠著的那筆，利息一直在算。這個利率沒有人每天在訂，是照公式算出來的。同好借到的穩定幣，是從一個借貸池拿的。以太坊官方網站寫，常見的做法是資金池：出借的人把錢放進池子，借錢的人從池子借。池子裡的錢被借走的比例，叫<b>使用率</b>。</p>
+      <p>有一套借貸程式的文件寫，利率跟著使用率調整，而且分兩段：在一個預設的點以下，利率慢慢升；超過那個點，升得更快。不是每一套都這樣。</p>
+      <p>用一條示意規則算算看（不是任何真實服務的設定或報價）：使用率 70% 以下，借款年利率＝使用率 × 10%；超過 70% 以後，使用率每多 1 個百分點，借款年利率就多 1 個百分點。</p>
     </div>
     <div class="ae-datatable-wrap">
       <table class="ae-datatable ae-datatable--text">
@@ -72,13 +265,13 @@ takeaways:
           <tr><th scope="row">30%</th><td>3%</td><td>30% × 10%</td></tr>
           <tr><th scope="row">60%</th><td>6%</td><td>60% × 10%</td></tr>
           <tr><th scope="row">70%</th><td>7%</td><td>70% × 10%，轉折點</td></tr>
-          <tr><th scope="row">90%</th><td>27%</td><td>7% ＋ 多出的 20 個百分點</td></tr>
+          <tr><th scope="row">71%</th><td>8%</td><td>過了轉折點，多 1 個百分點就加 1</td></tr>
+          <tr><th scope="row">90%</th><td>27%</td><td>90 － 70 ＝ 20，所以 7 ＋ 20</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="edu-table-hint">表格可以左右滑動。示意規則與數字，不是任何真實服務的設定或報價。</p>
     <div class="ae-prose ae-mt">
-      <p>存錢的人拿到的利息從哪來？文件寫，來自借款人付的利息，系統先扣下一部分。可以把扣下的這部分想成系統自己留下的一份（這是教材的說法；文件只寫存款人分到的，是扣掉這一部分之後的利息）。假設池子裡有 1,000 枚穩定幣、借走 600 枚，而且一整年都維持這樣：</p>
+      <p>存錢的人拿到的利息從哪來？文件寫，來自借款人付的利息，系統先扣下一部分。假設池子裡有 1,000 枚穩定幣、借走 600 枚，而且一整年都維持這樣：</p>
     </div>
     <p class="ae-copybox"><span class="ae-copybox__label">算式（示意數字，系統留一成也是示意）</span>使用率：600 ÷ 1,000 ＝ 60%，借款年利率 6%
 借款人一年付利息：600 × 6% ＝ 36 枚
@@ -88,132 +281,7 @@ takeaways:
       <p>如果很多人跑來借，借走 900 枚，使用率變 90%，借款年利率就跳到 27%。同好借的時候看到的利率，過幾天可能已經不同。</p>
     </div>
     <p class="ae-key"><small>只記一句</small>存錢的人拿的利息是借錢的人付的；池子被借走的越多，利率越高，今天的利率明天可能不同。</p>
-    <p class="ae-source">出處：ethereum.org〈<a href="https://ethereum.org/en/defi/" target="_blank" rel="noopener">Decentralized finance (DeFi)</a>〉（“Pool-based where lenders provide funds (liquidity) to a pool that borrowers can borrow from.”；頁面列有真實服務名稱，僅作出處，不是推薦）；一套借貸程式的官方文件：Aave V3〈Overview〉（“Interest rates adjust with utilization.”；“V3 uses an interest rate model based on two slopes with an optimal utilization point: below the optimal point, borrow rates rise with the first slope; above it, they rise faster with the second slope.”；“Supplier yields are funded by borrower interest net of the reserve factor.”）、〈Liquidity Pool〉（使用率 “measures the proportion of assets currently borrowed against the total supplied in the pool”；“Higher utilization rates lead to higher interest rates”）（皆 aave.com，2026-12-11 開啟原文核對；僅作出處，不是推薦）。70%、10%、一成都是本教材的示意規則，不是該文件的參數；以 Node.js 自行驗算。</p>
-  </div>
-</section>
-
-<section id="health" class="ae-lesson">
-  <div class="edu-container">
-    <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-speedometer2" aria-hidden="true"></i>健康度</span>
-      <h2>健康度：擔保夠不夠，用一個數字看</h2>
-    </div>
-    <div class="ae-prose">
-      <p>同好押了 4 枚甲幣，當時每枚 50 美元，共 200 美元；借出 100 枚穩定幣（以每枚 1 美元計）。</p>
-      <p>擔保夠不夠，有一套借貸程式用一個數字表示，文件叫它 Health Factor，這裡叫<b>健康度</b>：擔保品價值乘上那套程式替每種擔保品訂的一個比例，再除以借款。<b>低於 1，就可能被清算。</b>這裡把那個比例假設成打八折（示意比例）。為什麼要打折？可以把它想成留一段緩衝：擔保品的價格會跳動，先打個折再算，價格晃一下還不至於馬上不夠（這是教材的說法，不是文件原文）。「健康度」是那一套程式的叫法，各套借貸程式的算法和名稱不一定一樣。</p>
-      <p>甲幣開始跌。按「下一步」看健康度怎麼往下掉：</p>
-    </div>
-    <div class="ae-dg" data-ae-steps data-loop-to="1">
-      <p class="ae-dg__title"><i class="bi bi-graph-down" aria-hidden="true"></i>甲幣一路跌，健康度跟著掉</p>
-      <div class="ae-steps">
-        <div class="ae-step" data-status="第 1 步：甲幣每枚 50 美元，擔保品 200 美元，健康度 200 × 0.8 ÷ 100 ＝ 1.6。"><span class="ae-num">1</span><h3>每枚 50 美元</h3><div class="ae-mini"><span class="ae-chip">擔保品 200 美元</span><span class="ae-chip ae-chip--blue">健康度 1.6</span></div><p>200 × 0.8 ÷ 100 ＝ 1.6，離 1 還很遠。</p></div>
-        <div class="ae-step" data-status="第 2 步：甲幣跌到每枚 35 美元，擔保品 140 美元，健康度 1.12。"><span class="ae-num">2</span><h3>跌到每枚 35 美元</h3><div class="ae-mini"><span class="ae-chip">擔保品 140 美元</span><span class="ae-chip ae-chip--blue">健康度 1.12</span></div><p>140 × 0.8 ÷ 100 ＝ 1.12。畫面開始跳警示。</p></div>
-        <div class="ae-step" data-status="第 3 步：甲幣跌到每枚 31.25 美元，擔保品 125 美元，健康度剛好 1。"><span class="ae-num">3</span><h3>跌到每枚 31.25 美元</h3><div class="ae-mini"><span class="ae-chip">擔保品 125 美元</span><span class="ae-chip ae-chip--next">健康度 1.0</span></div><p>125 × 0.8 ÷ 100 ＝ 1，剛好在線上；再跌一點就低於 1。</p></div>
-        <div class="ae-step" data-status="第 4 步：甲幣跌到每枚 30 美元，擔保品 120 美元，健康度 0.96，低於 1，可以被清算。"><span class="ae-num">4</span><h3>跌到每枚 30 美元</h3><div class="ae-mini"><span class="ae-chip">擔保品 120 美元</span><span class="ae-chip ae-chip--next">健康度 0.96</span></div><p>120 × 0.8 ÷ 100 ＝ 0.96，低於 1：這時別人就可以來清算。</p></div>
-      </div>
-      <div class="ae-steps-controls">
-        <button type="button" class="ae-btn" data-step="prev">← 上一步</button>
-        <button type="button" class="ae-btn ae-btn--primary" data-step="next">下一步 →</button>
-        <span class="ae-steps-status" aria-live="polite"></span>
-      </div>
-    </div>
-    <div class="ae-prose ae-mt">
-      <p>反過來算：健康度剛好 1 的那個價格，就是碰線的價格。4 枚 × 價格 × 0.8 ＝ 100，價格＝31.25 美元。文件也寫，借款人想把健康度拉回來，可以補押擔保品，或先還一部分借款；文件還寫，沒有哪一個健康度數字，對每一種擔保品都算安全，要看擔保品的價格起伏多大。</p>
-    </div>
-    <figure class="ae-fig ae-mt">
-      <a class="portfolio-lightbox" data-gallery="defi-and-stablecoins-lending" data-type="image" href="{{ '/assets/img/diagrams/defi-and-stablecoins/ds-health-line.svg' | relative_url }}">
-        <picture>
-          <source media="(max-width: 767px)" srcset="{{ '/assets/img/diagrams/defi-and-stablecoins/ds-health-line-m.svg' | relative_url }}">
-          <img src="{{ '/assets/img/diagrams/defi-and-stablecoins/ds-health-line.svg' | relative_url }}" width="1040" height="640" loading="lazy" alt="上半段：甲幣每枚 50、35、31.25、30 美元時，健康度分別是 1.6、1.12、1.0、0.96；1.0 處畫一條紅線，低於 1 可被清算。下半段：清算三步。清算人替借款人還 50 枚穩定幣；拿走值 52.5 美元的甲幣，也就是 1.75 枚；借款人剩 2.25 枚甲幣、借款 50，健康度回到 1.08。打八折、最多還一半與 5% 獎勵是示意規則，以一套借貸程式的文件為例。">
-        </picture>
-      </a>
-      <figcaption>圖：上半段是這一段的四個價格；下半段是下一段要講的清算。依一套借貸程式的官方文件整理（2026-12-11 查），打八折、最多還一半、5% 獎勵與所有數字都是示意。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
-    </figure>
-    <p class="ae-key"><small>只記一句</small>健康度＝打折後的擔保品價值 ÷ 借款；跌破 1 就可能被清算。</p>
-    <p class="ae-source">出處：一套借貸程式的官方文件：Aave〈Health Factor &amp; Liquidations〉（aave.com 說明中心；“Health Factor = (Total Collateral Value * Weighted Average Liquidation Threshold) / Total Borrow Value”；“a health factor below 1 signaling the risk of liquidation”；“To improve your health factor, you can either supply more collateral or repay part of your borrow position.”；“There is no universally "safe" health factor, as this depends on the volatility and correlation of your assets.”；該頁另列的管理工具僅作出處，不是推薦）、Aave V3〈Overview〉（“The Health Factor moves with collateral and debt values (prices from oracles and accrued interest).”）（皆 2026-12-11 開啟原文核對；僅作出處，不是推薦）。打八折是本教材的示意比例；4 枚、50 美元、100 枚等數字為示意，以 Node.js 自行驗算。同好的借款為教材示意，情境虛構。</p>
-  </div>
-</section>
-
-<section id="liquidation" class="ae-lesson ae-lesson--alt">
-  <div class="edu-container">
-    <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-shield-exclamation" aria-hidden="true"></i>清算</span>
-      <h2>健康度低於 1：別人替你還債，折價拿走擔保品</h2>
-    </div>
-    <div class="ae-prose">
-      <p>甲幣跌到 30 美元，健康度 0.96。接下來會發生什麼？以其中一套借貸程式的文件為例：健康度低於 1，<b>任何人</b>都可以來當清算人，替同好還掉一部分債，再從他的擔保品裡拿走等值的部分，外加一筆<b>清算獎勵</b>（清算人多拿的那一點擔保品）。等於用打折的價格，買走他一部分擔保品。這整件事叫<b>清算</b>：擔保不夠時，擔保品被拿去抵債。</p>
-      <p>一次能替他還多少，文件寫有上限，依健康度和借款大小而定。這裡用兩條示意規則：這次最多替他還一半，清算人多拿 5%。</p>
-    </div>
-    <div class="ae-dg" data-ae-steps data-loop-to="1">
-      <p class="ae-dg__title"><i class="bi bi-bar-chart-steps" aria-hidden="true"></i>按「下一步」看一次清算（示意規則：最多還一半、獎勵 5%）</p>
-      <div class="ae-steps">
-        <div class="ae-step" data-status="第 1 步：甲幣每枚 30 美元，健康度 0.96，跌破 1，可以被清算。"><span class="ae-num">1</span><h3>健康度跌破 1</h3><div class="ae-mini"><span class="ae-chip ae-chip--next">0.96</span></div><p>擔保品 4 枚 × 30 美元＝120 美元，借款 100。在這套程式裡，低於 1 就可以被清算，不等他補。</p></div>
-        <div class="ae-step" data-status="第 2 步：清算人替他還掉 50 枚穩定幣，是借款的一半。"><span class="ae-num">2</span><h3>清算人替他還 50 枚</h3><div class="ae-mini"><span class="ae-chip">借款 100 → 50</span></div><p>搶先送出交易的清算人（誰都能當，而且有清算獎勵可拿，所以大家搶著送），付 50 枚穩定幣，替他還掉一半的債。</p></div>
-        <div class="ae-step" data-status="第 3 步：清算人拿走值 52.5 美元的甲幣，也就是 1.75 枚。"><span class="ae-num">3</span><h3>清算人拿走 1.75 枚甲幣</h3><div class="ae-mini"><span class="ae-chip">50 × 1.05 ＝ 52.5 美元</span></div><p>還 50，拿走值 52.5 美元的擔保品：52.5 ÷ 30 ＝ 1.75 枚。多出的 2.5 美元就是清算獎勵。</p></div>
-        <div class="ae-step" data-status="第 4 步：同好剩 2.25 枚甲幣、值 67.5 美元，借款 50，健康度回到 1.08。"><span class="ae-num">4</span><h3>剩下的擔保品和借款</h3><div class="ae-mini"><span class="ae-chip">甲幣 2.25 枚（67.5 美元）</span><span class="ae-chip ae-chip--blue">健康度 1.08</span></div><p>67.5 × 0.8 ÷ 50 ＝ 1.08。他被拿走的擔保品，比被還掉的債多 2.5 美元；之後甲幣漲回來，那 1.75 枚也拿不回來。</p></div>
-      </div>
-      <div class="ae-steps-controls">
-        <button type="button" class="ae-btn" data-step="prev">← 上一步</button>
-        <button type="button" class="ae-btn ae-btn--primary" data-step="next">下一步 →</button>
-        <span class="ae-steps-status" aria-live="polite"></span>
-      </div>
-    </div>
-    <div class="ae-prose ae-mt">
-      <p>上一段那張圖的下半段，把後三步畫成了三張卡。不過，「別人替你還債、折價拿走擔保品」只是其中一套程式的做法，清算不是每一套都這樣。另外兩種一手說法，各一句：</p>
-    </div>
-    <ul class="ae-iconlist">
-      <li data-c="slate"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span><b>程式自動處分。</b>金融穩定委員會的報告寫，借款人要隨時維持擔保要求，在規定的幾小時或幾分鐘內沒有補足，擔保品就被自動處分。</span></li>
-      <li data-c="slate"><i class="bi bi-basket" aria-hidden="true"></i><span><b>拿去拍賣，加收罰金。</b>{% include ai-learn/chref.html module=mod slug="peg" anchor="three-ways" label="第一幕" %}講的「押更多」那種穩定幣，背後那套系統的文件寫，擔保不足時，擔保品會被自動移走，隨即開拍賣換回穩定幣，每種擔保品另有清算罰金。</span></li>
-    </ul>
-    <p class="ae-tip ae-mt"><b>同一個詞，兩件事：</b>這一站說的「清算」，只指擔保品被拿去抵債。新聞裡說的款項清算，指錢真的轉到該收的人手上，是另一件事，見知識庫〈<a href="{{ '/education/crypto/wiki/settlement/' | relative_url }}">結算</a>〉。</p>
-    <p class="ae-key"><small>只記一句</small>健康度低於 1 就可能被清算；在這套程式裡，是別人替你還一部分債、折價拿走你的擔保品。</p>
-    <p class="ae-source">出處：一套借貸程式的官方文件：Aave〈Health Factor &amp; Liquidations〉（aave.com 說明中心；“A liquidation in the Aave Protocol occurs when a borrower's health factor falls below 1”；“During liquidation, the liquidator repays debt on behalf of the borrower and receives an equivalent value plus a liquidation bonus from the borrower's collateral.”；“Liquidations are permissionless, meaning any network participant can initiate the process”；清算人 “submit transactions with high priority in the attempt to be first to execute the liquidation”；可清算的上限依健康度與擔保品、借款的金額而定，例如健康度高於 0.95 且擔保品與債務各至少 2,000 美元時最多 50%，金額較小或健康度更低時可到 100%；本例金額很小，「最多還一半」與 5% 都是本教材的示意規則，不是該文件對這個例子的規定）；另一套借貸程式的官方文件：Compound v2〈Comptroller〉（docs.compound.xyz，舊網址已轉址；“A non-zero shortfall value indicates the account is currently below his/her collateral requirement and is subject to liquidation.”；Liquidation Incentive：“The additional collateral given to liquidators as an incentive to perform liquidation of underwater accounts.”）；金融穩定委員會〈<a href="https://www.fsb.org/uploads/P160223.pdf" target="_blank" rel="noopener">The Financial Stability Risks of Decentralised Finance</a>〉（PDF 第 18 頁：“borrowers must meet the collateral requirements at all times within a predetermined range of hours or minutes and, if additional collateral is not provided, the collateral is automatically liquidated.”）；第一幕那種穩定幣背後系統的官方文件：Sky 開發者文件〈Collateral Liquidation〉（developers.skyeco.com，原文件網址已轉址至此；“a liquidation is the automatic transfer of collateral from an insufficiently collateralized Vault”；“an auction is started promptly to sell the transferred collateral …”；參數 chop：“Liquidation Penalty per collateral”）（皆 2026-12-11 開啟原文核對；協定文件皆僅作出處，不是推薦）。知識庫：〈<a href="{{ '/education/crypto/wiki/defi-how-it-works/' | relative_url }}">沒有銀行行員，鏈上的借錢和換幣是誰在處理？</a>〉、〈<a href="{{ '/education/crypto/wiki/stablecoin-types/' | relative_url }}">穩定幣都說自己值一美元，它們靠什麼撐住？</a>〉。清算算例以 Node.js 自行驗算，同好的借款為教材示意，情境虛構。</p>
-  </div>
-</section>
-
-<section id="vs-margin" class="ae-lesson">
-  <div class="edu-container">
-    <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-signpost-split" aria-hidden="true"></i>和強制平倉比</span>
-      <h2>鏈上清算和強制平倉，像在哪、不像在哪</h2>
-    </div>
-    <div class="ae-prose">
-      <p>{% include ai-learn/chref.html module=st1 slug="judge" anchor="leverage" label="第 1 站第五幕〈判斷〉" %}講槓桿時說：「虧到保證金快扛不住的時候，平台會替你把部位結清……這叫強制平倉。」那一幕的部位，是押在「會漲」或「會跌」上的總金額。</p>
-      <p>沒讀過那一幕也沒關係，用白話重講一次：用小本金押上比本金大得多的金額，叫開槓桿；押上去的總金額叫<b>部位</b>，你實際放進去、用來扛虧損的那筆本金叫<b>保證金</b>。虧到保證金快扛不住時，平台不等你同意，直接把這筆押注整個結束，叫<b>強制平倉</b>。</p>
-      <p>鏈上清算也是「擔保不夠、不等你同意」，所以兩件事放在一起比，有一半很像：</p>
-    </div>
-    <div class="ae-datatable-wrap">
-      <table class="ae-datatable ae-datatable--text">
-        <caption class="visually-hidden">第 1 站的強制平倉與這一幕的鏈上清算逐項對照</caption>
-        <thead><tr><th scope="col">比什麼</th><th scope="col">強制平倉（第 1 站第五幕）</th><th scope="col">鏈上清算（以這一幕那套程式為例）</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">等不等你同意</th><td>不等</td><td>不等</td></tr>
-          <tr><th scope="row">誰動手</th><td>平台</td><td>任何人都能當清算人，通常是搶先送出交易的那一個</td></tr>
-          <tr><th scope="row">做什麼</th><td>把整個部位結清，這筆押注直接結束</td><td>替你還一部分債，用打折的價格拿走你一部分擔保品；剩下的借款還開著</td></tr>
-          <tr><th scope="row">規則寫在哪</th><td>平台自己訂的保證金規則</td><td>合約和那套程式公開的文件</td></tr>
-          <tr><th scope="row">價格之後漲回來</th><td>跟你無關了</td><td>被拿走的擔保品也拿不回來</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="edu-table-hint">表格可以左右滑動。</p>
-    <p class="ae-key"><small>只記一句</small>強制平倉和鏈上清算都不等你同意；差在誰動手，以及是結清部位，還是替你還債、折價拿走擔保品。</p>
-    <p class="ae-source">出處：強制平倉見{% include ai-learn/chref.html module=st1 slug="judge" anchor="leverage" label="第 1 站第五幕〈判斷〉" %}；鏈上清算見上一段出處（Aave〈Health Factor &amp; Liquidations〉：“Liquidations are permissionless”；清算人 “submit transactions with high priority in the attempt to be first to execute the liquidation”，2026-12-11 開啟原文核對；僅作出處，不是推薦）。對照表為本教材整理。</p>
-  </div>
-</section>
-
-<section id="price-source" class="ae-lesson ae-lesson--alt">
-  <div class="edu-container">
-    <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-link-45deg" aria-hidden="true"></i>價格從哪來</span>
-      <h2>健康度用的價格，是預言機送進來的</h2>
-    </div>
-    <div class="ae-prose">
-      <p>算健康度要用甲幣的價格，可是合約讀不到帳本以外的事。{% include ai-learn/chref.html module=st3 slug="contract" anchor="three-questions" label="第 3 站第一幕〈合約〉" %}說過：「需要外面的消息時，要靠預言機，也就是把外面世界的消息送進帳本的管道；送進來的資料錯了，合約會照錯的資料辦。」一套借貸程式的文件也寫，健康度跟著擔保品和借款的價值變，價格來自<a href="{{ '/education/crypto/wiki/oracle/' | relative_url }}">預言機</a>。</p>
-      <p>以太坊官方文件寫，預言機被竄改，合約就會照錯的資料執行。放在借貸上，意思是：送進來的價格錯了，程式照錯的價格算健康度，擔保其實夠的人，也可能被清算。鏈上的價格來源還可能被操縱，見知識庫〈<a href="{{ '/education/crypto/wiki/defi-how-it-works/' | relative_url }}">沒有銀行行員，鏈上的借錢和換幣是誰在處理？</a>〉；知識庫〈<a href="{{ '/education/crypto/wiki/oracle-failures/' | relative_url }}">裁判也會出錯</a>〉則用預測市場的另一類例子，講送進帳本的資料怎麼出錯。</p>
-    </div>
-    <p class="ae-tip ae-tip--warn"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><span><b>大跌時，清算會讓跌勢更重：</b>金融穩定委員會的報告寫，市場緊繃時，被清算的擔保品可能得在買家很少的市場裡硬賣，把擔保品的價格壓得更低，還會波及其他人；報告也把智能合約自動處分擔保品，列為這類市場往下崩時特別劇烈的主要原因之一。很多人的擔保品同時被處分，同好的甲幣可能跌得比他預期的還快。</span></p>
-    <p class="ae-key"><small>只記一句</small>健康度用的價格靠預言機送進來；價格錯了，合約照錯的價格清算。</p>
-    <p class="ae-source">出處：ethereum.org〈<a href="https://ethereum.org/en/developers/docs/oracles/" target="_blank" rel="noopener">Oracles</a>〉（“If the oracle becomes corrupt, smart contracts will execute based on bad data.”；開發者文件，僅作出處，不是推薦）；ethereum.org〈<a href="https://ethereum.org/en/developers/docs/smart-contracts/security/" target="_blank" rel="noopener">Smart contract security</a>〉（“if the oracle is corrupted and sends incorrect information onchain, smart contracts will execute based on erroneous inputs”；預言機 “are open to manipulation”；開發者文件，僅作出處，不是推薦）；一套借貸程式的官方文件：Aave V3〈Overview〉（aave.com；“The Health Factor moves with collateral and debt values (prices from oracles and accrued interest).”；僅作出處，不是推薦）；金融穩定委員會〈<a href="https://www.fsb.org/uploads/P160223.pdf" target="_blank" rel="noopener">The Financial Stability Risks of Decentralised Finance</a>〉（PDF 第 24–25 頁：“If these liquidations occur under stressed conditions, collateral may be forcibly liquidated into a market with low liquidity, pushing collateral prices down further, and spreading contagion.”；PDF 第 5 頁：“The automatic liquidation of collateral in smart contracts … is a primary reason why deleveraging dynamics in DeFi can be especially disruptive.”）（皆 2026-12-11 開啟原文核對）。「擔保夠的人也可能被清算」是本教材依上述原文的推論。同好的處境為教材示意，情境虛構。</p>
+    <p class="ae-source">出處：ethereum.org〈<a href="https://ethereum.org/en/defi/" target="_blank" rel="noopener">Decentralized finance (DeFi)</a>〉（“Pool-based where lenders provide funds (liquidity) to a pool that borrowers can borrow from.”；頁面列有真實服務名稱，僅作出處，不是推薦）；一套借貸程式的官方文件：Aave V3〈<a href="https://aave.com/docs/aave-v3/overview" target="_blank" rel="noopener">Overview</a>〉（“Interest rates adjust with utilization.”；“V3 uses an interest rate model based on two slopes with an optimal utilization point: below the optimal point, borrow rates rise with the first slope; above it, they rise faster with the second slope.”；“Supplier yields are funded by borrower interest net of the reserve factor.”）、〈<a href="https://aave.com/docs/aave-v3/concepts/liquidity-pool" target="_blank" rel="noopener">Liquidity Pool</a>〉（使用率 “measures the proportion of assets currently borrowed against the total supplied in the pool”；“Higher utilization rates lead to higher interest rates”）（皆 2026-12-11 開啟原文核對；僅作出處，不是推薦）。「系統留一成」是本教材的說法，文件只寫存款人分到的，是扣掉一部分之後的利息；70%、10%、一成都是示意規則，不是該文件的參數；以 Node.js 自行驗算。</p>
   </div>
 </section>
 
@@ -221,7 +289,7 @@ takeaways:
   <div class="edu-container">
     <div class="ae-quiz" data-ae-quiz="C">
       <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗 4／6：第四幕</span></div>
-      <p class="ae-quiz__q">同好押了 4 枚甲幣（每枚 50 美元）、借出 100 枚穩定幣；這套程式把擔保品打八折計算。甲幣跌到每枚 30 美元時，會怎樣？</p>
+      <p class="ae-quiz__q">同好押了 4 枚甲幣（每枚 50 美元）、借了 100 枚穩定幣；這套程式把擔保品打八折計算。甲幣跌到每枚 30 美元時，會怎樣？</p>
       <ul class="ae-quiz__opts">
         <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>健康度算起來是 1.2，還在 1 以上，暫時不必擔心被清算</span></button></li>
         <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>程式會先寄通知給他，讓他在月底前補足擔保品，逾期才會清算</span></button></li>

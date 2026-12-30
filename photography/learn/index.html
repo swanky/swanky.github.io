@@ -102,10 +102,18 @@ breadcrumbs:
         <p class="photo-author-eyebrow">0{{ sec_n }} · Start Here</p>
         <div>
           <h2 id="pl-doors-title">從你的問題進門。</h2>
-          <p><a class="photo-study-link" href="{{ site.data.navigation.links.portrait.url | relative_url }}">只看手，猜哪一張潘金蓮正在看你？</a></p>
-          <p>不用照順序讀。挑一句最像你的話，先讀底下這幾篇；每一篇都是一個人、一本書或一段合作，讀完就有一招可以帶走。</p>
+          <p>不用照順序讀。下面有沒有你遇過的？點下去，直接到有答案的那一段。</p>
         </div>
       </header>
+      {%- if zone.situations %}
+      <ol class="pl-asks" aria-label="你遇過哪一種狀況">
+        {%- for s in zone.situations %}
+        <li><a href="{{ s.url | relative_url }}"><b>{{ s.ask }}</b><span>{{ s.tip }}</span><i aria-hidden="true">→</i></a></li>
+        {%- endfor %}
+      </ol>
+      {%- endif %}
+      <p class="pl-asks-play">想先玩一題：<a class="photo-study-link" href="{{ site.data.navigation.links.portrait.url | relative_url }}">三張圖都只露出手，猜哪一張的潘金蓮正在看你</a></p>
+      <h3 class="pl-asks-title">沒有急著要拍，想慢慢看</h3>
       <p class="pl-swipe-hint" aria-hidden="true">每個入口的文章卡可以左右滑動 →</p>
       <ol class="pl-door-list pl-door-list--picks">
         {%- assign door_n = 0 -%}
@@ -168,25 +176,25 @@ breadcrumbs:
         <p class="photo-author-eyebrow">0{{ sec_n }} · Atlas</p>
         <div>
           <h2 id="pl-atlas-title">先認識人，再看作品。</h2>
-          <p>攝影師圖鑑每一位都像一個小展覽：為什麼值得看、一件一件帶你到美術館看原作、拍照的人可以帶走什麼。這裡的作品都是縮小的評論引用，想看清楚請點「看原作」。</p>
+          <p>七位攝影師，一人一種拍人的方法。先看第一張：裙子整片甩開，你猜她剛剛做了什麼？點照片就進到那一位，每一件都寫了先看哪裡。</p>
         </div>
       </header>
+      {%- assign atlas_credits = '' %}
       <ol class="pl-atlas-people">
         {%- for p in pho_people %}
-        {%- assign w = nil -%}{%- for x in p.works -%}{%- if w == nil and x.img -%}{%- assign w = x -%}{%- endif -%}{%- endfor %}
-        <li class="pl-atlas-person">
+        {%- assign w = nil -%}{%- if p.card -%}{%- assign card_i = p.card | minus: 1 -%}{%- assign w = p.works[card_i] -%}{%- else -%}{%- for x in p.works -%}{%- if w == nil and x.img -%}{%- assign w = x -%}{%- endif -%}{%- endfor -%}{%- endif %}
+        <li class="pl-atlas-person{% if forloop.first %} is-lead{% endif %}">
           <a class="pl-atlas-person-link" href="{{ zone.photographers_url | append: p.id | append: '/' | relative_url }}">
             <span class="pl-atlas-mat">
-              {%- if w %}<img src="{{ w.img | relative_url }}" width="{{ w.img_w }}" height="{{ w.img_h }}" alt="{% if w.alt %}{{ w.alt | escape }}{% else %}{{ p.name }}〈{{ w.title | escape }}〉（{{ w.year }}，{{ w.where }}館藏）{% endif %}" loading="lazy" decoding="async">
+              {%- if w %}<img src="{{ w.img | relative_url }}" width="{{ w.img_w }}" height="{{ w.img_h }}" alt="{% if w.alt %}{{ w.alt | escape }}{% else %}{{ p.name }}{% if w.title contains '〈' %}{{ w.title | escape }}{% else %}〈{{ w.title | escape }}〉{% endif %}（{{ w.year }}，{{ w.where }}{% unless w.where contains '展覽頁' %}館藏{% endunless %}）{% endif %}" loading="lazy" decoding="async">
               {%- else %}<span class="pl-atlas-mat-text" aria-hidden="true">{{ p.name }}</span>{% endif -%}
             </span>
             <span class="pl-atlas-num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
             <b class="pl-atlas-name">{% if p.zh %}{{ p.zh }}<small>{{ p.name }}</small>{% else %}{{ p.name }}{% endif %}</b>
             <span class="pl-atlas-theme">{{ p.theme }}</span>
+            {%- if forloop.first and w %}<span class="pl-atlas-look">{{ w.look }}</span>{% endif %}
           </a>
-          {%- if w %}
-          <p class="pl-atlas-credit">{{ w.title }}，{{ w.year }}。{{ w.where }}藏。{{ w.credit }}。<a href="{{ w.url }}" target="_blank" rel="noopener">看原作<span class="visually-hidden">（另開新頁）</span></a></p>
-          {%- endif %}
+          {%- if w %}{% capture atlas_credits %}{{ atlas_credits }}<li><b>{% if p.zh %}{{ p.zh }}{% else %}{{ p.name }}{% endif %}</b>：{{ w.title }}，{{ w.year }}。{{ w.where }}{% unless w.where contains '展覽頁' %}藏{% endunless %}。{{ w.credit }}。<a href="{{ w.url }}" target="_blank" rel="noopener">看原作<span class="visually-hidden">（另開新頁）</span></a></li>{% endcapture %}{% endif %}
         </li>
         {%- endfor %}
         {%- if mod_people.size > 0 %}
@@ -201,6 +209,7 @@ breadcrumbs:
         </li>
         {%- endif %}
       </ol>
+      <details class="pl-works-more pl-atlas-credits"><summary>這幾張照片的作品名、館藏與版權</summary><ul>{{ atlas_credits }}</ul><p>都是縮小的圖，當作評論用的引用；想看清楚，請點「看原作」。</p></details>
       {%- if pho_people.size > 0 %}
       <div class="photo-author-actions pl-atlas-actions">
         <a class="photo-author-button" href="{{ zone.photographers_url | relative_url }}">翻開攝影師圖鑑</a>
@@ -236,7 +245,7 @@ breadcrumbs:
         <div>
           <p class="photo-author-eyebrow">0{{ sec_n }} · Bookshelf</p>
           <h2 id="pl-shelf-title">書架。</h2>
-          <p>依主題分架，每一篇都讀得完。挑一架，從任何一篇開始。</p>
+          <p>依主題分架。每一篇前面寫了你可能遇到的狀況，看到像自己的再點進去。</p>
         </div>
         {%- comment -%}2026-10-10：全部章節同日加入，「最新加入」暫時隱藏；下一波新章填真實 added 日期後，把 show_latest 改 true。{%- endcomment -%}
         {%- assign show_latest = false -%}
@@ -260,14 +269,29 @@ breadcrumbs:
             <h3 id="{{ u.id }}-title">{{ u.title }}</h3>
             <p><span>讀完你會</span>{{ u.gain }}</p>
           </div>
+          {%- comment -%}一架超過 7 篇時，先擺前 6 篇，其餘收在「這一架還有 N 篇」；書名前面印 ask（讀者的狀況）。{%- endcomment -%}
+          {%- assign shelf_n = 0 -%}{%- for ch in u.chapters -%}{%- include photography/learn-visible.html item=ch -%}{%- if pl_vis -%}{%- assign shelf_n = shelf_n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+          {%- assign shelf_cut = shelf_n -%}{%- if shelf_n > 7 -%}{%- assign shelf_cut = 6 -%}{%- endif -%}
+          {%- assign shelf_i = 0 %}
+          <div class="pl-shelf-list">
           <ol class="pl-shelf-books">
             {%- for ch in u.chapters %}
             {%- include photography/learn-visible.html item=ch -%}
-            {%- if pl_vis %}{%- assign pg = site.pages | where: "url", ch.url | first %}
-            <li><a href="{{ ch.url | relative_url }}"><span class="pl-shelf-book-title">{{ ch.title }}</span>{% if pg.minutes %}<small>約 {{ pg.minutes }} 分鐘</small>{% endif %}</a></li>
+            {%- if pl_vis %}{%- assign shelf_i = shelf_i | plus: 1 -%}{%- assign pg = site.pages | where: "url", ch.url | first %}
+            <li><a href="{{ ch.url | relative_url }}">{% if ch.ask %}<span class="pl-shelf-ask">{{ ch.ask }}</span>{% endif %}<span class="pl-shelf-book-title">{{ ch.title }}</span>{% if pg.minutes %}<small>約 {{ pg.minutes }} 分鐘</small>{% endif %}</a></li>
+            {%- if shelf_i == shelf_cut and shelf_i < shelf_n %}
+          </ol>
+          <details class="pl-shelf-rest">
+            <summary>這一架還有 {{ shelf_n | minus: shelf_cut }} 篇</summary>
+          <ol class="pl-shelf-books">
+            {%- endif %}
             {%- endif %}
             {%- endfor %}
           </ol>
+          {%- if shelf_cut < shelf_n %}
+          </details>
+          {%- endif %}
+          </div>
         </section>
         {%- endif %}
         {%- endfor %}
