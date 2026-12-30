@@ -8,7 +8,7 @@ data-f 是「複製這一項的交代」要讀的欄位。at＝它在全貌圖�
 <details class="itm" id="{{ aid }}" data-seg="{{ include.seg }}" data-at="{{ include.at | escape }}" data-ic="{{ x.icon }}">
 <summary><i>{% include se-topic/ic.html n=x.icon %}</i><span><b data-f="t">{{ nm | escape }}</b>{% if nm != en %}<small lang="en" data-f="en">{{ en | escape }}</small>{% endif %}<em data-f="what">{{ def | escape }}</em></span></summary>
 <div class="itm__b bd">
-<p class="bd-e"><b>{% if doc %}打個比方{% else %}舉個例子{% endif %}</b>{% if doc %}{{ doc.like[0] | escape }}{% else %}{{ x.eg | escape }}{% endif %}</p>
+<p class="bd-e"><b>{% if doc %}打個比方{% else %}舉個例子{% endif %}</b>{% if doc %}{{ doc.like[0] | escape }}{% else %}{{ x.eg | escape }}{% endif %}</p>{% if doc and x.eg %}<p class="bd-e"><b>舉個例子</b>{{ x.eg | escape }}</p>{% endif %}
 {%- for s in t.stories -%}{%- for o in s.on -%}{%- if o.item == ref -%}{%- assign r = all | where: 'key', s.key | first -%}
 <div class="bd-i"><img src="{{ r.img.s | relative_url }}" alt="" width="{{ r.img.sw }}" height="{{ r.img.sh }}" loading="lazy" decoding="async"{% if r.img.pos %} style="object-position:{{ r.img.pos }}"{% endif %}><div><small>{{ s.y | default: r.y }}</small><a href="{{ r.u | relative_url }}">{{ r.t | escape }}</a><p>{{ o.text | escape }}</p>{% if s.src %}<p class="bd-src">出處：{% for z in s.src %}<a href="{{ z.u }}"{{ ex }}>{{ z.t | escape }}</a>{% unless forloop.last %}、{% endunless %}{% endfor %}</p>{% endif %}</div></div>
 {%- endif -%}{%- endfor -%}{%- endfor -%}

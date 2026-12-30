@@ -225,14 +225,14 @@ const start = () => {
       box[s].querySelector('.duo__n').classList.toggle('win', n < m);
       box[s].querySelector('.duo__n b').textContent = n;
       box[s].querySelector('[data-verb]').textContent = c ? '間要動' : '間要看';
-      box[s].querySelector('[data-g]').textContent = c ? `要約 ${teams(s, on[s])} 組人` : `${teams(s, on[s])} 組人寫的`;
+      box[s].querySelector('[data-g]').textContent = ((g) => c ? (g === 1 ? '一組人自己改就好' : `${g} 組人要一起改`) : `${g} 組人寫的`)(teams(s, on[s]));
     }
     all('[data-try]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.try === now));
     $('say').textContent = document.querySelector(`[data-try="${now}"]`).nextElementSibling.dataset.t;
     $('diff').querySelector('summary').textContent = c ? '看真的改了哪幾行程式' : '看走過的這幾間，程式長什麼樣子';
     if ($('diff').open) code();
   };
-  all('.duo__l p').forEach((p) => { p.dataset.t = p.textContent.replace(/^左邊 \d+ 間，右邊 \d+ 間。/, ''); });
+  all('.duo__l p').forEach((p) => { p.dataset.t = p.textContent.replace(/^照功能隔 \d+ 間，照會變的事隔 \d+ 間。/, ''); });
   $('diff').addEventListener('toggle', () => { if ($('diff').open) code(); });
 
   /* 牆先蓋在哪裡 */

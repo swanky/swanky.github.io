@@ -69,6 +69,16 @@ test('三個程度剛好把全貌圖分完，文字裡的項數沒有寫錯', ()
   }
 });
 
+test('每個主題都告訴讀者先點哪三項；三個程度都有一份做完的樣子', () => {
+  for (const x of topics) {
+    const go = [...(x.yml.match(/\ngo:\n((?:- .*\n)+)/)?.[1] ?? '').matchAll(/^- \{i: '([^']+)', w: (.+)\}\r?$/gm)]; assert.equal(go.length, 3, `${x.id} 的 go 要剛好三項`);
+    for (const [, i, w] of go) { assert.ok(x.map.includes(i), `${x.id} 的 go 有 ${i}，全貌圖上沒有`); assert.ok(w.length <= 60, `${x.id} 的 ${i} 太長`); }
+    assert.match(x.yml, /\ngo_note: .+/, x.id);
+    const eg = [...x.yml.matchAll(/\n {2}eg:\n {4}t: .+\n {4}r:\n((?: {4}- .+\n)+)/g)]; assert.equal(eg.length, 3, `${x.id} 要有三份做完的樣子`);
+    for (const [, rows] of eg) for (const r of rows.trim().split('\n')) { const v = r.trim().replace(/"[^"]*"|'[^']*'/g, '○'); assert.match(v, /^- \[[^,\[\]]+, [^,\[\]]+\]$/, `${x.id}：${r.trim()} 不是剛好兩格，數字有逗號要加引號`); }
+  }
+});
+
 test('用到的項目、條目、圖示和閱讀連結都存在', () => {
   const known = new Set([...checkIds, ...itemIds]);
   const icons = new Set(all(read('assets/img/se-topic/icons.svg'), /<symbol id="([^"]+)"/g));

@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { RAW, show, rng, zed, once, hundred, need } from '../assets/js/se-topic-discovery.js';
+import { RAW, show, rng, zed, once, hundred, need, klass } from '../assets/js/se-topic-discovery.js';
 
 const text = readFileSync(new URL('../_data/se_topics/discovery.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const tries = text.split('\ntries:\n')[1].split('\nmap:\n')[0].split(/^- id: /m).slice(1).map((c) => {
@@ -41,6 +41,11 @@ test('兩版一樣：最後看一次，看走眼大約 5%；分 20 次看、有�
   near(one, 0.03, 0.07); near(many, 0.18, 0.31); assert.ok(many > one * 3.5, `${many} / ${one}`);
 });
 
+test('一個班分兩邊、看到的一樣：大約每十次有三次差到 3 個以上，頁面和條目的說法一致', () => {
+  const r = rng(29); let far = 0; const T = 20000;
+  for (let i = 0; i < T; i++) { const [a, b] = klass(r).map((x) => x.filter(Boolean).length); if (Math.abs(a - b) >= 3) far++; }
+  assert.ok(far / T > 0.29 && far / T < 0.35, `${far / T}`); assert.deepEqual(klass(rng(1)).map((x) => x.length), [15, 15]);
+});
 test('要幾個人：11% 變 8% 大約 1,500 人；差一半，人數大約變四倍', () => {
   near(need(0.11, 0.08), 1450, 1550);
   near(need(0.11, 0.095) / need(0.11, 0.08), 3.7, 4.4);

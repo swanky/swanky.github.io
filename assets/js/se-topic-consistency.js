@@ -167,7 +167,7 @@ const start = () => {
       const n = count(runs[s]), used = names.filter((w) => runs[s].some((r) => r.log.some((l) => l.who === w)));
       box[s].querySelector('[data-h]').textContent = c[s].t;
       box[s].querySelector('.duo__n b').textContent = n.bad;
-      box[s].querySelector('[data-p]').textContent = `一共 ${n.all} 種先後`;
+      box[s].querySelector('[data-p]').textContent = `${n.all} 種先後都跑過`;
       box[s].querySelector('.runs').innerHTML = strip(runs[s], used, at[s], s);
       drawLane(s);
     }

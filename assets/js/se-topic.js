@@ -104,7 +104,24 @@ const start = () => {
     $('lg').innerHTML = draw[view]() + (tip ? `<span>${esc(tip)}</span>` : '');
     all('[data-view]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === view));
   };
-  const look = (v, f = '') => { view = v; filt = f; legend(); paint(); };
+  /* 手機上，每一段先列「第一次接觸」的幾項，其他收起來；選了一類，就只列那一類。畫面寬的時候不收，樣式在 se-topic.css 的 759px 以下。
+     2026-12-29 訪客試讀：連著三個畫面都是名字，八頁有五頁在這裡被關掉 */
+  const phone = matchMedia('(max-width: 759px)');
+  const packs = all('.br__i, .rm__i, .led__i, .ho__i, .ar__i, .ds__i, .lane__g, .st', box).map((p) => {
+    const more = document.createElement('button'); more.type = 'button'; more.className = 'mr'; more.hidden = true; p.append(more);
+    return { p, more, its: cells.filter((b) => p.contains(b)), sub: all('.grp, .bay, .ar__s', p), open: false };
+  });
+  const fold = () => packs.forEach((k) => {
+    let keep = k.its.filter((b) => (view === 'map' ? b.dataset.lv === '0' : !b.classList.contains('off')));
+    if (view === 'map' && keep.length < 2) keep = k.its.filter((b, n) => keep.includes(b) || n < 2);
+    const rest = k.its.length - keep.length, shut = !k.open && rest > 1;
+    k.its.forEach((b) => b.classList.toggle('fd', shut && !keep.includes(b)));
+    k.sub.forEach((g) => { const its = all('.it', g); g.classList.toggle('fd', its.length ? its.every((b) => b.classList.contains('fd')) : shut); });
+    k.more.hidden = !shut; const nms = k.its.filter((b) => !keep.includes(b)).map((b) => esc(b.querySelector('b').textContent)).join('、');
+    k.more.innerHTML = view === 'map' ? `<b>這一段還有 ${rest} 項，打開來看</b><small>${nms}</small>` : `<b>這一段其他的 ${rest} 項</b>`;
+  });
+  const unfold = (k) => { if (k && !k.open) { k.open = true; fold(); } };
+  const look = (v, f = '') => { view = v; filt = f; packs.forEach((k) => { k.open = false; }); legend(); paint(); fold(); };
 
   /* DevOps 跑道：照實際大小畫，五段五色，大小兩張共用 */
   const lap = (sv, th, R, at, e) => {
@@ -213,6 +230,7 @@ const start = () => {
     $('gan').innerHTML = `<div class="gan__r"><small>第幾天</small>${day.map((_, d) => `<small>${d + 1}</small>`).join('')}</div>${['取消報名', '名額顯示', '線上付款'].map((n, k) => `<div class="gan__r" role="img" aria-label="${n}，第 ${end[k]} 天做完"><b>${n}</b>${day.map((x, d) => `<i class="${x === k ? 'on' : ''}${end[k] === d + 1 ? ' end' : ''}" style="--gc:${C[k]}">${end[k] === d + 1 ? '✓' : ''}</i>`).join('')}</div>`).join('')}
       <div class="nums"><p><b>第 ${Math.min(...end)} 天</b>第一件交得出去</p><p><b>第 ${Number.isInteger(avg) ? avg : avg.toFixed(1)} 天</b>平均在第幾天交出去</p></div><p>${['三種排法，都是第 15 天全部做完。一件一件做，第 5 天就有東西可以給人用，做錯了也早知道。', '第 9 天才有第一件。最後一件，還是第 15 天。', '前 12 天什麼都交不出去，最後三天才一起做完。這還沒算換來換去要重新想「上次做到哪」的時間。'][wip - 1]}</p>`;
   };
+  fold();
   if ($('pick')) { drawPick(); drawRes(); }
   if ($('rare')) drawCana();
   if ($('wipPick')) drawGan();
@@ -229,10 +247,12 @@ const start = () => {
       if (cur === d.it && b.closest('#mapbox')) pn.close(); else show(d.it, b);
     } else if (d.to) fill(d.to), history.replaceState(history.state, '', `#${cur}`);
     else if ('x' in d) pn.close();
+    else if (b.classList.contains('mr')) { const k = packs.find((x) => x.more === b), to = k.its.find((x) => x.classList.contains('fd')); unfold(k); to.focus({ preventScroll: true }); ga('se_topic_view', { view: 'more' }); }
+    else if (b.closest('.gl')) { const t = document.querySelector(b.getAttribute('href')); unfold(packs.find((k) => t.contains(k.p)) || packs.find((k) => t.parentElement.contains(k.p))); }
     else if (d.view) { look(d.view, d.view === 'sit' ? '1' : ''); ga('se_topic_view', { view: d.view }); }
     else if (d.filt !== undefined) again(`[data-filt="${CSS.escape(d.filt)}"]`, () => look(view, filt === d.filt ? '' : d.filt));
     else if (d.slipto) { document.querySelector('[data-way="sit"]').click(); document.querySelector(`[data-job="${d.slipto}"]`).click(); $(`job-${d.slipto}`).scrollIntoView(); }
-    else if (d.level) { e.preventDefault(); look('lv', d.level); $('map').scrollIntoView(); ga('se_topic_view', { view: `level_${d.level}` }); }
+    else if (d.level) { e.preventDefault(); look('lv', d.level); const c = phone.matches && cells.find((x) => x.dataset.lv === d.level); (c ? packs.find((k) => k.its.includes(c)).p.closest('[id^="tp-s"], .ds') : $('map')).scrollIntoView(); ga('se_topic_view', { view: `level_${d.level}` }); }
     else if (d.way) { all('[data-way]').forEach((x) => x.setAttribute('aria-pressed', x === b)); all('.way').forEach((x) => x.classList.toggle('on', x.dataset.panel === d.way)); ga('se_topic_way', { way: d.way }); }
     else if (d.job) {
       e.preventDefault();
@@ -278,6 +298,7 @@ const start = () => {
   const open = () => {
     if (!order.includes(window.tpHash)) { history.replaceState(history.state, '', `#${window.tpHash}`); return; }
     const cell = byId.get(window.tpHash);
+    unfold(packs.find((k) => k.its.includes(cell)));
     cell.scrollIntoView({ block: 'center', behavior: 'instant' });
     show(window.tpHash, cell);
   };
