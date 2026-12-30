@@ -88,3 +88,13 @@ test('週報範例：成品對得上每一則筆記，第一稿的毛病和退�
   const back = [...part('back').matchAll(/\{n: (\d+)/g)].map((m) => +m[1]); const missed = all.filter((n) => !nums(part('draft')).has(n));
   assert.deepEqual(missed, [8]); assert.ok(back.includes(8)); assert.equal(back.length, missed.length + (part('draft').match(/bad: /g) || []).length);
 });
+
+// 教材的時間軸橫排、文章欄（寫真章節、專欄）直排。2026-12-31：橫排那條寫成 .ae-tl:has(…)，權重比文章欄高，
+// 16 個寫真章節的桌機版一行只剩一個字。依張數排欄的規則一律包在 :where() 裡，文章欄才蓋得過去。
+test('時間軸：依張數排欄的規則不能蓋過文章欄的直排', () => {
+  const css = read('assets/css/ai-learn.css');
+  assert.match(css, /\.ae-tl:where\(:has\(/); assert.doesNotMatch(css, /\.ae-tl:has\(/);
+  for (const [file, sel] of [['assets/css/learn-kit.css', '.post-content.ae-page'], ['assets/css/art-notes.css', '.an-page']]) {
+    const c = read(file); assert.ok(c.includes(`${sel} .ae-tl { grid-template-columns: 1fr;`), `${file} 少了單欄`); assert.ok(c.includes(`${sel} .ae-tl li { display: block;`), `${file} 少了直排`);
+  }
+});

@@ -217,9 +217,9 @@
 /* 時間軸 v2：藍＝研究期、珊瑚紅＝爆紅期，卡片上下交錯 */
 .ae-tl { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; padding: 0; margin: 2rem 0 0; list-style: none; }
 .ae-tl::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--ae-llm) 0 58%, var(--ae-key) 62% 100%); transform: translateY(-50%); }
-/* 三列：卡片、圓點、卡片。上下兩列一樣高，字再多也不會被圓點壓到 */
+/* 三列：卡片、圓點、卡片。上下兩列一樣高，字再多也不會被圓點壓到。依張數排欄用 :where 壓低權重，文章欄的直排才蓋得過去 */
 .ae-tl li { position: relative; display: grid; grid-template-rows: 1fr 2.6rem 1fr; min-height: 28rem; }
-@media (min-width: 992px) { .ae-tl:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ae-tl:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ae-tl:has(> li:nth-child(6):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (min-width: 992px) { .ae-tl:where(:has(> li:nth-child(3):last-child)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ae-tl:where(:has(> li:nth-child(4):last-child)) { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ae-tl:where(:has(> li:nth-child(6):last-child)) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .ae-tl li:nth-child(odd) .ae-tl__card { grid-row: 1; align-self: start; }
 .ae-tl li:nth-child(even) .ae-tl__card { grid-row: 3; align-self: end; }
 .ae-tl__dot { position: absolute; top: 50%; left: 50%; width: 1.6rem; height: 1.6rem; border-radius: 50%; transform: translate(-50%, -50%); background: var(--c); border: 4px solid #fff; box-shadow: 0 0 0 2px var(--c); z-index: 1; }
