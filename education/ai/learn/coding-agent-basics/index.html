@@ -6,7 +6,7 @@ og_image_alt: "AI 生成插畫：史旺姬蹲在一面貼滿便條的發光牆�
 layout: home
 title: AI 寫程式上手：規則檔與進度交接
 seo_title: AI 寫程式上手自學教材：CLAUDE.md、AGENTS.md 規則檔與長任務交接
-description: 給剛開始用 Claude Code、Codex 這類 AI 寫程式工具的人。免費自學教材，兩幕學會寫第一份規則檔（從一行驗證指令開始），以及把進度寫進檔案、分清楚改過和驗過，讓長任務接得回來。
+description: 給請 AI 改程式的人，只用聊天視窗貼程式也能跟著做一部分。免費自學教材，兩幕學會寫第一份規則檔（從一句「改完怎麼驗」開始），以及把進度寫進檔案、分清楚改過和驗過，換一場對話也接得回來。
 keywords: CLAUDE.md,AGENTS.md,規則檔,Claude Code新手,Codex,長任務交接,進度檔,AI寫程式,AI自學,史旺基
 permalink: /education/ai/learn/coding-agent-basics/
 nav_active: education
@@ -51,8 +51,30 @@ course_module: coding-agent-basics
     .cabi-path > .cabi-ar, .cabi-path > .cabi-goals { align-self: center; }
     .cabi-goals { list-style: none; margin: 0; padding: .7rem .8rem; display: grid; gap: .45rem; border-radius: 14px; background: var(--ae-cream); border: 2px solid var(--ae-line); }
     .cabi-goals li { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); gap: .5rem; align-items: center; font-weight: 700; color: var(--ae-navy); line-height: 1.5; }
+    /* 兩種用法：每一步標出是誰動手 */
+    .cabi-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; align-items: start; }
+    .cabi-way { min-width: 0; padding: 1.1rem 1.1rem 1.2rem; border: 2.5px solid var(--ae-navy); border-radius: 18px; background: #fff; }
+    .cabi-way__h { display: flex; align-items: center; gap: .55rem; font-size: 1.12rem; font-weight: 800; line-height: 1.4; color: var(--ae-navy); }
+    .cabi-way__h .bi { font-size: 1.35rem; color: var(--c-ink); }
+    .cabi-steps { list-style: none; margin: .7rem 0 1rem; padding: 0; }
+    .cabi-steps li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .7rem; align-items: start; padding: .5rem 0; border-top: 1px solid var(--ae-line); line-height: 1.6; color: var(--ae-ink); }
+    .cabi-steps li > b { justify-self: start; min-width: 2.4rem; padding: .05rem .45rem; border-radius: 8px; background: #eef2f6; color: var(--ae-navy); font-size: .92rem; text-align: center; }
+    .cabi-steps li > b.is-ai { background: var(--ae-key-ink); color: #fff; }
+    .cabi-way .ae-chat__bubble { font-weight: 400; font-size: .98rem; }
+    .cabi-can { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.4rem; margin-top: 2rem; }
+    .cabi-can h3 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .4rem; font-size: 1.12rem; color: var(--ae-navy); }
+    .cabi-can ul { margin: 0; padding: 0; list-style: none; }
+    .cabi-can li { padding: .55rem 0; border-top: 1px solid var(--ae-line); line-height: 1.7; color: var(--ae-body); } .cabi-can li b { color: var(--ae-ink); }
+    /* 檔案放在哪裡、裡面寫什麼 */
+    .cabi-act2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2rem; align-items: start; margin-top: 2rem; }
+    .cabi-act2 > div { min-width: 0; } .cabi-act2 h3 { margin: .5rem 0 .3rem; font-size: 1.22rem; line-height: 1.45; color: var(--ae-navy); }
+    .cabi-act2 p { line-height: 1.75; } .cabi-act2 .ae-chat { margin-top: 1rem; } .cabi-act2 .ae-chat__bubble { font-weight: 400; font-size: .98rem; }
+    .cabi-tree { margin: 1rem 0 0; padding: .8rem 1rem; list-style: none; border: 2px solid var(--ae-line); border-radius: 12px; background: #fff; line-height: 1.9; color: var(--ae-ink); }
+    .cabi-tree li:not(:first-child) { padding-left: 1.4rem; } .cabi-tree .bi { margin-right: .4rem; color: var(--ae-slate-ink); } .cabi-tree b { color: var(--ae-skill-ink); }
     .cabi-goals li b { width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; background: var(--ae-key-ink); color: #fff; font-size: .85rem; }
     @media (max-width: 767px) {
+      .cabi-ways, .cabi-can, .cabi-act2 { grid-template-columns: minmax(0, 1fr); }
+      .cabi-can { gap: 1.6rem; }
       .cabi-row, .cabi-path { grid-template-columns: minmax(0, 1fr); }
       .cabi-reads { display: none; }
       .cabi-ar { grid-template-columns: auto minmax(0, 1fr); justify-items: start; justify-content: center; text-align: left; gap: .55rem; padding: .25rem 0; }
@@ -63,14 +85,14 @@ course_module: coding-agent-basics
   <section class="edu-hero">
     <div class="edu-container edu-hero__grid edu-hero__grid--hc">
       <div class="edu-hero__content">
-        <span class="edu-hero__status">免費自學教材・第 4 站・給剛開始用 AI 寫程式工具的人・約 40 分鐘，可分幕讀</span>
+        <span class="edu-hero__status">免費自學教材・第 4 站・只用聊天視窗也能跟・約 40 分鐘，可分幕讀</span>
         <span class="edu-eyebrow">Coding Agent Basics</span>
         <h1>{% include education/kt.html t=mod.kt %}</h1>
         <p class="edu-hero__lead">{{ mod.subtitle }}。</p>
         <div class="ae-progress" data-ae-progress-bar="{{ progress_keys }}"><span class="ae-progress__track"><span class="ae-progress__fill"></span></span><span class="ae-progress__text">已讀完 0 幕</span></div>
         <div class="edu-hero__actions">
-          <a class="edu-btn" href="#chapters">選一幕開始</a>
-          <a class="edu-btn edu-btn--ghost" href="#self-check">先看學完能做到什麼</a>
+          <a class="edu-btn" href="#two-ways">先看你是哪一種用法</a>
+          <a class="edu-btn edu-btn--ghost" href="#chapters">直接選一幕</a>
         </div>
       </div>
       {% include ai-learn/hero-chapters.html m=mod %}
@@ -78,16 +100,97 @@ course_module: coding-agent-basics
     </div>
   </section>
 
-  <section class="edu-section edu-section--compact">
+  <section class="edu-section edu-section--compact" id="two-ways">
     <div class="edu-container">
-      <div class="edu-callout edu-callout--blue"><strong>這份教材適合誰？</strong>你已經裝好 Claude Code 或 Codex，請它改過幾次程式，開始覺得「同一句話怎麼每次都要再講」或「它說做完了，我卻不確定」。還不清楚 Agent 是什麼的話，先讀〈<a href="{{ basics.url | relative_url }}">{{ basics.title }}</a>〉的第六幕；想先學怎麼把做事方法寫成一份說明書，讀第 3 站〈<a href="{{ '/education/ai/learn/skill-tour/' | relative_url }}">Skill 巡禮</a>〉。{{ mod.origin }}</div>
+      <header class="edu-section-head"><span class="edu-eyebrow">Two Ways</span><h2>{% include education/kt.html t="只用 ChatGPT，｜也讀得下去嗎？" %}</h2><p>可以。先看同一個小修改，兩種用法各怎麼走。讀書會的報名網站有一顆按鈕接錯了：點「十月場」，開出來的是十一月的表單。</p></header>
+      <div class="cabi-ways">
+        <div class="cabi-way" data-c="prompt">
+          <p class="cabi-way__h"><i class="bi bi-chat-dots" aria-hidden="true"></i>貼進聊天視窗</p>
+          <ol class="cabi-steps">
+            <li><b>你</b><span>打開 <code>index.html</code>，複製有按鈕的那兩行，貼給 ChatGPT</span></li>
+            <li><b class="is-ai">AI</b><span>回你改好的兩行</span></li>
+            <li><b>你</b><span>貼回檔案，存檔</span></li>
+            <li><b>你</b><span>打開網頁，點十月場，看表單寫幾月</span></li>
+          </ol>
+          <div class="ae-chat"><div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-cpu"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">AI：</span>原始檔案並沒有被修改，你需要把上面這兩行貼回去。</div></div></div>
+        </div>
+        <div class="cabi-way" data-c="skill">
+          <p class="cabi-way__h"><i class="bi bi-folder2-open" aria-hidden="true"></i>在電腦上，把整個資料夾交給它</p>
+          <ol class="cabi-steps">
+            <li><b>你</b><span>選報名網站的資料夾，打一句「十月場的按鈕會開到十一月的表單，幫我改好」</span></li>
+            <li><b class="is-ai">AI</b><span>翻資料夾，找到 <code>index.html</code> 第 2 行</span></li>
+            <li><b class="is-ai">AI</b><span>改掉那一行，告訴你改了哪裡</span></li>
+            <li><b>你</b><span>看它改了什麼，再打開網頁點一次。它的工具接了瀏覽器，就能請它先點</span></li>
+          </ol>
+          <div class="ae-chat"><div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-cpu"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">AI：</span>已修正：十月場的按鈕現在會開啟十月的報名表。……我沒有在瀏覽器裡實際點擊測試，只是用讀檔和搜尋確認。</div></div></div>
+        </div>
+      </div>
+      <p class="ae-dg__caption">兩段 AI 的話，節錄自我們拿三個假檔案實際跑的結果（Claude Haiku 5.5，2026-12-29 與 30）。每次回答會不一樣。</p>
+      <div class="ae-prose ae-mt"><p>資料夾那一種，交代完你可以去做別的。電腦開著、程式沒關，它會繼續做，碰到要你同意的動作才停下來等。這份教材講的規則檔、進度檔，都是為了這種時候準備的。</p></div>
+      <div class="cabi-can">
+        <div><h3><i class="bi bi-phone" aria-hidden="true"></i>聊天視窗就能做，手機也可以</h3>
+          <ul>
+            <li><b>讓它每次都先看同一份規則。</b>ChatGPT 的「專案」可以放一段指示，同一個專案裡的對話都會照著看，免費版也有。</li>
+            <li><b>換新對話前，請它寫交接紀錄</b>，再把那幾行貼進新的對話。</li>
+            <li><b>請它分開寫「改過」和「驗過」</b>，看哪一件還沒有人試。</li>
+          </ul></div>
+        <div><h3><i class="bi bi-laptop" aria-hidden="true"></i>電腦上裝了工具才做得到</h3>
+          <ul>
+            <li><b>自己翻資料夾、改檔案</b>，不用你複製貼上。</li>
+            <li><b>開工自動讀規則檔</b>，不用你先講。</li>
+            <li><b>跑測試、打開網頁點給你看。</b></li>
+            <li><b>擋下不准碰的檔案</b>：在工具裡設好，它想打開時會被攔下。</li>
+          </ul></div>
+      </div>
+      <details class="ae-more"><summary>打開看：電腦上的工具叫什麼、怎麼裝</summary>
+        <div class="ae-prose">
+          <p><b>Codex（OpenAI）</b>：下載 ChatGPT 的桌面 App（macOS、Windows、Linux），登入後選 Codex，再打開專案的資料夾。各種 ChatGPT 方案都包含 Codex，免費版也有。</p>
+          <p><b>Claude Code（Anthropic）</b>：下載 Claude 的桌面 App，登入後點 Code 分頁，環境選 Local（這台電腦），再按「Open folder…」選資料夾。要付費方案。習慣打指令的人，也可以裝在終端機裡。終端機就是打字下指令的那個視窗。</p>
+          <p><b>只有手機</b>：Claude 的手機 App 也有 Code 分頁，把工作派給雲端的電腦做，程式要先放在 GitHub。Codex 也能從手機派雲端工作，免費版和 Go 不包含這一項。</p>
+        </div>
+      </details>
+      <div class="ae-try"><p class="ae-try__h"><i class="bi bi-phone" aria-hidden="true"></i>手機上就能試<small>貼進你平常用的 AI</small></p>
+        <div class="ae-copybox">下面是社團報名頁的一小段。請把十月場的連結換成 https://example.com/oct ，十一月場不要動。
+
+&lt;a href="https://example.com/nov"&gt;十月場報名&lt;/a&gt;
+&lt;a href="https://example.com/nov"&gt;十一月場報名&lt;/a&gt;
+
+先給我改好的兩行，再用三句話回報：
+1. 改了哪一行？
+2. 你怎麼檢查的？
+3. 哪件事你沒辦法檢查，要我自己試？</div>
+        <p class="ae-try__c"><b>看第 3 句：</b>它有沒有承認自己沒打開過那兩個網址。只寫「已完成」的話，你還不知道按鈕會開到哪裡。拿掉最後三個問題再貼一次，比比看少了哪一句。</p></div>
+      <p class="ae-source">出處：<a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener">OpenAI〈Projects in ChatGPT〉</a>；<a href="https://learn.chatgpt.com/docs/quickstart" target="_blank" rel="noopener">OpenAI〈Quickstart〉</a>；<a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener">OpenAI〈Using Codex with your ChatGPT plan〉</a>；<a href="https://code.claude.com/docs/en/desktop-quickstart" target="_blank" rel="noopener">Anthropic〈Get started with the desktop app〉</a>；<a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">Anthropic〈Quickstart〉</a>；<a href="https://code.claude.com/docs/en/mobile" target="_blank" rel="noopener">Anthropic〈Claude Code on mobile〉</a>（2026-12-30 查閱）。</p>
     </div>
   </section>
 
-  <section class="edu-section edu-section--tint">
+  <section class="edu-section edu-section--tint" id="stuck">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">Two Questions</span><h2>兩個最先卡住的地方</h2><p>史旺姬（史旺基的原創虛擬角色，在這份教材裡是公司的實習生）接手一個小專案：讀書會的報名網站。她請 AI 幫忙改程式，兩週內遇到兩件事。（故事為虛構）</p></header>
-      <figure class="ae-dg cabi-dg" data-dg>
+      <header class="edu-section-head"><span class="edu-eyebrow">Two Questions</span><h2>兩個最先卡住的地方，各用一個檔案解決</h2><p>史旺姬（史旺基的原創虛擬角色，在這份教材裡是公司的實習生）接手一個小專案：讀書會的報名網站。她請 AI 幫忙改程式，兩週內遇到兩件事。（故事為虛構）</p></header>
+      <div class="cabi-act2">
+        <div data-c="skill">
+          <span class="cabi-act">第一幕</span><h3>「你試過了嗎？」她問了第四次</h3>
+          <p>AI 每次都回「改好了」，她每次都得追問。換一場對話，又要從頭提醒。她把這句話寫成一個檔案，跟網頁放在同一個資料夾，AI 開工就會讀到。</p>
+          <ul class="cabi-tree"><li><i class="bi bi-folder2-open" aria-hidden="true"></i>讀書會報名網站</li><li><i class="bi bi-file-earmark-code" aria-hidden="true"></i>index.html　活動頁</li><li><i class="bi bi-file-earmark-code" aria-hidden="true"></i>signup.html　報名頁</li><li><i class="bi bi-file-earmark-text" aria-hidden="true"></i><b>AGENTS.md</b>　規則檔</li></ul>
+          <p class="ae-copybox"><span class="ae-copybox__label">規則檔裡只有兩句（示意）</span># 改完怎麼驗
+- 改了報名頁，就打開它：必填的先空著送一次，看有沒有擋下來；再填好送一次，看名單有沒有多一筆。
+- 還沒試過，就寫「已改、未驗」。</p>
+        </div>
+        <div data-c="agent">
+          <span class="cabi-act">第二幕</span><h3>開完會回來，只看到「已完成」</h3>
+          <p>它是把東西改好了，還是真的打開來確認過？對話聊得太長，她也想重開一場。重開之前，先請它把做到哪裡寫成一個檔案：</p>
+          <p class="ae-copybox"><span class="ae-copybox__label">進度.md（示意）</span>目標：活動頁放好十月、十一月兩場的報名連結。
+- 十月場：已驗。點開是十月場的報名表。
+- 十一月場：已改，還沒點過。
+下一步：打開 index.html，點十一月場，看表單標題是不是十一月。</p>
+          <div class="ae-chat">
+            <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-fill"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">史旺姬在新的對話打的第一句：</span>先讀「進度.md」，告訴我上次做到哪裡、下一步是什麼。先不要改檔案。</div></div>
+            <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-cpu"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">AI：</span>十一月場：已修改連結，但還沒點過確認。……下一步：打開 index.html，點十一月場的按鈕，確認表單標題是十一月。</div></div>
+          </div>
+        </div>
+      </div>
+      <p class="ae-dg__caption">新對話的回答節錄自實際跑的結果（Claude Code 2.1.358，2026-12-30）。</p>
+      <figure class="ae-dg cabi-dg ae-mt" data-dg>
         <figcaption class="ae-dg__title"><i class="bi bi-diagram-3" aria-hidden="true"></i>規則檔記「每次都要知道的事」，進度檔記「這次做到哪裡」</figcaption>
         <div class="cabi-rule" data-c="skill"><span class="cabi-act">第一幕</span><b><i class="bi bi-journal-text" aria-hidden="true"></i>規則檔</b><span>每次都要知道的事</span></div>
         <div class="cabi-reads" aria-hidden="true"><span>開工就讀到</span><span>開工就讀到</span></div>
@@ -95,62 +198,17 @@ course_module: coding-agent-basics
           <div class="cabi-n cabi-n--plain"><b>一場對話</b><span>請 AI 幫忙改程式</span><span class="cabi-chip">開工就讀到規則檔</span></div>
           <div class="cabi-ar">留下交接紀錄</div>
           <div class="cabi-n" data-c="agent"><span class="cabi-act">第二幕</span><b><i class="bi bi-arrow-left-right" aria-hidden="true"></i>進度檔</b><span>這次做到哪裡</span></div>
-          <div class="cabi-ar">知道從哪裡接</div>
-          <div class="cabi-n cabi-n--plain"><b>下一場對話</b><span class="cabi-chip">開工就讀到規則檔</span></div>
+          <div class="cabi-ar">你說一句「先讀進度檔」</div>
+          <div class="cabi-n cabi-n--plain"><b>下一場對話</b><span>知道從哪裡接</span><span class="cabi-chip">開工就讀到規則檔</span></div>
         </div>
       </figure>
-      <div class="ae-grid" style="--cols:2">
-        <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-journal-text" aria-hidden="true"></i></div><h3>「你跑過測試了嗎？」她問了第四次</h3><p>AI 每次都回「改好了」，她每次都得追問。換一場對話，又要從頭提醒。第一幕把這句話寫進專案，讓它開工就讀到。</p></div>
-        <div class="ae-card" data-c="agent"><div class="ae-card__icon"><i class="bi bi-arrow-left-right" aria-hidden="true"></i></div><h3>開完會回來，只看到「已完成」</h3><p>它是把東西改好了，還是真的打開來確認過？第二幕教你留下交接紀錄，讓下一場對話知道從哪裡接。</p></div>
-      </div>
       <p class="ae-key"><small>只記一句</small>規則檔記「每次都要知道的事」，進度檔記「這次做到哪裡」。</p>
-    </div>
-  </section>
-
-  <section class="edu-section">
-    <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">How to Read</span><h2>這份教材怎麼看</h2><p>兩幕各回答一個問題，可以照順序讀，也可以只讀卡住的那一幕。</p></header>
-      <div class="ae-grid" style="--cols:3">
-        <div class="ae-card" data-c="tip"><div class="ae-card__icon"><i class="bi bi-patch-check" aria-hidden="true"></i></div><h3>工具行為都有出處</h3><p>Claude Code 和 Codex 會怎麼讀規則、能還原什麼，都附官方文件連結，可以自己點開核對。</p></div>
-        <div class="ae-card" data-c="tip"><div class="ae-card__icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></div><h3>範本可以直接抄</h3><p>第一幕有一份兩句話的規則檔和一份可擴充的骨架；第二幕有一則可以照著寫的交接紀錄。</p></div>
-        <div class="ae-card" data-c="tip"><div class="ae-card__icon"><i class="bi bi-person" aria-hidden="true"></i></div><h3>例子是虛構的小專案</h3><p>全程用「讀書會報名網站」當例子。換成你的專案時，把指令和頁面換成你實際在用的。</p></div>
-      </div>
-      <div class="ae-mt">
-        <p style="font-weight:800;color:var(--ae-navy);margin:0 0 .7rem">學完之後，你能做到這四件事：</p>
-        <ol class="ae-goals">
-          <li><b>1</b>寫出第一份規則檔</li>
-          <li><b>2</b>判斷一條規則該放哪裡</li>
-          <li><b>3</b>留下別人接得住的進度</li>
-          <li><b>4</b>離開前講好何時該停</li>
-        </ol>
-      </div>
-      <p class="ae-origin ae-mt">閱讀進度、勾選紀錄只存在你這台裝置的瀏覽器裡。</p>
     </div>
   </section>
 
   <section id="chapters" class="edu-section edu-section--tint">
     <div class="edu-container">
-      <header class="edu-section-head"><span class="edu-eyebrow">Two Acts</span><h2>兩幕：先讓它記得規矩，再讓它接得回來</h2></header>
-      <figure class="ae-dg cabi-dg" data-dg>
-        <figcaption class="ae-dg__title"><i class="bi bi-signpost-split" aria-hidden="true"></i>卡住的地方 → 讀哪一幕 → 學完能做到</figcaption>
-        <div class="cabi-paths">
-          <div class="cabi-path">
-            <div class="cabi-n cabi-n--q"><small>卡住</small><b>「你跑過測試了嗎？」她問了第四次</b></div>
-            <div class="cabi-ar"></div>
-            <div class="cabi-n" data-c="skill"><span class="cabi-act">第一幕</span><b>先讓它記得規矩</b><span>把這句話寫進專案，讓它開工就讀到</span></div>
-            <div class="cabi-ar"></div>
-            <ol class="cabi-goals"><li><b>1</b>寫出第一份規則檔</li><li><b>2</b>判斷一條規則該放哪裡</li></ol>
-          </div>
-          <div class="cabi-path">
-            <div class="cabi-n cabi-n--q"><small>卡住</small><b>開完會回來，只看到「已完成」</b></div>
-            <div class="cabi-ar"></div>
-            <div class="cabi-n" data-c="agent"><span class="cabi-act">第二幕</span><b>再讓它接得回來</b><span>留下交接紀錄，讓下一場對話知道從哪裡接</span></div>
-            <div class="cabi-ar"></div>
-            <ol class="cabi-goals" start="3"><li><b>3</b>留下別人接得住的進度</li><li><b>4</b>離開前講好何時該停</li></ol>
-          </div>
-        </div>
-        <p class="ae-dg__caption">兩幕可以照順序讀，也可以只讀卡住的那一幕。</p>
-      </figure>
+      <header class="edu-section-head"><span class="edu-eyebrow">Two Acts</span><h2>兩幕：先讓它記得規矩，再讓它接得回來</h2><p>可以照順序讀，也可以只讀卡住的那一幕。</p></header>
       <ol class="ae-chapters">
         {% for ch in mod.chapters %}
         <li>
@@ -166,10 +224,38 @@ course_module: coding-agent-basics
         </li>
         {% endfor %}
       </ol>
+      <details class="ae-more"><summary>打開看：你卡在哪一句，讀哪一幕，學完會做什麼</summary>
+      <figure class="ae-dg cabi-dg" data-dg>
+        <figcaption class="ae-dg__title"><i class="bi bi-signpost-split" aria-hidden="true"></i>卡住的地方 → 讀哪一幕 → 學完能做到</figcaption>
+        <div class="cabi-paths">
+          <div class="cabi-path">
+            <div class="cabi-n cabi-n--q"><small>卡住</small><b>「你試過了嗎？」她問了第四次</b></div>
+            <div class="cabi-ar"></div>
+            <div class="cabi-n" data-c="skill"><span class="cabi-act">第一幕</span><b>先讓它記得規矩</b><span>把這句話寫進專案，讓它開工就讀到</span></div>
+            <div class="cabi-ar"></div>
+            <ol class="cabi-goals"><li><b>1</b>寫出第一份規則檔</li><li><b>2</b>判斷一條規則該放哪裡</li></ol>
+          </div>
+          <div class="cabi-path">
+            <div class="cabi-n cabi-n--q"><small>卡住</small><b>開完會回來，只看到「已完成」</b></div>
+            <div class="cabi-ar"></div>
+            <div class="cabi-n" data-c="agent"><span class="cabi-act">第二幕</span><b>再讓它接得回來</b><span>留下交接紀錄，讓下一場對話知道從哪裡接</span></div>
+            <div class="cabi-ar"></div>
+            <ol class="cabi-goals" start="3"><li><b>3</b>留下別人接得住的進度</li><li><b>4</b>離開前講好何時該停</li></ol>
+          </div>
+        </div>
+      </figure>
+      </details>
+      <details class="ae-more"><summary>打開看：適合誰讀，例子和出處從哪裡來</summary>
+        <div class="ae-prose">
+          <p>適合兩種人：請 AI 改過幾次程式，開始覺得「同一句話怎麼每次都要再講」的人；看到「做完了」，心裡還是不確定的人。還不清楚 Agent（會自己動手做事的 AI）是什麼，先讀〈<a href="{{ basics.url | relative_url }}">{{ basics.title }}</a>〉的第六幕；想先學怎麼把做事方法寫成一份說明書，讀第 3 站〈<a href="{{ '/education/ai/learn/skill-tour/' | relative_url }}">Skill 巡禮</a>〉。</p>
+          <p>全程用「讀書會報名網站」當例子。換成你的專案時，把頁面和指令換成你實際在用的。第一幕有一份兩句話的規則檔和一份可以慢慢加的骨架，第二幕有一則可以照著寫的交接紀錄，都能直接抄。</p>
+          <p>{{ mod.origin }}閱讀進度、勾選紀錄只存在你這台裝置的瀏覽器裡。</p>
+        </div>
+      </details>
     </div>
   </section>
 
-  {% include education/team-band.html %}
+  {% include education/team-band.html next="六個問題，看你現在答得出幾個" to="self-check" %}
 
   <section id="self-check" class="edu-section">
     <div class="edu-container">
@@ -178,22 +264,25 @@ course_module: coding-agent-basics
       <ol class="ae-check">
         <li><label><input type="checkbox"><span>📄 說出你用的工具，規則檔該叫什麼名字、放在哪裡。</span></label>
           <p class="ae-check__back">回去看 → {% include ai-learn/chref.html module=mod slug="rules-file" anchor="what" label="放一份開工會讀的說明" %}</p>
-          <details class="ae-reveal"><summary>參考答案</summary><div>放在專案最外層的資料夾。Claude Code 讀 <code>CLAUDE.md</code>，Codex 讀 <code>AGENTS.md</code>；兩種都用，可以把共用規則寫在 <code>AGENTS.md</code>，再於 <code>CLAUDE.md</code> 開頭寫一行 <code>@AGENTS.md</code>。</div></details></li>
+          <details class="ae-reveal"><summary>參考答案</summary><div>放在專案最外層的資料夾，和 <code>index.html</code> 同一層。放你電腦裡那一份就好，之後把程式傳上 GitHub，它會跟著一起上去。Claude Code 讀 <code>CLAUDE.md</code>，Codex 讀 <code>AGENTS.md</code>；兩種都用，兩個檔案都留著，規則只寫在 <code>AGENTS.md</code>，<code>CLAUDE.md</code> 裡只寫一行 <code>@AGENTS.md</code>。</div></details></li>
         <li><label><input type="checkbox"><span>✅ 替你的專案寫出規則檔的第一行：改完要怎麼驗。</span></label>
           <p class="ae-check__back">回去看 → {% include ai-learn/chref.html module=mod slug="rules-file" anchor="four" label="四個選材問題" %}</p>
-          <details class="ae-reveal"><summary>參考答案</summary><div>例：「改了報名表單，跑 <code>npm test</code>。回報時附上測試結果；還沒跑過，就寫『已改、未驗』。」沒有測試的專案，就寫要打開哪一頁、看到什麼才算改好。</div></details></li>
-        <li><label><input type="checkbox"><span>🗂️ 拿一條你想寫的規則，判斷它該放規則檔、放另一份文件，還是交給工具攔下。</span></label>
+          <details class="ae-reveal"><summary>參考答案</summary><div>沒寫過測試的專案，寫要打開哪一頁、看到什麼才算改好：「改了報名頁，就打開它：必填的先空著送一次，看有沒有擋下來；再填好送一次，看名單有沒有多一筆。還沒試過，就寫『已改、未驗』。」專案裡已經有測試，就寫那道指令，例如「改了報名表單，跑 <code>npm test</code>，回報時附上結果」。</div></details></li>
+        <li><label><input type="checkbox"><span>🗂️ 「不要刪掉報名名單」這一條，寫在規則檔、寫在另一份文件、在工具裡設成禁止，各會發生什麼事？它該放哪裡？</span></label>
           <p class="ae-check__back">回去看 → {% include ai-learn/chref.html module=mod slug="rules-file" anchor="shelves" label="三個放規則的地方" %}</p>
-          <details class="ae-reveal"><summary>參考答案</summary><div>每次開工都用得到的，直接寫進規則檔。只有特定工作才用得到的，放另一份文件，規則檔留一行「做什麼時去讀哪份」。不能有例外的（例如不准讀金鑰檔），在工具裡設權限，由工具攔下。</div></details></li>
-        <li><label><input type="checkbox"><span>📝 說出交接時要留下哪三樣東西，各回答什麼問題。</span></label>
+          <details class="ae-reveal"><summary>參考答案</summary><div>寫在規則檔，它每次開工都會看到，還是可能漏看。寫在另一份文件，它沒去讀就不知道。在工具裡設成禁止，它想刪，工具會擋下來。名單刪了很難救，所以放第三個。其他規則也這樣想：每次都用得到的，直接寫進規則檔；只有特定工作才用得到的，放另一份文件，規則檔留一行「做什麼時去讀哪份」。</div></details></li>
+        <li><label><input type="checkbox"><span>📝 今天做到一半，明天要換一場對話接手。你會留下哪三樣東西，各回答什麼問題？</span></label>
           <p class="ae-check__back">回去看 → {% include ai-learn/chref.html module=mod slug="handoff" anchor="files" label="三樣交接檔案" %}</p>
-          <details class="ae-reveal"><summary>參考答案</summary><div>進度檔（做到哪裡、試過什麼、下一步）；完成清單（每一項是待做、已改待驗，還是已驗）；版本紀錄（改過哪些檔案、能從哪個版本比較）。</div></details></li>
+          <details class="ae-reveal"><summary>參考答案</summary><div><p>假設你做到一半：十月場的連結點過了，十一月場的換好了、還沒點。三樣各寫成這樣：</p>
+          <p><b>進度檔</b>回答做到哪裡、試過什麼、下一步：<br>「十月場點過，是十月的表單。十一月場改好了，還沒點。下一步：點十一月場，看表單標題是不是十一月。」</p>
+          <p><b>完成清單</b>回答每一項是待做、已改待驗，還是已驗：<br>「十月場連結：已驗」<br>「十一月場連結：已改待驗」</p>
+          <p class="mb-0"><b>版本紀錄</b>回答改過什麼、能從哪一版比較：<br>「十月場連結換好，點過了」<br>「十一月場連結換好，還沒點」</p></div></details></li>
         <li><label><input type="checkbox"><span>🔍 把「已完成」改寫成一句分得出「改過」和「驗過」的回報。</span></label>
           <p class="ae-check__back">回去看 → {% include ai-learn/chref.html module=mod slug="handoff" anchor="fail" label="動過手和驗過了" %}</p>
           <details class="ae-reveal"><summary>參考答案</summary><div>例：「十月場的報名連結已填入。打開活動頁確認過，額滿的場次沒有顯示連結。還沒驗的是：點下去會不會開到十月場的表單。」</div></details></li>
         <li><label><input type="checkbox"><span>🛑 列出三件你要 AI 先停下來問你的事，並說出其中哪一件該用工具權限擋。</span></label>
           <p class="ae-check__back">回去看 → {% include ai-learn/chref.html module=mod slug="handoff" anchor="before" label="離開前講好三件事" %}</p>
-          <details class="ae-reveal"><summary>參考答案</summary><div>例：刪除資料、把網站發布上線、花錢。其中發布會影響外部、本機的還原點收不回來，值得在工具裡把相關操作設為禁止，不要只靠一句提醒。</div></details></li>
+          <details class="ae-reveal"><summary>參考答案</summary><div>例：刪除資料、把網站發布上線、花錢。它碰得到哪些，看你接了什麼給它：發布工具登入好了、付費服務的帳號接上了，它才動得到。發布會影響外面的人，本機的還原點收不回來，值得在工具裡把相關操作設為禁止，不要只靠一句提醒。</div></details></li>
       </ol>
       <div class="ae-check__score" aria-live="polite">0／6 題</div>
       </div>
