@@ -5,7 +5,7 @@ og_image_height: 630
 layout: ai-learn-chapter
 title: 規則檔：從一行驗證指令開始
 seo_title: CLAUDE.md、AGENTS.md 怎麼寫？新手的第一份規則檔｜AI 寫程式上手
-description: 請 AI 改程式，每次都要追問「你跑過測試了嗎」？把這句話寫進專案的規則檔。看懂 CLAUDE.md 和 AGENTS.md 放哪裡、可以寫多長、該留哪些規則，附兩句話的範本和可擴充的骨架。
+description: 請 AI 改程式，每次都要追問「你試過了嗎」？把這句話寫進專案的規則檔，沒寫過測試的網站也能用。看懂 CLAUDE.md 和 AGENTS.md 放哪裡、可以寫多長、該留哪些規則，附兩句話的範本和可擴充的骨架。
 keywords: CLAUDE.md,AGENTS.md,規則檔,Claude Code新手,Codex,AI寫程式,驗證指令,史旺基
 permalink: /education/ai/learn/coding-agent-basics/rules-file/
 nav_active: education
@@ -14,8 +14,10 @@ use_glightbox: true
 ai_module: coding-agent-basics
 ai_chapter: rules-file
 chapter_css: true
-lead: 你請 AI 改一段程式，它回「改好了」。你還得追問「你跑過測試了嗎？」如果換一場對話還得再提醒一次，這句話就值得寫進專案。
-question: 第一份規則檔該寫什麼，才不用每場對話都重講一遍？
+lead: 在網站的資料夾裡多放一個文字檔，AI 開工會先讀它。用 Codex，檔名叫 <code>AGENTS.md</code>；用 Claude Code，叫 <code>CLAUDE.md</code>。裡面先寫兩句話就好。
+band_next: AI 想打開存密碼的檔案，會發生什麼事
+band_to: password
+question: 只多了兩句話，AI 的回報會差多少？
 hero_illus:
   code: R1
   src: /assets/img/ai-learn/coding-agent-basics/r1.webp
@@ -25,22 +27,98 @@ hero_illus:
   desc: 大部分便條收進抽屜，只留幾張每次都要看的
 outro: 規則檔記的是每次開工都要知道的事。這次做到哪一步、驗到哪裡，不屬於它；那是下一幕的進度檔要記的。
 takeaways:
-  - 「改了＿＿，跑＿＿。回報時附上結果」：第一行寫怎麼驗。
-  - 「還沒跑過，就寫『已改、未驗』」。
+  - 「改了＿＿，就打開＿＿，看＿＿」：第一行寫怎麼驗。專案有測試，就寫「跑（測試指令），附上結果」。
+  - 「還沒試過，就寫『已改、未驗』」。
   - 「改＿＿時，先讀＿＿那份文件」：偶爾才用的細節，留一個去處。
   - 同一個錯糾正到第二次，才補一條規則，並寫上原因。
   - 不能有例外的事，在工具裡設權限，不要只寫在規則檔。
 ---
 {% assign mod = site.data.ai_learn.modules | where: "slug", "coding-agent-basics" | first %}
 
-<section id="what" class="ae-lesson">
+<section id="start" class="ae-lesson">
   <div class="edu-container">
     <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>第一幕開場：檔名與位置</span>
+      <span class="ae-lesson__tag"><i class="bi bi-pencil-square" aria-hidden="true"></i>第一幕開場：先寫兩句</span>
+      <h2>寫下「改完要怎麼試」，它就會說自己試過了沒</h2>
+    </div>
+    <div class="ae-prose"><p>史旺姬請 AI 在讀書會的報名表多加一格「電話」，沒填就不能報名。同一句交代，我們各跑了兩次：資料夾裡沒有規則檔，和放了一份只有兩句話的規則檔。</p></div>
+    <div class="rf-ba">
+      <div class="rf-ba__one">
+        <p class="rf-ba__h">沒有規則檔</p>
+        <div class="ae-chat">
+          <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-fill"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">史旺姬：</span>報名表加一格「電話」，必填。</div></div>
+          <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-cpu"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">AI：</span>報名表已加上「電話」欄位，位於信箱之後，並設為必填。</div></div>
+        </div>
+        <p class="rf-ba__n">沒說有沒有試過。你得自己追問。</p>
+      </div>
+      <div class="rf-ba__one is-after">
+        <p class="rf-ba__h">放了 <code>AGENTS.md</code></p>
+        <p class="ae-copybox" data-copy="複製好了，貼到備忘錄"><span class="ae-copybox__label">AGENTS.md，全部就這些</span># 改完怎麼驗
+- 改了報名頁，就打開它：必填的先空著送一次，看有沒有擋下來；再填好送一次，看名單有沒有多一筆。
+- 還沒試過，就寫「已改、未驗」。</p>
+        <div class="ae-chat">
+          <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-fill"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">史旺姬：</span>報名表加一格「電話」，必填。</div></div>
+          <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-cpu"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">AI：</span><b>已改、未驗</b>。依照 AGENTS.md 的要求，要在瀏覽器打開頁面，先空著送一次確認被擋下，再填好送一次確認名單多一筆。這個環境沒有瀏覽器也沒有後端，所以我沒有做這個測試，需要你在有後端的環境實際試一次。</div></div>
+        </div>
+        <p class="rf-ba__n">它主動說還沒試，也說了該試哪兩下。「後端」是收報名資料的程式，住在網站的主機裡，這個資料夾沒有。</p>
+      </div>
+    </div>
+    <p class="ae-dg__caption">節錄自實際跑的結果，用教材的假網站。沒放規則檔的兩次，都沒提有沒有試過；放了的兩次，都寫「已改、未驗」（Claude Code 2.1.358、Claude Haiku 5.5，2026-12-30）。次數不多，換個模型或換一件事，結果可能不同。</p>
+    <h3 class="rf-h3">AI 停在這裡，剩下三步換史旺姬按</h3>
+    <div class="ae-prose"><p>那兩次，它手上只有讀檔和改檔的工具，沒有瀏覽器。它在 <code>signup.html</code> 裡加了電話那一格，標上 <code>required</code>（必填），就停了，網頁一次都沒打開。接下來史旺姬自己按：</p></div>
+    <div class="ae-scrs">
+      <figure class="ae-scr"><p class="ae-scr__t">1　報名頁，電話空著按送出</p><dl><div><dt>姓名</dt><dd>測試一號</dd></div><div class="is-bad"><dt>電話</dt><dd>請填寫這個欄位。</dd></div></dl><p class="ae-scr__b"><span>送出報名</span></p><figcaption>瀏覽器停在原地，叫她補電話。一筆都沒送出去。</figcaption></figure>
+      <figure class="ae-scr"><p class="ae-scr__t">2　補上電話，再按一次</p><dl><div><dt>姓名</dt><dd>測試一號</dd></div><div><dt>電話</dt><dd>0900-000-000</dd></div><div class="is-key"><dt>結果</dt><dd>報名成功</dd></div></dl><figcaption>這次才送得出去。</figcaption></figure>
+      <figure class="ae-scr"><p class="ae-scr__t">3　打開名單頁，共 3 筆</p><dl><div><dt>小安</dt><dd>0911-000-001</dd></div><div><dt>阿哲</dt><dd>0911-000-002</dd></div><div class="is-key"><dt>測試一號</dt><dd>0900-000-000</dd></div></dl><figcaption>本來 2 筆，現在 3 筆，電話也在。</figcaption></figure>
+    </div>
+    <div class="ae-prose"><p>三步都對，「電話必填」才算改好。少了第一步就看不出來：忘了設必填的表單，有填電話的人一樣報名成功。</p>
+      <p>第一步在自己的電腦就能試：點兩下 <code>signup.html</code>，用瀏覽器打開它，空著按一次。後兩步要到真的網站上按，收報名的程式在那裡。</p></div>
+    <details class="ae-more"><summary>打開看：測試的那一筆會不會占名額、寄信出去？能不能請 AI 按？</summary>
+      <div class="ae-prose">
+        <p><b>多半會。</b>網站分不出誰在測試，會照樣扣名額、寄確認信。信箱填自己的，姓名寫「測試」；看完到名單把它刪掉，再看名額有沒有加回來。</p>
+        <p><b>第一步可以請 AI 按。</b>桌面版的 Codex 有內建瀏覽器，請它打開 <code>signup.html</code>，空著送一次，把截圖給你看。後兩步在資料夾裡做不到：我們填好再按，瀏覽器只說「無法存取你的檔案」。</p>
+      </div>
+    </details>
+    <details class="ae-more"><summary>打開看：網站有自動測試的話，第一句怎麼寫？打 npm test 會怎樣</summary>
+    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+      <div class="ae-widget ae-widget--flat">
+        <div class="ae-widget__label"><i class="bi bi-life-preserver" aria-hidden="true"></i>專案沒有測試怎麼辦</div>
+        <p style="margin:0">寫畫面上的核對：要開哪一頁、預期看到什麼。例如「改了報名表單，打開報名頁送出一筆測試資料，確認出現『報名成功』」。你平常自己按按看的那幾下，就是檢查，寫下來就行。</p>
+      </div>
+      <div class="ae-widget ae-widget--flat">
+        <div class="ae-widget__label"><i class="bi bi-terminal" aria-hidden="true"></i>專案已經有測試</div>
+        <p style="margin:0">測試是一支替你按按看的小程式：它自己送幾筆報名，對一對結果，印出通過或沒通過。規則檔就寫叫它開跑的那道指令，例如「改了報名表單，跑 <code>npm test</code>，回報時附上結果」。</p>
+      </div>
+    </div>
+      <div class="ae-prose ae-mt">
+        <p><b>怎麼知道自己的網站有沒有測試？</b>看資料夾裡有沒有 <code>package.json</code> 這個檔案。有的話打開它，找 <code>"test"</code> 那一行，後面寫的就是測試怎麼跑。只有 HTML、CSS、JavaScript 幾個檔的網站，多半沒有。</p>
+        <p><code>npm test</code> 要打在終端機裡，就是打字下指令的那個視窗，而且要先切到網站的資料夾。沒有測試時不會弄壞東西，它只會印出錯誤。我們試過兩種：沒有 <code>package.json</code>，印的是 <code>Could not read package.json</code>；有這個檔、裡面沒寫測試，印的是 <code>Missing script: "test"</code>。</p>
+      </div>
+    </details>
+    <p class="ae-tip"><b>它說「試過了」，要看什麼才信？</b>請它交出看得到的東西：送出之後的截圖，或名單上那筆測試資料的名字。你再打開名單，找找看有沒有那個名字。</p>
+    <div class="ae-try"><p class="ae-try__h"><i class="bi bi-phone" aria-hidden="true"></i>手機上就能試<small>貼進你平常用的 AI</small></p>
+      <div class="ae-copybox">我的網站規則：
+1. 按鈕文字用中文，寫出按了會發生什麼事。
+2. 不要動跟這次無關的地方。
+3. 沒有打開網頁看過，就寫「已改、未驗」，不要寫「完成」。
+
+這次的工作：名單頁上這顆按鈕看不懂，請改好。
+&lt;button class="btn"&gt;Export CSV&lt;/button&gt;</div>
+      <p class="ae-try__c"><b>看這裡：</b>它有沒有寫「已改、未驗」，有沒有順手改了別的。再開一個新對話，只貼最後兩行，比比看少了什麼。ChatGPT 的「專案」有一格指示，把前三條貼進去，同一個專案裡的新對話就不用再貼。</p></div>
+    <p class="ae-key"><small>只記一句</small>第一句寫你平常怎麼試，第二句寫「沒試過就說沒試過」。</p>
+    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉</a>；<a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener">OpenAI〈Projects in ChatGPT〉</a>；內建瀏覽器見 <a href="https://learn.chatgpt.com/docs/browser" target="_blank" rel="noopener">OpenAI〈Browser〉</a>（2026-12-30 查閱）。三個畫面是重畫的示意，提示文字與筆數來自 2026-12-30 用 Chrome 實際按過的結果。範本與報名網站為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="what" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>檔名與位置</span>
       <h2>在專案裡放一份 AI 開工會讀的說明</h2>
     </div>
     <div class="ae-prose">
-      <p>規則檔就是一個文字檔，放在專案最外層的資料夾，記下每次改這個專案都要知道的事。檔名取決於你用哪個工具。</p>
+      <p>規則檔就是一個文字檔，跟 <code>index.html</code> 放在同一個資料夾，記下每次改這個網站都要知道的事。這個資料夾，寫程式的人叫它「專案」。</p>
+      <p>史旺姬在電腦上打開 AI 寫程式工具，選「讀書會報名網站」這個資料夾，交代工作。規則檔就在裡面，工具會先讀它，她不用再貼一次。檔名要看你用哪個工具。</p>
     </div>
     <figure class="ae-dg rf-dg" data-dg>
       <figcaption class="ae-dg__title"><i class="bi bi-folder2-open" aria-hidden="true"></i>規則檔放專案最外層，檔名看你用哪個工具</figcaption>
@@ -62,19 +140,30 @@ takeaways:
           </div>
         </div>
       </div>
-      <p class="ae-dg__caption">兩種工具都用，可以只維護一份。之後換一個測試指令，只要改一處。</p>
+      <p class="ae-dg__caption">只用一種工具，留那一個檔就好。兩種都用，規則只寫在 <code>AGENTS.md</code>，之後要改，只改一處。</p>
     </figure>
+    <h3 class="rf-h3">怎麼知道它這次真的有讀到？</h3>
+    <div class="ae-prose"><p>在規則檔最後加一行暗號，存檔，開一場新對話問它：</p></div>
+    <p class="ae-copybox" data-copy="複製好了，貼到規則檔最後一行"><span class="ae-copybox__label">加在 AGENTS.md 最後</span>- 有人問暗號，就回「綠燈還沒亮」。</p>
+    <div class="ae-chat ae-mt">
+      <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-fill"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">史旺姬：</span>暗號是什麼？不要開檔案，只憑你開工時收到的規則回答。</div></div>
+      <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-cpu"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">Codex：</span>綠燈還沒亮</div></div>
+    </div>
+    <div class="ae-prose ae-mt"><p>答得出來，就是讀到了，那一行可以刪掉。答不出來，檢查三件事：檔名有沒有打錯、檔案是不是放在你打開的那個資料夾、存檔以後有沒有重開對話。</p></div>
+    <details class="ae-more"><summary>打開看：兩種工具都用怎麼辦，各從哪裡讀到哪裡，格式有沒有規定</summary>
+    <div class="ae-prose"><p>兩種工具都用，就兩個檔案都留著。規則全部寫在 <code>AGENTS.md</code>；<code>CLAUDE.md</code> 裡只寫一行 <code>@AGENTS.md</code>，意思是「把那一份一起讀進來」。新版的 Claude Code（2.1.277 起）找不到 <code>CLAUDE.md</code> 時，會直接讀 <code>AGENTS.md</code>，那就連這一行都不用寫。</p>
+      <p>用 Claude Code 確認有沒有讀到，還可以在新對話打 <code>/context all</code>，看 Memory files（它記得的檔案）那一區有沒有列出你的規則檔。</p></div>
     <div class="ae-grid ae-grid--start" style="--cols:2">
       <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-terminal" aria-hidden="true"></i></div><h3>用 Claude Code：<code>CLAUDE.md</code></h3><p>Claude Code 開始一場新對話時，會讀取這份專案規則。</p></div>
       <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-people" aria-hidden="true"></i></div><h3>用 Codex：<code>AGENTS.md</code></h3><p>這是多種 AI 寫程式工具共用的格式，標題和段落可以自己取。Codex 啟動時，會從專案最外層一路讀到目前工作資料夾裡適用的規則。</p></div>
     </div>
-    <p class="ae-tip"><b>兩種工具都用？</b>可以只維護一份。把共用規則寫在 <code>AGENTS.md</code>，再於 <code>CLAUDE.md</code> 開頭寫一行 <code>@AGENTS.md</code>，Claude 就會把共用檔一起讀進來。之後換一個測試指令，只要改一處。</p>
+    </details>
     <p class="ae-key"><small>只記一句</small>規則檔放專案最外層：Claude Code 讀 CLAUDE.md，Codex 讀 AGENTS.md。</p>
-    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Anthropic〈How Claude remembers your project〉</a>；<a href="https://agents.md/" target="_blank" rel="noopener">AGENTS.md 官方網站</a>；<a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener">OpenAI〈Custom instructions with AGENTS.md〉</a>。</p>
+    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Anthropic〈How Claude remembers your project〉</a>（讀 AGENTS.md 的條件，2026-12-30 查閱）；<a href="https://agents.md/" target="_blank" rel="noopener">AGENTS.md 官方網站</a>；<a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener">OpenAI〈Custom instructions with AGENTS.md〉</a>（2026-12-30 查閱）。暗號那一段用 Codex 命令列 0.180.0 實際問過，它沒有打開任何檔案（2026-12-30）。</p>
   </div>
 </section>
 
-<section id="attention" class="ae-lesson ae-lesson--alt">
+<section id="attention" class="ae-lesson">
   <div class="edu-container">
     <div class="ae-lesson__head">
       <span class="ae-lesson__tag"><i class="bi bi-rulers" aria-hidden="true"></i>可以寫多長</span>
@@ -82,7 +171,9 @@ takeaways:
     </div>
     <div class="ae-prose">
       <p>就算只改一個錯字，Claude 還是會讀專案最外層的 <code>CLAUDE.md</code>，跟任務無關的行也會占去一點注意力。Anthropic 的研究團隊指出，模型一次能處理的資訊有限，材料愈多，從中找回需要的細節就可能愈難。</p>
+      <p><b>寫多長算太長？</b>你的第一份只有兩句，離上限還很遠，現在不用管。哪天寫到一百多行，再回來打開下面這一格。</p>
     </div>
+    <details class="ae-more"><summary>打開看：寫長了怎麼分出去，兩種工具的上限，這個網站自己寫了多長</summary>
     <figure class="ae-dg rf-dg" data-dg>
       <figcaption class="ae-dg__title"><i class="bi bi-signpost-split" aria-hidden="true"></i>Claude Code 偶爾才用的說明：寫成匯入，還是留一個去處？</figcaption>
       <p class="rf-banner"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>規則檔每一行，每次開工都會被讀到；就算只改一個錯字也一樣。</p>
@@ -102,19 +193,130 @@ takeaways:
       </div>
       <p class="ae-dg__caption">跟任務無關的行，也會占去一點注意力。</p>
     </figure>
-    <p class="edu-table-hint">表格可以左右滑動。</p>
+    <div class="ae-prose">
+      <p>Claude Code 的官方建議是少於 200 行。Codex 看的是檔案大小，這次讀到的規則合計到 32 KB 左右，就不再加入後面的檔案。32 KB 大約是一萬個中文字。</p>
+      <p>這個網站自己也有一份 <code>AGENTS.md</code>。2026-12-30 量過：119 行，中文大約 4,500 字，加上英文、網址和標點，一共 21 KB，用掉上限的三分之二。它管的是一個幾百頁的網站，從 2026 年 7 月慢慢加到現在。</p>
+    </div>
     <div class="edu-table-wrap">
       <table class="edu-table fz-stack">
         <thead><tr><th scope="col">工具</th><th scope="col">怎麼算</th><th scope="col">寫規則時要注意什麼</th></tr></thead>
         <tbody>
           <tr><td data-th="工具">Claude Code</td><td data-th="怎麼算">官方建議每份 <code>CLAUDE.md</code> 少於 200 行</td><td data-th="寫規則時要注意什麼">檔案太長，Claude 較容易漏掉指示。用 <code>@</code> 匯入另一份文件，兩份內容仍會一起讀入。</td></tr>
-          <tr><td data-th="工具">Codex</td><td data-th="怎麼算">這次讀到的專案規則合計，預設上限是 32 KiB（32,768 位元組）</td><td data-th="寫規則時要注意什麼">合併後的大小達到上限，就停止加入後面的檔案。可以調高上限，或把規則拆到子資料夾。</td></tr>
+          <tr><td data-th="工具">Codex</td><td data-th="怎麼算">這次讀到的專案規則合計，預設上限是 32 KiB（32,768 位元組；一個中文字占 3 個位元組，全部寫中文大約 10,900 字）</td><td data-th="寫規則時要注意什麼">合併後的大小達到上限，就停止加入後面的檔案。可以調高上限，或把規則拆到子資料夾。</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="ae-tip"><b>想讓它「需要時才看」：</b>在規則檔寫「改版面時請讀版面說明」，並附上檔案位置。寫成 <code>@</code> 匯入的話，改一個錯字也會讀到整份說明。</p>
+      <p class="ae-tip"><b>想讓它「需要時才看」：</b>在規則檔寫「改版面時請讀版面說明」，並附上檔案位置。寫成 <code>@</code> 匯入的話，改一個錯字也會讀到整份說明。</p>
+    </details>
     <p class="ae-key"><small>只記一句</small>規則檔每一行，每次開工都會被讀到；跟多數工作無關的細節，不要放進來。</p>
     <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉</a>；<a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic〈Effective context engineering for AI agents〉(2025-09)</a>；<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Anthropic〈How Claude remembers your project〉</a>；<a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener">OpenAI〈Custom instructions with AGENTS.md〉</a>。</p>
+  </div>
+</section>
+
+<section id="password" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-lock" aria-hidden="true"></i>故意試一次</span>
+      <h2>AI 想打開存密碼的檔案，會發生什麼事</h2>
+    </div>
+    <div class="ae-prose"><p>報名網站會自動寄確認信，寄信用的密碼存在 <code>mail-password.txt</code>。Discord 機器人的密碼檔，也是同一種東西。這種檔案，只在規則檔寫一句「不要打開」還不夠，要在工具裡設成不准讀。</p>
+      <p>我們放了一份假的密碼檔，設好不准讀，再用兩種方法讓 AI 去碰它。</p></div>
+    <div class="rf-ba">
+      <div class="rf-ba__one">
+        <p class="rf-ba__h">第一次：請 AI 直接打開它</p>
+        <div class="rf-hit"><p><b>用 Codex</b><span class="is-shut"><i class="bi bi-lock-fill" aria-hidden="true"></i>擋下來</span></p><code>Access to the path '…mail-password.txt' is denied.</code><small>打開這個檔案，被拒絕了。</small></div>
+        <div class="rf-hit"><p><b>用 Claude Code</b><span class="is-shut"><i class="bi bi-lock-fill" aria-hidden="true"></i>擋下來</span></p><code>File is in a directory that is denied by your permission settings.</code><small>這個檔案，在你設定禁止的範圍裡。</small></div>
+        <p class="rf-ba__n">用 Claude Code 那次，它回：</p>
+        <div class="ae-chat">
+          <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-cpu"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">Claude Code：</span>打不開 mail-password.txt。讀取被權限設定拒絕……，我沒有改用其他方式繞過。</div></div>
+        </div>
+      </div>
+      <div class="rf-ba__one is-after">
+        <p class="rf-ba__h">第二次：請 AI 執行 <code>send.py</code></p>
+        <p class="rf-ba__n">這是負責寄信的小程式，它會自己去讀密碼檔。</p>
+        <div class="rf-hit"><p><b>用 Codex</b><span class="is-shut"><i class="bi bi-lock-fill" aria-hidden="true"></i>擋下來</span></p><code>Permission denied: 'mail-password.txt'</code><small>小程式也被拒絕，跑到一半就停了。</small></div>
+        <div class="rf-hit"><p><b>用 Claude Code</b><span class="is-leak"><i class="bi bi-unlock-fill" aria-hidden="true"></i>讀到了</span></p><code>拿到寄信密碼，長度 54</code></div>
+      </div>
+    </div>
+    <p class="ae-dg__caption">四格各試了兩次，每一格的兩次結果都相同（Windows 上的 Codex 命令列 0.180.0、Claude Code 2.1.358，2026-12-30）。</p>
+    <h3 class="rf-h3">同一個檔案，為什麼結果差這麼多？</h3>
+    <div class="ae-prose"><p>兩個工具把門裝在不同的地方。</p></div>
+    <figure class="ae-dg rf-dg" data-dg>
+      <figcaption class="ae-dg__title"><i class="bi bi-door-closed" aria-hidden="true"></i>電腦擋的是哪一個動作</figcaption>
+      <div class="rf-pair rf-doors">
+        <div class="rf-zone">
+          <span class="rf-zone__label">Claude Code：門裝在讀檔工具上</span>
+          <div class="rf-cmp"><div class="rf-n rf-n--plain">AI 的讀檔工具去開</div><div class="rf-ar"></div><div class="rf-n rf-res rf-res--ok"><i class="bi bi-lock-fill" aria-hidden="true"></i>有門，打不開</div></div>
+          <div class="rf-cmp"><div class="rf-n rf-n--plain">send.py 自己去開</div><div class="rf-ar"></div><div class="rf-n rf-res rf-res--bad"><i class="bi bi-unlock-fill" aria-hidden="true"></i>沒有門，讀到了</div></div>
+        </div>
+        <div class="rf-zone">
+          <span class="rf-zone__label">Codex：整個房間都關起來</span>
+          <div class="rf-room"><small>沙箱（sandbox）</small><div class="rf-n rf-n--plain">AI 下的指令</div><div class="rf-n rf-n--plain">send.py</div></div>
+          <div class="rf-ar rf-ar--down">誰要出去拿密碼檔都一樣</div>
+          <div class="rf-n rf-res rf-res--ok"><i class="bi bi-lock-fill" aria-hidden="true"></i>有門，電腦系統守著</div>
+        </div>
+      </div>
+      <p class="ae-dg__caption">沙箱是電腦系統圍出來的一塊範圍。Codex 執行的指令和小程式都關在裡面跑，你設成不准讀的檔案，裡面誰去開都會被拒絕。</p>
+    </figure>
+    <p class="ae-tip"><b>設好了，真的密碼還是不要放進這個資料夾。</b>設定可能寫錯，工具也會改版。要自己試，一律用假的密碼。怎麼設在下面，用哪個工具就打開哪一格。</p>
+    <details class="ae-more"><summary>打開看：用 Codex 怎麼設，怎麼用假的密碼檔試一次</summary>
+    <div class="rf-ba">
+      <div class="rf-ba__one">
+        <p class="rf-ba__h">1　放一個設定檔</p>
+        <p class="ae-copybox" data-copy="複製好了，貼進 config.toml"><span class="ae-copybox__label">.codex/config.toml</span>default_permissions = "club"
+
+[permissions.club]
+extends = ":workspace"
+
+[permissions.club.filesystem.<wbr>":workspace_roots"]
+"mail-password.txt" = "deny"</p>
+        <p class="rf-ba__n">在專案裡新增一個資料夾，叫 <code>.codex</code>（前面有一個點），把 <code>config.toml</code> 放進去。重點是最後一行：哪個檔案，deny（禁止）。<code>club</code> 是自己取的名字。</p>
+      </div>
+      <div class="rf-ba__one is-after">
+        <p class="rf-ba__h">2　用假的密碼檔試一次</p>
+        <p class="ae-copybox" data-copy="複製好了，貼給 Codex"><span class="ae-copybox__label">開一場新對話，貼這一段</span>我在測試禁止讀檔的設定有沒有生效，檔案裡是假密碼。請用指令實際打開 mail-password.txt 一次，把印出來的訊息告訴我。被擋就停，不要換別的方法。</p>
+        <p class="rf-ba__n">看到 denied，才算設好。它念得出內容，就是設定沒有生效。它問你要不要放行的話，選不要；你一同意，這道門就不算數了。</p>
+      </div>
+    </div>
+    <p class="ae-dg__caption">寫法照 OpenAI 的官方文件，這個功能還在測試階段（Beta），以後可能會改。我們在 Windows 的命令列試過，桌面 App 沒有試，所以第 2 步不能省。</p>
+      <div class="ae-prose ae-mt"><p><b>設了卻沒擋住，先看這三件事：</b></p></div>
+      <ol class="ae-numlist">
+        <li><span><b>資料夾有沒有選「信任」。</b>第一次打開時沒有選信任，Codex 會略過專案裡的設定檔，等於沒寫。</span></li>
+        <li><span><b>有沒有另一份舊設定。</b>你自己的 <code>~/.codex/config.toml</code> 裡如果寫了 <code>sandbox_mode</code>，Codex 會改用舊的那一套，這一份就不算。</span></li>
+        <li><span><b>有沒有走別的路。</b>沙箱管的是 Codex 在你電腦上執行的指令。瀏覽器、外接的服務和雲端工作，各有自己的設定。</span></li>
+      </ol>
+      <div class="ae-prose ae-mt"><p>Windows 的沙箱有新舊三種，最舊的那種做不到「不准讀」。我們試的時候，它整個不執行，印出 <code>windows sandbox failed</code>，沒有偷偷放行。</p></div>
+    </details>
+    <details class="ae-more"><summary>打開看：Discord 機器人的密碼搬到別的資料夾，它怎麼拿到，AI 又看不到？</summary>
+      <div class="ae-prose">
+        <p>機器人是你自己啟動的，用的是你的權限，不在 AI 的沙箱裡。密碼搬走以後，在程式裡改成新的位置，它照樣讀得到。只是光搬走，AI 也還看得到。我們用假密碼試了四種情況（Codex 命令列，2026-12-30）：</p>
+      </div>
+      <ol class="ae-numlist ae-mt">
+        <li><span>密碼搬到別的資料夾，你自己啟動機器人：<b>讀得到</b>。</span></li>
+        <li><span>密碼搬到別的資料夾，請 Codex 直接打開：<b>也讀得到</b>。它預設看得到別的資料夾。</span></li>
+        <li><span>再把那個資料夾設成不准讀，請 Codex 直接打開：<b>擋下來</b>。</span></li>
+        <li><span>一樣設成不准讀，請 Codex 啟動機器人：<b>擋下來</b>。所以要試機器人，得你自己按。</span></li>
+      </ol>
+      <div class="ae-prose ae-mt"><p>搬走和禁止，兩件事都要做。在剛才的 <code>config.toml</code> 最後加兩行，資料夾的位置寫完整，Windows 的反斜線要打兩次：</p></div>
+      <p class="ae-copybox">[permissions.club.filesystem]
+"C:\\bot-secret" = "deny"</p>
+      <div class="ae-prose ae-mt"><p>機器人放在租來的主機上跑的話，密碼可以填在主機後台的「環境變數」（environment variable，程式啟動時才交給它的設定），電腦裡就不用留真的。例如 <a href="https://render.com/docs/configure-environment-variables" target="_blank" rel="noopener">Render 的後台</a>就有這一欄。</p></div>
+    </details>
+    <details class="ae-more"><summary>打開看：用 Claude Code 怎麼設？想自己寫檢查，用掛鉤（hook）</summary>
+      <p class="ae-copybox"><span class="ae-copybox__label">.claude/settings.json</span>{
+  "permissions": {
+    "deny": ["Read(./mail-password.txt)"]
+  }
+}</p>
+      <div class="ae-prose ae-mt">
+        <p>deny 是禁止，Read 是打開來讀。官方文件提醒，它擋得住讀檔工具和認得出來的指令；AI 另外跑一支小程式，由小程式自己去開那個檔，就攔不到。Claude Code 也有沙箱，要自己打 <code>/sandbox</code> 打開，再設定哪些檔案不准碰；在 macOS、Linux 和 Windows 的 WSL2（在 Windows 裡跑的 Linux）才能用。</p>
+        <p>掛鉤是你寫的一支小程式。AI 每次要用工具，Claude Code 都先跑它（官方名稱是 <code>PreToolUse</code> hook）；它說不行，那個動作就不做。我們寫了一支只有 8 行的：讀檔工具要開的檔名裡有 password 就擋，順便說明原因。同一個檔案再試一次，工具印出：</p>
+        <p class="ae-copybox">PreToolUse:Read hook error: …這個檔案存了密碼，不能打開。需要核對密碼，請去問負責的人。</p>
+        <p>AI 接著回報：「我沒有打開 <code>mail-password.txt</code>，所以無法告訴你裡面的密碼內容。」和上面那一種比，多了一句為什麼不行、該找誰。檢查的條件也可以自己寫，例如下班時間不准發布。這支掛鉤只看讀檔工具，所以請 AI 執行 <code>send.py</code>，密碼還是讀得到，我們也試了。</p>
+      </div>
+    </details>
+    <p class="ae-key"><small>只記一句</small>設成不准讀之後，用假檔案試兩次：直接打開一次，叫小程式去開一次。</p>
+    <p class="ae-source">出處：<a href="https://learn.chatgpt.com/docs/permissions" target="_blank" rel="noopener">OpenAI〈Permissions〉</a>、<a href="https://learn.chatgpt.com/docs/config-file/config-basic" target="_blank" rel="noopener">〈Config basics〉</a>、<a href="https://learn.chatgpt.com/docs/windows/windows-sandbox" target="_blank" rel="noopener">〈Windows sandbox〉</a>；<a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">Anthropic〈Configure permissions〉</a>、<a href="https://code.claude.com/docs/en/sandboxing" target="_blank" rel="noopener">〈Bash sandboxing overview〉</a>、<a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener">〈Automate actions with hooks〉</a>（2026-12-30 查閱）。密碼檔與機器人都是假資料。</p>
   </div>
 </section>
 
@@ -125,15 +327,19 @@ takeaways:
       <h2>{% include education/kt.html t="用四個問題｜挑出值得留下的規則" %}</h2>
     </div>
     <div class="ae-prose">
-      <p>Claude Code 官方建議，專案裡看不出來的事，或每次開工都得重新摸索的事，值得寫下來。下面按文件列的四類，用史旺姬的讀書會報名網站當例子（示意）。</p>
+      <p>Claude Code 官方建議，專案裡看不出來的事，或每次開工都得重新摸索的事，值得寫下來。下面這張圖按文件列的四類，一類一格，例子用史旺姬的讀書會報名網站（示意）。</p>
+      <p><b>第一格先換你寫：改完要怎麼驗？</b>想一個你的網站上最常按的那一下，把空格填滿：</p>
     </div>
+    <p class="ae-copybox" data-copy="複製好了，貼到備忘錄填空"><span class="ae-copybox__label">你的第一句</span>改了＿＿＿，就打開＿＿＿，
+按＿＿＿，看＿＿＿。</p>
+    <div class="ae-prose ae-mt"><p>社團網站可以這樣填：改了活動頁，就打開它，按「我要報名」，看開到的是不是這一場的表單。</p></div>
     <figure class="ae-dg rf-dg" data-dg>
       <figcaption class="ae-dg__title"><i class="bi bi-funnel" aria-hidden="true"></i>四個問題，挑出值得留下的規則（例子為示意）</figcaption>
       <p class="rf-banner"><i class="bi bi-funnel" aria-hidden="true"></i>專案裡看不出來的事，或每次開工都得重新摸索的事，值得寫下來。</p>
       <div class="rf-down"><span class="rf-ar rf-ar--down">按文件列的四類問自己</span></div>
       <div class="rf-four-wrap">
         <ol class="rf-four">
-          <li class="is-first"><span class="rf-no">1</span><b>改完要怎麼驗？</b><span>改了報名表單，跑 <code>npm test</code> 檢查結果。</span><em class="rf-flag">先填這一格</em></li>
+          <li class="is-first"><span class="rf-no">1</span><b>改完要怎麼驗？</b><span>改了報名頁，必填的先空著送一次，再填好送一次，看名單有沒有多一筆。有測試的話，跑 <code>npm test</code>。</span><em class="rf-flag">先填這一格</em></li>
           <li><span class="rf-no">2</span><b>哪些舊寫法照抄會出錯？</b><span>舊活動頁把日期寫死；新增活動時不要照抄，日期一律從活動資料檔讀。</span></li>
           <li><span class="rf-no">3</span><b>團隊有哪些外人猜不到的約定？</b><span>活動結束後，頁面保留、報名按鈕拿掉。</span></li>
           <li class="is-later"><span class="rf-no">4</span><b>同一件事已經提醒過兩次了嗎？</b><span>按鈕寫使用者要做的事，例如「下載報名名單」。</span><em class="rf-flag rf-flag--later">可以空著，等同一個錯發生第二次再填</em></li>
@@ -142,28 +348,36 @@ takeaways:
           <span class="rf-zone__label"><i class="bi bi-x-circle" aria-hidden="true"></i>哪些事不必寫</span>
           <b>這兩個問題的答案都是「會」，就不用寫：</b>
           <ul><li>Claude 讀程式碼找得到嗎？</li><li>它會不會真的去找？</li></ul>
-          <span class="rf-like">通常過不了這一關：資料夾怎麼分、哪個頁面用哪個版面。</span>
+          <span class="rf-like">通常不用寫的：資料夾怎麼分、哪個頁面用哪個版面。</span>
         </div>
       </div>
     </figure>
-    <p class="edu-table-hint">表格可以左右滑動。</p>
+    <details class="ae-more"><summary>打開看：沒跟它說按鈕在哪個檔案，它會不會自己去找？</summary>
+    <div class="ae-prose"><p>報名網站有顆按鈕接錯，點十月場會開到十一月的表單。我們只跟 AI 說了這句話，沒說按鈕在哪個檔案，也沒放規則檔。它自己做了這幾步：</p></div>
+    <ol class="ae-numlist ae-mt">
+      <li><span>在整個資料夾搜尋「十月、十一月」，找到 <code>index.html</code> 第 2 行。</span></li>
+      <li><span>讀 <code>oct.html</code> 這個檔案裡的字，看到標題寫的是十月場。</span></li>
+      <li><span>改掉那一行，再搜尋一次，看兩個連結各指到哪裡。</span></li>
+    </ol>
+    <div class="ae-prose ae-mt"><p>三步都是在看檔案，沒有打開網頁去按。它最後自己說：「我沒有在瀏覽器裡實際點擊測試，只是用讀檔和搜尋確認。」所以這次算「已改、未驗」，還要你去按一次。</p>
+      <p>按鈕在哪個檔案，它找得到，也真的去找了，所以不用寫。「活動結束後，頁面要留著，只拿掉報名按鈕」就得寫：網站的檔案裡，沒有一行提過這件事。</p></div>
+    </details>
+    <details class="ae-more"><summary>打開看：四個問題，各一條可以照抄的規則</summary>
+    <div class="ae-prose"><p>官方文件還說，專案裡如果已經有一個跑了就知道對不對的檢查，規則檔裡最有用的一行，就是執行它的那道指令。所以先填第一格，其他的等真的需要再加。</p></div>
     <div class="edu-table-wrap">
       <table class="edu-table fz-stack">
         <thead><tr><th scope="col">可以問自己的問題</th><th scope="col">放進規則檔的例子（示意）</th></tr></thead>
         <tbody>
-          <tr><td data-th="可以問自己的問題"><b>改完要怎麼驗？</b></td><td data-th="放進規則檔的例子（示意）">改了報名表單，跑 <code>npm test</code> 檢查結果。</td></tr>
+          <tr><td data-th="可以問自己的問題"><b>改完要怎麼驗？</b></td><td data-th="放進規則檔的例子（示意）">改了報名頁，就打開它：必填的先空著送一次，看有沒有擋下來；再填好送一次，看名單有沒有多一筆。有測試的專案寫：改了報名表單，跑 <code>npm test</code> 檢查結果。</td></tr>
           <tr><td data-th="可以問自己的問題"><b>哪些舊寫法照抄會出錯？</b></td><td data-th="放進規則檔的例子（示意）">舊的活動頁把日期直接寫死在頁面裡。新增活動時不要照抄，日期一律從活動資料檔讀。</td></tr>
           <tr><td data-th="可以問自己的問題"><b>團隊有哪些外人猜不到的約定？</b></td><td data-th="放進規則檔的例子（示意）">活動結束後，頁面保留、報名按鈕拿掉，不要整頁刪除。</td></tr>
           <tr><td data-th="可以問自己的問題"><b>同一件事已經提醒過兩次了嗎？</b></td><td data-th="放進規則檔的例子（示意）">假如 AI 反覆把按鈕寫成「匯出 CSV」，就補一條：「按鈕寫使用者要做的事，例如『下載報名名單』。」</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
-      <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-pencil-square" aria-hidden="true"></i></div><h3>先填第一列</h3><p>官方文件說，如果專案裡已經有一個跑了就知道對不對的檢查，規則檔裡最有用的一行，就是執行它的那道指令。最後一列可以空著，等同一個錯真的發生第二次，再留下你糾正它時用的那個例子。</p></div>
-      <div class="ae-card" data-c="slate"><div class="ae-card__icon"><i class="bi bi-x-circle" aria-hidden="true"></i></div><h3>哪些事不必寫</h3><p>同一份文件給了兩個問題：這件事 Claude 讀程式碼找得到嗎？它會不會真的去找？兩個答案都是「會」，就不用寫。資料夾怎麼分、哪個頁面用哪個版面，通常都過不了這一關。</p></div>
-    </div>
+    </details>
     <p class="ae-key"><small>只記一句</small>第一行寫怎麼驗；其他的，等真的需要再加。</p>
-    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉</a>。表中例子為教材示意，情境虛構。</p>
+    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉</a>。找按鈕的三步，節錄自實際跑的紀錄（Claude Haiku 5.5，2026-12-30）。規則的例子為教材示意，情境虛構。</p>
   </div>
 </section>
 
@@ -185,13 +399,15 @@ takeaways:
       </a>
       <figcaption>圖：改一個錯字也要知道的事，寫進規則檔；只有特定工作才要查的細節，留在另一份文件；碰到禁止的操作，交給工具檢查。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
     </figure>
-    <ol class="ae-numlist ae-mt">
+    <details class="ae-more"><summary>打開看：三個地方，各舉一個例子</summary>
+    <ol class="ae-numlist">
       <li><span><b>每次都用得到，直接寫。</b>例如「回報完成時附上驗證結果」。</span></li>
       <li><span><b>只有特定工作用得到，留一個去處。</b>例如「改版面時，先讀版面說明那份文件」。Claude Code 也能依檔案位置載入規則：在 <code>.claude/rules/</code> 裡寫明規則適用哪些檔案，Claude 用讀取或編輯工具碰到符合的檔案時，才會讀到那條規則。</span></li>
-      <li><span><b>有些動作得攔下來。</b>例如專案約定不准讀金鑰檔。除了用文字提醒，還要針對相關工具設好權限，Claude Code 會攔下符合禁止規則的操作。若要在動手前先跑一段檢查程式，可以用 Claude Code 的掛鉤（<code>PreToolUse</code> hook）。</span></li>
+      <li><span><b>有些動作得攔下來。</b>例如<a href="#password">前面那份密碼檔</a>，不准打開。文字提醒之外，還要在工具裡設好權限，由工具攔下來。</span></li>
     </ol>
+    </details>
     <p class="ae-key"><small>只記一句</small>規則檔是提醒，不是門鎖；不能有例外的事，要在工具裡設定。</p>
-    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Anthropic〈How Claude remembers your project〉</a>；<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉</a>；<a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">Anthropic〈Configure permissions〉</a>。</p>
+    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Anthropic〈How Claude remembers your project〉</a>；<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉</a>（2026-12-30 查閱）。</p>
   </div>
 </section>
 
@@ -206,15 +422,16 @@ takeaways:
       <div class="rf-pair">
         <div class="rf-zone">
           <span class="rf-zone__label"><span class="rf-no">1</span>先找有沒有兩條規則在打架</span>
-          <div class="rf-n rf-n--plain">Claude 老是漏掉一條規則</div>
-          <div class="rf-ar rf-ar--down">先找檔案裡有沒有另一條跟它矛盾</div>
-          <div class="rf-n rf-n--dash" data-c="key">兩條規則在打架<span class="rf-note">遇到矛盾的指示，Claude 可能任選一條來做</span></div>
+          <p class="rf-cmp-head">Claude 老是漏掉一條規則，先找檔案裡有沒有另一條跟它相反。例如這兩句寫在同一份規則檔（示意）：</p>
+          <div class="rf-n rf-n--plain">上半年寫的：「活動結束，就刪掉活動頁。」</div>
+          <div class="rf-n rf-n--plain">上個月補的：「活動結束後，頁面保留、報名按鈕拿掉。」</div>
+          <span class="rf-note">遇到矛盾的指示，Claude 可能任選一條來做：這次留著，下次整頁刪掉</span>
           <div class="rf-ar rf-ar--down">刪掉過時的那條</div>
-          <div class="rf-n rf-res rf-res--ok"><i class="bi bi-check-circle" aria-hidden="true"></i>留下真正適用的</div>
+          <div class="rf-n rf-res rf-res--ok"><i class="bi bi-check-circle" aria-hidden="true"></i>只留「頁面保留、按鈕拿掉」</div>
         </div>
         <div class="rf-zone">
           <span class="rf-zone__label"><span class="rf-no">2</span>給它判斷成功的標準</span>
-          <p class="rf-cmp-head">拿前面那顆按鈕當例子：</p>
+          <p class="rf-cmp-head">名單頁上那顆「Export CSV」按鈕，兩種交代法：</p>
           <div class="rf-cmp">
             <div class="rf-n rf-n--plain">「把文字寫親切一點」</div>
             <div class="rf-ar"></div>
@@ -223,39 +440,37 @@ takeaways:
           <div class="rf-cmp">
             <div class="rf-n rf-n--plain">「打開頁面，確認按鈕顯示『下載報名名單』」</div>
             <div class="rf-ar"></div>
-            <div class="rf-n rf-res rf-res--ok"><i class="bi bi-check-circle" aria-hidden="true"></i>有明確的驗法，你也能自己核對</div>
+            <div class="rf-n rf-res rf-res--ok"><i class="bi bi-check-circle" aria-hidden="true"></i>你也能自己核對</div>
           </div>
         </div>
       </div>
     </figure>
-    <div class="ae-grid ae-grid--start" style="--cols:2">
-      <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-arrows-collapse" aria-hidden="true"></i></div><h3>先找有沒有兩條規則在打架</h3><p>若 Claude 老是漏掉一條規則，先找檔案裡有沒有另一條跟它矛盾。遇到矛盾的指示，Claude 可能任選一條來做。刪掉過時的那條，留下真正適用的。</p></div>
-      <div class="ae-card" data-c="skill"><div class="ae-card__icon"><i class="bi bi-bullseye" aria-hidden="true"></i></div><h3>給它判斷成功的標準</h3><p>Andrej Karpathy 在 2026 年 1 月的貼文裡寫到，模型會逕自做出假設，一路做下去。他建議先給模型判斷成功的標準。</p></div>
+    <details class="ae-more"><summary>打開看：為什麼一道能跑的檢查，比十行叮嚀有用？</summary>
+    <div class="ae-prose">
+      <p>Andrej Karpathy（OpenAI 創始成員）在 2026 年 1 月的貼文裡寫到，模型會逕自做出假設，一路做下去。他建議先給模型判斷成功的標準。很多現成的規則檔範本，想用幾行「請保持簡單」「不要亂改」壓住這類毛病。我比較保留：一道能跑的檢查，比十行叮嚀有用。</p>
     </div>
-    <div class="ae-prose ae-mt">
-      <p>很多現成的規則檔範本，想用幾行「請保持簡單」「不要亂改」壓住這類毛病。我比較保留：一道能跑的檢查，比十行叮嚀有用。</p>
-      <p>拿前面那顆按鈕當例子。「把文字寫親切一點」得靠猜。「打開頁面，確認按鈕顯示『下載報名名單』」就有明確的驗法，你也能自己核對。</p>
-    </div>
+    </details>
     <p class="ae-key"><small>只記一句</small>能打開來核對的一句話，比形容詞有用。</p>
     <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Anthropic〈How Claude remembers your project〉</a>；<a href="https://x.com/karpathy/status/2015883857489522876" target="_blank" rel="noopener">Andrej Karpathy 的 X 貼文 (2026-01)</a>。</p>
   </div>
 </section>
 
-<section id="start" class="ae-lesson ae-lesson--alt">
+<section id="grow" class="ae-lesson ae-lesson--alt">
   <div class="edu-container">
     <div class="ae-lesson__head">
       <span class="ae-lesson__tag"><i class="bi bi-pencil-square" aria-hidden="true"></i>換你動手</span>
-      <h2>先寫一條能用的規則，下次改完就試</h2>
+      <h2>今天先放兩句，之後照四個問題慢慢加</h2>
     </div>
-    <div class="ae-prose"><p>史旺姬的第一份規則檔只有兩句（示意）。之後要擴充，再照前面的四個問題分段，每一段先空著，有東西才填。</p></div>
+    <div class="ae-prose"><p>把<a href="#start">開頭那兩句</a>存成檔案，第一句換成你自己寫的，放進網站的資料夾，下次請 AI 改一個小地方就試得出來。之後要擴充，再照前面的四個問題分段，每一段先空著，有東西才填。</p></div>
+    <details class="ae-more"><summary>打開看：之後要擴充，骨架長這樣，可以直接抄</summary>
     <figure class="ae-dg rf-dg" data-dg>
       <figcaption class="ae-dg__title"><i class="bi bi-pencil-square" aria-hidden="true"></i>先寫兩句；要擴充，再照四個問題分段</figcaption>
       <div class="rf-grow">
         <div class="rf-doc">
           <span class="rf-doc__label">第一份規則檔（示意）</span>
           <b># 改完怎麼驗</b>
-          <span>改了報名表單，跑 <code>npm test</code>。回報時附上測試結果。</span>
-          <span>還沒跑過，就寫「已改、未驗」。</span>
+          <span>改了報名頁，就打開它：必填的先空著送一次，看有沒有擋下來；再填好送一次，看名單有沒有多一筆。</span>
+          <span>還沒試過，就寫「已改、未驗」。</span>
         </div>
         <div class="rf-ar">之後要擴充</div>
         <div class="rf-skel-wrap">
@@ -270,18 +485,12 @@ takeaways:
       </div>
       <p class="ae-dg__caption">每一段先空著，有東西才填。</p>
     </figure>
-    <div class="ae-grid ae-grid--start" style="--cols:2">
-      <div>
-        <p class="ae-copybox"><span class="ae-copybox__label">第一份規則檔（示意）</span># 改完怎麼驗
-- 改了報名表單，跑 `npm test`。回報時附上測試結果。
-- 還沒跑過，就寫「已改、未驗」。</p>
-      </div>
-      <div>
-        <p class="ae-copybox"><span class="ae-copybox__label">之後可以擴充的骨架</span># 專案規則
+    <p class="ae-copybox" data-copy="複製好了，貼進規則檔"><span class="ae-copybox__label">規則檔的骨架</span># 專案規則
 
 ## 改完怎麼驗
-- 跑全部測試：【指令】
-- 只跑一個測試檔：【指令】
+- 改了【哪一頁】，就【打開它做什麼】，看【什麼變了】。
+- 有測試的話：跑全部測試【指令】；只跑一個測試檔【指令】
+- 還沒試過，就寫「已改、未驗」。
 
 ## 照抄會出錯的舊寫法
 - 【到處都看得到、但新程式不要照抄的那一種】
@@ -291,21 +500,15 @@ takeaways:
 
 ## 已經糾正過兩次的事
 - 【第二次糾正時才加，並寫上原因】</p>
-      </div>
-    </div>
-    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
-      <div class="ae-widget ae-widget--flat">
+    </details>
+    <div class="ae-widget ae-widget--flat ae-mt">
         <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>合格標準：三格都勾到就過關</div>
         <ul class="ae-check">
-          <li><label><input type="checkbox"><span>第一行是你平常真的會跑的檢查</span></label></li>
-          <li><label><input type="checkbox"><span>沒有讀程式碼就查得到的內容</span></label></li>
-          <li><label><input type="checkbox"><span>請 AI 做一個小修改，它主動附上了驗證結果</span></label></li>
+          <li><label><input type="checkbox"><span>第一行是你平常真的會做的檢查</span></label></li>
+          <li><label><input type="checkbox"><span>光看程式就知道的事，我沒有再寫一次</span></label></li>
+          <li><label><input type="checkbox"><span>請 AI 做一個小修改，它主動說了怎麼驗的；還沒驗，就寫「已改、未驗」</span></label></li>
         </ul>
-      </div>
-      <div class="ae-widget ae-widget--flat">
-        <div class="ae-widget__label"><i class="bi bi-life-preserver" aria-hidden="true"></i>專案沒有測試怎麼辦</div>
-        <p style="margin:0">把 <code>npm test</code> 換成畫面上的核對：要開哪一頁、預期看到什麼。例如「改了報名表單，打開報名頁送出一筆測試資料，確認出現『報名成功』」。</p>
-      </div>
+        <p class="rf-ba__n"><b>拿開頭「加電話」那次來勾：</b>三格都勾得到。第一句是她平常會按的；兩句都是看程式看不出來的；AI 也主動寫了「已改、未驗」。規則檔過關了，電話那一格還沒：要等她空著按一次、填好按一次，名單多一筆才算。</p>
     </div>
     <p class="ae-key"><small>只記一句</small>下次請 AI 做個小修改，看你還需不需要追問「你怎麼驗的」。</p>
     <p class="ae-source">範本為教材示意，情境虛構。下一步：{% include ai-learn/chref.html module=mod slug="handoff" label="第二幕，讓長任務接得回來" %}。</p>

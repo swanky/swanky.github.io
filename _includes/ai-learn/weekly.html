@@ -1,0 +1,18 @@
+{%- comment -%}
+史旺姬的週報，資料在 _data/ai_weekly.yml。show：
+notes（12 則原始筆記）｜draft（AI 的第一稿）｜back（檢查員退回的三條）｜final（交出去的一頁）｜pair（筆記和成品並排，手機上下疊）
+plain=true：第一稿不標紅，讓讀者先自己找。要收起來就自己包 <details>。說明文字寫在 cap（選填）。
+{%- endcomment -%}
+{%- assign wk = site.data.ai_weekly -%}{%- assign wk_s = include.show | default: 'pair' -%}{%- if wk_s == 'pair' -%}{%- assign wk_l = 'notes,final' | split: ',' -%}{%- else -%}{%- assign wk_l = wk_s | split: ',' -%}{%- endif -%}
+<div class="ae-wk{% if wk_l.size > 1 %} ae-wk--2{% endif %}">
+{%- for w in wk_l %}
+{%- if w == 'notes' %}
+<div class="ae-wk__n"><p class="ae-wk__h">這週的筆記，{{ wk.notes.size }} 則</p><ol>{% for x in wk.notes %}<li><i>{{ x.d }}</i>{{ x.t }}</li>{% endfor %}</ol></div>
+{%- elsif w == 'back' %}
+<div class="ae-wk__b"><p class="ae-wk__h">檢查員退回，{{ wk.back.size }} 條</p><ul>{% for x in wk.back %}<li><i>第 {{ x.n }} 則</i>{{ x.t }}</li>{% endfor %}</ul></div>
+{%- else %}
+<div class="ae-wk__p"><p class="ae-wk__h">{% if w == 'draft' %}AI 的第一稿{% else %}交出去的那一頁{% endif %}</p>{% for s in wk[w] %}<p class="ae-wk__s">{{ s.h }}</p><ul>{% for x in s.l %}<li{% if x.bad and include.plain != true %} class="is-bad"{% endif %}>{{ x.t }}{% if x.tag %}<b data-t="{{ x.tag }}">{{ x.tag }}</b>{% endif %}<small>{{ x.n | join: '、' }}</small></li>{% endfor %}</ul>{% endfor %}</div>
+{%- endif %}
+{%- endfor %}
+<p class="ae-wk__c">{% if include.cap %}{{ include.cap }}{% else %}{{ wk.setting }}句子後面的小數字，是出自第幾則筆記。{% endif %}教材示意，人物與案子虛構。</p>
+</div>

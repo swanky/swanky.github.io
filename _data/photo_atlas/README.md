@@ -57,7 +57,7 @@ works:
 
 ### related[]（兩種寫法擇一）
 - 連到本專區章節：建議寫 `{unit: u3, url: /photography/learn/collaboration/penn-fonssagrives/}`（改章名也不會斷）；也可寫 `{unit: u3, slug: penn-fonssagrives}` 或舊寫法 `{unit: u3, title: 章節標題}`。比對順序 url ＞ slug ＞ title，對照 `_data/photo_learn.yml`，只有看得到的章才輸出；顯示文字用 `title`，沒寫就用章名
-- 一般連結：`{label, url, note}`；同頁錨點 url 以 `#` 開頭（如 `"#walker"`）
+- 一般連結：`{label, url, note}`；連到另一位攝影師寫 `/photography/learn/photographers/walker/`（一人一頁，不能用 `#walker`）；同頁錨點 url 以 `#` 開頭
 
 ### sources[]
 `title`、`by`（發布單位）、`url` 必填；`note`（這條支撐哪些事實）建議填。

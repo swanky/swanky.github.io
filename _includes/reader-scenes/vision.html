@@ -1,33 +1,10 @@
 <link rel="stylesheet" href="{{ '/assets/css/reader-vision.css' | relative_url }}?v=20261219-1">
 {% capture vision_photo %}<img src="{{ '/assets/facebook-archive/photos/2020-03-08_10160006143465329_0.jpg' | relative_url }}" alt="綁馬尾的人穿著淡黃色上衣，背對鏡頭騎著黃色自行車，路旁兩排行道樹向遠處延伸。" width="526" height="789" loading="lazy">{% endcapture %}
-<details class="ae-reveal rv-study" data-vision>
-  <summary>換你當評審。單車排第三，算猜對嗎？</summary>
-  <div>
-    <div id="try" class="rv-step">
-      <div>
-        <h3 id="rv-label-title">只能貼一張標籤，你選哪個？</h3>
-        <figure>{{ vision_photo }}<figcaption><a href="{{ '/photography/ubike-uniform-girl/' | relative_url }}">史旺基《制服女孩騎 UBike》</a></figcaption></figure>
-      </div>
-      <div class="rv-box">
-        <fieldset>
-          <legend>下次找照片，你會搜哪個詞？</legend>
-          <div class="rv-options">
-            <label><input type="radio" name="rv-tag" value="人物">人物</label>
-            <label><input type="radio" name="rv-tag" value="自行車">自行車</label>
-            <label><input type="radio" name="rv-tag" value="樹">樹</label>
-          </div>
-        </fieldset>
-        <p class="rv-response" data-tag-response aria-live="polite">三個選項都是照片裡找得到的東西。</p>
-        <label for="rv-word">再補一個選單裡沒有的詞（選填）</label>
-        <input id="rv-word" type="text" placeholder="例如，林蔭道" maxlength="24" autocomplete="off">
-        <p class="rv-note" data-word-response>寫給自己看，這個詞會留在這一頁。</p>
-      </div>
-      <p class="rv-explain">想找「背影」就麻煩了，三個標籤都挑不出背影。<strong>題目怎麼設計，會影響你找得到什麼。</strong>這三個選項是練習用的。李飛飛等人建立 ImageNet 圖片資料集時，請多人核對圖裡有沒有指定物件，沒要求每張圖只能選一個主題。<a href="#rv-imagenet">查標註方法</a></p>
-    </div>
+<div id="try" class="rv-study" data-vision>
     <div id="rank" class="rv-step">
       <div>
-        <h3 id="rv-rank-title">自行車排第三，算猜對嗎？</h3>
-        <figure>{{ vision_photo }}</figure>
+        <h3 id="rv-rank-title">換你當評審：單車排第三，算猜對嗎？</h3>
+        <figure>{{ vision_photo }}<figcaption><a href="{{ '/photography/ubike-uniform-girl/' | relative_url }}">史旺基《制服女孩騎 UBike》</a></figcaption></figure>
       </div>
       <div class="rv-box">
         <p class="rv-head">模擬排名，本頁沒有用 AlexNet 實測</p>
@@ -54,6 +31,30 @@
         <p>同一批圖片、答案和排名，放寬到前五名，錯誤率只會下降或持平。比較兩個模型前，先確認考題和計分方式相同。<a href="#rv-alexnet">查比賽的計分方式</a></p>
       </details>
     </div>
+  <details class="ae-reveal">
+  <summary>還想玩：哪個標籤找得到她？哪句話照片能證明？</summary>
+  <div>
+    <div id="rv-label" class="rv-step">
+      <div>
+        <h3 id="rv-label-title">只能貼一張標籤，你選哪個？</h3>
+        <figure>{{ vision_photo }}</figure>
+      </div>
+      <div class="rv-box">
+        <fieldset>
+          <legend>下次找照片，你會搜哪個詞？</legend>
+          <div class="rv-options">
+            <label><input type="radio" name="rv-tag" value="人物">人物</label>
+            <label><input type="radio" name="rv-tag" value="自行車">自行車</label>
+            <label><input type="radio" name="rv-tag" value="樹">樹</label>
+          </div>
+        </fieldset>
+        <p class="rv-response" data-tag-response aria-live="polite">三個選項都是照片裡找得到的東西。</p>
+        <label for="rv-word">再補一個選單裡沒有的詞（選填）</label>
+        <input id="rv-word" type="text" placeholder="例如，林蔭道" maxlength="24" autocomplete="off">
+        <p class="rv-note" data-word-response>寫給自己看，這個詞會留在這一頁。</p>
+      </div>
+      <p class="rv-explain">想找「背影」就麻煩了，三個標籤都挑不出背影。<strong>題目怎麼設計，會影響你找得到什麼。</strong>這三個選項是練習用的。李飛飛等人建立 ImageNet 圖片資料集時，請多人核對圖裡有沒有指定物件，沒要求每張圖只能選一個主題。<a href="#rv-imagenet">查標註方法</a></p>
+    </div>
     <div id="match" class="rv-step">
       <div>
         <h3 id="rv-match-title">她趕時間嗎？</h3>
@@ -76,6 +77,21 @@
         <p>模型把圖片和文字分別轉成一串數字，再比較兩者的方向有多接近，這叫作餘弦相似度。排第一只代表比較相配，不能證明她趕時間。這裡記的是你的選擇，沒有跑 CLIP。<a href="#rv-clip">看圖文配對示意</a></p>
       </details>
     </div>
+    <figure class="ae-dg">
+      <figcaption class="ae-dg__title"><i class="bi bi-compass" aria-hidden="true"></i>照片怎麼跟一句話比？先算一次</figcaption>
+      <p class="hs-w" style="margin-top:0">照片先變成兩個數字：有多像騎車、有多像貓。畫成箭頭，看它和哪句話的箭頭比較同方向。把單車照換成貓的照片，黃色箭頭一轉，兩個分數就對調。</p>
+      <div class="hs-cos">
+        <div>
+          <svg viewBox="0 0 300 200" role="img" aria-label="座標圖：單車照片的箭頭指向 0.9、0.1，幾乎和「一個人騎黃色單車」的箭頭同方向，和「一隻貓趴在沙發上」的箭頭差不多垂直"><path d="M40 166 H214 M40 166 V22" stroke="#8a99ab" stroke-width="1.5" fill="none"/><text x="220" y="171" font-size="14" fill="#3c4b5c">像騎車</text><text x="24" y="15" font-size="14" fill="#3c4b5c">像貓</text><g stroke-width="5" stroke-linecap="round" fill="none"><path d="M40 166 H172" stroke="#00798a"/><path d="M40 166 V36" stroke="#a93226"/><path d="M40 166 L157 153" stroke="#d89b00"/></g><circle cx="40" cy="166" r="4" fill="#10253d"/><text x="164" y="150" font-size="15" font-weight="700" fill="#8a5a00">照片</text><text x="72" y="188" font-size="14" font-weight="700" fill="#00707f">一個人騎黃色單車</text><text x="50" y="46" font-size="14" font-weight="700" fill="#a93226">一隻貓趴在沙發上</text></svg>
+          <p><b>單車照（0.9、0.1）</b><span>和「一個人騎黃色單車」<em>0.99</em></span><span>和「一隻貓趴在沙發上」<em>0.11</em></span></p>
+        </div>
+        <div>
+          <svg viewBox="0 0 300 200" role="img" aria-label="座標圖：貓照片的箭頭指向 0.1、0.9，幾乎和「一隻貓趴在沙發上」的箭頭同方向，和「一個人騎黃色單車」的箭頭差不多垂直"><path d="M40 166 H214 M40 166 V22" stroke="#8a99ab" stroke-width="1.5" fill="none"/><text x="220" y="171" font-size="14" fill="#3c4b5c">像騎車</text><text x="24" y="15" font-size="14" fill="#3c4b5c">像貓</text><g stroke-width="5" stroke-linecap="round" fill="none"><path d="M40 166 H172" stroke="#00798a"/><path d="M40 166 V36" stroke="#a93226"/><path d="M40 166 L53 49" stroke="#d89b00"/></g><circle cx="40" cy="166" r="4" fill="#10253d"/><text x="64" y="78" font-size="15" font-weight="700" fill="#8a5a00">照片</text><text x="72" y="188" font-size="14" font-weight="700" fill="#00707f">一個人騎黃色單車</text><text x="60" y="42" font-size="14" font-weight="700" fill="#a93226">一隻貓趴在沙發上</text></svg>
+          <p><b>貓的照片（0.1、0.9）</b><span>和「一個人騎黃色單車」<em>0.11</em></span><span>和「一隻貓趴在沙發上」<em>0.99</em></span></p>
+        </div>
+      </div>
+      <p class="ae-dg__caption">0.9 說的是這張照片有多像騎車，0.99 說的是它和那句話有多相配。0.99 也不是「九成九確定」，只比得出哪句話比較配。算法叫「餘弦相似度」：0.9 ÷ √(0.9² ＋ 0.1²) ＝ 0.99，兩支箭頭越同方向，越靠近 1。真的模型用的數字多很多。（教材示意，數字是編的）</p>
+    </figure>
     <div class="rv-papers" id="papers">
       <h3 id="rv-paper-title">回到論文，看看題目怎麼問</h3>
       <p>2026 年 12 月 19 日核對。頁數從英文論文檔案的第一頁算起。</p>
@@ -100,5 +116,6 @@
       <a href="{{ '/technical/ai-visual-production/' | relative_url }}">再看史旺姬的兩組視覺作品 →</a>
     </div>
   </div>
-</details>
+  </details>
+</div>
 <script type="module" src="{{ '/assets/js/reader-vision.js' | relative_url }}?v=20261219-1"></script>

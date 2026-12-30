@@ -5,15 +5,17 @@ og_image_height: 630
 layout: ai-learn-chapter
 title: 模板：寫一次，重複用
 seo_title: 可重複的 Prompt 模板怎麼寫？固定部分＋挖空格｜Prompt 進階
-description: 同一件事分幾次補，AI 表現平均掉 39%。把常做的交辦寫成「固定部分寫一次、會變的挖空」的模板，附會議摘要範本、自己練四步與合格標準，以及五句可以直接抄的話。
+description: 同一件事分幾次補，AI 表現平均掉 39%。把常做的交辦寫成「固定部分寫一次、會變的挖空」的模板：看一份會議筆記從五句原文變成摘要，附範本、自己練四步與合格標準，以及五句可以直接抄的話。
 keywords: Prompt模板,可重複Prompt,提示詞範本,會議摘要Prompt,多輪對話,完成條件,史旺基
 permalink: /education/ai/learn/prompt-writing/template/
 nav_active: education
 use_ai_learn: true
+chapter_css: true
 ai_module: prompt-writing
 ai_chapter: template
-lead: 還記得史旺姬每週一重講五遍的那段話嗎？前四幕學到的東西，在這一幕組合起來：把它寫成一份模板，下次只換一格，換人也接得住。
+lead: 史旺姬每週一都要重打同一段話，請 AI 把筆記整理成週報。第三週她少打一句「一頁以內」，AI 寫了三頁；第五週她請假，代班的阿哲不知道要講這些。這一幕把那段話存起來，會變的挖成一格：「把【這週的筆記】整理成週報，一頁以內。」下次只換那一格，換人也接得住。
 question: 怎麼把一次寫好的交辦，變成下次、和別人都能直接用的指示？
+band_next: 一份模板實際跑一次，五句會議筆記變成主管看得懂的摘要
 hero_illus:
   code: K1
   src: /assets/img/ai-learn/prompt-writing/k1.webp
@@ -21,16 +23,17 @@ hero_illus:
   height: 1024
   alt: AI 生成插畫：一大片青色範本全息面板飄在後方，大部分區塊是實心的，只有一格用虛線挖空；胸口有藍色光球的小機器人剛把文件卡遞給史旺姬，她把卡片放進空格，戴白色笑臉大帽的老師指著實心區塊；旁邊疊著幾份打了綠勾的完成文件
   desc: 固定的寫一次，會變的挖空
-outro: 五幕走完：框架不用背、四個原則說清楚、咒語別迷信、行話要先懂，最後寫成模板。下一步，把模板存成 AI 會自己判斷要不要翻開的說明書，那就是 Skill；教材區的下一站〈Skill 巡禮〉，就從史旺姬這份模板被同事做成 Skill 說起。
+outro: 五幕走完：框架不用背、四個原則說清楚、咒語別迷信、行話要先懂，最後寫成模板。下一站〈Skill 巡禮〉，從史旺姬這份模板被同事做成 Skill 說起：你說一句話，AI 自己決定要翻開哪一份說明書。
 takeaways:
-  - 「……，因為……」：每條規則附一句理由。
-  - 「&lt;資料&gt;……&lt;/資料&gt;，請根據上面的資料……」：資料框起來，任務放最後。
-  - 「寫完後用下面的條件逐項檢查，不通過就改到通過再給我」。
+  - 「……，因為……」：規則後面附一句理由。
+  - 「幫我〔要做的事〕。&lt;資料&gt;……&lt;/資料&gt; 請根據上面的資料，〔再說一次要做的事〕。」：資料框起來，要做的事寫在外面。
+  - 「寫完後用下面的條件逐項檢查，每條寫通過、不通過或沒試過，附上你怎麼知道的。不通過就改到通過再給我」。
   - 「在你動手前，請一題一題問我，每題附上你建議的答案」。
   - 「這份交辦還缺什麼？請幫我改寫」：讓 AI 幫你改 Prompt。
 ---
 {% assign mod = site.data.ai_learn.modules | where: "slug", "prompt-writing" | first %}
 {% assign basics = site.data.ai_learn.modules | where: "slug", "ai-basics" | first %}
+{% assign tour = site.data.ai_learn.modules | where: "slug", "skill-tour" | first %}
 
 <section id="lost" class="ae-lesson">
   <div class="edu-container">
@@ -38,18 +41,43 @@ takeaways:
       <span class="ae-lesson__tag"><i class="bi bi-graph-down" aria-hidden="true"></i>第五幕開場：研究（2025）</span>
       <h2>同一件事分幾次補，AI 表現平均掉 39%</h2>
     </div>
-    <div class="ae-grid ae-grid--start" style="--cols:2">
-      <div class="ae-prose">
-        <p>Microsoft 與 Salesforce 的研究團隊做了一個實驗：同一道題，一種是一次講完，一種是拆成好幾段、分好幾輪慢慢補。</p>
-        <p>結果，分次補的時候，<strong>測試的頂尖模型表現全部變差，平均掉 39%</strong>，這是 20 萬次以上模擬對話的結果。主因是不穩定：前幾輪資訊還不夠，它就先自己猜、急著交答案，走錯了就回不來。</p>
+    <div class="ae-prose">
+      <p>為什麼要先寫好一份，不能想到什麼補什麼？Microsoft 與 Salesforce 的研究團隊拿同一道題，用兩種方式問 AI：一種一次講完，一種拆成好幾句，一輪只補一句。這是他們用的其中一題：</p>
+    </div>
+    <div class="pw-pair">
+      <div class="pw-talk pw-talk--good">
+        <p class="pw-talk__h">一次講完</p>
+        <p class="pw-me"><span class="pw-who">你</span>Jay 在做打雪仗的雪球，一小時做 20 個，每 15 分鐘融掉 2 個。要多久才有 60 個？</p>
+        <p class="pw-ai"><span class="pw-who">AI</span>一小時融掉 8 個，只多出 12 個。60 ÷ 12 = <mark>5 小時</mark>。</p>
+        <p class="pw-talk__n"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>答對。它動手算以前，已經知道雪球會融。</span></p>
       </div>
-      <div class="ae-grid" style="--cols:1">
-        <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-sticky" aria-hidden="true"></i></div><h3>教訓 1：別分次補</h3><p>想到一句補一句的要求，很容易掉。整理成一段完整的交辦，一次給。</p></div>
-        <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></div><h3>教訓 2：先試跑 2～3 件</h3><p>大批開跑前，先拿 2～3 件試做，照出錯的地方改好交辦，再跑全部（Anthropic 官方建議）。</p></div>
+      <div class="pw-talk">
+        <p class="pw-talk__h">拆開來，一次補一句</p>
+        <p class="pw-me"><span class="pw-who">你</span>Jay 要多久才能準備好打雪仗？一小時做 20 個雪球，要 60 個。</p>
+        <p class="pw-ai"><span class="pw-who">AI</span>60 ÷ 20 = <mark>3 小時</mark>。</p>
+        <p class="pw-me"><span class="pw-who">你</span>對了，每 15 分鐘會融掉 2 個。</p>
+        <p class="pw-ai"><span class="pw-who">AI</span>3 小時融掉 24 個，補做 24 個要 1.2 小時。一共 <mark>4.2 小時</mark>。</p>
+        <p class="pw-talk__n"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><span>答錯。它捨不得丟掉一開始的 3 小時，忘了補做的時候也在融。</span></p>
       </div>
     </div>
+    <p class="pw-cap">題目出自論文，兩段對話是教材示意。</p>
+    <div class="ae-prose ae-mt">
+      <p>做了 20 萬次以上的模擬對話，<strong>15 個模型全部變差，平均掉 39%</strong>。前幾輪資訊還不夠，它就先猜、急著交答案，走錯了就回不來。39% 是跟原本比：本來 100 題對 80 題，掉 39% 就剩大約 49 題。<b>接下來兩個數字只看 GPT-4o 這一個模型：</b>寫程式、解數學這四種有對錯的題目，一次講完平均對 93%，拆開來補剩 59%。</p>
+      <p>已經講得零零落落了怎麼辦？同一份研究把拆開的那幾句放進同一則訊息，一次送出，15 個模型平均就回到原本的 95%。所以把前面講過的要求整理成一段，開新對話重貼。</p>
+    </div>
+    <div class="pw-ask"><h3><i class="bi bi-signpost-split" aria-hidden="true"></i>{% include education/kt.html t="我平常那樣問，｜算不算分次補？" %}</h3>
+      <ul class="tp-when">
+        <li><b>它還沒動手，先一題一題問你</b><span>不算。它拿到完整的要求才開始做。（{% include ai-learn/chref.html module=mod slug="principles" anchor="askme" label="原則 4：讓 AI 先反問你" %}）</span></li>
+        <li><b>它寫了第一版，你才說「還要……」</b><span>算。實驗測的就是這一種。</span></li>
+        <li><b>程式跑出錯誤，把錯誤訊息貼回去</b><span>這份研究沒有測。你給的是新的結果，本來就沒辦法先講。改兩次還不對，就開新對話。第一則一次貼齊四樣：你手上最後一版會動的程式（都沒動過，就貼現在這一版）、完整的錯誤訊息、應該要怎樣、前兩次改了什麼還是沒用。</span></li>
+      </ul>
+    </div>
+    <div class="ae-grid ae-mt" style="--cols:2">
+      <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-sticky" aria-hidden="true"></i></div><h3>教訓 1：別分次補</h3><p>想到一句補一句的要求，很容易掉。整理成一段完整的交辦，一次給。</p></div>
+      <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></div><h3>教訓 2：先試跑 2～3 份</h3><p>同一段交辦要拿去做很多份之前，先試兩三份，照出錯的地方改好，再跑全部（Anthropic 官方建議）。兩個星期的社課公告，就算兩份。</p></div>
+    </div>
     <p class="ae-key"><small>只記一句</small>要求要一次給齊，所以要把交辦寫成可以重複用的模板。</p>
-    <p class="ae-source">出處：<a href="https://arxiv.org/abs/2505.06120" target="_blank" rel="noopener">Laban et al.〈LLMs Get Lost In Multi-Turn Conversation〉arXiv 2505.06120 (2025-05)</a>；<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉</a>。</p>
+    <p class="ae-source">出處：<a href="https://arxiv.org/abs/2505.06120" target="_blank" rel="noopener">Laban et al.〈LLMs Get Lost In Multi-Turn Conversation〉arXiv 2505.06120 (2025-05)</a>：雪球題見圖 2，39% 與 95% 見 6.1 節，93 與 59 見表 2，2026-12-30 查閱；<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉</a>。</p>
   </div>
 </section>
 
@@ -59,37 +87,101 @@ takeaways:
       <span class="ae-lesson__tag"><i class="bi bi-file-earmark-ruled" aria-hidden="true"></i>動手做模板</span>
       <h2>可重複 Prompt 模板：固定的寫一次，會變的挖空</h2>
     </div>
-    <div class="ae-prose"><p>拿史旺姬每週要整理的會議摘要當例子（示意）。注意看它用上了哪幾個原則：</p></div>
-    <div class="ae-grid ae-grid--start" style="--cols:2">
+    <div class="ae-prose"><p>史旺姬的公司每週開一次會，會後她要寫一份摘要給主管。這跟週報是兩件事：週報寫她自己這一週，會議摘要寫大家在會上說好什麼。做模板的方法一樣，先拿短的這一份來練。這是她這次記下來的，亂亂的五句：</p></div>
+    <div class="pw-paper tp-notes">
+      <p class="pw-paper__h">這次的會議筆記</p>
+      <ol>
+        <li>下週六去市集擺攤，大家都說好。</li>
+        <li>小安去借兩張桌子，週四前要借到。</li>
+        <li>海報上的電話是舊的，大家都同意重印。誰去印，沒講到。</li>
+        <li>收不收信用卡，講了一下，沒有結論。</li>
+        <li>阿哲問攤位有沒有插座，沒人知道。</li>
+      </ol>
+    </div>
+    <div class="ae-prose ae-mt"><p>她請 AI 整理時，貼的是下面這一份。只有黃色那一格每次換，其他都不用再打：</p></div>
+    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
       <div>
-        <p class="ae-copybox"><span class="ae-copybox__label">會議摘要模板（示意）</span><mark>&lt;資料&gt;【這次的會議筆記】&lt;/資料&gt;</mark>
+        <p class="ae-copybox" style="margin-top:0"><span class="ae-copybox__label">會議摘要模板（示意）</span><mark>&lt;資料&gt;【這次的會議筆記】&lt;/資料&gt;</mark>
 &lt;指示&gt;
 # 角色
 你是團隊的專案助理。
 # 背景與理由
 主管多半用手機看，所以要短、先講結論。
 # 限制
-- 300 字內
-- 人名、期限照筆記原文；沒寫到的填「待確認」
+- 摘要三行，每行一句
+- 人名、期限照筆記原文；沒寫到的填「待確認」，因為猜錯了，會有人照著做
 # 格式
-三行摘要 → 決議清單 → 待辦表格（事項／負責人／期限）
+三行摘要 → 決議清單（只放大家說好的）→ 待辦表格（事項／負責人／期限；還沒有結論的也放這裡）
 # 完成前自我檢查
 - 每個待辦都對得回筆記原文
 - 第一行就是結論
-- 待辦表格每列都有負責人和期限
+- 待辦表格每列都有負責人和期限；填「待確認」也算有
 &lt;/指示&gt;
 把上面的會議筆記，整理成給主管看的摘要。</p>
       </div>
       <ol class="ae-numlist">
         <li><span><b>固定部分：</b>角色、背景、限制、格式，每次都一樣，<b>寫一次就好</b>。&lt;指示&gt;、# 這些符號直接打進對話框，AI 看得懂。</span></li>
-        <li><span><b>理由：</b>{% include ai-learn/chref.html module=mod slug="principles" anchor="reason" label="原則 1" %}，規則旁邊附一句為什麼。寫了「主管用手機看」，AI 才知道該多短、為什麼先講結論。</span></li>
+        <li><span><b>理由：</b>{% include ai-learn/chref.html module=mod slug="principles" anchor="reason" label="原則 1" %}，規則附一句為什麼。寫了「主管用手機看」，AI 才知道該多短、為什麼先講結論。</span></li>
         <li><span><b>完成條件：</b>{% include ai-learn/chref.html module=mod slug="principles" anchor="done" label="原則 3" %}，交件前它自己先對一遍；對不回筆記原文的待辦，要改到對得回才交。</span></li>
-        <li><span><b>【變數】：</b>每次會變的內容挖空，用的時候只換這一格。照{% include ai-learn/chref.html module=mod slug="principles" anchor="sandwich" label="原則 2" %}，資料放最上面，任務放在最後一行。</span></li>
+        <li><span><b>【變數】：</b>每次會變的內容挖空，用的時候只換這一格。照{% include ai-learn/chref.html module=mod slug="principles" anchor="sandwich" label="原則 2" %}，資料用標籤框起來，要做的事寫在外面。</span></li>
       </ol>
     </div>
-    <p class="ae-tip"><b>和史旺姬的週一是同一件事：</b>這份模板存成一份文字檔，第 3 週不會再漏掉「300 字內」；第 5 週阿哲接手，打開檔案、貼上這週的筆記就能用。</p>
+    <div class="ae-prose ae-mt"><p>把五句筆記放進黃色那一格，送出。AI 交回來的是這樣：</p></div>
+    <div class="pw-paper tp-out">
+      <p class="pw-paper__h">給主管的摘要<small>Claude Haiku 5.5 實際寫的，一字未改（2026-12-30）</small></p>
+      <p class="tp-out__s">三行摘要</p>
+      <ol>
+        <li>下週六去市集擺攤大家都說好，桌子由小安去借，週四前要借到。</li>
+        <li>海報上的電話是舊的，大家同意重印，但誰去印還沒講到。</li>
+        <li>信用卡收不收、攤位有沒有插座都還沒有結論，待確認。</li>
+      </ol>
+      <p class="tp-out__s">決議清單</p>
+      <ul><li>下週六去市集擺攤</li><li>海報重印</li></ul>
+      <p class="tp-out__s">待辦表格</p>
+      <table>
+        <thead><tr><th scope="col">事項</th><th scope="col">負責人</th><th scope="col">期限</th></tr></thead>
+        <tbody>
+          <tr><td>借兩張桌子</td><td>小安</td><td>週四前</td></tr>
+          <tr><td>海報重印（舊電話需更新）</td><td><mark>待確認</mark></td><td><mark>待確認</mark></td></tr>
+          <tr><td>決定收不收信用卡（未有結論）</td><td><mark>待確認</mark></td><td><mark>待確認</mark></td></tr>
+          <tr><td>確認攤位有沒有插座（阿哲提問，沒人知道）</td><td><mark>待確認</mark></td><td><mark>待確認</mark></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p><strong>三塊各放什麼？</strong>摘要給只有十秒的人看。決議只放大家已經說好的。待辦放還要有人去做的。</p>
+      <p><strong>海報為什麼寫兩次？</strong>「重印」大家說好了，放決議；「誰去印」還沒有人，放待辦。<strong>插座呢？</strong>沒有人反對，也沒有人知道，得有人去問主辦單位，所以是待辦。</p>
+      <p><strong>「待確認」有什麼用？</strong>待辦有四件，主管一眼就看到三件還沒有人負責。要是 AI 自己填了「阿哲，週五前」，主管以為有人在做，阿哲卻根本不知道。</p>
+    </div>
+    <div class="ae-try">
+      <p class="ae-try__h"><i class="bi bi-phone" aria-hidden="true"></i>手機上就能試<small>同一份模板，換成下一次開會的筆記</small></p>
+      <div class="ae-copybox"><mark>&lt;資料&gt;
+市集那天下雨，只賣了 9 件。
+下次要帶雨棚。阿哲去問租一頂多少錢，下週一前。
+有客人問小孩的尺寸，主管說先做 10 件試試。
+樣品衣少了一件，沒人知道在哪。
+&lt;/資料&gt;</mark>
+&lt;指示&gt;
+# 角色
+你是團隊的專案助理。
+# 背景與理由
+主管多半用手機看，所以要短、先講結論。
+# 限制
+- 摘要三行，每行一句
+- 人名、期限照筆記原文；沒寫到的填「待確認」，因為猜錯了，會有人照著做
+# 格式
+三行摘要 → 決議清單（只放大家說好的）→ 待辦表格（事項／負責人／期限；還沒有結論的也放這裡）
+# 完成前自我檢查
+- 每個待辦都對得回筆記原文
+- 第一行就是結論
+- 待辦表格每列都有負責人和期限；填「待確認」也算有
+&lt;/指示&gt;
+把上面的會議筆記，整理成給主管看的摘要。</div>
+      <p class="ae-try__c"><b>看這裡：</b>小孩尺寸那 10 件，筆記沒說誰做、什麼時候做好。它有沒有填「待確認」？自己編了一個人名或日期，就回一句「哪一則筆記寫的？」。</p>
+    </div>
+    <p class="ae-tip"><b>可以挖不只一格。</b>問程式的時候常見三格：【程式碼】【錯誤訊息】【應該要怎樣】。每一格用自己的標籤框起來，例如 &lt;錯誤訊息&gt;……&lt;/錯誤訊息&gt;。</p>
     <p class="ae-key"><small>只記一句</small>固定部分寫一次就好；【變數】這一格每次換。</p>
-    <p class="ae-source">本模板為教材示意，情境虛構。</p>
+    <p class="ae-source">模板和筆記為教材示意，情境虛構；摘要是把模板和那五句筆記交給 Claude Haiku 5.5 的實際輸出：試了三次，放的是第一次，三次的決議和待辦都分對。每次、每家 AI 的用字會不一樣。</p>
   </div>
 </section>
 
@@ -99,30 +191,50 @@ takeaways:
       <span class="ae-lesson__tag"><i class="bi bi-pencil-square" aria-hidden="true"></i>換你動手</span>
       <h2>把你的任務寫成可重複的 Prompt：四步</h2>
     </div>
-    <p class="ae-tip ae-tip--warn" style="margin:0 0 1.25rem"><i class="bi bi-shield-check" aria-hidden="true"></i><span><b>先守住一條線：</b>用你平常會用、單位允許的 AI 工具；只用虛構或可公開的資料練習，不貼個資、密碼、未公開數字。</span></p>
+    <p class="ae-tip ae-tip--warn" style="margin:0 0 1.25rem"><i class="bi bi-shield-check" aria-hidden="true"></i><span><b>先守住一條線：</b>用你平常會用、學校或公司允許的 AI 工具；只用虛構或可公開的資料練習，不貼個資、密碼、未公開數字。</span></p>
     <div class="ae-dg">
-      <div class="ae-flow-row ae-flow-row--tight">
-        <div class="ae-node" data-c="prompt"><span class="ae-num">1</span><span class="ae-node__icon"><i class="bi bi-bullseye" aria-hidden="true"></i></span><b>選題</b><span>〈AI 入門〉第六幕{% include ai-learn/chref.html module=basics slug="agent" anchor="pick" label="選題三問" %}挑出的那件重複工作；沒挑過的，就選你對 AI 講過三次以上的那件事。</span><span>例：每週整理會議摘要</span></div>
-        <div class="ae-node" data-c="prompt"><span class="ae-num">2</span><span class="ae-node__icon"><i class="bi bi-pencil" aria-hidden="true"></i></span><b>填模板</b><span>照上面的模板：固定部分寫一次，會變的挖成【變數】；規則附理由、最後寫完成條件。</span><span>先填角色、限制、完成條件三段</span></div>
-        <div class="ae-node" data-c="prompt"><span class="ae-num">3</span><span class="ae-node__icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span><b>換資料跑兩次</b><span>用兩份不同的虛構資料，在同一個 AI 工具裡各跑一次：換資料，不換工具。看兩次品質穩不穩。</span><span>沒有資料？先請 AI 生兩份虛構的會議筆記</span></div>
-        <div class="ae-node" data-c="key"><span class="ae-num">4</span><span class="ae-node__icon ae-node__icon--solid"><i class="bi bi-pencil-fill" aria-hidden="true"></i></span><b>圈出固定部分</b><span>哪幾段兩次都沒改？那就是你可以一直重複用的工作指示。</span><span>存成一份文字檔，下次只換【變數】那一格</span></div>
+      <div class="ae-flow-row ae-flow-row--tight pw-flow">
+        <div class="ae-node" data-c="prompt"><span class="ae-num">1</span><span class="ae-node__icon"><i class="bi bi-bullseye" aria-hidden="true"></i></span><b>選題</b><span>你對 AI 講過三次以上的那件事，例如每週的社課公告、開會後的整理。想不到的話，用〈AI 入門〉的{% include ai-learn/chref.html module=basics slug="agent" anchor="pick" label="選題三問" %}挑一件。</span></div>
+        <div class="ae-node" data-c="prompt"><span class="ae-num">2</span><span class="ae-node__icon"><i class="bi bi-pencil" aria-hidden="true"></i></span><b>填模板</b><span>固定的寫一次，會變的挖成一格【】；規則附理由，最後寫完成條件。</span></div>
+        <div class="ae-node" data-c="prompt"><span class="ae-num">3</span><span class="ae-node__icon"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span><b>換資料跑兩次</b><span>同一個 AI，兩份不同的資料，第二次開新對話。留在同一串，它會參考上一次的回答，看不出模板自己夠不夠用。沒有資料，就請 AI 先生兩份假的。</span></div>
+        <div class="ae-node" data-c="key"><span class="ae-num">4</span><span class="ae-node__icon ae-node__icon--solid"><i class="bi bi-pencil-fill" aria-hidden="true"></i></span><b>圈出固定部分</b><span>把你<b>送出去</b>的那兩段話放在一起比。一樣的字再問一句：「下次有沒有可能不一樣？」不會的才固定。存成一份文字檔，下次只換【】那一格。</span></div>
       </div>
     </div>
+    <h3 class="pw-sub">{% include education/kt.html t="第 4 步怎麼圈？｜拿兩週的社課公告｜圈一次" %}</h3>
+    <div class="pw-pair">
+      <div class="pw-talk">
+        <p class="pw-talk__h">第一週送出去的</p>
+        <p class="pw-me"><span class="pw-who">你</span>&lt;資料&gt;<mark>週三放學，電腦教室。教做網頁，要帶筆電。</mark>&lt;/資料&gt;<br>幫我寫一則社課公告，貼在班群。三句話，因為大家是在手機通知上看。時間、地點、教什麼、要帶什麼都要有；沒寫到的寫「待確認」，不要自己補，因為寫錯教室會有人跑錯。<br>寫完檢查：第一句就有時間和地點；四樣都有；剛好三句。</p>
+      </div>
+      <div class="pw-talk">
+        <p class="pw-talk__h">第二週送出去的</p>
+        <p class="pw-me"><span class="pw-who">你</span>&lt;資料&gt;<mark>週三放學，302 教室。教把網頁放上網。</mark>&lt;/資料&gt;<br>幫我寫一則社課公告，貼在班群。三句話，因為大家是在手機通知上看。時間、地點、教什麼、要帶什麼都要有；沒寫到的寫「待確認」，不要自己補，因為寫錯教室會有人跑錯。<br>寫完檢查：第一句就有時間和地點；四樣都有；剛好三句。</p>
+      </div>
+    </div>
+    <div class="pw-ask"><h3><i class="bi bi-question-circle" aria-hidden="true"></i>{% include education/kt.html t="「週三放學」兩週也一樣，｜為什麼塗成黃色？" %}</h3>
+      <p>因為下週可能就變了。碰到段考，社課會改到星期五。如果把「週三放學」寫進固定的那一段，第三週貼出去，全班都會看到錯的日子。</p>
+      <p>「三句話」和「貼在班群」呢？下週一樣、下下週也一樣，這才是固定的。所以圈的時候問兩次：<b>兩週一樣嗎？下次有沒有可能不一樣？</b></p>
+      <p><b>為什麼要列「時間、地點、教什麼、要帶什麼」？</b>第二週的筆記忘了寫要帶什麼。列了這四樣，我們試三次，三次都寫「要帶的東西：待確認」，你就知道要去問。沒列的時候也試了三次，只有一次提到；三次還都把「教把網頁放上網」看成老師自己要把網頁放上網。</p>
+    </div>
+    <p class="pw-cap">教材示意；六次都是 Claude Haiku 5.5 實際寫的，2026-12-30。</p>
     <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
       <div class="ae-widget ae-widget--flat">
         <div class="ae-widget__label"><i class="bi bi-ui-checks" aria-hidden="true"></i>合格標準：三格都勾到就過關</div>
         <ul class="ae-check">
           <li><label><input type="checkbox"><span>有挖空的【變數】格</span></label></li>
-          <li><label><input type="checkbox"><span>每條規則旁，都有一句「因為」</span></label></li>
+          <li><label><input type="checkbox"><span>規則說得出「因為」；幾條同一個理由，寫一次就好</span></label></li>
           <li><label><input type="checkbox"><span>最後有可以打勾的完成條件</span></label></li>
         </ul>
+        <details class="ae-more"><summary>拿會議摘要模板勾一次</summary>
+          <p>① 有，最上面那一格。② 有兩個理由：「主管用手機看」管「三行摘要」和「先講結論」；「猜錯了會有人照著做」管「照原文」和「待確認」。③ 有三條，每一條都答得出有或沒有。過關。</p>
+        </details>
       </div>
       <div class="ae-widget ae-widget--flat">
         <div class="ae-widget__label"><i class="bi bi-life-preserver" aria-hidden="true"></i>卡住時</div>
         <p style="margin:0">把你的模板貼給 AI，問它：「這份交辦還缺什麼？請一題一題問我。」這就是第二幕的{% include ai-learn/chref.html module=mod slug="principles" anchor="askme" label="原則 4" %}，加上請 AI 幫你改 Prompt。</p>
       </div>
     </div>
-    <p class="ae-key"><small>只記一句</small>換兩份資料跑兩次，沒改到的段落，就是可以一直重複用的工作指示。</p>
+    <p class="ae-key"><small>只記一句</small>換兩份資料跑兩次。沒改到、下次也不會變的，就是可以一直重複用的工作指示。</p>
   </div>
 </section>
 
@@ -132,12 +244,59 @@ takeaways:
       <span class="ae-lesson__tag"><i class="bi bi-ladder" aria-hidden="true"></i>下一步</span>
       <h2>{% include education/kt.html t="從一次交辦｜到可重複的工作指示：｜你已經走完前三階" %}</h2>
     </div>
-    <div class="ae-grid" style="--cols:3">
-      <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></div><h3>第 1～3 階：這個單元</h3><p>把一次交辦說清楚、發現自己在重講、把它寫成模板。</p></div>
-      <div class="ae-card" data-c="slate"><div class="ae-card__icon"><i class="bi bi-people" aria-hidden="true"></i></div><h3>第 4 階：團隊共用</h3><p>把模板的固定部分整理成工作手冊，大家都能用：就是{% include ai-learn/chref.html module=basics slug="skill" label="〈AI 入門〉的 Skill" %}。</p></div>
-      <div class="ae-card" data-c="slate"><div class="ae-card__icon"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i></div><h3>第 5 階：測試與改版</h3><p>用真實任務反覆跑、反覆改，讓手冊越用越準。</p></div>
+    <ol class="tp-steps">
+      <li class="is-done"><b>對話交辦</b><span>把一次交辦說清楚</span></li>
+      <li class="is-done"><b>發現重複</b><span>這段話我講第三次了</span></li>
+      <li class="is-done"><b>做成模板</b><span>固定的寫一次，會變的挖空</span></li>
+      <li><b>團隊共用</b><span>整理成 AI 會自己翻開的手冊，也就是 {% include ai-learn/chref.html module=basics slug="skill" label="Skill" %}</span></li>
+      <li><b>測試與改版</b><span>用真的任務反覆跑，出錯就補一條，讓手冊越用越準</span></li>
+    </ol>
+    <h3 class="pw-sub">{% include education/kt.html t="傳文字檔給阿哲，｜跟做成 Skill 給他，｜差在哪？" %}</h3>
+    <div class="ae-prose"><p>史旺姬的週報也照同樣的方法存了一份。她請假那週，阿哲拿到檔案就能做。第 4 階省下的，是他每週都要重複的那幾個動作：</p></div>
+    <div class="pw-lanes">
+      <div class="pw-lane">
+        <p class="pw-lane__h">阿哲拿到文字檔<small>手機、電腦都能用，不用裝東西</small></p>
+        <ol>
+          <li data-who="me"><b>阿哲</b><span>找到那個檔案，全選、複製</span></li>
+          <li data-who="me"><b>阿哲</b><span>開新對話，貼上</span></li>
+          <li data-who="me"><b>阿哲</b><span>把這週的筆記貼進【】那一格，送出</span></li>
+          <li data-who="ai"><b>AI</b><span>寫出週報</span></li>
+        </ol>
+        <p class="pw-lane__loop"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>每週都從第 1 步開始。史旺姬改了一條，要再傳一次檔案。</p>
+      </div>
+      <div class="pw-lane pw-lane--auto">
+        <p class="pw-lane__h">阿哲拿到 Skill<small>第一次要先把它加進自己的 AI，只做一次</small></p>
+        <ol>
+          <li data-who="me"><b>阿哲</b><span>貼上這週的筆記，說「幫我寫這週的週報」</span></li>
+          <li data-who="ai"><b>AI</b><span>看到有一份整理週報的說明書，自己翻開來讀</span></li>
+          <li data-who="ai"><b>AI</b><span>照說明書寫出週報</span></li>
+        </ol>
+        <p class="pw-lane__loop"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>每週只做第 1 步。公司方案裡共用的 Skill，史旺姬改了，下次用到的就是新版。</p>
+      </div>
     </div>
-    <p class="ae-hint ae-mt" style="display:block">完整的五階圖：<a href="{{ mod.url | relative_url }}#ladder">回單元總覽看階梯圖</a>。</p>
+    <details class="ae-more" id="saved"><summary>打開看：阿哲拿到的那個文字檔</summary>
+      <p class="ae-copybox" data-copy="複製好了，貼到備忘錄"><span class="ae-copybox__label">史旺姬的週報模板（示意）</span><mark>&lt;資料&gt;【這週的筆記】&lt;/資料&gt;</mark>
+&lt;指示&gt;
+# 要做的事
+把筆記整理成週報，給主管看。
+# 限制
+- 一頁以內，每段最多 3 句，因為主管在路上用手機看
+- 沒寫到的寫「待確認」，不要自己補，因為主管會照著週報安排工作
+# 格式
+進度 → 計畫 → 問題 → 要你決定的事
+# 完成前自我檢查
+- 每一則筆記都放進其中一段
+- 每一句都對得回筆記
+&lt;/指示&gt;
+根據上面的筆記，寫出週報。</p>
+      <p>自己找找看：哪裡是挖空的？哪兩句是理由？哪幾行是完成條件？筆記和成品的樣子，在<a href="{{ mod.url | relative_url }}#monday">單元總覽的故事</a>裡。</p>
+    </details>
+    <details class="ae-more"><summary>我手機上的 AI 有 Skill 嗎？</summary>
+      <p><b>ChatGPT：</b>說明中心寫的是開放給公司和學校的方案（Business、Enterprise、Healthcare、Edu）。<b>Claude：</b>免費版就能用，要先在設定裡打開「程式碼執行和檔案建立」，自己寫的 Skill 包成 ZIP 檔上傳。ZIP 裡放什麼、要按哪裡，〈Skill 巡禮〉第六幕有一步一步的做法：{% include ai-learn/chref.html module=tour slug="write-yours" anchor="install" label="裝成 Skill，從記事本到開新對話" %}。</p>
+      <p>找不到這個功能也沒關係，存一份文字檔就做得到第 3 階。傳給下一屆的學弟妹也一樣：他們貼上、換掉【】，不用裝東西。</p>
+    </details>
+    <p class="ae-hint ae-mt" style="display:block">這五階畫成一張圖：<a href="{{ mod.url | relative_url }}#ladder">單元總覽的階梯圖</a>。</p>
     <p class="ae-key"><small>只記一句</small>同一件事講到第三次，就是把它寫成可重複工作指示的時候。</p>
+    <p class="ae-source">出處：<a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">Claude 說明中心〈Use skills in Claude〉</a>（方案、上傳方式；Team 與 Enterprise 方案共用的 Skill 更新後，收到的人下次使用就是新版）；<a href="https://help.openai.com/en/articles/20001066" target="_blank" rel="noopener">OpenAI 說明中心〈Skills in ChatGPT〉</a>，2026-12-30 查閱。史旺姬、阿哲為教材虛構角色。</p>
   </div>
 </section>

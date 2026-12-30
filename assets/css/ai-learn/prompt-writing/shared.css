@@ -1,0 +1,96 @@
+/* 〈Prompt 進階〉各幕共用（前綴 pw-）：同一件事問兩次的對話、一頁規格、附在對話下面的判斷。外框、色票沿用 ai-learn.css。 */
+
+/* ===== 1. 同一件事問兩次：原本這樣問／補一句之後 ===== */
+.ae-page .pw-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin: 1.6rem 0 0; }
+.ae-page .pw-pair--1 { grid-template-columns: minmax(0, 46rem); }
+.ae-page .pw-talk { display: flex; flex-direction: column; gap: .7rem; min-width: 0; padding: 1rem 1.05rem 1.05rem; border: 2px solid #b9c5d1; border-radius: 18px; background: #f3f6f9; color: var(--ae-ink); }
+.ae-page .pw-talk--good { border-color: var(--ae-accent); background: var(--ae-accent-soft); }
+.ae-page .pw-talk p { margin: 0; line-height: 1.7; }
+.ae-page .pw-talk__h { font-weight: 800; font-size: 1.05rem; color: var(--ae-slate-ink); }
+.ae-page .pw-talk--good .pw-talk__h { color: var(--ae-accent-ink); }
+.ae-page .pw-me, .ae-page .pw-ai { max-width: 94%; padding: .6rem .9rem .7rem; border-radius: 16px; font-size: 1rem; word-break: break-word; }
+.ae-page .pw-me { align-self: flex-end; border-bottom-right-radius: 4px; background: var(--ae-navy); color: #fff; }
+.ae-page .pw-ai { align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid #c8d2dc; background: #fff; color: var(--ae-ink); }
+.ae-page .pw-who { display: block; font-size: .8rem; font-weight: 800; letter-spacing: .04em; opacity: .82; }
+.ae-page .pw-me ol, .ae-page .pw-ai ol, .ae-page .pw-ai ul { margin: .2rem 0 0; padding-left: 1.4rem; line-height: 1.7; }
+.ae-page .pw-ai li + li { margin-top: .35rem; }
+.ae-page .pw-me mark { padding: 0 .2em; border-radius: 4px; background: #ffe08a; color: var(--ae-navy); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ae-page .pw-ai mark { padding: 0 .2em; border-radius: 4px; background: #ffdcd2; color: #7f2a1b; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ae-page .pw-talk--good .pw-ai mark { background: #d3f0e2; color: #14553a; }
+.ae-page .pw-talk--good .pw-ai mark.is-no { background: #ffdcd2; color: #7f2a1b; }
+.ae-page .pw-talk--good .pw-ai mark.is-wait { background: #ffeab3; color: #6b4a00; }
+/* 對話下面那一行判斷：哪裡不對、哪裡對了 */
+.ae-page .pw-talk__n { display: grid; grid-template-columns: 1.35rem minmax(0, 1fr); gap: .45rem; margin-top: auto !important; padding-top: .2rem; font-weight: 700; }
+.ae-page .pw-talk__n > .bi { line-height: 1.7; color: var(--ae-key-ink); }
+.ae-page .pw-talk--good .pw-talk__n > .bi { color: var(--ae-ok-ink); }
+.ae-page .pw-cap { margin: .7rem 0 0; font-size: .9rem; line-height: 1.6; color: var(--ae-muted); }
+
+/* ===== 2. 一頁規格、存起來的模板：看起來像一張紙 ===== */
+.ae-page .pw-paper { min-width: 0; padding: 1.1rem 1.25rem 1.15rem; border: 1px solid var(--ae-line); border-top: 6px solid var(--ae-navy); border-radius: 4px 4px 14px 14px; background: #fff; box-shadow: 0 16px 32px -20px rgba(16, 37, 61, .55); color: var(--ae-ink); }
+.ae-page .pw-paper__h { margin: 0 0 .5rem; font: 700 1.12rem/1.45 var(--font-display, Georgia, serif); }
+.ae-page .pw-paper dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .35rem .9rem; margin: 0; line-height: 1.65; }
+.ae-page .pw-paper dt { font-weight: 800; color: var(--ae-navy); white-space: nowrap; }
+.ae-page .pw-paper dd { margin: 0; }
+
+/* ===== 3. 「手機上就能試」裡放兩段：各貼進一個新對話 ===== */
+.ae-page .pw-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1.2rem; align-items: start; }
+.ae-page .pw-two > div { min-width: 0; }
+.ae-page .pw-two__h { margin: .9rem 0 0; font-weight: 800; line-height: 1.5; }
+.ae-page .pw-two .ae-copybox { margin-top: .45rem; }
+.ae-page .pw-two__a { margin: .55rem 0 0; padding: .55rem .8rem; border-radius: 12px; background: rgba(255, 255, 255, .75); line-height: 1.65; }
+.ae-page .pw-two__a b { color: var(--ae-accent-ink); }
+
+/* 貼給 AI 的程式碼：等寬字、不變粉紅 */
+.ae-page .ae-copybox code { padding: 0; background: none; color: var(--ae-navy); font-family: ui-monospace, "SFMono-Regular", Consolas, "Noto Sans Mono", monospace; font-size: .95em; }
+
+/* 一句話是哪一塊積木：左邊積木名、右邊那句話，色塊沿用六塊積木的顏色 */
+.ae-page .pw-parts { display: grid; gap: .45rem; margin: .4rem 0 0; padding: 0; list-style: none; }
+.ae-page .pw-parts li { --b: #64748b; --b-soft: #eef2f6; display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); gap: .7rem; align-items: baseline; padding: .5rem .8rem; border-left: 6px solid var(--b); border-radius: 4px 10px 10px 4px; background: var(--b-soft); line-height: 1.65; color: var(--ae-ink); }
+.ae-page .pw-parts li > b { color: var(--ae-navy); }
+.ae-page .pw-parts li[data-b="role"] { --b: #173b5e; --b-soft: #d7e8f3; }
+.ae-page .pw-parts li[data-b="task"] { --b: #00afc7; --b-soft: #e0f4f7; }
+.ae-page .pw-parts li[data-b="background"] { --b: #2878d0; --b-soft: #e3edfa; }
+.ae-page .pw-parts li[data-b="limit"] { --b: #f26d5b; --b-soft: #fce4df; }
+.ae-page .pw-parts li[data-b="format"] { --b: #53a88b; --b-soft: #e3f3ec; }
+.ae-page .pw-parts li[data-b="example"] { --b: #f2b544; --b-soft: #fff1d2; }
+.ae-page .pw-parts--card { max-width: 46rem; margin-top: .9rem; }
+.ae-page .pw-parts--card li { grid-template-columns: 3rem minmax(0, 1fr); }
+
+/* ===== 4. 兩個建議看起來打架時，單獨一格說清楚 ===== */
+.ae-page .pw-ask { margin: 1.4rem 0 0; padding: 1.1rem 1.2rem 1.15rem; border: 2px solid var(--ae-accent); border-radius: 16px; background: #fff; }
+.ae-page .pw-ask h3 { margin: 0 0 .4rem; font: 700 1.15rem/1.5 var(--font-sans, sans-serif); color: var(--ae-ink); }
+.ae-page .pw-ask h3 > .bi { margin-right: .45rem; color: var(--ae-accent-ink); }
+.ae-page .pw-ask p { margin: 0; line-height: 1.8; color: var(--ae-body); }
+.ae-page .pw-ask p + p { margin-top: .6rem; }
+
+/* ===== 5. 兩種做法並排：每一步是你做，還是 AI 做 ===== */
+.ae-page .pw-sub { margin: 2.6rem 0 .6rem; font: 700 1.35rem/1.45 var(--font-display, Georgia, serif); color: var(--ae-ink); }
+.ae-page .pw-lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin: 1.2rem 0 0; }
+.ae-page .pw-lane { min-width: 0; padding: 1.1rem 1.1rem 1rem; border: 2px solid #b9c5d1; border-radius: 18px; background: #fff; }
+.ae-page .pw-lane--auto { border-color: var(--ae-accent); }
+.ae-page .pw-lane__h { margin: 0 0 .8rem; font-weight: 800; font-size: 1.12rem; line-height: 1.5; color: var(--ae-ink); }
+.ae-page .pw-lane__h small { display: block; font-size: .92rem; font-weight: 600; color: var(--ae-muted); }
+.ae-page .pw-lane ol { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; counter-reset: lane; }
+.ae-page .pw-lane li { display: grid; grid-template-columns: 1.1rem 2.9rem minmax(0, 1fr); gap: .5rem; align-items: baseline; padding: .5rem .7rem; border-radius: 12px; background: #eef2f6; line-height: 1.6; counter-increment: lane; }
+.ae-page .pw-lane li::before { content: counter(lane); font-weight: 800; color: var(--ae-slate-ink); }
+.ae-page .pw-lane li > b { padding: 0 .3rem; border-radius: 999px; background: var(--ae-navy); color: #fff; text-align: center; font-size: .9rem; }
+.ae-page .pw-lane li[data-who="ai"] { background: var(--ae-accent-soft); }
+.ae-page .pw-lane li[data-who="ai"] > b { background: var(--ae-accent-ink); }
+.ae-page .pw-lane__loop { display: flex; gap: .45rem; margin: .8rem 0 0; font-weight: 700; line-height: 1.6; color: var(--ae-key-ink); }
+.ae-page .pw-lane--auto .pw-lane__loop { color: var(--ae-accent-ink); }
+
+/* ===== 6. 收起來的補充：打開以後裡面的間距 ===== */
+.ae-page .ae-more > p { margin: .4rem 0 0; line-height: 1.75; color: var(--ae-body); }
+.ae-page .ae-more > .ae-fig, .ae-page .ae-more > .ae-grid, .ae-page .ae-more > .ae-datatable-wrap { margin-top: 1rem; }
+.ae-page .ae-more + .ae-more { margin-top: .2rem; }
+
+@media (max-width: 767px) {
+  .ae-page .pw-pair, .ae-page .pw-two, .ae-page .pw-lanes { grid-template-columns: minmax(0, 1fr); }
+  .ae-page .pw-talk { padding: .9rem .85rem .95rem; }
+  /* 四步流程：手機改成一步一列，圖示在左、文字在右，兩個畫面縮成一個 */
+  .ae-page .pw-flow { gap: 1.35rem; }
+  .ae-page .pw-flow > .ae-node { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0 .8rem; align-items: center; padding: .75rem .9rem; text-align: left; }
+  .ae-page .pw-flow > .ae-node > .ae-num { left: -.5rem; top: -.65rem; width: 1.7rem; height: 1.7rem; font-size: .85rem; }
+  .ae-page .pw-flow > .ae-node > .ae-node__icon { grid-row: 1 / span 2; width: 2.6rem; height: 2.6rem; font-size: 1.15rem; }
+  .ae-page .pw-flow > * + *::before { top: -1.3rem !important; font-size: 1rem !important; }
+}

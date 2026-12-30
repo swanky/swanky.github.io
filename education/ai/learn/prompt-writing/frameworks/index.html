@@ -11,10 +11,12 @@ permalink: /education/ai/learn/prompt-writing/frameworks/
 nav_active: education
 use_ai_learn: true
 use_glightbox: true
+chapter_css: true
 ai_module: prompt-writing
 ai_chapter: frameworks
-lead: 網路上一堆 Prompt 縮寫框架：RTF、CO-STAR、RISEN……每篇文章都說自己那套最好用。先看坊間有多少個，再看它們其實在講同幾件事，最後看大廠官方怎麼教。
+lead: 打一句「幫我找 bug」，AI 回了一大串，就是沒改到你要的地方。多半是少講了一件只有你知道的事。網路上有三十多套縮寫在教人別漏講，叫做「框架」：RTF、CO-STAR、RISEN……要背嗎？先看照抄別人的 Prompt 會怎樣，再拿同一個 bug 來試。
 question: 網路上這麼多 Prompt 縮寫框架，有哪一個是正確答案嗎？
+band_next: 同一個 bug 用四套框架各問一次，看哪一套會提醒你漏了什麼
 hero_illus:
   code: F1
   src: /assets/img/ai-learn/prompt-writing/f1.webp
@@ -25,9 +27,9 @@ hero_illus:
 outro: 第一幕到這裡：字母記不住沒關係，寫完用六塊積木檢查一遍就好。可是六塊積木之外，大廠的官方文件還多教了幾件事——下一幕一次講清楚。
 takeaways:
   - 照抄別人的神 Prompt，抄得到那一句，抄不到背後的重抽、挑選和剪接。
+  - 請 AI 找 bug，最該補三件事：這段程式要做什麼、現在怎樣又應該怎樣、只改必要的地方。
   - 坊間 Prompt 縮寫至少三十多個，多數查不到提出者；拆開來看，大部分是同一組元素換字母重排。
-  - 沒有研究證明哪個框架最好；有用的是「把需求拆開來想」，六塊積木就是現成的拆法。
-  - Google、Microsoft 官方都只講三、四塊，也都說不必每塊填滿；寫完自己塗一次色，缺哪個顏色就補哪一塊。
+  - 沒有研究證明哪個框架最好；有用的是「把需求拆開來想」，六塊積木就是現成的拆法。Google、Microsoft 官方都只講四塊，也都說不必每塊填滿。
   - 這幾年的重點從「一句神 Prompt」移到「設計一個會自己檢查的流程」，說清楚的能力在每一階都用得上。
 ---
 {% assign mod = site.data.ai_learn.modules | where: "slug", "prompt-writing" | first %}
@@ -46,57 +48,147 @@ takeaways:
         <p>3 個人做了大約 1.5 到 2 週，最後剪出約一分半鐘的片。</p>
       </div>
       <div class="ae-grid" style="--cols:1">
-        <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-collection-play" aria-hidden="true"></i></div><h3>300：1</h3><p>拍出來的素材和最後用上的比例。每用一段，背後有幾百段被丟掉。</p></div>
+        <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-collection-play" aria-hidden="true"></i></div><h3>300：1</h3><p>素材和成片的比例，他憑印象估的，還先說「我數學不好」。確定的是：他們生了幾百段，每段 10 到 20 秒，最後用上的只有一分半。</p></div>
         <div class="ae-card" data-c="key"><div class="ae-card__icon"><i class="bi bi-brush" aria-hidden="true"></i></div><h3>黃氣球不一定是黃的</h3><p>同一句 Prompt，AI 每次給的都不一樣；挑選和後製，才是成品的另一半。</p></div>
       </div>
     </div>
     <p class="ae-key"><small>只記一句</small>你抄得到那一句 Prompt，抄不到背後的重抽、挑選和剪接。</p>
-    <p class="ae-source">出處：<a href="https://www.fxguide.com/fxfeatured/actually-using-sora/" target="_blank" rel="noopener">fxguide〈Actually Using SORA〉(Mike Seymour 專訪 shy kids，2024-04-14)</a>。</p>
+    <p class="ae-source">出處：<a href="https://www.fxguide.com/fxfeatured/actually-using-sora/" target="_blank" rel="noopener">fxguide〈Actually Using SORA〉(Mike Seymour 專訪 shy kids，2024-04-14)</a>。氣球冒出臉的原始畫面、還沒修過的片段，都在這篇專訪裡（英文）。</p>
   </div>
 </section>
 
-<section id="soup" class="ae-lesson ae-lesson--alt">
+<section id="bug" class="ae-lesson ae-lesson--alt">
   <div class="edu-container">
     <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-fonts" aria-hidden="true"></i>坊間框架</span>
-      <h2>Prompt 縮寫字母湯：至少三十多個，而且還在增加</h2>
+      <span class="ae-lesson__tag"><i class="bi bi-bug" aria-hidden="true"></i>換成你平常會打的那句</span>
+      <h2>「幫我找 bug」少講了什麼？</h2>
     </div>
-    <div class="ae-prose"><p>既然抄句子沒用，很多人改抄「公式」：把好 Prompt 該有的要素縮成英文字母，方便記。問題是公式也越來越多。先猜猜看：下面這碗湯裡，你聽過幾個？</p></div>
-    <figure class="ae-fig">
-      <a class="portfolio-lightbox" data-gallery="prompt-frameworks" data-type="image" href="{{ '/assets/img/ai-learn/prompt-writing/prompt-soup.svg' | relative_url }}">
-        <picture>
-          <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/prompt-writing/prompt-soup-m.svg' | relative_url }}">
-          <img src="{{ '/assets/img/ai-learn/prompt-writing/prompt-soup.svg' | relative_url }}" width="1200" height="720" alt="Prompt 框架縮寫像字母湯一樣擠在一起：最大的是 RTF、CO-STAR、RISEN、CREATE、RACE，其餘還有 TAG、BAB、CARE、CRISPE、APE、ICIO、BROKE、SCOPE、TRACE、ROSES、COAST、CLEAR、CRAFT、SPARK、STAR 等三十個">
-        </picture>
-      </a>
-      <figcaption>圖 1：Prompt 縮寫字母湯（史旺基 2026 年 10 月整理）。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
-    </figure>
-    <p class="ae-tip"><b>台灣最常看到的是哪幾個？</b>2026 年 9 月一篇談 Prompt 框架的台灣科技媒體文章，列出的是 CO-STAR、RCTCO、RACE、RISEN、RTF 五套。名字很多，但拆開來看，大部分都是同一組元素換字母重排。</p>
-    <p class="ae-key"><small>只記一句</small>名字很多，拆開來看，大部分是同一組元素換字母重排。</p>
-    <p class="ae-source">出處：<a href="https://www.bnext.com.tw/article/92388/better-question-better-answer-ai-prompt-frameworks" target="_blank" rel="noopener">數位時代 (2026-09-28)</a>；縮寫清單為史旺基整理。</p>
+    <div class="ae-prose">
+      <p>別人的 Prompt 抄不來，自己打的又常常沒用。看一個只有四行的例子。</p>
+      <p>園遊會賣飲料，<strong>滿 200 元打九折</strong>。你用 Python 算總價，有人剛好買 200 元，程式還是收 200 元，沒有打折。你把程式貼給 AI，只打了一句：「幫我找 bug。」</p>
+      <p>這四行沒有寫錯字，也跑得動。<strong>「剛好 200 元算不算滿 200」只有你知道</strong>，程式裡看不出來，AI 只能猜。</p>
+    </div>
+    <div class="ae-try">
+      <p class="ae-try__h"><i class="bi bi-phone" aria-hidden="true"></i>手機上就能試<small>兩段各開一個新對話，貼進你平常用的 AI</small></p>
+      <div class="pw-two">
+        <div>
+          <p class="pw-two__h">① 只說「幫我找 bug」</p>
+          <div class="ae-copybox">幫我找 bug。
+
+<code>total = 200
+if total &gt; 200:
+    total = total * 0.9
+print(total)</code></div>
+          <p class="pw-two__a"><b>它可能這樣回（示意）：</b>這段程式沒有語法錯誤，會印出 200。如果你希望剛好 200 也打折，可以……另外建議加上型別檢查、改寫成函式……</p>
+        </div>
+        <div>
+          <p class="pw-two__h">② 補上只有你知道的事</p>
+          <div class="ae-copybox"><mark>這段在算飲料攤的總價：滿 200 元打九折，剛好 200 元也算。</mark>
+<mark>現在印出 200，應該是 180。</mark>請找出原因，<mark>只改必要的地方。</mark>先用一句話說為什麼，再給我改好的那一行。
+
+<code>total = 200
+if total &gt; 200:
+    total = total * 0.9
+print(total)</code></div>
+          <p class="pw-two__a"><b>它可能這樣回（示意）：</b>「大於」不包含剛好 200。第 2 行改成 <code>if total &gt;= 200:</code></p>
+        </div>
+      </div>
+      <p class="ae-try__c"><b>看這裡：</b>第一次的回答有沒有出現「如果你希望……」？那就是它在猜。第二次應該直接指出第 2 行，不必猜，也不會順手把整段重寫。</p>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p>〈AI 入門〉把一份交辦拆成{% include ai-learn/chref.html module=basics slug="prompt" anchor="blocks" label="六塊積木" %}：角色、任務、背景、限制、格式、範例。第二次補的話，各是其中一塊：</p>
+    </div>
+    <ul class="pw-parts pw-parts--card">
+      <li data-b="background"><b>背景</b><span>滿 200 元打九折，剛好 200 元也算。</span></li>
+      <li data-b="task"><b>任務</b><span>找出為什麼印出 200，應該是 180。</span></li>
+      <li data-b="limit"><b>限制</b><span>只改必要的地方。</span></li>
+      <li data-b="format"><b>格式</b><span>先用一句話說為什麼，再給改好的那一行。</span></li>
+    </ul>
+    <p class="ae-key"><small>只記一句</small>請 AI 找 bug，先補三件事：這段程式要做什麼、現在怎樣又應該怎樣、只改必要的地方。</p>
+    <p class="ae-tip"><b>連你也不知道正確答案，只覺得怪？</b>先請它用一句話說這段程式在做什麼，再問它「199、200、300 各會印出多少」。哪一個和你想的不一樣，那裡就是要問的地方。</p>
+    <p class="ae-source">程式是教材示意，兩個版本都實際執行過：原本印出 200，改成 &gt;= 以後印出 180.0。AI 的回答是示意，每次會不一樣。</p>
   </div>
 </section>
 
 <section id="compare" class="ae-lesson">
   <div class="edu-container">
     <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-bricks" aria-hidden="true"></i>拆開來比</span>
-      <h2>挑四個值得認識的框架，顏色對回六塊積木</h2>
+      <span class="ae-lesson__tag"><i class="bi bi-bricks" aria-hidden="true"></i>框架拆開來看</span>
+      <h2>同一個 bug 用四套框架各問一次，哪一套會提醒你漏了什麼？</h2>
     </div>
-    <div class="ae-prose"><p>拿〈AI 入門〉學過的{% include ai-learn/chref.html module=basics slug="prompt" anchor="blocks" label="六塊積木" %}（角色、任務、背景、限制、格式、範例）當尺，把四個查得到來歷的框架拆開來對。</p></div>
-    <figure class="ae-fig">
-      <a class="portfolio-lightbox" data-gallery="prompt-frameworks" data-type="image" href="{{ '/assets/img/ai-learn/prompt-writing/prompt-frameworks.svg' | relative_url }}">
-        <picture>
-          <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/prompt-writing/prompt-frameworks-m.svg' | relative_url }}">
-          <img src="{{ '/assets/img/ai-learn/prompt-writing/prompt-frameworks.svg' | relative_url }}" width="1200" height="798" alt="四個框架顏色對回六塊積木：RTF 是角色、任務、格式，最短最好記，出處不明；CO-STAR 是背景、目標、文風、語氣、受眾、回應格式，新加坡 GovTech 的框架；RISEN 是角色、指示、步驟、最終目標、限縮範圍；CREATE 是角色、請求、範例、調整、輸出類型、補充，最接近六塊積木">
-        </picture>
-      </a>
-      <figcaption>圖 2：四個框架，其實是同樣幾塊積木。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
-    </figure>
-    <details class="ae-reveal ae-mt">
-      <summary>看完整對照表：四個框架＋兩家官方，各涵蓋哪幾塊</summary>
-      <div>
-        <div class="ae-datatable-wrap">
+    <div class="ae-prose"><p>網路上的「框架」，做法是把該講的幾件事縮成英文字母，方便記。光是找得到的就有三十多套。挑常見的四套，都拿來問剛剛那個 bug。一次打開一套，看它有沒有提醒你講出「剛好 200 元也算」。</p></div>
+    <div class="pw-fws">
+      <details class="ae-reveal pw-fw" open>
+        <summary><b>RTF</b><span>角色、任務、格式</span></summary>
+        <div>
+          <ul class="pw-parts">
+            <li data-b="role"><b>R 角色</b><span>你是 Python 老師。</span></li>
+            <li data-b="task"><b>T 任務</b><span>找出這段程式哪裡錯。</span></li>
+            <li data-b="format"><b>F 格式</b><span>先說原因，再給改好的那一行。</span></li>
+          </ul>
+          <p class="pw-fw__v is-no"><i class="bi bi-x-circle-fill" aria-hidden="true"></i><span>三格都填了，打折的規則還是沒講到，AI 照樣得猜。把規則塞進「任務」那格當然可以，只是 RTF 沒有一格會提醒你。</span></p>
+          <p class="pw-fw__s">最短、最好記，簡單的事夠用。介紹它的文章很多，最早是誰提出的查不到。</p>
+        </div>
+      </details>
+      <details class="ae-reveal pw-fw">
+        <summary><b>CO-STAR</b><span>背景、目標、文風、語氣、受眾、回應格式</span></summary>
+        <div>
+          <ul class="pw-parts">
+            <li data-b="background"><b>C 背景</b><span>這段在算飲料攤的總價，滿 200 元打九折，剛好 200 元也算。</span></li>
+            <li data-b="task"><b>O 目標</b><span>找出為什麼印出 200，不是 180。</span></li>
+            <li><b>S 文風</b><span>像老師改作業那樣寫。</span></li>
+            <li><b>T 語氣</b><span>溫和一點。</span></li>
+            <li><b>A 受眾</b><span>剛學 Python 的人。</span></li>
+            <li data-b="format"><b>R 回應格式</b><span>先說原因，再給改好的那一行。</span></li>
+          </ul>
+          <p class="pw-fw__v"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>「背景」那一格，會讓你把規則寫出來。</span></p>
+          <p class="pw-fw__s">新加坡政府科技局（GovTech）的框架，特別管文風、語氣和讀者。寫貼文、寫信很好用；抓 bug 時，那三格可以空著。</p>
+        </div>
+      </details>
+      <details class="ae-reveal pw-fw">
+        <summary><b>RISEN</b><span>角色、指示、步驟、最終目標、限縮範圍</span></summary>
+        <div>
+          <ul class="pw-parts">
+            <li data-b="role"><b>R 角色</b><span>你是 Python 老師。</span></li>
+            <li data-b="task"><b>I 指示</b><span>找出這段程式哪裡錯。</span></li>
+            <li><b>S 步驟</b><span>先說這段會印出什麼，再說是哪一行，最後才改。</span></li>
+            <li data-b="task"><b>E 最終目標</b><span>剛好 200 元的時候，要印出 180。</span></li>
+            <li data-b="limit"><b>N 限縮範圍</b><span>只改必要的地方。</span></li>
+          </ul>
+          <p class="pw-fw__v"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>「最終目標」逼你寫出應該是多少；「限縮範圍」讓它不會整段重寫。</span></p>
+          <p class="pw-fw__s">Kyle Balmer 提出，比 RTF 多了步驟和限制。</p>
+        </div>
+      </details>
+      <details class="ae-reveal pw-fw">
+        <summary><b>CREATE</b><span>角色、請求、範例、調整、輸出類型、補充</span></summary>
+        <div>
+          <ul class="pw-parts">
+            <li data-b="role"><b>C 角色</b><span>你是 Python 老師。</span></li>
+            <li data-b="task"><b>R 請求</b><span>找出這段程式哪裡錯。</span></li>
+            <li data-b="example"><b>E 範例</b><span>199 元還是 199，200 元變 180，300 元變 270。</span></li>
+            <li data-b="limit"><b>A 調整</b><span>（看完第一次回答再補）只改那一行，其他不要動。</span></li>
+            <li data-b="format"><b>T 輸出類型</b><span>先說原因，再給改好的那一行。</span></li>
+            <li><b>E 補充</b><span>看不懂規則的話，先問我。</span></li>
+          </ul>
+          <p class="pw-fw__v"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>「範例」用三個數字，就把規則講清楚了。</span></p>
+          <p class="pw-fw__s">Dave Birss 提出，有範例、有調整，最接近六塊積木。</p>
+        </div>
+      </details>
+    </div>
+    <div class="ae-prose ae-mt"><p>四套拆開來，都是同樣幾塊積木換了名字。RTF 沒問到打折的規則；另外三套問到了，只是放在不同的格子：背景、最終目標、範例。所以不用背哪一套，送出前問自己一句：<strong>我知道、它不知道的事，講了沒？</strong></p></div>
+    <details class="ae-more"><summary>四套攤在同一張圖上：顏色對回六塊積木</summary>
+      <figure class="ae-fig">
+        <a class="portfolio-lightbox" data-gallery="prompt-frameworks" data-type="image" href="{{ '/assets/img/ai-learn/prompt-writing/prompt-frameworks.svg' | relative_url }}">
+          <picture>
+            <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/prompt-writing/prompt-frameworks-m.svg' | relative_url }}">
+            <img src="{{ '/assets/img/ai-learn/prompt-writing/prompt-frameworks.svg' | relative_url }}" width="1200" height="798" loading="lazy" alt="四個框架顏色對回六塊積木：RTF 是角色、任務、格式，最短最好記，出處不明；CO-STAR 是背景、目標、文風、語氣、受眾、回應格式，新加坡 GovTech 的框架；RISEN 是角色、指示、步驟、最終目標、限縮範圍；CREATE 是角色、請求、範例、調整、輸出類型、補充，最接近六塊積木">
+          </picture>
+        </a>
+        <figcaption>圖 1：四個框架，其實是同樣幾塊積木。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+      </figure>
+    </details>
+    <details class="ae-more"><summary>哪一套會提醒你寫背景、寫限制？四套加 Google、Microsoft 的對照表</summary>
+      <div class="ae-datatable-wrap">
         <table class="ae-datatable">
           <thead><tr><th scope="col">框架</th><th scope="col">角色</th><th scope="col">任務</th><th scope="col">背景</th><th scope="col">限制</th><th scope="col">格式</th><th scope="col">範例</th><th scope="col">多出來的</th></tr></thead>
           <tbody>
@@ -108,18 +200,23 @@ takeaways:
             <tr><th scope="row">Microsoft 官方</th><td></td><td>●</td><td>●</td><td></td><td>●</td><td></td><td>資料來源</td></tr>
           </tbody>
         </table>
-        </div>
-        <p style="margin:.75rem 0 0">● 表示字母明確對應；「部分涵蓋」不標。看得出來：<strong>任務人人有，範例和限制最少見</strong>。沒有一個縮寫剛好等於六塊積木，你學過的那套，反而補上了多數框架漏掉的範例與限制。</p>
       </div>
+      <p>● 表示字母明確對應；「部分涵蓋」不標。看得出來：<strong>任務人人有，範例和限制最少見</strong>。沒有一個縮寫剛好等於六塊積木，六塊積木反而補上了多數框架漏掉的範例與限制。</p>
     </details>
-    <div class="ae-grid ae-mt" style="--cols:4">
-      <div class="ae-card" data-c="prompt"><h3>RTF</h3><p>角色、任務、格式。最短、最好記，適合入門；提出者查不到。</p></div>
-      <div class="ae-card" data-c="prompt"><h3>CO-STAR</h3><p>新加坡政府科技局（GovTech）的框架，特別管文風、語氣和讀者。</p></div>
-      <div class="ae-card" data-c="prompt"><h3>RISEN</h3><p>Kyle Balmer 提出，多了「步驟」和「限縮範圍」，補上限制。</p></div>
-      <div class="ae-card" data-c="prompt"><h3>CREATE</h3><p>Dave Birss 提出，有範例、有調整，最接近六塊積木。</p></div>
-    </div>
+    <details class="ae-more" id="soup"><summary>那三十多個縮寫長什麼樣子：一碗字母湯（圖）</summary>
+      <figure class="ae-fig">
+        <a class="portfolio-lightbox" data-gallery="prompt-frameworks" data-type="image" href="{{ '/assets/img/ai-learn/prompt-writing/prompt-soup.svg' | relative_url }}">
+          <picture>
+            <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/prompt-writing/prompt-soup-m.svg' | relative_url }}">
+            <img src="{{ '/assets/img/ai-learn/prompt-writing/prompt-soup.svg' | relative_url }}" width="1200" height="720" loading="lazy" alt="Prompt 框架縮寫像字母湯一樣擠在一起：最大的是 RTF、CO-STAR、RISEN、CREATE、RACE，其餘還有 TAG、BAB、CARE、CRISPE、APE、ICIO、BROKE、SCOPE、TRACE、ROSES、COAST、CLEAR、CRAFT、SPARK、STAR 等三十個">
+          </picture>
+        </a>
+        <figcaption>圖 2：Prompt 縮寫字母湯（史旺基 2026 年 10 月整理）。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+      </figure>
+      <p>看過就好，不會考。2026 年 9 月一篇談 Prompt 框架的台灣科技媒體文章，列出的是 CO-STAR、RCTCO、RACE、RISEN、RTF 五套。名字很多，拆開來看，大部分是同一組元素換字母重排。</p>
+    </details>
     <p class="ae-key"><small>只記一句</small>哪個都不用背：框架是檢查清單，不是咒語。</p>
-    <p class="ae-source">出處：<a href="https://www.tech.gov.sg/media/technews/mastering-the-art-of-prompt-engineering-with-empower" target="_blank" rel="noopener">GovTech Singapore (2025-04-03)</a>；<a href="https://thepromptwarrior.com/p/5-prompt-frameworks-level-prompts" target="_blank" rel="noopener">The Prompt Warrior：RISEN、RTF (2023-10-13)</a>；<a href="https://www.davebirss.com/courses/ai-unlocked-find-the-opportunities-for-ai-in-your-role/lessons/how-to-write-a-good-prompt/" target="_blank" rel="noopener">Dave Birss：CREATE</a>；對照表為史旺基整理。</p>
+    <p class="ae-source">出處：<a href="https://www.tech.gov.sg/media/technews/mastering-the-art-of-prompt-engineering-with-empower" target="_blank" rel="noopener">GovTech Singapore：CO-STAR (2025-04-03)</a>；<a href="https://thepromptwarrior.com/p/5-prompt-frameworks-level-prompts" target="_blank" rel="noopener">The Prompt Warrior：RISEN、RTF (2023-10-13)</a>；<a href="https://www.davebirss.com/courses/ai-unlocked-find-the-opportunities-for-ai-in-your-role/lessons/how-to-write-a-good-prompt/" target="_blank" rel="noopener">Dave Birss：CREATE</a>；<a href="https://www.bnext.com.tw/article/92388/better-question-better-answer-ai-prompt-frameworks" target="_blank" rel="noopener">數位時代 (2026-09-28)</a>。縮寫清單和對照表為史旺基整理；四種問法是教材示意。</p>
   </div>
 </section>
 
@@ -129,22 +226,35 @@ takeaways:
       <span class="ae-lesson__tag"><i class="bi bi-building" aria-hidden="true"></i>大廠官方怎麼教</span>
       <h2>Google 的教法：把一句 Prompt 用螢光筆塗出各個要素</h2>
     </div>
-    <div class="ae-grid ae-grid--start" style="--cols:2">
-      <div class="ae-yn" data-c="prompt"><i class="bi bi-google" aria-hidden="true"></i><div><h3>Google：四塊，不必都用</h3><p>Google 給 Gemini 使用者的官方指南只講四塊：角色（Persona）、任務（Task）、背景（Context）、格式（Format），並且明說不需要四塊都用上。</p></div></div>
-      <div class="ae-yn" data-c="prompt"><i class="bi bi-window" aria-hidden="true"></i><div><h3>Microsoft：有清楚的目標就夠了</h3><p>Microsoft 說 Copilot 的 Prompt 可以包含四個部分：目標、背景、期望、來源；但真正必要的，只有一個清楚的目標。</p></div></div>
+    <div class="ae-prose"><p>Google 給 Gemini 使用者的官方指南裡，有一個很實用的小動作：把寫好的 Prompt 用不同顏色塗出各個要素，少了哪一塊，一眼就看得出來。先拿一則社課通知玩玩看。</p></div>
+    <div class="ae-widget" data-ae-sort>
+      <div class="ae-widget__label"><i class="bi bi-palette" aria-hidden="true"></i>換你塗：這幾句各是哪一塊？</div>
+      <p>「幫我寫一則社課通知，貼在班群。下週三放學教大家做網頁，記得帶筆電。三句話以內，不要放表情符號。」</p>
+      <div class="ae-sort__items pw-sort">
+        <div class="ae-sort__item" data-answer="task"><strong>幫我寫一則社課通知，貼在班群</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="task" aria-pressed="false">任務</button><button type="button" class="ae-btn" data-pick="background" aria-pressed="false">背景</button><button type="button" class="ae-btn" data-pick="limit" aria-pressed="false">限制</button></div><p class="ae-sort__feedback" hidden><b></b> 任務：要它做什麼。</p></div>
+        <div class="ae-sort__item" data-answer="background"><strong>下週三放學教大家做網頁，記得帶筆電</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="task" aria-pressed="false">任務</button><button type="button" class="ae-btn" data-pick="background" aria-pressed="false">背景</button><button type="button" class="ae-btn" data-pick="limit" aria-pressed="false">限制</button></div><p class="ae-sort__feedback" hidden><b></b> 背景：只有你知道的事，不說它就得編。</p></div>
+        <div class="ae-sort__item" data-answer="limit"><strong>三句話以內，不要放表情符號</strong><div class="ae-sort__choices"><button type="button" class="ae-btn" data-pick="task" aria-pressed="false">任務</button><button type="button" class="ae-btn" data-pick="background" aria-pressed="false">背景</button><button type="button" class="ae-btn" data-pick="limit" aria-pressed="false">限制</button></div><p class="ae-sort__feedback" hidden><b></b> 限制：不能超過什麼、不要出現什麼。</p></div>
+      </div>
+      <details class="ae-reveal"><summary>這段話還少了一件事，是什麼？</summary><div>在哪間教室。三塊都塗到了，光看顏色看不出來；假裝自己收到這則通知，才會發現不知道往哪裡走。沒寫的話，AI 可能自己編一間，也可能漏掉不提。加一句「沒寫到的，標『待確認』」，它就會寫出「地點：待確認」，等你補。</div></details>
     </div>
-    <div class="ae-prose ae-mt"><p>Google 指南裡還有一個很實用的小動作：把寫好的 Prompt 用不同顏色塗出各個要素。下面用六塊積木的顏色，塗一段會議通知的交辦（情境為虛構）：</p></div>
+    <div class="ae-prose ae-mt"><p>六塊都用上的一段話，塗起來像這樣。園遊會的總召（負責整場的人）要找各組組長開會，請 AI 寫通知（情境為虛構）：</p></div>
     <figure class="ae-fig">
       <a class="portfolio-lightbox" data-gallery="prompt-frameworks" data-type="image" href="{{ '/assets/img/ai-learn/prompt-writing/prompt-highlight.svg' | relative_url }}">
         <picture>
           <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/prompt-writing/prompt-highlight-m.svg' | relative_url }}">
-          <img src="{{ '/assets/img/ai-learn/prompt-writing/prompt-highlight.svg' | relative_url }}" width="1200" height="662" alt="一段會議通知的 Prompt 用六種螢光色標出要素：你是團隊的專案助理（角色）；請寫一封會議通知 Email（任務）；下週三 14:00 要開 Q4 預算討論會，與會的是各組負責人，大家行程很滿（背景）；全文 150 字內，預算數字等會議上再談，信裡先不寫（限制）；主旨一行，內文條列時間、地點、要先準備的資料（格式）；語氣參考附上的上一封通知信（範例）">
+          <img src="{{ '/assets/img/ai-learn/prompt-writing/prompt-highlight.svg' | relative_url }}" width="1200" height="662" alt="一段開會通知的 Prompt 用六種螢光色標出要素：你是園遊會總召的助理（角色）；請寫一則開會通知，貼在組長群（任務）；下週三放學要開籌備會，各組組長都要到，每組帶一張估價單（背景）；全文 150 字內，每組分到多少錢開會時再談，通知裡先不寫（限制）；第一行寫主旨，下面條列時間、地點、要帶的東西（格式）；語氣參考附上的上一則通知（範例）">
         </picture>
       </a>
       <figcaption>圖 3：用螢光筆塗出 Prompt 的各個要素（標示法仿 Google 官方指南）。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
     </figure>
-    <p class="ae-tip"><b>現在就試：</b>拿出你在總覽頁記下的那段「講過三次以上」的話，自己塗一次色。缺哪個顏色，就是少講了哪一塊。</p>
-    <p class="ae-key"><small>只記一句</small>寫完自己塗一次色：缺哪個顏色，就是少講了哪一塊。</p>
+    <details class="ae-reveal"><summary>六種顏色都有了，這段還是少了一件事，找得到嗎？</summary><div>在哪裡開會。它叫 AI 條列「地點」，卻沒有告訴它在哪裡。顏色只看得出少了哪一塊，同一塊裡面漏了什麼，要靠你站在收到的人那邊再讀一次。</div></details>
+    <p class="ae-tip"><b>也塗一次自己的：</b>拿一段你常常重打的話來塗。先看缺哪個顏色，再假裝自己是收到的人，看照著做還缺什麼。</p>
+    <div class="ae-prose ae-mt"><p>兩家大廠的說明都只講四塊，也都說不必填滿：</p></div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
+      <div class="ae-yn" data-c="prompt"><i class="bi bi-google" aria-hidden="true"></i><div><h3>Google：四塊，不必都用</h3><p>Google 給 Gemini 使用者的官方指南只講四塊：角色（Persona）、任務（Task）、背景（Context）、格式（Format），並且明說不需要四塊都用上。</p></div></div>
+      <div class="ae-yn" data-c="prompt"><i class="bi bi-window" aria-hidden="true"></i><div><h3>Microsoft：目標清楚就夠</h3><p>Microsoft 說 Copilot 的 Prompt 可以包含四個部分：目標、背景、期望、來源；但真正必要的，只有一個清楚的目標。</p></div></div>
+    </div>
+    <p class="ae-key"><small>只記一句</small>寫完塗一次色，看少了哪一塊；再站在收到的人那邊讀一次，看同一塊裡漏了什麼。</p>
     <p class="ae-source">出處：Google《Gemini for Google Workspace Prompting Guide 101》(2024 年 4 月版，<a href="https://it.chula.ac.th/wp-content/uploads/2024/09/gemini-prompting-guide.pdf" target="_blank" rel="noopener">朱拉隆功大學轉載的 PDF</a>)；<a href="https://support.microsoft.com/en-us/topic/learn-about-copilot-prompts-f6c3b467-f07c-4db1-ae54-ffac96184dd5" target="_blank" rel="noopener">Microsoft〈Learn about Copilot prompts〉</a>。</p>
   </div>
 </section>
@@ -155,13 +265,22 @@ takeaways:
       <span class="ae-lesson__tag"><i class="bi bi-clipboard-check" aria-hidden="true"></i>誠實的結論</span>
       <h2>框架是檢查清單，不是咒語</h2>
     </div>
-    <div class="ae-grid" style="--cols:3">
-      <div class="ae-card" data-c="navy"><div class="ae-card__icon"><i class="bi bi-search" aria-hidden="true"></i></div><h3>多數查不到出處</h3><p>三十多個縮寫，查得到提出者的只有少數，例如 CO-STAR、RISEN、CREATE；其他多半是互相轉貼的二手整理。</p><p class="ae-pass"><i class="bi bi-arrow-right" aria-hidden="true"></i><span>名字別硬背。</span></p></div>
-      <div class="ae-card" data-c="navy"><div class="ae-card__icon"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></div><h3>沒有研究說哪個最好</h3><p>一份非同儕審查的評測，拿八種框架和「不套框架」的對照組比：對照組持平，甚至勝過所有框架。</p><p class="ae-pass"><i class="bi bi-arrow-right" aria-hidden="true"></i><span>別挑框架，花時間拆需求。</span></p></div>
-      <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-puzzle" aria-hidden="true"></i></div><h3>有用的是「拆開來想」</h3><p>2026 年一篇預印本比較了幾種框架，分數相近；研究者推測，真正起作用的是「把需求拆成幾個面向」這個動作本身。</p><p class="ae-pass"><i class="bi bi-arrow-right" aria-hidden="true"></i><span>六塊積木就是現成的拆法。</span></p></div>
+    <div class="ae-prose"><p>缺了一塊，一定要補嗎？看那一塊會不會讓它猜錯。</p></div>
+    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+      <div class="ae-card" data-c="prompt"><h3>只要兩塊就夠</h3><p class="ae-quote">「這一行為什麼錯？<br><code>print("總共" + 250)</code>」</p><p>任務有了，程式也貼了。原因就在這一行裡面：文字和數字不能直接相加。不用替它想一個角色，也不用附範例。</p></div>
+      <div class="ae-card" data-c="key"><h3>少了範例就會歪</h3><p class="ae-quote">「把這些檔名改成一樣的格式：社課0312.png、3月12社課(2).png」</p><p>「一樣的格式」長什麼樣，只有你知道。給它一個範例「2026-03-12_社課_01.png」，它才照得出來。</p></div>
     </div>
-    <p class="ae-key"><small>只記一句</small>字母記不住沒關係：寫完用六塊積木檢查一遍，缺哪塊補哪塊。</p>
-    <p class="ae-source">出處：<a href="https://codesota.com/guides/prompting-techniques" target="_blank" rel="noopener">CodeSOTA〈Prompting techniques〉(2025-12，非同儕審查)</a>；<a href="https://arxiv.org/abs/2603.29953" target="_blank" rel="noopener">arXiv 2603.29953 (2026-03，預印本)</a>。</p>
+    <div class="ae-grid ae-mt" style="--cols:3">
+      <div class="ae-card" data-c="navy"><div class="ae-card__icon"><i class="bi bi-search" aria-hidden="true"></i></div><h3>多數查不到出處</h3><p>三十多個縮寫，查得到提出者的只有少數，例如 CO-STAR、RISEN、CREATE；其他多半是互相轉貼的二手整理。</p><p class="ae-pass"><i class="bi bi-arrow-right" aria-hidden="true"></i><span>名字別硬背。</span></p></div>
+      <div class="ae-card" data-c="navy"><div class="ae-card__icon"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></div><h3>沒有研究說哪個最好</h3><p>有個評測網站出了 100 題（信件分類、判斷正負評、抽資料、問答），同一個 AI 用八種框架各答一次。直接問，答對 97%；框架最好也是 97%，最差 78%。</p><p class="ae-pass"><i class="bi bi-arrow-right" aria-hidden="true"></i><span>別挑框架，花時間拆需求。</span></p></div>
+      <div class="ae-card" data-c="prompt"><div class="ae-card__icon"><i class="bi bi-puzzle" aria-hidden="true"></i></div><h3>有用的是「拆開來想」</h3><p>2026 年一篇論文比較了三種框架，分數相近。研究者推測，真正起作用的是「把需求拆成幾個面向」這個動作本身。</p><p class="ae-pass"><i class="bi bi-arrow-right" aria-hidden="true"></i><span>六塊積木就是現成的拆法。</span></p></div>
+    </div>
+    <details class="ae-more"><summary>這兩份研究能信多少？題目誰出的、有沒有人審過</summary>
+      <p><strong>評測網站那一份</strong>：網站自己出題、自己算分，沒有其他研究者先審過，這叫「非同儕審查」。用的是 Llama 3.3-70b 一個模型，每題只答一次。網頁說題目和程式都公開，但 2026-12-29 去看，那個連結打不開，查不到每一題怎麼算對。只能當參考。</p>
+      <p><strong>2026 年那篇論文</strong>：是「預印本」，作者先公開，還沒經過同行審查。比的三種框架裡，有一種是作者自己提出的。它和上面那份的方向一致：框架之間差別不大。</p>
+    </details>
+    <p class="ae-key"><small>只記一句</small>字母記不住沒關係：寫完用六塊積木檢查一遍，少了哪塊它就得用猜的，才補哪塊。</p>
+    <p class="ae-source">出處：<a href="https://codesota.com/guides/prompting-techniques" target="_blank" rel="noopener">CodeSOTA〈Prompting techniques〉(2025-12，非同儕審查)</a>；<a href="https://arxiv.org/abs/2603.29953" target="_blank" rel="noopener">arXiv 2603.29953 (2026-03，預印本)</a>；OpenAI 也說「只用幫得上忙的部分，不必每一項都填」：<a href="https://learn.chatgpt.com/docs/prompting" target="_blank" rel="noopener">ChatGPT 說明文件〈Prompting〉</a>，2026-12-29 查閱。</p>
   </div>
 </section>
 
@@ -176,11 +295,60 @@ takeaways:
       <li data-c="prompt"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2022 底</span><h3>✨ 神 Prompt 時代</h3><p>一句好 Prompt 能省你兩小時，但 AI 看不到你的資料。</p></div></li>
       <li data-c="llm"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2024</span><h3>📚 給它資料</h3><p>把文件、背景交給 AI，讓它理解你的狀況。</p></div></li>
       <li data-c="agent"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2025</span><h3>🤖 讓它動手</h3><p>AI 會自己查、自己改、自己用工具（{% include ai-learn/chref.html module=basics slug="agent" label="Agent" %}）。</p></div></li>
-      <li data-c="key"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2026</span><h3>🔁 設計流程</h3><p>不再一句一句提示 AI，而是設計一套會自己檢查、記錄的流程。</p></div></li>
+      <li data-c="key"><span class="ae-tl__dot"></span><div class="ae-tl__card"><span class="ae-tl__year">2026</span><h3>🔁 設計流程</h3><p>你平常複製、貼回去的那串錯誤，它自己讀得到，自己再改一次。下面用飲料攤走一遍。</p></div></li>
     </ol>
     <div class="ae-tl__legend"><span data-c="prompt">讓 AI 回答</span><span data-c="llm">讓 AI 理解</span><span data-c="agent">讓 AI 動手</span><span data-c="key">讓工作轉起來</span></div>
-    <div class="ae-prose ae-mt"><p>2026 年那一格，出自 Google Chrome 團隊工程主管 Addy Osmani 的〈Loop Engineering〉：與其一直當那個提示 AI 的人，不如把自己換掉，<strong>設計一個替你做這件事的系統</strong>。不管走到哪一階，「把要求說清楚、寫成檢查得了的標準」都用得上，這正是下一幕要教的四個原則。</p></div>
-    <p class="ae-key"><small>只記一句</small>Prompt 讓 AI 回答，資料讓 AI 理解，檢查讓 AI 被驗收，流程讓工作轉起來。</p>
-    <p class="ae-source">出處：<a href="https://addyosmani.com/blog/loop-engineering/" target="_blank" rel="noopener">Addy Osmani〈Loop Engineering〉(2026-06-07)</a>；站上導讀：<a href="{{ '/technical/loop-engineering-ai-system/' | relative_url }}">Loop Engineering：你不再提示 AI，而是設計一個「提示 AI 的系統」</a>。</p>
+    <h3 class="pw-sub">{% include education/kt.html t="2026 那一格在做什麼？｜同一個 bug，｜換兩個地方修" %}</h3>
+    <div class="ae-prose"><p>AI 要能自己檢查，得先看得到錯誤。差別就在程式是誰執行的：</p></div>
+    <div class="pw-lanes">
+      <div class="pw-lane">
+        <p class="pw-lane__h">在聊天視窗裡<small>手機上的 ChatGPT 就是這種</small></p>
+        <ol>
+          <li data-who="me"><b>你</b><span>貼上程式，說哪裡不對</span></li>
+          <li data-who="ai"><b>AI</b><span>給你改好的那一行</span></li>
+          <li data-who="me"><b>你</b><span>貼回自己的程式，執行</span></li>
+          <li data-who="me"><b>你</b><span>看到印出來的錯誤</span></li>
+          <li data-who="me"><b>你</b><span>複製錯誤，貼回對話</span></li>
+        </ol>
+        <p class="pw-lane__loop"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>還沒好，就再走一次第 2 到第 5 步</p>
+      </div>
+      <div class="pw-lane pw-lane--auto">
+        <p class="pw-lane__h">在會自己執行程式的工具裡<small>例如裝在電腦上的 Claude Code、Codex</small></p>
+        <ol>
+          <li data-who="me"><b>你</b><span>說哪裡不對，怎樣算修好</span></li>
+          <li data-who="ai"><b>AI</b><span>改你電腦裡的檔案</span></li>
+          <li data-who="ai"><b>AI</b><span>自己執行檢查</span></li>
+          <li data-who="ai"><b>AI</b><span>讀印出來的錯誤，還沒過就回到第 2 步</span></li>
+          <li data-who="me"><b>你</b><span>看結果，決定能不能用</span></li>
+        </ol>
+        <p class="pw-lane__loop"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>第 2 到第 4 步，它自己繞</p>
+      </div>
+    </div>
+    <p class="ae-tip"><b>「改你電腦裡的檔案」，是直接動我原本那份？</b>對。所以叫它動手之前，先用 Git 提交一次，等於留一個存檔點：改了哪幾行看得到，不滿意也退得回來。Claude Code 另外有 <code>/rewind</code>，可以把它編輯過的檔案退回某一句話之前，但官方也說不能拿來代替 Git。</p>
+    <div class="ae-prose ae-mt"><p><strong>你沒有貼給它，它怎麼看得到錯誤？</strong>因為那個檢查是它執行的。印出來的字直接回到它手上，等於自動幫你複製貼上。飲料攤那個 bug，它會看到這樣的東西：</p></div>
+    <div class="pw-terms">
+      <div class="pw-term"><p>改之前，執行檢查</p><pre>199 元 → 199 通過
+200 元 → 200 <mark>不通過，應該是 180</mark>
+300 元 → 270.0 通過</pre></div>
+      <div class="pw-term"><p>把 &gt; 改成 &gt;=，再執行一次</p><pre>199 元 → 199 通過
+200 元 → 180.0 通過
+300 元 → 270.0 通過</pre></div>
+    </div>
+    <div class="ae-prose ae-mt"><p><strong>要有人打指令才試得到的東西，它也能自己試嗎？</strong>像社團 Discord 裡回答「幾個人報名」的機器人：把「算出幾個人」寫成一個函式，AI 直接餵它幾筆名單就能檢查，不用有人在頻道裡打字。訊息有沒有真的送出去，還是要你看一次。</p></div>
+    <details class="ae-more"><summary>這個檢查長什麼樣子：九行 Python，可以自己跑</summary>
+      <div class="ae-copybox"><code>def price(total):
+    if total &gt; 200:
+        total = total * 0.9
+    return total
+
+for total, answer in [(199, 199), (200, 180), (300, 270)]:
+    got = price(total)
+    ok = "通過" if got == answer else f"不通過，應該是 {answer}"
+    print(total, "元 →", got, ok)</code></div>
+      <p>為什麼挑這三個數字：199 和 200 剛好夾著「滿 200」那條線，最容易錯；300 是看本來就會打折的，有沒有被改壞。想更仔細，201 也可以加進去。只有手機時也能用同一招：請 AI 先寫好這種檢查，你執行完，把印出來的整段貼回去。</p>
+    </details>
+    <div class="pw-ask"><h3><i class="bi bi-arrow-left-right" aria-hidden="true"></i>{% include education/kt.html t="「把自己換掉」，｜換掉的是哪一個自己？" %}</h3><p>2026 年那一格，出自 Google Chrome 團隊工程主管 Addy Osmani 的〈Loop Engineering〉：不要一直當那個提示 AI 的人，去<strong>設計一個替你做這件事的系統</strong>。換掉的是一直複製、貼上、叫它再試一次的那個你。剛好 200 元算不算、要試哪幾個數字、改完能不能拿去園遊會用，都還是你決定。</p><p>所以不管走到哪一階，「把要求說清楚、寫成檢查得了的標準」都用得上，這正是下一幕要教的四個原則。</p></div>
+    <p class="ae-key"><small>只記一句</small>AI 看得到錯誤，才能自己再改一次。怎樣才算對，要你先告訴它。</p>
+    <p class="ae-source">出處：<a href="https://addyosmani.com/blog/loop-engineering/" target="_blank" rel="noopener">Addy Osmani〈Loop Engineering〉(2026-06-07)</a>；自己改、執行檢查、讀輸出再改：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉</a>、<a href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noopener">OpenAI〈Codex CLI〉</a>，2026-12-29 查閱；<code>/rewind</code>：<a href="https://code.claude.com/docs/en/checkpointing" target="_blank" rel="noopener">Anthropic〈Checkpointing〉</a>，2026-12-30 查閱；站上導讀：<a href="{{ '/technical/loop-engineering-ai-system/' | relative_url }}">Loop Engineering：你不再提示 AI，而是設計一個「提示 AI 的系統」</a>。飲料攤是教材示意，檢查的輸出是實際執行的結果。</p>
   </div>
 </section>

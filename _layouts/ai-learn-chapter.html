@@ -6,6 +6,7 @@ layout: home
   ai_module（單元 slug）, ai_chapter（章節 slug）, lead, question,
   hero_illus（{src, alt, code, desc}）, takeaways（章末重點陣列）
   章節順序、標題、識別色、上下章連結都從 _data/ai_learn.yml 取。
+  band_next：企業培訓帶上面「往下還有：」那一句（選填），沒寫就用下一個小節的標題；band_to：那一句要連到別段時，寫那一段的 id（選填）。
   chapter_js：這一幕有可以動手的練習時，寫 assets/js/ 底下的檔名（選填）。
   module 可選欄位：further_intro（延伸學習的說明），沒填用預設值。企業培訓的內容看 _data/edu_zone.yml 的 band。
 {% endcomment %}
@@ -31,31 +32,9 @@ layout: home
 
   {%- comment -%} 企業培訓帶放在正文中間的兩個小節之間：從 <section 切開（章節頁的 section 不套疊），小測驗跟著它前面那一節，不拆開 {%- endcomment -%}
   {%- assign parts = content | split: '<section ' -%}{%- assign mid = parts.size | divided_by: 2 -%}{%- assign mid_tag = parts[mid] | truncate: 70 -%}{%- if mid_tag contains 'ae-quizband' -%}{%- assign mid = mid | plus: 1 -%}{%- endif -%}
-  {%- comment -%} 帶子上面那一行「往下還有」：從下一個小節抓標題和錨點 {%- endcomment -%}
-  {%- assign nx = nil -%}{%- assign nx_to = nil -%}{%- if parts[mid] contains '</h2>' -%}{%- assign nx = parts[mid] | split: '</h2>' | first | split: '<h2' | last | prepend: '<h2' | strip_html | strip -%}{%- assign nx_tag = parts[mid] | split: '>' | first -%}{%- if nx_tag contains 'id="' -%}{%- assign nx_to = nx_tag | split: 'id="' | last | split: '"' | first -%}{%- endif -%}{%- endif -%}{%- unless nx_to -%}{%- assign nx = nil -%}{%- endunless -%}
+  {%- comment -%} 帶子上面那一行「往下還有」：從下一個小節抓標題和錨點；front matter 寫了 band_next 就用那一句（要寫下面真的有的東西，越具體越好） {%- endcomment -%}
+  {%- assign nx = nil -%}{%- assign nx_to = nil -%}{%- if parts[mid] contains '</h2>' -%}{%- assign nx = parts[mid] | split: '</h2>' | first | split: '<h2' | last | prepend: '<h2' | strip_html | strip -%}{%- assign nx_tag = parts[mid] | split: '>' | first -%}{%- if nx_tag contains 'id="' -%}{%- assign nx_to = nx_tag | split: 'id="' | last | split: '"' | first -%}{%- endif -%}{%- endif -%}{%- unless nx_to -%}{%- assign nx = nil -%}{%- endunless -%}{%- if nx and page.band_next -%}{%- assign nx = page.band_next -%}{%- assign nx_to = page.band_to | default: nx_to -%}{%- endif -%}
   {% for x in parts %}{% if forloop.index0 == mid and mid > 0 %}{% include education/team-band.html next=nx to=nx_to %}{% endif %}{% unless forloop.first %}<section {% endunless %}{{ x }}{% endfor %}
-
-  {% if cur.further %}
-  <section class="ae-lesson ae-further" id="further" aria-labelledby="further-title">
-    <div class="edu-container">
-      <div class="ae-lesson__head">
-        <span class="ae-lesson__tag"><i class="bi bi-compass" aria-hidden="true"></i>延伸學習</span>
-        <h2 id="further-title">想再多懂一點：{{ cur.title | split: '：' | first }}</h2>
-      </div>
-      <div class="ae-prose"><p>{% if mod.further_intro %}{{ mod.further_intro }}{% else %}先把這一幕讀完，再挑一兩個來看。「官方」是 AI 公司自己出的入門資料；「史旺基專欄」是站上的進階文章，用到比較多工程術語。{% endif %}</p></div>
-      <div class="ae-further__list">
-        {% for f in cur.further %}{% assign head = f.url | slice: 0, 4 %}
-        <a class="ae-further__item" data-kind="{{ f.kind }}" href="{% if head == 'http' %}{{ f.url }}{% else %}{{ f.url | relative_url }}{% endif %}"{% if head == 'http' %} target="_blank" rel="noopener{% if f.url contains '://www.cbc.gov.tw/' %} noreferrer{% endif %}"{% endif %}>
-          <span class="ae-further__badge">{% case f.kind %}{% when 'official' %}官方{% when 'column' %}史旺基專欄{% when 'module' %}進階單元{% else %}精選{% endcase %}</span>
-          <b class="ae-further__title">{{ f.title }}</b>
-          <small class="ae-further__meta">{{ f.by }}・{{ f.meta }}</small>
-          <span class="ae-further__note">{{ f.note }}</span>
-        </a>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-  {% endif %}
 
   <section class="ae-wrap">
     <div class="edu-container">
@@ -81,6 +60,28 @@ layout: home
       </nav>
     </div>
   </section>
+  {%- comment -%} 延伸學習放在重點和下一幕後面：要繼續讀的人先看到下一幕，想多懂一點的人再往下 {%- endcomment -%}
+  {% if cur.further %}
+  <section class="ae-lesson ae-further" id="further" aria-labelledby="further-title">
+    <div class="edu-container">
+      <div class="ae-lesson__head">
+        <span class="ae-lesson__tag"><i class="bi bi-compass" aria-hidden="true"></i>延伸學習</span>
+        <h2 id="further-title">想再多懂一點：{{ cur.title | split: '：' | first }}</h2>
+      </div>
+      <div class="ae-prose"><p>{% if mod.further_intro %}{{ mod.further_intro }}{% else %}先把這一幕讀完，再挑一兩個來看。「官方」是 AI 公司自己出的入門資料；「史旺基專欄」是站上的進階文章，用到比較多工程術語。{% endif %}</p></div>
+      <div class="ae-further__list">
+        {% for f in cur.further %}{% assign head = f.url | slice: 0, 4 %}
+        <a class="ae-further__item" data-kind="{{ f.kind }}" href="{% if head == 'http' %}{{ f.url }}{% else %}{{ f.url | relative_url }}{% endif %}"{% if head == 'http' %} target="_blank" rel="noopener{% if f.url contains '://www.cbc.gov.tw/' %} noreferrer{% endif %}"{% endif %}>
+          <span class="ae-further__badge">{% case f.kind %}{% when 'official' %}官方{% when 'column' %}史旺基專欄{% when 'module' %}進階單元{% else %}精選{% endcase %}</span>
+          <b class="ae-further__title">{{ f.title }}</b>
+          <small class="ae-further__meta">{{ f.by }}・{{ f.meta }}</small>
+          <span class="ae-further__note">{{ f.note }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
   <div class="ae-toc" data-ae-toc hidden>
     <nav class="ae-toc__panel" id="ae-toc-list" aria-label="本幕目錄" hidden><p class="ae-toc__title">本幕目錄</p><ol></ol></nav>
     <button type="button" class="ae-toc__btn" aria-expanded="false" aria-controls="ae-toc-list"><i class="bi bi-list-ul" aria-hidden="true"></i><span>本幕目錄</span></button>

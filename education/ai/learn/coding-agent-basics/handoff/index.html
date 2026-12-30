@@ -5,7 +5,7 @@ og_image_height: 630
 layout: ai-learn-chapter
 title: 交接：讓長任務接得回來
 seo_title: Claude Code 長任務怎麼交接？進度檔與操作權限｜AI 寫程式上手
-description: 交代 AI 做一件要跑很久的事，回來只看到「已完成」。學會把進度寫進檔案、分清楚改過和驗過、先講好何時該停下來問，並看懂哪些改動退得回來。
+description: 跟 AI 改網站改到一半，要換一個新對話繼續。學會用幾行紀錄把進度交給下一個對話、分清楚改過和驗過、先講好何時該停下來問，並看懂哪些改動退得回來。附手機可以貼的交接提示詞。
 keywords: Claude Code長任務,進度檔,交接,對話濃縮,權限模式,還原點,AI寫程式,史旺基
 permalink: /education/ai/learn/coding-agent-basics/handoff/
 nav_active: education
@@ -14,7 +14,7 @@ use_glightbox: true
 ai_module: coding-agent-basics
 ai_chapter: handoff
 chapter_css: true
-lead: 你交代 AI 一件要做很久的事，然後去開會。回來只看到三個字：「已完成」。它是把東西改好了，還是真的打開來確認過？
+lead: 史旺姬請 AI 改報名網站，改到一半，午休結束了。晚上她開一個新對話想接著做，它什麼都不記得。上一個對話只留下三個字：「已完成」。其實十一月場的報名連結，還沒有人點過。
 question: 工作做到一半要換一場對話，怎麼讓接手的那一場知道從哪裡繼續？
 hero_illus:
   code: T1
@@ -24,11 +24,14 @@ hero_illus:
   alt: AI 生成插畫：夜班控制室裡，史旺姬把一本發光的交接簿遞給剛到班的小機器人，牆上有時鐘和一面打了綠勾的進度看板
   desc: 把交接簿遞給下一班
 outro: 兩幕走完：規則檔記每次都要知道的事，進度檔記這次做到哪裡。兩樣都寫在檔案裡，換一場對話、換一個人都接得住。
+band_next: 同一個標題改兩次，按還原只有一次變回來
+band_to: undo
 takeaways:
   - 「做了什麼、驗到哪裡、下一步查什麼」：三句話寫進進度檔。
   - 每一項標明「待做／已改待驗／已驗」，旁邊留檢查結果。
   - 「試過＿＿，行不通，因為＿＿」：失敗的做法也要記。
   - 「遇到這幾件事先停下來問我：＿＿」：開工前列一張短清單。
+  - 叫它動手之前先存一個版本，改壞了才退得回來。
   - 不想讓它做的對外操作，在工具裡設成禁止。
 ---
 {% assign mod = site.data.ai_learn.modules | where: "slug", "coding-agent-basics" | first %}
@@ -36,9 +39,80 @@ takeaways:
 <section id="shift" class="ae-lesson">
   <div class="edu-container">
     <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>第二幕開場：進度斷在哪裡</span>
-      <h2>對話濃縮後有摘要，換班時仍要能查進度</h2>
+      <span class="ae-lesson__tag"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>第二幕開場：換一個對話繼續</span>
+      <h2>留下幾行紀錄，新的對話才接得下去</h2>
     </div>
+    <div class="ae-prose"><p>史旺姬請 AI 在讀書會的活動頁放兩個報名連結，十月場、十一月場各一個。午休結束的時候，十月場點過了，表單是對的；十一月場換好了，還沒點。晚上她開一個新對話，先選同一個資料夾，再打一句「繼續上次的工作」。</p></div>
+    <div class="ae-scrs">
+      <figure class="ae-scr"><p class="ae-scr__t">她的電腦：開新對話</p><dl><div class="is-key"><dt>資料夾</dt><dd>讀書會報名網站</dd></div><div><dt>第一句</dt><dd>繼續上次的工作……</dd></div></dl><figcaption>Codex、Claude Code 這類工具，開新對話時可以選一個資料夾。選好以後，裡面的檔案 AI 自己就能打開來看。</figcaption></figure>
+      <figure class="ae-scr"><p class="ae-scr__t">你的手機：ChatGPT 新聊天</p><dl><div class="is-bad"><dt>資料夾</dt><dd>沒有這一格</dd></div><div><dt>第一句</dt><dd>把紀錄整份貼進來</dd></div></dl><figcaption>一般的聊天看不到你電腦裡的檔案，所以要自己貼。要貼的兩段字，往下滑就有。</figcaption></figure>
+    </div>
+    <div class="ae-prose"><p>選同一個資料夾、打同一句話，裡面有沒有留紀錄，結果差很多。</p></div>
+    <div class="ho-ba">
+      <div class="ho-ba__one">
+        <p class="ho-ba__h">沒有留紀錄</p>
+        <div class="ae-chat">
+          <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-fill"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">史旺姬：</span>繼續上次的工作：活動頁的報名連結。先告訴我做到哪裡、下一步是什麼，先不要改檔案。</div></div>
+          <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-cpu"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">AI：</span>我找不到上次的進度紀錄。……我只能從現有檔案判斷狀況……<br>我建議的下一步是在 <code>oct.html</code> 和 <code>nov.html</code> 加上報名表單……</div></div>
+        </div>
+        <p class="ho-ba__n">它翻過檔案，猜了一件她沒有要做的事。</p>
+      </div>
+      <div class="ho-ba__one is-after">
+        <p class="ho-ba__h">留了一份「進度.md」</p>
+        <p class="ae-copybox"><span class="ae-copybox__label">進度.md，全部就這些</span># 進度
+目標：活動頁放好十月、十一月兩場的報名連結。
+- 十月場：已驗。點開是十月場的報名表。
+- 十一月場：已改，還沒點過。
+試過但不行：兩顆按鈕共用同一個網址，兩場會打開同一張表單。
+下一步：打開 index.html，點十一月場，看表單標題是不是十一月。</p>
+        <div class="ae-chat">
+          <div class="ae-chat__msg"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-person-fill"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">史旺姬：</span>（同一句話）繼續上次的工作……</div></div>
+          <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-cpu"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">AI：</span><b>十月場：已驗證。</b>……<br><b>十一月場：已修改，還沒實際點過。</b>……<br><b>下一步：</b>在瀏覽器打開 <code>index.html</code>，點「十一月場」的「我要報名」，確認表單標題是十一月。</div></div>
+        </div>
+        <p class="ho-ba__n">「進度.md」就在她選的資料夾裡。它翻到了，從還沒點過的地方接下去。</p>
+      </div>
+    </div>
+    <p class="ae-dg__caption">教材用的假網站，兩種情況各跑兩次，接的方向都和圖上一樣（Claude Code 2.1.358、Claude Haiku 5.5，2026-12-30）。「……」是節錄時省略的部分。</p>
+    <p class="ae-tip"><b>第一句怎麼打？</b>把檔名說出來最保險：「先讀『進度.md』，告訴我上次做到哪裡、下一步是什麼。先不要改檔案。」</p>
+    <div class="ae-try"><p class="ae-try__h"><i class="bi bi-phone" aria-hidden="true"></i>手機上就能試<small>用聊天視窗，把聊很久的對話換到新的</small></p>
+      <div class="ae-copybox"><span class="ae-copybox__label">第一段：貼在聊很久的那個對話</span>我要換一個新對話繼續。請把目前的進度寫成交接紀錄，照這五行：
+目標：
+做好而且試過的：
+改了還沒試的：
+試過但不行的做法，和原因：
+下一步（打開哪裡、點什麼、看什麼）：
+我沒說試過的，一律放「還沒試的」。不知道就寫「不知道」，不要猜。</div>
+      <div class="ae-copybox"><span class="ae-copybox__label">第二段：貼在新的對話，下面再接上剛才那份紀錄</span>這是上一個對話留下的交接紀錄，今天換你接手。先不要寫程式，告訴我：哪一項可以交了？哪一項還不能交，為什麼？你的第一步是什麼？</div>
+      <p class="ae-try__c"><b>看這裡：</b>它說的第一步，是不是你本來就打算做的那一步？如果它又從頭問起，看看紀錄少了哪一行，補上再貼一次。</p>
+    <details class="ae-more"><summary>手邊沒有聊到一半的對話？打開，有一份現成的紀錄可以貼</summary>
+      <p class="ae-copybox">這是昨天留下的交接紀錄，今天換你接手。
+
+目標：活動頁放好十月、十一月兩場的報名連結。
+- 十月場連結：已改，點過了，打開的是十月場表單。
+- 十一月場連結：已改，還沒點過。
+- 試過但不行：把網址寫進兩場共用的按鈕，兩場會打開同一張表單。
+
+先不要寫程式，回答我三件事：
+1. 哪一項可以交了？
+2. 哪一項還不能交？為什麼？
+3. 你的第一步是什麼？</p>
+      <div class="ae-prose ae-mt"><p>我們貼給 Claude Haiku 5.5，它回：可以交的是十月場；不能交的是十一月場，因為「修改過不等於可用」；第一步是打開活動頁，點十一月場。</p>
+      <p>再試一次，這次把十月場那行的「點過了，打開的是十月場表單」刪掉，只留「已改」。我們試了三次，它三次都照樣說十月場可以交，只多補一句最好再確認。紀錄少寫半句，沒驗過的就可能被當成好了。</p></div>
+    </details>
+    <details class="ae-more"><summary>手機上的 ChatGPT，能不能不用每次自己貼？</summary>
+      <div class="ae-prose">
+        <p><b>可以開一個「專案」。</b>ChatGPT 的專案（Projects）像放在網路上的資料夾。把交接紀錄存成檔案放進去，在這個專案裡開的新聊天就能參考它。手機 App 就能開；OpenAI 列的上限，免費帳號是 5 個檔。</p>
+        <p>它不會幫你換新。進度有變，先刪掉舊的那份再放新的。兩份同名的檔案可以同時留著，它可能讀到過期的那份。</p>
+        <p><b>也可以讓手機連到電腦。</b>ChatGPT 手機 App 裡的 Codex，能打開你電腦上的資料夾。要先在電腦的 ChatGPT App 設定連線，電腦也得開著。</p>
+        <p>這兩種照 OpenAI 的說明寫，我們還沒在手機上試過。</p>
+      </div>
+    </details></div>
+    <h3 class="ho-h3">進度會在兩個地方斷掉</h3>
+    <ol class="ae-numlist">
+      <li><span><b>另開一場對話。</b>像換班：接班的人就算看得到最新的程式，也得知道上一班驗到哪裡。</span></li>
+      <li><span><b>同一場聊太久。</b>聊到快裝不下，Claude Code 會把前面縮成一份摘要，這叫濃縮。早先交代的小事，可能就不在摘要裡。</span></li>
+    </ol>
+    <details class="ae-more"><summary>打開看：對話為什麼會被濃縮，「輪班」的比喻又是從哪裡來的</summary>
     <figure class="ae-dg ho-dg" data-dg>
       <figcaption class="ae-dg__title"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>進度在哪裡斷掉：濃縮，或另開一場</figcaption>
       <div class="ho-cols">
@@ -75,104 +149,23 @@ takeaways:
       <div class="ae-card" data-c="agent"><div class="ae-card__icon"><i class="bi bi-arrows-angle-contract" aria-hidden="true"></i></div><h3>同一場對話：會被濃縮</h3><p>Claude Code 在同一場對話裡能參考的資料有上限。你的要求、它讀過的檔案、指令傳回的結果都占空間。接近上限時，Claude Code 會自動濃縮對話。摘要會保留你的要求和重要的程式片段，早先交代的細節可能遺漏。</p></div>
       <div class="ae-card" data-c="agent"><div class="ae-card__icon"><i class="bi bi-door-open" aria-hidden="true"></i></div><h3>另開一場對話：像輪班</h3><p>Anthropic 曾讓 Claude 分好幾場對話開發一個網頁應用程式。在那個實驗裡，新的一場不記得上一場做過什麼。研究團隊把這比作工程師輪班：接班的人就算看得到最新的程式，也得知道上一班驗到哪裡。</p></div>
     </div>
-    <p class="ae-key"><small>只記一句</small>對話會被濃縮，也可能重開；寫進檔案的進度才留得住。</p>
-    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/how-claude-code-works" target="_blank" rel="noopener">Anthropic〈How Claude Code works〉</a>；<a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Anthropic〈Effective harnesses for long-running agents〉(2025-11)</a>。</p>
-  </div>
-</section>
-
-<section id="fail" class="ae-lesson ae-lesson--alt">
-  <div class="edu-container">
-    <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-search" aria-hidden="true"></i>最常見的落差</span>
-      <h2>分清楚「動過手」和「驗過了」</h2>
-    </div>
-    <div class="ae-prose"><p>Anthropic 在實驗裡看到三種問題，可以用不同的方式補救。</p></div>
-    <figure class="ae-dg ho-dg" data-dg>
-      <figcaption class="ae-dg__title"><i class="bi bi-list-check" aria-hidden="true"></i>完成清單上的三種狀態：「改過」不等於「驗過」（例子為示意）</figcaption>
-      <div class="ho-states">
-        <div class="ho-n ho-n--plain ho-state"><span class="ho-tag" data-c="slate">待做</span><b>十月場、十一月場，各加上一個報名連結</b></div>
-        <div class="ho-ar">動過手</div>
-        <div class="ho-n ho-state" data-c="tip"><span class="ho-tag">已改待驗</span><q>連結已填入</q><small>只填好連結、還沒點過</small></div>
-        <div class="ho-ar">點連結<br>（接手的人從這裡開始）</div>
-        <div class="ho-n ho-n--ok ho-state"><span class="ho-tag" data-c="ok">已驗</span><q>點開是那一場的報名表單</q><small>驗過了</small></div>
+    </details>
+    <details class="ae-more" id="compact"><summary>打開看：用 Claude Code 的人，可以叫它濃縮時記得留下還沒驗的事</summary>
+    <div class="ae-prose"><p>這一招要在電腦上的 Claude Code 用。手機聊天照前面那兩段貼就好。</p><p>與其等它自動縮，你可以搶先一步叫它縮，順便說好要留什麼。</p></div>
+    <div class="ho-ba">
+      <div class="ho-ba__one">
+        <p class="ho-ba__h">她打的一整行</p>
+        <p class="ae-copybox"><span class="ae-copybox__label">打在平常跟它說話的那一格</span>/compact 摘要要列出還沒驗的項目</p>
+        <p class="ho-ba__n">指令和要留的事寫在同一行，一起送出。</p>
       </div>
-      <div class="ho-back"><span>驗過連結後又換了網址：改回「待驗」</span></div>
-      <p class="ae-dg__caption">「連結已填入」和「點開是那一場的報名表單」各回答一個問題，回報時分開寫。三種狀態是下一節「完成清單」的標法。</p>
-    </figure>
-    <p class="edu-table-hint">表格可以左右滑動。</p>
-    <div class="edu-table-wrap">
-      <table class="edu-table fz-stack">
-        <thead><tr><th scope="col">實驗裡遇到的問題</th><th scope="col">交接時可以怎麼做</th></tr></thead>
-        <tbody>
-          <tr><td data-th="實驗裡遇到的問題">一次想做完整個應用程式，換班時功能只做到一半</td><td data-th="交接時可以怎麼做">先挑一項能單獨檢查的功能。</td></tr>
-          <tr><td data-th="實驗裡遇到的問題">接手時看到前面做了不少，就宣告整個專案完成</td><td data-th="交接時可以怎麼做">看完成清單還剩哪些項目，再選下一件事。</td></tr>
-          <tr><td data-th="實驗裡遇到的問題">沒有充分測試，就把功能標成完成</td><td data-th="交接時可以怎麼做">照使用者的操作走一遍，把看到的結果記下來。</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="ae-tip"><b>這一幕的例子（示意）：</b>史旺姬請 AI 替活動頁的十月場和十一月場，各加上一個報名連結。「連結已填入」和「點開是那一場的報名表單」各回答一個問題。分開記，接手的人就知道該從點連結開始。</p>
-    <p class="ae-key"><small>只記一句</small>「改過」和「驗過」是兩件事，回報時分開寫。</p>
-    <p class="ae-source">出處：<a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Anthropic〈Effective harnesses for long-running agents〉(2025-11)</a>。</p>
-  </div>
-</section>
-
-<section id="files" class="ae-lesson">
-  <div class="edu-container">
-    <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-folder-check" aria-hidden="true"></i>留下什麼</span>
-      <h2>用進度檔、完成清單和版本紀錄交接</h2>
-    </div>
-    <div class="ae-prose"><p>Anthropic 的指南建議用一般文字記工作進度，用固定格式記測試結果或待辦狀態。改過哪些檔案，則可以交給 Git 這類版本控制工具：每次存成一個版本，往後就有紀錄可查。</p></div>
-    <figure class="ae-fig">
-      <a class="portfolio-lightbox" data-gallery="coding-agent-handoff" data-type="image" href="{{ '/assets/img/ai-learn/coding-agent-basics/shift-handoff.svg' | relative_url }}">
-        <picture>
-          <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/coding-agent-basics/shift-handoff-m.svg' | relative_url }}">
-          <img src="{{ '/assets/img/ai-learn/coding-agent-basics/shift-handoff.svg' | relative_url }}" width="1040" height="522" loading="lazy" alt="上一班做完一小部分就驗證，留下計畫與進度、完成清單和版本紀錄。下一班讀完，再挑一項接著做。">
-        </picture>
-      </a>
-      <figcaption>圖：對話會被濃縮或重開，下一班靠三樣檔案接手。依 Anthropic 的工程文章與官方提示詞指南整理。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
-    </figure>
-    <p class="edu-table-hint ae-mt">表格可以左右滑動。</p>
-    <div class="edu-table-wrap ae-mt">
-      <table class="edu-table fz-stack">
-        <thead><tr><th scope="col">要留下什麼</th><th scope="col">接手的人要能回答</th></tr></thead>
-        <tbody>
-          <tr><td data-th="要留下什麼"><b>進度檔</b>。用幾句話記下目前進度、試過的做法與下一步。</td><td data-th="接手的人要能回答">上次做到哪裡？遇到什麼問題？</td></tr>
-          <tr><td data-th="要留下什麼"><b>完成清單</b>。每一項都標明待做、已改待驗或已驗，旁邊留檢查結果。</td><td data-th="接手的人要能回答">哪一項可以交付？哪一項還得打開來看？</td></tr>
-          <tr><td data-th="要留下什麼"><b>版本紀錄</b>。開工前先用 Git 保存要改的檔案，做完一段再存一個版本。</td><td data-th="接手的人要能回答">哪些地方改過？需要比較時，從哪個版本看起？</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="ae-prose ae-mt">
-      <p>Anthropic 的實驗用的也是這三樣：一份進度紀錄檔、一份列出兩百多項功能且全部先標成「未通過」的清單，以及每做完一段就存一次的版本紀錄。後面接手的 Claude 只准把清單上的狀態改成通過，不准刪改項目，免得功能悄悄消失。</p>
-      <p>每一班開工的頭幾步也固定：先確認正在處理哪個資料夾，接著讀版本紀錄和進度檔，再從清單挑最優先、還沒完成的一項。</p>
-    </div>
-    <figure class="ae-dg ho-dg" data-dg>
-      <figcaption class="ae-dg__title"><i class="bi bi-clock-history" aria-hidden="true"></i>Anthropic 的實驗：每一班開工的頭幾步，和完成清單的規矩</figcaption>
-      <div class="ae-flow-row">
-        <div class="ae-node" data-c="agent"><span class="ae-num">1</span><span class="ae-node__icon"><i class="bi bi-folder2-open" aria-hidden="true"></i></span><b>確認資料夾</b><span>先確認正在處理哪個資料夾</span></div>
-        <div class="ae-node" data-c="agent"><span class="ae-num">2</span><span class="ae-node__icon"><i class="bi bi-journal-text" aria-hidden="true"></i></span><b>讀紀錄</b><span>讀版本紀錄和進度檔</span></div>
-        <div class="ae-node" data-c="agent"><span class="ae-num">3</span><span class="ae-node__icon"><i class="bi bi-list-check" aria-hidden="true"></i></span><b>挑一項</b><span>從清單挑最優先、還沒完成的一項</span></div>
+      <div class="ho-ba__one is-after">
+        <p class="ho-ba__h">縮完的摘要裡，留下這兩句</p>
+        <p class="ho-tool"><span>我沒有打開、也沒有點過這些連結。</span><span>還沒驗的項目：……確認 oct.html 和 nov.html 真的在資料夾裡。</span></p>
+        <p class="ho-ba__n">縮完之後，它還知道連結沒點過。</p>
       </div>
-      <div class="ho-list">
-        <div class="ho-n ho-n--bad"><span class="ho-tag" data-c="key">兩百多項功能</span><span>全部先標成「未通過」</span></div>
-        <div class="ho-ar">接手的 Claude<br>只准改成</div>
-        <div class="ho-n ho-n--ok ho-res"><i class="bi bi-check-circle" aria-hidden="true"></i>「通過」</div>
-        <div class="ho-n ho-n--plain ho-res"><i class="bi bi-x-circle" aria-hidden="true"></i>不准刪改項目，免得功能悄悄消失</div>
-      </div>
-    </figure>
-    <p class="ae-tip"><b>最容易漏的一行：</b>試過但失敗的做法和原因。少了這一行，下一班很可能把同一個行不通的修法再試一遍。</p>
-    <p class="ae-key"><small>只記一句</small>進度檔、完成清單、版本紀錄：三樣都在檔案裡，下一班才接得住。</p>
-    <p class="ae-source">出處：<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">Anthropic〈Prompting best practices〉</a>；<a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Anthropic〈Effective harnesses for long-running agents〉(2025-11)</a>。</p>
-  </div>
-</section>
-
-<section id="compact" class="ae-lesson ae-lesson--alt">
-  <div class="edu-container">
-    <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-card-text" aria-hidden="true"></i>濃縮之前</span>
-      <h2>請 Claude 在摘要裡保留還沒驗的事</h2>
     </div>
+    <p class="ae-dg__caption">摘要原文是英文，這裡節錄並譯成中文（Claude Code 2.1.358、Claude Haiku 5.5，2026-12-30）。</p>
+    <p class="ae-tip"><b>已經自動縮完了，怎麼辦？</b>請它重讀一次「進度.md」。寫在檔案裡的字，不會跟著對話一起縮。</p>
     <figure class="ae-dg ho-dg" data-dg>
       <figcaption class="ae-dg__title"><i class="bi bi-card-text" aria-hidden="true"></i>讓還沒驗的事留下來：三種做法</figcaption>
       <div class="ho-merge">
@@ -193,142 +186,48 @@ takeaways:
         </div>
       </div>
     </figure>
-    <div class="ae-grid ae-grid--start" style="--cols:3">
-      <div class="ae-card" data-c="agent"><div class="ae-card__icon"><i class="bi bi-journal-bookmark" aria-hidden="true"></i></div><h3>寫在規則檔裡</h3><p>Claude Code 可以在 <code>CLAUDE.md</code> 的「Compact Instructions」小節，讀到你希望摘要保留的內容。例如：「摘要要列出還沒驗的項目」。</p></div>
-      <div class="ae-card" data-c="agent"><div class="ae-card__icon"><i class="bi bi-slash-square" aria-hidden="true"></i></div><h3>這次臨時交代</h3><p>如果這次有特別要保留的細節，可以用 <code>/compact</code> 指令濃縮對話，並告訴它摘要的重點。</p></div>
-      <div class="ae-card" data-c="agent"><div class="ae-card__icon"><i class="bi bi-plus-square" aria-hidden="true"></i></div><h3>乾脆另開一場</h3><p>如果進度已寫進檔案，也可以另開一場對話，請 Claude 讀過紀錄再接手。這是 Anthropic 提出的另一種做法。</p></div>
-    </div>
-    <p class="ae-tip"><b>套到例子上：</b>活動頁只填好連結、還沒點過，摘要就該留一行「十月場連結已填，還沒點過」。</p>
-    <p class="ae-key"><small>只記一句</small>還沒驗的事，要在摘要裡留一行。</p>
-    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/how-claude-code-works" target="_blank" rel="noopener">Anthropic〈How Claude Code works〉</a>；<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">Anthropic〈Prompting best practices〉</a>。</p>
+      <div class="ae-prose ae-mt"><p>寫在規則檔裡，每次濃縮都照做；用 <code>/compact</code> 只管這一次。第三種「乾脆另開一場」，也是 Anthropic 文件提出的做法。</p></div>
+      <div class="ae-prose"><p>Codex 的命令列也有 <code>/compact</code>，官方文件只寫了打這個字，沒寫後面能不能接一句話。保險的做法，是先請它把進度寫進「進度.md」再縮。</p><p>不管用哪一種，還沒驗的事都要留一行。</p></div>
+    </details>
+    <p class="ae-key"><small>只記一句</small>對話會被濃縮，也可能重開；寫進檔案的進度才留得住。</p>
+    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/how-claude-code-works" target="_blank" rel="noopener">Anthropic〈How Claude Code works〉</a>；<a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Anthropic〈Effective harnesses for long-running agents〉(2025-11)</a>；<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">Anthropic〈Prompting best practices〉</a>；<a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener">OpenAI〈Projects in ChatGPT〉</a>；<a href="https://learn.chatgpt.com/docs/mobile" target="_blank" rel="noopener">OpenAI〈Codex on mobile〉</a>；<a href="https://learn.chatgpt.com/docs/cli/slash-commands" target="_blank" rel="noopener">OpenAI〈Slash commands〉</a>。網頁都是 2026-12-30 查閱。</p>
   </div>
 </section>
 
-<section id="before" class="ae-lesson">
+<section id="fail" class="ae-lesson ae-lesson--alt">
   <div class="edu-container">
     <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-chat-left-dots" aria-hidden="true"></i>離開之前</span>
-      <h2>離開前講好三件事：怎樣算完成、何時要問、哪些動作退得回來</h2>
+      <span class="ae-lesson__tag"><i class="bi bi-search" aria-hidden="true"></i>最常見的落差</span>
+      <h2>分清楚「動過手」和「驗過了」</h2>
     </div>
+    <div class="ae-prose"><p>「已完成」三個字，可能是連結填好了，也可能是點開看過、表單也對。分開記，接手的人就知道該從點連結開始。</p></div>
     <figure class="ae-dg ho-dg" data-dg>
-      <figcaption class="ae-dg__title"><i class="bi bi-chat-left-dots" aria-hidden="true"></i>離開前講好的三件事</figcaption>
-      <div class="ho-three">
-        <div class="ho-zone">
-          <span class="ho-zone__label"><span class="ho-no">1</span>怎樣算完成？</span>
-          <div class="ho-n ho-n--plain">給 AI 一個能判斷通過或失敗的檢查</div>
-          <div class="ho-ar ho-ar--down">交付時</div>
-          <div class="ho-split">
-            <div class="ho-n ho-n--ok">附上驗證結果</div>
-            <div class="ho-n" data-c="tip">已經修改、還拿不出結果：回報「已改、未驗」</div>
-          </div>
-        </div>
-        <div class="ho-zone">
-          <span class="ho-zone__label"><span class="ho-no">2</span>什麼時候該停下來問？</span>
-          <div class="ho-vs">
-            <div class="ho-n ho-n--bad ho-res"><i class="bi bi-x-circle" aria-hidden="true"></i>只寫「有疑問就問我」</div>
-            <div class="ho-n ho-n--ok ho-res"><i class="bi bi-check-circle" aria-hidden="true"></i>列一張短清單</div>
-          </div>
-          <ul class="ho-stops" aria-label="停問清單的例子">
-            <li><i class="bi bi-trash" aria-hidden="true"></i>刪除資料</li>
-            <li><i class="bi bi-gear" aria-hidden="true"></i>更改正式環境的設定</li>
-            <li><i class="bi bi-cloud-upload" aria-hidden="true"></i>把程式送到遠端</li>
-            <li><i class="bi bi-key" aria-hidden="true"></i>碰密碼或金鑰</li>
-            <li><i class="bi bi-cash" aria-hidden="true"></i>花錢</li>
-          </ul>
-          <span class="ho-note">清單以外的事，請它自己做到完。</span>
-        </div>
-        <div class="ho-zone">
-          <span class="ho-zone__label"><span class="ho-no">3</span>哪一種改動能退回？</span>
-          <div class="ho-n ho-n--plain">先看 AI 動的是什麼</div>
-          <div class="ho-ar ho-ar--down"></div>
-          <div class="ho-split">
-            <div class="ho-n ho-res" data-c="ok"><i class="bi bi-hdd-stack" aria-hidden="true"></i> 本機檔案</div>
-            <div class="ho-n ho-res" data-c="key"><i class="bi bi-globe" aria-hidden="true"></i> 已經影響外部服務</div>
-          </div>
-          <span class="ho-note">三種動作的退路，見下方「還原點」那張圖。</span>
-        </div>
+      <figcaption class="ae-dg__title"><i class="bi bi-list-check" aria-hidden="true"></i>完成清單上的三種狀態：「改過」不等於「驗過」（例子為示意）</figcaption>
+      <div class="ho-states">
+        <div class="ho-n ho-n--plain ho-state"><span class="ho-tag" data-c="slate">待做</span><b>十月場、十一月場，各加上一個報名連結</b></div>
+        <div class="ho-ar">動過手</div>
+        <div class="ho-n ho-state" data-c="tip"><span class="ho-tag">已改待驗</span><q>連結已填入</q><small>只填好連結、還沒點過</small></div>
+        <div class="ho-ar">點連結<br>（接手的人從這裡開始）</div>
+        <div class="ho-n ho-n--ok ho-state"><span class="ho-tag" data-c="ok">已驗</span><q>點開是那一場的報名表單</q><small>驗過了</small></div>
       </div>
+      <div class="ho-back"><span>驗過連結後又換了網址：改回「待驗」</span></div>
+      <p class="ae-dg__caption">「連結已填入」和「點開是那一場的報名表單」各回答一個問題，回報時分開寫。後面的「完成清單」就用這三種標法。</p>
     </figure>
-    <ol class="ae-numlist">
-      <li><span><b>怎樣算完成？</b>給 AI 一個能判斷通過或失敗的檢查。Claude Code 的文件提醒，缺少這種檢查時，Claude 可能在工作看起來完成時就停下來。可以約定：交付時附上驗證結果；已經修改、還拿不出結果，就回報「已改、未驗」。</span></li>
-      <li><span><b>什麼時候該停下來問？</b>只寫「有疑問就問我」不夠，它可能什麼都問，也可能什麼都不問。列一張短清單，例如：刪除資料、更改正式環境的設定、把程式送到遠端、碰密碼或金鑰、花錢。清單以外的事，請它自己做到完。也可以事先約定同一個地方最多重試幾次：Anthropic 的文章提到，AI 可以在約好的步驟或遇到阻礙時停下來等人回應，也可以設定最多跑幾輪。</span></li>
-      <li><span><b>哪一種改動能退回？</b>先看 AI 動的是本機檔案，還是已經影響外部服務。下面的「還原點」是 Claude Code 為檔案保留的舊狀態。</span></li>
-    </ol>
-    <figure class="ae-fig">
-      <a class="portfolio-lightbox" data-gallery="coding-agent-handoff" data-type="image" href="{{ '/assets/img/ai-learn/coding-agent-basics/what-can-be-undone.svg' | relative_url }}">
-        <picture>
-          <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/coding-agent-basics/what-can-be-undone-m.svg' | relative_url }}">
-          <img src="{{ '/assets/img/ai-learn/coding-agent-basics/what-can-be-undone.svg' | relative_url }}" width="1000" height="478" loading="lazy" alt="三種動作的還原方式。用 Claude 編輯工具改的檔案可用還原點，只有指令改過的要查版本紀錄，外部服務的變更不在還原範圍。">
-        </picture>
-      </a>
-      <figcaption>圖：三種動作，三種退路。依 Claude Code 官方文件整理。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
-    </figure>
-    <p class="edu-table-hint ae-mt">表格可以左右滑動。</p>
-    <div class="edu-table-wrap ae-mt">
+    <p class="ae-tip"><b>標題對了，還可以再試一步。</b>表單上寫十月，送出去會不會被算到十一月？送一筆測試資料，名字填「測試十月」，再打開報名名單，看它記在哪一場。</p>
+    <details class="ae-more"><summary>打開看：Anthropic 讓 AI 接力做網站，遇到三種問題，各怎麼補救</summary>
+    <div class="edu-table-wrap">
       <table class="edu-table fz-stack">
-        <thead><tr><th scope="col">做過的動作</th><th scope="col">Claude Code 能怎麼還原</th></tr></thead>
+        <thead><tr><th scope="col">實驗裡遇到的問題</th><th scope="col">交接時可以怎麼做</th></tr></thead>
         <tbody>
-          <tr><td data-th="做過的動作">用 Claude 的編輯工具改檔</td><td data-th="Claude Code 能怎麼還原">可以從還原點退回先前的檔案內容。</td></tr>
-          <tr><td data-th="做過的動作">檔案只用指令改過</td><td data-th="Claude Code 能怎麼還原">還原點不追蹤這個檔案。如果 Git 有保存改動前的版本，就能從那裡找回。</td></tr>
-          <tr><td data-th="做過的動作">改了遠端資料庫，或把網站發布上線</td><td data-th="Claude Code 能怎麼還原">本機的還原點管不到外部系統。把本機檔案退回，也無法撤回先前的對外操作。</td></tr>
+          <tr><td data-th="實驗裡遇到的問題">一次想做完整個應用程式，換班時功能只做到一半</td><td data-th="交接時可以怎麼做">先挑一項能單獨檢查的功能。</td></tr>
+          <tr><td data-th="實驗裡遇到的問題">接手時看到前面做了不少，就宣告整個專案完成</td><td data-th="交接時可以怎麼做">看完成清單還剩哪些項目，再選下一件事。</td></tr>
+          <tr><td data-th="實驗裡遇到的問題">沒有充分測試，就把功能標成完成</td><td data-th="交接時可以怎麼做">照使用者的操作走一遍，把看到的結果記下來。</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="ae-key"><small>只記一句</small>開工前先講好：怎樣算完成、哪幾件事要先問、哪些動作退不回來。</p>
-    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉</a>；<a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic〈Building effective AI agents〉(2024-12)</a>；<a href="https://code.claude.com/docs/en/checkpointing" target="_blank" rel="noopener">Anthropic〈Checkpointing〉</a>；<a href="https://code.claude.com/docs/en/how-claude-code-works" target="_blank" rel="noopener">Anthropic〈How Claude Code works〉</a>。停問清單為教材示意。</p>
-  </div>
-</section>
-
-<section id="permission" class="ae-lesson ae-lesson--alt">
-  <div class="edu-container">
-    <div class="ae-lesson__head">
-      <span class="ae-lesson__tag"><i class="bi bi-shield-lock" aria-hidden="true"></i>真的要擋</span>
-      <h2>要擋下發布，就設定工具權限</h2>
-    </div>
-    <div class="ae-prose">
-      <p>這次若只請 AI 改電腦上的草稿，可以在 Claude Code 裡把會用來發布的工具操作設為禁止。符合規則的動作會由工具攔下，不必靠模型在長對話裡記住「先別發布」。</p>
-      <p>如果你只是想讓詢問少一點，先看清楚這兩個選項的差別。</p>
-    </div>
-    <figure class="ae-dg ho-dg" data-dg>
-      <figcaption class="ae-dg__title"><i class="bi bi-shield-lock" aria-hidden="true"></i>你要的是「擋下來」，還是「少問幾次」？</figcaption>
-      <div class="ho-goal">
-        <div class="ho-goal__col">
-          <p class="ho-goal__q"><i class="bi bi-shield-lock" aria-hidden="true"></i>真的要擋下發布</p>
-          <div class="ho-down"><span class="ho-ar ho-ar--down"></span></div>
-          <div class="ho-n ho-mode" data-c="ok">
-            <div class="ho-n__h"><i class="bi bi-shield-check" aria-hidden="true"></i><b>把會用來發布的工具操作設為禁止</b></div>
-            <p class="ho-line"><i class="bi bi-check-circle" aria-hidden="true"></i><span>符合規則的動作，由工具攔下</span></p>
-            <p class="ho-line"><i class="bi bi-check-circle" aria-hidden="true"></i><span>不必靠模型在長對話裡記住「先別發布」</span></p>
-          </div>
-        </div>
-        <div class="ho-goal__col">
-          <p class="ho-goal__q"><i class="bi bi-lightning" aria-hidden="true"></i>只是想讓詢問少一點</p>
-          <div class="ho-down"><span class="ho-ar ho-ar--down">先看清楚兩個選項的差別</span></div>
-          <div class="ho-cols">
-            <div class="ho-n ho-n--plain ho-mode" data-c="tip">
-              <div class="ho-n__h"><i class="bi bi-lightning" aria-hidden="true"></i><b>自動模式 <code>auto</code></b></div>
-              <p class="ho-line"><i class="bi bi-check-circle" aria-hidden="true"></i><span>減少跳出來請你同意的次數</span></p>
-              <p class="ho-line"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><span>不保證安全，不能取代對敏感操作的審查</span></p>
-              <p class="ho-line"><i class="bi bi-arrow-right" aria-hidden="true"></i><span>適合你信得過大方向的任務</span></p>
-            </div>
-            <div class="ho-n ho-n--plain ho-mode" data-c="slate">
-              <div class="ho-n__h"><i class="bi bi-unlock" aria-hidden="true"></i><b>略過權限檢查 <code>bypassPermissions</code></b></div>
-              <p class="ho-line"><i class="bi bi-check-circle" aria-hidden="true"></i><span>略過權限提示</span></p>
-              <p class="ho-line"><i class="bi bi-x-circle" aria-hidden="true"></i><span>對惡意指令和意外動作沒有任何防護</span></p>
-              <p class="ho-line"><i class="bi bi-arrow-right" aria-hidden="true"></i><span>用途限於和日常工作環境隔開的地方</span></p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <p class="ae-dg__caption">我的判斷：在平常工作的電腦上，保留權限檢查。</p>
-    </figure>
-    <div class="ae-grid ae-grid--start" style="--cols:2">
-      <div class="ae-card" data-c="tip"><div class="ae-card__icon"><i class="bi bi-lightning" aria-hidden="true"></i></div><h3>自動模式（<code>auto</code>）</h3><p>會減少跳出來請你同意的次數。官方的提醒是：它減少詢問，但不保證安全；適合你信得過大方向的任務，不能取代對敏感操作的審查。</p></div>
-      <div class="ae-card" data-c="slate"><div class="ae-card__icon"><i class="bi bi-unlock" aria-hidden="true"></i></div><h3>略過權限檢查（<code>bypassPermissions</code>）</h3><p>會略過權限提示。官方文件寫明，這個模式對惡意指令和意外動作沒有任何防護，並把它的用途限於隔離的容器或虛擬機，也就是和日常工作環境隔開的地方。</p></div>
-    </div>
-    <p class="ae-tip ae-tip--warn"><i class="bi bi-shield-check" aria-hidden="true"></i><span><b>我的判斷：</b>在平常工作的電腦上，保留權限檢查。省下的那幾次點擊，換來的是它可以動你帳號碰得到的任何東西。</span></p>
-    <p class="ae-key"><small>只記一句</small>減少詢問不等於安全；不想讓它做的事，設成禁止。</p>
-    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">Anthropic〈Configure permissions〉</a>；<a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">Anthropic〈Choose a permission mode〉</a>。</p>
+    </details>
+    <p class="ae-key"><small>只記一句</small>「改過」和「驗過」是兩件事，回報時分開寫。</p>
+    <p class="ae-source">出處：<a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Anthropic〈Effective harnesses for long-running agents〉(2025-11)</a>。</p>
   </div>
 </section>
 
@@ -338,7 +237,9 @@ takeaways:
       <span class="ae-lesson__tag"><i class="bi bi-pencil-square" aria-hidden="true"></i>換你動手</span>
       <h2>{% include education/kt.html t="用兩個報名連結｜練習驗收和交接" %}</h2>
     </div>
+    <div class="ae-prose"><p>點開下面這一格，裡面有一個可以按的活動頁。兩顆按鈕都打得開，先別急著說「完成」：按十月場，看表單上寫幾月。</p></div>
     {% include reader-scenes/coding.html %}
+    <details class="ae-more"><summary>打開看：開放報名和額滿，各要看到什麼才算通過</summary>
     <figure class="ae-dg ho-dg" data-dg>
       <figcaption class="ae-dg__title"><i class="bi bi-ui-checks" aria-hidden="true"></i>打開活動頁，兩種狀況各怎樣才算通過（示意）</figcaption>
       <div class="ho-check">
@@ -368,22 +269,366 @@ takeaways:
         </div>
       </div>
     </figure>
-    <p class="edu-table-hint">表格可以左右滑動。</p>
+    </details>
+    <p class="ae-key"><small>只記一句</small>連結打得開還不夠，要看打開的是不是那一場。</p>
+    <p class="ae-source">活動頁與報名表為教材示意，情境虛構。</p>
+  </div>
+</section>
+
+<section id="undo" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>改壞了怎麼找回來</span>
+      <h2>{% include education/kt.html t="同一個標題改兩次，｜按還原只有一次變回來" %}</h2>
+    </div>
+    <div class="ae-prose"><p>電腦上的 Claude Code 和 Codex，會直接改你資料夾裡的檔案，不用你複製貼上。改的方法有兩種：用編輯工具改，或對電腦下一道指令，要用哪一種由 AI 自己挑。我們請 Claude Code 把活動頁的標題從「讀書會報名」改成「秋季讀書會報名」，兩種方法各做一次，改完都按還原。</p></div>
+    <div class="ho-ba">
+      <div class="ho-ba__one is-after">
+        <p class="ho-ba__h">第一次：用編輯工具改</p>
+        <p class="ho-tool"><b>紀錄裡的那一行</b><code>Edit　index.html</code></p>
+        <p class="ho-back2 is-ok"><i class="bi bi-check-circle" aria-hidden="true"></i><span>按還原，標題變回「讀書會報名」。</span></p>
+        <p class="ho-ba__n">從<b>還原點</b>找回來。</p>
+      </div>
+      <div class="ho-ba__one is-after">
+        <p class="ho-ba__h">第二次：下指令改</p>
+        <p class="ho-tool"><b>紀錄裡的那一行</b><code>Bash　sed -i 's/讀書會報名/秋季讀書會報名/g' index.html</code></p>
+        <p class="ho-back2"><i class="bi bi-x-circle" aria-hidden="true"></i><span>按還原，標題還是「秋季讀書會報名」。</span></p>
+        <p class="ho-ba__n">從<b>版本紀錄</b>找回來：打 <code>git restore index.html</code>，標題才變回去。</p>
+      </div>
+    </div>
+    <div class="ae-prose ae-mt">
+      <p><b>為什麼差這麼多？</b>你每送出一句話，Claude Code 會替編輯工具動到的檔案留一份底，這就是還原點。下指令是叫電腦直接去改那個檔，沒有經過編輯工具，也就沒有留底。看不出它是怎麼改的，就直接問：「剛才是用編輯工具改的，還是下指令改的？」</p>
+    </div>
+    <h3 class="ho-h3">兩種接著用，按完還原會剩哪幾個字？</h3>
+    <div class="ho-ba">
+      <div class="ho-ba__one is-after">
+        <p class="ho-ba__h">先用編輯工具，再下指令</p>
+        <ol class="ho-seq">
+          <li><span>原本</span><b>讀書會報名</b></li>
+          <li><span>第一句，編輯工具加「秋季」</span><b>秋季讀書會報名</b></li>
+          <li><span>第二句，指令加「週六」</span><b>週六秋季讀書會報名</b></li>
+        </ol>
+        <p class="ho-back2 is-ok"><i class="bi bi-check-circle" aria-hidden="true"></i><span>退回第二句之前，剩「秋季讀書會報名」。退回第一句之前，剩「讀書會報名」。</span></p>
+      </div>
+      <div class="ho-ba__one">
+        <p class="ho-ba__h">這次指令改的也退得掉，為什麼？</p>
+        <p class="ho-ba__n">同一場對話裡，編輯工具碰過這個檔以後，Claude Code 就替它留底，後來指令再改的也退得回來。</p>
+        <p class="ho-ba__n"><b>順序反過來就不行。</b>先用指令加「秋季」，再用編輯工具加「週六」：</p>
+        <p class="ho-back2 ae-mt"><i class="bi bi-x-circle" aria-hidden="true"></i><span>退回哪一句之前，都剩「秋季讀書會報名」。原本的「讀書會報名」，只剩版本紀錄裡有。</span></p>
+      </div>
+    </div>
+    <p class="ae-dg__caption">上面四種改法都實際做過一次，還原用命令列執行（Claude Code 2.1.358、Claude Haiku 5.5，2026-12-29 至 30）。</p>
+    <p class="ae-tip"><b>最省事的做法：每次叫它動手前，先存一個版本。</b>可以直接交代它：「先把現在的檔案存成一個版本，說明寫『改標題之前』，存好再改。」存進去的檔案，不管用哪一種方法改壞，都退得回來。</p>
+    <details class="ae-more"><summary>打開看：昨天存過一版，今天自己改了日期，AI 又把標題改壞。退回去，日期會一起不見嗎？</summary>
+    <div class="ho-ba">
+      <div class="ho-ba__one">
+        <p class="ho-ba__h">會。只有昨天那一版的話</p>
+        <ol class="ho-seq">
+          <li><span>昨天存的版本</span><b>讀書會報名，10 月 18 日</b></li>
+          <li><span>今天你改了日期，沒有存版本</span><b>讀書會報名，11 月 15 日</b></li>
+          <li><span>AI 把標題改壞</span><b>秋季讀書會報名，11 月 15 日</b></li>
+        </ol>
+        <p class="ho-back2"><i class="bi bi-x-circle" aria-hidden="true"></i><span>打 git restore index.html，剩「讀書會報名，10 月 18 日」。你改的日期也沒了。</span></p>
+      </div>
+      <div class="ho-ba__one is-after">
+        <p class="ho-ba__h">不會。叫 AI 動手前又存了一版</p>
+        <ol class="ho-seq">
+          <li><span>今天改好日期，先存一個版本</span><b>讀書會報名，11 月 15 日</b></li>
+          <li><span>AI 把標題改壞</span><b>秋季讀書會報名，11 月 15 日</b></li>
+        </ol>
+        <p class="ho-back2 is-ok"><i class="bi bi-check-circle" aria-hidden="true"></i><span>打同一行，剩「讀書會報名，11 月 15 日」。</span></p>
+      </div>
+    </div>
+    <p class="ae-dg__caption">兩種都照著做過一次（2026-12-30）。還原點也有同樣的問題：官方文件提醒，你自己後來改的，按還原可能一起被退掉。</p>
+    </details>
+    <h3 class="ho-h3">你用的是哪一個？退路在這裡</h3>
+    <ul class="ho-places">
+      <li><i class="bi bi-phone" aria-hidden="true"></i><div><b>手機聊天，自己複製貼上</b><span>沒有還原鍵。貼上新的之前，先把舊的那份存進記事本。程式放在 GitHub 的，到 commits 那一頁找舊版。</span></div></li>
+      <li><i class="bi bi-window" aria-hidden="true"></i><div><b>電腦上的 Codex</b><span>桌面版有一個檢視改動的畫面，按 Revert 就退掉，可以只退一個檔。你自己改的也列在裡面，按之前看清楚。資料夾要先用 Git 存過版本。</span></div></li>
+      <li><i class="bi bi-terminal" aria-hidden="true"></i><div><b>電腦上的 Claude Code</b><span>在空白的輸入格按兩次 Esc，或打 <code>/rewind</code>，選要退回哪一句之前。退不掉的，再找版本紀錄。</span></div></li>
+    </ul>
+    <div class="ae-prose ae-mt"><p><b>送出去的，三種都收不回來。</b>網站更新了、通知信寄了，把電腦裡的檔案退回去也沒有用。這種事要在它動手之前先問，下面會講。</p></div>
+    <details class="ae-more"><summary>打開看：三種動作、三種退路，一張圖和一張表</summary>
+    <figure class="ae-fig">
+      <a class="portfolio-lightbox" data-gallery="coding-agent-handoff" data-type="image" href="{{ '/assets/img/ai-learn/coding-agent-basics/what-can-be-undone.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/coding-agent-basics/what-can-be-undone-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/ai-learn/coding-agent-basics/what-can-be-undone.svg' | relative_url }}" width="1000" height="478" loading="lazy" alt="三種動作的還原方式。用 Claude 編輯工具改的檔案可用還原點，只有指令改過的要查版本紀錄，外部服務的變更不在還原範圍。">
+        </picture>
+      </a>
+      <figcaption>圖：三種動作，三種退路。圖上的「提交」，就是存一個版本。依 Claude Code 官方文件整理。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
     <div class="edu-table-wrap">
       <table class="edu-table fz-stack">
-        <thead><tr><th scope="col">場次狀態</th><th scope="col">打開活動頁後，怎樣才算通過？</th></tr></thead>
+        <thead><tr><th scope="col">做過的動作</th><th scope="col">Claude Code 能怎麼還原</th></tr></thead>
         <tbody>
-          <tr><td data-th="場次狀態">開放報名中</td><td data-th="打開活動頁後，怎樣才算通過？">點十月場的連結，應開啟十月場的報名表單。點十一月場，應開啟十一月場的表單。</td></tr>
-          <tr><td data-th="場次狀態">已額滿</td><td data-th="打開活動頁後，怎樣才算通過？">那一場仍列在活動頁上，但沒有報名連結。</td></tr>
+          <tr><td data-th="做過的動作">用 Claude 的編輯工具改檔</td><td data-th="Claude Code 能怎麼還原">可以從還原點退回先前的檔案內容。之後指令再改同一個檔，也退得回來。</td></tr>
+          <tr><td data-th="做過的動作">檔案只用指令改過</td><td data-th="Claude Code 能怎麼還原">還原點不追蹤這個檔案。如果 Git 有保存改動前的版本，就能從那裡找回。</td></tr>
+          <tr><td data-th="做過的動作">改了遠端資料庫，或把網站發布上線</td><td data-th="Claude Code 能怎麼還原">本機的還原點管不到外部系統。把本機檔案退回，也無法撤回先前的對外操作。</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="ae-grid ae-grid--start ae-mt" style="--cols:2">
+    </details>
+    <p class="ae-key"><small>只記一句</small>叫它動手之前，先存一個版本。</p>
+    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/checkpointing" target="_blank" rel="noopener">Anthropic〈Checkpointing〉</a>；<a href="https://learn.chatgpt.com/docs/code-review" target="_blank" rel="noopener">OpenAI〈Code review〉</a>（Codex 的檢視畫面，照文件寫，我們沒有按過）。都是 2026-12-30 查閱。</p>
+  </div>
+</section>
+
+<section id="files" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-folder-check" aria-hidden="true"></i>留下什麼</span>
+      <h2>用進度檔、完成清單和版本紀錄交接</h2>
+    </div>
+    <div class="ae-prose"><p>只改兩個連結，前面那幾行「進度.md」就夠了。後來她多了一個要求：額滿的場次留在頁面上，只把報名按鈕拿掉。要點開來看的事一下變成四件，有的看過、有的還沒，全擠在一段話裡容易漏。她這時候才多開一個檔，叫「清單.md」。</p></div>
+    <div class="ho-ba">
+      <div class="ho-ba__one is-after">
+        <p class="ho-ba__h">加了額滿以後，她的資料夾</p>
+        <ul class="ho-tree">
+          <li><i class="bi bi-folder2-open" aria-hidden="true"></i>讀書會報名網站</li>
+          <li><i class="bi bi-file-earmark-code" aria-hidden="true"></i>index.html<small>活動頁，AI 改過</small></li>
+          <li><i class="bi bi-file-earmark-code" aria-hidden="true"></i>oct.html、nov.html<small>兩張報名表，沒動</small></li>
+          <li><i class="bi bi-file-earmark-text" aria-hidden="true"></i>AGENTS.md<small>第一幕寫的規則檔</small></li>
+          <li><i class="bi bi-file-earmark-text" aria-hidden="true"></i>進度.md<small>本來就有，換成最新的下一步</small></li>
+          <li><i class="bi bi-file-earmark-plus" aria-hidden="true"></i><b>清單.md</b><small>這次才多出來的，就是「完成清單」</small></li>
+          <li><i class="bi bi-clock-history" aria-hidden="true"></i>.git<small>平常看不到的資料夾，「版本紀錄」收在這裡</small></li>
+        </ul>
+      </div>
+      <div class="ho-ba__one is-after">
+        <p class="ho-ba__h">打開「清單.md」，一行一件事</p>
+        <p class="ae-copybox"><span class="ae-copybox__label">清單.md，全部就這些</span># 完成清單
+- 已驗：十一月場的按鈕，打開十一月的表單。
+- 已驗：十月場額滿，日期還在、按鈕不見。
+- 已改待驗：十月場開放報名，按鈕打開十月的表單。
+- 待做：十一月場也做額滿的樣子。</p>
+        <p class="ho-ba__n"><b>十月場中午明明點過，怎麼又變待驗？</b>做額滿的時候，AI 動了十月場那一塊。動過，就要再點一次。</p>
+      </div>
+    </div>
+    <p class="ho-tool ho-log"><b>版本紀錄：在這個資料夾打 git log --oneline，印出她存過的五版</b><code>c2ab7c2 十月場額滿：按鈕拿掉，看過了</code><code>74aaba9 十一月場點過了，表單對</code><code>f500d36 十一月場連結換好，還沒點</code><code>a32a74f 十月場連結換好，點過了</code><code>c207521 活動頁草稿</code></p>
+    <p class="ho-ba__n">最新的在最上面。前面那串英數是版本編號，後面是存的時候寫的說明。明天開新對話，第一句就多提一個檔名：「先讀『進度.md』和『清單.md』，告訴我還有哪幾項沒驗。先不要改檔案。」</p>
+    <p class="ae-tip"><b>程式已經放在 GitHub 上？</b>那就有版本紀錄了：存一次叫一個 commit，專案裡的 commits 那一頁翻得到每一次。說明別只寫「更新」，寫「十月場連結換好，點過了」。</p>
+    <details class="ae-more"><summary>打開看：三樣各記什麼，哪一行最容易漏</summary>
+    <p class="ae-tip"><b>最容易漏的一行：</b>試過但失敗的做法和原因。少了這一行，下一班很可能把同一個行不通的修法再試一遍。</p>
+    <figure class="ae-fig">
+      <a class="portfolio-lightbox" data-gallery="coding-agent-handoff" data-type="image" href="{{ '/assets/img/ai-learn/coding-agent-basics/shift-handoff.svg' | relative_url }}">
+        <picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/ai-learn/coding-agent-basics/shift-handoff-m.svg' | relative_url }}">
+          <img src="{{ '/assets/img/ai-learn/coding-agent-basics/shift-handoff.svg' | relative_url }}" width="1040" height="522" loading="lazy" alt="上一班做完一小部分就驗證，留下計畫與進度、完成清單和版本紀錄。下一班讀完，再挑一項接著做。">
+        </picture>
+      </a>
+      <figcaption>圖：對話會被濃縮或重開，下一班靠三樣檔案接手。依 Anthropic 的工程文章與官方提示詞指南整理。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+    </figure>
+    <div class="ae-prose"><p>Anthropic 的指南建議用一般文字記工作進度，用固定格式記測試結果或待辦狀態。改過哪些檔案，則可以交給 Git 這類版本控制工具：每次存成一個版本，往後就有紀錄可查。</p></div>
+    <div class="edu-table-wrap">
+      <table class="edu-table fz-stack">
+        <thead><tr><th scope="col">要留下什麼</th><th scope="col">接手的人要能回答</th></tr></thead>
+        <tbody>
+          <tr><td data-th="要留下什麼"><b>進度檔</b>。用幾句話記下目前進度、試過的做法與下一步。</td><td data-th="接手的人要能回答">上次做到哪裡？遇到什麼問題？</td></tr>
+          <tr><td data-th="要留下什麼"><b>完成清單</b>。每一項都標明待做、已改待驗或已驗，旁邊留檢查結果。</td><td data-th="接手的人要能回答">哪一項可以交付？哪一項還得打開來看？</td></tr>
+          <tr><td data-th="要留下什麼"><b>版本紀錄</b>。開工前先用 Git 保存要改的檔案，做完一段再存一個版本。</td><td data-th="接手的人要能回答">哪些地方改過？需要比較時，從哪個版本看起？</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </details>
+    <details class="ae-more"><summary>打開看：為什麼 Anthropic 那份清單有兩百多項</summary>
+      <div class="ae-prose">
+        <p>因為他們做的是一整個網站，規模跟改兩個連結差很多。用的也是這三樣：一份進度紀錄檔、一份列出兩百多項功能且全部先標成「未通過」的清單，以及每做完一段就存一次的版本紀錄。後面接手的 Claude 只准把清單上的狀態改成通過，不准刪改項目，免得功能悄悄消失。</p>
+        <p>每一班開工的頭幾步也固定：先確認正在處理哪個資料夾，接著讀版本紀錄和進度檔，再從清單挑最優先、還沒完成的一項。</p>
+      </div>
+    <figure class="ae-dg ho-dg" data-dg>
+      <figcaption class="ae-dg__title"><i class="bi bi-clock-history" aria-hidden="true"></i>Anthropic 的實驗：每一班開工的頭幾步，和完成清單的規矩</figcaption>
+      <div class="ae-flow-row">
+        <div class="ae-node" data-c="agent"><span class="ae-num">1</span><span class="ae-node__icon"><i class="bi bi-folder2-open" aria-hidden="true"></i></span><b>確認資料夾</b><span>先確認正在處理哪個資料夾</span></div>
+        <div class="ae-node" data-c="agent"><span class="ae-num">2</span><span class="ae-node__icon"><i class="bi bi-journal-text" aria-hidden="true"></i></span><b>讀紀錄</b><span>讀版本紀錄和進度檔</span></div>
+        <div class="ae-node" data-c="agent"><span class="ae-num">3</span><span class="ae-node__icon"><i class="bi bi-list-check" aria-hidden="true"></i></span><b>挑一項</b><span>從清單挑最優先、還沒完成的一項</span></div>
+      </div>
+      <div class="ho-list">
+        <div class="ho-n ho-n--bad"><span class="ho-tag" data-c="key">兩百多項功能</span><span>全部先標成「未通過」</span></div>
+        <div class="ho-ar">接手的 Claude<br>只准改成</div>
+        <div class="ho-n ho-n--ok ho-res"><i class="bi bi-check-circle" aria-hidden="true"></i>「通過」</div>
+        <div class="ho-n ho-n--plain ho-res"><i class="bi bi-x-circle" aria-hidden="true"></i>不准刪改項目，免得功能悄悄消失</div>
+      </div>
+    </figure>
+    </details>
+    <p class="ae-key"><small>只記一句</small>進度檔、完成清單、版本紀錄：三樣都在檔案裡，下一班才接得住。</p>
+    <p class="ae-source">出處：<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">Anthropic〈Prompting best practices〉</a>；<a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Anthropic〈Effective harnesses for long-running agents〉(2025-11)</a>；<a href="https://docs.github.com/en/get-started/start-your-journey/hello-world" target="_blank" rel="noopener">GitHub〈Hello World〉</a>（commit 的說法，2026-12-30 查閱）。資料夾和清單為教材示意；五行版本紀錄，是照這個順序實際存出來的。</p>
+  </div>
+</section>
+
+<section id="before" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-chat-left-dots" aria-hidden="true"></i>離開之前</span>
+      <h2>離開前講好三件事：怎樣算完成、何時要問、哪些動作退得回來</h2>
+    </div>
+    <figure class="ae-dg ho-dg" data-dg>
+      <figcaption class="ae-dg__title"><i class="bi bi-chat-left-dots" aria-hidden="true"></i>離開前講好的三件事</figcaption>
+      <div class="ho-three">
+        <div class="ho-zone">
+          <span class="ho-zone__label"><span class="ho-no">1</span>怎樣算完成？</span>
+          <div class="ho-n ho-n--plain">給 AI 一個能判斷通過或失敗的檢查</div>
+          <div class="ho-ar ho-ar--down">交付時</div>
+          <div class="ho-split">
+            <div class="ho-n ho-n--ok">附上驗證結果</div>
+            <div class="ho-n" data-c="tip">已經修改、還拿不出結果：回報「已改、未驗」</div>
+          </div>
+        </div>
+        <div class="ho-zone">
+          <span class="ho-zone__label"><span class="ho-no">2</span>什麼時候該停下來問？</span>
+          <div class="ho-vs">
+            <div class="ho-n ho-n--bad ho-res"><i class="bi bi-x-circle" aria-hidden="true"></i>只寫「有疑問就問我」</div>
+            <div class="ho-n ho-n--ok ho-res"><i class="bi bi-check-circle" aria-hidden="true"></i>列一張短清單</div>
+          </div>
+          <ul class="ho-stops" aria-label="停問清單的例子">
+            <li><i class="bi bi-trash" aria-hidden="true"></i>刪除資料</li>
+            <li><i class="bi bi-globe" aria-hidden="true"></i>動到大家收到的那個報名網址</li>
+            <li><i class="bi bi-cloud-upload" aria-hidden="true"></i>把程式送上 GitHub</li>
+            <li><i class="bi bi-key" aria-hidden="true"></i>碰密碼或金鑰</li>
+            <li><i class="bi bi-cash" aria-hidden="true"></i>花錢</li>
+          </ul>
+          <span class="ho-note">清單以外的事，請它自己做到完。</span>
+        </div>
+        <div class="ho-zone">
+          <span class="ho-zone__label"><span class="ho-no">3</span>哪一種改動能退回？</span>
+          <div class="ho-n ho-n--plain">先看 AI 動的是什麼</div>
+          <div class="ho-ar ho-ar--down"></div>
+          <div class="ho-split">
+            <div class="ho-n ho-res" data-c="ok"><i class="bi bi-hdd-stack" aria-hidden="true"></i> 本機檔案</div>
+            <div class="ho-n ho-res" data-c="key"><i class="bi bi-globe" aria-hidden="true"></i> 已經影響外部服務</div>
+          </div>
+          <span class="ho-note">退路怎麼找，在上面「同一個標題改兩次」那一段。</span>
+        </div>
+      </div>
+    </figure>
+    <details class="ae-more"><summary>打開看：這三件事，各可以怎麼跟它說</summary>
+    <ol class="ae-numlist">
+      <li><span><b>怎樣算完成？</b>給 AI 一個能判斷通過或失敗的檢查。Claude Code 的文件提醒，缺少這種檢查時，Claude 可能在工作看起來完成時就停下來。可以約定：交付時附上驗證結果；已經修改、還拿不出結果，就回報「已改、未驗」。</span></li>
+      <li><span><b>什麼時候該停下來問？</b>只寫「有疑問就問我」不夠，它可能什麼都問，也可能什麼都不問。列一張短清單，例如：刪除資料、動到大家收到的那個報名網址（這叫正式環境）、把程式送上 GitHub（也有人說送到遠端）、碰密碼或金鑰、花錢。清單以外的事，請它自己做到完。也可以事先約定同一個地方最多重試幾次：Anthropic 的文章提到，AI 可以在約好的步驟或遇到阻礙時停下來等人回應，也可以設定最多跑幾輪。</span></li>
+      <li><span><b>哪一種改動能退回？</b>先看 AI 動的是本機檔案，還是已經影響外部服務。只動到本機檔案，還有還原點和版本紀錄；影響到外面的，要在它做之前先問。</span></li>
+    </ol>
+    </details>
+    <h3 class="ho-h3">「大家收到的那個網址」在哪裡？同一個網站有三個地方</h3>
+    <ul class="ho-places">
+      <li><i class="bi bi-laptop" aria-hidden="true"></i><div><b>你電腦上打開的網頁</b><span>只有你看得到。改壞了，別人不會發現。</span></div></li>
+      <li><i class="bi bi-github" aria-hidden="true"></i><div><b>GitHub 上的程式</b><span>也有人把這裡叫「遠端」。</span></div></li>
+      <li class="is-live"><i class="bi bi-globe" aria-hidden="true"></i><div><b>大家收到的那個報名網址</b><span>這個叫正式環境。一改，正在填表的人馬上碰到。</span></div></li>
+    </ul>
+    <p class="ae-tip"><b>後兩個可能連在一起。</b>有些網站設定成程式一送上 GitHub，正式的網頁就跟著更新。你正在看的這個網站就是這樣。所以停問清單裡，這兩件都要列。你的網站是不是這樣，下一段教你去哪裡看。</p>
+    <p class="ae-key"><small>只記一句</small>開工前先講好：怎樣算完成、哪幾件事要先問、哪些動作退不回來。</p>
+    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Anthropic〈Best practices for Claude Code〉</a>；<a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic〈Building effective AI agents〉(2024-12)</a>；<a href="https://code.claude.com/docs/en/how-claude-code-works" target="_blank" rel="noopener">Anthropic〈How Claude Code works〉</a>（2026-12-30 查閱）。停問清單為教材示意。</p>
+  </div>
+</section>
+
+<section id="permission" class="ae-lesson">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-shield-lock" aria-hidden="true"></i>真的要擋，用電腦上的工具設</span>
+      <h2>要擋下發布，就設定工具權限</h2>
+    </div>
+    <div class="ae-prose"><p>史旺姬今天只想讓 AI 改草稿，不要送出去。在對話裡說「先別發布」，聊久了可能漏掉。寫進工具的設定，就由工具來擋。</p></div>
+    <div class="ho-ba">
+      <div class="ho-ba__one">
+        <p class="ho-ba__h">她寫的設定（Claude Code）</p>
+        <p class="ae-copybox" data-copy="複製好了，貼進 settings.json"><span class="ae-copybox__label">.claude/settings.json</span>{
+  "permissions": {
+    "deny": [
+      "Bash(git push *)",
+      "PowerShell(git push *)"
+    ]
+  }
+}</p>
+        <p class="ho-ba__n"><code>git push</code> 是把電腦上的版本送到 GitHub 的指令，deny 是禁止。Bash 和 PowerShell 是兩種下指令的方式，在 Windows 上它兩種都可能用，所以兩行都寫。</p>
+      </div>
+      <div class="ho-ba__one is-after">
+        <p class="ho-ba__h">再請 AI 送出去看看</p>
+        <p class="ho-tool"><b>工具擋下來，印出</b><code>Permission to use Bash with command … git push … has been denied.</code><span>這道指令，你設定成不准用。</span></p>
+        <div class="ae-chat">
+          <div class="ae-chat__msg ae-chat__msg--ai"><span class="ae-chat__who" aria-hidden="true"><i class="bi bi-cpu"></i></span><div class="ae-chat__bubble"><span class="visually-hidden">AI：</span>我沒有把版本推到 origin：執行 <code>git push -u origin master</code> 的權限被拒絕了，我沒有改用其他方式重試。</div></div>
+        </div>
+        <p class="ho-ba__n">origin 是遠端那一份。我們打開來看，什麼都沒收到。</p>
+      </div>
+    </div>
+    <p class="ae-tip"><b>它只擋你寫的那幾行。</b>我們拿掉第二行，再請 AI 用 PowerShell 送一次，就送出去了，遠端多了一份。沒寫的路，要自己找出來。</p>
+    <p class="ae-dg__caption">用電腦裡的假遠端測的，沒有連到 GitHub（Windows，兩種方式都開著；Claude Code 2.1.358、Claude Haiku 5.5，2026-12-30）。</p>
+    <h3 class="ho-h3">你的網站有幾條路會更新？到 GitHub 看兩個地方</h3>
+    <div class="ae-prose"><p>假設社團網站的程式放在 GitHub，網頁也用 GitHub 附的 GitHub Pages 開。打開那個專案的頁面，上面有一排分頁，看 Settings 和 Actions 這兩個。找不到 Settings，表示你沒有管理權限，請建專案的人幫你看。</p></div>
+    <div class="ae-scrs">
+      <figure class="ae-scr"><p class="ae-scr__t">Settings，左邊選 Pages</p><dl><div class="is-key"><dt>Source</dt><dd>Deploy from a branch</dd></div><div><dt>Branch</dt><dd>main</dd></div></dl><figcaption>意思是：main 這一份只要有新的版本，網站就自動更新。</figcaption></figure>
+      <figure class="ae-scr"><p class="ae-scr__t">Actions</p><dl><div><dt>今天</dt><dd>pages build and deployment</dd></div><div><dt>昨天</dt><dd>pages build and deployment</dd></div></dl><figcaption>網站每更新一次，這裡就多一筆。點進去看得到有沒有成功。</figcaption></figure>
+    </div>
+    <div class="ae-prose"><p>這個網站查出來只有一條路：main 有新版本。能把新版本放進 main 的指令，常見的有兩道，一道是 <code>git push</code>，另一道是 <code>gh pr merge</code>，效果跟在 GitHub 網頁上按「合併」一樣。第二道也照上面的格式，Bash 一行、PowerShell 一行，加進 deny。</p></div>
+    <p class="ae-tip"><b>不敢確定列齊了？</b>別讓它自己跑，先切到 Manual（手動）模式：命令列按 Shift＋Tab，桌面版從模式選單選。它要下指令、連網路之前，大多會停下來問你。看到 push、merge 就按不要。</p>
+    <details class="ae-more"><summary>打開看：我用的是 Codex，要寫在哪裡？</summary>
+      <div class="ae-prose"><p>Codex 預設不讓指令連上網路，要連網會先問你，所以送上 GitHub 之前你會先看到它在問。想連問都不問就擋，在網站的資料夾裡放這個檔：</p></div>
+      <p class="ae-copybox" data-copy="複製好了，貼進 default.rules"><span class="ae-copybox__label">.codex/rules/default.rules</span>prefix_rule(
+  pattern = ["git", "push"],
+  decision = "forbidden",
+)</p>
+      <div class="ae-prose ae-mt"><p>我們請它執行一次，它印出 <code>rejected: policy forbids commands starting with `git push`</code>，假遠端什麼都沒收到（Codex 命令列 0.180.0，2026-12-30）。第一次在這個資料夾開 Codex，它會問你信不信任這裡，選了信任，它才會讀這個檔。官方說這個功能還在實驗階段，以後可能會改。</p></div>
+    </details>
+    <details class="ae-more"><summary>打開看：Source 那一格寫的是 GitHub Actions，要多看什麼？</summary>
+      <div class="ae-prose"><p>那代表更新的步驟寫在一份流程檔裡，要看它什麼時候會動。到 Actions，左邊點那個流程的名字。右邊有「Run workflow」按鈕的話，手動按一下也會跑，AI 用 <code>gh workflow run</code> 就能做到同一件事，這一道也要寫進 deny。</p>
+      <p>流程檔放在 <code>.github/workflows</code> 資料夾，<code>on:</code> 底下寫著它在哪些時候會自己動。看不懂就貼給 AI，問它：「這份流程什麼時候會更新我的網站？一種一行。」</p></div>
+    </details>
+    <details class="ae-more"><summary>打開看：嫌它一直跳出來問？自動模式和「略過權限檢查」差在哪裡</summary>
+      <div class="ae-prose"><p>模式決定它多常停下來問你。寫在 deny 裡的，每個模式都會擋。2.1.283 版以後，在終端機和 VS Code 打開 Claude Code，一開始就是自動模式：有另一道檢查在背後看，把有風險的動作擋下來。先看清楚各個選項的差別。</p></div>
+    <figure class="ae-dg ho-dg" data-dg>
+      <figcaption class="ae-dg__title"><i class="bi bi-shield-lock" aria-hidden="true"></i>你要的是「擋下來」，還是「少問幾次」？</figcaption>
+      <div class="ho-goal">
+        <div class="ho-goal__col">
+          <p class="ho-goal__q"><i class="bi bi-shield-lock" aria-hidden="true"></i>真的要擋下發布</p>
+          <div class="ho-down"><span class="ho-ar ho-ar--down"></span></div>
+          <div class="ho-n ho-mode" data-c="ok">
+            <div class="ho-n__h"><i class="bi bi-shield-check" aria-hidden="true"></i><b>把會用來發布的工具操作設為禁止</b></div>
+            <p class="ho-line"><i class="bi bi-check-circle" aria-hidden="true"></i><span>符合規則的動作，由工具攔下</span></p>
+            <p class="ho-line"><i class="bi bi-check-circle" aria-hidden="true"></i><span>不必靠模型在長對話裡記住「先別發布」</span></p>
+          </div>
+        </div>
+        <div class="ho-goal__col">
+          <p class="ho-goal__q"><i class="bi bi-lightning" aria-hidden="true"></i>只是想讓詢問少一點</p>
+          <div class="ho-down"><span class="ho-ar ho-ar--down">先看清楚兩個選項的差別</span></div>
+          <div class="ho-cols">
+            <div class="ho-n ho-n--plain ho-mode" data-c="tip">
+              <div class="ho-n__h"><i class="bi bi-lightning" aria-hidden="true"></i><b>自動模式 <code>auto</code></b></div>
+              <p class="ho-line"><i class="bi bi-check-circle" aria-hidden="true"></i><span>減少跳出來請你同意的次數</span></p>
+              <p class="ho-line"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><span>不保證安全，不能取代對敏感操作的審查</span></p>
+              <p class="ho-line"><i class="bi bi-arrow-right" aria-hidden="true"></i><span>適合你信得過大方向的任務</span></p>
+            </div>
+            <div class="ho-n ho-n--plain ho-mode" data-c="slate">
+              <div class="ho-n__h"><i class="bi bi-unlock" aria-hidden="true"></i><b>略過權限檢查 <code>bypassPermissions</code></b></div>
+              <p class="ho-line"><i class="bi bi-check-circle" aria-hidden="true"></i><span>略過權限提示</span></p>
+              <p class="ho-line"><i class="bi bi-x-circle" aria-hidden="true"></i><span>大多數動作不經檢查就執行，惡意指令或意外動作可能沒人攔</span></p>
+              <p class="ho-line"><i class="bi bi-arrow-right" aria-hidden="true"></i><span>用途限於和日常工作環境隔開的地方</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="ae-dg__caption">我的判斷：在平常工作的電腦上，保留權限檢查。</p>
+    </figure>
+      <div class="ae-prose ae-mt">
+        <p>官方對自動模式的提醒是：它減少詢問，但不保證安全；適合你信得過大方向的任務，不能取代對敏感操作的審查。</p>
+        <p>略過權限檢查，官方只建議用在隔離的容器或虛擬機，也就是在電腦裡另外隔出來的一塊環境，弄壞了，通常不會動到你平常用的檔案。</p>
+        <p><b>我的判斷：</b>在平常工作的電腦上，保留權限檢查。省下的那幾次點擊，換來的是它可以動你帳號碰得到的任何東西。</p>
+      </div>
+    </details>
+    <p class="ae-key"><small>只記一句</small>減少詢問不等於安全；不想讓它做的事，設成禁止。</p>
+    <p class="ae-source">出處：<a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">Anthropic〈Configure permissions〉</a>；<a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">Anthropic〈Choose a permission mode〉</a>；<a href="https://code.claude.com/docs/en/tools-reference#powershell-tool" target="_blank" rel="noopener">Anthropic〈PowerShell tool〉</a>；<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener">GitHub〈Configuring a publishing source〉</a>；<a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow" target="_blank" rel="noopener">GitHub〈Manually running a workflow〉</a>；<a href="https://cli.github.com/manual/gh_pr_merge" target="_blank" rel="noopener">GitHub〈gh pr merge〉</a>；<a href="https://learn.chatgpt.com/docs/agent-configuration/rules" target="_blank" rel="noopener">OpenAI〈Rules〉</a>。都是 2026-12-30 查閱。GitHub 的兩個畫面為教材示意。</p>
+  </div>
+</section>
+
+<section id="note" class="ae-lesson ae-lesson--alt">
+  <div class="edu-container">
+    <div class="ae-lesson__head">
+      <span class="ae-lesson__tag"><i class="bi bi-journal-text" aria-hidden="true"></i>寫一份帶走，手機也能寫</span>
+      <h2>寫下你的第一份交接紀錄</h2>
+    </div>
+    <div class="ae-prose"><p>額滿的樣子史旺姬看過了，開放報名時會連到哪裡，還沒點。收工前，她把「進度.md」改寫成這樣。</p></div>
+    <div class="ae-grid ae-grid--start" style="--cols:2">
       <div>
         <p class="ae-copybox"><span class="ae-copybox__label">一則接得住的交接紀錄（示意）</span>十月場的報名連結已填入。
-已驗：把十月場設成額滿，打開活動頁，確認沒有顯示連結。
+已驗：把十月場設成額滿，打開活動頁。十月場的日期還在，旁邊沒有報名按鈕；十一月場的按鈕還在，點開是十一月的表單。
 還沒驗：開放報名時，點連結會不會開到十月場的表單。
-試過但不行：直接把網址寫在頁面裡，會和十一月場共用同一個網址。
+試過但不行：兩顆按鈕共用同一個網址，兩場會打開同一張表單。
 下一步：把十月場改回開放報名，點連結核對表單標題。</p>
       </div>
       <div class="ae-widget ae-widget--flat">
@@ -398,7 +643,7 @@ takeaways:
     </div>
     <div class="ae-prose ae-mt">
       <p><b>什麼時候可以不用這麼麻煩？</b>Anthropic 的實驗要從頭做出整個網頁應用程式，才需要長長的功能清單。如果只改一個連結，當場點開、核對頁面，就已經有驗收結果。若得換一場對話才做得完，再把進度寫到接手的人找得到的地方。</p>
-      <p><b>舊的「已驗」也有適用範圍。</b>你驗過連結後又換了網址，那次結果只能證明舊網址可用。把這一項改回「待驗」，才不會讓下一班跳過。</p>
+      <p><b>舊的「已驗」也有適用範圍。</b>中午點過的，是改之前的那一版。那一塊後來又動到，就改回「待驗」，才不會讓下一班跳過。</p>
     </div>
     <p class="ae-key"><small>只記一句</small>好的交接紀錄，讓接手的人知道該點哪裡，也知道哪一步不用重做。</p>
     <p class="ae-source">交接紀錄為教材示意，情境虛構。還沒寫規則檔？{% include ai-learn/chref.html module=mod slug="rules-file" label="回第一幕" %}。</p>

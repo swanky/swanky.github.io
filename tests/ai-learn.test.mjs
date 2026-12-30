@@ -78,3 +78,13 @@ test('誤會卡與名詞小抄指到的章節都存在', () => {
     assert.ok(allChapters.has(m[1]), `yml 指到不存在的章節「${m[1]}」`);
   }
 });
+
+// 史旺姬的週報（_data/ai_weekly.yml）：交出去的那一頁，12 則筆記每一則都找得到；第一稿漏的、錯的，剛好就是檢查員退回的那幾條
+test('週報範例：成品對得上每一則筆記，第一稿的毛病和退回的理由一致', () => {
+  const y = read('_data/ai_weekly.yml'); const part = (k) => y.split(new RegExp(`^${k}:`, 'm'))[1].split(/^[a-z]+:/m)[0];
+  const total = (part('notes').match(/^ {2}- /gm) || []).length; assert.equal(total, 12);
+  const nums = (s) => new Set([...s.matchAll(/n: \[([\d, ]+)\]/g)].flatMap((m) => m[1].split(',').map(Number)));
+  const all = Array.from({ length: total }, (_, i) => i + 1); assert.deepEqual(all.filter((n) => !nums(part('final')).has(n)), []);
+  const back = [...part('back').matchAll(/\{n: (\d+)/g)].map((m) => +m[1]); const missed = all.filter((n) => !nums(part('draft')).has(n));
+  assert.deepEqual(missed, [8]); assert.ok(back.includes(8)); assert.equal(back.length, missed.length + (part('draft').match(/bad: /g) || []).length);
+});
