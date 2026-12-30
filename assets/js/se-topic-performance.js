@@ -86,7 +86,7 @@ const start = () => {
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
   const ga = (item) => { if (window.gtag) window.gtag('event', 'se_topic_play', { topic: 'performance', item }); };
   const DATA = JSON.parse($('cases').textContent), box = { a: document.querySelector('[data-side="a"]'), b: document.querySelector('[data-side="b"]') };
-  const STOP = all('.sgn b').map((x) => x.textContent), MORE = { 0.5: '有一半的人等更久', 0.95: '最慢的 5% 等更久', 1: '沒有人等得更久' };
+  const STOP = all('.sgn b').map((x) => x.textContent), MORE = { 0.5: '由快到慢第 50 個', 0.95: '由快到慢第 95 個', 1: '沒有人等得更久' }, WHO = { 0.5: '中間的人', 0.95: '慢的人', 1: '最慢的人' };
   const NOTE = { reporta: () => '；中間 20 秒，有兩個窗口在跑報表', reportb: () => '；另外一個窗口只跑報表', againa: (n) => `；連重按的，一共送了 ${n} 次` };
   let now = DATA[0].id, see = 0.95, seed = SEED, one = -1;
 
@@ -115,7 +115,7 @@ const start = () => {
       el.querySelector('.duo__n').innerHTML = r.away ? '<span>這個人先被請走<small>請他一分鐘後再來</small></span>' : `<b>${sec(r.all)}</b><span>秒看到畫面<small>${one >= 0 ? `第 ${one + 1} 個來的人` : away ? `只算進得來的 ${100 - away} 人` : MORE[see]}</small></span>`;
       el.querySelector('.sky').innerHTML = sky(out[s], top, r.i);
       const f = r.away ? null : fall(r, wide);
-      el.querySelector('.wf__h').textContent = f ? `第 ${r.i + 1} 個來的人，時間花在哪一站` : '';
+      el.querySelector('.wf__h').textContent = f ? (one >= 0 ? `第 ${r.i + 1} 個來的人，時間花在哪一站` : `這邊「${WHO[see]}」是第 ${r.i + 1} 個來的，他的時間花在哪一站`) : '';
       el.querySelector('.wf').innerHTML = f ? f.html : '';
       el.querySelector('.wf__e').innerHTML = f ? `<span>最長的一段是<b>${SEG[f.long]}</b>，占 ${Math.round((r.seg[f.long] / r.all) * 100)}%</span>${s === 'a' ? `<span>要改的在<button type="button" data-stn="${c.to}" data-go>${STOP[c.to]} ↓</button></span>` : ''}` : '進得來的人，隊伍比較短。';
       el.querySelector('.load').textContent = `一分鐘來 ${Math.round(o.rate * 60)} 人，接得住 ${cap(o)} 人${away ? `；有 ${away} 個先請他等` : ''}${(NOTE[now + s] || (() => ''))(out[s].sent)}`;

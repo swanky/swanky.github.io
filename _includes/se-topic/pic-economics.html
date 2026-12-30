@@ -1,0 +1,9 @@
+{%- comment -%} 軟體工程經濟學的縮圖：條紋布篷底下五個房間，見 pic.html {%- endcomment -%}
+<svg class="pic" viewBox="0 0 316 138" aria-hidden="true">
+{%- assign fc = '#cfddf9,#fdf0c9,#f9dc88,#eeb427,#264b9d' | split: ',' -%}{%- assign bc = '#264b9d,#a87400,#8a5d00,#1c1a17,#dfe8fb' | split: ',' -%}
+{%- if lit -%}<path d="M4 8h308v126H4z" fill="none" stroke="var(--ln)" stroke-width="2.4"/>{%- else -%}<path d="M4 8h308v126H4z" fill="#fffdf9" stroke="#1c1a17" stroke-width="3"/>{%- endif -%}
+{%- for a in t.map -%}{%- assign s = forloop.index0 -%}{%- assign rx = s | times: 61.6 | plus: 4 -%}
+{%- unless lit -%}<path d="M{{ rx }} 14h61.6v120h-61.6z" fill="{{ fc[s] }}" stroke="#1c1a17" stroke-width="2.4"/>{%- else -%}{%- unless forloop.last -%}<path d="M{{ rx | plus: 61.6 }} 30v104" stroke="var(--ln)" stroke-width="1.8"/>{%- endunless -%}{%- endunless -%}
+{%- for i in a.items -%}<rect x="{{ rx | plus: 8.8 }}" y="{{ forloop.index0 | times: 10.6 | plus: 37 }}" width="44" height="6.4" rx="3.2" fill="{% if lit %}{% if lit contains i %}var(--hl){% else %}var(--dim){% endif %}{% else %}{{ bc[s] }}{% endif %}"/>{%- endfor -%}{%- endfor -%}
+{%- for k in (0..13) -%}{%- assign ax = k | times: 22.4 | plus: 1.2 -%}{%- assign od = k | modulo: 2 -%}<path d="M{{ ax }} 3h22.4v15a11.2 11.2 0 0 1-22.4 0z" {% if lit %}fill="{% if od == 0 %}var(--ln){% else %}none{% endif %}" stroke="var(--ln)" stroke-width="1.6"{% else %}fill="{% if od == 0 %}#264b9d{% else %}#fffdf9{% endif %}" stroke="#1c1a17" stroke-width="2"{% endif %}/>{%- endfor -%}
+</svg>

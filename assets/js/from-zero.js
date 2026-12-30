@@ -21,7 +21,7 @@ export const calc = {
 
 const start = () => {
   const all = (s, r) => [...r.querySelectorAll(s)], used = new Set();
-  /* 有人動手就記一次，事件名稱和八張主題全貌圖相同 */
+  /* 有人動手就記一次，事件名稱和九張主題全貌圖相同 */
   const ga = (item) => { if (window.gtag && !used.has(item)) { used.add(item); window.gtag('event', 'se_topic_play', { topic: 'from_zero', item }); } };
   /* 讓一整格可以點，也可以用鍵盤按 */
   const press = (el, fn) => {

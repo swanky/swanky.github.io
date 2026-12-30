@@ -1,6 +1,6 @@
 # 主題頁用到、但不在 42 種檢查裡的項目。
 # t: 開頭＝做法條目（_se_library/techniques/），說明文字直接讀條目，這裡只補圖示、「從哪裡開始」「做完要有」；條目名稱太專門的，另外寫 t 和 en；
-# g: 開頭＝圖解頁；其他開頭的說明都在這裡：a: 敏捷、r: 架構、s: 資安、d: 需求與成效、c: 資料一致性、f: 效能與容量。
+# g: 開頭＝圖解頁；其他開頭的說明都在這裡：a: 敏捷、r: 架構、s: 資安、d: 需求與成效、c: 資料一致性、f: 效能與容量、e: 經濟學。
 # 同一項可以放在好幾個主題頁。
 # org＝0 Scrum、1 極限程式設計、2 看板、3 更早或別的地方；who＝誰能開始，0 自己、1 要和別組談好、2 要主管一起決定（分法是本站建議）。
 # 網址錨點＝去掉前兩個字：t:ci → #ci、a:backlog → #backlog。
@@ -9,86 +9,110 @@ t:version-control:
   start: 先挑一個沒有密碼和個資的資料夾放進去。從今天起，每做完一件事就提交一次，訊息寫為什麼改。
   proof: 一份看得懂的修改紀錄
   more: ['t:version-control']
+  zh: 誰改了什麼，都查得到
+  eg: '兩個人都改了同一行。合起來的時候，電腦不會自己選，會把兩句上下排好、中間畫一條線，請你決定留哪一句，也可以併成一句，再把線刪掉、存檔。天天合，多半只有一兩處；分開改三個月，可能有幾百處。'
 t:code-review:
   icon: message-square-code
   start: 寫下三件一定要由人看的事，格式和命名先交給工具擋。
   proof: 看過的改動，和留下來的問答
   more: ['t:code-review', 't:keep-practicing']
+  zh: 換一個人看過
 t:ci:
   icon: git-merge
-  start: 先讓每次合併都自動跑一次測試，沒過就先修它。再約好每個人每天至少把修改合回主線一次。
+  start: 先讓每次合併都自動跑一次測試，沒過就先修它。再約好每個人每天至少把修改合回主線一次。主線就是在 GitHub 打開專案，預設看到的那一份，名字多半叫 main。
   proof: 主線上每一次合併的測試結果
   more: ['t:ci']
   org: 1
+  zh: 每天合成一份，自動測
+  eg: '你改報名按鈕的字，同學改按鈕的顏色。傍晚合成一份，兩個人改的都在，電腦接著把測試跑一遍。有人改壞了額滿的判斷，當天就知道，也只要回頭看今天這幾行。'
 t:supply-chain:
   icon: package-search
   who: 0
   start: 列出用了哪些套件、哪一版，套件裡面又帶進來的也算。鎖定版本，再讓工具定期掃描。
   proof: 一份查得到套件和版本的清單
   more: ['t:supply-chain']
+  zh: 裝一個套件，帶了誰進來
+  eg: '照 AI 說的裝了一個套件，它自己又帶進來 12 個。哪天新聞說其中一個有漏洞，要有清單，才知道自己有沒有裝到它。'
 t:continuous-delivery:
   icon: truck
   start: 把從改完到上線的每一步寫出來，標出在等什麼，先縮短等最久的那一步。
   proof: 一條每次都照走的上線路徑
   more:
   - t:continuous-delivery
+  zh: 隨時都能換新版
+  eg: '報名截止日寫錯，只改一個字，也照同一條路走：合起來、測過、裝上去、先給少數人看。隨時都走得完，叫持續交付；路上那幾道檢查站，合起來叫部署管線。'
 t:containers-iac:
   icon: container
   start: 先挑測試環境，把它怎麼設寫成檔案，再照檔案重建一次看看。
   proof: 照檔案重建得出來的環境
   more: ['t:containers-iac']
+  zh: 我電腦能跑，別台卻不能
+  eg: '網頁在你電腦上好好的，傳給同學就跑不起來，因為他裝的是別的版本。把「要哪一版、先裝什麼」寫成檔案，兩邊都照這一份裝，版本就會一樣。'
 t:twelve-factor:
   icon: luggage
   start: 把寫死在程式裡的網址、帳號和每個環境不一樣的設定找出來，搬到程式外面。
   proof: 換一台機器跑，程式一行都沒改
   more: ['t:twelve-factor']
+  zh: 換一台，不用改程式
+  eg: '程式裡寫死了你電腦的資料夾位置，搬到學校的機器就找不到。每台不一樣的，拿到程式外面設定。'
 t:observability:
   icon: eye
   start: 給每次操作一個編號，經過的每個服務都帶著它，也記下各花了多久。
   proof: 挑一次操作，查得出它走過哪裡、各花多久
   more: ['t:observability']
+  zh: 出事時查得到底
 t:error-budget:
   t: SLO 與錯誤預算
   icon: wallet
   start: 挑一個使用者最在意的動作，先訂 30 天內要成功的比例，再寫下額度用完時要停掉什麼。
   proof: 一個目標，和還能失敗幾次
   more: ['t:error-budget']
+  zh: 一萬次可以失敗幾次
+  eg: '約好一個月最多失敗 10 次。月初就用掉 9 次，剩下的日子先修，不急著加新功能。'
 t:blameless:
   icon: heart-handshake
   start: 挑一件最近的小事故，寫下時間線：當時看得到什麼、做了什麼決定、為什麼合理。寫職務，不點名。
   proof: 一條時間線，和一件有人負責、有期限的改善
   more: ['t:blameless']
+  zh: 不問誰做的，問為什麼
 t:tdd:
   icon: test-tube-diagonal
   start: 挑一條會算錯的規則，先寫出怎樣算對，看它失敗，再寫程式讓它通過，最後整理乾淨、再跑一次。
   proof: 一條先失敗、後來通過的測試
   more: ['t:tdd']
   org: 1
+  zh: 先出考題，再寫程式
+  eg: '規則是收滿 30 人就擋。先寫考題：assert can_join(30) == False，意思是「已經 30 個人，下一個不能報」。這時函式不管問什麼都回答可以，所以一跑就出現 AssertionError。改成 return n < 30，再跑，什麼都沒印，就是過了。'
 t:refactoring:
   icon: brush
   start: 下次要改哪一塊，就先整理那一塊。整理和加功能分成兩次交。
+  eg: 可以這樣交代 AI：「這一次只整理，不加功能。要動到別的檔案，先列給我看。做完把同一組測試再跑一次，前後的結果要一樣。」
   proof: 一次只有整理的修改，和前後一樣的測試結果
   more: ['t:refactoring']
   org: 1
   who: 0
+  zh: 整理程式，結果不變
 t:story-mapping:
   icon: map
   start: 在牆上先貼一排使用者做的事，由左到右。再把清單上的卡，一張一張掛到它屬於的那件事底下。
   proof: 一張圖，每件事底下都有卡；橫線以上的那幾張，從頭走得到尾
   more: ['t:story-mapping']
   org: 3
+  zh: 他從頭到尾會做哪幾步
 t:example-mapping:
   icon: message-circle-question
   start: 拿一張需求，找管產品的人、寫程式的人和測試的人坐下來，各說一個例子。答不出來的，另外記一張。
   proof: 幾條規則，每條配一兩個大家都同意的例子，和還沒答案的問題
   more: ['t:example-mapping', 't:decision-table']
   org: 3
+  zh: 一條規則，舉幾個例子
 t:iterative:
   icon: compass
   start: 寫下這件事最沒把握的三點，下一輪先做最可能推翻計畫的那一點。
   proof: 一個問題，和試出來的答案
   more: ['t:iterative']
   org: 3
+  zh: 最沒把握的先試
 g:deployment-pipeline:
   t: 部署管線
   en: Deployment pipeline
@@ -101,6 +125,7 @@ g:deployment-pipeline:
   myth: 一千個測試過了九百九十九個，還是沒過。先修那一個，不要重跑到過為止。
   more:
   - g:deployment-pipeline
+  zh: 一關一關過
 g:dora-metrics:
   t: DORA 五項指標
   en: DORA metrics
@@ -111,14 +136,18 @@ g:dora-metrics:
   start: 先算第一個：挑最近一個上線的改動，從提交到上線花了多久，時間都花在哪一關。
   proof: 同一個服務的數字，下個月再量一次，拿來跟自己比
   myth: 跟自己的過去比，不要拿來比團隊。本站建議也不要拿來評個人，容易有人去衝數字。
+  sources:
+  - t: "DORA：DORA's software delivery performance metrics"
+    u: https://dora.dev/guides/dora-metrics/
   more: ['g:dora-metrics', 't:value-stream']
+  zh: 上線快不快、穩不穩
 a:manifesto:
   t: 宣言的四句話
   en: Agile Manifesto
   icon: mountain-snow
   org: 3
   what: 十七個人在 2001 年寫下的四組取捨。後面那一邊也有價值，只是更看重前面那一邊。
-  eg: 需求改了，合約還沒改。先坐下來談怎麼改，再回頭補合約。
+  eg: 說好只做報名，做到一半，里長說一定要能候補。先坐下來談哪一件先做、哪一件往後排，再把談好的改進合約。
   when: 團隊為了流程或文件爭執，忘了一開始要解決什麼的時候。
   start: 把四句話唸一遍，各找一件上個月真的發生過的事對照。
   proof: 四句話，四件自己團隊的例子
@@ -141,6 +170,7 @@ a:goal:
   sources:
   - t: Scrum Guide 2020
     u: https://scrumguides.org/scrum-guide.html
+  zh: 幾個月後，誰的日子變好
 a:backlog:
   t: 產品待辦清單
   en: Product Backlog
@@ -155,6 +185,7 @@ a:backlog:
   sources:
   - t: Scrum Guide 2020
     u: https://scrumguides.org/scrum-guide.html
+  zh: 要做的事，排好先後
 a:order:
   t: 排順序
   en: Ordering
@@ -169,6 +200,7 @@ a:order:
   sources:
   - t: Scrum Guide 2020
     u: https://scrumguides.org/scrum-guide.html
+  zh: 只能先做一個，做哪個
 a:story:
   t: 使用者故事
   en: User story
@@ -186,6 +218,7 @@ a:story:
   - t: Bill Wake：INVEST（2003）
     u: https://xp123.com/articles/invest-in-good-stories-and-smart-tasks/
   more: ['t:story-mapping']
+  zh: 一張卡：誰要、要什麼
 a:split:
   t: 拆小
   en: Splitting stories
@@ -203,6 +236,7 @@ a:split:
   - t: Scrum Guide 2020
     u: https://scrumguides.org/scrum-guide.html
   more: ['t:story-mapping']
+  zh: 切到幾天做得完
 a:size:
   t: 估大小
   en: Sizing
@@ -219,13 +253,14 @@ a:size:
     u: https://ronjeffries.com/articles/019-01ff/story-points/Index.html
   - t: Scrum Guide 2020
     u: https://scrumguides.org/scrum-guide.html
+  zh: 這件大概多大
 a:planning:
   t: Sprint 規劃
   en: Sprint Planning
   icon: calendar-check
   org: 0
   what: 一輪的開頭，一起決定三件事：這一輪為什麼值得做、做得完哪幾件、打算怎麼做。
-  eg: 這兩週要讓里民能自己報名。挑出三件事，再把第一件拆成每塊一天內做得完的工作。
+  eg: 這兩週要讓里民能自己報名。挑出三件：填表、額滿就擋、報名成功會收到簡訊。第一件再拆：今天先做一格姓名、按了存得進去；明天加電話那一格；後天才檢查有沒有漏填。
   when: 每一輪都從它開始。一輪是一個月的話，最多開八小時；輪越短，通常開得越短。
   start: 照三個問題的順序開。第一題「為什麼值得做」還沒有答案，先不要挑事情。
   proof: 一個目標、選好的幾件事，和怎麼做的計畫。這三樣合起來，就是這一輪的工作清單
@@ -233,6 +268,7 @@ a:planning:
   sources:
   - t: Scrum Guide 2020
     u: https://scrumguides.org/scrum-guide.html
+  zh: 這一輪做哪幾件
 a:sgoal:
   t: Sprint 目標
   en: Sprint Goal
@@ -247,6 +283,7 @@ a:sgoal:
   sources:
   - t: Scrum Guide 2020
     u: https://scrumguides.org/scrum-guide.html
+  zh: 這一輪只追一個
 a:dod:
   t: 完成的定義
   en: Definition of Done
@@ -261,6 +298,7 @@ a:dod:
   sources:
   - t: Scrum Guide 2020
     u: https://scrumguides.org/scrum-guide.html
+  zh: 怎樣才算做完
 a:inc:
   t: 可用的成果
   en: Increment
@@ -275,6 +313,7 @@ a:inc:
   sources:
   - t: Scrum Guide 2020
     u: https://scrumguides.org/scrum-guide.html
+  zh: 真的能用的東西
 a:review:
   t: Sprint 檢視
   en: Sprint Review
@@ -289,6 +328,7 @@ a:review:
   sources:
   - t: Scrum Guide 2020
     u: https://scrumguides.org/scrum-guide.html
+  zh: 拿給要用的人試
 a:retro:
   t: 回顧會
   en: Sprint Retrospective
@@ -303,13 +343,14 @@ a:retro:
   sources:
   - t: Scrum Guide 2020
     u: https://scrumguides.org/scrum-guide.html
+  zh: 自己人談，改一件
 a:daily:
   t: 每日站會
   en: Daily Scrum
   icon: users-round
   org: 0
   what: 每天 15 分鐘，看離這一輪的目標還差多少，再決定今天要不要換個做法。
-  eg: 「簡訊通知卡兩天了，照這樣月底來不及。今天小玉先和我一起看，封面晚一點再做。」
+  eg: 「簡訊通知卡兩天了，明天就要開放。今天先改成畫面上顯示報名成功，小玉和我一起改，封面晚一點再做。」
   when: 每個工作天，同一個時間、同一個地方。
   start: 對著目標問三題：還差什麼、什麼卡住了、今天誰和誰先一起解決哪一件。
   proof: 每個人知道今天先做什麼、誰要幫誰
@@ -319,6 +360,7 @@ a:daily:
     u: https://scrumguides.org/scrum-guide.html
   - t: XP：Daily Stand Up Meeting
     u: http://www.extremeprogramming.org/rules/standupmeeting.html
+  zh: 每天 15 分鐘
 a:board:
   t: 看板
   en: Kanban board
@@ -333,6 +375,7 @@ a:board:
   sources:
   - t: The Kanban Guide（2025 年 5 月）
     u: https://kanbanguides.org/english/
+  zh: 做到哪、卡在哪
 a:wip:
   t: 限制同時進行
   en: Controlling WIP
@@ -348,6 +391,7 @@ a:wip:
   - t: The Kanban Guide（2025 年 5 月）
     u: https://kanbanguides.org/english/
   more: ['y:queue', 't:value-stream']
+  zh: 做完才開新的
 a:pair:
   t: 結對程式設計
   en: Pair programming
@@ -365,6 +409,7 @@ a:pair:
   - t: On Pair Programming（2020）
     u: https://martinfowler.com/articles/on-pair-programming.html
   more: ['t:keep-practicing']
+  zh: 兩個人一起寫
 a:po:
   t: 產品負責人
   en: Product Owner
@@ -373,12 +418,13 @@ a:po:
   what: 決定先做什麼，讓團隊做出來的東西最有價值。由一個人擔任，不是委員會。
   eg: 行銷要封面、客服要查詢、里長要名單。產品負責人聽完三邊，排出先後，也說得出理由。
   when: 好幾個人都能叫團隊改方向的時候。
-  start: 先確認一件事：產品負責人排好的順序，別人能不能繞過去直接改？
+  start: 問大家一件事：順序排好了，社長（或主管）私下傳訊息，叫你先插一件進來，你會直接做嗎？可以這樣回：「這要請你找產品負責人談。談好了，又不影響這一輪的目標，我就換。」
   proof: 一個名字，和大家都認的那張清單
   myth: 可以請別人幫忙寫清單，但負責的還是同一個人。
   sources:
   - t: Scrum Guide 2020
     u: https://scrumguides.org/scrum-guide.html
+  zh: 決定先做什麼的人
 a:sm:
   t: Scrum Master
   en: Scrum Master
@@ -408,6 +454,7 @@ a:dev:
   sources:
   - t: Scrum Guide 2020
     u: https://scrumguides.org/scrum-guide.html
+  zh: 真正動手的人
 
 # ── 軟體架構 ──
 t:adr:
@@ -416,36 +463,42 @@ t:adr:
   start: 挑最近一個以後改起來會痛的決定，寫一頁：當時的情況、選了什麼、放棄什麼、會有什麼後果。
   proof: 一頁放在專案裡的紀錄，半年後才來的人也看得懂
   more: ['t:adr']
+  zh: 寫下當時為什麼這樣選
 t:information-hiding:
   icon: vault
   who: 0
   start: 挑一件會變的事，例如寄信廠商，搜尋有幾個檔案知道它的細節，再把知道的減到一個。
   proof: 那件事再改一次，只動一個地方
   more: ['t:information-hiding', 'p:parnas']
+  zh: 會變的，藏在一間裡
 t:bounded-context:
   icon: split
   who: 1
   start: 找三組人，各問一次「客戶是什麼」。答案不同的地方，多半就是該分開的地方。
   proof: 一份詞彙表，寫著同一個詞在哪一塊是什麼意思
   more: ['t:bounded-context', 'p:evans']
+  zh: 同一個詞，各間意思不同
 t:patterns:
   icon: puzzle
   who: 0
   start: 同樣的麻煩第二次出現時，先翻一下模式的目錄，看有沒有人已經替它取過名字。
   proof: 程式裡和討論時，用的是同一個名字
   more: ['t:patterns', 'b:design-patterns']
+  zh: 前人取好名字的寫法
 t:di:
   icon: plug
   who: 0
-  start: 找一段一測就會真的寄信或扣款的程式，把那個工具改成從外面交進來。
+  start: 找一段一測就會真的寄信或扣款的程式，把那個工具改成從外面交進來。例如 def join(name)，裡面自己寄信；改成 def join(name, send)，裡面寫 send(name)。測試的時候交 print 給它，正式的時候才交真的寄信。
   proof: 測試時換得成假的，正式環境用真的
   more: ['t:di']
+  zh: 要用什麼，從外面交給它
 t:hexagonal:
   icon: hexagon
   who: 1
   start: 挑一條規則問自己：不開資料庫、不開畫面，測得了它嗎？測不了，就先把規則搬出來。
   proof: 一條不連資料庫也測得完的規則
   more: ['t:hexagonal', 'p:cockburn']
+  zh: 規則在中間，外面都能換
 t:microservices:
   icon: boxes
   who: 2
@@ -453,12 +506,14 @@ t:microservices:
   start: 數一下過去三個月，有幾次是因為要等別的團隊才不能上線。沒有幾次，也沒有哪一塊流量特別大、或資料特別敏感要單獨隔開，就先不拆。
   proof: 一個拆開的理由，和拆開以後半夜由誰起來處理
   more: ['t:microservices']
+  zh: 先蓋一棟，真的需要再分
 t:fallacies:
   icon: wifi-off
   who: 0
   start: 挑一次對外的呼叫，問三件事：它慢了、斷了、做完卻沒有回話，程式各會怎麼做？
   proof: 三種情況各試過一次的結果
   more: ['t:fallacies']
+  zh: 網路不會一直通
 t:strangler-fig:
   icon: tree-deciduous
   who: 2
@@ -592,7 +647,7 @@ r:deep:
   icon: door-closed
   who: 0
   what: 一塊程式替你做很多事，你要知道的卻很少，這種最划算。
-  eg: 上面右邊的「信怎麼寄」，現在只有一行。以後重試、格式都收進來，門還是那一個：寄給誰、標題、內容。
+  eg: 上面照會變的事隔的那棟，「信怎麼寄」現在只有一行。以後重試、格式都收進來，門還是那一個：寄給誰、標題、內容。
   when: 寫了一個共用的東西，別人卻要先讀完裡面才會用的時候。
   start: 列出用它的人一定要知道的事，一件一件問：能不能讓它自己決定？
   proof: 一份比裡面短很多的使用說明
@@ -608,7 +663,7 @@ r:dry:
   icon: copy-minus
   who: 0
   what: 一條規則，在系統裡只有一個地方說了算。要改，就改那裡。
-  eg: 上面左邊那棟，「30」寫了三次。留 3 個名額給現場時漏改一間，首頁說還有 3 個名額，按下去卻額滿。
+  eg: 上面照功能隔的那棟，「30」寫了三次。留 3 個名額給現場時，漏改「剩幾位」那一間，首頁說還有 3 個名額，按下去卻額滿。
   when: 同一個數字、算法或格式，在兩個以上的地方各寫了一份的時候。
   start: 挑一條常改的規則，搜尋它出現在幾個地方。留下一個，其他的都改成去問它。
   proof: 改一個地方，全部一起變
@@ -712,7 +767,7 @@ r:conway:
   icon: network
   who: 2
   what: 系統會長得像做它的那群人。誰跟誰講得上話，程式就接在那裡。
-  eg: 網站組和通知組只靠一個窗口聯絡，做出來的系統，兩邊之間也只有一個交換檔案的地方。
+  eg: 兩個社團合辦活動，報名頁一邊寫一半，平常只靠一個人傳話。做出來就是兩段：各有各的樣子，中間靠一個檔案接起來。
   when: 要拆系統、要拆團隊，或兩塊程式老是接不起來的時候。
   start: 把系統的幾大塊和負責的人畫在同一張紙上。接不好的地方，看那兩群人多久講一次話。
   proof: 一張圖，每一塊都寫著誰負責、要找誰談
@@ -721,6 +776,7 @@ r:conway:
   - t: Melvin Conway：How Do Committees Invent?（1968）
     u: https://www.melconway.com/Home/Committees_Paper.html
   more: ['p:conway', 'b:team-topologies']
+  zh: 程式會長得像組織
 r:owners:
   t: 每一間都有人負責
   en: Code ownership
@@ -770,6 +826,7 @@ r:breaker:
   - t: AWS：Timeouts, retries, and backoff with jitter
     u: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
   more: ['b:release-it', 't:idempotency']
+  zh: 等太久不等，一直失敗先停
 r:hotspots:
   t: 找出一直在改的地方
   en: Hotspots, change coupling
@@ -778,7 +835,7 @@ r:hotspots:
   what: 從版本紀錄看哪些檔案最常改、哪些總是一起改。要蓋牆，先從那裡找。
   eg: 過去半年，「額滿」的規則改了九次，每次都動到同樣三個檔案。
   when: 整個系統看起來都該整理，不知道從哪裡下手的時候。
-  start: 在專案最上層的資料夾打開終端機（Windows 用 Git Bash），執行第一行，列出半年來改最多次的 20 個檔案。跳過說明文件、套件清單和自動產生的檔案，把最上面的程式檔放進第二行，看它最常和誰一起改（第一名會是它自己）。
+  start: 在專案最上層的資料夾打開終端機（Windows 用 Git Bash），執行第一行，列出半年來改最多次的 20 個檔案。跳過說明文件、套件清單和自動產生的檔案，把最上面的程式檔放進第二行，看它最常和誰一起改（第一名會是它自己）。印出來像「17 join.py」，前面是改過幾次，後面是檔名。
   cmd: |-
     git -c core.quotepath=false log --since="6 months ago" --name-only --format= | sort | uniq -c | sort -rn | head -20
     git -c core.quotepath=false log --since="6 months ago" --full-diff --name-only --format= -- "檔名" | sort | uniq -c | sort -rn | head
@@ -806,6 +863,7 @@ r:debt:
   - t: Martin Fowler：Technical Debt Quadrant（2009）
     u: https://martinfowler.com/bliki/TechnicalDebtQuadrant.html
   more: ['p:cunningham']
+  zh: 先求快，以後要還
 r:snapshot:
   t: 先拍照存證
   en: Characterization test
@@ -839,6 +897,7 @@ r:seam:
   - t: Martin Fowler：Legacy Seam（2024）
     u: https://martinfowler.com/bliki/LegacySeam.html
   more: ['b:legacy-code', 't:di']
+  zh: 不用改它，也換得掉的地方
 r:parallel:
   t: 先加新的，再拆舊的
   en: Parallel change
@@ -876,6 +935,7 @@ t:lethal:
   start: 畫三個圈：讀得到私人資料、會碰到外人寫的內容、能往外送。看你的 AI 助手站在幾個圈裡。三個都站，就先拿掉一個。
   proof: 一張表：它讀得到什麼、送得到哪裡、拿掉了哪一個
   more: ['t:lethal']
+  zh: AI 湊齊三樣就危險
 s:surface:
   t: 少開幾道門
   en: Attack surface reduction
@@ -991,6 +1051,7 @@ s:passkey:
     u: https://fidoalliance.org/passkeys/
   - t: NIST SP 800-63B-4（2025）
     u: https://pages.nist.gov/800-63-4/sp800-63b/authenticators/
+  zh: 用手機解鎖，代替密碼
 s:password:
   t: 密碼要長，不用常換
   en: Password rules
@@ -1035,7 +1096,7 @@ s:session:
   what: 登入以後，瀏覽器會拿到一張通行證。它要有期限，登出的時候要真的作廢。
   eg: 在圖書館的電腦打開後台，忘了登出。下一個人按上一頁，名單還在。
   when: 有登入功能就要。看得到別人資料的後台，期限要更短。
-  start: 登出以後，把剛才那張通行證拿來再試一次。還進得去，就是沒有真的作廢。
+  start: 先自己試：登出以後按上一頁，再重新整理，名單還打得開，就是沒有登出乾淨。通行證有沒有真的作廢，要請寫網頁的人拿登出前那一張再試一次，進得去就要修。
   proof: 一條測試：登出以後，舊的通行證打不開任何一頁
   myth: 關掉瀏覽器不等於登出。很多瀏覽器重開以後，會把上次的登入一起帶回來。
   sources:
@@ -1141,7 +1202,7 @@ s:expire:
   what: 給權限的時候，就寫好哪一天收回。離職、換組、專案結束，當天就收。
   eg: 志工的權限寫到活動當天傍晚六點。隔天他的手機掉了，撿到的人什麼都看不到。
   when: 每一次給權限的時候。之後固定一段時間，再整份看一遍。
-  start: 列出現在有權限的人，找出已經離職、換組，或很久沒登入的，先停掉。
+  start: 列出現在有權限的人，找出已經離職、換組，或很久沒登入的，先停掉。共用檔案能設「到期日」就設：Google 雲端硬碟要公司或學校帳號，OneDrive 個人帳號要有訂閱。沒有的話，記在行事曆，那天自己去拿掉。
   proof: 一份看過的名單，每個人旁邊都有到期日或負責人
   myth: 停了帳號還不夠。分享連結、大家共用的密碼、他手上的金鑰，要一起換掉。
   sources:
@@ -1219,7 +1280,7 @@ s:copies:
   icon: files
   who: 0
   what: 系統鎖得再好，有人按一次匯出，就多一份沒有人管的名單。複製到測試機的、交給廠商的，也都算你的。
-  eg: 為了測新版，把真的名單整份複製到測試機。那台機器誰都進得去。
+  eg: 活動結束，共用的連結也收回來了。可是學長上個月按過一次匯出，那份名單還在他的筆電裡。連結關得掉，檔案關不掉，要記得有這一份，也要請他刪。
   when: 有「匯出」按鈕、有測試環境、檔案會寄來寄去的時候。
   start: 找一份名單，數它現在有幾份：信箱、雲端、筆電、測試機。用不到的先刪。
   proof: 一張圖：這份名單有幾份、各在哪裡、誰負責
@@ -1382,6 +1443,7 @@ t:evals:
   proof: 一份題目清單、每次改完的分數，和最後看過原文的人是誰
   more:
   - w:swebench
+  zh: 出考卷考 AI
 d:last:
   t: 問他上一次
   en: Story-based interviews
@@ -1391,7 +1453,7 @@ d:last:
   eg: 問「有提醒信你會不會看」，大家都說會。問「上次報了名沒來，是怎麼回事」，他說那天加班，想取消又找不到地方按。
   when: 還沒決定要做什麼之前；或有人說「我問過了，大家都說需要」的時候。
   start: 找一位上個月真的碰過這件事的人，請他從頭講：人在哪裡、先做什麼、卡在哪、最後怎麼收。你只問「然後呢」。
-  proof: 五段故事，每段都有時間、做了什麼、卡在哪裡
+  proof: 一個人講一段，問五個人就有五段。每段都有時間、做了什麼、卡在哪裡
   myth: 記憶也會出錯。人會把話講得好聽一點，小細節也記不得，所以能當場看的，就去看。
   sources:
   - t: "Teresa Torres：Story-Based Customer Interviews Uncover Much-Needed Context"
@@ -1554,7 +1616,7 @@ d:size:
   icon: calculator
   who: 0
   what: 用紙筆估四個數字：影響多少人、每個人差多少、你有幾成把握、要幾個人做多久。
-  eg: 一個月 200 人報名，每 100 人少 3 個沒來，一個月就少 6 個人放鴿子。花兩個星期做，值不值得？談到這裡，才談得下去。
+  eg: 社團有兩個點子。刷學生證點名：一個月 80 人次 × 每人省 5 分鐘 × 八成把握 ÷ 要做 4 個晚上＝80 分。前一天再提醒一次：一個月 200 人次 × 每人省 1 分鐘（不用翻訊息找時間地點）× 五成把握 ÷ 1 個晚上＝100 分。先做提醒。人數要用同一段時間算。分數只拿來互相比，本身沒有意思。
   when: 點子很多，人手只夠做幾個的時候。
   start: 把清單上前五個點子各估一次，前三個數字乘起來，再除以要花的人力，就是分數。說不準的寫範圍，例如 2 到 10 人。差十倍的，先後就很清楚了。
   proof: 一張小表，每個點子四個數字，旁邊寫數字從哪裡來
@@ -1776,9 +1838,9 @@ d:enough:
   icon: users
   who: 0
   what: 差別越小，要越多人才看得出來。人太少，真的有效也看不出來；碰巧差很多，又會以為有效。
-  eg: 每 100 人沒來的從 11 人降到 8 人，兩邊各要大約 1,500 人，才有八成的機會看得出來。每邊只有 30 人的話，做 100 次，大約只有 6 次看得出來。
+  eg: 全班 30 人分兩邊，舊版 3 個人報名，新版 6 個。可以說「值得再試」，還不能說「新版比較好」：就算兩版一模一樣，每邊 15 人，十次裡大約有三次會差到 3 個以上。要看出每 100 人 11 個降到 8 個這種差別，兩邊各要大約 1,500 人。
   when: 開始試之前先算。做完才發現人太少，就白做了。
-  start: 打開這一頁的「動手玩」，填現在多少、希望變多少，它會算出每邊要幾個人。那是兩邊一樣多的算法；只留一成的人照舊，總人數大約要 2.8 倍。
+  start: 打開這一頁的「動手玩」。先按「分一次看看」，看一個班純粹碰巧會差多少。再填現在多少、希望變多少，它會算出每邊要幾個人。那是兩邊一樣多的算法；只留一成的人照舊，總人數大約要 2.8 倍。
   proof: 一行字，寫著每邊幾人、要收幾天，日期是開始那一天
   myth: 「沒看出差別」不等於「沒有差別」。人不夠的時候，兩種情況看起來一模一樣；就算人數剛好夠，也還有大約兩成的機會漏看。
   sources:
@@ -1881,6 +1943,7 @@ t:transactions:
   cmd: SHOW transaction_isolation;
   proof: 一個測試：做到一半失敗，兩張表都和原來一樣。旁邊寫著用的是哪一種隔離等級
   more: ['t:transactions', 'p:gray', 'p:codd']
+  zh: 幾步一起成功，或都不算
 t:idempotency:
   icon: repeat-1
   who: 1
@@ -1888,6 +1951,7 @@ t:idempotency:
   start: 把系統裡會自動重試的地方列出來，一個一個問：「真的做了兩次，會怎樣？」答案是「多一筆」或「多扣錢」的，先改。
   proof: 一張表：哪些動作重做沒關係、哪些會多一筆、各用什麼擋住
   more: ['t:idempotency']
+  zh: 按兩次，和按一次一樣
 t:saga:
   icon: undo-2
   who: 1
@@ -1902,6 +1966,7 @@ t:cap:
   start: 挑三個動作，例如看名單、報名、扣款，各問一句：「兩邊斷線的時候，寧可不給用，還是寧可之後再修？」請管業務的人一起答。
   proof: 一張表：每個動作選了哪一邊，是誰決定的
   more: ['t:cap', 'p:brewer', 'y:vote']
+  zh: 斷線的時候，先顧哪邊
 t:end-to-end:
   icon: badge-check
   who: 0
@@ -1909,6 +1974,7 @@ t:end-to-end:
   start: 挑一件會經過好幾手的事，例如報名、付款、寄信。先不看中間的紀錄，直接問一位客人：「你收到信了嗎？金額對嗎？」
   proof: 一次從頭對到尾的紀錄：送出幾筆、最後真的收到幾筆
   more: ['t:end-to-end', 'w:e2e']
+  zh: 頭尾兩端，自己再核對
 t:formal-methods:
   icon: sigma
   who: 1
@@ -1916,6 +1982,7 @@ t:formal-methods:
   start: 挑一個最怕出錯、又說不清楚的流程，先寫兩句話：哪些步驟可能同時發生、什麼事永遠不可以發生。再照 TLA+ 的入門教材，把它寫成模型。
   proof: 一份小模型，和工具找到的一條「照這個順序就會出錯」
   more: ['t:formal-methods', 'w:aws-tla', 'p:lamport']
+  zh: 讓電腦把先後全走一遍
 
 c:atomic:
   t: 看和改，一步做完
@@ -2095,7 +2162,7 @@ c:backoff:
   icon: timer-reset
   who: 1
   what: 失敗了，不要馬上再試，也不要一直試。每次等久一點、把時間錯開，試幾次就停。
-  eg: 程式疊了五層，每一層都試三次，最底下的資料庫會收到 243 倍的要求。本來只是慢，這下真的倒了。
+  eg: 手機 App 問網站，網站問資料庫。沒有回應的時候，兩邊都會自己多試一次：App 問兩次，每一次網站又問兩次，資料庫就收到四次。疊到五層、每一層都試三次，是 243 次。本來只是慢，這下真的倒了。
   when: 呼叫別家的服務、連到別台機器的時候。前提是做兩次也沒關係。
   start: 找出所有會自動重試的地方，寫下各試幾次、隔多久。盡量只留一層重試，其他的拿掉。
   proof: 一張表：哪一層會重試、幾次、隔多久，放棄的時候誰會知道
@@ -2353,7 +2420,7 @@ c:race:
   what: 平常試，都是一個人做完才換下一個，碰不到問題。寫一個測試，讓一百個人同時送出，再數結果對不對。
   eg: 30 個名額，100 個人同時送。跑完名單有 33 個人，就知道還有空檔。加了保護再跑，剛好 30 個。
   when: 有名額、有餘額、有「只能一次」的功能，上線以前。
-  start: 在測試環境，先對沒有保護的版本跑，親眼看它失敗，再加保護。一次沒事不算過，重複跑個幾十次。
+  start: 自己一個人也能試，在測試用的網站上做。先把名額調到只剩 1 位，在「看還剩幾位」和「寫進名單」中間停 5 秒，再開兩個瀏覽器，或其中一個開無痕視窗，一前一後按下去。會出錯的，兩邊都說成功；加了保護，只有一邊成功。第二個人等了快 10 秒才有回音，代表網站一次只接一個人，這樣試不出來。寫成測試也一樣，先對沒有保護的版本跑，親眼看它失敗，再加保護。一次沒事不算過，重複跑個幾十次。
   proof: 一個測試：拿掉保護就失敗，加回去就通過
   myth: 這種問題不少見。2017 年有研究者檢查 12 套電商程式，找到 22 個嚴重的漏洞，可以重複用禮券、把庫存弄亂。只測一個人按，一個也碰不到。
   sources:
@@ -2431,7 +2498,7 @@ f:waterfall:
   what: 一個網頁會拆成幾十個檔案。瀏覽器內建的工具，把誰先來、誰後來、各花多久，畫成一張階梯圖。
   eg: 報名頁要等五秒。打開一看，文字一秒就好了，後面四秒都在下載最上面那張照片。
   when: 手機上很慢、公司電腦上不慢；或分不出是網頁慢，還是後面的系統慢。
-  start: 在 Chrome 按 F12，選 Network，勾 Disable cache，把速度改成 Slow 4G，再重新整理。點開最長的那一條，看 Timing：Waiting for server response 最久，是後面的系統慢，請工程師往下查；Content download 最久，是檔案太大或網路慢。
+  start: 要用電腦。在 Chrome 按 F12，選 Network，勾 Disable cache，把速度改成 Slow 4G，再重新整理。右邊一條橫槓是一個檔案，越長花越久。點最長的那一條，看 Timing：Waiting for server response 最久，是後面的系統慢，請工程師往下查；Content download 最久，是檔案太大或網路慢。
   proof: 一張截圖，圈出最長的三條，各寫一句：可以不要、可以小一點，或可以晚一點
   myth: 自己開第二次都很快，是因為瀏覽器把檔案留著。第一次來的人，看到的不是這樣，所以要先勾 Disable cache。
   sources:
@@ -2460,7 +2527,7 @@ f:slack:
   icon: battery-medium
   who: 2
   what: 平均算起來剛好夠，就是不夠。人不會一個接一個整齊地來，空著的那幾秒又存不起來，所以要多留一點。
-  eg: 照最簡單的排隊公式，只有一個窗口：忙到五成，平均要等一個人辦完那麼久；忙到九成，等九個人；忙到九成九，等九十九個人。
+  eg: 手搖飲店一個店員，一杯平均做一分鐘。五個人一起走進來，第五個要等四分鐘；接著十分鐘沒有人，店員閒著，剛才等掉的也要不回來。一小時來 30 個人，平均等 1 分鐘；來 54 個人，店員還有六分鐘是空的，平均卻要等 9 分鐘。這是照最簡單的排隊公式算的：忙到五成，等一杯的時間；忙到九成，等九杯；忙到九成九，等九十九杯。
   when: 決定要開幾台機器、幾個窗口、幾個人值班的時候。
   start: 找出最忙的那五分鐘，算「來幾個 ÷ 接得住幾個」；辦活動，就看開放後的第一分鐘。超過七成，就開始想要加什麼、少做什麼。七成是起點，不是定律。
   proof: 一個數字：最忙的時候用了幾成；再寫上超過幾成，誰要出來講話
@@ -2687,7 +2754,7 @@ f:batch:
   icon: shopping-basket
   who: 0
   what: 名單問一次，每個人的資料又各問一次，就變成「一加 N 次」。把編號收集起來，一次問完。
-  eg: Rails 的手冊舉例：列出 10 本書和作者，照直覺寫要問資料庫 11 次，改寫以後 2 次。
+  eg: 名單先問一次，再一個一個問：「小金的資料？」「小雅的資料？」「小安的資料？」三個人就是四次。改成兩次：先拿名單，再說一句「這三個人的資料，一起給我」。Rails 的手冊舉例：列出 10 本書和作者，照直覺寫要問資料庫 11 次，改寫以後 2 次。
   when: 列表頁的資料一多就變慢，來的人卻沒有變多的時候。
   start: 打開一次列表頁，數資料庫收到幾次查詢。列的筆數加倍、次數也跟著加倍，就是它。
   cmd: "SELECT * FROM 單位 WHERE 編號 IN (3, 7, 12);  -- 不要在迴圈裡一個一個查"
@@ -2904,3 +2971,515 @@ f:replica:
   sources:
   - t: "AWS：Working with DB instance read replicas"
     u: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html
+
+# 經濟學（economics）。例子裡寫「數字是設的」，就是為了好算而設的；算式由 tests/se-topic-economics.test.mjs 核對。
+# 照片店是真的，只寫 2026-12-26 專欄看得到的事。SWEBOK＝軟體工程知識體系指南，經濟學在第 15 章。
+e:four:
+  t: 四個問題
+  en: Four questions
+  zh: 誰會買，憑什麼做得到
+  icon: message-circle-question
+  who: 0
+  what: 開工以前先答四題：客人是誰？他在乎什麼？我們怎麼賺到錢？憑什麼用付得起的成本做出來？
+  eg: 學校門口的早餐店。客人是趕著進校門的學生，他在乎三分鐘拿得到。一份賺得不多，靠量；材料前一晚備好，早上兩個人就忙得過來。
+  when: 有人說「我想做一個 App」，卻講不出誰會付錢的時候。
+  start: 拿一張紙寫四行，一題一行，每行不超過二十個字。寫不出來的那一行，就是明天要去問人的事。
+  proof: 四行字。唸給沒聽過這件事的人聽，他說得出你賣什麼、賣給誰
+  myth: 「大家都用得到」不算答案。說不出第一個客人是什麼樣的人，後面三題也答不下去。
+  sources:
+  - t: SWEBOK Guide v4.0a，第 15 章 1.8（2026，PDF）
+    u: https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf
+e:canvas:
+  t: 商業模式圖
+  en: Business Model Canvas
+  zh: 一門生意，畫成九格
+  icon: panels-top-left
+  who: 0
+  what: 一張紙畫九格，寫一門生意怎麼運作：賣給誰、給他什麼、怎麼讓他知道、怎麼往來、怎麼收錢，還有手上要有什麼、每天做什麼、找誰幫忙、錢花在哪裡。
+  eg: 上面那間照片店就是一張。九格都填得滿，再標上「有證據」「一半」「還在猜」，有證據的只有三格。
+  when: 有了點子、還沒動手的時候；或一群人各說各話，想攤開來看同一張。
+  start: 先填客人和價值，再填其他七格，一格一張便利貼。填完，每張標上「知道的」或「猜的」。
+  proof: 一張九格的圖，每一格都標了是知道的還是猜的
+  myth: 填滿不算完成。義大利有 116 家新創參加實驗，大家都學過這張圖。59 家多學了一件事：把自己的想法當成假設去驗證，後來有 19 家換過方向。另外 57 家只有 11 家換過。
+  sources:
+  - t: "Camuffo 等人：A Scientific Approach to Entrepreneurial Decision Making（Management Science，2020）"
+    u: https://doi.org/10.1287/mnsc.2018.3249
+  - t: "First Round Review：The One Tool Startups Need to Brainstorm, Test and Win"
+    u: https://review.firstround.com/to-go-lean-master-the-business-model-canvas/
+e:proof:
+  t: 證據五問
+  en: Show me the evidence
+  zh: 真的有人要嗎
+  icon: scan-eye
+  who: 1
+  what: 五件事都要拿得出證據：真的有人碰到這個麻煩、他在乎你怎麼解決、他會選你不選別人、他肯付的錢夠多、你找得到也留得住他。
+  eg: 照片店這五題，都還沒有外人的證據。收款走得通，有交易紀錄，可是那只證明店開得起來。目前能確認的一筆，是作者自己買的。
+  when: 圖畫好了，準備花大錢或找更多人加入以前。
+  start: 五題各寫一行，後面補三格：誰說的、哪一天、他有沒有付錢。三格都空白的那一題，先去補。
+  proof: 一張五行的表，每行都有紀錄，別人的名字先遮掉；哪一行還空著，也看得出來
+  myth: 「我問過朋友，都說很好」不算。說好不用花錢。這五題出自史丹佛一門創業課，2026 年的新課綱還是草案，出題的老師說，課綱本身也是假設。
+  sources:
+  - t: "Steve Blank：Lean LaunchPad – The Next Generation（2026）"
+    u: https://steveblank.com/2026/09/30/lean-launchpad-the-next-generation/
+e:stage:
+  t: 分段給錢
+  en: Staged funding
+  zh: 有證據，再給下一筆
+  icon: list-ordered
+  who: 2
+  what: 不要一次把預算給完。先給一小筆去找證據，證據夠了再給下一筆，不夠就收掉。
+  eg: 博世（Bosch）2017 到 2019 年讓 200 多個隊伍試新生意。第一輪一隊大約 12 萬歐元，結束後收掉七成。第二輪再給 30 萬歐元以上，剩下的又收掉四分之三。最後 15 隊拿到擴大的錢。
+  when: 預算要一次核定，可是大家都說不準會不會成功的時候。
+  start: 把總預算切成三段。每一段寫兩行：這筆錢要換到什麼證據？看到什麼，就不給下一段？
+  proof: 一張三段的表，每段有金額、期限和要看到的證據，也寫了由誰決定給不給
+  myth: 收掉的隊伍沒有白做。省下來的錢，可以留給證據最好的那幾隊。
+  sources:
+  - t: "Strategyzer：The Invincible Company 試閱本，第 24–25 頁（PDF）"
+    u: https://cdn2.hubspot.net/hubfs/4952096/Strategyzer_Series_Books_The_Invincible_Company_Preview.pdf
+  more: ['t:iterative']
+e:case:
+  t: 一頁商業論證
+  en: Business case
+  zh: 一頁紙，請主管決定
+  icon: scroll-text
+  who: 2
+  what: 把建議寫成一頁，給要做決定的人看：建議做什麼、花多少、換回什麼、有什麼風險。
+  eg: 「建議換掉舊的訂便當系統。三年花 30 萬，省 45 萬，多出 15 萬。最大的風險是開學第一週大家不會用，所以先換一個年級。請總務主任下週三以前決定。」（數字是設的）
+  when: 要別人點頭給錢、給人的時候。
+  start: 先寫第一句「我建議做什麼」，和最後一句「請誰在哪一天以前決定什麼」。中間再補花費、好處、風險，還有不做會怎樣。
+  proof: 一頁紙。主管看三分鐘，就說得出你要他決定什麼
+  myth: 寫得厚，不會比較有說服力。風險也別藏起來，讓主管自己找到，他可能連其他數字都不信了。
+  sources:
+  - t: SWEBOK Guide v4.0a，第 15 章 9.1（2026，PDF）
+    u: https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf
+e:payer:
+  t: 用的人和付錢的人
+  en: User vs. customer
+  icon: contact-round
+  who: 0
+  what: 用的人、付錢的人、做決定的人，常常不是同一個。三種人在乎的事不一樣，要分開問。
+  eg: 學校訂便當的程式，學生天天用，家長付錢，要不要換由總務主任決定。學生想改單方便，家長想知道錢花在哪裡，總務主任怕收錯錢。
+  when: 用的人都說好，卻一直沒有人買的時候。
+  start: 畫三個火柴人，寫上「誰用」「誰付」「誰決定」。同一個人就畫在一起。再各寫一句：他最怕什麼？
+  proof: 三個人各一句話，每一句都是當面問來的
+  myth: 不收費的東西，也有人在付錢。靠廣告賺錢的服務，客人是買廣告的公司，不是用它的人。
+  sources:
+  - t: Y Combinator：YC guide to business models（2022）
+    u: https://www.ycombinator.com/library/Gh-yc-guide-to-business-models
+e:instead:
+  t: 沒有你，他會怎麼做
+  en: Positioning
+  icon: replace
+  who: 0
+  what: 你的對手不只有別家產品，還有他現在湊合著用的辦法，和「先不處理」。先弄清楚對手是誰，才說得出你好在哪裡。
+  eg: 訂便當的程式，真正的對手是班長手上那張紙。紙不用登入，也不會當機。你得比它省事，大家才會換。
+  when: 介紹頁寫來寫去，看起來都跟別家差不多的時候。
+  start: 問三位客人同一句：「要是沒有我們，你會怎麼辦？」照原話寫下來，再寫一句你比那個辦法好在哪裡。
+  proof: 三句客人的原話，和一句「比起＿＿，我們＿＿」
+  myth: 只盯著同業比功能，會漏看「先不處理」。教人做產品定位的 April Dunford 說，賣給企業的軟體，通常有四分之一的案子輸在客戶最後沒有做決定。
+  sources:
+  - t: "April Dunford：A Quickstart Guide to Positioning（2021）"
+    u: https://www.aprildunford.com/post/a-quickstart-guide-to-positioning
+e:narrow:
+  t: 先挑一小群人
+  en: Start narrow
+  icon: target
+  who: 0
+  what: 一開始只服務一小群人，小到你說得出他們是誰。先讓這群人非常想要，再往外擴。
+  eg: 臉書一開始只給哈佛大學的學生用，全部也只有幾千人。大家覺得這是做給自己的，加入的人就多到熱鬧得起來。
+  when: 一直在加「說不定有人會用到」的功能的時候。
+  start: 把客人寫成一句話，至少三個條件，例如「這學期要辦成果展的熱舞社社長」。再問自己：明天找得到三個這樣的人嗎？
+  proof: 一句有三個條件的話，和三個真的符合的人
+  myth: 先挑得小，不代表以後只能這麼小。Paul Graham 拿生火來比喻：先把火圈在一小塊，燒旺了再加柴。
+  sources:
+  - t: "Paul Graham：Do Things that Don’t Scale（2013）"
+    u: https://paulgraham.com/ds.html
+e:byone:
+  t: 先一個一個找來
+  en: Do things that don’t scale
+  icon: hand-helping
+  who: 0
+  what: 最早的客人，自己一個一個去找，當場幫他弄好。這樣很慢，可是你會親眼看到他卡在哪裡。
+  eg: 收款公司 Stripe 剛開始的時候，有人說願意試試看，創辦人就說「那把你的筆電給我」，當場替他裝好。
+  when: 東西做好也上線了，卻沒有人來的時候。
+  start: 寫下十個今天就連絡得到的人，先約三個，坐在旁邊陪他用完一次。
+  proof: 三個真的用過的人，和他們各自卡住的地方
+  myth: 有人會說，這樣做不了一萬個人。沒錯，現在要的是前十個；人多了，再換別的做法。
+  sources:
+  - t: "Paul Graham：Do Things that Don’t Scale（2013）"
+    u: https://paulgraham.com/ds.html
+e:partner:
+  t: 共同開發客戶
+  en: Design partner
+  zh: 找一位客戶一起做
+  icon: handshake
+  who: 2
+  what: 找一位客戶跟你一起做。他出人、出時間、拿真的資料給你試，你照他每天的工作改。
+  eg: 一間學校答應一起做訂便當的程式：總務處派一個人，每週談半小時，也給你看上個月的訂單，名字先拿掉。說好三個月後，合用就開始付錢。
+  when: 賣給公司或學校的東西，自己關起門來做不出來的時候。
+  start: 列三個最急著解決這件事的單位，約他們談。先問他願意出什麼，再說你會做什麼。
+  proof: 一頁講好的事：他出誰、每週幾小時、給哪些資料、什麼時候開始付錢
+  myth: 簽一張合作意向書不算。Steve Blank 看的是他肯不肯出人、出資料、真的拿來用，最後還付錢。也別只找一家。研討會上有人提醒，只有一個夥伴，很容易被帶偏。
+  sources:
+  - t: "Steve Blank：What We Learned at the Lean Educator Conference（2026）"
+    u: https://steveblank.com/2026/12/14/what-we-learned-at-the-lean-educator-conference/
+e:forty:
+  t: 四成測驗
+  en: Sean Ellis test
+  zh: 幾成的人離不開它
+  icon: chart-pie
+  who: 1
+  what: 問用過的人：「以後不能用了，你會多失望？」回答「非常失望」的有四成，就代表有一群人離不開它。
+  eg: 收信軟體 Superhuman 第一次問，只有 22%。他們先看選「非常失望」的都是做什麼工作的人，再只算創辦人、主管、商務開發這幾種，變成 33%，這時候東西還沒改。再照他們的意見改，三季以後到 58%。
+  when: 有人用了一陣子，想知道可不可以開始花錢推廣的時候。
+  start: 找最近兩個星期用過至少兩次的人，問這一題，給三個選項：非常失望、有點失望、不失望。再問選「非常失望」的人，最捨不得哪一點。
+  proof: 大約 40 份回答，和「非常失望」佔幾成
+  myth: 四成是 Sean Ellis 比較過近百家新創得到的，拿來當參考就好。只問自己的朋友，數字再高也看不出什麼。一學期只用一次的東西，就去問負責的人，例如收報名名單的那位。
+  sources:
+  - t: "First Round Review：How Superhuman Built an Engine to Find Product Market Fit"
+    u: https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit
+e:again:
+  t: 會不會再來
+  en: Retention
+  icon: repeat-1
+  who: 1
+  what: 同一週來的 100 個新客人，過一週、一個月、三個月，還有幾個在用？人數掉到某個高度就不再往下，代表有一群人真的需要。
+  eg: 甲店剩 40、39、38 個，乙店剩 40、15、5 個。第一週看起來一樣，三個月後，甲店留住了一群人，乙店快要一個都不剩（數字是設的）。
+  when: 每天都有新的人來，在用的人卻一直沒有變多。
+  start: 挑某一週第一次來的人，數他們之後每一週回來幾個，畫成一條線。紙筆就畫得出來。
+  proof: 一條線。它停在哪個高度，還是一路掉到零，一眼看得出來
+  myth: 下載次數、註冊人數只會往上加，看不出有沒有人留下來。
+  sources:
+  - t: "Alex Schultz：Growth（史丹佛創業課第 6 講，2014，逐字稿）"
+    u: https://genius.com/Alex-schultz-lecture-6-growth-annotated
+e:path:
+  t: 客人從哪裡來
+  en: Four fits
+  icon: route
+  who: 1
+  what: 賣多少錢，會決定你請得起哪一種找客人的辦法。便宜的東西要靠客人自己找上門，貴的才請得起人去談。
+  eg: 一張照片賣 1 美元，請人打電話一個一個推銷，打一通就賠了。一堂好幾萬元的課，才請得起人慢慢談。
+  when: 東西有人喜歡，可是每找來一個客人都在賠錢的時候。
+  start: 列出最近十個客人是從哪裡來的，各花了你多少錢、多少時間，再跟你從他身上賺到的錢比一比，成本要先扣掉。
+  proof: 一張表，每一種管道一列：來了幾個、花了多少、賺回多少
+  myth: 東西好，客人不一定會自己出現。這套說法是講給想長到一億美元的公司聽的，小生意不必全部照搬，記得價錢和管道要配得上就好。
+  sources:
+  - t: "Brian Balfour：Get Out of the ARPU-CAC Danger Zone with Channel Model Fit（2017）"
+    u: https://brianbalfour.com/essays/channel-model-fit-for-user-acquisition
+  - t: "Brian Balfour：Four Fits For $100M+ Growth"
+    u: https://brianbalfour.com/four-fits-growth-framework
+  - t: "Brian Balfour：Why Product Market Fit Isn’t Enough（2017）"
+    u: https://brianbalfour.com/essays/product-market-fit-isnt-enough
+e:loop:
+  t: 客人帶來客人
+  en: Growth loops
+  icon: refresh-ccw
+  who: 1
+  what: 客人用你的東西的時候，順手就把下一個人帶進來。這一輪帶來的人，又帶來下一輪。
+  eg: 班上有人開了一張飲料團購單，連結貼到群組，二十個人點進來填。其中兩個人下週也開了自己的團（人數是設的）。
+  when: 花錢打廣告才有人來，錢一停，人就沒了。
+  start: 畫一個圈，四格：新的人來了、他做了什麼、留下什麼別人看得到的東西、誰會因此進來。有一格寫不出來，圈就接不起來。
+  proof: 一個接得起來的圈，和一個數字：每 10 個新來的人，又帶來幾個人
+  myth: 辦一次抽獎，熱鬧完就結束，不算。每個圈也都有做到頂的時候，先把一個轉順，再加第二個。
+  sources:
+  - t: "Amplitude：Growth Loops: A Builder’s Guide to Compounding Growth"
+    u: https://amplitude.com/explore/product/growth-loops
+  - t: "Brian Balfour 訪談逐字稿（Everyone Hates Marketers）"
+    u: https://share.transistor.fm/s/8deee8ba/transcript.txt
+e:fit:
+  t: 價值主張圖
+  en: Value Proposition Canvas
+  zh: 他怕的事，接住了沒
+  icon: puzzle
+  who: 0
+  what: 一張紙分兩邊。一邊寫客人：他想完成什麼、怕什麼、盼什麼。另一邊寫你給他什麼。再用線連起來，看哪一條沒對上。
+  eg: 照片店的客人怕 AI 亂花錢，教學就請他另外開一個錢包，只放 5 美元，這條對上了。手上只有台幣的人，要先準備大約 530 元換幣（2026-12-26 查的價格）。這一關只寫了提醒，沒有截圖，還沒對上。
+  when: 寫介紹頁以前；或別人聽完你的介紹，回你一句「所以呢」。
+  start: 先寫客人那一邊：三件他怕的事，一件一張便利貼。再拿你的東西一件一件去對，對不上的先圈起來。
+  proof: 一張兩邊的圖，看得出哪一條沒有對上
+  myth: 從自己的功能開始寫，怎麼連都連得起來。先寫客人那一邊，才看得到缺口。
+  sources:
+  - t: "Steve Blank：Lean LaunchPad – The Next Generation（2026）"
+    u: https://steveblank.com/2026/09/30/lean-launchpad-the-next-generation/
+  - t: Telefónica 用這張圖的報告：Lean Elephants（2014，PDF）
+    u: https://www.telefonica.com/documents/143545261/145221109/lean-elephants.pdf
+e:press:
+  t: 一頁新聞稿
+  en: PR/FAQ
+  zh: 還沒做，先寫上市那天
+  icon: newspaper
+  who: 0
+  what: 還沒開工，先寫上市那天的新聞稿，再寫幾題客人會問的問答。寫不出讓人想要的理由，就先別做。
+  eg: 「某國中改用手機訂便當，早上七點半就知道要做幾份。」寫到這一句才發現，學校最想要的是早一點知道份數，畫面漂不漂亮沒那麼要緊。
+  when: 大家都說要做，可是每個人講的東西不太一樣。
+  start: 寫五句：標題、誰有什麼麻煩、怎麼解決、一句客人會說的話、怎麼開始用。再寫三題最難回答的問答。
+  proof: 不到一頁的新聞稿。沒參與的人看完，說得出誰會想要
+  myth: 寫了不代表要做。兩位在亞馬遜待過的主管說，改到十稿以上不少見，他們在職的時候，多數沒有做成產品。
+  sources:
+  - t: "Amazon：An insider look at Amazon’s culture and processes"
+    u: https://www.aboutamazon.com/news/workplace/an-insider-look-at-amazons-culture-and-processes
+e:price:
+  t: 怎麼定價
+  en: Pricing
+  icon: receipt-text
+  who: 2
+  what: 價錢夾在兩條線中間。低於成本就賠，高過客人覺得它值多少，就沒有人買。先問它替客人省下多少、賺到多少，再看成本。
+  eg: 一件賣 100 元、成本 40，賺 60。打八折只賺 40，要多賣一半，才賺得到原來那麼多：10 件變 15 件（數字是設的）。
+  when: 第一次開價、想打折、想漲價，或大家都說「先訂便宜一點」的時候。
+  start: 寫三個數字：成本、客人現在為這件事花多少、你替他省下多少錢和時間。價錢不能低於第一個；要高過第二個，就得說得出第三個。
+  proof: 一句話，說得出為什麼是這個價錢，裡面有客人那一邊的數字
+  myth: 訂得便宜，客人不一定就來。投資新創的 Y Combinator 說，多數新創收得太少。價錢訂了，之後也改得動。
+  sources:
+  - t: Y Combinator：YC guide to business models（2022）
+    u: https://www.ycombinator.com/library/Gh-yc-guide-to-business-models
+  - t: SWEBOK Guide v4.0a，第 15 章 10.13（2026，PDF）
+    u: https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf
+e:copyfee:
+  t: 九種收費方式
+  en: Nine business models
+  zh: 向誰收，按什麼算
+  icon: copy
+  who: 1
+  what: 新創最常見的收費方式有九種：軟體月租、抽成、幫人媒合買賣、一般人的訂閱、賣給大公司、用多少算多少、網路賣東西、賣廣告、研發很久的硬科技。先照一種現成的，不用自己發明。
+  eg: 訂便當的程式，可以向學校收月租，可以每筆訂單抽一點，也可以賣廣告。三種都有人做，可是你每天要討好的人不一樣。
+  when: 東西有人用了，還沒想好錢從哪裡來。
+  start: 找三家客人跟你類似、已經做起來的公司，看它們向誰收、按什麼算。挑最像的那一家，先照著寫一版。
+  proof: 一句話：向＿＿收，每＿＿收一次，大概＿＿元
+  myth: 收費方式不是最後再貼上去的標籤。它一換，要找誰、怎麼找、要留住誰，都會跟著變。
+  sources:
+  - t: Y Combinator：YC guide to business models（2022）
+    u: https://www.ycombinator.com/library/Gh-yc-guide-to-business-models
+e:result:
+  t: 按結果收費
+  en: Outcome-based pricing
+  icon: badge-check
+  who: 2
+  what: 客人用了多少次都不算錢，只算「做成幾件」。沒做成，就不收。
+  eg: 客服 AI「Fin」解決一件收 0.99 美元，答不出來不收（2026-12-29 查的價格）。換成你來賣：設每試一次要花 0.3 美元，試四次成一次，花掉 1.2，收到 0.99，做一件賠 0.21。
+  when: 客人說「有效我才付」；或你的 AI 功能按次收費，客人嫌貴。
+  start: 先把「怎樣才算做成」寫成一句，雙方都認。再拿最近一百次來算：成了幾次？一共花多少？
+  proof: 一個數字：做成一件平均花多少，旁邊放你打算收的價錢
+  myth: 怎樣算做成，要先講清楚。Fin 的規則裡，客人沒有再追問，或照流程轉給真人，也算一件；接在別家客服系統上，一個月最少收 49 美元。先問你的客人，他同意這樣算嗎？
+  sources:
+  - t: Fin：Fin AI Agent Pricing
+    u: https://fin.ai/pricing
+e:copycat:
+  t: 別人抄得走嗎
+  en: Moat
+  icon: shield-question
+  who: 2
+  what: 假設明天有人照著做一個。先想清楚哪一部分抄得走，哪一部分很難抄。
+  eg: 照片店的照片和收款程式都好抄。比較難抄的，是真的走過一遍、把每一步截圖寫下來的教學。
+  when: 要決定力氣花在哪裡；或有人問「大公司也來做，怎麼辦」。
+  start: 列出你的五個優點，每一個問三題：客人喜歡嗎？難抄嗎？賺得到錢嗎？三題都答「是」，才值得多花力氣。
+  proof: 一張五列三欄的表，看得出哪一個優點三題都過
+  myth: 比別人早想到，擋不住別人。客人喜歡、別人也做得出來的，很快就可能大家都有。
+  sources:
+  - t: "Gibson Biddle：The DHM Model（2019）"
+    u: https://gibsonbiddle.medium.com/2-the-dhm-model-6ea5dfd80792
+  - t: Hamilton Helmer：7 Powers
+    u: https://7powers.com/
+e:buy:
+  t: 自己做還是買
+  en: Build or buy
+  icon: hammer
+  who: 2
+  what: 大家都需要、做法差不多的，用現成的。只有你這裡才有、又一直在變的，才自己做。
+  eg: 訂便當的程式裡，收錢和寄通知用現成的服務。「忘了訂也有飯吃」是這間學校自己的規矩，外面買不到，自己寫。
+  when: 有人說「這個我們自己寫就好」，或廠商說「這些我們都有」的時候。
+  start: 把要做的東西拆成五塊，每一塊問一句：別的單位也需要一樣的嗎？是，就先找現成的。
+  proof: 一張表，每一塊都寫了買還是做；自己做的那幾塊，說得出為什麼
+  myth: 兩邊要算一樣長的時間。自己做只算開發的三個月，買的卻算五年的月租，自己做當然看起來便宜。
+  sources:
+  - t: "英國 Local Digital：Decide whether to build, buy or share（Tech challenges）"
+    u: https://www.localdigital.gov.uk/resources/decide-to-build-buy-or-share/
+  - t: SWEBOK Guide v4.0a，第 15 章 2.5（2026，PDF）
+    u: https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf
+e:tco:
+  t: 買回來還要花多少
+  en: Total cost of ownership
+  icon: wallet
+  who: 1
+  what: 買的價錢只是開頭。把買來、裝好、一直讓它跑下去的錢全部加起來，才是真的成本，叫總持有成本。
+  eg: 免費領養一隻貓。飼料一個月 800、貓砂 300，十二個月 13,200，再加看醫生 3,000，第一年要 16,200 元（數字是設的）。免費的軟體也要這樣算。
+  when: 聽到「這個免費」「付一次就好」的時候。
+  start: 寫四行：買來、裝好和教會大家、每個月固定要付的、壞掉時誰來修。每行填一年的數字，加起來。
+  proof: 一個一年的總數，和其中最大的那一行
+  myth: 人的時間很容易忘了算。每週花兩小時顧它，一年就是一百多個小時。
+  sources:
+  - t: SWEBOK Guide v4.0a，第 15 章 10.2（2026，PDF）
+    u: https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf
+e:tokens:
+  t: AI 每用一次都要錢
+  en: Inference cost
+  icon: bot
+  who: 1
+  what: 一般的程式，多一個人用，多花的錢通常不多。用現成的 AI 服務，問一次就付一次錢。你做的機器人替別人問 AI，帳單寄給你，所以客人用得越多，你付得越多。
+  eg: 一個月收客人 99 元，他每問一次，你要付 0.5 元。問 300 次，你花掉 150 元，倒賠 51 元。問到第 199 次，就開始賠了（數字是設的）。
+  when: 想加 AI 功能；或 AI 功能很受歡迎，帳單也變高的時候。
+  start: 找出用得最多的十個人，算他們一個月各問幾次、花掉多少，再跟他們付的錢比一比。
+  proof: 兩個數字：平均一個人花多少，用得最多的那個人花多少
+  myth: 只看平均，會漏掉用得特別多的那幾個人。先替每個人訂一個上限，或超過多少就另外收費。
+  sources:
+  - t: "Steve Blank：Lean LaunchPad – The Next Generation（2026），課綱草案第 5 週的主題有 AI 用量成本"
+    u: https://steveblank.com/2026/09/30/lean-launchpad-the-next-generation/
+e:rework:
+  t: 做錯重來最貴
+  en: Rework
+  icon: undo-2
+  who: 1
+  what: 做完的東西因為做錯，或跟需要的不一樣，又拿回來改，叫重工。許多軟體專案裡，重工花的錢，比其他活動全部加起來還多。
+  eg: 訂便當的程式整個寫完，才拿給總務主任看。他說要先收錢才能訂，訂單、付款、退費都得重寫。早兩個星期拿草圖給他看，改一張紙就好。
+  when: 進度表上每一項都做完了，最後一個月卻一直在改。
+  start: 翻最近一個月做的事，每件標上「新的」或「重做」。重做的再寫一句：最早什麼時候就看得出來？
+  proof: 一個比例：這個月有幾成時間在重做，和最常見的三個原因
+  myth: 催大家寫快一點，救不了重工。早一點發現、寫得簡單、動手前先對過檢查表，都比較有用。
+  sources:
+  - t: SWEBOK Guide v4.0a，第 15 章 10.6（2026，PDF）
+    u: https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf
+e:retire:
+  t: 什麼時候換掉或收掉
+  en: Replace or retire
+  icon: archive-restore
+  who: 2
+  what: 東西用得越久，修它的錢通常越多。從今天開始算：繼續修要花多少，換新的要花多少？也可以整個收掉，不做了。
+  eg: 舊冰箱每年的修理費，加上多出來的電費，一共 6,000 元。新冰箱 18,000 元，用超過三年，就比留著舊的省（數字是設的）。
+  when: 有人說「整個重寫吧」；或系統只剩一個人會修的時候。
+  start: 列三欄：照樣修、換掉一塊、整個換掉，各寫接下來三年要花多少。以前花掉的不要寫進去。
+  proof: 一張三欄的表，三欄算的時間一樣長，也寫了搬資料要花多少
+  myth: 不必一次全部換掉。拆得開的，也可以一塊一塊換，把這個做法一起放進來比。
+  sources:
+  - t: SWEBOK Guide v4.0a，第 15 章 3.2、3.4、3.5（2026，PDF）
+    u: https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf
+  more: ['t:strangler-fig']
+e:breakeven:
+  t: 損益兩平
+  en: Break-even
+  zh: 賣到第幾個才不賠
+  icon: scale
+  who: 0
+  what: 賣到第幾個，剛好不賺不賠？固定要付的錢，除以每賣一個賺多少，就是答案。
+  eg: 擺一天檸檬水攤，租金 900 元。一杯賣 30、成本 12，賺 18，賣 50 杯打平。一杯的成本漲到 15，就要賣 60 杯（數字是設的）。
+  when: 想擺攤、開課、訂月租；或兩家廠商算錢的方式不一樣，要挑一家。
+  start: 寫三個數字：固定要付的、一個賣多少、一個的成本。後面兩個相減，再拿固定要付的去除。
+  proof: 一個數字：要賣＿＿個才打平，旁邊寫你估一天賣得出幾個
+  myth: 打平不等於有賺。你自己花的時間，還沒有算進去。
+  sources:
+  - t: "美國小型企業署（SBA）：Break-even point"
+    u: https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point
+  - t: SWEBOK Guide v4.0a，第 15 章 5.1（2026，PDF），講兩種收費方式怎麼比
+    u: https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf
+e:worth:
+  t: 花的值不值得
+  en: Benefit-cost
+  icon: chart-column-increasing
+  who: 2
+  what: 把好處換成錢，除以要花的錢。小於 1，就是花的比換回來的多，通常可以先放下。
+  eg: 一年省下 200 小時，一小時算 200 元，好處是 40,000 元。做這件事要花 25,000 元，除出來是 1.6（數字是設的）。
+  when: 好處不是收到現金，是省時間、少出錯；或好幾個案子搶同一筆預算。
+  start: 挑一個案子。先寫好處：省幾小時、一小時算多少？再寫成本，記得加上以後每年顧它的錢。兩邊要算一樣長的時間。
+  proof: 一個比值，和一張表，寫了每個數字怎麼來的
+  myth: 分數最高的，不一定先做。幾個案子一起比，還要看總金額和風險。SWEBOK 把這個算法放在政府和非營利機構那一節；要賺錢的公司，還要看錢什麼時候回來。
+  sources:
+  - t: SWEBOK Guide v4.0a，第 15 章 4.1、4.2（2026，PDF）
+    u: https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf
+e:cash:
+  t: 錢什麼時候進來
+  en: Cash flow
+  icon: calendar-range
+  who: 1
+  what: 會賺錢的案子，也可能半路沒錢。看四件事：花出去多少、什麼時候花、收進來多少、什麼時候收。
+  eg: 接了一個 30 萬的案子，先付 20 萬請人、買材料，三個月後才收到錢。算起來賺 10 萬，可是這三個月，你要先拿得出 20 萬（數字是設的）。
+  when: 接大案子、辦活動，或一次買一整年比較便宜的時候。
+  start: 畫六格，一格一個月。上面寫收進來的，下面寫花出去的，每個月底算一次還剩多少。
+  proof: 一張六個月的表，看得出哪個月剩最少、剩多少
+  myth: 訂單越多，不一定越安全。先付錢、後收錢的生意，訂單越多，要先墊的錢也越多。
+  sources:
+  - t: SWEBOK Guide v4.0a，第 15 章 1.2（2026，PDF）
+    u: https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf
+e:later:
+  t: 今天的錢比較大
+  en: Time value of money
+  icon: clock-3
+  who: 1
+  what: 今天拿到的一萬元，存起來會長利息，所以比三年後的一萬元值錢。不同時候的錢，要換算到同一天才能比。
+  eg: 一萬元用每年 2% 的利率存三年，變成 10,612 元。有人說「三年後給你 10,500 元」，等於少拿 112 元（利率是設的）。
+  when: 選一次付清還是分期、年繳還是月繳；或兩個案子，一個早回本、一個晚回本。
+  start: 找一個分期付款的例子，把每一期都換算成今天值多少：一年後的錢除以 1.02，兩年後的再除一次。加起來，跟一次付清比。
+  proof: 兩個換算到同一天的數字，旁邊寫差多少
+  myth: 利率取多少，結果會差很多。也別忘了風險：答應三年後給錢的人，三年後不一定給得出來。
+  sources:
+  - t: SWEBOK Guide v4.0a，第 15 章 1.3、1.4（2026，PDF）
+    u: https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf
+e:sunk:
+  t: 花掉的不算
+  en: Sunk cost
+  icon: ban
+  who: 0
+  what: 已經花掉、拿不回來的錢，叫沉沒成本。決定下一步的時候別算它，只看接下來要花多少、換到什麼。
+  eg: 電影票 300 元，看了半小時，很難看。票錢已經拿不回來了，留下來看完，還多賠一個半小時。
+  when: 有人說「都做到這裡了，不做完很可惜」的時候。
+  start: 假裝你今天才接手，前面的錢都不是你花的。問自己：現在還會選擇做這件事嗎？
+  proof: 一句話寫下要不要繼續，理由裡沒有「已經花了多少」
+  myth: 這不是叫你碰到困難就停。剩下的路值得走，就走下去，理由說得出接下來會換到什麼就好。
+  sources:
+  - t: SWEBOK Guide v4.0a，第 15 章 10.2（2026，PDF）
+    u: https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf
+e:other:
+  t: 做這個就不能做那個
+  en: Opportunity cost
+  icon: split
+  who: 0
+  what: 選了這一件，就放掉了另一件。放掉的那一件值多少，也是成本，叫機會成本。
+  eg: 這個週末有十個小時。拿來寫自己的小程式，就不能準備下週的競賽。小程式一毛錢都不用花，可是那十個小時花掉了。
+  when: 有人說「順便做一下，又不花錢」的時候。
+  start: 寫下這個星期打算做的事，旁邊補一句：做這個，就先不做什麼？兩邊都唸出來，看你選哪一個。
+  proof: 一句話：我選＿＿，先不做＿＿，因為＿＿
+  myth: 「反正有空」也要算。休息是一件事，放掉它一樣有代價。
+  sources:
+  - t: SWEBOK Guide v4.0a，第 15 章 3.1、10.2（2026，PDF）
+    u: https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf
+  more: ['w:boring']
+e:range:
+  t: 估一個範圍
+  en: Range estimates
+  icon: ruler
+  who: 0
+  what: 估時間、估錢，都給一個範圍：順利要多久、平常要多久、不順要多久。
+  eg: 「五個星期做完」聽起來很確定。改成「順利三週，平常五週，卡住九週」，大家就會問：卡在哪裡會變九週？那件事，就先去處理。
+  when: 有人說「給我一個數字就好」的時候。
+  start: 找兩個人分開估，先不要看對方的。兩邊差很多，就坐下來找：誰漏了一件事？
+  proof: 三個數字：順利、平常、不順，還有變成「不順」的原因
+  myth: 範圍很寬，不代表不認真，那是老實說出現在知道多少。做完回頭比一次，下次會估得準一點。
+  sources:
+  - t: SWEBOK Guide v4.0a，第 15 章 2.6、2.7、8.5（2026，PDF）
+    u: https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf
+  more: ['b:mythical-man-month']
+e:flip:
+  t: 哪個數字錯了會翻盤
+  en: Sensitivity analysis
+  icon: sliders-horizontal
+  who: 1
+  what: 算式裡的數字，有的差一點沒關係，有的差一點，結論就反過來。先找出會翻盤的那一個，花時間把它查準。
+  eg: 檸檬水攤本來賣 50 杯打平。三個數字各往壞的方向差兩成：售價少兩成，要賣 75 杯；租金多兩成，要 60 杯；一杯的成本多兩成，要 58 杯。先去確定的，是賣得到多少錢（數字是設的）。
+  when: 一份計畫裡有五、六個估的數字，不知道先查哪一個。
+  start: 一次只改一個數字，往壞的方向改兩成，其他不動，看結論差多少。從差最多的那一個開始查。
+  proof: 一張表，一個數字一列：改兩成以後，結論變成多少
+  myth: 一次改一個，看不出兩個一起變壞會怎樣。影響最大的那兩個，再一起改一次。
+  sources:
+  - t: SWEBOK Guide v4.0a，第 15 章 2.6（2026，PDF）
+    u: https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf
+e:runway:
+  t: 還能撐幾個月
+  en: Runway
+  icon: battery-medium
+  who: 2
+  what: 手上的錢，除以每個月多花掉的錢，就是還能撐幾個月。再問一句：錢用完以前，賺不賺得回來？
+  eg: 手上有 60 萬，每個月花 10 萬、賺 4 萬，等於少 6 萬，撐 10 個月。收入要是從第二個月起，每個月再多 1 萬，第七個月就打平，那時手上還有 39 萬（數字是設的）。
+  when: 還沒賺錢的案子或公司；或預算只核到年底的時候。
+  start: 寫三個數字：手上有多少、每個月花多少、每個月收多少。拿前兩個月真的數字，不要拿計畫表上的。
+  proof: 一句話：照現在這樣，＿＿月用完；＿＿月以前，要做到＿＿
+  myth: 別以為大家都算過。Paul Graham 2015 年說，他談過的創辦人有一半答不出來：照現在這樣下去，會先賺錢，還是先用完錢？
+  sources:
+  - t: "Paul Graham：Default Alive or Default Dead?（2015）"
+    u: https://paulgraham.com/aord.html

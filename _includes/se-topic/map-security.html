@@ -6,12 +6,13 @@
 {%- assign c0 = t.looks[0] -%}{%- assign wa = 'wg,wp,wr,wr,wr' | split: ',' -%}{%- assign wb = 'wg,wh,,,' | split: ',' -%}
 <div class="duo"><div class="wide duo__g">
   <div class="duo__q"><h2>同一份名單，八個人打開</h2><p class="nite__k"><i class="wg"></i>用得到<i class="wr"></i>看得到，用不到<i></i>看不到</p>
-    <ol class="duo__l">{% for c in t.looks %}<li><button type="button" data-try="{{ c.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ c.t }}<small>{{ c.d }}</small></button><p>左邊 {{ c.a }} 格，右邊 {{ c.b }} 格。{{ c.say }}</p></li>{% endfor %}</ol></div>
+    <ol class="duo__l">{% for c in t.looks %}<li><button type="button" data-try="{{ c.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ c.t }}<small>{{ c.d }}</small></button><p>整份傳給他 {{ c.a }} 格，照他的工作給 {{ c.b }} 格。{{ c.say }}</p></li>{% endfor %}</ol></div>
   {% for s in t.sides %}<section class="duo__x" data-side="{{ s.id }}" aria-label="{{ s.t }}"><header><h3>{{ s.t }}<small>{{ s.d }}</small></h3><p class="duo__n{% if s.id == 'b' %} win{% endif %}"><b>{{ c0[s.id] }}</b><span>格看得到<small data-w>{% if s.id == 'a' %}90 格用不到{% else %}每一格都用得到{% endif %}</small></span></p></header>
     <div class="nite"><ul>{% for f in t.fields %}<li class="{% if s.id == 'a' %}{{ wa[forloop.index0] }}{% else %}{{ wb[forloop.index0] }}{% endif %}"><span>{{ f }}</span><div aria-hidden="true">{% for k in (1..30) %}<i></i>{% endfor %}</div></li>{% endfor %}</ul></div>
     <p class="nite__s" data-s></p></section>
-  {% endfor %}<div class="duo__s"><p class="duo__t" id="say" aria-live="polite">{{ c0.say }}</p><p class="duo__m">給得剛剛好，他的事照樣做得成；哪天他出事，丟的也少。</p><details class="duo__d" id="diff"><summary>看右邊的規則怎麼寫</summary><div></div></details></div>
+  {% endfor %}<div class="duo__s"><p class="duo__t" id="say" aria-live="polite">{{ c0.say }}</p><p class="duo__m">給得剛剛好，他的事照樣做得成；哪天他出事，丟的也少。</p><details class="duo__d" id="diff"><summary>看「照他的工作給」的規則怎麼寫</summary><div></div></details></div>
 </div></div>
+{% include se-topic/go.html %}
 <div class="ho wide">{% for a in t.map %}{% assign s = forloop.index0 %}<section class="ho__r" id="tp-s{{ s }}" data-seg="{{ s }}" aria-label="{{ a.name }}"><header><h2>{{ a.name }}</h2><p>{{ a.sub }}</p>
 {%- case s -%}
 {%- when 0 %}<svg viewBox="0 0 104 70" aria-hidden="true"><path d="M3 18h11v-8h12v8h12v-8h12v8h12v-8h12v8h12v-8h12v8h3v47H3z" fill="#fffdf9"/><path d="M3 34h98M3 50h98M20 18v16M52 18v16M84 18v16M36 34v16M68 34v16M20 50v15M84 50v15" stroke-width="1.6"/><path d="M42 65V46a10 10 0 0 1 20 0v19z" fill="#e5a300"/></svg>

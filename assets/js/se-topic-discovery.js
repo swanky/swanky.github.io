@@ -34,6 +34,8 @@ export const hundred = (seed, { p, q, n, looks }, times = 100) => {
   const rand = rng(seed), run = (x, y) => Array.from({ length: times }, () => once(rand, x, y, n, looks));
   return { real: run(p, q).map((r) => (!r.hit ? 0 : r.up === q > p ? 1 : -1)), same: run(p, p).map((r) => +r.hit) };
 };
+/* 一個班分兩邊，兩邊看到的一模一樣：純粹碰巧會差多少 */
+export const klass = (rand, n = 15, p = .3) => [0, 1].map(() => Array.from({ length: n }, () => rand() < p));
 /* 每邊大約要幾人：兩版一樣時 5% 看走眼，真的有差時八成看得出來。兩邊人數一樣、最後只看一次才成立。
    人很少時這個算法會低估，所以最少 30 人；每邊 400 人以內的設定，測試都一種一種算過，實際機率在七成六以上 */
 export const need = (p, q) => Math.max(30, Math.ceil(7.849 * (p * (1 - p) + q * (1 - q)) / (p - q) ** 2));
@@ -103,6 +105,16 @@ const start = () => {
   };
   form(); drawSim();
 
+  const gaps = [];
+  const drawCls = () => {
+    if (!gaps.length) { $('clsR').innerHTML = '<p class="cls__q">先猜：分十次，會有幾次差到 3 個以上？</p>'; return; }
+    const [a, b] = gaps.at(-1), sum = (x) => x.filter(Boolean).length, d = Math.abs(sum(a) - sum(b)), far = gaps.filter(([x, y]) => Math.abs(sum(x) - sum(y)) >= 3).length, N = gaps.length;
+    const side = (t, x) => `<p><b>${t}</b><span aria-hidden="true">${x.map((v) => `<i${v ? ' class="y"' : ''}></i>`).join('')}</span><em>${sum(x)} 個報名</em></p>`;
+    $('clsR').innerHTML = `${side('甲邊', a)}${side('乙邊', b)}<p class="cls__s">這一次差 <b>${d}</b> 個。分了 ${N} 次，有 <b>${far}</b> 次差到 3 個以上。</p>${N >= 5 ? '<p class="cls__e">頁面一樣，也會差到 3 個以上：一直按下去，大約每十次有三次。所以全班只有 30 人的時候，新版多 3 個，還不能說它比較好。</p>' : ''}`;
+    $('clsGo').textContent = '再分一次';
+  };
+  drawCls();
+
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('button'), d = b && b.dataset;
     if (!d) return;
@@ -116,6 +128,7 @@ const start = () => {
       res = null; form(); drawSim();
       const x = document.querySelector(d.step ? `[data-step="${d.step}"]` : d.n ? `[data-n="${d.n}"]` : `[data-looks="${d.looks}"]`); if (x) x.focus({ preventScroll: true });
     } else if (b.id === 'simGo') { res = hundred(Date.now(), { p: set.p / 100, q: set.q / 100, n: set.n, looks: set.looks }); drawSim(); if (matchMedia('(max-width: 960px)').matches) $('simRes').scrollIntoView(); ga({ item: 'sim' }); }
+    else if (b.id === 'clsGo') { gaps.push(klass(rng(Date.now() + gaps.length * 7919))); drawCls(); if (gaps.length === 1) ga({ item: 'class' }); }
     else if (b.id === 'simCp') { let ok = true; try { await navigator.clipboard.writeText(page()); } catch { ok = false; } b.textContent = ok ? '已複製' : '這裡複製不了，請打開下面的文字自己選'; ga({ item: 'page_copy' }); }
   });
 };

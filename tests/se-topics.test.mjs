@@ -1,5 +1,5 @@
 // 軟體工程主題頁（_data/se_topics/index.yml 列的每一頁）：全貌圖、三個程度、手上的事、故事和專欄總表，彼此要對得起來
-// npm test 不裝套件，資料檔用規則直接抓：項目代號只有兩種樣子，'01' 或一個字母加冒號開頭（t: 做法、g: DevOps、a: 敏捷、r: 架構、s: 資安、d: 需求與成效、c: 資料一致性、f: 效能與容量）。
+// npm test 不裝套件，資料檔用規則直接抓：項目代號只有兩種樣子，'01' 或一個字母加冒號開頭（t: 做法、g: DevOps、a: 敏捷、r: 架構、s: 資安、d: 需求與成效、c: 資料一致性、f: 效能與容量、e: 經濟學）。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -39,7 +39,7 @@ const webpWidth = (f) => { const b = readFileSync(join(ROOT, f)); assert.equal(b
 const column = read('_posts/2026-11-15-all-code-is-slop-verification-evidence.md');
 
 test('主題照做一件事的先後排，項數和全貌圖一致，沒有重複', () => {
-  assert.deepEqual(topics.map((x) => x.id), ['discovery', 'agile', 'architecture', 'consistency', 'testing', 'devops', 'performance', 'security']);
+  assert.deepEqual(topics.map((x) => x.id), ['discovery', 'agile', 'architecture', 'consistency', 'testing', 'devops', 'performance', 'security', 'economics']);
   for (const x of topics) {
     assert.equal(x.map.length, x.n, `${x.id} 的全貌圖有 ${x.map.length} 項，index.yml 寫 ${x.n}`);
     assert.equal(new Set(x.map.map(anchor)).size, x.n, `${x.id} 有兩項用到同一個網址代號`);
@@ -66,6 +66,16 @@ test('三個程度剛好把全貌圖分完，文字裡的項數沒有寫錯', ()
     const got = x.levels.map((l) => refs(l.slice(l.indexOf('\n  items:'))));
     assert.deepEqual(got.flat().sort(), [...x.map].sort(), `${x.id} 的三個程度沒有剛好分完`);
     x.levels.forEach((l, k) => assert.equal(+l.match(/goal: .*?(\d+)/)[1], got[k].length, `${x.id} 第 ${k + 1} 個程度的項數和文字對不上`));
+  }
+});
+
+test('每個主題都告訴讀者先點哪三項；三個程度都有一份做完的樣子', () => {
+  for (const x of topics) {
+    const go = [...(x.yml.match(/\ngo:\n((?:- .*\n)+)/)?.[1] ?? '').matchAll(/^- \{i: '([^']+)', w: (.+)\}\r?$/gm)]; assert.equal(go.length, 3, `${x.id} 的 go 要剛好三項`);
+    for (const [, i, w] of go) { assert.ok(x.map.includes(i), `${x.id} 的 go 有 ${i}，全貌圖上沒有`); assert.ok(w.length <= 60, `${x.id} 的 ${i} 太長`); }
+    assert.match(x.yml, /\ngo_note: .+/, x.id);
+    const eg = [...x.yml.matchAll(/\n {2}eg:\n {4}t: .+\n {4}r:\n((?: {4}- .+\n)+)/g)]; assert.equal(eg.length, 3, `${x.id} 要有三份做完的樣子`);
+    for (const [, rows] of eg) for (const r of rows.trim().split('\n')) { const v = r.trim().replace(/"[^"]*"|'[^']*'/g, '○'); assert.match(v, /^- \[[^,\[\]]+, [^,\[\]]+\]$/, `${x.id}：${r.trim()} 不是剛好兩格，數字有逗號要加引號`); }
   }
 });
 

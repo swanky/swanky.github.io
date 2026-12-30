@@ -49,7 +49,7 @@ const start = () => {
   const $ = (id) => document.getElementById(id), all = (s, r = document) => [...r.querySelectorAll(s)];
   const c = JSON.parse($('aaData').textContent), here = document.querySelector('main.aa').dataset.q || 'map';
   const put = (id, t) => { $(id).textContent = t; }, big = (id, t) => { $(id).querySelector('b').textContent = t; };
-  /* 記下哪一題有人動手，事件名稱和八張主題全貌圖相同；同一題只記第一次 */
+  /* 記下哪一題有人動手，事件名稱和九張主題全貌圖相同；同一題只記第一次 */
   const ga = (name, item, more) => { if (window.gtag) window.gtag('event', name, { topic: 'after_ai', item, ...more }); }, used = new Set();
   const play = (e) => { const b = e.target.closest('.aa :is(.seg button, #wlB, #pfB, #lkB, .ck, .sm label, .im__r, .ev, .dk summary, .tg, input[type="range"])'); if (b && !used.has(here)) { used.add(here); ga('se_topic_play', here); } };
   document.addEventListener('click', play); document.addEventListener('change', play);

@@ -122,7 +122,7 @@ const start = () => {
     $('say').textContent = document.querySelector(`[data-try="${now}"]`).nextElementSibling.dataset.t;
     if ($('diff').open) rules();
   };
-  all('.duo__l p').forEach((p) => { p.dataset.t = p.textContent.replace(/^左邊 \d+ 格，右邊 \d+ 格。/, ''); });
+  all('.duo__l p').forEach((p) => { p.dataset.t = p.textContent.replace(/^整份傳給他 \d+ 格，照他的工作給 \d+ 格。/, ''); });
   $('diff').addEventListener('toggle', () => { if ($('diff').open) rules(); });
   draw();
 

@@ -1519,7 +1519,7 @@ window.comicChapters[69] = {
         {
           "image": "ch69/76.jpg",
           "text": "小張閒不服。明明老孫、祝麻子也在，怎麼偏叫他們五個頂缸？",
-          "alt": "小張閒回望衙門，身邊的於寬歎氣。",
+          "alt": "衙門外，小張閒皺著眉頭問話，身旁的於寬閉眼歎氣。",
           "id": "jpm-069-0076",
           "sources": {
             "wanli": [
@@ -1530,8 +1530,8 @@ window.comicChapters[69] = {
             ],
             "review": "checked"
           },
-          "width": 756,
-          "height": 500
+          "width": 1536,
+          "height": 1024
         }
       ]
     },
@@ -1783,7 +1783,7 @@ window.comicChapters[69] = {
         {
           "image": "ch69/89.jpg",
           "text": "「也罷，你替他說說罷了。」\n聽到林氏這一句，文嫂才說，要領王三官親自去拜見西門慶。",
-          "alt": "林氏點頭，文嫂轉過身。",
+          "alt": "林氏微微低頭，文嫂攏著袖子，朝右邊開口。",
           "id": "jpm-069-0089",
           "sources": {
             "wanli": [
@@ -1797,8 +1797,8 @@ window.comicChapters[69] = {
               "wanli": "也罷，你替他說說罷了。"
             }
           },
-          "width": 756,
-          "height": 500
+          "width": 1536,
+          "height": 1024
         },
         {
           "image": "ch69/90.jpg",
@@ -2502,8 +2502,8 @@ window.comicChapters[69] = {
             "review": "checked",
             "note": "上一場是誰來遞帖？再聽西門慶回家怎麼向月娘說，兩場話都提到五十兩。"
           },
-          "width": 756,
-          "height": 500
+          "width": 1536,
+          "height": 1024
         },
         {
           "image": "ch69/124.jpg",

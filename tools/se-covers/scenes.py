@@ -94,6 +94,25 @@ def performance(c=0):
         a=math.radians(-205+i*230/11); r0,r1=R-52,R-(74 if i%2 else 88); ga+=f'<path d="M{cx+r0*math.cos(a):.0f} {cy+r0*math.sin(a):.0f}L{cx+r1*math.cos(a):.0f} {cy+r1*math.sin(a):.0f}" stroke="{INK}" stroke-width="9"/>'
     a=math.radians(-44); n=(cx+(R-96)*math.cos(a),cy+(R-96)*math.sin(a)); q=(math.sin(a)*17,-math.cos(a)*17); ga+=pth(f'M{cx+q[0]:.0f} {cy+q[1]:.0f}L{n[0]:.0f} {n[1]:.0f}L{cx-q[0]:.0f} {cy-q[1]:.0f}Z',f=INK,w=8)+ell(cx,cy,40,f=GOLD,w=13)
     return b,fig('17-z6',128,372,880,cut=.75)+road+ga+fig('sj-z6',-112,440,872)
+# —— 經濟學：書名那一塊當招牌，下面是布篷和櫃台。九扇窗是主題頁那九格：三扇有證據，三扇一半，三扇還在猜
+def awning(x0,x1,y0,y1,n):
+    w=(x1-x0)/n; return ''.join(pth(f'M{x0+w*i:.1f} {y0}h{w:.1f}V{y1}a{w/2:.1f} {w/2:.1f} 0 0 1 {-w:.1f} 0Z',f=COB if i%2==0 else PAPER,w=11) for i in range(n))
+def coins(x,y,n): return ''.join(pth(f'M{x-50} {y-i*22}v-22a50 15 0 0 1 100 0v22a50 15 0 0 1 -100 0Z',f=GOLD,w=7)+ell(x,y-22-i*22,50,15,f=GOLD2,w=7) for i in range(n))
+def windows(x,y,a,b,gap=11):
+    s=rct(x-20,y-20,a*3+gap*2+40,b*3+gap*2+40,16,COB,sw=13)
+    for i,e in enumerate((2,2,2,0,1,0,0,1,1)):
+        u,v=x+i%3*(a+gap),y+i//3*(b+gap); s+=rct(u,v,a,b,6,('#17264f','#fbdf8c','#fbdf8c')[e],sw=8)
+        if e==1: s+=f'<path d="M{u+a*.56:.0f} {v+4}H{u+a-4}V{v+b-4}H{u+a*.42:.0f}Z" fill="#c1963a"/>'+rct(u,v,a,b,6,'none',sw=8)
+        if e==2: s+=tick(u+a/2-5,v+b/2+3,.78,'#1c7a55',17)
+        if e==0: s+=rct(u+13,v+13,a-26,b-26,3,'none',s='#8fb0f5',sw=5,e='stroke-dasharray="11 9"')
+    return s
+def economics(c=0):
+    b=f'<path d="M-20 432H920V1220H-20Z" fill="#f6cd62"/>'+''.join(f'<path d="M-20 {y}H920" stroke="#e2b23f" stroke-width="5"/>' for y in range(518,960,56))
+    aw='' if c else f'<path d="M-20 432H920V506H-20Z" fill="{INK}" opacity=".16"/>'+awning(-26,926,394,428,10)
+    top=rct(-60,950,1016,42,14,GOLD,sw=13)+rct(-34,992,964,226,0,NAVY,sw=13) if c else f'<path d="M-20 950H920V992H-20Z" fill="{GOLD}" stroke="{INK}" stroke-width="13"/><path d="M-20 992H920V1220H-20Z" fill="{NAVY}" stroke="{INK}" stroke-width="13"/>'
+    top+=''.join(f'<path d="M{x} 1006V1212" stroke="#33457e" stroke-width="7"/>' for x in range(40,900,86))
+    bill=pth('M66 938h120v232l-15-15-15 15-15-15-15 15-15-15-15 15-15-15-15 15z',f=PAPER,w=10)+pth('M88 976h76M88 1006h50M88 1036h64',w=8,e='opacity=".6"')+pth('M88 1066h76',w=5,e='stroke-dasharray="9 9"')+pth('M88 1100h76',s=RED,w=16)
+    return b,aw+fig('sj-l3',512,428,740)+fig('17-seh1',-36,434,604)+top+bill+windows(596,826,78,68)+coins(250,948,4)+coins(366,948,2)
 # —— 課程：交辦、動手、核可
 def course(c=0):
     b=rays(470,690,26,'#1d2a55',1)+dots(20,1190,900,860,44,'#33457e',9,1)
@@ -185,4 +204,4 @@ def m_self(c=1): return '',fig('sj-seh1',60,440,760,out=12,shadow=None)
 def av(name,x,y,h,bgc): return f'<clipPath id="av"><circle cx="450" cy="760" r="400"/></clipPath>'+ell(450,760,400,f=bgc,w=0)+f'<g clip-path="url(#av)">{fig(name,x,y,h,out=14,shadow=None)}</g>'+ell(450,760,400,w=26)
 def a_17(c=1): return '',av('17-z1',-196,392,1830,GOLD2)
 def a_sj(c=1): return '',av('sj-z5',-24,404,1760,SKY)
-SCENES={'m-ai':(m_ai,None),'m-self':(m_self,None),'a-17':(a_17,None),'a-sj':(a_sj,None),**{f'l{i}':(f,None) for i,f in enumerate((l1,l2,l3,l4,l5,l6,l7,l8),1)},'discovery':(discovery,GOLD),'agile':(agile,'#f8f1e2'),'architecture':(architecture,COB),'consistency':(consistency,'#a9c1f5'),'testing':(testing,'#c9d8fb'),'devops':(devops,NAVY),'performance':(performance,'#f5d05f'),'security':(security,COB),'course':(course,NAVY),'idols':(idols,'#10172f')}
+SCENES={'m-ai':(m_ai,None),'m-self':(m_self,None),'a-17':(a_17,None),'a-sj':(a_sj,None),**{f'l{i}':(f,None) for i,f in enumerate((l1,l2,l3,l4,l5,l6,l7,l8),1)},'discovery':(discovery,GOLD),'agile':(agile,'#f8f1e2'),'architecture':(architecture,COB),'consistency':(consistency,'#a9c1f5'),'testing':(testing,'#c9d8fb'),'devops':(devops,NAVY),'performance':(performance,'#f5d05f'),'security':(security,COB),'economics':(economics,'#ffe6a3'),'course':(course,NAVY),'idols':(idols,'#10172f')}

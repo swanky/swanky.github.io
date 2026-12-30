@@ -16,7 +16,7 @@ layout: default
 {%- assign all = lib.events | concat: lib.people | concat: lib.techniques | concat: lib.books | concat: lib.articles | concat: lib.play -%}
 {%- assign techs = site.se_library | where: 'kind', 'tech' -%}
 {%- assign base = '/education/software-engineering/' -%}
-{%- assign ver = '20261227-1' -%}
+{%- assign ver = '20261230-1' -%}
 {%- assign hasai = false -%}{%- for v in t.views -%}{%- if v.id == 'ai' -%}{%- assign hasai = true -%}{%- endif -%}{%- endfor -%}
 <script type="application/ld+json">
 {
@@ -63,12 +63,14 @@ document.documentElement.classList.add('tpjs');if(/^#[a-z]/.test(location.hash)&
 
 <section class="sec lvs" id="levels" aria-labelledby="lh">
   <div class="wide"><h2 class="big" id="lh"><span class="kt">照程度讀：</span><span class="kt">哪一個最像你？</span></h2>
-  <p class="sec__l">三個程度剛好把這 {{ me.n }} 項分完。每一個都有先看的、動手的，和做完要交得出來的一樣東西。</p></div>
+  <p class="sec__l">三個程度剛好把這 {{ me.n }} 項分完。每一個都有先看的、動手的，還有一份做完的樣子給你對照；樣子裡的人和數字是示範用的。小圖是上面那張全貌圖的縮小版，一小條是一項，亮的就是這個程度要看的。</p></div>
   <div class="lvs__g">{% for l in t.levels %}{% assign k = forloop.index0 %}
     <div class="lvp lv{{ k }}"><h3>{{ ui.levels[k] }}</h3><p class="lvp__w">{{ l.who }}</p>
-      <a class="mini" href="#map" data-level="{{ k }}">{% include se-topic/pic.html level=k %}<span>{{ l.goal }}</span><em>{% include se-topic/ic.html n="map" %}在全貌圖上亮起來</em></a>
+      <a class="mini" href="#map" data-level="{{ k }}">{% include se-topic/pic.html level=k %}<span>{{ l.goal }}</span><em>{% include se-topic/ic.html n="map" %}這 {{ l.items.size }} 項，在全貌圖上亮起來</em></a>
+      <details class="nms"><summary>這 {{ l.items.size }} 項是哪些</summary><ol>{% for i in l.items %}{% include se-topic/get.html ref=i %}<li><a href="#{{ aid }}">{{ nm | escape }}</a></li>{% endfor %}</ol></details>
       <div class="rd"><h4>先看</h4>{% for r in l.read %}<a href="{{ base | append: r.u | relative_url }}"><small>{{ r.k }}</small>{{ r.t }}</a>{% endfor %}</div>
       <div class="do"><h4>動手，用你自己的工作</h4><p>{{ l.do }}</p></div>
+      <figure class="eg"><figcaption><b>做完像這樣</b>{{ l.eg.t }}</figcaption><dl>{% for r in l.eg.r %}<div><dt>{{ r[0] }}</dt><dd>{{ r[1] | escape }}</dd></div>{% endfor %}</dl></figure>
       <label class="have"><input type="checkbox" data-have="{{ k }}"><span><b>做完要有</b>{{ l.out }}</span></label></div>
   {% endfor %}</div>
 </section>
@@ -95,11 +97,11 @@ document.documentElement.classList.add('tpjs');if(/^#[a-z]/.test(location.hash)&
     {% assign nb = t.books | size | modulo: 3 %}<div class="bks" style="--n:{% if nb == 0 %}3{% else %}2{% endif %}">{% for b in t.books %}{% assign r = all | where: 'key', b | first %}{% assign k = forloop.index0 | modulo: 6 %}<a href="{{ r.u | relative_url }}"><i class="bk{{ k }}" aria-hidden="true"><b>{{ r.m }}</b>{{ r.t | escape }}</i><span><b class="bks__t">{{ r.t | escape }}</b><small>{{ r.by | escape }}，{{ r.y }}</small><span class="bks__l">{{ r.l | escape }}</span></span></a>{% endfor %}</div></div>
 </div></section>
 
-{% include education/team-band.html %}
+{% assign bn = t.more | default: '每一項的例子，和從哪裡開始' %}{% include education/team-band.html next=bn to="items" %}
 
 <section class="sec itms" id="items" aria-labelledby="ih"><div class="wide">
   <h2 class="big" id="ih"><span class="kt">逐項查：</span><span class="kt">{{ me.n }} {{ me.unit }}的完整說明</span></h2>
-  <p class="sec__l">是什麼、什麼時候用、從哪裡開始、做完要有什麼，還有出處。點一下就打開。</p>
+  <p class="sec__l">全貌圖上的每一個名字，說明都收在這裡：一個例子、從哪裡開始、做完要有什麼，還有出處。不用從頭讀，想到哪一項再打開。</p>
   {% if t.values %}<div class="itg"><h3>四個圈的出發點</h3><div class="itg__l">{% include se-topic/item.html ref="a:manifesto" seg=4 at="四個圈的出發點" %}</div></div>{% endif %}
   {% for a in t.map %}{% assign sg = forloop.index0 %}<div class="itg"><h3>{% if t.id == 'devops' %}第 {{ forloop.index }} 站，{% endif %}{{ a.name }}</h3><div class="itg__l">
     {% if a.cols %}{% for c in a.cols %}{% for g in c %}{% assign at = a.name | append: '，' | append: g.q %}{% for i in g.items %}{% include se-topic/item.html ref=i seg=sg at=at %}{% endfor %}{% endfor %}{% endfor %}
@@ -111,7 +113,7 @@ document.documentElement.classList.add('tpjs');if(/^#[a-z]/.test(location.hash)&
 {% assign nx = nil %}{% for x in tps %}{% if x.id == t.id %}{% assign ni = forloop.index | modulo: tps.size %}{% assign nx = tps[ni] %}{% endif %}{% endfor %}
 <div class="next"><a class="wide" href="{{ base | append: nx.id | append: '/' | relative_url }}"><span>下一個主題：{{ nx.t }}</span>{% include se-topic/ic.html n="arrow-right" %}</a></div>
 <div class="fin"><div class="wide">
-  <p>{% unless t.checks %}做法{% else %}42 種檢查的說明，原本寫在專欄<a href="{{ '/technical/all-code-is-slop-verification-evidence/' | relative_url }}">〈AI 交來的程式看不完，那要看什麼？〉</a>。做法{% endunless %}、故事、書和圖解，都來自<a href="{{ base | relative_url }}">軟體工程學習分享</a>，每一頁有自己的出處。</p>
+  <p>{% unless t.checks %}做法{% else %}{% if t.id == 'testing' %}42 種檢查{% else %}從〈軟體測試與驗證〉借來的項目{% endif %}，說明原本寫在專欄<a href="{{ '/technical/all-code-is-slop-verification-evidence/' | relative_url }}">〈AI 交來的程式看不完，那要看什麼？〉</a>。做法{% endunless %}、故事、書和圖解，都來自<a href="{{ base | relative_url }}">軟體工程學習分享</a>，每一頁有自己的出處。</p>
   <p>想知道 AI 會寫程式以後，哪些事還要由人決定：<a href="{{ '/education/software-engineering/superintelligence/' | relative_url }}">超級智慧時代的軟體工程，一共八課</a></p>
   <p>照片的作者和授權，寫在每一則故事的頁面。圖示：<a href="https://lucide.dev/license" target="_blank" rel="noopener license">Lucide，ISC 授權</a>。最後查核：{{ page.updated | date: '%Y-%m-%d' }}</p>
 </div></div>

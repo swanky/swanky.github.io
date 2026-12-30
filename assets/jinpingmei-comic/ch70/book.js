@@ -644,8 +644,8 @@ window.comicChapters[70] = {
               "wanli": "舍侄兒年幼，不知刑名。"
             }
           },
-          "width": 756,
-          "height": 500
+          "width": 1536,
+          "height": 1024
         }
       ]
     },

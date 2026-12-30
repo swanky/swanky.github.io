@@ -396,8 +396,8 @@ window.comicChapters[6] = {
           "image": "ch6/19.jpg",
           "text": "起初西門慶還在茶坊坐上一會兒。往後他逕走後門，一住就是幾夜。",
           "alt": "鄰人望著西門慶和隨從進入後門。",
-          "width": 506,
-          "height": 762,
+          "width": 1024,
+          "height": 1536,
           "id": "jpm-006-0020",
           "sources": {
             "wanli": ["p-006-0008"],

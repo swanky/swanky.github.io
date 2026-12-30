@@ -4,12 +4,13 @@
 {%- endcomment -%}
 {%- assign c0 = t.tries[0] -%}
 <div class="duo"><div class="wide duo__g">
-  <div class="duo__q"><h2>同一個系統，兩種隔法</h2><p>都是八間，做的事一樣。選一件要改的事</p>
-    <ol class="duo__l">{% for c in t.tries %}<li><button type="button" data-try="{{ c.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ c.t }}</button><p>左邊 {{ c.a.size }} 間，右邊 {{ c.b.size }} 間。{{ c.say }}</p></li>{% endfor %}</ol></div>
-  {% for h in t.houses %}<section class="duo__x" data-house="{{ h.id }}" aria-label="{{ h.t }}"><header><h3>{{ h.t }}<small>{{ h.d }}</small></h3><p class="duo__n{% if h.id == 'b' %} win{% endif %}"><b>{{ c0[h.id].size }}</b><span><i data-verb>間要動</i><small data-g>要約 {{ c0.g[forloop.index0] }} 組人</small></span></p></header>
+  <div class="duo__q"><h2>同一個系統，兩種隔法</h2><p>都是八間，做的事一樣。選一件要改的事，看哪幾間變黃</p>
+    <ol class="duo__l">{% for c in t.tries %}<li><button type="button" data-try="{{ c.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ c.t }}</button><p>照功能隔 {{ c.a.size }} 間，照會變的事隔 {{ c.b.size }} 間。{{ c.say }}</p></li>{% endfor %}</ol></div>
+  {% for h in t.houses %}<section class="duo__x" data-house="{{ h.id }}" aria-label="{{ h.t }}"><header><h3>{{ h.t }}<small>{{ h.d }}</small></h3><p class="duo__n{% if h.id == 'b' %} win{% endif %}"><b>{{ c0[h.id].size }}</b><span><i data-verb>間要動</i><small data-g>{% if c0.g[forloop.index0] == 1 %}一組人自己改就好{% else %}{{ c0.g[forloop.index0] }} 組人要一起改{% endif %}</small></span></p></header>
     <ul class="pl">{% for r in h.rooms %}<li data-room="{{ r.n }}"{% if c0[h.id] contains r.n %} class="on"{% endif %}><b>{{ r.n }}</b><small>{{ r.o }}</small></li>{% endfor %}</ul></section>
-  {% endfor %}<div class="duo__s"><p class="duo__t" id="say" aria-live="polite">{{ c0.say }}</p><p class="duo__m">沒有一種隔法每次都贏。先想哪些事會變，再放牆。</p><details class="duo__d" id="diff"><summary>看真的改了哪幾行程式</summary><div></div></details></div>
+  {% endfor %}<div class="duo__s"><p class="duo__t" id="say" aria-live="polite">{{ c0.say }}</p><p class="duo__m">沒有一種隔法每次都贏：選「取消時問原因」，就換照功能隔的那版動得少。先想哪些事常變，再放牆。</p><details class="duo__d" id="diff"><summary>看真的改了哪幾行程式</summary><div></div></details></div>
 </div></div>
+{% include se-topic/go.html %}
 <div class="rm wide">{% for a in t.map %}{% assign s = forloop.index0 %}<section class="rm__r" id="tp-s{{ s }}" data-seg="{{ s }}" aria-label="{{ a.name }}"><header><h2>{{ a.name }}</h2><p>{{ a.sub }}</p>
 {%- case s -%}
 {%- when 0 %}<svg viewBox="0 0 104 70" aria-hidden="true"><path d="M3 9h80v56H3z" fill="#fffdf9" stroke="none"/><path d="M12 18h62v38H12zM36 18v15M36 45v11"/><path d="M54 18v38" stroke-dasharray="4 5"/><g class="mv"><path d="M99 6 66 45l-3 10 9-4 33-39z" fill="#e5a300"/><path d="m66 45 6 6"/></g></svg>

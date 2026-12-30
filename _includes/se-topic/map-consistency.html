@@ -4,9 +4,9 @@
 {%- endcomment -%}
 {%- assign c0 = t.cases[0] -%}{%- assign sides = 'a,b' | split: ',' -%}
 <div class="duo"><div class="wide duo__g">
-  <div class="duo__q"><h2>九件會發生的事</h2><p>每張小圖是一種先後，按了看它怎麼走。</p>
+  <div class="duo__q"><h2>九件會發生的事</h2><p>每張小圖是一種先後：一直排是一個角色，可能是一個人、一支程式或一份副本；一個點是一步，由上往下，打叉的是出錯的那一步。按一張，下面就照著走一遍。</p>
     <ol class="duo__l">{% for c in t.cases %}<li><button type="button" data-try="{{ c.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ c.t }}<small>{{ c.d }}</small></button><p>「{{ c.a.t }}」有 {{ c.a.of }} 種先後，{{ c.a.n }} 種出錯。「{{ c.b.t }}」有 {{ c.b.of }} 種，都不會錯。{{ c.say }}</p></li>{% endfor %}</ol></div>
-  {% for s in sides %}{% assign v = c0[s] %}<section class="duo__x" data-side="{{ s }}" aria-label="{% if s == 'a' %}照一般的寫法{% else %}加了保護{% endif %}"><header><h3><span data-h>{{ v.t }}</span><small>{% if s == 'a' %}照一般的寫法{% else %}加了保護{% endif %}</small></h3><p class="duo__n{% if s == 'b' %} win{% endif %}"><b>{{ v.n }}</b><span>種會出錯<small data-p>一共 {{ v.of }} 種先後</small></span></p></header>
+  {% for s in sides %}{% assign v = c0[s] %}<section class="duo__x" data-side="{{ s }}" aria-label="{% if s == 'a' %}照一般的寫法{% else %}加了保護{% endif %}"><header><h3><span data-h>{{ v.t }}</span><small>{% if s == 'a' %}照一般的寫法{% else %}加了保護{% endif %}</small></h3><p class="duo__n{% if s == 'b' %} win{% endif %}"><b>{{ v.n }}</b><span>種會出錯<small data-p>{{ v.of }} 種先後都跑過</small></span></p></header>
     <div class="runs" role="group" aria-label="每一種先後"></div>
     <div class="lan"><p class="lan__h" aria-hidden="true"><b class="c0">小美</b><span>{{ c0.c }}</span><b class="c1">阿明</b></p>
       <ol>{% for r in t.trace[s] %}<li class="{% if r[0] == '小美' %}l c0{% else %}r c1{% endif %}"><p><span class="lan__w">{{ r[0] }}：</span>{{ r[1] }}</p><em>{{ r[2] }}</em></li>{% endfor %}</ol>
@@ -15,6 +15,7 @@
     <details class="duo__d" id="diff"><summary>看保護怎麼寫，還有真的例子</summary><div></div></details></div>
 </div></div>
 <script type="application/json" id="cases">{{ t.cases | jsonify | replace: '</', '<\/' }}</script>
+{% include se-topic/go.html %}
 <div class="ledw"><div class="led wide">
 {% for a in t.map %}{% assign s = forloop.index0 %}<section class="led__c" id="tp-s{{ s }}" data-seg="{{ s }}" aria-label="{{ a.name }}"><header><h2>{{ a.name }}</h2><p>{{ a.sub }}</p></header><div class="led__p" aria-hidden="true">
 {%- case s -%}
