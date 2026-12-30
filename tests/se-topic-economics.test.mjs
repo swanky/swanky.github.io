@@ -26,7 +26,7 @@ test('照片店九格：三格有證據、三格一半、三格還在猜，有�
   const by = (e) => cells.filter((c) => c.e === e).map((c) => c.k);
   assert.deepEqual([by(2), by(1), by(0)], [['kp', 'ka', 'kr'], ['cr', 'co', 'rv'], ['vp', 'ch', 'cs']]);
   assert.equal(T.nine.o[T.nine.a], '三格'); assert.equal(T.nine.n, `${by(2).length} 格`);
-  assert.ok(T.nine.say.startsWith('三格有證據，三格只有一半，三格還在猜。') && T.nine.say.endsWith('目前能確認的一筆，是我自己買的。'));
+  assert.ok(T.nine.say.startsWith('三格有證據，三格只有一半，三格還在猜。') && T.nine.say.endsWith('查過收款紀錄，到 2026 年 12 月 30 日只有一筆，是我自己買的。'));
 });
 
 test('照片店只寫公開看得到的事：金額、日期和「我沒走過」都在專欄裡', () => {
