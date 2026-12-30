@@ -17,8 +17,8 @@
   <div class="photo-author-shell">
     <header class="atlas-person-head{% if p.portrait %} has-portrait{% endif %}">
       <div class="atlas-person-id">
-        <p class="atlas-person-num" aria-hidden="true">{{ include.num }}</p>
         {%- unless include.single %}
+        <p class="atlas-person-num" aria-hidden="true">{{ include.num }}</p>
         <p class="atlas-person-theme">{{ p.theme }}</p>
         <h2 id="{{ p.id }}-name">{% if p.zh %}{{ p.zh }}<span class="atlas-person-orig">{{ p.name }}</span>{% else %}{{ p.name }}{% endif %}</h2>
         {%- if p.life or p.place or p.zh_note %}
@@ -52,7 +52,7 @@
         <figcaption>{{ p.figure.caption }}{% if page.use_glightbox %}<span class="atlas-zoom">點圖放大</span>{% endif %}</figcaption>
       </figure>
       {% endif %}
-      {% include photography/learn-works.html works=p.works skip=p.pair.nums %}
+      {% include photography/learn-works.html works=p.works skip=p.pair.nums fold_note=p.works_tail %}
       {% if p.works_after %}{{ p.works_after }}{% endif %}
 
       <{{ atlas_hn }} class="atlas-h">拍照的人可以帶走什麼</{{ atlas_hn }}>
@@ -63,9 +63,10 @@
           {%- endfor %}
         </ol>
       </div>
+      {% if p.take_after %}{{ p.take_after }}{% endif %}
 
       {% if p.videos %}
-      <{{ atlas_hn }} class="atlas-h">影音<small>{{ p.videos.size }} 支</small></{{ atlas_hn }}>
+      {% if p.videos_fold %}<details class="atlas-fold"><summary>{{ p.videos_fold }}</summary>{% else %}<{{ atlas_hn }} class="atlas-h">影音<small>{{ p.videos.size }} 支</small></{{ atlas_hn }}>{% endif %}
       <div class="atlas-videos">
       {%- for v in p.videos %}
         {%- if v.link_only %}
@@ -75,6 +76,7 @@
         {%- endif %}
       {%- endfor %}
       </div>
+      {% if p.videos_fold %}</details>{% endif %}
       {% endif %}
 
       {%- capture rel_html -%}

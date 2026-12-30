@@ -27,16 +27,20 @@
 | `bio` | 必 | HTML（`bio: \|` 區塊），只寫有出處的幾段 `<p>`；段末用 `<sup><a href="#src-avedon">出處</a></sup>` |
 | `works_intro` | 否 | 作品導覽前的一句說明（純文字） |
 | `works` | 必 | 作品清單，見下 |
+| `card` | 否 | 攝影師圖鑑首頁的卡片用第幾件作品的圖（從 1 數）；不填就用第一件有小圖的。挑「看得到主題那句話」的那張：主題寫把人放進風景，照片裡就要找得到人 |
+| `works_tail` | 否 | 連續幾件沒有小圖、收合起來時，打開後的第一句：照片在館方頁面的哪裡找 |
 | `pair` | 否 | 作品導覽最前面的一或兩張對照，先問讀者一題再給答案，見下 |
 | `works_after` | 否 | 作品清單後的 HTML 補註，如 `<p class="atlas-note">…</p>` |
 | `videos` | 否 | 影音清單，見下 |
 | `take` | 必 | 字串清單：拍照的人可以帶走什麼（站主看法） |
+| `take_after` | 否 | 「帶走什麼」後的 HTML：示意圖、或帶讀者去下一章的連結卡（`class="atlas-nextup atlas-go"`，含小圖時要寫作者） |
+| `videos_fold` | 否 | 影音整段收合時的那一行字，先說影片看得到什麼、看不到什麼 |
 | `related` | 否 | 往下讀的連結，見下 |
 | `sources` | 必 | 出處清單，見下；每條都要實際打開核對過 |
 
 ### works[]（交給 `_includes/photography/learn-works.html`）
 - 必填：`title`（原文作品名）、`year`（字串，加引號 `"1947"`）、`where`（館名）、`url`（該作品頁，不是首頁，要親自打開驗證）、`look`（看點一兩句）
-- 選填：`zh`（中文說明）
+- 選填：`zh`（中文說明）；`link`（連結的字，館方頁面沒有照片時先說清楚，不填就是「到○○看原作」）
 - 附小圖（選填）：`img`（`/assets/img/photo-learn/works/<slug>/<nn>-<作品>.jpg`，JPEG 長邊 ≤600）、`img_w`、`img_h`（實際像素）、`credit`（有 img 時必填，照館藏頁 © 寫法）
 - `npm test` 的 `photo-learn-images.test.mjs` 會檢查 credit、url、檔案存在與尺寸
 

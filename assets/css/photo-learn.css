@@ -488,6 +488,8 @@
 .pl-pair-figs.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 660px; }
 @media (max-width: 767px) { .pl-pair-figs.is-stack { grid-template-columns: minmax(0, 1fr); } .pl-pair-figs.is-stack > figure:last-child { max-width: 68%; } }
 .pl-pair-figs.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px clamp(6px, 2vw, 20px); max-width: none; }
+.pl-pair-figs.is-three.is-lead { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px clamp(10px, 3vw, 24px); max-width: 660px; }
+.pl-pair-figs.is-lead > figure:first-child { grid-column: 1 / -1; max-width: 60%; }
 .pl-pair-figs.is-four { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
 @media (min-width: 768px) { .pl-pair-figs.is-four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .post-content .pl-pair p.pl-pair-src { margin-top: 8px; color: #69665f; font-size: .8rem; line-height: 1.6; }
@@ -606,6 +608,15 @@
 .atlas-index-more a { display: inline-block; min-height: 44px; padding-top: 10px; color: #c8c3b9; text-decoration: underline; text-underline-offset: 3px; }
 
 .atlas-section-title { margin: 0 0 clamp(20px, 3vw, 36px); font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.6rem); font-weight: 600; line-height: 1.2; }
+/* 連續幾件沒有小圖的作品、圖鑑的編輯說明：收成一行，要看再打開 */
+.pl-works-more { margin: 4px 0 1.5rem; border-top: 1px solid #cfc7b8; border-bottom: 1px solid #cfc7b8; }
+.pl-works-more > summary { min-height: 48px; padding: 12px 0; color: #1a1917; font-weight: 700; line-height: 1.6; cursor: pointer; }
+.pl-works-more[open] > summary { margin-bottom: 10px; }
+.atlas-curation .pl-works-more { margin-bottom: 0; }
+.atlas-curation .pl-works-more[open] > summary { margin-bottom: 20px; }
+.atlas-compare { padding: clamp(40px, 5vw, 72px) 0; border-bottom: 1px solid #d6cfc2; }
+.atlas-compare .atlas-section-title { color: #1a1917; }
+.atlas-compare .atlas-body { max-width: 760px; }
 .atlas-curation { padding: clamp(48px, 6vw, 84px) 0; border-bottom: 1px solid #d6cfc2; }
 .atlas-curation .atlas-section-title { color: #1a1917; }
 .atlas-curation-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(24px, 3vw, 44px); margin: 0; padding: 0; list-style: none; counter-reset: atlas-c; }
@@ -682,6 +693,17 @@
 .atlas-nextup small { color: #7a5200; font-size: .85rem; font-weight: 700; }
 .atlas-nextup b { font-size: 1.15rem; line-height: 1.45; }
 .atlas-nextup span { color: #4f4c46; font-size: .92rem; line-height: 1.6; }
+.post-content a.atlas-go { grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: center; margin: 1.6rem 0 2rem; }
+.post-content a.atlas-go img { width: 92px; height: 112px; margin: 0; border: 0; border-radius: 0; object-fit: cover; object-position: 50% 45%; }
+.atlas-go > span { display: grid; gap: 2px; }
+@media (max-width: 767px) { .post-content table.pl-tight { display: table; width: 100%; } .post-content table.pl-tight :is(th, td) { min-width: 0; padding: 10px 8px; } }
+.pl-who { display: grid; grid-template-columns: minmax(120px, 34%) minmax(0, 1fr); gap: 18px; align-items: start; max-width: 660px; margin: 1.2rem 0; }
+.pl-who figure { margin: 0; }
+.pl-who img { display: block; width: 100%; height: auto; }
+.pl-who figcaption { margin-top: 4px; color: #69665f; font-size: .75rem; line-height: 1.5; }
+.post-content .pl-who ul { margin: 0; padding: 0; list-style: none; }
+.post-content .pl-who li { margin: 0 0 .7rem; line-height: 1.75; }
+.atlas-go .atlas-go-credit { color: #69665f; font-size: .75rem; font-weight: 400; }
 .post-content .atlas-back { margin: 1.5rem 0 0; font-size: .9rem; }
 .post-content .atlas-back a { display: inline-block; min-height: 44px; padding-top: 10px; color: #5d5a53; }
 
@@ -853,9 +875,16 @@
 .pl-atlas-name small { display: block; margin-top: 2px; color: #aaa69d; font-size: .82rem; font-weight: 400; letter-spacing: .02em; }
 .pl-atlas-theme { margin-top: 6px; color: #d8d3c9; font-size: .93rem; line-height: 1.7; }
 .pl-atlas-person-link:hover .pl-atlas-name { color: var(--photo-gold-light); }
-.pl-atlas-credit { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid #2b2b27; color: #8d887f; font-size: .8rem; line-height: 1.6; overflow-wrap: anywhere; }
-.pl-atlas-credit a { color: var(--photo-gold-light); text-decoration: underline; text-underline-offset: 3px; }
-.pl-atlas-credit a:hover { color: #fff; }
+.pl-atlas-look { margin-top: 8px; color: #aaa69d; font-size: .9rem; line-height: 1.75; }
+/* 七張照片的作品名、館藏、版權收在一起；每張照片下面只留名字和一句話，手機上照片才不會比說明還小 */
+.pl-atlas-credits { margin: 28px 0 0; border-color: #2b2b27; }
+.pl-atlas-credits > summary { color: #d8d3c9; font-size: .95rem; }
+.pl-atlas-credits ul { margin: 0 0 12px; padding: 0; list-style: none; }
+.pl-atlas-credits li { padding: 10px 0; border-top: 1px solid #2b2b27; color: #aaa69d; font-size: .85rem; line-height: 1.7; overflow-wrap: anywhere; }
+.pl-atlas-credits li b { color: #f3efe6; }
+.pl-atlas-credits p { margin: 0 0 14px; color: #aaa69d; font-size: .85rem; }
+.pl-atlas-credits a { color: var(--photo-gold-light); text-decoration: underline; text-underline-offset: 3px; }
+.pl-atlas-credits a:hover { color: #fff; }
 .pl-atlas-models .pl-atlas-person-link {
   justify-content: flex-end;
   height: 100%;
@@ -995,7 +1024,11 @@
   .pl-swipe-hint { display: block; margin: 18px 0 0; color: #69665f; font-size: .82rem; }
   .pl-shelf-books, .pl-asks { grid-template-columns: minmax(0, 1fr); }
   .pl-atlas-people { gap: 32px 14px; }
-  .pl-atlas-mat { height: 170px; padding: 10px; }
+  .pl-atlas-mat { height: 190px; padding: 8px; }
+  .pl-atlas-person.is-lead { grid-column: 1 / -1; }
+  .pl-atlas-person.is-lead .pl-atlas-mat { height: 440px; padding: 10px; }
+  .pl-atlas-person.is-lead .pl-atlas-name { font-size: 1.2rem; }
+  .pl-atlas-person.is-lead .pl-atlas-theme { font-size: .95rem; }
   .pl-atlas-name { font-size: 1rem; }
   .pl-atlas-theme { font-size: .86rem; }
   .pl-atlas-models { grid-column: 1 / -1; }

@@ -176,13 +176,14 @@ breadcrumbs:
         <p class="photo-author-eyebrow">0{{ sec_n }} · Atlas</p>
         <div>
           <h2 id="pl-atlas-title">先認識人，再看作品。</h2>
-          <p>攝影師圖鑑每一位都像一個小展覽：為什麼值得看、一件一件帶你到美術館看原作、拍照的人可以帶走什麼。這裡的作品都是縮小的評論引用，想看清楚請點「看原作」。</p>
+          <p>七位攝影師，一人一種拍人的方法。先看第一張：她明明在走路，裙子怎麼會整片甩開？點照片就進到那一位，每一件都寫了先看哪裡。</p>
         </div>
       </header>
+      {%- assign atlas_credits = '' %}
       <ol class="pl-atlas-people">
         {%- for p in pho_people %}
-        {%- assign w = nil -%}{%- for x in p.works -%}{%- if w == nil and x.img -%}{%- assign w = x -%}{%- endif -%}{%- endfor %}
-        <li class="pl-atlas-person">
+        {%- assign w = nil -%}{%- if p.card -%}{%- assign card_i = p.card | minus: 1 -%}{%- assign w = p.works[card_i] -%}{%- else -%}{%- for x in p.works -%}{%- if w == nil and x.img -%}{%- assign w = x -%}{%- endif -%}{%- endfor -%}{%- endif %}
+        <li class="pl-atlas-person{% if forloop.first %} is-lead{% endif %}">
           <a class="pl-atlas-person-link" href="{{ zone.photographers_url | append: p.id | append: '/' | relative_url }}">
             <span class="pl-atlas-mat">
               {%- if w %}<img src="{{ w.img | relative_url }}" width="{{ w.img_w }}" height="{{ w.img_h }}" alt="{% if w.alt %}{{ w.alt | escape }}{% else %}{{ p.name }}〈{{ w.title | escape }}〉（{{ w.year }}，{{ w.where }}館藏）{% endif %}" loading="lazy" decoding="async">
@@ -191,10 +192,9 @@ breadcrumbs:
             <span class="pl-atlas-num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
             <b class="pl-atlas-name">{% if p.zh %}{{ p.zh }}<small>{{ p.name }}</small>{% else %}{{ p.name }}{% endif %}</b>
             <span class="pl-atlas-theme">{{ p.theme }}</span>
+            {%- if forloop.first and w %}<span class="pl-atlas-look">{{ w.look }}</span>{% endif %}
           </a>
-          {%- if w %}
-          <p class="pl-atlas-credit">{{ w.title }}，{{ w.year }}。{{ w.where }}藏。{{ w.credit }}。<a href="{{ w.url }}" target="_blank" rel="noopener">看原作<span class="visually-hidden">（另開新頁）</span></a></p>
-          {%- endif %}
+          {%- if w %}{% capture atlas_credits %}{{ atlas_credits }}<li><b>{% if p.zh %}{{ p.zh }}{% else %}{{ p.name }}{% endif %}</b>：{{ w.title }}，{{ w.year }}。{{ w.where }}藏。{{ w.credit }}。<a href="{{ w.url }}" target="_blank" rel="noopener">看原作<span class="visually-hidden">（另開新頁）</span></a></li>{% endcapture %}{% endif %}
         </li>
         {%- endfor %}
         {%- if mod_people.size > 0 %}
@@ -209,6 +209,7 @@ breadcrumbs:
         </li>
         {%- endif %}
       </ol>
+      <details class="pl-works-more pl-atlas-credits"><summary>這幾張照片的作品名、館藏與版權</summary><ul>{{ atlas_credits }}</ul><p>都是縮小的圖，當作評論用的引用；想看清楚，請點「看原作」。</p></details>
       {%- if pho_people.size > 0 %}
       <div class="photo-author-actions pl-atlas-actions">
         <a class="photo-author-button" href="{{ zone.photographers_url | relative_url }}">翻開攝影師圖鑑</a>

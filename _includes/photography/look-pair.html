@@ -5,6 +5,7 @@
     list：作品清單（page.works 或 p.works）；nums：第幾件（一或兩件，都要有 img）
     kicker：小標，預設「先看照片」；ask：要讀者看什麼；answer：可省，收在「看答案」裡（可含 HTML）
     tags：兩張的代號，預設「左,右」；id：可省
+    lead：true＝三張時，第一張自己一排，後兩張並排（先看前一張，再選下一張）
     stack：true＝手機上下排（第一張是橫的、人很小時用；問題裡就別寫「左邊」「右邊」）
   圖一律用作品清單裡同一張評論引用小圖，所以 credit、連結都跟著清單走。
   放自己的寫真集：不給 list，改給 book（_data 裡的寫真集資料）；nums 是第幾張（一到四張），圖從 Flickr 出。
@@ -18,7 +19,7 @@
 <div class="pl-pair"{% if include.id %} id="{{ include.id }}"{% endif %}>
   {%- unless include.kicker == '' %}<p class="pl-pair-kicker">{{ include.kicker | default: '先看照片' }}</p>{% endunless %}
   {%- if include.ask %}<p class="pl-pair-ask">{{ include.ask }}</p>{% endif %}
-  <div class="pl-pair-figs{{ pr_cls }}{% if include.stack %} is-stack{% endif %}">
+  <div class="pl-pair-figs{{ pr_cls }}{% if include.stack %} is-stack{% endif %}{% if include.lead %} is-lead{% endif %}">
     {%- if include.book %}{% for n in pr_nums %}
     {%- assign pr_no = n | strip | plus: 0 -%}{%- assign p = include.book.photos | where: "order", pr_no | first -%}
     {%- capture pr_cap %}{% if pr_caps[forloop.index0] %}{{ pr_caps[forloop.index0] }}{% else %}第 {{ pr_no }} 張〈{{ p.title }}〉{% endif %}{% endcapture %}
