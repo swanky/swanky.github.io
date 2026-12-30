@@ -217,9 +217,11 @@
 /* 時間軸 v2：藍＝研究期、珊瑚紅＝爆紅期，卡片上下交錯 */
 .ae-tl { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; padding: 0; margin: 2rem 0 0; list-style: none; }
 .ae-tl::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--ae-llm) 0 58%, var(--ae-key) 62% 100%); transform: translateY(-50%); }
-.ae-tl li { position: relative; display: flex; flex-direction: column; min-height: 28rem; }
-.ae-tl li:nth-child(odd) { justify-content: flex-start; }
-.ae-tl li:nth-child(even) { justify-content: flex-end; }
+/* 三列：卡片、圓點、卡片。上下兩列一樣高，字再多也不會被圓點壓到 */
+.ae-tl li { position: relative; display: grid; grid-template-rows: 1fr 2.6rem 1fr; min-height: 28rem; }
+@media (min-width: 992px) { .ae-tl:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ae-tl:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ae-tl:has(> li:nth-child(6):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.ae-tl li:nth-child(odd) .ae-tl__card { grid-row: 1; align-self: start; }
+.ae-tl li:nth-child(even) .ae-tl__card { grid-row: 3; align-self: end; }
 .ae-tl__dot { position: absolute; top: 50%; left: 50%; width: 1.6rem; height: 1.6rem; border-radius: 50%; transform: translate(-50%, -50%); background: var(--c); border: 4px solid #fff; box-shadow: 0 0 0 2px var(--c); z-index: 1; }
 .ae-tl__card { position: relative; background: #fff; border: 2px solid var(--ae-navy); border-radius: 14px; padding: .9rem 1rem 1rem; overflow: hidden; min-height: 12rem; }
 .ae-tl__card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--c); }
@@ -581,7 +583,7 @@ a.ae-chapter-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px r
   .ae-loopback { display: none; }
   .ae-tl { grid-template-columns: 1fr; gap: .9rem; }
   .ae-tl::before { left: .8rem; right: auto; top: 0; bottom: 0; width: 5px; height: auto; transform: none; background: linear-gradient(180deg, var(--ae-llm) 0 58%, var(--ae-key) 62% 100%); }
-  .ae-tl li, .ae-tl li:nth-child(odd), .ae-tl li:nth-child(even) { min-height: 0; justify-content: flex-start; padding-left: 2.6rem; }
+  .ae-tl li { display: block; min-height: 0; padding-left: 2.6rem; }
   .ae-tl__dot { left: .9rem; top: 1.6rem; }
   .ae-tl__card { height: auto; }
   .ae-stack3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -956,4 +958,4 @@ html:not(.ae-js) .ae-page:not(.ae-js) .ae-flip__hint { display: none; }
 .ae-scr dt { font-size: .9rem; font-weight: 400; color: var(--ae-muted); } .ae-scr dd { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--ae-ink); overflow-wrap: anywhere; }
 .ae-scr .is-key, .ae-scr .is-bad { margin: 0 -1rem; padding-inline: 1rem !important; background: #fff4cf; } .ae-scr .is-key dd { font-weight: 700; } .ae-scr .is-bad { background: #fde8e6; } .ae-scr .is-bad dd { font-weight: 700; color: #a3241b; }
 .ae-scr__b { margin: 0; padding: .55rem 1rem 1rem; } .ae-scr__b::before { content: ""; } .ae-scr__b > span { display: block; padding: .6rem; border-radius: 10px; background: var(--ae-navy); color: #fff; font-weight: 700; text-align: center; }
-.ae-scr > :nth-last-child(2) { border-bottom-width: 2px !important; border-radius: 0 0 18px 18px; } .ae-scr figcaption { margin-top: .6rem; font-size: .95rem; line-height: 1.65; color: var(--ae-body); }
+/* 最下面那一塊收圓角：有圖說時是倒數第二個，沒有圖說時是最後一個 */ .ae-scr:has(> figcaption) > :nth-last-child(2), .ae-scr:not(:has(> figcaption)) > :last-child { border-bottom-width: 2px !important; border-radius: 0 0 18px 18px; } .ae-scr figcaption { margin-top: .6rem; font-size: .95rem; line-height: 1.65; color: var(--ae-body); }
