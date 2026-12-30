@@ -112,7 +112,7 @@ breadcrumbs:
         {%- endfor %}
       </ol>
       {%- endif %}
-      <p class="pl-asks-play">想先玩一題：<a class="photo-study-link" href="{{ site.data.navigation.links.portrait.url | relative_url }}">看兩張只露出手的照片，猜哪一張的潘金蓮正在看你</a></p>
+      <p class="pl-asks-play">想先玩一題：<a class="photo-study-link" href="{{ site.data.navigation.links.portrait.url | relative_url }}">三張圖都只露出手，猜哪一張的潘金蓮正在看你</a></p>
       <h3 class="pl-asks-title">沒有急著要拍，想慢慢看</h3>
       <p class="pl-swipe-hint" aria-hidden="true">每個入口的文章卡可以左右滑動 →</p>
       <ol class="pl-door-list pl-door-list--picks">
@@ -176,7 +176,7 @@ breadcrumbs:
         <p class="photo-author-eyebrow">0{{ sec_n }} · Atlas</p>
         <div>
           <h2 id="pl-atlas-title">先認識人，再看作品。</h2>
-          <p>七位攝影師，一人一種拍人的方法。先看第一張：她明明在走路，裙子怎麼會整片甩開？點照片就進到那一位，每一件都寫了先看哪裡。</p>
+          <p>七位攝影師，一人一種拍人的方法。先看第一張：裙子整片甩開，你猜她剛剛做了什麼？點照片就進到那一位，每一件都寫了先看哪裡。</p>
         </div>
       </header>
       {%- assign atlas_credits = '' %}
@@ -186,7 +186,7 @@ breadcrumbs:
         <li class="pl-atlas-person{% if forloop.first %} is-lead{% endif %}">
           <a class="pl-atlas-person-link" href="{{ zone.photographers_url | append: p.id | append: '/' | relative_url }}">
             <span class="pl-atlas-mat">
-              {%- if w %}<img src="{{ w.img | relative_url }}" width="{{ w.img_w }}" height="{{ w.img_h }}" alt="{% if w.alt %}{{ w.alt | escape }}{% else %}{{ p.name }}〈{{ w.title | escape }}〉（{{ w.year }}，{{ w.where }}館藏）{% endif %}" loading="lazy" decoding="async">
+              {%- if w %}<img src="{{ w.img | relative_url }}" width="{{ w.img_w }}" height="{{ w.img_h }}" alt="{% if w.alt %}{{ w.alt | escape }}{% else %}{{ p.name }}{% if w.title contains '〈' %}{{ w.title | escape }}{% else %}〈{{ w.title | escape }}〉{% endif %}（{{ w.year }}，{{ w.where }}{% unless w.where contains '展覽頁' %}館藏{% endunless %}）{% endif %}" loading="lazy" decoding="async">
               {%- else %}<span class="pl-atlas-mat-text" aria-hidden="true">{{ p.name }}</span>{% endif -%}
             </span>
             <span class="pl-atlas-num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
@@ -194,7 +194,7 @@ breadcrumbs:
             <span class="pl-atlas-theme">{{ p.theme }}</span>
             {%- if forloop.first and w %}<span class="pl-atlas-look">{{ w.look }}</span>{% endif %}
           </a>
-          {%- if w %}{% capture atlas_credits %}{{ atlas_credits }}<li><b>{% if p.zh %}{{ p.zh }}{% else %}{{ p.name }}{% endif %}</b>：{{ w.title }}，{{ w.year }}。{{ w.where }}藏。{{ w.credit }}。<a href="{{ w.url }}" target="_blank" rel="noopener">看原作<span class="visually-hidden">（另開新頁）</span></a></li>{% endcapture %}{% endif %}
+          {%- if w %}{% capture atlas_credits %}{{ atlas_credits }}<li><b>{% if p.zh %}{{ p.zh }}{% else %}{{ p.name }}{% endif %}</b>：{{ w.title }}，{{ w.year }}。{{ w.where }}{% unless w.where contains '展覽頁' %}藏{% endunless %}。{{ w.credit }}。<a href="{{ w.url }}" target="_blank" rel="noopener">看原作<span class="visually-hidden">（另開新頁）</span></a></li>{% endcapture %}{% endif %}
         </li>
         {%- endfor %}
         {%- if mod_people.size > 0 %}
