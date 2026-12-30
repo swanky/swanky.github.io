@@ -1,0 +1,44 @@
+{%- comment -%}
+  並排看照片：把「叫你比兩張」的兩張放在同一個畫面（手機也並排），附一個要看哪裡的問題，答案收起來。
+  也可以只放一張，當一章的開場。2026-12-31 訪客試讀：叫人比兩張卻要往回滑好幾屏，讀者就不比了。
+  用法：{% include photography/look-pair.html list=page.works nums="2,3" ask="同一塊布幕、同一個人。身體哪裡換了？" answer="……" %}
+    list：作品清單（page.works 或 p.works）；nums：第幾件（一或兩件，都要有 img）
+    kicker：小標，預設「先看照片」；ask：要讀者看什麼；answer：可省，收在「看答案」裡（可含 HTML）
+    tags：兩張的代號，預設「左,右」；id：可省
+    stack：true＝手機上下排（第一張是橫的、人很小時用；問題裡就別寫「左邊」「右邊」）
+  圖一律用作品清單裡同一張評論引用小圖，所以 credit、連結都跟著清單走。
+  放自己的寫真集：不給 list，改給 book（_data 裡的寫真集資料）；nums 是第幾張（一到四張），圖從 Flickr 出。
+    caps：每張下面的字，用「|」分開（不給就寫「第 N 張〈標題〉」）；alts：替代文字，同樣用「|」分開
+  例：{% include photography/look-pair.html book=site.data.swanky_ji_blue_hour_lingers nums="8,10,13" ask="……" answer="……" %}
+{%- endcomment -%}
+{%- assign pr_nums = include.nums | split: ',' -%}
+{%- assign pr_tags = include.tags | default: '左,右' | split: ',' -%}
+{%- assign pr_caps = include.caps | split: '|' -%}{%- assign pr_alts = include.alts | split: '|' -%}
+{%- case pr_nums.size -%}{%- when 1 -%}{%- assign pr_cls = '' -%}{%- when 2 -%}{%- assign pr_cls = ' is-two' -%}{%- when 3 -%}{%- assign pr_cls = ' is-three' -%}{%- else -%}{%- assign pr_cls = ' is-four' -%}{%- endcase -%}
+<div class="pl-pair"{% if include.id %} id="{{ include.id }}"{% endif %}>
+  {%- unless include.kicker == '' %}<p class="pl-pair-kicker">{{ include.kicker | default: '先看照片' }}</p>{% endunless %}
+  {%- if include.ask %}<p class="pl-pair-ask">{{ include.ask }}</p>{% endif %}
+  <div class="pl-pair-figs{{ pr_cls }}{% if include.stack %} is-stack{% endif %}">
+    {%- if include.book %}{% for n in pr_nums %}
+    {%- assign pr_no = n | strip | plus: 0 -%}{%- assign p = include.book.photos | where: "order", pr_no | first -%}
+    {%- capture pr_cap %}{% if pr_caps[forloop.index0] %}{{ pr_caps[forloop.index0] }}{% else %}第 {{ pr_no }} 張〈{{ p.title }}〉{% endif %}{% endcapture %}
+    <figure>
+      <a class="portfolio-lightbox" data-gallery="pl-pair-own" data-type="image" href="{% include flickr/url.html id=p.flickr_id image=p.image %}" data-description="{{ include.book.title | escape }} No.{{ pr_no }}〈{{ p.title | escape }}〉" aria-label="放大看：第 {{ pr_no }} 張〈{{ p.title | escape }}〉"><img {% include flickr/source.html id=p.flickr_id image=p.preview sizes="(max-width: 767px) 46vw, 320px" %} width="{{ p.width }}" height="{{ p.height }}" alt="{{ pr_alts[forloop.index0] | default: p.alt | escape }}" decoding="async"></a>
+      <figcaption>{{ pr_cap }}</figcaption>
+    </figure>
+    {%- endfor %}{% else %}{% for n in pr_nums %}
+    {%- assign pr_i = n | strip | minus: 1 -%}{%- assign w = include.list[pr_i] -%}{%- assign ti = forloop.index0 %}
+    <figure>
+      {%- capture pr_cap %}{{ w.title }}，{{ w.year }}，{{ w.where }}。{{ w.credit }}{% endcapture %}
+      <a class="portfolio-lightbox" data-gallery="pl-pair" data-type="image" href="{{ w.img | relative_url }}" data-description="{{ pr_cap | escape }}" aria-label="放大看：{{ w.title | escape }}"><img src="{{ w.img | relative_url }}" width="{{ w.img_w }}" height="{{ w.img_h }}" alt="{% if w.alt %}{{ w.alt | escape }}{% else %}{{ w.title | escape }}（{{ w.year }}，{{ w.where }}館藏）{% endif %}" decoding="async"></a>
+      <figcaption>{% if pr_nums.size > 1 %}<b>{{ pr_tags[ti] }}</b>{% endif %}{% if w.zh %}{{ w.zh }}{% else %}{{ w.title }}{% endif %}，{{ w.year }}<small>{{ w.credit }}。<a href="{{ w.url }}" target="_blank" rel="noopener">看原作</a></small></figcaption>
+    </figure>
+    {%- endfor %}{% endif %}
+  </div>
+  {%- if include.book %}
+  <p class="pl-pair-src">史旺基作品《{{ include.book.title | remove: '《' | remove: '》' }}》。<a href="{{ '/photography/' | append: include.book.slug | append: '/' | relative_url }}">看整本</a></p>
+  {%- endif %}
+  {%- if include.answer %}
+  <details class="pl-pair-more"><summary>{{ include.more | default: '看答案' }}</summary><p>{{ include.answer }}</p></details>
+  {%- endif %}
+</div>

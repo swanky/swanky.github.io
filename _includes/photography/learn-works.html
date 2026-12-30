@@ -9,13 +9,20 @@
     img_w、img_h：小圖實際像素（有 img 時要填，避免版面跳動）
     credit：有 img 時必填，照館藏頁的 © 寫法
   有 img：圖左文右（手機上下），圖顯示寬 ≤320px，lazy，頁面有 use_glightbox 時點圖放大；圖下小字是 credit。
-  沒有 img：維持純文字列。tests/photo-learn-images.test.mjs 會檢查 credit、url、檔案尺寸。
+  只有一件時不印編號，圖靠左放大。
+  skip（可省）：前面已經用 look-pair 並排看過的第幾件，例如 "1,2"；清單跳過它們，編號照舊。
+  沒有 img：維持純文字列。同一組裡有別件附圖時，寫明這件沒附圖、下一件有圖的是第幾件，讀者才不會以為是圖沒載完。tests/photo-learn-images.test.mjs 會檢查 credit、url、檔案尺寸。
 {%- endcomment -%}
-<ol class="pl-works">
+{%- assign wk_skip = include.skip | default: '' | split: ',' -%}
+{%- assign imgs_n = 0 -%}{%- for w in include.works -%}{%- if w.img -%}{%- assign imgs_n = imgs_n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+<ol class="pl-works{% if include.works.size == 1 %} is-single{% endif %}">
   {%- for w in include.works %}
+  {%- assign wk_i = forloop.index | append: '' -%}{%- if wk_skip contains wk_i -%}{%- continue -%}{%- endif %}
   {%- assign nn = forloop.index | prepend: '0' | slice: -2, 2 %}
   <li class="pl-work{% if w.img %} has-img{% endif %}">
+    {%- if include.works.size > 1 %}
     <span class="pl-work-num" aria-hidden="true">{{ nn }}</span>
+    {%- endif %}
     {%- if w.img %}
     {%- if w.alt %}{%- assign w_alt = w.alt -%}{%- else -%}{%- capture w_alt %}{{ w.title }}（{{ w.year }}，{{ w.where }}館藏）{% endcapture %}{%- endif %}
     {%- capture w_cap %}{{ w.title }}，{{ w.year }}，{{ w.where }}。{{ w.credit }}{% endcapture %}
@@ -32,6 +39,11 @@
     {%- endif %}
     <div class="pl-work-body">
       <h3 class="pl-work-title">{{ w.title }}<small>{% if w.zh %}{{ w.zh }}・{% endif %}{{ w.year }}</small></h3>
+      {%- if imgs_n > 0 and w.img == nil %}
+      {%- assign here = forloop.index -%}{%- assign next_nn = nil -%}
+      {%- for x in include.works offset: here -%}{%- if next_nn == nil and x.img -%}{%- assign next_nn = here | plus: forloop.index | prepend: '0' | slice: -2, 2 -%}{%- endif -%}{%- endfor %}
+      <p class="pl-work-noimg">這件沒有附小圖{% if next_nn %}，下一件有圖的是第 {{ next_nn }} 件{% endif %}</p>
+      {%- endif %}
       <p class="pl-work-look">{{ w.look }}</p>
       <a class="pl-work-link" href="{{ w.url }}" target="_blank" rel="noopener">到{{ w.where }}看原作<i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="visually-hidden">（另開新頁）</span></a>
     </div>
