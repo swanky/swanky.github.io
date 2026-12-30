@@ -1,0 +1,382 @@
+---
+layout: home
+title: 版本控制與自動測試：GitHub 實作
+seo_title: GitHub 第一次練習：開分支、看到紅叉、修成綠勾｜軟體工程入門
+description: 第一次用 GitHub 的動手練習。把報名名額從 30 人改成 40 人：開一條分支，看自動測試亮紅叉，修成綠勾，再合併回去。全程在瀏覽器裡做，三個檔案直接複製，約 25 分鐘。
+keywords: GitHub 教學,第一次 pull request,GitHub Actions 入門,自動測試,版本控制,分支,合併,持續整合,軟體工程入門,零基礎,史旺基
+permalink: /education/software-engineering/learn/first-pull-request/
+nav_active: education
+use_ai_learn: true
+course_name: 版本控制與自動測試：GitHub 實作
+course_free: true
+course_workload: PT25M
+verified: 2026-12-31
+aliases: [GitHub 練習, 第一次 PR, pull request, GitHub Actions, 紅叉, 綠勾, 開分支, 合併, 自動測試實作, 跟著做]
+og_image: /assets/img/se-learn/from-zero/z4-og.jpg
+og_image_width: 1200
+og_image_height: 630
+crumb: "GitHub 實作"
+---
+{%- assign zero = '/education/software-engineering/learn/from-zero/' | relative_url -%}{%- assign base = '/education/software-engineering/' | relative_url -%}
+<link rel="stylesheet" href="{{ '/assets/css/ai-learn/first-pr.css' | relative_url }}?v=20261231-1">
+<main id="main" class="education-page ae-page" data-act="mcp">
+  <header class="edu-hero">
+    <div class="edu-container edu-hero__grid">
+      <div class="edu-hero__content">
+        <span class="edu-hero__status">免費練習，約 25 分鐘</span>
+        <span class="edu-eyebrow">軟體工程學習分享 × 跟著做</span>
+        <h1>{% include education/kt.html t="版本控制｜與自動測試：｜GitHub 實作" %}</h1>
+        <p class="edu-hero__lead">報名頁原本收 30 人。老師說換到大教室，可以收 40 人。只改一個數字，你敢直接改上線嗎？這一頁帶你在 GitHub 上真的做一次：開一條分支，看到紅叉，把它修成綠勾，再合併回去。前半段用手機就能玩，八個步驟要用電腦。</p>
+        <div class="edu-hero__actions">
+          <a class="edu-btn" href="#try">不用帳號，先試一次</a>
+          <a class="edu-btn edu-btn--ghost" href="#steps">直接做八個步驟</a>
+        </div>
+      </div>
+      <div class="fz-mock" role="img" aria-label="示意圖：一頁叫「名額改成 40 人」的修改申請。第一次送出「先改考題」，紅叉；第二次送出「再改名額」，綠勾；下面是合併按鈕。">
+        <p class="fz-mock__bar"><i></i><i></i><i></i><span>signup-practice</span></p>
+        <div class="fz-mock__body">
+          <p class="fz-mock__title">名額改成 40 人</p>
+          <p class="fp-row is-bad"><i class="fp-m"></i><b><small>第一次送出</small>先改考題</b><span>紅叉</span></p>
+          <p class="fp-row is-ok"><i class="fp-m"></i><b><small>第二次送出</small>再改名額</b><span>綠勾</span></p>
+          <p class="fz-mock__btn">合併回主線</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="why" class="ae-lesson">
+    <div class="edu-container">
+      <div class="ae-lesson__head">
+        <span class="ae-lesson__tag"><i class="bi bi-lightbulb" aria-hidden="true"></i>先懂道理</span>
+        <h2>{% include education/kt.html t="先懂三件事，｜再動手" %}</h2>
+      </div>
+      <div class="ae-prose"><p>這一頁說的「考題」，考的是程式，不是你。例如：已經有 39 個人，下一個報得到嗎？程式答對給綠勾，答錯給紅叉。</p></div>
+      <figure class="fp-fig">
+        <a class="portfolio-lightbox" data-gallery="first-pr" data-type="image" href="{{ '/assets/img/se-learn/first-pr/route.svg' | relative_url }}"><picture>
+          <source media="(max-width: 767px)" srcset="{{ '/assets/img/se-learn/first-pr/route-m.svg' | relative_url }}" width="600" height="900">
+          <img src="{{ '/assets/img/se-learn/first-pr/route.svg' | relative_url }}" width="1200" height="640" alt="路線圖。主線上原本是 30 人版，綠勾。開一條叫 limit-40 的分支：先改考題，程式還停在 30，紅叉；再改名額，兩題都對，綠勾。最後合併回主線，變成 40 人版，綠勾。紅叉只出現在分支上，主線一直是好的。">
+        </picture></a>
+      </figure>
+      <ol class="fp-why">
+        <li><h3>分支是一份副本</h3><p>主線是一起寫程式的人共用的那一份。你在分支上怎麼改，它都不動，像把海報影印一張來試畫，畫壞了，原本那張還是乾淨的。確認好了，再把修改合併回主線。</p></li>
+        <li><h3>每送出一次，就從頭重考一次</h3><p>自動測試是一份考題，電腦自己會批改。你每送出一次修改，GitHub 就開一台電腦，把整份考題從頭跑一遍，不會因為上次考過就跳過。全對給綠勾，錯一題給紅叉。</p></li>
+        <li><h3>紅叉是提醒，不是門鎖</h3><p>沒有另外設定的話，亮著紅叉，合併的按鈕還是按得下去。電腦負責說哪裡不對，要不要放行，由看的人決定。</p></li>
+      </ol>
+      <p class="ae-key"><small>只記一句</small>紅叉出現在分支上是好消息：你比使用的人早一步，知道程式壞了。</p>
+    </div>
+  </section>
+
+  <section id="try" class="ae-lesson ae-lesson--alt">
+    <div class="edu-container">
+      <div class="ae-lesson__head">
+        <span class="ae-lesson__tag"><i class="bi bi-hand-index-thumb" aria-hidden="true"></i>先試一次</span>
+        <h2>{% include education/kt.html t="不用帳號，｜先在這一頁｜試一次" %}</h2>
+      </div>
+      <div class="ae-prose"><p>任務：讓第 40 個人報得到，第 41 個人進不來。先按考題的「收 40 人」，看會怎樣，再想下一步按哪裡。</p></div>
+      <div class="fp-sim" data-fp-sim>
+        <div class="fp-sim__live">
+          <div class="fp-sim__q" role="group" aria-label="考題問的是"><p>考題問的是 <small>test_signup.py</small></p><p class="fp-sim__b"><button type="button" data-set="test:30" aria-pressed="true">收 30 人</button><button type="button" data-set="test:40" aria-pressed="false">收 40 人</button></p></div>
+          <div class="fp-sim__q" role="group" aria-label="程式裡的名額"><p>程式裡的名額 <small>signup.py</small></p><p class="fp-sim__b"><button type="button" data-set="limit:30" aria-pressed="true">30</button><button type="button" data-set="limit:40" aria-pressed="false">40</button></p></div>
+          <div class="fp-sim__q" role="group" aria-label="比較的符號"><p>比較的符號 <small>signup.py</small></p><p class="fp-sim__b"><button type="button" data-set="op:&lt;" aria-pressed="true">&lt;　小於</button><button type="button" data-set="op:&lt;=" aria-pressed="false">&lt;=　小於等於</button></p></div>
+        </div>
+        <div class="fp-sim__live">
+          <p class="fp-sim__c">程式：已經有幾人 <mark data-op>&lt;</mark> <mark data-limit>30</mark>，就再收一個<br>考題 1：有 <span data-t0>29</span> 人時，第 <mark data-t1>30</mark> 人要報得到<br>考題 2：有 <span data-t1>30</span> 人時，第 <mark data-t2>31</mark> 人不能進來</p>
+          <div class="fp-sim__o is-ok" data-out aria-live="polite"><i class="fp-m" aria-hidden="true"></i><b>綠勾</b><code>兩題都對</code><span></span></div>
+        </div>
+        <div class="fp-sim__off"><p>這個小模擬要打開瀏覽器的 JavaScript 才能按。四種結果先寫給你看：</p>
+          <ul class="fp-lines"><li>考題收 30 人，名額 30：綠勾，「兩題都對」。</li><li>考題收 40 人，名額還是 30：紅叉，「第 40 人報不到」。</li><li>考題收 40 人，名額也改成 40：綠勾，「兩題都對」。</li><li>把「小於」換成「小於等於」：紅叉，「第 41 人也進來了」。</li></ul></div>
+      </div>
+      <details class="ae-reveal"><summary>為什麼先改考題，不先改程式？</summary><div>先改考題，你會看到紅叉，這證明考題真的有在檢查「40 人」這件事。要是改完考題還是綠勾，就要懷疑考題根本沒考到。先寫一份會亮紅叉的考題，再把程式改到綠勾，最後把程式整理乾淨，這個順序叫<a href="{{ base }}techniques/tdd/">測試驅動開發（TDD）</a>。</div></details>
+    </div>
+  </section>
+
+  <section id="ai-exam" class="ae-lesson">
+    <div class="edu-container">
+      <div class="ae-lesson__head">
+        <span class="ae-lesson__tag"><i class="bi bi-chat-dots" aria-hidden="true"></i>請 AI 寫考題</span>
+        <h2>{% include education/kt.html t="AI 寫的考題，｜也會騙出綠勾" %}</h2>
+      </div>
+      <div class="ae-prose"><p>考題可以請 AI 寫。社團有一條規則：器材一次最多借 3 件。程式不小心寫錯了，剛好借 3 件的人會借不到。請 AI 寫三題考題來考它，AI 也真的考出來了，結果卻是綠勾：</p></div>
+      <div class="fp-duo">
+        <figure class="fp-ui"><div class="fp-ui__w"><p class="fp-ui__h">AI 寫的考題，跑完印出這三行</p><p class="fp-ui__log">借 2 件通過<br><b>未通過 借 3 件應該可以，程式卻拒絕了。</b><br>借 4 件通過</p><p class="fp-row is-ok"><i class="fp-m" aria-hidden="true"></i><b>GitHub 給的結果</b><span>綠勾</span></p></div><figcaption>這份考題真的放上 GitHub 跑過，三行字和綠勾都是跑出來的結果。<a href="https://github.com/swanky/signup-practice/pull/3" target="_blank" rel="noopener">打開那一次</a></figcaption></figure>
+        <div class="fp-duo__t"><p><b>問題出在哪？</b>它用 <code>try</code> 把錯誤接住，印一行「未通過」，再若無其事地跑完。GitHub 不看印出來的字，只看程式結束時交回的數字。這個數字是 Python 自動交的：一路跑到最後，交回 0，給綠勾；中途報錯停下來，交回 1，給紅叉。錯誤被接住，程式就一路跑到底了。</p><p><b>怎麼避開？</b>請 AI 寫的時候，多交代兩件事：不要用 <code>try</code> 把錯誤接住；全部都過，最後要印一句「三題都過」。這件事用手機就能試，複製下面這一段，貼進你平常用的 AI。</p></div>
+      </div>
+<div class="ae-copybox" data-copy="複製好了，貼進你的 AI">我有一條規則：社團器材一次最多借 3 件。
+下面是我的 Python 程式，放在 borrow.py。請寫一個測試檔 test_borrow.py，用 assert 考三題：借 2 件要借得到、借 3 件要借得到、借 4 件要被擋下來。每一題沒過的時候，要印出一句中文，說哪裡不對。
+有一題沒過，就直接停在那裡報錯，不要用 try 把錯誤接住。打 python3 test_borrow.py 就要真的考完三題，全部都過，最後印一句「三題都過」。
+先不要改我的程式。請用繁體中文告訴我：照我現在的程式，哪一題會過、哪一題不會過。
+
+def can_borrow(count):
+    return count &lt; 3</div>
+      <details class="ae-reveal"><summary>AI 回答了，怎麼對答案？</summary><div>「借 3 件」那一題應該不會過。規則說最多 3 件，程式卻寫小於 3。程式停在這一題，「借 4 件」這次就跑不到，修好再跑才考得到。AI 要是說三題都會過，請它一題一題算給你看。<br>再看一眼它寫的考題：裡面不應該有 <code>try</code>，最後一行會印「三題都過」。</div></details>
+      <details class="ae-reveal"><summary>為什麼一定要它印「三題都過」？</summary><div>因為還有一種綠勾，是一題都沒考。要是 AI 把每一題各包成一段（<code>def test_…</code>），卻沒有叫它們開始考，程式什麼都沒做就跑完了，交回 0，GitHub 照樣給綠勾。製作這一頁時放上去試過，真的是綠勾，一個字都沒印。<br>所以看到綠勾，再多看一眼：最後那句話有沒有印出來。</div></details>
+      <details class="ae-reveal"><summary>報名那題寫「小於」就對，為什麼這題不對？</summary><div>兩個 <code>count</code> 數的東西不一樣。報名那題數的是<b>已經有幾個人</b>：有 39 個人，再收一個剛好 40，所以寫小於 40。這一題數的是<b>這次要借幾件</b>：3 件本身就要借得到，所以要寫小於等於 3。寫界線以前，先問這個數字算的是誰。</div></details>
+      <details class="ae-reveal"><summary>程式和考題都請同一個 AI 寫，會不會一起錯？</summary><div>有可能，而且從綠勾看不出來。它要是把「最多 3 件」想成「不到 3 件」，程式寫小於 3，考題也考「借 3 件要被擋」，兩邊錯得一樣，照樣是綠勾。所以每一題的答案要由你先給，像上面那一段直接寫「借 3 件要借得到」，再請它寫。</div></details>
+    </div>
+  </section>
+
+  {% include education/team-band.html next="剛剛那個紅叉，在真的 GitHub 上去哪裡找" to="steps" %}
+
+  <section id="steps" class="ae-lesson ae-lesson--alt">
+    <div class="edu-container">
+      <div class="ae-lesson__head">
+        <span class="ae-lesson__tag"><i class="bi bi-laptop" aria-hidden="true"></i>換到電腦前</span>
+        <h2>{% include education/kt.html t="八個步驟：｜看到紅叉，｜再修成綠勾" %}</h2>
+      </div>
+      <div class="fp-lead">
+        <div class="ae-prose"><p>在真的 GitHub 上走一次，全程在瀏覽器裡。要貼的只有三個檔，加起來不到二十行。用的程式語言叫 Python，沒學過也沒關係，每一段下面都有白話。</p><p>卡住的時候，可以打開<a href="https://github.com/swanky/signup-practice" target="_blank" rel="noopener">做完的示範倉庫</a>來對照，八個步驟的修改都留在裡面。</p></div>
+        <figure class="fp-ui" style="max-width:420px"><div class="fp-ui__w"><p class="fp-ui__h">第三步做完，GitHub 上會出現這一筆</p><img src="{{ '/assets/img/se-learn/first-pr/my-actions.webp' | relative_url }}" width="640" height="128" alt="示範倉庫的執行紀錄：綠勾，Create test.yml，測試 #1。" loading="lazy" decoding="async"></div><figcaption>真畫面。你只是存了一個檔，沒有人按執行，是它自己跑的。</figcaption></figure>
+        <div class="ae-prose"><p>先準備一個 <a href="https://github.com/signup" target="_blank" rel="noopener">GitHub 帳號</a>：免費，滿 13 歲才能申請，有些國家規定的年齡更高。申請時要驗證信箱，沒驗證就開不了倉庫。</p>
+          <div class="fp-phone"><p>要貼程式，得用電腦。手邊只有手機，就先往下看，每一步都有畫面；也可以把這一頁傳給自己，晚點再做。</p>
+          <button type="button" class="fp-copy" data-fp-share hidden><i class="bi bi-share" aria-hidden="true"></i><span aria-live="polite">把這一頁傳給自己</span></button></div></div>
+      </div>
+      <details class="ae-reveal fp-gloss"><summary>畫面是英文的。先認得這八個字，忘了再回來看</summary><div><dl class="fp-words">
+        <div><dt>Repository<small>倉庫</small></dt><dd>放整包檔案的地方。</dd></div>
+        <div><dt>Commit<small>提交</small></dt><dd>存一個有說明的存檔點。在網頁上存檔就等於送出，所以每按一次，考題就重考一次。</dd></div>
+        <div><dt>Branch<small>分支</small></dt><dd>另外開一份來改，不會動到主線。</dd></div>
+        <div><dt>main<small>主線</small></dt><dd>一起寫程式的人共用的那一份。</dd></div>
+        <div><dt>Pull request<small>簡稱 PR</small></dt><dd>「我改好了，請看過再合併」的申請單。</dd></div>
+        <div><dt>Merge<small>合併</small></dt><dd>把分支上的修改放回主線。</dd></div>
+        <div><dt>Actions<small>自動跑考題</small></dt><dd>GitHub 幫你開電腦、跑考題的地方。</dd></div>
+        <div><dt>Checks<small>檢查結果</small></dt><dd>這張 PR 的考題過了沒。</dd></div>
+      </dl></div></details>
+      <ol class="fp-steps">
+        <li id="step-1"><h3>開一個練習用的倉庫</h3>
+          <div><ul class="fp-do">
+            <li>登入 GitHub，按右上角的 <b>＋</b>，選 <b>New repository</b>。</li>
+            <li>名字（Repository name）填 <code>signup-practice</code>。</li>
+            <li>選 <b>Private</b>，只有你看得到。</li>
+            <li>把 <b>Add README</b> 打開，其他格子都不用動，按 <b>Create repository</b>。</li>
+          </ul><p class="fp-see"><b>這時你會看到</b>一個新倉庫，裡面只有一個檔：README.md，用來寫說明。</p></div>
+          <div class="fp-pics"><figure class="fp-real" style="max-width:230px"><img src="{{ '/assets/img/se-learn/first-pr/gh-new-repo.webp' | relative_url }}" width="380" height="238" alt="GitHub 右上角的加號選單打開，第一項是 New repository，有橘框標出來。" loading="lazy" decoding="async"><figcaption>GitHub 的真畫面：右上角的 ＋，選第一項。</figcaption></figure><figure class="fp-ui"><div class="fp-ui__w"><p class="fp-ui__h">Create a new repository</p><div class="fp-ui__b"><p class="fp-ui__f"><small>Repository name</small><span>signup-practice</span></p><p class="fp-ui__o">Public</p><p class="fp-ui__o is-on">Private</p><p class="fp-ui__t">Add README<i>On</i></p><p class="fp-ui__g">Create repository</p></div></div><figcaption>下面這種白框是示意，只排出要填和要按的地方。</figcaption></figure></div>
+        </li>
+        <li id="step-2"><h3>放進前兩個檔案</h3>
+          <div><ul class="fp-do">
+            <li>按 <b>Add file</b>，選 <b>Create new file</b>。檔名填 <code>signup.py</code>，貼上報名的規則：</li>
+          </ul>
+<div class="ae-copybox fp-code" id="file-1" data-copy="複製好了，貼進 GitHub"><span class="ae-copybox__label">signup.py</span>LIMIT = 30
+
+def can_join(count):
+    return count &lt; LIMIT</div>
+<p class="fp-say">名額是 30。<b>已經報名的人數比 30 少，就還能再收一個。</b><code>count</code> 就是「已經有幾個人」。真的網站會去數名單，再把數字交給它；練習裡由考題直接給。</p>
+<ul class="fp-do">
+            <li>按 <b>Commit changes...</b>，跳出小視窗。說明那一格已經填好，不改也可以。下面維持選 <b>Commit directly to the main branch</b>，再按一次 <b>Commit changes</b>。</li>
+            <li>按最上面那一排的 <b>Code</b>（在 <b>Issues</b> 左邊，不是綠色那顆），回到倉庫首頁。同樣的做法，再放 <code>test_signup.py</code>，貼上兩題考題：</li>
+          </ul>
+<div class="ae-copybox fp-code" id="file-2" data-copy="複製好了，貼進 GitHub"><span class="ae-copybox__label">test_signup.py</span>from signup import can_join
+
+assert can_join(29), "第 30 人報不到"
+assert not can_join(30), "第 31 人也進來了"
+print("兩題都對")</div>
+<p class="fp-say">已經有 29 個人，下一位是第 30 人，要報得到。已經有 30 個人，再來的是第 31 人，要被擋下來。<code>assert</code> 的意思是「這句話一定要成立」。<b>有一題不成立，程式就停在那裡，印出 <code>AssertionError</code> 和引號裡那句話</b>，所以引號裡寫的是出了什麼事。</p>
+<p class="fp-see"><b>這時你會看到</b>倉庫裡除了 README.md，多了你放的兩個檔。這兩次直接存在主線上，因為現在還沒有東西會被弄壞。</p></div>
+          <div class="fp-pics"><figure class="fp-real" style="max-width:327px"><img src="{{ '/assets/img/se-learn/first-pr/gh-add-file.webp' | relative_url }}" width="654" height="114" alt="倉庫首頁上方的三個按鈕：Go to file、Add file、Code。" loading="lazy" decoding="async"><figcaption>真畫面：在綠色 Code 按鈕的左邊。</figcaption></figure><figure class="fp-ui"><div class="fp-ui__w"><p class="fp-ui__h">signup-practice</p><ul class="fp-ui__l"><li><i class="bi bi-file-earmark-text" aria-hidden="true"></i>README.md</li><li><i class="bi bi-file-earmark-text" aria-hidden="true"></i>signup.py</li><li><i class="bi bi-file-earmark-text" aria-hidden="true"></i>test_signup.py</li></ul></div></figure></div>
+        </li>
+        <li id="step-3" class="is-green"><h3>放進第三個檔，看第一個綠勾</h3>
+          <div><ul class="fp-do">
+            <li>按最上面的 <b>Code</b> 回到首頁，再按 <b>Add file</b> → <b>Create new file</b>。檔名填 <code>.github/workflows/test.yml</code>，最前面有一個點。打到斜線時，前面那幾個字會自動變成資料夾。</li>
+            <li>貼上這一段。每一行前面的空格都有意義，整段複製，不要自己打：</li>
+          </ul>
+<div class="ae-copybox fp-code" id="file-3" data-copy="複製好了，貼進 GitHub"><span class="ae-copybox__label">.github/workflows/test.yml</span>name: 測試
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 test_signup.py</div>
+<ul class="fp-do">
+            <li>照樣按兩次 <b>Commit changes</b>。</li>
+            <li>按上方的 <b>Actions</b>，點最上面那一筆。它的名字就是你剛才存檔的說明，沒改過的話是 <b>Create test.yml</b>。</li>
+            <li>點左邊的 <b>test</b>，再打開 <b>Run python3 test_signup.py</b> 那一行。</li>
+          </ul>
+<p class="fp-see"><b>這時你會看到</b>先是黃色圓點，代表正在跑；跑完變成綠勾，裡面寫著「兩題都對」。沒有人按「開始考」，是它看到新的修改，自己去考的。</p>
+<details class="ae-reveal"><summary>它怎麼知道要去考？這八行在說什麼</summary><div><ul class="fp-lines">
+            <li><code>on: push</code>有人送出修改，就開始考。</li>
+            <li><code>runs-on</code>跟 GitHub 借一台電腦。不用付錢：免費帳號每個月有 12 美元的額度，這份考題考一次用掉 0.006 美元。沒有綁信用卡的話，額度用完就停，不會扣錢。</li>
+            <li><code>uses: actions/checkout@v6</code>把你的檔案搬到那台電腦上。v6 是這個搬運工具的版本，跟你的程式無關。</li>
+            <li><code>run: python3 test_signup.py</code>跑考題。</li>
+          </ul></div></details></div>
+          <figure class="fp-ui" style="max-width:420px"><div class="fp-ui__w"><img src="{{ '/assets/img/se-learn/first-pr/my-job-green.webp' | relative_url }}" width="640" height="584" alt="示範倉庫的 test：succeeded，底下五步都打勾，第三步是 Run python3 test_signup.py。" loading="lazy" decoding="async"><p class="fp-ui__log"><b class="is-ok">兩題都對</b></p></div><figcaption>上半是真畫面。每一步前面的勾是灰色的，一樣是通過。黑底是打開 Run python3 test_signup.py 以後，那台電腦印出來的字。</figcaption></figure>
+        </li>
+        <li id="step-4"><h3>場地換大了，先改考題</h3>
+          <div><ul class="fp-do">
+            <li>按最上面的 <b>Code</b> 回到檔案清單，點 <code>test_signup.py</code>，按右上角的<b>鉛筆</b>。</li>
+            <li>第一題：<code>29</code> 改 <code>39</code>，「第 30 人」改「第 40 人」。</li>
+            <li>第二題：<code>30</code> 改 <code>40</code>，「第 31 人」改「第 41 人」。</li>
+            <li>按 <b>Commit changes...</b>。這次選 <b>Create a new branch</b> 開頭的那一個，把原本的分支名字刪掉，填 <code>limit-40</code>，按 <b>Propose changes</b>。</li>
+            <li>下一頁的標題改成「名額改成 40 人」，按 <b>Create pull request</b>。</li>
+          </ul><p class="fp-see"><b>這時你會看到</b>一張新的 PR，就是「我改好了，請看過再合併」的申請單。這次由你自己看，之後也可以請同學看。還沒合併，所以主線還是收 30 人，你改的東西都在分支 <code>limit-40</code> 上。</p></div>
+          <div class="fp-pics"><figure class="fp-real" style="max-width:225px"><img src="{{ '/assets/img/se-learn/first-pr/gh-pencil.webp' | relative_url }}" width="450" height="88" alt="檔案上方的一排小按鈕：Raw、複製、下載，橘框標出右邊的鉛筆。" loading="lazy" decoding="async"><figcaption>真畫面：鉛筆在這一排。</figcaption></figure><figure class="fp-real" style="max-width:480px"><img src="{{ '/assets/img/se-learn/first-pr/gh-propose.webp' | relative_url }}" width="956" height="414" alt="存檔視窗的下半：上面一項是直接存到 main，下面一項是替這次修改開一條新分支並送出 pull request，橘框標出來，選的是下面這項；再下面是分支名字欄，和綠色的 Propose changes 按鈕。" loading="lazy" decoding="async"><figcaption>真畫面，也是整個練習最重要的一格：選下面那個，名字換成 <code>limit-40</code>。</figcaption></figure></div>
+        </li>
+        <li id="step-5" class="is-red"><h3>看紅叉在說什麼</h3>
+          <div><ul class="fp-do">
+            <li>留在 PR 那一頁，看 <b>Update test_signup.py</b> 那一行的最右邊，等圓點變成紅叉。GitHub 可能會寄信跟你說檢查沒過，那是正常的。</li>
+            <li>按上方的 <b>Checks</b>，再按左邊的<b>測試</b>，再按 <b>test</b>。</li>
+            <li>紅色的那一步沒有自己打開的話，按它一下。</li>
+          </ul><figure class="fp-real" style="max-width:410px"><img src="{{ '/assets/img/se-learn/first-pr/my-checks.webp' | relative_url }}" width="820" height="368" alt="示範倉庫的 PR：上方分頁停在 Checks，底下是紅叉和 Update test_signup.py，左邊有一格寫著「測試 on: push」。橘框標出 Checks 和「測試」。" loading="lazy" decoding="async"><figcaption>真畫面，橘框是加上去的：先按 Checks，再按左邊的「測試」。</figcaption></figure><p class="fp-see"><b>這時你會看到</b><code>AssertionError: 第 40 人報不到</code>。考題要收 40 人，程式還停在 30 人。這不是你做錯了，是考題先往前走了一步。</p></div>
+          <figure class="fp-ui" style="max-width:420px"><div class="fp-ui__w"><img src="{{ '/assets/img/se-learn/first-pr/my-job-red.webp' | relative_url }}" width="640" height="584" alt="示範倉庫的 test：failed，五步裡只有 Run python3 test_signup.py 是紅叉，其他四步打勾。" loading="lazy" decoding="async"><p class="fp-ui__log"><b>AssertionError: 第 40 人報不到</b><br>Error: Process completed with exit code 1.</p></div><figcaption>上半是真畫面，黑底是紅色那一步打開以後的字。找 AssertionError 開頭的那一行：它上面幾行說停在哪個檔、第幾行；下面那行英文，是 GitHub 在說這一步沒過。</figcaption></figure>
+        </li>
+        <li id="step-6" class="is-green"><h3>在同一條分支上修好</h3>
+          <div><ul class="fp-do">
+            <li>按最上面的 <b>Code</b>，再按檔案清單上方寫著 <b>main</b> 的選單，換成 <code>limit-40</code>。</li>
+            <li>點 <code>signup.py</code>，按鉛筆，把 <code>LIMIT = 30</code> 改成 <code>LIMIT = 40</code>。</li>
+            <li>按 <b>Commit changes...</b>。這次選 <b>Commit directly to the limit-40 branch</b>，再按 <b>Commit changes</b>。</li>
+            <li>按 <b>Pull requests</b>，打開剛才那一張。</li>
+          </ul><p class="fp-see"><b>這時你會看到</b>同一張 PR 多了一個存檔點，考題又從頭跑了一次，這次是綠勾。不用再開新的 PR，因為這張申請單看的是整條 <code>limit-40</code>，分支多了什麼，它就跟著多什麼。</p></div>
+          <figure class="fp-real" style="max-width:340px"><img src="{{ '/assets/img/se-learn/first-pr/my-commits.webp' | relative_url }}" width="680" height="260" alt="示範倉庫這張 PR 的兩個存檔點：Update test_signup.py，紅叉，0 / 1；Update signup.py，綠勾，1 / 1。" loading="lazy" decoding="async"><figcaption>真畫面，在 PR 的 Commits 分頁：先改考題，紅叉；再改名額，綠勾。0 / 1 是一項檢查沒過，1 / 1 是過了。</figcaption></figure>
+        </li>
+        <li id="step-7"><h3>看過一遍，再合併</h3>
+          <div><ul class="fp-do">
+            <li>在 PR 按 <b>Files changed</b>，看自己改了什麼。紅底是拿掉的，綠底是新加的。應該只有兩個檔，三行紅、三行綠。</li>
+            <li>按 <b>Conversation</b> 回到 PR 首頁，捲到最下面，按 <b>Merge pull request</b>，再按 <b>Confirm merge</b>。</li>
+            <li>按 <b>Delete branch</b>。修改已經在主線上，這條分支用完了。</li>
+            <li>按最上面的 <b>Code</b>，打開 <code>signup.py</code>。</li>
+          </ul></div>
+          <div><p class="fp-see"><b>這時你會看到</b>名額寫的是 40。合併也算送出一次，主線會再考一遍，黃點等一下就變成綠勾。<br>想看那個紅叉，按 <b>Code</b> 回到首頁，再按檔案清單右上角的 <b>Commits</b>（前面有數字）。你的兩個存檔點都帶過來了，一紅一綠。<br>來報名的人這時候還看不到 40 人。主線改好以後，還要送上線，這一頁最後告訴你去哪裡看。</p></div>
+          <div class="fp-pics fp-pics--row"><figure class="fp-real" style="max-width:340px"><img src="{{ '/assets/img/se-learn/first-pr/my-files.webp' | relative_url }}" width="680" height="888" alt="示範倉庫的 Files changed。signup.py：紅底 LIMIT = 30，綠底 LIMIT = 40。test_signup.py：紅底兩行是 29、第 30 人和 30、第 31 人；綠底兩行是 39、第 40 人和 40、第 41 人。" loading="lazy" decoding="async"><figcaption>真畫面。紅圈裡一條橫線，是說檔案最後少按一次 Enter，不是錯。</figcaption></figure><figure class="fp-real" style="max-width:230px"><img style="max-width:161px" src="{{ '/assets/img/se-learn/first-pr/gh-merge.webp' | relative_url }}" width="322" height="78" alt="綠色的 Merge pull request 按鈕。" loading="lazy" decoding="async"><figcaption>真畫面：按這顆。它右邊還有小箭頭，是別的合併法，先不用管。</figcaption></figure><figure class="fp-real" style="max-width:375px"><img src="{{ '/assets/img/se-learn/first-pr/my-main.webp' | relative_url }}" width="750" height="528" alt="示範倉庫主線的紀錄，由新到舊：Merge pull request #1，綠勾；Update signup.py，綠勾；Update test_signup.py，紅叉；Create test.yml，綠勾。" loading="lazy" decoding="async"><figcaption>真畫面：主線的紀錄，最新的在最上面。</figcaption></figure></div>
+        </li>
+        <li id="step-8" class="is-red"><h3>自己弄壞一次，不要合併</h3>
+          <div><ul class="fp-do">
+            <li>在主線打開 <code>signup.py</code>，按鉛筆，把 <code>&lt;</code> 改成 <code>&lt;=</code>。</li>
+            <li>一樣選 <b>Create a new branch</b>，分支名字用它填好的就行。按 <b>Propose changes</b>，再按 <b>Create pull request</b>。</li>
+            <li>等到紅叉，照第五步打開 <b>Checks</b>，看它說什麼。</li>
+          </ul><p class="fp-see"><b>這時你會看到</b><code>AssertionError: 第 41 人也進來了</code>。只多打一個等號，就多放一個人進來。考題替你抓到了，可是沒有東西攔著合併的按鈕，按不按由人決定。</p><ul class="fp-do">
+            <li>按 <b>Conversation</b> 回到 PR 首頁，找到合併的按鈕。它還是按得下去。<b>不要按。</b></li>
+            <li>捲到最下面，按 <b>Close pull request</b>，再按 <b>Delete branch</b>。這次修改就作廢了。</li>
+          </ul></div>
+          <figure class="fp-ui"><div class="fp-ui__w"><p class="fp-ui__h">你這張 PR</p><ul class="fp-ui__l"><li class="is-bad"><i class="fp-m" aria-hidden="true"></i>test</li></ul><div class="fp-ui__b"><p class="fp-ui__g fp-ui__g--on">Merge pull request</p><p>不一定是綠色，可是按得下去。不要按。</p></div></div><div class="fp-ui__w fp-ui__w--2"><p class="fp-ui__h">有設規則的話</p><ul class="fp-ui__l"><li class="is-bad"><i class="fp-m" aria-hidden="true"></i>Merging is blocked</li></ul><div class="fp-ui__b"><p class="fp-ui__g fp-ui__g--off">Merge pull request</p><p>這樣才是真的被擋住。</p></div></div></figure>
+        </li>
+      </ol>
+      <div class="fp-done"><h3>做完了，你手上有這些</h3>
+        <ul><li>從開分支到合併，完整走過一次：分支、紅叉、綠勾、看過、合併。</li><li>兩個看得懂的紅叉，還知道是哪一行造成的。</li><li>一份之後可以照抄的 <b>test.yml</b>。</li></ul>
+        <p>下次同學傳來一句「我改好了」，你可以回他：開一張 PR 給我看。</p>
+        <p>不想留著這個倉庫的話，按 <b>Settings</b>，捲到最下面的 <b>Danger Zone</b>，按 <b>Delete this repository</b>。它會再問你幾次，還要打一次倉庫的名字。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stuck" class="ae-lesson">
+    <div class="edu-container fp-stuck">
+      <div class="ae-lesson__head">
+        <span class="ae-lesson__tag"><i class="bi bi-life-preserver" aria-hidden="true"></i>卡住了</span>
+        <h2>{% include education/kt.html t="卡住了，｜看這裡" %}</h2>
+      </div>
+      <details class="ae-reveal"><summary>倉庫開好了，卻找不到 Add file</summary><div>第一步的 <b>Add README</b> 沒有打開，倉庫還是空的。換個名字，照第一步再開一個最快。</div></details>
+      <details class="ae-reveal"><summary>Actions 裡沒有我的測試，只有一整頁範本</summary><div>第三個檔放錯地方了。位置要一字不差：<code>.github/workflows/test.yml</code>，最前面有一個點，workflows 最後有 s。照第三步，在對的位置再放一次，放錯的那個不用理它。範本上的 Configure 不要按。</div></details>
+      <details class="ae-reveal"><summary>紅叉，寫著 Invalid workflow file，左邊沒有 test</summary><div><code>test.yml</code> 的格式壞了，多半是哪一行前面的空格跑掉。打開它，按鉛筆，把內容全部刪掉，第三步那一段重新貼一次。它說的行數可能差一行。</div></details>
+      <details class="ae-reveal"><summary>紅叉，寫著 No module named 'signup' 或 No such file</summary><div>找不到檔案。第一個檔要叫 <code>signup.py</code>，第二個檔要叫 <code>test_signup.py</code>，少一個字母都不行。打開檔案、按鉛筆，就能改檔名。</div></details>
+      <details class="ae-reveal"><summary>紅叉，寫著 IndentationError</summary><div>有一行前面的空格不見了，最常見的是 <code>return</code> 那一行，前面要空四格。整段重新複製貼上最快。</div></details>
+      <details class="ae-reveal"><summary>紅叉，寫著 invalid character 或 non-printable character</summary><div>改字的時候打到全形了，例如 ４０、＝，全形的空格也算。把輸入法切成英文，刪掉再打一次。</div></details>
+      <details class="ae-reveal"><summary>紅叉，寫著別的 SyntaxError</summary><div>改字的時候多刪或多打了一個符號，常見的是引號。那個檔整段重新貼一次，再改一次字。</div></details>
+      <details class="ae-reveal"><summary>第五步是綠勾，或寫著「第 30 人報不到」</summary><div>還是綠勾，是第一題的 <code>29</code> 沒有改成 <code>39</code>。改完考題還是綠勾，就是它還沒考到新的規則。換到分支 <code>limit-40</code>，把那一題改好，紅叉就會出現。<br>寫著「第 30 人報不到」，是數字改了，引號裡的字忘了改。考題一樣有效，把字補上就好。</div></details>
+      <details class="ae-reveal"><summary>第六步改完，還是紅叉</summary><div>看它寫什麼。寫「第 41 人」或「第 31 人」也進來了，是第二題漏改了，<code>30</code> 和引號裡的字都要改。寫的還是「第 40 人報不到」，是名額沒有改在 <code>limit-40</code> 上：改到主線了，或又開了一條新分支。換到 <code>limit-40</code> 再改一次。</div></details>
+      <details class="ae-reveal"><summary>第四步不小心選了 Commit directly to the main branch</summary><div>不用重來。照樣把 <code>LIMIT</code> 改成 40，紅叉會變綠勾，在 Actions 看。只是第五到第七步這次沒有 PR 可看，改好以後直接做第八步，那一步會開分支和 PR。<br>差別在這裡：從紅叉到修好的這段時間，主線是紅的。別人這時候從主線拿去改，一開始就是紅叉，分不清是不是自己弄壞的。這就是要開分支的理由。</div></details>
+      <details class="ae-reveal"><summary>捲到最下面，找不到合併的按鈕</summary><div>你可能按過 <b>Try the Overview page</b>，開了新版的 PR 頁。新版把合併的按鈕放在最上面，第一個分頁也從 Conversation 改叫 Overview。想換回來，按同一個選單。</div></details>
+      <details class="ae-reveal"><summary>圓點一直是黃色的</summary><div>那台電腦還在準備，或正在跑。等一下再重新整理。等很久都沒動，可以看 <a href="https://www.githubstatus.com/" target="_blank" rel="noopener">GitHub 的狀態頁</a>，有時候是它那邊出了問題。</div></details>
+    </div>
+  </section>
+
+  <section id="yours" class="ae-lesson ae-lesson--alt">
+    <div class="edu-container">
+      <div class="ae-lesson__head">
+        <span class="ae-lesson__tag"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>帶回去用</span>
+        <h2>{% include education/kt.html t="換成｜你自己的程式" %}</h2>
+      </div>
+      <div class="ae-prose"><p>社團網頁、小遊戲、聊天機器人都行。程式裡只要有一條「到這裡為止」的規則，就能照這一頁的做法考它：</p></div>
+      <ol class="fz-flow">
+        <li><b>找一條界線</b><span>社團器材一次最多借 3 件、60 分以上及格、晚上 10 點以後不能預約。</span></li>
+        <li><b>寫三題考題</b><span>剛好到界線、少一個、多一個。會寫錯的地方，多半就在這三個。</span></li>
+        <li><b>換掉檔名</b><span>test.yml 只改最後一行的檔名，換成你那份考題。其他的字和空格都不要動。</span></li>
+        <li><b>故意弄壞一次</b><span>把程式改錯，看得到紅叉，這份考題才算數。</span></li>
+      </ol>
+      <p class="ae-tip"><b>放上去以前，先看檔案裡有沒有密碼或金鑰（token）。</b>存進倉庫的東西，之後刪掉，紀錄裡還找得到。已經放上去的話，先到給你金鑰的那個網站，把舊的作廢、換一把新的，再來刪檔。</p>
+      <p class="ae-tip"><b>要開成公開的倉庫，先藏好你的信箱。</b>每個存檔點都記著是誰存的，公開以後，別人查得到你的信箱。到 GitHub 的 <b>Settings</b> → <b>Emails</b>，勾起 <b>Keep my email addresses private</b>，之後存的就換成匿名信箱，以前存的不會跟著變。</p>
+      <h3 class="ae-mt">你可能會問</h3>
+      <details class="ae-reveal"><summary>我的網頁是 JavaScript 寫的，也能這樣考嗎？</summary><div>可以。把「能不能報名」這條規則從網頁裡搬出來，自己放一個檔，再寫一份考題：
+<div class="ae-copybox fp-code" data-copy="複製好了"><span class="ae-copybox__label">signup.mjs</span>export function canJoin(count) {
+  return count &lt; 30;
+}</div>
+<div class="ae-copybox fp-code" data-copy="複製好了"><span class="ae-copybox__label">test_signup.mjs</span>import assert from 'node:assert';
+import { canJoin } from './signup.mjs';
+
+assert(canJoin(29), '第 30 人報不到');
+assert(!canJoin(30), '第 31 人也進來了');
+console.log('兩題都對');</div>
+<p class="fp-after">test.yml 最後一行的 <code>python3 test_signup.py</code> 換成 <code>node test_signup.mjs</code>，前面的空格和 <code>- run:</code> 不要動。跑 JavaScript 的工具叫 Node.js，GitHub 借你的那台電腦已經裝好了。</p>
+<p class="fp-after">原本的報名按鈕，這樣接回去：</p>
+<div class="ae-copybox fp-code" data-copy="複製好了"><span class="ae-copybox__label">index.html</span>&lt;meta charset="utf-8"&gt;
+&lt;button id="send"&gt;報名&lt;/button&gt;
+&lt;script type="module"&gt;
+import { canJoin } from './signup.mjs';
+const names = []; // 已經報名的人
+
+document.querySelector('#send').onclick = () => {
+  if (!canJoin(names.length)) return alert('額滿了');
+  names.push('新同學');
+};
+&lt;/script&gt;</div>
+<p class="fp-after"><code>names.length</code> 就是「已經有幾個人」。這份名單只放在你這一台的瀏覽器裡，重新整理就空了。真的報名頁，名單要放在大家共用的伺服器上，人數也要跟那裡拿。</p>
+<p class="fp-after">在電腦上直接點兩下打開這個檔，Chrome、Edge 和 Safari 會擋住 <code>import</code>，按鈕沒有反應。放上網，或用編輯器的預覽伺服器打開，就會動。</p></div></details>
+      <details class="ae-reveal"><summary>我的機器人用到 discord.py，要怎麼考？</summary><div><b>先試簡單的。</b>把「收到什麼字、要回什麼字」搬到另一個檔，那個檔不用寫 <code>import discord</code>，考題就跟報名頁一樣，test.yml 只改最後一行的檔名。<br><b>一定要連 discord.py 一起裝的話</b>，test.yml 換成這一份，黃底的四行是多出來的：
+<div class="ae-copybox fp-code fp-code--s" data-copy="複製好了，貼進 GitHub"><span class="ae-copybox__label">.github/workflows/test.yml（機器人）</span>name: 測試
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+<mark>      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install discord.py</mark>
+      - run: python3 test_bot.py</div>
+<p class="fp-after">啟動機器人的那一行（<code>client.run</code>）要放進 <code>if __name__ == "__main__":</code> 裡面，考題讀這個檔的時候，才不會真的跑去登入。其他套件照 GitHub 的 <a href="https://docs.github.com/en/actions/tutorials/build-and-test-code/python" target="_blank" rel="noopener">Python 範例</a>加。</p></div></details>
+      <details class="ae-reveal"><summary>想找同學來看我的 PR</summary><div>私人的倉庫只有你看得到，要先邀他：按 <b>Settings</b> → <b>Collaborators</b> → <b>Add people</b>，找他的帳號。他收信按接受以後，打開你的 PR，按 <b>Files changed</b>，把滑鼠移到某一行，按藍色的圖示就能留言。看完按上方的 <b>Review changes</b>（新版叫 Submit review），選<b>同意</b>（Approve）或<b>請你再改</b>（Request changes），再按 <b>Submit review</b> 送出。還沒送出以前，你看不到他寫的字。</div></details>
+      <details class="ae-reveal"><summary>怎麼讓紅叉真的擋得住？</summary><div>倉庫可以加一條規則：指定的測試沒過，就不能合併。在 <b>Settings</b> → <b>Branches</b> 裡設，GitHub 叫它 required status checks。公開的倉庫免費就能設，私人的倉庫要付費方案。預設不擋倉庫的主人；想連自己一起擋，再打開 Do not allow bypassing the above settings。</div></details>
+      <details class="ae-reveal"><summary>兩題都對，還有什麼不知道？</summary><div>這兩題只考人數。兩個人同時按下最後一個名額，會不會兩個都報到？這份考題完全不會發現。想看它怎麼發生，玩一次<a href="{{ base }}play/last-seat/">最後一個名額，誰搶到？</a><br>這種事也能寫成考題：<a href="{{ base }}consistency/#levels">交易處理與資料一致性</a>那一頁，「會做，想做得更好」那一格有一個檔案，讓兩個人真的同時按，先看它失敗，再加上保護。</div></details>
+      <details class="ae-reveal"><summary>真的在用的專案，也是這樣跑嗎？</summary><div>你現在看的這個網站也有一個 test.yml。每次把修改送上主線，GitHub 就把一千多條檢查跑一遍。<a href="{{ zero }}testing/#build">第四幕有摘出它的內容</a>，跟你剛剛貼的那個檔長得很像。<br>到 2026 年 12 月底，<a href="https://github.com/swanky/swanky.github.io/actions/workflows/test.yml" target="_blank" rel="noopener">紀錄</a>上跑過兩百多次，都是綠勾（紀錄只留 90 天，晚一點打開，次數會不一樣）。原因很普通：照這裡的規矩，送出以前要先在自己的電腦上跑同一份檢查，紅叉多半在那時候就修掉了。</div></details>
+    </div>
+  </section>
+
+  <section id="quiz" class="ae-quizband">
+    <div class="edu-container">
+      <div class="ae-quiz" data-ae-quiz="B">
+        <div class="ae-quiz__top"><span class="ae-quiz__badge"><i class="bi bi-bullseye" aria-hidden="true"></i>小測驗</span></div>
+        <p class="ae-quiz__q">同學的 PR 亮著紅叉。他說：「合併按鈕還按得下去，應該沒關係吧？」你怎麼回？</p>
+        <ul class="ae-quiz__opts">
+          <li><button type="button" class="ae-quiz__opt" data-option="A"><span class="ae-quiz__letter">A</span><span>按得下去，就代表 GitHub 檢查過了，合併吧</span></button></li>
+          <li><button type="button" class="ae-quiz__opt" data-option="B"><span class="ae-quiz__letter">B</span><span>先點開紅叉，看是哪一題沒過，修好再合併</span></button></li>
+          <li><button type="button" class="ae-quiz__opt" data-option="C"><span class="ae-quiz__letter">C</span><span>把沒過的那一題刪掉，紅叉就不見了</span></button></li>
+          <li><button type="button" class="ae-quiz__opt" data-option="D"><span class="ae-quiz__letter">D</span><span>多跑幾次，說不定等一下就變綠勾</span></button></li>
+        </ul>
+        <div class="ae-quiz__result" tabindex="-1" hidden>
+          <strong data-ae-verdict></strong> 按得下去，只代表沒有人設定要擋。紅叉已經說了哪一題沒過，先看它說什麼。
+          <ul class="ae-quiz__why">
+            <li><b>A</b>：GitHub 檢查過了，結果就是紅叉。</li>
+            <li><b>C</b>：考題不見了，錯還在，只是沒有人會告訴你。</li>
+            <li><b>D</b>：同樣的程式、同樣的考題，這兩題再跑一百次，結果都一樣。</li>
+          </ul>
+          <button type="button" class="ae-btn" data-ae-quiz-reset style="margin-top:.75rem">再試一次</button>
+        </div>
+        <details class="ae-reveal ae-quiz-answer-static"><summary>看答案</summary><div>B。按得下去只代表沒有人設定要擋；先看紅叉說哪一題沒過，修好再合併。</div></details>
+        <p class="ae-quiz__hint">答錯的話，回到<a href="#why" style="color:var(--ae-tip)">第三個道理</a>再看一次。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="next" class="ae-lesson">
+    <div class="edu-container">
+      <div class="ae-lesson__head"><span class="ae-lesson__tag"><i class="bi bi-signpost-split" aria-hidden="true"></i>接著看</span><h2>{% include education/kt.html t="合併之後，｜訪客什麼時候看得到？" %}</h2></div>
+      <div class="ae-prose"><p>你剛剛改的是倉庫裡的那一份。真的網站還要再走一段路，訪客才會看到 40 人。</p></div>
+      <p class="fp-next"><a class="edu-btn" href="{{ zero }}shipping/">第五幕：送上線</a><a class="edu-btn edu-btn--ghost" href="{{ zero }}writing-code/">第三幕：存檔點和分支</a><a class="edu-btn edu-btn--ghost" href="{{ zero }}testing/">第四幕：錯誤怎麼抓</a></p>
+      <details class="ae-src" id="sources"><summary>出處，還有哪些真的跑過</summary>
+        <p class="ae-source"><b>真的跑過的。</b>2026 年 12 月 31 日，在 GitHub 上開了<a href="https://github.com/swanky/signup-practice" target="_blank" rel="noopener">示範倉庫</a>，照八個步驟走過一遍，紅叉、綠勾和印出來的字都跟頁面一樣。騙出綠勾的那份考題是 Codex 寫的，放上去真的拿到綠勾；JavaScript 版的考題、discord.py 的設定檔，也各放上去跑過一次，都通過。小模擬的八種組合、「卡住了」裡的錯誤訊息和「一起想錯」那一段也都跑過，寫的是跑出來的原文。頁面上那一段提示詞，請 Codex 和 Claude 各寫兩次，考題都停在「借 3 件」報錯，最後一行都會印「三題都過」。</p>
+        <p class="ae-source"><b>沒有親手按過的。</b>示範倉庫的每一次修改是用指令送出的，不是在網頁上按的，所以按鈕的名稱和順序，是照 GitHub 官方說明核對。要登入才看得到的畫面沒有截圖。GitHub 常常改版，你看到的字不一樣時，以它的畫面為準。紅叉和綠勾的記號，GitHub 只留 90 天，過了以後，示範倉庫裡看不到，要看這一頁的截圖。25 分鐘是估計，沒有找人計時。</p>
+        <p class="ae-source"><b>畫面從哪裡來。</b>七張從示範倉庫截的（沒有登入），裁過邊，Checks 那張的橘框是加上去的。五張取自 <a href="https://github.com/github/docs" target="_blank" rel="noopener">GitHub Docs</a>，以 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 授權：加號選單、Add file、鉛筆、存檔視窗、合併按鈕，只裁過邊，橘框是原圖就有的。黑底的字照執行紀錄抄下來，要登入才看得到。其他白框是示意，只排出要填和要按的地方。</p>
+        <p class="ae-source">GitHub Docs：<a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories" target="_blank" rel="noopener">開倉庫</a>、<a href="https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files" target="_blank" rel="noopener">新增檔案（斜線會變資料夾、存到新分支）</a>、<a href="https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files" target="_blank" rel="noopener">編輯檔案</a>、<a href="https://docs.github.com/en/actions/get-started/quickstart" target="_blank" rel="noopener">第一個自動流程</a>、<a href="https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs" target="_blank" rel="noopener">看執行紀錄（沒過的會自動展開、設定檔壞掉時每存一次多一個紅叉）</a>、<a href="https://docs.github.com/en/actions/how-tos/create-and-publish-actions/set-exit-codes" target="_blank" rel="noopener">怎麼判定紅叉和綠勾</a>、<a href="https://docs.github.com/en/get-started/start-your-journey/hello-world" target="_blank" rel="noopener">合併與刪分支</a>、<a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches" target="_blank" rel="noopener">沒設規則時隨時可以合併、哪些方案能設</a>、<a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/closing-a-pull-request" target="_blank" rel="noopener">關掉 PR</a>、<a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/deleting-a-repository" target="_blank" rel="noopener">刪倉庫</a>、<a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service" target="_blank" rel="noopener">使用條款（滿 13 歲）</a>、<a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository" target="_blank" rel="noopener">邀請同學</a>、<a href="https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request" target="_blank" rel="noopener">看別人的 PR</a>、<a href="https://docs.github.com/en/account-and-profile/reference/email-addresses-reference" target="_blank" rel="noopener">信箱沒驗證不能做什麼</a>、<a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address" target="_blank" rel="noopener">藏好信箱</a>、<a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" target="_blank" rel="noopener">密碼放上去了先作廢</a>、<a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions" target="_blank" rel="noopener">免費額度</a>與<a href="https://docs.github.com/en/billing/reference/actions-runner-pricing" target="_blank" rel="noopener">每分鐘多少錢</a>、<a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository" target="_blank" rel="noopener">紀錄留 90 天</a>、<a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule" target="_blank" rel="noopener">規則在哪裡設</a>、<a href="https://docs.github.com/en/pull-requests/reference/pull-request-merges" target="_blank" rel="noopener">合併會帶進每一個存檔點</a>、<a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#run-name" target="_blank" rel="noopener">執行紀錄叫什麼名字</a>。借來的電腦上裝了什麼：<a href="https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2604-Readme.md" target="_blank" rel="noopener">Ubuntu 26.04 軟體清單</a>（有 Python 與 Node.js）。紅叉下面那行英文，是 <a href="https://github.com/actions/runner/blob/main/src/Runner.Worker/Handlers/ScriptHandler.cs" target="_blank" rel="noopener">GitHub 跑指令的程式</a>補上的。新版 PR 頁：<a href="https://github.blog/changelog/2026-11-05-new-pull-request-overview-page-in-public-preview/" target="_blank" rel="noopener">2026 年 11 月 5 日公告</a>。</p>
+      </details>
+    </div>
+  </section>
+</main>
+<script type="module" src="{{ '/assets/js/first-pr.js' | relative_url }}?v=20261231-1"></script>

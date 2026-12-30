@@ -362,7 +362,7 @@ for 誰, 已報名, 應該 in 題目:
       <p>有了建置，再往前一步，就是<b>持續整合</b>（continuous integration）：每個人的修改頻繁併回共用的那一份，每次併入都自動建置、自動跑全部測試。誰的修改讓測試沒過，當天就知道，而且知道是哪一次修改。</p>
       <p>是誰讓它自動的？倉庫裡的一個檔案。裡面寫兩件事：什麼時候開始、要跑哪些指令。GitHub 看到有人把修改送上來，就照這個檔案，開一台臨時的電腦把指令跑一遍。沒放這個檔案，測試就不會自己跑。這個網站自己就有一個：</p>
     </div>
-    <figure class="fz-dg" data-dg aria-label="這個網站自己的自動測試設定檔，摘出兩段。什麼時候開始：有人把修改送上主線。要跑什麼：一行指令 npm test，把一千一百多條檢查跑一遍。">
+    <figure class="fz-dg" data-dg aria-label="這個網站自己的自動測試設定檔，摘出兩段。什麼時候開始：有人把修改送上主線。要跑什麼：一行指令 npm test，把一千多條檢查跑一遍。">
       <figcaption class="fz-dg__cap">讓它自動跑的，就是倉庫裡的這個檔案<small>這個網站自己的 test.yml，摘出最重要的幾行</small></figcaption>
       <div class="fz-yml">
         <pre tabindex="0" aria-label="設定檔內容"><code>on:
@@ -372,12 +372,12 @@ for 誰, 已報名, 應該 in 題目:
         <pre tabindex="0" aria-label="設定檔內容"><code>runs-on: ubuntu-latest
 steps:
   - run: npm test</code></pre>
-        <p>{% include se-learn/k.html n="run" %}<span><b>要跑什麼</b>開一台臨時的電腦，把一千一百多條檢查跑一遍</span></p>
+        <p>{% include se-learn/k.html n="run" %}<span><b>要跑什麼</b>開一台臨時的電腦，把一千多條檢查跑一遍</span></p>
       </div>
       <p class="fz-dg__note">真的檔案在<a href="https://github.com/swanky/swanky.github.io/blob/master/.github/workflows/test.yml" target="_blank" rel="noopener">這裡</a>，每一次跑的結果在<a href="https://github.com/swanky/swanky.github.io/actions/workflows/test.yml" target="_blank" rel="noopener">這裡</a>，打勾是過，打叉是沒過。</p>
     </figure>
     <div class="ae-prose ae-mt">
-      <p>前面那段 Python 也接得上去，要多做一件事。GitHub 看不懂「沒過」兩個字，它看的是程式結束時交回的數字：0 是沒問題，其他數字就打叉（<a href="https://docs.github.com/en/actions/how-tos/create-and-publish-actions/set-exit-codes" target="_blank" rel="noopener">官方說明</a>）。所以要在最後補上：有任何一條沒過，就用 <code>sys.exit(1)</code> 結束。再把 <code>npm test</code> 換成跑那個檔案的指令。整份設定檔怎麼寫，照<a href="https://docs.github.com/en/actions/tutorials/build-and-test-code/python" target="_blank" rel="noopener">官方的 Python 範例</a>改。</p>
+      <p>前面那段 Python 也接得上去，要多做一件事。GitHub 看不懂「沒過」兩個字，它看的是程式結束時交回的數字：0 是沒問題，其他數字就打叉（<a href="https://docs.github.com/en/actions/how-tos/create-and-publish-actions/set-exit-codes" target="_blank" rel="noopener">官方說明</a>）。所以要在最後補上：有任何一條沒過，就用 <code>sys.exit(1)</code> 結束。再把 <code>npm test</code> 換成跑那個檔案的指令。整份設定檔怎麼寫，照<a href="https://docs.github.com/en/actions/tutorials/build-and-test-code/python" target="_blank" rel="noopener">官方的 Python 範例</a>改。想先看它動起來，有一份三個檔案直接複製的練習：<a href="{{ '/education/software-engineering/learn/first-pull-request/' | relative_url }}">在 GitHub 上看到紅叉，再修成綠勾</a>。</p>
       <p>報名頁裝上這個檔案之後，甲改好畫面、一合併，後面就會自己跑起來：</p>
     </div>
     <figure class="fz-dg" data-dg aria-label="流程圖：甲把改好的報名表畫面合併回大家共用的那一份，接著自動建置，把甲、乙、丙的程式碼組裝成一個能跑的報名頁，再自動跑全部測試。「確認信寄得出去」這一條測試沒過，系統通知甲是他這次的修改造成的；甲當天對欄位名稱、修好，再合併一次，這次全部通過。文字版在圖的下面，可以展開。">
