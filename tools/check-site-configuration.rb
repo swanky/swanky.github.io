@@ -154,6 +154,7 @@ options.zip(topics).each do |option, topic|
   abort "safety note" unless (option["data-hide-safety"] == "true") == !!topic["hide_safety_note"]
 end
 abort "Forminit ID" unless contact.css("script").any? { |s| s.text.include?("var FORM_ID = #{config.fetch('forminit_id').to_json};") }
+abort "report form ID" unless page("/human-design/").at_css("#hd-report-form")["data-form-id"] == config.fetch("forminit_id")
 
 # Check footer mail and service codes in compiled pages, including Liquid-generated CTAs.
 services = topics.map { |t| t.fetch("id") }

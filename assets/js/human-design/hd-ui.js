@@ -4,6 +4,7 @@ import { computeChart, computeChartSamples, computeChartUncertainty } from './hd
 import { HdError } from './hd-astro.js';
 import { createBirthForm } from './hd-form.js';
 import { isOfferSeen, OFFER_THRESHOLDS } from './hd-offer-visibility.js';
+import { REPORT_WORK } from './hd-report-excerpt.js';
 import { validateBirthInput, errorMessage, validationEventParams, FIELD_LABELS } from './hd-form-validate.js';
 import { mountChartCard, renderChartCard, exportChartPng } from './hd-svg.js';
 import { toHumanDesignChart } from './hd-adapter.js';
@@ -28,7 +29,6 @@ const state = {
   v2: false,
   sel: null,
   reportOfferViewed: false,
-  reportPreviewTracked: false,
   failedSubmits: 0,
 };
 // 表單（年月日時分/城市/手動時區/未知時間）＝hd-form.js factory；tz 與城市標籤狀態在 form 內。
@@ -262,7 +262,7 @@ function renderResult(chart, stability) {
 }
 
 // ---- 生成後付費報告下一步 ----
-// 只把主題、類型與 CTA 位置送進 GA4；姓名、出生資料與地點只留在使用者本機的 Email 草稿。
+// 只把主題、類型與按鈕位置送進 GA4；稱呼、信箱、問題與出生資料都不送。
 const REPORT_TOPICS = {
   career: '職涯定位與工作節奏',
   leadership: '帶人方式與團隊協作',
@@ -272,15 +272,19 @@ function selectedReportTopic() {
   return document.querySelector('input[name="hd-report-topic"]:checked')?.value || 'career';
 }
 
+function chartDigest(c) {
+  return `${TYPES[c.type].nameZh}／${AUTHORITIES[c.authority].nameZh}／人生角色 ${c.profile}／${DEFINITIONS[c.definition].nameZh}`;
+}
 
-// 申請信內容：郵件草稿與「複製申請內容」共用同一份，避免兩邊寫的不一樣。
-function buildReportMail() {
+// 申請內容。withBirth＝郵件草稿與「複製申請內容」用，訪客從自己的信箱寄出，寄之前看得到也刪得掉。
+// 網頁表單送出的版本不附出生資料：頁面承諾出生資料只走 email，等回信時再跟對方要。
+function buildReportRequest(withBirth) {
   const c = state.lastChart;
   if (!c) return null;
   const pad = (n) => String(n).padStart(2, '0');
-  const topicKey = selectedReportTopic();
-  const topicLabel = REPORT_TOPICS[topicKey] || REPORT_TOPICS.career;
-  const name = ($('hd-name')?.value || '').trim();
+  const topicLabel = REPORT_TOPICS[selectedReportTopic()] || REPORT_TOPICS.career;
+  const name = ($('hd-report-name')?.value || '').trim(); // 只看申請表這一格：清空就是不想給，不能改拿排盤時填的
+  const question = ($('hd-report-q')?.value || '').trim();
   const timeLabel = form.isUnknownTime()
     ? '不確定（本次以正午試算）'
     : `${pad(c.input.hour)}:${pad(c.input.minute)}`;
@@ -290,25 +294,26 @@ function buildReportMail() {
     '',
     `想分析的主題：${topicLabel}`,
     name ? `稱呼：${name}` : '',
-    `出生資料：${c.input.year}/${pad(c.input.month)}/${pad(c.input.day)} ${timeLabel}，${placeLabel}`,
-    `我的排盤摘要：${TYPES[c.type].nameZh}／${AUTHORITIES[c.authority].nameZh}／人生角色 ${c.profile}／${DEFINITIONS[c.definition].nameZh}`,
+    withBirth ? `出生資料：${c.input.year}/${pad(c.input.month)}/${pad(c.input.day)} ${timeLabel}，${placeLabel}` : '',
+    `我的排盤摘要：${chartDigest(c)}`,
     '',
     '我目前最想釐清的是：',
-    '（請在這裡補上一句即可）',
+    question || (withBirth ? '（請在這裡補上一句即可）' : '（還沒想好）'),
     '',
-    '我了解報告為 AI 輔助生成、人工校稿，預計 3 個工作天交付。',
+    withBirth ? '' : '（從網頁送出，沒有附出生資料。）',
+    '我了解報告為 AI 輔助生成、人工校稿，確認主題並付款後 3 個工作天內交付。',
   ].filter((line, index, arr) => line !== '' || arr[index - 1] !== '');
   return { subject: `[人類圖深度報告] ${topicLabel}`, body: lines.join('\n') };
 }
 
 function buildReportMailto() {
-  const mail = buildReportMail();
+  const mail = buildReportRequest(true);
   return mail ? inquiryMailto(mail.subject, mail.body) : inquiryMailto('人類圖深度報告申請');
 }
 
-// 備援：電腦沒有設定郵件程式時，mailto 按了不會有反應。改讓訪客複製內容，貼到自己的信箱寄出。
+// 備援：表單送不出去、或電腦沒有設定郵件程式時，讓訪客複製內容，貼到自己的信箱寄出。
 async function copyReportRequest() {
-  const mail = buildReportMail();
+  const mail = buildReportRequest(true);
   if (!mail) return;
   const text = `收件人：${contactEmail()}\n主旨：${mail.subject}\n\n${mail.body}`;
   let ok = true;
@@ -324,42 +329,106 @@ async function copyReportRequest() {
 function updateReportOffer() {
   const c = state.lastChart;
   if (!c) return;
-  setText('hd-report-personal-key', `${TYPES[c.type].nameZh} × ${AUTHORITIES[c.authority].nameZh} × ${c.profile}`);
-  const href = buildReportMailto();
-  const resultCta = $('hd-result-report-cta');
+  setText('hd-report-type', TYPES[c.type].nameZh);
+  setText('hd-report-excerpt', REPORT_WORK[c.type]);
+  setText('hd-report-personal-key', chartDigest(c));
+  // 下方方案卡：還沒排圖時是寄信，排好圖之後改成打開結果頁的申請表
   const detailCta = $('hd-cta-report');
-  if (resultCta) resultCta.href = href;
-  if (detailCta) detailCta.href = href;
+  if (detailCta) { detailCta.href = '#hd-result-offer'; detailCta.textContent = '申請我的深度報告 →'; }
 }
 
 function trackReportCta(position) {
-  if (!state.lastChart) return;
-  const topic = selectedReportTopic();
-  updateReportOffer();
-  gtag('event', 'hd_report_cta', {
-    type: state.lastChart.type,
-    topic,
-    position,
+  gtag('event', 'hd_report_cta', { type: state.lastChart.type, topic: selectedReportTopic(), position });
+}
+
+// ---- 網頁申請表（和 /contact/ 用同一個表單服務）----
+let forminitLoading = null;
+let reportFormFrom = 'result';
+function loadForminit() {
+  forminitLoading ??= new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://forminit.com/sdk/v1/forminit.js';
+    s.onload = resolve;
+    s.onerror = () => { forminitLoading = null; s.remove(); reject(new Error('forminit')); };
+    document.head.append(s);
   });
+  return forminitLoading;
+}
+
+function openReportForm(position) {
+  const box = $('hd-report-form');
+  const cta = $('hd-result-report-cta');
+  const done = $('hd-report-done');
+  if (!state.lastChart || !box || !cta || !done) return;
+  if (!done.hidden) { done.scrollIntoView({ block: 'center' }); return; } // 這張圖已經申請過
+  trackReportCta(position);
+  reportFormFrom = position;
+  const name = $('hd-report-name');
+  if (name && !name.value) name.value = ($('hd-name')?.value || '').trim();
+  box.hidden = false;
+  cta.hidden = true;
+  loadForminit().catch(() => {}); // 先載好，按送出時不用等
+  if (position !== 'result') box.scrollIntoView({ block: 'center' });
+  box.querySelector('input:checked')?.focus({ preventScroll: true });
+}
+
+async function submitReportForm(ev) {
+  ev.preventDefault();
+  const box = $('hd-report-form');
+  const send = $('hd-report-send');
+  const c = state.lastChart;
+  if (!c || !box || !send || send.disabled) return;
+  const email = $('hd-report-email').value.trim();
+  const name = $('hd-report-name').value.trim();
+  const trap = $('hd-report-trap').value;
+  // 欄位名稱是表單服務規定的格式（見 /contact/ 的說明）；不送網址，分享連結的網址裡可能有生日
+  const data = new FormData();
+  data.set('fi-sender-email', email);
+  if (name) data.set('fi-text-name', name);
+  data.set('fi-select-topic', 'hd_report');
+  data.set('fi-text-message', buildReportRequest(false).body);
+  data.set('fi-text-from_page', location.pathname);
+  try { const from = sessionStorage.getItem('first_touch'); if (from) data.set('fi-text-source', from); } catch (_) { /* 無痕模式讀不到就不帶 */ }
+  if (trap) data.set('_gotcha', trap);
+  send.disabled = true;
+  setText('hd-report-status', '送出中…');
+  try {
+    await loadForminit();
+    const res = await new window.Forminit().submit(box.dataset.formId, data);
+    if (res?.error) throw new Error(res.error.message || 'error');
+  } catch (_) {
+    send.disabled = false;
+    setText('hd-report-status', '沒有送出去。請再按一次，或改用下面的方式寄信給我。');
+    return;
+  }
+  send.disabled = false;
+  setText('hd-report-status', '');
+  setText('hd-report-done', `收到了，謝謝你。我會在 2 個工作天內回信到 ${email}。沒看到的話，先找一下垃圾信件匣。想省一步，可以先存一張上面的分享圖，回信時附上，就不用再打一次出生資料。`);
+  box.hidden = true;
+  $('hd-report-safe').hidden = true;
+  const done = $('hd-report-done');
+  done.hidden = false;
+  done.focus({ preventScroll: true });
+  done.scrollIntoView({ block: 'center' });
+  gtag('event', 'contact_form_submit', { service: 'hd_report', cta_position: `hd_${reportFormFrom}`, from_page: location.pathname, type: c.type, topic: selectedReportTopic() });
 }
 
 // 報告區事件規則（每次排盤各自重算）：
 // - hd_report_offer_viewed：區塊真的出現在畫面上才算（判斷規則見 hd-offer-visibility.js）。
 //   排盤前結果區是隱藏的、也沒有 lastChart，不會觸發；同一次排盤只送一次。
-// - hd_report_preview_opened：同一次排盤第一次展開示意才送；entry 分辨是從上方按鈕還是下方摺疊列打開。
-// - hd_report_cta：每次點申請按鈕都送（每次點都會開一封郵件草稿）；排盤前沒有結果可帶，不送。
+// - hd_report_cta：每次按「申請」都送，申請表打開；contact_form_submit（service=hd_report）：真的送出去才送。
+// - hd_report_mail／hd_report_copy：不用表單，改從自己的信箱寄。
+// 2026-12-31 改版前，hd_report_cta 是「打開郵件草稿」；前後比較時要記得意思不同。
 let offerObserver = null;
-let previewEntry = 'summary';
 
 function resetReportOfferTracking() {
   setText('hd-report-copy-status', '');
+  setText('hd-report-status', '');
   const copyBox = $('hd-report-copy-text');
   if (copyBox) { copyBox.hidden = true; copyBox.value = ''; }
   state.reportOfferViewed = false;
-  state.reportPreviewTracked = false;
-  // 換一張圖＝新的一次排盤：收起上一張圖展開過的示意，重新觀察區塊（觀察器重新掛上會立即回報目前可見狀態）
-  const preview = $('hd-report-preview');
-  if (preview?.open) preview.open = false;
+  // 換一張圖＝新的一次排盤：申請表收回去，重新觀察區塊（觀察器重新掛上會立即回報目前可見狀態）
+  for (const [id, hidden] of [['hd-report-form', true], ['hd-report-done', true], ['hd-report-safe', false], ['hd-result-report-cta', false]]) { const e = $(id); if (e) e.hidden = hidden; }
   const offer = $('hd-result-offer');
   if (offerObserver && offer) { offerObserver.unobserve(offer); offerObserver.observe(offer); }
 }
@@ -376,36 +445,22 @@ function initReportOfferTracking() {
     offerObserver.observe(offer);
   }
 
-  const preview = $('hd-report-preview');
-  const previewBtn = $('hd-report-preview-open');
-  const syncPreviewBtn = () => previewBtn?.setAttribute('aria-expanded', preview?.open ? 'true' : 'false');
-  syncPreviewBtn();
-  preview?.addEventListener('toggle', () => {
-    syncPreviewBtn();
-    const entry = previewEntry;
-    previewEntry = 'summary';
-    if (!preview.open || !state.lastChart || state.reportPreviewTracked) return;
-    state.reportPreviewTracked = true;
-    gtag('event', 'hd_report_preview_opened', { type: state.lastChart.type, position: 'result', entry });
-  });
-  // 上方的「先看報告長什麼樣」按鈕：展開下方示意並捲過去（手機上不必先滑過整個申請區）
-  on('hd-report-preview-open', 'click', () => {
-    if (!preview) return;
-    if (!preview.open) { previewEntry = 'inline_button'; preview.open = true; syncPreviewBtn(); }
-    preview.scrollIntoView({ block: 'start', behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    // 焦點移到示意的摺疊列：鍵盤與讀屏使用者從這裡接著往下讀（捲動已由上一行處理）
-    const summary = preview.querySelector('summary');
-    try { summary?.focus({ preventScroll: true }); } catch (_) { summary?.focus(); }
-  });
   // 「繼續看完整免費解讀」：順手把收合的深入區展開，點了就看得到內容
   on('hd-offer-free-link', 'click', () => { const l2 = $('hd-layer2'); if (l2) l2.open = true; });
-
-  document.querySelectorAll('input[name="hd-report-topic"]').forEach((input) => {
-    input.addEventListener('change', updateReportOffer);
+  on('hd-result-report-cta', 'click', () => openReportForm('result'));
+  on('hd-report-form', 'submit', submitReportForm);
+  // 按下去的當下才組信，主題和問題才會是最後填的
+  on('hd-report-mail', 'click', (ev) => {
+    if (!state.lastChart) return;
+    ev.currentTarget.href = buildReportMailto();
+    gtag('event', 'hd_report_mail', { type: state.lastChart.type, topic: selectedReportTopic() });
   });
-  on('hd-result-report-cta', 'click', () => trackReportCta('result'));
   on('hd-report-copy', 'click', copyReportRequest);
-  on('hd-cta-report', 'click', () => trackReportCta('details'));
+  on('hd-cta-report', 'click', (ev) => {
+    if (!state.lastChart) return;
+    ev.preventDefault();
+    openReportForm('details');
+  });
 }
 
 // 設計重點：把已算出的類型／權威／角色／定義原創解讀文案展開

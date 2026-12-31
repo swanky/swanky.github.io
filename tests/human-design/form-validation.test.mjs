@@ -9,6 +9,8 @@ import {
 } from '../../assets/js/human-design/hd-form-validate.js';
 import { matchCity, searchCities } from '../../assets/js/human-design/hd-cities.js';
 import { isOfferSeen, OFFER_THRESHOLDS } from '../../assets/js/human-design/hd-offer-visibility.js';
+import { REPORT_WORK } from '../../assets/js/human-design/hd-report-excerpt.js';
+import { TYPES } from '../../assets/js/human-design/hd-data-texts.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -201,15 +203,17 @@ test('hd-form：錯誤顯示在欄位旁（aria-invalid＋aria-describedby），
   assert.deepEqual(form.errorFields, []);
 });
 
-test('結果頁報告區：免費／報告對照、上方預覽按鈕、下一步說明；不新增任何價格', () => {
+const offerOf = (page) => page.slice(page.indexOf('<aside class="hd-result-offer"'), page.indexOf('</aside>', page.indexOf('<aside class="hd-result-offer"')));
+
+test('結果頁報告區：先讀原文、再看示範、最後才是價格和申請；免費對照還在；不新增任何價格', () => {
   const page = read('human-design/index.html');
-  const offer = page.slice(page.indexOf('<aside class="hd-result-offer"'), page.indexOf('</aside>', page.indexOf('<aside class="hd-result-offer"')));
-  assert.match(offer, /免費排盤已經給你/);
-  assert.match(offer, /深度報告多了這些/);
-  assert.match(offer, /<button type="button" class="hd-offer-preview-btn" id="hd-report-preview-open" aria-controls="hd-report-preview" aria-expanded="false">/);
-  assert.match(offer, /<ol class="hd-offer-steps"/);
+  const offer = offerOf(page);
+  const order = ['id="hd-report-excerpt"', 'class="hp-qa"', 'class="hd-offer-price"', 'id="hd-result-report-cta"', 'id="hd-report-form"', '<ol class="hd-offer-steps"', '免費排盤已經給你', '深度報告多了這些'].map((s) => offer.indexOf(s));
+  assert.ok(order.every((i) => i > 0), '缺少段落');
+  assert.deepEqual([...order].sort((a, b) => a - b), order);
+  // 站主 2026-09-15 裁可：免費的下一步（合盤、其他工具）排在付費報告前面
+  assert.ok(page.indexOf('id="hd-readout"') < page.indexOf('class="hd-next-steps"') && page.indexOf('class="hd-next-steps"') < page.indexOf(offer));
   assert.equal((offer.match(/NT\$/g) || []).length, 1, '報告區只能有原本那一個價格');
-  assert.match(page, /\.hd-offer-preview-btn \{[^}]*min-height: 46px;/);
   assert.match(page, /id="hd-error" role="alert"/);
   assert.match(read('human-design/relationship/index.html'), /id="hdc-error" role="alert"/);
 });
@@ -247,10 +251,55 @@ test('觀察門檻夠細：任何區塊高度下，可見量一越過條件，�
   }
 });
 
-test('報告區事件接線：每次排盤重設、預覽記錄入口、按鈕同步展開狀態', () => {
+test('報告原文節錄：五種類型各一段，和免費版的說明不重複', () => {
+  assert.deepEqual(Object.keys(REPORT_WORK).sort(), Object.keys(TYPES).sort());
+  for (const [type, text] of Object.entries(REPORT_WORK)) {
+    assert.ok(text.length > 80 && text.length < 200, type);
+    // 付費前給人看的那段，不能只是把免費解讀換句話說：連續 8 個字相同就算重複
+    for (let i = 0; i + 8 <= text.length; i++) assert.ok(!TYPES[type].desc.includes(text.slice(i, i + 8)), `${type}：${text.slice(i, i + 8)}`);
+  }
+});
+
+test('網頁申請表不送出生資料：只有信箱必填，說明和實際送出的內容一致', () => {
+  const page = read('human-design/index.html');
+  const ui = read('assets/js/human-design/hd-ui.js');
+  const formHtml = offerOf(page).match(/<form [\s\S]*<\/form>/)[0];
+  assert.deepEqual([...formHtml.matchAll(/<(?:input|textarea)[^>]* required/g)].length, 1);
+  assert.match(formHtml, /<input type="email" id="hd-report-email"[^>]* required>/);
+  assert.match(formHtml, /你的出生日期、時間和地點不會送出/);
+  assert.match(formHtml, /也會記下 IP 位址（看得出大概城市）和瀏覽器種類/); // 表單服務商文件寫明會自動記錄
+  assert.match(formHtml, /data-form-id="\{\{ site\.forminit_id \| escape \}\}"/);
+  assert.match(page, /出生資料一樣只走 email，不經任何第三方平台/);
+  const submit = ui.slice(ui.indexOf('async function submitReportForm'), ui.indexOf('// 報告區事件規則'));
+  assert.match(submit, /data\.set\('fi-text-message', buildReportRequest\(false\)\.body\)/);
+  assert.doesNotMatch(submit, /c\.input|cityLabel|location\.(href|hash|search)|buildReportRequest\(true\)/);
+  // 組信時，生日、時間、地點只能出現在「withBirth ?」那一行
+  const build = ui.slice(ui.indexOf('function buildReportRequest'), ui.indexOf('function buildReportMailto'));
+  const birth = /c\.input\.(?:year|month|day)|\$\{(?:time|place)Label\}/g;
+  const line = build.split('\n').find((l) => l.includes('出生資料：'));
+  assert.match(line, /^\s*withBirth \?/);
+  assert.doesNotMatch(build, /\$\('hd-name'\)/, '稱呼只能取自申請表，訪客清空就不送');
+  assert.equal(build.match(birth).length, line.match(birth).length);
+});
+
+test('報價用語：對外不寫內部說法「驗證價」', () => {
+  for (const file of ['human-design/index.html', 'human-design/relationship/index.html', 'human-design/sample-report/index.html', 'tarot/draw/index.html', '_data/divination_services.yml']) {
+    assert.doesNotMatch(read(file), /驗證價/, file);
+  }
+});
+
+test('單人報告的交付時點每一處都一樣：付款後 3 個工作天內', () => {
+  for (const file of ['human-design/index.html', 'human-design/sample-report/index.html', 'assets/js/human-design/hd-ui.js']) {
+    const hits = [...read(file).matchAll(/.{0,14}3 個工作天/g)].map((m) => m[0]).filter((t) => !/書面交付，/.test(t)); // 合盤另計
+    assert.ok(hits.length, file);
+    for (const t of hits) assert.match(t, /付款後 3 個工作天/, `${file}：${t}`);
+  }
+});
+
+test('報告區事件接線：每次排盤重設，申請、寄信、複製分開記', () => {
   const ui = read('assets/js/human-design/hd-ui.js');
   assert.match(ui, /state\.lastChart = chart;\s*resetReportOfferTracking\(\);/);
   assert.match(ui, /threshold: OFFER_THRESHOLDS/);
-  assert.match(ui, /hd_report_preview_opened', \{ type: state\.lastChart\.type, position: 'result', entry \}/);
-  assert.match(ui, /setAttribute\('aria-expanded'/);
+  assert.match(ui, /'contact_form_submit', \{ service: 'hd_report'/);
+  assert.match(ui, /'hd_report_mail', \{ type:/);
 });
