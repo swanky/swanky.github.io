@@ -23,6 +23,18 @@ test('送出攔截與成功事件都在', () => {
   assert.match(src, /gtag\('event', 'contact_form_submit'/);
 });
 
+test('隱私說明和實際送出的內容一致，兩張表單的說法相同', () => {
+  const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+  const note = src.match(/<p class="contact-note">([\s\S]*?)<\/p>/)[1];
+  // 兩個隱藏欄位：從哪一頁過來、最初從哪裡連到本站
+  assert.match(src, /name="fi-text-from_page"[\s\S]*name="fi-text-source"/);
+  assert.match(note, /從哪一頁點過來、最初從哪裡連到本站/);
+  // 表單服務商文件寫明會自動記錄 IP、瀏覽器種類
+  const service = '表單服務商 Forminit 負責轉寄，資料存放在歐盟（愛爾蘭），也會記下 IP 位址（看得出大概城市）和瀏覽器種類。';
+  assert.ok(note.includes(service));
+  assert.ok(read('human-design/index.html').includes(service));
+});
+
 test('每一種服務都有自己的開頭；兩種企業培訓和課程頁結尾的邀請一字不差', () => {
   const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
   const topics = JSON.parse(read('_data/contact_topics.json'));
