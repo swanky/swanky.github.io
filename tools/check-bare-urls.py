@@ -5,6 +5,7 @@
 有命中就列出「頁面  次數  第一個網址」並以 exit code 1 結束；全乾淨印 pages: 0。
 <a>、<script>、<style>、<code>、<pre>、<textarea>、<title> 裡的文字不算（程式碼範例本來就該顯示原網址）；
 <template> 裡的也不算（畫面上看不到，例如「複製這一頁的重點」要放進剪貼簿的那段字）。
+保留給範例用的網域（example.com、*.example）也不算：那是教材裡的假網址，做成連結會點到空的地方。
 nft/ 是獨立 mini-site、assets/ 是靜態資源，不掃。只用標準函式庫。
 """
 import os
@@ -15,6 +16,7 @@ from html.parser import HTMLParser
 SKIP_TAGS = ('a', 'script', 'style', 'code', 'pre', 'textarea', 'title', 'template')
 VOID_TAGS = ('br', 'img', 'meta', 'link', 'input', 'hr', 'source', 'wbr', 'area', 'base', 'col', 'embed', 'track')
 URL_RE = re.compile(r'https?://[^\s<>）)，；、」]+')
+EXAMPLE_RE = re.compile(r'https?://(?:[\w-]+\.)*(?:example\.(?:com|net|org)|[\w-]+\.example)(?:[/:?#]|$)', re.I)
 
 
 class BareUrlFinder(HTMLParser):
@@ -35,7 +37,7 @@ class BareUrlFinder(HTMLParser):
     def handle_data(self, data):
         if any(t in self.stack for t in SKIP_TAGS):
             return
-        self.hits.extend(m.group(0) for m in URL_RE.finditer(data))
+        self.hits.extend(u for u in URL_RE.findall(data) if not EXAMPLE_RE.match(u))
 
 
 def main():
