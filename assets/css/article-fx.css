@@ -167,6 +167,15 @@ html:not(.fx-js) .fx .fx-bar { display: none; }
 .fx-js .fx.is-paused .fx-notes > li.is-current::after,
 .fx-js .fx.is-done .fx-notes > li.is-current::after { transform: scaleX(1); }
 
+/* 按了才動（html.fx-manual）：說明下方的一排按鈕，說明那條進度線只有連續播放時才出現 */
+.fx .fx-steps { display: flex; gap: 10px; margin: 12px 0 0; }
+.fx .fx-steps .fx-btn { height: 46px; padding: 0 16px; font-size: 16px; }
+.fx .fx-steps .fx-s-next { flex: 1 1 auto; min-width: 9.5em; background: var(--fx-c, #E5A300); border-color: var(--fx-c, #E5A300); color: #1d1503; }
+.fx .fx-steps .fx-s-next:hover:not(:disabled) { background: #ffd76a; border-color: #ffd76a; color: #1d1503; }
+.fx .fx-steps .fx-s-next small { font-size: .88em; font-variant-numeric: tabular-nums; }
+html.fx-manual .fx:not(.is-playing) .fx-notes > li::after { content: none; }
+html:not(.fx-js) .fx .fx-steps { display: none; }
+
 .fx figcaption {
   margin: 12px 2px 0;
   color: var(--fx-muted);
@@ -241,6 +250,10 @@ html.fx-locked { overflow: hidden; }
   .fx .fx-bar { width: 100%; margin: 0; }
   .fx .fx-btn { height: 38px; min-width: 38px; }
   .fx .fx-play { margin-left: auto; }
+  .fx .fx-steps { gap: 8px; }
+  .fx .fx-steps .fx-btn { height: 46px; padding: 0 12px; }
+  .fx .fx-steps .fx-s-prev { flex: 0 0 46px; padding: 0; }
+  .fx .fx-steps .fx-s-prev span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .fx .fx-zoomer { display: none; }
   .fx .fx-notes > li { padding: 10px 12px 11px 42px; font-size: 15.5px; }
   .fx .fx-notes > li::before { left: 10px; }
@@ -248,5 +261,6 @@ html.fx-locked { overflow: hidden; }
 
 @media print {
   .fx { break-inside: avoid; box-shadow: none; }
-  .fx .fx-bar { display: none; }
+  .fx .fx-bar,
+  .fx .fx-steps { display: none; }
 }

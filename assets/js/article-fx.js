@@ -18,6 +18,9 @@
  *
  * 規則：畫好的樣子＝最後一步。沒有 JS、列印、系統設定「減少動態」時，直接顯示完整的圖和全部說明。
  * 看得到才播，離開畫面就停；每張圖都能暫停、重播、逐步看、放大。
+ *
+ * 「按了才動」：<html> 加上 fx-manual，捲到時只走第一步，後面等讀者自己按（長文、說明字多的圖用這個，才不會字還沒讀完圖就演完）。
+ * 說明下方會多一排「上一步／再看一次／下一步」，標題列留「連續播放」和放大。左右方向鍵也可以換步。
  */
 (function () {
   'use strict';
@@ -28,6 +31,7 @@
   if (!reduce.matches) root.classList.add('fx-js');
 
   var all = [];
+  var manual = root.classList.contains('fx-manual');
 
   function range(spec) {
     var out = {};
@@ -109,13 +113,50 @@
     if (this.el.hasAttribute('data-nozoom')) this.bZoom.hidden = true;
     head.appendChild(bar);
     this.bar = bar;
+    if (manual) this.stepBar();
+  };
+
+  /* 按了才動：說明下方的一排大按鈕 */
+  Fx.prototype.stepBar = function () {
+    var self = this;
+    [this.bPrev, this.pos, this.bNext, this.bAgain].forEach(function (n) { n.hidden = true; });
+    var bar = document.createElement('div');
+    bar.className = 'fx-steps';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', '「' + this.title + '」一步一步看');
+    this.sPrev = button('fx-s-prev', 'bi-chevron-left', '上一步', '上一步');
+    this.sRedo = button('fx-s-redo', 'bi-arrow-counterclockwise', '再看一次這一步', '再看一次');
+    this.sNext = button('fx-s-next', 'bi-chevron-right', '下一步', '下一步');
+    this.sPrev.addEventListener('click', function () { self.userGo(self.step - 1); });
+    this.sRedo.addEventListener('click', function () { self.redo(); });
+    this.sNext.addEventListener('click', function () { self.userGo(self.step >= self.count() ? 1 : self.step + 1); });
+    [this.sPrev, this.sRedo, this.sNext].forEach(function (n) { bar.appendChild(n); });
+    var after = Array.prototype.slice.call(this.el.querySelectorAll('.fx-notes')).pop() || this.stage;
+    after.after(bar);
+    this.el.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      e.preventDefault();
+      self.userGo(self.step + d);
+    });
+  };
+
+  /* 把這一步從頭再演一次 */
+  Fx.prototype.redo = function () {
+    var step = Math.max(1, this.step);
+    this.apply(step - 1);
+    void this.el.offsetWidth;
+    this.userGo(step);
   };
 
   /* 換一份步驟說明（例如全貌圖切換路線） */
   Fx.prototype.use = function (list) {
     this.el.querySelectorAll('.fx-notes').forEach(function (o) { o.hidden = o !== list; });
     this.notes = list;
-    this.replay();
+    if (!manual) { this.replay(); return; }
+    this.apply(0);
+    void this.el.offsetWidth;
+    this.userGo(1);
   };
 
   Fx.prototype.apply = function (step) {
@@ -146,6 +187,16 @@
     if (this.pos) this.pos.textContent = Math.max(step, 1) + ' / ' + n;
     if (this.bPrev) this.bPrev.disabled = step <= 1;
     if (this.bNext) this.bNext.disabled = step >= n;
+    if (this.sNext) {
+      var last = step >= n, at = Math.max(step, 1);
+      if (step <= 1 && document.activeElement === this.sPrev) this.sNext.focus({ preventScroll: true }); /* 按鈕一停用就會失去焦點，方向鍵也跟著失效 */
+      this.sPrev.disabled = step <= 1;
+      this.sNext.classList.toggle('is-last', last);
+      this.sNext.setAttribute('aria-label', last ? '看完了，從頭再看' : '下一步，第 ' + (at + 1) + ' 步，共 ' + n + ' 步');
+      this.sNext.innerHTML = last
+        ? '<span>從頭再看</span><i class="bi bi-skip-start-fill" aria-hidden="true"></i>'
+        : '<span>下一步</span><small>' + (at + 1) + '／' + n + '</small><i class="bi bi-chevron-right" aria-hidden="true"></i>';
+    }
     this.el.dispatchEvent(new CustomEvent('fx:step', { detail: { step: step, prev: prev, count: n, fx: this } }));
   };
 
@@ -244,7 +295,7 @@
     this.el.classList.toggle('is-paused', !this.playing && !this.done);
     this.el.classList.toggle('is-done', this.done);
     if (!this.bPlay) return;
-    var label = this.playing ? '暫停' : '播放';
+    var label = this.playing ? '暫停' : manual ? '連續播放' : '播放';
     this.bPlay.setAttribute('aria-label', label);
     this.bPlay.innerHTML = '<i class="bi ' + (this.playing ? 'bi-pause-fill' : 'bi-play-fill') + '" aria-hidden="true"></i><span>' + label + '</span>';
   };
@@ -289,7 +340,7 @@
 
   function init() {
     document.querySelectorAll('figure.fx').forEach(function (el) {
-      if (el.fx) return;
+      if (el.fx || el.hasAttribute('data-plain')) return; /* data-plain：只要外框，互動由那張圖自己處理 */
       el.fx = new Fx(el);
       all.push(el.fx);
     });
@@ -301,7 +352,9 @@
       entries.forEach(function (e) {
         var fx = e.target.fx;
         fx.inView = e.isIntersecting;
-        if (e.isIntersecting) { if (!fx.userPaused && !fx.done) fx.play(); } else fx.pause();
+        if (!e.isIntersecting) { fx.pause(); return; }
+        if (!manual) { if (!fx.userPaused && !fx.done) fx.play(); return; }
+        if (!fx.step) fx.userGo(1); /* 第一次看到：只走第一步，等讀者按 */
       });
     }, { rootMargin: '-24% 0px -26% 0px' });
     all.forEach(function (fx) { seen.observe(fx.el); mid.observe(fx.el); });
