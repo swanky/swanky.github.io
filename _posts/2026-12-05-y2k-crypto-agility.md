@@ -2,6 +2,7 @@
 title: "Y2K 有跨年期限，這次密碼遷移為什麼沒有午夜十二點？"
 seo_title: "Y2K 與後量子密碼遷移：為什麼沒有午夜十二點？Crypto Agility、CBOM 與台灣金融業指引（2026）"
 date: 2026-12-05
+last_modified_at: 2027-01-02
 published: true
 categories: [technical]
 tags: [Y2K, 後量子密碼學, Crypto Agility, CBOM, NIST, 密碼遷移]
@@ -30,7 +31,7 @@ keywords: Y2K,千禧蟲,後量子密碼學,PQC,Crypto Agility,密碼敏捷性,CB
 
 這篇不是要宣布加密已經被破解。截至本文資料截點，完整的 AES 和已經部署的後量子標準都沒有被實際攻破。我想問的是：Y2K 常被講成「花大錢買平安，結果什麼都沒發生」，如果用同一把尺看這一波 AI 與量子帶來的密碼學風險，會不會看錯該做的工程？
 
-先交代立場。我沒有 1999 年的值班故事可以講，下面的 Y2K 段落全部來自當年的官方報告、後來的報導與博物館典藏。文章後半會跟著一份**假設的合約**走一趟，那是我為了說明而編的例子，不是真實事件；談到該怎麼做的地方，是我讀完資料後的判斷，不是替哪一家公司做的稽核。**本文資料截點為 2026-12-05（Asia/Taipei）。**
+先交代立場。我沒有 1999 年的值班故事可以講，下面的 Y2K 段落全部來自當年的官方報告、後來的報導與博物館典藏。文章後半會跟著一份**假設的合約**走一趟，那是我為了說明而編的例子，不是真實事件；談到該怎麼做的地方，是我讀完資料後的判斷，不是替哪一家公司做的稽核。**本文原始資料截點為 2026-12-05（Asia/Taipei）。**演算法停用時程與圖 10 已依 NIST 2026 年 12 月 30 日公告更新，文末另新增[2026-12-30 技術細節與完整部署補充](#nist-2026-12-30-update)（補充段查證截點為 2027-01-02）。[[25]](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition)[[26]](https://csrc.nist.gov/projects/crypto-transitions/timelines)
 
 <div class="article-tldr">
   <span class="article-tldr-label">30 秒結論</span>
@@ -38,7 +39,7 @@ keywords: Y2K,千禧蟲,後量子密碼學,PQC,Crypto Agility,密碼敏捷性,CB
     <li><strong>Y2K 是技術債到期，不是病毒</strong>：兩位數年份加上系統互相依賴。後來看起來「沒事」，很大一部分是因為有人先盤點、修復、值班。</li>
     <li><strong>2026 年的威脅要分三層看</strong>：AI 找實作漏洞是現在的事；AI 參與找新的數學攻擊已有研究成果，截點時還沒有讓現行 NIST 標準失效；夠強的量子電腦對 RSA、ECC 的理論威脅很清楚，所需的機器還沒做出來。</li>
     <li><strong>這次沒有全世界共用的午夜十二點</strong>：資料要保密的年限，加上遷移要花的年限，一旦超過假設中的破解時間，就可能來不及。已經被攔截的密文，也不會因為你後來升級而變安全。</li>
-    <li><strong>我不建議立刻全面改成最新的後量子演算法</strong>：我會先做密碼資產清單（CBOM）、可替換的架構（Crypto Agility）和遷移演練。美國聯邦的 2030、2031、2035 年時程可以當規劃參考，不能直接當成台灣金融業或虛擬資產業者的法定期限。</li>
+    <li><strong>我不建議立刻全面改成最新的後量子演算法</strong>：我會先做密碼資產清單（CBOM）、可替換的架構（Crypto Agility）和遷移演練。NIST 已在 2026 年 12 月 30 日把 P-256、Ed25519 等小於 384 位元的橢圓曲線列為不建議使用，2027 年 12 月 31 日後不得再用它們產生新簽章或建立新金鑰。這些新日期和美國聯邦的 2030、2031、2035 年時程可以當規劃參考，不能直接當成台灣金融業或虛擬資產業者的法定期限。</li>
   </ul>
 </div>
 
@@ -59,6 +60,7 @@ keywords: Y2K,千禧蟲,後量子密碼學,PQC,Crypto Agility,密碼敏捷性,CB
       <li><a href="#agility">該先建立的是替換能力，不是「換成某一套後量子演算法」</a></li>
       <li><a href="#four-things">如果是我，會先做的四件事</a></li>
       <li><a href="#taiwan">台灣已經在寫「怎麼遷」，但沒有美國那種截止日</a></li>
+      <li><a href="#nist-2026-12-30-update">2026-12-30 補充：NIST 提前時程的技術細節與最新部署</a></li>
       <li><a href="#closing">不知道午夜何時到，就把換鎖練熟</a></li>
     </ol></li>
   </ol>
@@ -145,7 +147,7 @@ keywords: Y2K,千禧蟲,後量子密碼學,PQC,Crypto Agility,密碼敏捷性,CB
 | <span style="white-space:nowrap">2026-05-14</span> | NIST 宣布額外數位簽章徵選進入第三輪，九個候選，HAWK 是其中之一[[4]](https://www.nist.gov/news-events/news/2026/05/nine-candidates-advance-third-round-additional-digital-signatures-pqc) | 候選不是標準，也沒有部署 |
 | <span style="white-space:nowrap">2026-07-28</span> | Anthropic 發表用 Claude Mythos Preview 找到的兩項結果：對 HAWK 的改進攻擊，以及對 7 輪版 AES-128 的改進攻擊[[3]](https://www.anthropic.com/research/discovering-cryptographic-weaknesses) | 不是破解 AES；完整的 AES-128 有 10 輪 |
 | <span style="white-space:nowrap">2026-07-29</span> | HAWK 團隊撤回徵選（依 NIST 在第三輪公告上的附註）[[4]](https://www.nist.gov/news-events/news/2026/05/nine-candidates-advance-third-round-additional-digital-signatures-pqc) | 退出的是候選，不是任何上線中的系統 |
-| <span style="white-space:nowrap">2026-10-27</span> | NIST 發布定稿的 `IR 8547`，後量子密碼遷移的時程文件[[11]](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography) | 約束對象見[最後一節](#taiwan) |
+| <span style="white-space:nowrap">2026-10-27</span> | NIST 發布定稿的 `IR 8547`，後量子密碼遷移的時程文件[[11]](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography) | 其中的演算法狀態與日期，2026-12-30 起已由 NIST 新狀態頁取代[[26]](https://csrc.nist.gov/projects/crypto-transitions/timelines)；約束對象見[最後一節](#taiwan) |
 | <span style="white-space:nowrap">2026-11-16</span> | Anthropic 把一批格密碼的數學結果，私下交給密碼學事件審查小組（CIRG）的幾位成員[[12]](https://cirg.org/statements/1/) | 不是公開發表 |
 | <span style="white-space:nowrap">2026-11-30</span> | CIRG 發布初步評估；依《Nature》報導，Anthropic 同日公布演算法[[12]](https://cirg.org/statements/1/)[[13]](https://www.nature.com/articles/d41586-026-03913-3) | 評估的結論不是「標準已被攻破」 |
 | <span style="white-space:nowrap">2026-12-01</span> | 《Nature》刊出新聞報導；同日 arXiv 出現一篇以「Post-AI Cryptography」為題的預印本[[13]](https://www.nature.com/articles/d41586-026-03913-3)[[14]](https://arxiv.org/abs/2612.00760) | 新聞不是論文；預印本提出的是研究綱領，不是標準 |
@@ -248,7 +250,9 @@ Y2K 沒有這種角色。把兩件事並排，下表左欄是 1999 年以前的 
 
 </div>
 
-NIST 的 `IR 8547` 對前三列的處理是一致的：ECDSA、EdDSA、RSA 簽章，以及有限體與橢圓曲線上的 Diffie-Hellman 金鑰建立，表列都是 2030 年後 deprecated、2035 年後 disallowed。[[19]](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf) SHA-256 為什麼不在這張急迫名單上，碰撞、找原像與挖礦三個問題差在哪，比特幣那一篇用了一整節說明。
+NIST 在 2026 年 12 月 30 日提前了前三列的停用時程，各類演算法的期限不再相同。P-256、Ed25519 等小於 384 位元的橢圓曲線，現在已列為 deprecated（還能用，但要評估風險）；2027 年 12 月 31 日後，不得再用它們產生新簽章或建立新金鑰。模數至少 2048 位元的 RSA、safe-prime 群組的有限體 Diffie-Hellman（至少 2048 位元），以及 P-384、P-521、Ed448 這幾條 384 位元以上的常用曲線，2028 年 12 月 31 日後列為 deprecated，預計 2032 年 12 月 31 日後原則上列為 disallowed（K-409、B-409 等二元體曲線目前即為 deprecated）。使用 FIPS 186 類型參數的有限體 Diffie-Hellman 與 MQV，現在已不能用來建立新金鑰。盤點時，我會先找出用到較小橢圓曲線的系統。[[25]](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition)[[26]](https://csrc.nist.gov/projects/crypto-transitions/timelines)
+
+SHA-256 為什麼不在這張急迫名單上，碰撞、找原像與挖礦三個問題差在哪，比特幣那一篇用了一整節說明。
 
 AI 並沒有讓這張表上的傳統演算法一夕失效。破解雜湊、偽造簽章、解開對稱加密，是三個不同的問題，不能用同一則新聞回答。
 
@@ -325,21 +329,101 @@ Y2K 留下最實用的東西是演練。我會辦一次桌上推演：假設某�
 
 集保結算所更早動筆。它 115 年 4 月出刊的電子雙月刊第 285 期，楊耀仁的〈集保因應金融業的量子挑戰及後量子密碼遷移策略〉說明，集保是金管會遷移先導小組的成員，已完成資通安全等級系統的加密技術盤點。文章開頭那個小節標題就出自這一篇。[[5]](https://www.tdcc.com.tw/portal/zh/publication/special/285)
 
-美國的時程常被簡化成「2030 年到期」。依 NIST `IR 8547` 定稿版，其實是三層：
+美國的時程常被簡化成「2030 年到期」，實際上分成以下三層。前兩層的聯邦期限採自 2026 年 10 月的 NIST `IR 8547` 定稿版（12 月 30 日的新公告未說明這些聯邦日期是否變動）；第三層的 NIST 演算法停用時程，已在 2026 年 12 月 30 日提前：
 
-- **2035 年**：國家安全備忘錄 NSM-10 訂的聯邦整體遷移目標，仍然有效。
+- **2035 年**：國家安全備忘錄 NSM-10 訂的聯邦整體遷移目標，在 `IR 8547` 定稿時仍維持有效。
 - **2030 年 12 月 31 日與 2031 年 12 月 31 日**：行政命令 EO 14412 與 OMB 備忘錄 M-26-15 要求，聯邦政府最敏感的系統（高價值資產與高衝擊系統），金鑰建立要在前一個日期前採用後量子密碼，數位簽章在後一個日期前。
-- **2030 年後與 2035 年後**：NIST 會在 2030 年後把易受量子攻擊的公鑰密碼列為 deprecated（還能用，但資料擁有者要自己評估風險），2035 年後列為 disallowed（在 NIST 的標準與指引下不再允許）。
+- **NIST 演算法狀態**：P-256、Ed25519 等小於 384 位元的橢圓曲線，現在列為 deprecated，2027 年 12 月 31 日後列為 disallowed（在 NIST 的標準與指引下不再允許用於新簽章或建立新金鑰）。模數至少 2048 位元的 RSA、safe-prime 群組的有限體 DH 與 MQV（至少 2048 位元），以及 P-384、P-521、Ed448，2028 年 12 月 31 日後列為 deprecated，預計 2032 年 12 月 31 日後原則上列為 disallowed。原本保護資料時若仍獲允許，期限過後還可以驗證舊簽章，或為已受保護的資料重新計算金鑰。上述狀態與日期取代了 SP 800-131A 和 `IR 8547` 的遷移時程；`IR 8547` 原列的是 2030 年後 deprecated、2035 年後 disallowed。
 
-[[19]](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf)[[11]](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography)
+[[25]](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition)[[26]](https://csrc.nist.gov/projects/crypto-transitions/timelines)[[19]](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf)[[11]](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography)
 
 <figure class="ae-fig">
-  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/schedules.svg' | relative_url }}"><img width="1200" height="848" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/schedules.svg' | relative_url }}" alt="上排是金管會參考指引的四段建議時程，2026 到 2035 年，屬建議、沒有法定截止日。下排是美國聯邦的 2030、2031、2035 年期限，約束對象是美國聯邦機關。"></a>
-  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/schedules-m.svg' | relative_url }}"><img width="400" height="1198" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/schedules-m.svg' | relative_url }}" alt="上排是金管會參考指引的四段建議時程，2026 到 2035 年，屬建議、沒有法定截止日。下排是美國聯邦的 2030、2031、2035 年期限，約束對象是美國聯邦機關。"></a>
-  <figcaption>圖 10：兩條時間軸的年份很像，效力和適用對象不同。上排依金管會參考指引，下排依 NIST IR 8547。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/schedules.svg' | relative_url }}"><img width="1200" height="1120" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/schedules.svg' | relative_url }}" alt="上排是金管會參考指引的四段建議時程，2026 到 2035 年，屬建議、沒有法定截止日。中排是 NIST 在 2026 年 12 月 30 日更新的演算法狀態：P-256、Ed25519 等小於 384 位元的橢圓曲線現已不建議使用，2028 年 1 月 1 日起不得產生新簽章或建立新金鑰；模數至少 2048 位元的 RSA 與 P-384、P-521、Ed448，2029 年 1 月 1 日起不建議使用，預計 2033 年 1 月 1 日起原則上不允許。下排是美國聯邦的 2030、2031 年期限與 2035 年整體遷移目標，約束對象是美國聯邦機關。"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/schedules-m.svg' | relative_url }}"><img width="400" height="1550" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/schedules-m.svg' | relative_url }}" alt="上排是金管會參考指引的四段建議時程，2026 到 2035 年，屬建議、沒有法定截止日。中排是 NIST 在 2026 年 12 月 30 日更新的演算法狀態：P-256、Ed25519 等小於 384 位元的橢圓曲線現已不建議使用，2028 年 1 月 1 日起不得產生新簽章或建立新金鑰；模數至少 2048 位元的 RSA 與 P-384、P-521、Ed448，2029 年 1 月 1 日起不建議使用，預計 2033 年 1 月 1 日起原則上不允許。下排是美國聯邦的 2030、2031 年期限與 2035 年整體遷移目標，約束對象是美國聯邦機關。"></a>
+  <figcaption>圖 10：NIST 已在 2026 年 12 月提前演算法停用時程。上排是金管會參考指引，中排是 NIST 演算法狀態，下排是美國聯邦的遷移期限。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
 </figure>
 
-**這些日期約束的是美國聯邦機關，和它們往來的供應商會間接受影響。它們可以當規劃參考，不能直接當成台灣金融業或所有虛擬資產業者的法定期限。** 截至本文截點，我沒有查到台灣對金融業或虛擬資產業者訂出這樣的法定完成日。
+**這些日期約束的是美國聯邦機關，和它們往來的供應商會間接受影響。它們可以當規劃參考，不能直接當成台灣金融業或所有虛擬資產業者的法定期限。** 截至本文原始截點，我沒有查到台灣對金融業或虛擬資產業者訂出這樣的法定完成日。
+
+## 2026-12-30 補充：NIST 提前時程的技術細節與最新部署 {#nist-2026-12-30-update}
+
+2026 年 12 月 30 日，距離本文上線不到一個月，美國國家情報總監辦公室（ODNI）、國家網路總監辦公室（ONCD）、NSA、CISA 與 NIST 發布後續聯合聲明，點名應優先遷移的演算法；NIST 同一天推出新的演算法狀態頁，提供可下載的 JSON 與 CSV 資料表，正式取代 `SP 800-131A` 與 `IR 8547` 的舊轉換日期。本節補充這波改動背後的技術細節、狀態定義與最新業界部署（補充段查證截點為 2027-01-02，Asia/Taipei）。[[25]](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition)[[26]](https://csrc.nist.gov/projects/crypto-transitions/timelines)[[27]](https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography)
+
+### 為什麼突然提前？
+
+NIST 公告寫明兩項理由：朝向「密碼分析相關量子電腦」（cryptanalytically relevant quantum computer，CRQC）的進展持續，加上美國前沿超級智慧實驗室（NIST 原文寫 U.S. frontier SI labs）近期揭露、影響傳統公鑰演算法的密碼分析進展。NIST 評估近期研究後，仍對自家後量子標準有信心，因此加速切換。五機關聯合聲明說法相近，並註明這是接續 2026 年 12 月 2 日的聲明（12 月 2 日原文在 NSA 網站回應 403，本次未直接讀取）。[[25]](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition)[[27]](https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography)
+
+兩份美國官方文件都沒有交代是哪個演算法、用什麼方法、削弱了多少。Mozilla 在 12 月 3 日的文章中表示，這些發現的性質未向 Mozilla 揭露，但它理解至少有一種廣泛部署的公鑰密碼系統在傳統密碼分析上有重大進展。[[43]](https://blog.mozilla.org/en/mozilla/post-quantum-transition/) 這是 Mozilla 的理解，NIST 本身沒有這樣寫。
+
+### 四個狀態詞怎麼讀？停用後還有兩條例外
+
+新狀態頁引用 `SP 800-131A Rev. 3` 第 1.1.2 節的定義（Rev. 3 公開頁面目前為 2024 年 10 月 21 日初稿，定稿頁回應 404，以下直接採狀態頁文字）：[[26]](https://csrc.nist.gov/projects/crypto-transitions/timelines)[[30]](https://csrc.nist.gov/pubs/sp/800/131/a/r3/ipd)
+
+| 狀態 | 狀態頁的意思 | 白話 |
+| --- | --- | --- |
+| acceptable | 在指定的用法下核准使用 | 可以用 |
+| deprecated | 在指定的用法下仍可使用，但可能有某種程度的安全風險，依賴方必須審慎評估 | 還能用，但要自己評估風險 |
+| disallowed | 不再允許用於所述用途 | 這個用途不能再用 |
+| legacy use | 不能用來施加新的保護（加密、產生簽章、建立新金鑰）；若當初保護時演算法仍為 acceptable 或 deprecated，仍可處理已受保護資訊（解密、驗章、重算金鑰） | 不能再簽新的、加密新的，舊資料還能驗、還能解 |
+
+讀這份表有兩個細節容易漏掉：
+
+- **狀態看用途**：以 Ed25519 為例，CSV 資料表裡「產生簽章」在 2027 年底前是 deprecated、之後是 disallowed；「驗證簽章」在 2027 年底前同樣是 deprecated，之後轉為 legacy use。[[29]](https://csrc.nist.gov/csrc/media/Projects/crypto-transitions/data/crypto-status.csv)
+- **細表留了兩條組合例外**：總覽頁寫停用後的例外是 legacy use，而 CSV 細表另外明定，簽章產生被 disallowed 之後仍可作為雙重簽章（dual signature）的其中一個組成，金鑰建立被 disallowed 之後仍可作為核准複合式（混合）金鑰建立的其中一個輸入（例如與 ML-KEM 組合），前提是另一個組成仍獲准使用。[[29]](https://csrc.nist.gov/csrc/media/Projects/crypto-transitions/data/crypto-status.csv)
+
+### 演算法狀態矩陣、384 位元分界與 `secp256k1`
+
+狀態頁把小於 384 位元的橢圓曲線列成最早退場的一組，涵蓋 `P-224`、`P-256`、`Ed25519`、`K-233`、`B-233`、`K-283`、`B-283` 上的 ECDSA、EdDSA、ECDH 與 ECMQV；五機關聯合聲明則點名 DSA、已不建議使用的 Diffie-Hellman 群組（例如 IKE 群組 22、23、24）與橢圓曲線配對密碼最脆弱、應立即處理，並將 `P-384`、`P-521` 以外的素數體橢圓曲線列入加速遷移名單。[[26]](https://csrc.nist.gov/projects/crypto-transitions/timelines)[[27]](https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography)
+
+<figure class="ae-fig">
+  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/status-matrix.svg' | relative_url }}"><img width="1200" height="940" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/status-matrix.svg' | relative_url }}" alt="演算法狀態矩陣：P-256、Ed25519 等較小曲線現在是 deprecated，2028 年起 disallowed；模數至少 2048 位元的 RSA 與 P-384、P-521、Ed448 在 2029 年起 deprecated，2033 年起預計 disallowed；AES、SHA-256 以上與 ML-KEM、ML-DSA、SLH-DSA 維持 acceptable。"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/status-matrix-m.svg' | relative_url }}"><img width="400" height="1260" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/status-matrix-m.svg' | relative_url }}" alt="演算法狀態矩陣：P-256、Ed25519 等較小曲線現在是 deprecated，2028 年起 disallowed；模數至少 2048 位元的 RSA 與 P-384、P-521、Ed448 在 2029 年起 deprecated，2033 年起預計 disallowed；AES、SHA-256 以上與 ML-KEM、ML-DSA、SLH-DSA 維持 acceptable。"></a>
+  <figcaption>圖 11：依 NIST 演算法狀態頁（2026-12-30 更新）整理的新用途狀態。secp256k1 沒有列名。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+</figure>
+
+NIST 並未在公告中解釋為何以 384 位元為界，可查到的客觀分界是安全強度：`P-256` 與 `Ed25519` 為 128 位元，`P-384` 為 192 位元，`Ed448` 為 224 位元，`P-521` 為 256 位元。[[28]](https://csrc.nist.gov/csrc/media/Projects/crypto-transitions/data/crypto-status.json) 另有一個容易踩到的例外：`K-409`、`K-571`、`B-409`、`B-571` 雖在 384 位元以上，屬於二元體曲線，在 CSV 裡不論 ECDSA 簽章／驗章，還是 ECDH、ECMQV 金鑰建立，從 2027 年底前到 2032 年都已是 deprecated，2033 年起標為 disallowed 或 legacy use（整體 2032 年後停用在公告中仍寫作預計）。[[29]](https://csrc.nist.gov/csrc/media/Projects/crypto-transitions/data/crypto-status.csv)
+
+至於公鏈常用的 `secp256k1`（比特幣、以太坊）與 `X25519`，狀態頁、JSON 與 CSV 裡都**沒有出現這些名稱**（JSON 裡 `P-256` 的別名是 `secp256r1`，和 `secp256k1` 是不同曲線）。[[28]](https://csrc.nist.gov/csrc/media/Projects/crypto-transitions/data/crypto-status.json) 不過 ECDSA 列的附註寫明，凡屬 `SP 800-186` 或符合 FIPS 140 IG Annex C.A 的其他曲線，依其安全強度套用對應狀態；而 `SP 800-186`（2023 年 2 月）寫明 `secp256k1` 提供 128 位元安全強度、允許用於區塊鏈應用。[[29]](https://csrc.nist.gov/csrc/media/Projects/crypto-transitions/data/crypto-status.csv)[[31]](https://csrc.nist.gov/pubs/sp/800/186/final) 把兩者接起來看，`secp256k1` 似乎對應到較小曲線組，**但這是我的推論**——NIST 沒點名它，公鏈也不受 NIST 規範。錢包與託管系統盤點時應把 `secp256k1` 列進清單，同時不要對外誤稱它已被 NIST 停用；鏈上簽章升級機制可對照[比特幣那一篇]({{ '/technical/bitcoin-quantum-signatures/' | relative_url }})與 BIP 360 草案。[[48]](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki)
+
+把 `IR 8547`（2024 年 11 月初稿對 112 位元設 2030 deprecated／2035 disallowed，對 128 位元以上直接設 2035 disallowed；2026 年 10 月定稿統一成 2030／2035）和 12 月 30 日的新狀態頁放在同一條時間軸上，提前的幅度就很清楚。另須註記：JSON 來源清單中出現一筆「NIST IR 8547 Rev. 1」且沒有日期與網址，是否已發布尚未驗證；聯邦 2030、2031、2035 年期限（出自 NSM-10、EO 14412、OMB M-26-15）在新公告後是否另有調整也未驗證。[[19]](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf)[[28]](https://csrc.nist.gov/csrc/media/Projects/crypto-transitions/data/crypto-status.json)[[32]](https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf)[[38]](https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/)
+
+<figure class="ae-fig">
+  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/timelines-compare.svg' | relative_url }}"><img width="1200" height="790" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/timelines-compare.svg' | relative_url }}" alt="時間軸比較：IR 8547 定稿在 2030 年後 deprecated、2035 年後 disallowed；新狀態頁讓較小曲線現在就 deprecated、2028 年起 disallowed，RSA 與 P-384 等較大曲線 2029 年起 deprecated、2033 年起預計 disallowed。"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/timelines-compare-m.svg' | relative_url }}"><img width="400" height="1060" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/timelines-compare-m.svg' | relative_url }}" alt="時間軸比較：IR 8547 定稿在 2030 年後 deprecated、2035 年後 disallowed；新狀態頁讓較小曲線現在就 deprecated、2028 年起 disallowed，RSA 與 P-384 等較大曲線 2029 年起 deprecated、2033 年起預計 disallowed。"></a>
+  <figcaption>圖 12：IR 8547 定稿（2026 年 10 月）與 12 月 30 日新狀態頁的時程對照，下方為美國聯邦期限。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+</figure>
+
+### Shor vs Grover：為什麼 AES 與 SHA-256 沒有一起提前？
+
+Shor 演算法直接解開 RSA、Diffie-Hellman 與橢圓曲線所依賴的整數分解與離散對數難題，一旦夠大的容錯量子電腦出現，這些公鑰系統便不再安全。[[48]](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) Grover 演算法處理的則是無結構暴力搜尋，理論上只把步數降到平方根等級；NIST 後量子問答指出，量子硬體成本較高，加上要拿到完整平方根加速必須串行執行、難以像傳統攻擊大量平行，因此 Grover 對 AES 很可能幾乎沒有實際優勢，AES-128 未來數十年仍安全。[[37]](https://csrc.nist.gov/projects/post-quantum-cryptography/faqs)
+
+<figure class="ae-fig">
+  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/shor-grover.svg' | relative_url }}"><img width="1200" height="670" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/shor-grover.svg' | relative_url }}" alt="左欄 Shor 演算法針對 RSA、Diffie-Hellman 與橢圓曲線密碼；右欄 Grover 演算法對 AES 與雜湊只提供平方根等級加速，NIST 認為 AES-128 仍可用很久。"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/shor-grover-m.svg' | relative_url }}"><img width="400" height="840" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/shor-grover-m.svg' | relative_url }}" alt="左欄 Shor 演算法針對 RSA、Diffie-Hellman 與橢圓曲線密碼；右欄 Grover 演算法對 AES 與雜湊只提供平方根等級加速，NIST 認為 AES-128 仍可用很久。"></a>
+  <figcaption>圖 13：Shor 與 Grover 的差別。概念示意，不是破解時間或所需量子位元數的估計。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+</figure>
+
+新狀態表和這個區分一致：AES 演算法本身（個別加密模式仍須查原表，例如 ECB 已被禁用），以及 `SHA-256`／`384`／`512` 與 `SHA3-256`／`384`／`512` 在三個期間都維持 acceptable；只有較短的 `SHA-224`、`SHA-512/224`、`SHA3-224` 用於簽章與其他保護時為 deprecated、2030 年底後 disallowed。[[29]](https://csrc.nist.gov/csrc/media/Projects/crypto-transitions/data/crypto-status.csv)
+
+可立即遷移的後量子定稿標準仍是 2024 年 8 月 13 日發布的三份：金鑰封裝 `ML-KEM`（`FIPS 203`，含 512／768／1024 三組參數）、模組格簽章 `ML-DSA`（`FIPS 204`）與雜湊簽章 `SLH-DSA`（`FIPS 205`），連同有狀態雜湊簽章 LMS、XMSS 在三個期間皆為 acceptable。[[9]](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards)[[29]](https://csrc.nist.gov/csrc/media/Projects/crypto-transitions/data/crypto-status.csv)[[33]](https://csrc.nist.gov/pubs/fips/203/final)[[34]](https://csrc.nist.gov/pubs/fips/204/final)[[35]](https://csrc.nist.gov/pubs/fips/205/final) 另外兩項常被問到的候選——Falcon（將定名 `FN-DSA`、預計編成 `FIPS 206`）與錯誤更正碼備援方案 `HQC`（2025 年 3 月入選，當時預估 2027 年定稿）——目前都在標準化進行中，`FIPS 206` 草稿與定稿頁均回應 404。[[9]](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards)[[10]](https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption)[[36]](https://csrc.nist.gov/projects/post-quantum-cryptography)
+
+### 混合金鑰交換標準化，以及瀏覽器對 P-256 CA 的急迫期限
+
+傳輸層的混合金鑰交換已從實驗走向標準。IETF 於 2026 年 7 月發布資訊性文件 `RFC 9954` 定義 TLS 1.3 混合金鑰交換框架，並於 2026 年 8 月以標準軌 `RFC 10024` 定義三組混合協商：`X25519MLKEM768`（代碼點 `4588`／`0x11EC`）、`SecP256r1MLKEM768` 與 `SecP384r1MLKEM1024`。[[39]](https://www.rfc-editor.org/rfc/rfc9954.html)[[40]](https://www.rfc-editor.org/rfc/rfc10024.html)
+
+<figure class="ae-fig">
+  <a class="portfolio-lightbox d-none d-md-block" data-type="image" data-gallery="y2k-crypto-agility" href="{{ '/assets/img/technical/y2k-crypto-agility/hybrid-key-exchange.svg' | relative_url }}"><img width="1200" height="670" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/hybrid-key-exchange.svg' | relative_url }}" alt="用戶端與伺服器同時進行 X25519 與 ML-KEM-768 金鑰交換，兩個共享秘密組合後導出連線金鑰。"></a>
+  <a class="portfolio-lightbox d-block d-md-none" data-type="image" data-gallery="y2k-crypto-agility-m" href="{{ '/assets/img/technical/y2k-crypto-agility/hybrid-key-exchange-m.svg' | relative_url }}"><img width="400" height="770" loading="lazy" decoding="async" src="{{ '/assets/img/technical/y2k-crypto-agility/hybrid-key-exchange-m.svg' | relative_url }}" alt="用戶端與伺服器同時進行 X25519 與 ML-KEM-768 金鑰交換，兩個共享秘密組合後導出連線金鑰。"></a>
+  <figcaption>圖 14：X25519MLKEM768 的概念。混合模式保護的是傳輸中的金鑰交換，不等於簽章、憑證或靜態資料都已後量子化。 <span class="ae-fig__zoom">點圖放大</span></figcaption>
+</figure>
+
+各家公開部署現況如下：
+
+- **瀏覽器與傳輸庫**：Chrome 131 起將代碼點從舊版 Kyber 切換至最終版 ML-KEM 的 `0x11EC`。[[41]](https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html) Cloudflare 報告 2025 年 10 月最後一週人類發起流量多數已受後量子保護，主流瀏覽器、OpenSSL、Go 與近期 Apple 作業系統皆預設啟用 `X25519MLKEM768`，但來源站（origins）支援比例僅 3.7%。[[42]](https://blog.cloudflare.com/pq-2025/) Mozilla 2026 年 12 月 3 日公布 52% 的 Firefox TLS 交握已受保護，並會在無混合後量子可用時優先以 `P-384` 排在 `X25519` 與 `P-256` 前面。[[43]](https://blog.mozilla.org/en/mozilla/post-quantum-transition/)
+- **通訊軟體**：Signal 的 PQXDH 與 Apple iMessage 的 PQ3 皆採傳統橢圓曲線結合後量子金鑰交換的混合設計。[[46]](https://signal.org/blog/pqxdh/)[[47]](https://security.apple.com/blog/imessage-pq3/)
+- **憑證與 CA 急迫期限（比 NIST 2028 更早）**：Google 在 2026 年 12 月 11 日更新的公告中表示，Chrome 打算自 **2027 年 3 月 15 日**起不再信任憑證鏈導向 Chrome Root Store、使用 ECDSA P-256 的憑證機構（CA）金鑰（不影響本機信任的私人公開金鑰基礎建設 PKI）。[[44]](https://blog.google/security/keeping-https-connections-safe-in-chrome/) Cloudflare 同日宣布於 **2027 年 1 月 15 日**前重簽代管憑證，並轉述 Windows 將於 **2027 年 2 月 23 日**不再信任 P-256 CA 憑證，同時明言換到 P-384 只是過渡、並非後量子。[[45]](https://blog.cloudflare.com/pq-your-domain/)
+
+至於台灣公部門進度，除了前述金管會參考指引外，數位發展部數位產業署已於 2025 年 4 月 16 日攜手後量子資安產業聯盟發布《後量子密碼遷移指引》；中央社 2026 年 12 月 4 日報導，資安署規劃在 2026 年底發布「政府機關後量子密碼遷移推動策略」，目標 2035 年完成整體政府機關遷移。[[49]](https://moda.gov.tw/ADI/news/latest-news/16090)[[50]](https://www.cna.com.tw/news/afe/202612040272.aspx) 該策略是否已正式公開發布，以及台灣主管機關在 2026 年 12 月 30 日後是否因應 NIST 新時程調整，截至 2027-01-02 尚未查得官方公開公告，列為未驗證。
 
 ## 不知道午夜何時到，就把換鎖練熟 {#closing}
 
@@ -375,9 +459,35 @@ Y2K 留下最實用的東西是演練。我會辦一次桌上推演：假設某�
 - **[16]** [金管會新聞稿：金管會發布「金融業後量子密碼遷移參考指引」 引導金融機構強化量子風險整備（2026-06-18）](https://www.fsc.gov.tw/ch/home.jsp?dataserno=202606180001&dtable=News&id=96&mcustomize=news_view.jsp&parentpath=0%2C2)
 - **[17]** [Michele Mosca：Cybersecurity in an Era with Quantum Computers: Will We Be Ready?，《IEEE Security & Privacy》16(5)，2018](https://doi.org/10.1109/MSP.2018.3761723)
 - **[18]** [數位發展部資通安全署：資通安全網路月報（115年7月）](https://moda.gov.tw/ACS/press/report/20430)
-- **[19]** [NIST IR 8547：Transition to Post-Quantum Cryptography Standards（定稿，2026 年 10 月）](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf)
+- **[19]** [NIST IR 8547：Transition to Post-Quantum Cryptography Standards（定稿，2026 年 10 月）](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf)（2026-12-30 起，演算法狀態與日期以 [25]、[26] 為準）
 - **[20]** [NIST CSWP 39-upd1：Considerations for Achieving Crypto Agility: Strategies and Practices（2026-06-29）](https://www.nist.gov/publications/considerations-achieving-crypto-agility-strategies-and-practices-0)
 - **[21]** [NIST CSRC：CSWP 39upd1 出版紀錄（初版 2025-12-19，2026-06-29 更新）](https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final)
 - **[22]** [AWS KMS 開發者指南：Using hybrid post-quantum TLS with AWS KMS](https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html)
 - **[23]** [OWASP CycloneDX（ECMA-424）專案頁](https://owasp.github.io/www-project-cyclonedx/)
 - **[24]** [Ecma International：ECMA-424 CycloneDX Bill of materials specification](https://ecma-international.org/publications-and-standards/standards/ecma-424/)
+- **[25]** [NIST CSRC：Accelerating Cryptographic Algorithm Transition Timelines（2026-12-30）](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition)
+- **[26]** [NIST CSRC：Cryptographic Algorithm Transition Timelines（2026-12-30 更新）](https://csrc.nist.gov/projects/crypto-transitions/timelines)
+- **[27]** [NIST：USG Follow-Up Joint Statement on Post Quantum Cryptography（ODNI、ONCD、NSA、CISA、NIST，2026-12-30）](https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography)
+- **[28]** [NIST CSRC：crypto-status.json（dataset version 0.1.0）](https://csrc.nist.gov/csrc/media/Projects/crypto-transitions/data/crypto-status.json)
+- **[29]** [NIST CSRC：crypto-status.csv](https://csrc.nist.gov/csrc/media/Projects/crypto-transitions/data/crypto-status.csv)
+- **[30]** [NIST CSRC：SP 800-131A Rev. 3（Initial Public Draft，2024-10-21）](https://csrc.nist.gov/pubs/sp/800/131/a/r3/ipd)
+- **[31]** [NIST CSRC：SP 800-186, Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters（2023-02-03）](https://csrc.nist.gov/pubs/sp/800/186/final)
+- **[32]** [NIST IR 8547 初稿 PDF（2024 年 11 月）](https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf)
+- **[33]** [NIST CSRC：FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard（2024-08-13）](https://csrc.nist.gov/pubs/fips/203/final)
+- **[34]** [NIST CSRC：FIPS 204, Module-Lattice-Based Digital Signature Standard（2024-08-13）](https://csrc.nist.gov/pubs/fips/204/final)
+- **[35]** [NIST CSRC：FIPS 205, Stateless Hash-Based Digital Signature Standard（2024-08-13）](https://csrc.nist.gov/pubs/fips/205/final)
+- **[36]** [NIST CSRC：Post-Quantum Cryptography 專案頁](https://csrc.nist.gov/projects/post-quantum-cryptography)
+- **[37]** [NIST CSRC：Post-Quantum Cryptography FAQs](https://csrc.nist.gov/projects/post-quantum-cryptography/faqs)
+- **[38]** [The White House：National Security Memorandum on Promoting United States Leadership in Quantum Computing While Mitigating Risks to Vulnerable Cryptographic Systems（NSM-10，2022-05-04）](https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/)
+- **[39]** [RFC 9954：Hybrid Key Exchange in TLS 1.3（IETF，2026 年 7 月）](https://www.rfc-editor.org/rfc/rfc9954.html)
+- **[40]** [RFC 10024：Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3（IETF，2026 年 8 月）](https://www.rfc-editor.org/rfc/rfc10024.html)
+- **[41]** [Google Security Blog：A new path for Kyber on the web（2024-09-13）](https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html)
+- **[42]** [Cloudflare Blog：State of the post-quantum Internet in 2025（2025 年 10 月）](https://blog.cloudflare.com/pq-2025/)
+- **[43]** [Mozilla Blog：Accelerating Mozilla's post-quantum cryptography transition（2026-12-03）](https://blog.mozilla.org/en/mozilla/post-quantum-transition/)
+- **[44]** [Google：Keeping HTTPS Connections Safe in Chrome（2026-12-11 更新）](https://blog.google/security/keeping-https-connections-safe-in-chrome/)
+- **[45]** [Cloudflare Blog：Ahead of the deadline: how Cloudflare is upgrading your domain's cryptography（2026-12-11）](https://blog.cloudflare.com/pq-your-domain/)
+- **[46]** [Signal Blog：Quantum Resistance and the Signal Protocol（PQXDH）](https://signal.org/blog/pqxdh/)
+- **[47]** [Apple Security Research：iMessage with PQ3: The new state of the art in quantum-secure messaging at scale](https://security.apple.com/blog/imessage-pq3/)
+- **[48]** [BIP 360：Pay-to-Merkle-Root (P2MR)（Draft）](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki)
+- **[49]** [數位產業署：數產署攜手後量子資安產業聯盟發布「後量子密碼遷移指引」（2025-04-16）](https://moda.gov.tw/ADI/news/latest-news/16090)
+- **[50]** [中央社：資安署：拚年底發布政府後量子密碼遷移策略 助盤點評估（2026-12-04）](https://www.cna.com.tw/news/afe/202612040272.aspx)

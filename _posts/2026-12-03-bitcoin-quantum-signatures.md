@@ -2,6 +2,7 @@
 title: "比特幣急跌，錢包被破解了嗎？為什麼只換 SHA-256 擋不住冒簽"
 seo_title: "比特幣急跌與量子風險：開發者賣幣代表什麼？為什麼換 SHA-256 無法防止交易冒簽"
 date: 2026-12-03
+last_modified_at: 2027-01-02
 published: true
 categories: [technical]
 tags: [bitcoin, quantum-computing, cryptography, taproot]
@@ -78,6 +79,8 @@ keywords: 比特幣,量子電腦,SHA-256,數位簽章,Taproot,後量子密碼學
 20:37，Cameron Winklevoss 引用 Prince 那句關於 RSA 與橢圓曲線的回覆，揶揄他在講大家早就知道的事。他指的是 Shor 在 1994 年提出的演算法：如果有足夠大的容錯量子電腦，這些公鑰系統依賴的數學難題就會變得可解。Cameron 講清楚了哪一部分是三十多年前的知識；但這也無法告訴我們，今天閉門簡報裡究竟多了什麼。Prince 已另行說明，簡報與前一天公開的格密碼研究是兩件事。[[16]](https://x.com/cameron/status/2128468604580405294)[[17]](https://x.com/eastdakota/status/2128344665791598969)
 
 **我的判斷是：升級的急迫性有根據，預言比特幣即將被破解，證據仍不足。** 美國三個政府機構確實證實有企業揭露新發現，當時的評估則是尚無立即且廣泛的威脅。對 Cloudflare，光是換完一整套系統需要時間，就足以解釋為什麼要現在動手。對持有比特幣的人，會讓我改變判斷的，是可獨立驗證的結果，說清楚發現是否適用於比特幣的 secp256k1 曲線，以及用現有設備能否在有意義的時間內冒簽。市場可以先為未知的風險重新定價，這幾則公開發言還沒有交出那份證據。[[8]](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/)[[15]](https://blog.cloudflare.com/project-quantum-leap/)
+
+**2026-12-30 後續補充**：ODNI、ONCD、NSA、CISA 與 NIST 在 2026 年 12 月 30 日發布接續 12 月 2 日的聯合聲明，NIST 同步把 P-256、Ed25519 等小於 384 位元的橢圓曲線提前列為 deprecated（2028-01-01 起不得用於新簽章或新金鑰建立）。不過截至 2027-01-02，NIST 演算法狀態頁與可下載資料表裡**沒有點名 `secp256k1` 或比特幣**，公開來源也仍未揭露可驗證的冒簽方法。`SP 800-186` 記載 `secp256k1` 為 128 位元安全強度、與 P-256 同級，但能否直接套用同一時程僅屬推論，且公鏈不在 NIST 規範對象內。完整的狀態矩陣、演算法分類與最新部署進度，詳見[《Y2K 與後量子遷移》的 2026-12-30 補充段]({{ '/technical/y2k-crypto-agility/#nist-2026-12-30-update' | relative_url }})。[[38]](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition)[[39]](https://csrc.nist.gov/projects/crypto-transitions/timelines)[[40]](https://csrc.nist.gov/pubs/sp/800/186/final)
 
 ## 中本聰想保住哪一本帳？ {#hash}
 
@@ -222,3 +225,6 @@ SHA-256 在處理每一塊資料時，會重複混合資料 64 輪，這個數�
 - **[35]** [Anthropic 發布八家公司的後量子遷移聯合聲明](https://x.com/AnthropicAI/status/2128328091781226844)
 - **[36]** [密碼學事件審查小組對 Anthropic 格密碼研究的評估](https://cirg.org/statements/1/)
 - **[37]** [BIP 361：後量子遷移與舊簽章退場草案](https://bips.dev/361/)
+- **[38]** [NIST CSRC：Accelerating Cryptographic Algorithm Transition Timelines（2026-12-30）](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition)
+- **[39]** [NIST CSRC：Cryptographic Algorithm Transition Timelines（2026-12-30 更新）](https://csrc.nist.gov/projects/crypto-transitions/timelines)
+- **[40]** [NIST CSRC：SP 800-186, Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters（2023-02-03）](https://csrc.nist.gov/pubs/sp/800/186/final)
