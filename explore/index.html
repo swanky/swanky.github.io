@@ -137,6 +137,16 @@ extra_css: |
   .hw { padding: clamp(64px, 7.4vw, 110px) 0; background: var(--cream); }
   .hw__l { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(22px, 2.8vw, 44px); margin-top: clamp(32px, 4vw, 56px); }
   .hw__l > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; row-gap: 0; padding: 20px 0 0; border-top: 3px solid var(--c-ink); }
+  .hw__bridge { margin-top: clamp(36px, 4.4vw, 56px); padding: 24px 28px; border-radius: 16px; background: var(--c-ink); color: #efeae0; display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 16px 28px; align-items: center; }
+  .hw__bridge-k { margin: 0 0 4px; font-size: .82rem; font-weight: 700; color: var(--glow); letter-spacing: .04em; }
+  .hw__bridge h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: clamp(1.22rem, 1rem + .6vw, 1.56rem); color: #fff; }
+  .hw__bridge p { margin: 0; font-size: .95rem; line-height: 1.75; color: #d3cdc2; max-width: 64ch; }
+  .hw__bridge-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hw__bridge-cta a { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 20px; border-radius: 999px; font-size: .94rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .hw__bridge-cta a.is-gold { background: var(--c-gold); color: #111; }
+  .hw__bridge-cta a.is-gold:hover { background: #fff; color: #111; }
+  .hw__bridge-cta a.is-ghost { border: 1.5px solid rgba(255, 201, 77, .65); color: #ffe7b0; }
+  .hw__bridge-cta a.is-ghost:hover { background: rgba(255, 201, 77, .14); color: #fff; }
   .obs-hub .hq { padding: 0 0 clamp(52px, 6vw, 80px); }
 
   @media (max-width: 1100px) {
@@ -154,6 +164,7 @@ extra_css: |
     .hv__bg { position: relative; display: block; width: 118%; max-width: none; margin-left: -14%; -webkit-mask: linear-gradient(0deg, transparent, #000 26%); mask: linear-gradient(0deg, transparent, #000 26%); }
     .hv__i { padding-top: 0; } .hv__t { max-width: 640px; }
     .hn__l { grid-template-columns: 1fr 1fr; }
+    .hw__bridge { grid-template-columns: 1fr; padding: 20px; }
   }
   @media (max-width: 599px) {
     .hs__cats { display: grid; grid-template-columns: 1fr 1fr; }
@@ -379,16 +390,27 @@ extra_head: |
           <p>所有計算都在你的瀏覽器內完成，出生資料與你輸入的問題不會上傳。首頁填的生日只暫存在這個分頁，換工具時不用重填，關掉就清除。</p>
         </div>
         <div>
-          <h3>演算法透明、交叉驗證</h3>
-          <p>排盤邏輯與參考站逐筆交叉驗證。各工具頁會說明排盤結果如何核對，八字和紫微也列出哪些項目還沒比對。</p>
+          <h3>演算法透明、多規則比對</h3>
+          <p>排盤核心已與獨立萬年曆及天文星曆交叉核對；在<a href="{{ '/explore/compare/' | relative_url }}">四套地圖對照</a>與八字頁更開放即時比對歷史時區、夏令時、真太陽時與晚子時換日差異。</p>
         </div>
         <div>
           <h3>自動化測試把關</h3>
-          <p>核心邏輯都會自動跟已知的正確答案比對，改一個地方不會悄悄弄壞別的。</p>
+          <p>核心星曆、時區、四柱、十二宮與對照邏輯都由上千項自動化測試保護，改動不會悄悄弄壞其他系統。</p>
         </div>
         <div>
-          <h3>原創解讀、可行動</h3>
-          <p>解讀文案全原創，給的是「可觀察的假設」與 7 天觀察清單，不是罐頭斷語。</p>
+          <h3><span>事實與詮釋分層、</span><span>AI 責任邊界</span></h3>
+          <p>客觀排盤數據與主觀傾向推論清楚分開，附 7 天自我觀察點與顧問檢核清單，高風險議題主動提醒回歸對應專業。</p>
+        </div>
+      </div>
+      <div class="hw__bridge" aria-label="資訊工程與 AI 顧問合作入口">
+        <div>
+          <p class="hw__bridge-k">資訊工程 × AI 工作流實作</p>
+          <h3>這座工具館，也是我做可控 AI 系統的公開實驗場</h3>
+          <p>把複雜規則拆成確定性計算引擎、與 AI 詮釋層切開責任邊界、再套上跨版本回歸測試——這正是我協助企業團隊導入 AI Agent 與 Agentic Engineering 的核心方法。如果你的團隊正在規劃 AI 導入、工作坊或架構顧問，歡迎聯繫交流。</p>
+        </div>
+        <div class="hw__bridge-cta">
+          <a class="is-gold" href="{{ '/technical/ai-agent-consulting/' | relative_url }}" onclick="if(window.gtag){gtag('event','service_page_click',{service:'ai_agent_consulting',cta_position:'explore_engineering_bridge',from_page:window.location.pathname});}">AI Agent 導入顧問</a>
+          <a class="is-ghost" href="{{ '/contact/' | relative_url }}?service=ai_agent_consulting&from=explore_hub" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'explore_engineering_bridge',service:'ai_agent_consulting',cta_position:'explore_engineering_bridge',from_page:window.location.pathname});}">洽詢技術顧問與內訓</a>
         </div>
       </div>
     </div>

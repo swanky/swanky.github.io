@@ -66,6 +66,17 @@ extra_css: |
   .bazi-luck-card::before { content: ""; position: absolute; top: -8px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border: 2px solid #8a5d00; border-radius: 50%; background: var(--paper); }
   .bazi-luck-age, .bazi-luck-god { display: block; font-size: .92rem; color: #5a5344; }
   .bazi-luck-gz { display: block; margin: 2px 0; font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; line-height: 1.35; color: var(--c-ink); }
+  .bazi-rd-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; font-size: .94rem; color: var(--sub); }
+  .bazi-rd-pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+  .bazi-rd-pill.is-ok { background: #e5f3ea; color: #1b6539; }
+  .bazi-rd-pill.is-warn { background: #fdecc8; color: #7a4500; }
+  .bazi-rd-notes { margin: 0 0 12px; padding: 10px 14px 10px 28px; border-left: 3px solid var(--c-gold); background: #fff9e8; font-size: .9rem; color: #5c4314; line-height: 1.65; }
+  .bazi-rd-det summary { cursor: pointer; font-weight: 700; color: #8a5d00; padding: 6px 0; }
+  .bazi-rd-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 8px; }
+  .bazi-rd-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: .94rem; }
+  .bazi-rd-table th, .bazi-rd-table td { padding: 8px 10px; border-bottom: 1px solid #dfd5c2; text-align: left; }
+  .bazi-rd-table thead th { font-size: .84rem; color: var(--sub); border-bottom: 2px solid #c9b58a; }
+  .bazi-rd-table tr.is-diff { background: #fff3cf; font-weight: 700; }
   @media (max-width: 767px) {
     .obs-bazi .hs__mini { width: min(160px, 41vw); } .obs-bazi .hs .hs__lead { max-width: 12.3em; }
     .bazi-tg-table tr { display: block; padding: 14px 0; border-top: 1px solid #d6cfc1; }
@@ -105,6 +116,13 @@ extra_css: |
       </div>
       {% capture bazi_extra %}
         <div class="of__f">
+          <label class="of__lb" for="bazi-dst-policy">夏令時間處理</label>
+          <select id="bazi-dst-policy">
+            <option value="wall">維持當時鐘錶時間（預設）</option>
+            <option value="standard">夏令時間撥回標準時間（時柱 -1 小時）</option>
+          </select>
+        </div>
+        <div class="of__f">
           <label class="of__lb" for="bazi-day-boundary">子時換日規則</label>
           <select id="bazi-day-boundary">
             <option value="zi23">23:00 換日（預設，與多數線上工具一致）</option>
@@ -136,6 +154,11 @@ extra_css: |
       <div class="or__b">
         <button type="button" id="bazi-download"><i class="bi bi-download" aria-hidden="true"></i> 下載命式卡圖片</button>
         <a href="#bazi-form">重新輸入</a>
+      </div>
+
+      <div class="or__p" id="bazi-rules-panel" style="display:none;">
+        <h3>歷史時區與不同排盤規則差異比較</h3>
+        <div id="bazi-rules-diff"></div>
       </div>
 
       <div class="or__p" id="bazi-daymaster"></div>

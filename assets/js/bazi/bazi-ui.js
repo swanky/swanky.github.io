@@ -2,7 +2,7 @@
 // 流程：出生表單 → computePillarsFromBirth（engine 內解時區）→ analyzeChart → 渲染
 //       命式卡（SVG）／摘要／日主小傳／五行解讀／十神表／大運／PNG。沿用防禦式 DOM 寫入。
 // 四柱已通過 golden 逐筆複核（2026-11-21），頁面不再標「測試中」；子時換日與夏令時間的流派差異仍在頁面說明。
-import { computePillarsFromBirth } from './bazi-pillars.js';
+import { computePillars, computePillarsFromBirth } from './bazi-pillars.js';
 import { analyzeChart, tenGod, TEN_GODS } from './bazi-shishen.js';
 import { DAY_MASTER, TEN_GOD, WUXING_LEAD, SEASON, STRENGTH, BALANCE, seasonOf } from './bazi-data-texts.js';
 import { buildMingCard, exportMingCardPng } from './bazi-svg.js';
@@ -10,6 +10,7 @@ import { baziBriefData } from './bazi-brief.js';
 import { mountAiBrief } from '../core/core-ai-brief.js';
 import { CITIES } from '../core/core-cities.js';
 import { isDstWallTime } from '../core/core-timezone.js';
+import { inspectBirthTime, compareRuleVariants } from '../core/core-time-rules.js';
 import { fillBirthSelects } from '../core/core-form.js';
 import { prefillBirth } from '../core/core-prefill.js';
 import { $, setHTML, setText, show, on, gtag, esc } from '../core/core-dom.js';
@@ -27,11 +28,24 @@ export function collect() {
   const gender = g ? g.value : ''; // 沒選就是空的，不替訪客預設
   const dayBoundary = $('bazi-day-boundary') ? $('bazi-day-boundary').value : 'zi23';
   const trueSolarTime = $('bazi-true-solar') ? $('bazi-true-solar').checked : false;
+  const dstPolicy = $('bazi-dst-policy') ? $('bazi-dst-policy').value : 'wall';
   const name = $('bazi-name') ? $('bazi-name').value.trim() : '';
-  return { y, mo, d, h, mi, timeUnknown, city, gender, dayBoundary, trueSolarTime, name };
+  return { y, mo, d, h, mi, timeUnknown, city, gender, dayBoundary, trueSolarTime, dstPolicy, name };
 }
 
 export function chartOf(inp) {
+  if (!inp.timeUnknown && inp.dstPolicy === 'standard') {
+    const audit = inspectBirthTime({ y: inp.y, mo: inp.mo, d: inp.d, h: inp.h, mi: inp.mi, city: inp.city }, {
+      dstPolicy: 'standard', trueSolar: !!inp.trueSolarTime, dayBoundary: inp.dayBoundary || 'zi23',
+    });
+    const wb = audit.wallBaseClock;
+    const effOff = audit.offsetMin - audit.dstDeltaMin;
+    return computePillars({
+      y: wb.y, mo: wb.mo, d: wb.d, h: wb.h, mi: wb.mi, utcMs: audit.utcMs,
+      gender: inp.gender, withTime: true, dayBoundary: inp.dayBoundary || 'zi23',
+      trueSolarTime: !!inp.trueSolarTime, lon: inp.city.lon, tzOffsetMin: effOff,
+    });
+  }
   return computePillarsFromBirth({
     year: inp.y, month: inp.mo, day: inp.d, hour: inp.h, minute: inp.mi, tz: inp.city.tz,
     gender: inp.gender, noTime: inp.timeUnknown, dayBoundary: inp.dayBoundary,
@@ -124,8 +138,52 @@ function render(chart, analysis, inp) {
 
   // 夏令時間提醒：本頁用你填的時鐘時間排時柱；八字傳統用標準時間，夏令期間時鐘快一小時
   const dst = !inp.timeUnknown && isDstWallTime(inp.y, inp.mo, inp.d, inp.h, inp.mi, inp.city.tz);
-  setHTML('bazi-dst', dst ? `<b>你出生的時間，${esc(inp.city.zh)}正在實施夏令時間</b>（時鐘比標準時間快一小時）。八字傳統上用標準時間排時柱，建議把出生時間減一小時再排一次，兩張對照看看。` : '');
+  setHTML('bazi-dst', dst ? `<b>你出生的時間，${esc(inp.city.zh)}正在實施夏令時間</b>（時鐘比標準時間快一小時）。八字傳統上用標準時間排時柱，建議在下方比較「夏令時撥回標準時」的差異，或在進階選項切換規則重排。` : '');
   show('bazi-dst', dst);
+
+  // 歷史時區與四種排盤規則差異比較（使用共用 core-time-rules.js，不重複撰寫演算邏輯）
+  const rulesPanel = $('bazi-rules-panel');
+  if (rulesPanel && !inp.timeUnknown && inp.city) {
+    try {
+      const audit = inspectBirthTime({ y: inp.y, mo: inp.mo, d: inp.d, h: inp.h, mi: inp.mi, city: inp.city }, {
+        dstPolicy: inp.dstPolicy || 'wall', trueSolar: !!inp.trueSolarTime, dayBoundary: inp.dayBoundary || 'zi23',
+      });
+      const diff = compareRuleVariants((tr) => {
+        const c = chartOf({
+          ...inp, dayBoundary: tr.dayBoundary, trueSolarTime: tr.trueSolar, dstPolicy: tr.dstPolicy,
+        });
+        const an = analyzeChart(c.pillars);
+        return {
+          fields: [
+            { key: 'y', label: '年柱', value: gzName(c.pillars.year) },
+            { key: 'm', label: '月柱', value: gzName(c.pillars.month) },
+            { key: 'd', label: '日柱', value: gzName(c.pillars.day) },
+            { key: 'h', label: '時柱', value: gzName(c.pillars.hour) },
+            { key: 'st', label: '強弱傾向', value: `${an.dayGanName}${an.dayWuxing}・${an.strength.tendency}` },
+          ],
+        };
+      });
+      const autoOpen = diff.anyChanged || audit.isDst || audit.isLateZi || audit.boundaryDistMin <= 15;
+      const statusPill = diff.anyChanged
+        ? `<span class="bazi-rd-pill is-warn">有 ${diff.changedCount} 項會隨規則變動</span>`
+        : '<span class="bazi-rd-pill is-ok">四種規則四柱完全一致</span>';
+      const rowsHtml = diff.rows.map((row) => `<tr class="${row.changed ? 'is-diff' : ''}"><th>${esc(row.label)}</th>${row.values.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('');
+      const noticesHtml = audit.notices.length ? `<ul class="bazi-rd-notes">${audit.notices.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : '';
+      setHTML('bazi-rules-diff', `
+        <p class="bazi-rd-meta"><span>目前基準：<b>${esc(audit.summaryLine)}</b>（歷史時區 ${esc(audit.tzId)}，真太陽時參考 ${esc(audit.trueSolarStr)}）</span> ${statusPill}</p>
+        ${noticesHtml}
+        <details class="bazi-rd-det"${autoOpen ? ' open' : ''}>
+          <summary>展開比較：通行標準 vs 真太陽時 vs 晚子時歸當日 vs 夏令時撥回標準時</summary>
+          <div class="bazi-rd-scroll"><table class="bazi-rd-table"><thead><tr><th>項目</th>${diff.variants.map((v) => `<th>${esc(v.label)}</th>`).join('')}</tr></thead><tbody>${rowsHtml}</tbody></table></div>
+          <p class="bazi-note">想把這組時間邊界差異同步對照到人類圖、星座與紫微斗數？<a href="/explore/compare/">前往四套地圖跨體系對照工作台 →</a></p>
+        </details>`);
+      show('bazi-rules-panel', true);
+    } catch {
+      show('bazi-rules-panel', false);
+    }
+  } else if (rulesPanel) {
+    show('bazi-rules-panel', false);
+  }
 
   show('bazi-result', true);
   show('bazi-beta-note', true);
