@@ -7,7 +7,7 @@ import { buildReading } from './iching-data-texts.js';
 import { buildHexSvg } from './iching-svg.js';
 import { recommendTopic, TOPICS } from '../tarot/tarot-spreads.js';
 import { $, setHTML, setText, show, on, gtag, esc } from '../core/core-dom.js';
-import { inquiryMailto } from '../core/core-funnel.js?v=20261228';
+import { saveBrief } from '../core/core-funnel.js?v=20270102';
 
 let lastCast = null;
 
@@ -78,10 +78,8 @@ function render(cast, method) {
 
   const q = $('iching-question') ? $('iching-question').value.trim() : '';
   const changed = cast.zhi && mc ? `（之卦：${cast.ben.name}→${cast.zhi.name}）` : '';
-  const subject = `深度解卦：${cast.ben.name}卦${changed}`;
-  const bodyMail = `嗨 史旺基，我用易經問卦抽到「${cast.ben.name}卦」${changed}。\n我的問題是：${q || '（想深入聊聊）'}\n想要一份深度解卦（爻辭與行動建議）。`;
-  const cta = $('iching-cta-link');
-  if (cta) cta.href = inquiryMailto(subject, bodyMail);
+  const brief = `嗨 史旺基，我用易經問卦抽到「${cast.ben.name}卦」${changed}。\n我的問題是：${q || '（想深入聊聊）'}\n想要一份深度解卦（爻辭與行動建議）。`;
+  saveBrief('iching_tool', brief);
 
   show('iching-result', true);
 }

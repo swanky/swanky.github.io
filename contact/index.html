@@ -40,7 +40,7 @@ use_survey: true
     {%- endcomment -%}
     <div class="ct__2">
     <div class="contact-field">
-      <label for="cf-name">怎麼稱呼你 <span class="hint">（必填）</span></label>
+      <label for="cf-name">怎麼稱呼你 <span class="hint" id="cf-name-hint">（必填）</span></label>
       <input type="text" id="cf-name" name="fi-text-name" required autocomplete="name" maxlength="60">
     </div>
 
@@ -53,12 +53,12 @@ use_survey: true
     <div class="contact-field">
       <label for="cf-topic">想談的是</label>
       <select id="cf-topic" name="fi-select-topic">
-        {% for topic in site.data.contact_topics %}
+        {% assign group = '' %}{% for topic in site.data.contact_topics %}{% assign g = topic.group | default: '' %}{% if g != group %}{% if group != '' %}</optgroup>{% endif %}{% if g != '' %}<optgroup label="{{ g | escape }}">{% endif %}{% assign group = g %}{% endif %}
         <option value="{{ topic.id | escape }}"{% if topic.id == 'general' %} selected{% endif %}
           data-title="{{ topic.title | escape }}" data-lead="{{ topic.lead | escape }}"
           data-hint="{{ topic.hint | escape }}" data-pic="{{ topic.pic | escape }}"
-          {% if topic.hide_safety_note %}data-hide-safety="true"{% endif %}>{{ topic.label | escape }}</option>
-        {% endfor %}
+          {% if topic.hide_safety_note %}data-hide-safety="true"{% endif %}{% if topic.name_optional %} data-name-optional="true"{% endif %}{% if topic.hide_steps %} data-hide-steps="true"{% endif %}{% if topic.done %} data-done="{{ topic.done | escape }}"{% endif %}>{{ topic.label | escape }}</option>
+        {% endfor %}{% if group != '' %}</optgroup>{% endif %}
       </select>
     </div>
 
@@ -85,13 +85,13 @@ use_survey: true
     <p class="contact-alt"><strong>這張表單需要瀏覽器執行 JavaScript 才能送出。</strong>如果送不出去，直接寫信到 <a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a> 一樣可以，簡單說明目前的情況和時程就好。</p>
   </noscript>
 
-  <ol class="ct__s" aria-label="送出以後">
+  <ol class="ct__s" id="cf-steps" aria-label="送出以後">
     <li><b>寄到我的信箱</b>你留的電子郵件，就是我回信的地方。</li>
     <li><b>2 個工作天內回信</b>我會先確認幫不幫得上忙。</li>
     <li><b>再決定下一步</b>建議從哪裡開始，要不要往下談由你決定。</li>
   </ol>
 
-  <p class="contact-note">寄給我的是你填的這幾格，還有你從哪一頁點過來、最初從哪裡連到本站（我用來看哪個管道有用）。表單服務商 Forminit 負責轉寄，資料存放在歐盟（愛爾蘭），也會記下 IP 位址（看得出大概城市）和瀏覽器種類。你填的內容只用來回覆這次洽詢。</p>
+  <p class="contact-note">寄給我的是你填的這幾格，還有你從哪一頁點過來、最初從哪裡連到本站（我用來看哪個管道有用）。表單服務商 Forminit 負責轉寄，資料存放在歐盟（愛爾蘭），也會記下 IP 位址（看得出大概城市）和瀏覽器種類。你填的內容只用來回覆這次洽詢，或寄你登記的通知。</p>
   </div>
 </div>
 
@@ -121,6 +121,7 @@ use_survey: true
     var wrapEl = document.getElementById('contact-wrap');
     var headEl = document.querySelector('.contact-wrap h1'), leadEl = document.querySelector('.contact-lead');
     var boxEl = document.getElementById('cf-message'), safeEl = document.getElementById('cf-safe');
+    var nameEl = document.getElementById('cf-name'), nameHint = document.getElementById('cf-name-hint'), stepsEl = document.getElementById('cf-steps');
     var defaults = { title: headEl.textContent, lead: leadEl.textContent, hint: boxEl.placeholder };
 
     function applyHint() {
@@ -129,8 +130,11 @@ use_survey: true
       safeEl.hidden = topic.hideSafety === 'true';
       if (safeEl.hidden) boxEl.removeAttribute('aria-describedby');
       else boxEl.setAttribute('aria-describedby', 'cf-safe');
+      nameEl.required = topic.nameOptional !== 'true';
+      nameHint.textContent = nameEl.required ? '（必填）' : '（可以不填）';
+      stepsEl.hidden = topic.hideSteps === 'true';
       wrapEl.dataset.pic = topic.pic || 'table';
-      headEl.textContent = topic.title || defaults.title;
+      headEl.textContent = (topic.title || defaults.title).replace(/人類圖|視覺/g, function (w) { return w.split('').join('\u2060'); }); // 標題換行時不拆開
       leadEl.textContent = (topic.lead || defaults.lead).replace(/(\d) (?=[個歲])/g, '$1\u00a0');
     }
 
@@ -139,8 +143,11 @@ use_survey: true
     }
     applyHint();
     // 從教育首頁的課程建議單、企業培訓頁的「談這一種」、兩個顧問頁的四題與六題過來：把那一段先填進訊息欄，訪客可以改（只存在這個分頁，不放進網址）
-    // 兩個顧問頁各有自己的一格，不會帶到別門課的舊內容
-    try { var brief = /^(ai|web3)_route$/.test(position) ? sessionStorage.getItem('brief:' + position) : /^(edu_(planner|format)|model_coaching_card)$/.test(position) ? sessionStorage.getItem('edu_brief') : ''; if (brief) boxEl.value = brief; } catch (e) {}
+    // 兩個顧問頁、塔羅、易經、數字各有自己的一格，不會帶到別處的舊內容
+    // 沒有帶內容過來的按鈕，用 _data/contact_briefs.json 的開頭；網址只用來比對，不寫進畫面
+    var BRIEFS = {{ site.data.contact_briefs | jsonify }};
+    try { var brief = /^((ai|web3)_route|(tarot|iching|numerology)_tool)$/.test(position) ? sessionStorage.getItem('brief:' + position) : /^(edu_(planner|format)|model_coaching_card)$/.test(position) ? sessionStorage.getItem('edu_brief') : ''; if (brief) boxEl.value = brief; } catch (e) {}
+    if (!boxEl.value && Object.prototype.hasOwnProperty.call(BRIEFS, position)) boxEl.value = BRIEFS[position];
     topicSel.addEventListener('change', applyHint);
     // 按上一頁回來時，瀏覽器可能在 pageshow 之後才復原下拉選項。
     window.addEventListener('pageshow', function () { setTimeout(applyHint, 60); });
@@ -165,13 +172,16 @@ use_survey: true
       say('送出中…');
 
       var chosen = topicSel.value;
-      new Forminit().submit(FORM_ID, new FormData(form)).then(function (res) {
+      // 沒填的欄位不送：空白的欄位可能整封被退件
+      var data = new FormData(form);
+      Array.from(data.keys()).forEach(function (k) { if (data.get(k) === '') data.delete(k); });
+      new Forminit().submit(FORM_ID, data).then(function (res) {
         button.disabled = false;
         if (res && res.error) {
           say('送出時出了點問題：' + (res.error.message || '請再試一次') + '。若一直不行，直接寫信到 ' + CONTACT_EMAIL + ' 也可以。', 'err');
           return;
         }
-        say('已經送出了，謝謝你——我會在 2 個工作天內回信到你留的信箱。', 'ok');
+        say(topicSel.options[topicSel.selectedIndex].dataset.done || '已經送出了，謝謝你——我會在 2 個工作天內回信到你留的信箱。', 'ok');
         form.reset();
         applyHint();
         if (window.gtag) {

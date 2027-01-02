@@ -271,7 +271,7 @@ test('網頁申請表不送出生資料：只有信箱必填，說明和實際�
   assert.match(formHtml, /data-form-id="\{\{ site\.forminit_id \| escape \}\}"/);
   assert.match(page, /出生資料一樣只走 email，不經任何第三方平台/);
   const submit = ui.slice(ui.indexOf('async function submitReportForm'), ui.indexOf('// 報告區事件規則'));
-  assert.match(submit, /data\.set\('fi-text-message', buildReportRequest\(false\)\.body\)/);
+  assert.match(submit, /message: buildReportRequest\(false\)\.body/);
   assert.doesNotMatch(submit, /c\.input|cityLabel|location\.(href|hash|search)|buildReportRequest\(true\)/);
   // 組信時，生日、時間、地點只能出現在「withBirth ?」那一行
   const build = ui.slice(ui.indexOf('function buildReportRequest'), ui.indexOf('function buildReportMailto'));
@@ -280,6 +280,20 @@ test('網頁申請表不送出生資料：只有信箱必填，說明和實際�
   assert.match(line, /^\s*withBirth \?/);
   assert.doesNotMatch(build, /\$\('hd-name'\)/, '稱呼只能取自申請表，訪客清空就不送');
   assert.equal(build.match(birth).length, line.match(birth).length);
+});
+
+test('合盤的網頁申請表不送兩人的稱呼和出生資料，只有信箱必填', () => {
+  const page = read('human-design/relationship/index.html');
+  const ui = read('assets/js/human-design/hd-composite-ui.js');
+  const formHtml = page.match(/<form class="hdc-form"[\s\S]*?<\/form>/)[0];
+  assert.equal([...formHtml.matchAll(/<(?:input|textarea)[^>]* required/g)].length, 1);
+  assert.match(formHtml, /<input type="email" id="hdc-report-email"[^>]* required>/);
+  assert.match(formHtml, /兩個人的稱呼和出生資料都不會送出/);
+  const sent = ui.slice(ui.indexOf('function buildReportMessage'), ui.indexOf('function openReportForm')) + ui.slice(ui.indexOf('async function submitReportForm'), ui.indexOf('// ---- boot'));
+  assert.match(sent, /topic: 'hd_pair', message: buildReportMessage\(\)/);
+  assert.doesNotMatch(sent, /nameOf|state\.name|chartA|chartB|formA|formB|location\.(href|hash|search)/);
+  // 共用的送出程式只帶頁面路徑，不帶可能有生日的完整網址
+  assert.doesNotMatch(read('assets/js/core/core-inquiry.js'), /location\.(href|hash|search)/);
 });
 
 test('報價用語：對外不寫內部說法「驗證價」', () => {

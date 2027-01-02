@@ -2,12 +2,12 @@
   工具清單的一列（吃 _data/divination_services.yml 的一筆）。
   參數：item = 一筆服務資料
     有 route                     → 整列連到該頁
-    manual-service 而且沒有 route → 整列開預約信（人工收單）
+    manual-service 而且沒有 route → 整列連到洽詢表單（人工收單）
   data-live="<id>"：能當場算的（生命靈數、今日五行）由 observatory/hub-page.js 填上結果，沒填就不佔位置。
 {% endcomment %}{% assign it = include.item %}{% assign is_hd_entry = false %}{% if it.id == 'human-design' or it.id == 'human-design-report' %}{% assign is_hd_entry = true %}{% endif %}{% capture inner %}<span class="ix__m" aria-hidden="true">{% include explore-glyph.html id=it.id icon=it.icon %}</span>
   <span class="ix__t"><b>{{ it.title }}{% case it.status %}{% when 'beta' %} <i>測試中</i>{% when 'manual-service' %} <i>人工服務</i>{% when 'content' %} <i>示意內容</i>{% endcase %}</b><span>{{ it.subtitle }}</span><span class="ix__v" data-live="{{ it.id }}"></span></span>
   <span class="ix__g">{% if it.price %}<b>{{ it.price }}</b>{% endif %}{{ it.cta_label }} →</span>{% endcapture %}{% if it.route != '' and it.route %}<a href="{{ it.route | relative_url }}"{% if it.input_type == 'birth' %} data-carry{% endif %}{% if it.status == 'live' or it.status == 'beta' %} onclick="if(window.gtag){gtag('event','explore_tool_click',{'tool':'{{ it.id }}'});{% if is_hd_entry %}gtag('event','hd_funnel_entry_click',{source:'explore_card',intent:'{{ it.id }}'});{% endif %}}"{% endif %}>
   {{ inner }}
-</a>{% elsif it.status == 'manual-service' %}<a href="mailto:{{ site.email }}?subject={{ '預約：' | append: it.title | url_encode }}&body={{ '嗨 史旺基，我想了解「' | append: it.title | append: '」服務，想先聊聊我的情境。' | url_encode }}" onclick="if(window.gtag){gtag('event','explore_service_inquiry',{'tool':'{{ it.id }}'});}">
+</a>{% elsif it.status == 'manual-service' %}<a href="{{ '/contact/' | relative_url }}?service=reading&from=explore_card" onclick="if(window.gtag){gtag('event','explore_service_inquiry',{'tool':'{{ it.id }}'});}">
   {{ inner }}
 </a>{% endif %}

@@ -96,14 +96,14 @@ test('資料檔的鍵名不會被 YAML 讀成布林值', () => {
 
 test('洽詢頁：認得兩個顧問頁帶來的答案，每種主題都有對應的畫面，圖檔都在', () => {
   const src = read('contact/index.html'); const css = read('assets/css/survey.css');
-  const pick = new Function('position', 'sessionStorage', `${src.match(/var brief = .+?;/)[0]} return brief;`); const saved = { 'brief:ai_route': '甲', 'brief:web3_route': '乙', edu_brief: '丙' }; const box = { getItem: (k) => saved[k] ?? null };
-  for (const [from, want] of [['ai_route', '甲'], ['web3_route', '乙'], ['edu_planner', '丙'], ['edu_format', '丙'], ['model_coaching_card', '丙'], ['contact_page', ''], ['xai_route', ''], ['ai_route2', '']]) assert.equal(pick(from, box), want, from);
+  const pick = new Function('position', 'sessionStorage', `${src.match(/var brief = .+?;/)[0]} return brief;`); const saved = { 'brief:ai_route': '甲', 'brief:web3_route': '乙', edu_brief: '丙', 'brief:tarot_tool': '丁' }; const box = { getItem: (k) => saved[k] ?? null };
+  for (const [from, want] of [['ai_route', '甲'], ['web3_route', '乙'], ['edu_planner', '丙'], ['edu_format', '丙'], ['tarot_tool', '丁'], ['xtarot_tool', ''], ['model_coaching_card', '丙'], ['contact_page', ''], ['xai_route', ''], ['ai_route2', '']]) assert.equal(pick(from, box), want, from);
   assert.ok(read('assets/js/survey/walk.js').includes('sessionStorage.setItem(`brief:${kind}_route`, note)'));
   // 程式沒跑起來時，不能讓瀏覽器自己把姓名和信箱送進網址
   assert.match(src, /<form [^>]*id="contact-form"[^>]*method="post"/); assert.match(src, /id="cf-submit" disabled>/); assert.ok(src.lastIndexOf('button.disabled = false;') > src.indexOf("form.addEventListener('submit'"));
   const topics = JSON.parse(read('_data/contact_topics.json'));
-  assert.deepEqual(topics.filter(t => t.hide_safety_note).map(t => t.id), ['model_coaching', 'commission_photography', 'photography', 'press']);
-  assert.equal(topics.filter(t => t.pic).length, 9);
+  assert.deepEqual(topics.filter(t => t.hide_safety_note).map(t => t.id), ['model_coaching', 'commission_photography', 'photography', 'press', 'ai_visual_production', 'hd_report', 'reading', 'notify']);
+  assert.equal(topics.filter(t => t.pic).length, 12);
   for (const k of new Set(topics.map(t => t.pic || 'table'))) { const rule = css.match(new RegExp(`\\.ct\\[data-pic=${k}\\] \\{ --pic: url\\("\\.\\./(.+?)"\\)`)); assert.ok(rule && existsSync(at(`assets/${rule[1]}`)), k); }
   // 欄位名稱是表單服務商認的，改名會整封被退件
   for (const n of ['fi-text-name', 'fi-sender-email', 'fi-select-topic', 'fi-text-message', '_gotcha', 'fi-text-from_page', 'fi-text-source']) assert.ok(src.includes(`name="${n}"`), n);

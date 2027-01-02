@@ -34,7 +34,7 @@ default.html  →  head.html + header.html + {{ content }} + footer.html + scrip
                              llms.txt (整區頁面清單，給 AI 檢索用，由 _data/edu_zone.yml 的 llms 分組產生)
                              claude-code/ → 轉址 agentic-engineering/（ADR 0003）；ai-crypto-research/ → 轉址 agentic-engineering/#ai-research（ADR 0005）
 給企業        /enterprise/   ← 可以轉寄給同事的一頁說明（和技術顧問線同一套樣式）
-洽詢          /contact/      ← 全站單一洽詢表單；?service=<topic>&from=<page> 預選主題並帶 GA4 來源（option value 是 GA4 連續性鍵，改名只改顯示文字）
+洽詢          /contact/      ← 全站單一洽詢表單；?service=<topic>&from=<page> 預選主題並帶 GA4 來源（option value 是 GA4 連續性鍵，改名只改顯示文字）。對外按鈕一律連到這裡或頁內申請表，不用 mailto（`tests/contact-form-script.test.mjs` 會擋）；訊息欄的開頭由 `_data/contact_briefs.json`（靜態）或 `sessionStorage` 的 `brief:tarot_tool`／`iching_tool`／`numerology_tool`（工具結果）帶入。人類圖單人與合盤報告的頁內申請表共用 `assets/js/core/core-inquiry.js`，不送出生資料
 人類圖        /human-design/ ← client-side tool (see Human Design Generator below)
 職場塔羅      /tarot/        ← client-side tool (see Tarot Reflection Tool below); compare.html = 原版偉特對照頁; daily/ = 今日一牌
 自我探索      /explore/      ← 自我探索實驗室 hub（工具館總覽，data 驅動；see Self-Discovery Lab below）
@@ -150,7 +150,7 @@ A self-contained, client-side app — no backend; birth data never leaves the br
 
 ## Tarot Reflection Tool (`/tarot/`)
 
-A client-side tool framed as a **workplace reflection** aid (not fortune-telling / divination): write a question → spread is recommended by question complexity → draw (crypto-shuffled) → per-position readings → funnels to paid async/1:1 guidance (mailto + stablecoin), mirroring the HD funnel. Positioning, copy, and safety boundaries come from the owner's `tarot-1on1` skill (tarot as a reflection mirror).
+A client-side tool framed as a **workplace reflection** aid (not fortune-telling / divination): write a question → spread is recommended by question complexity → draw (crypto-shuffled) → per-position readings → funnels to paid async/1:1 guidance (`/contact/` form + stablecoin), mirroring the HD funnel. Positioning, copy, and safety boundaries come from the owner's `tarot-1on1` skill (tarot as a reflection mirror).
 
 - **Pages**: `tarot/index.html` (tool — sets `use_tarot: true`; injects `WebApplication` + `FAQPage` JSON-LD via `extra_head`; loaded by `_includes/scripts.html`; no third-party vendor, so it avoids the HD `type:module`/UMD gotcha) and `tarot/compare.html` (原版偉特 RWS × 史旺基版 deck-comparison page; shares the `tarot-overlay` lightbox shell with the tool's card modal).
 - **Card art**: AI-generated 墨線復古 uniform-girl deck (all 78 rendered PNGs). All tarot imagery lives under one tree `assets/img/tarot/`: `uniform/` + `clonex/` (768×1152 web JPGs), `rws/` (public-domain Waite 720px comparison set), and `print/` (in git but excluded from `_site` via `_config.yml`) holding `uniform/`+`clonex/` 1024×1536 masters and `rws/` 1080×1920 scans. Pip counts must be verified by high-zoom crops of the full-res PNG — low-zoom full-frame counting undercounts.

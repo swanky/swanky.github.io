@@ -25,20 +25,10 @@ breadcrumbs:
 {%- comment -%}
 AI 視覺製作作品集（2026-10-07 由原服務頁改造：作品優先、只列作品撐得起的能力）。
 案例文案與選圖在 _data/ai_visual_portfolio.yml（規則寫在該檔頭）；圖片讀各寫真集 JSON，不另存檔、不裁切。
-tests/tarot/tarot-lab.test.mjs 鎖：「依範圍報價」「用 Email 免費洽詢」、不得出現新台幣價目。
+tests/tarot/tarot-lab.test.mjs 鎖：「依範圍報價」「免費洽詢 AI 視覺製作」、不得出現新台幣價目。
 {%- endcomment -%}
 {% assign pf = site.data.ai_visual_portfolio %}
-{% capture inquiry_subject %}[AI 視覺製作洽詢]{% endcapture %}
-{% capture inquiry_body %}您好，我想詢問 AI 視覺製作。
-公司／團隊與聯絡人：
-用途與使用平台：
-想做的內容（人物情境影像／系列視覺／其他）：
-大約的數量、尺寸或格式：
-參考風格或既有素材（請提供公開連結）：
-預計時程：
-預算區間（選填）：
-第一封信請勿附上未授權素材、帳密、客戶機密或敏感個資。{% endcapture %}
-{% capture inquiry_href %}mailto:{{ site.email }}?subject={{ inquiry_subject | url_encode | replace: '+', '%20' }}&body={{ inquiry_body | url_encode | replace: '+', '%20' }}{% endcapture %}
+{% capture inquiry_href %}{{ '/contact/' | relative_url }}?service=ai_visual_production&from=ai_visual{% endcapture %}
 {% assign hero_book = site.data[pf.hero.book] %}
 {% assign hero = hero_book.photos | where: "order", pf.hero.n | first %}
 <main id="main" class="technical-page av-page">
@@ -200,7 +190,7 @@ tests/tarot/tarot-lab.test.mjs 鎖：「依範圍報價」「用 Email 免費洽
         <p>簡單說明用途、使用平台、想做的內容與預計時程就好，不需要完整企劃。我會先確認是否適合，再回覆建議的下一步。</p>
       </header>
       <div class="av-contact__card">
-        <a class="av-btn" href="{{ inquiry_href }}" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'ai_visual_email',service:'ai_visual_production',cta_position:'contact',from_page:window.location.pathname});}">用 Email 免費洽詢</a>
+        <a class="av-btn" href="{{ inquiry_href }}" onclick="if(window.gtag){gtag('event','contact_cta_click',{cta_type:'ai_visual_email',service:'ai_visual_production',cta_position:'contact',from_page:window.location.pathname});}">免費洽詢 AI 視覺製作</a>
         {% include contact-fallback.html service="ai_visual_production" position="contact" %}
         <p class="av-contact__note">第一封信請勿附上未授權素材、帳密、客戶機密或敏感個資；可以先提供公開連結。</p>
       </div>

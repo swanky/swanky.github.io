@@ -10,7 +10,7 @@ import { faceSvg, backSvg, DECKS, DECK_KEYS } from './tarot-card-image.js';
 import { exportReadingPng } from './tarot-export-svg.js';
 import { createOverlay } from './tarot-overlay.js';
 import { $, setHTML, setText, show, on, gtag, esc } from '../core/core-dom.js';
-import { inquiryMailto } from '../core/core-funnel.js?v=20261228';
+import { saveBrief } from '../core/core-funnel.js?v=20270102';
 import { buildMemo, memoFormHtml, readMemo, downloadMemoMarkdown, exportMemoPng, downloadReviewIcs } from './tarot-memo.js';
 import { addEntry } from './tarot-journal-store.js';
 
@@ -298,23 +298,23 @@ function openCardModal(i, trigger) {
   gtag('event', 'tarot_card_zoom', { spread: state.spread, topic: state.topic, card: card.id });
 }
 
-// ---- 串接付費引導：mailto 預填本次主題、問題與抽到的牌 ----
+// ---- 串接付費引導：洽詢表單先填好本次主題、問題與抽到的牌 ----
 function renderFunnel() {
   if (!state.draw) return;
   const topicLabel = TOPICS[state.topic].label;
   const spreadName = SPREADS[state.spread].nameZh;
   const cardsLines = state.draw.map((d) => `・${d.slotLabel}：${CARDS[d.cardId].nameZh}${d.reversed ? '（逆位）' : ''}`).join('\n');
-  const body = `嗨 史旺基，我在線上抽了一次塔羅，想針對這個結果，做一次更深入的反思引導。\n\n主題：${topicLabel}\n我問的是：${state.question || '（當時沒有特別寫下問題）'}\n牌陣：${spreadName}\n${cardsLines}\n\n我想預約（擇一）：\n□ 客製文字解讀（NT$680 早鳥，非同步，email 交付）\n□ 1:1 線上引導（NT$2,400 / 60 分鐘，名額有限）\n方便的時段或聯絡方式：\n\n（我了解這是反思引導，不是占卜、不預測具體結果。）`;
-  const href = inquiryMailto('塔羅・反思引導預約', body);
+  const body = `嗨 史旺基，我在線上抽了一次塔羅，想針對這個結果，做一次更深入的反思引導。\n\n主題：${topicLabel}\n我問的是：${state.question || '（當時沒有特別寫下問題）'}\n牌陣：${spreadName}\n${cardsLines}\n\n我想預約（留下要的那一種）：\n客製文字解讀（NT$680 早鳥，用 email 交付）\n1:1 線上引導（NT$2,400，60 分鐘）\n方便的時段：\n\n（我了解這是反思引導，不是占卜、不預測具體結果。）`;
+  saveBrief('tarot_tool', body);
   setHTML('tarot-funnel',
     `<div class="tarot-funnel-card">
       <h4>想把這次的牌，聊得更深一點？</h4>
-      <p>線上抽牌給你的是一面快速的鏡子。若你想針對「${esc(state.question || '你正在面對的處境')}」，由一位帶過團隊、習慣陪人把事情想清楚的人陪你跑完整套反思——把牌面翻成你能用的下一步——可以來信，我會帶著你這次抽到的牌一起談。</p>
+      <p>線上抽牌給你的是一面快速的鏡子。若你想針對「${esc(state.question || '你正在面對的處境')}」，由一位帶過團隊、習慣陪人把事情想清楚的人陪你跑完整套反思——把牌面翻成你能用的下一步——填張小表就好，我會帶著你這次抽到的牌一起談。</p>
       <div class="tarot-funnel-actions">
-        <a class="tarot-funnel-cta" id="tarot-cta-guide" href="${href}">把這次的牌帶去做一次引導 →</a>
+        <a class="tarot-funnel-cta" id="tarot-cta-guide" href="/contact/?service=reading&from=tarot_tool">把這次的牌帶去做一次引導 →</a>
         <a class="tarot-funnel-plans" href="#tarot-plans">查看引導方案與定價 ↓</a>
       </div>
-      <p class="tarot-funnel-mini">已自動把你的主題、問題與抽到的牌填進信件，送出前可自行增刪。</p>
+      <p class="tarot-funnel-mini">已自動把你的主題、問題與抽到的牌填進表單，送出前可自行增刪。</p>
     </div>`);
   on('tarot-cta-guide', 'click', () => gtag('event', 'tarot_funnel_click', { spread: state.spread, topic: state.topic }));
 }

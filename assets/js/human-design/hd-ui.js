@@ -1,5 +1,6 @@
 // hd-ui.js — 表單與結果渲染（頁面入口 ES module）
-import { contactEmail, inquiryMailto } from '../core/core-funnel.js?v=20261228';
+import { contactEmail, inquiryMailto } from '../core/core-funnel.js?v=20270102';
+import { loadForminit, sendInquiry } from '../core/core-inquiry.js?v=20270102';
 import { computeChart, computeChartSamples, computeChartUncertainty } from './hd-engine.js';
 import { HdError } from './hd-astro.js';
 import { createBirthForm } from './hd-form.js';
@@ -342,18 +343,7 @@ function trackReportCta(position) {
 }
 
 // ---- 網頁申請表（和 /contact/ 用同一個表單服務）----
-let forminitLoading = null;
 let reportFormFrom = 'result';
-function loadForminit() {
-  forminitLoading ??= new Promise((resolve, reject) => {
-    const s = document.createElement('script');
-    s.src = 'https://forminit.com/sdk/v1/forminit.js';
-    s.onload = resolve;
-    s.onerror = () => { forminitLoading = null; s.remove(); reject(new Error('forminit')); };
-    document.head.append(s);
-  });
-  return forminitLoading;
-}
 
 function openReportForm(position) {
   const box = $('hd-report-form');
@@ -381,21 +371,10 @@ async function submitReportForm(ev) {
   const email = $('hd-report-email').value.trim();
   const name = $('hd-report-name').value.trim();
   const trap = $('hd-report-trap').value;
-  // 欄位名稱是表單服務規定的格式（見 /contact/ 的說明）；不送網址，分享連結的網址裡可能有生日
-  const data = new FormData();
-  data.set('fi-sender-email', email);
-  if (name) data.set('fi-text-name', name);
-  data.set('fi-select-topic', 'hd_report');
-  data.set('fi-text-message', buildReportRequest(false).body);
-  data.set('fi-text-from_page', location.pathname);
-  try { const from = sessionStorage.getItem('first_touch'); if (from) data.set('fi-text-source', from); } catch (_) { /* 無痕模式讀不到就不帶 */ }
-  if (trap) data.set('_gotcha', trap);
   send.disabled = true;
   setText('hd-report-status', '送出中…');
   try {
-    await loadForminit();
-    const res = await new window.Forminit().submit(box.dataset.formId, data);
-    if (res?.error) throw new Error(res.error.message || 'error');
+    await sendInquiry({ formId: box.dataset.formId, email, name, trap, topic: 'hd_report', message: buildReportRequest(false).body });
   } catch (_) {
     send.disabled = false;
     setText('hd-report-status', '沒有送出去。請再按一次，或改用下面的方式寄信給我。');

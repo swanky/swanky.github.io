@@ -1,7 +1,8 @@
 // hd-composite-ui.js — 合盤頁入口（/human-design/relationship/）：雙人表單 wizard、合盤計算與結果渲染。
 // 計算全在瀏覽器內（computeChart×2 → computeComposite）；出生資料不上傳；
 // sessionStorage['hd:composite:a'] 僅存單人頁帶入的表單輸入（同裝置、關閉分頁即清）。
-import { inquiryMailto } from '../core/core-funnel.js?v=20261228';
+import { inquiryMailto } from '../core/core-funnel.js?v=20270102';
+import { loadForminit, sendInquiry } from '../core/core-inquiry.js?v=20270102';
 import { computeChart } from './hd-engine.js';
 import { HdError } from './hd-astro.js';
 import { toHumanDesignChart } from './hd-adapter.js';
@@ -15,7 +16,7 @@ import { CATEGORY_TEXTS, CENTER_DYNAMIC_TEXTS, SUMMARY_CARDS, HOW_TO_READ, METHO
 import { createBirthForm } from './hd-form.js';
 import { validateBirthInput, errorMessage, validationEventParams, FIELD_LABELS } from './hd-form-validate.js';
 import { exportCompositeSvg, exportCompositeTransparentPng, exportCompositeBrandCard, exportCompositeSocialCard } from './hd-export-compose.js';
-import { $, setHTML, on, gtag } from '../core/core-dom.js';
+import { $, setHTML, setText, on, gtag } from '../core/core-dom.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const CH_BY_ID = Object.fromEntries(CHANNELS.map((c) => [c.id, c]));
@@ -318,13 +319,58 @@ function onShare() {
   }
 }
 
-function onReportCta(pos) {
-  const subject = `合盤深度報告申請｜${nameOf('a')} × ${nameOf('b')}`;
+// ---- 申請合盤報告：網頁表單 ----
+// 表單不送兩人的稱呼和出生資料（頁面這樣承諾），等回信時再要；郵件草稿由訪客自己寄，寄之前看得到。
+function buildReportMailto() {
   const relation = state.relation ? `關係情境：${state.relation}\n` : '';
-  const body = `你好，我想申請人類圖合盤深度報告（NT$1,080 早鳥）。\n\n雙方稱呼：${nameOf('a')} × ${nameOf('b')}\n${relation}\n（請回信附上兩人的出生年月日、時間與地點；或直接附上本頁下載的合盤圖卡檔案即可，圖卡已內含排盤所需資料。）`;
-  // 參數只放固定列舉：位置＋關係情境（下拉選單的固定選項）；稱呼等輸入不進 GA
-  gtag('event', 'hd_relationship_report_cta', { position: pos, relation_context: state.relation || '(none)', unknown_time: !!state.anyUnknown });
-  location.href = inquiryMailto(subject, body);
+  const question = ($('hdc-report-q')?.value || '').trim();
+  return inquiryMailto(`合盤深度報告申請｜${nameOf('a')} × ${nameOf('b')}`,
+    `你好，我想申請人類圖合盤深度報告（NT$1,080 早鳥）。\n\n雙方稱呼：${nameOf('a')} × ${nameOf('b')}\n${relation}${question ? `最想釐清的是：${question}\n` : ''}\n（請附上兩人的出生年月日、時間與地點；或直接附上本頁下載的合盤圖卡檔案即可，圖卡已內含排盤所需資料。）`);
+}
+
+function buildReportMessage() {
+  const question = ($('hdc-report-q')?.value || '').trim();
+  return ['嗨，史旺基，我想申請人類圖合盤深度報告（早鳥 NT$1,080）。', '',
+    state.relation ? `兩個人的關係：${state.relation}` : '',
+    `我們最想釐清的是：${question || '（還沒想好）'}`, '',
+    '（從網頁送出，沒有附兩人的出生資料。）'].filter((line, i, all) => line || all[i - 1]).join('\n');
+}
+
+// 2027-01-02 改版前，hd_relationship_report_cta 是「打開郵件草稿」，現在是「打開申請表」；真的送出看 contact_form_submit（service=hd_pair）。
+function openReportForm() {
+  const box = $('hdc-report-form');
+  const cta = $('hdc-report-end');
+  if (!box || !cta) return;
+  gtag('event', 'hd_relationship_report_cta', { position: 'end', relation_context: state.relation || '(none)', unknown_time: !!state.anyUnknown });
+  box.hidden = false;
+  cta.hidden = true;
+  loadForminit().catch(() => {}); // 先載好，按送出時不用等
+  $('hdc-report-q')?.focus({ preventScroll: true });
+}
+
+async function submitReportForm(ev) {
+  ev.preventDefault();
+  const box = $('hdc-report-form');
+  const send = $('hdc-report-send');
+  const done = $('hdc-report-done');
+  if (!box || !send || !done || send.disabled) return;
+  const email = $('hdc-report-email').value.trim();
+  send.disabled = true;
+  setText('hdc-report-status', '送出中…');
+  try {
+    await sendInquiry({ formId: box.dataset.formId, email, name: $('hdc-report-name').value.trim(), trap: $('hdc-report-trap').value, topic: 'hd_pair', message: buildReportMessage() });
+  } catch (_) {
+    send.disabled = false;
+    setText('hdc-report-status', '沒有送出去。請再按一次，或改用下面的方式寄信給我。');
+    return;
+  }
+  setText('hdc-report-done', `收到了，謝謝你。我會在 2 個工作天內回信到 ${email}。沒看到的話，先找一下垃圾信件匣。`);
+  box.hidden = true;
+  $('hdc-report-safe').hidden = true;
+  done.hidden = false;
+  done.focus({ preventScroll: true });
+  done.scrollIntoView({ block: 'center' });
+  gtag('event', 'contact_form_submit', { service: 'hd_pair', cta_position: 'hd_relationship', from_page: location.pathname });
 }
 
 // ---- boot ----
@@ -342,7 +388,9 @@ function boot() {
   on('hdc-share', 'click', onShare);
   on('hdc-view-merged', 'click', () => { state.view = 'merged'; renderGraph(); gtag('event', 'hd_relationship_view_toggle', { view: 'merged' }); });
   on('hdc-view-side', 'click', () => { state.view = 'side'; renderGraph(); gtag('event', 'hd_relationship_view_toggle', { view: 'side' }); });
-  on('hdc-report-end', 'click', () => onReportCta('end'));
+  on('hdc-report-end', 'click', openReportForm);
+  on('hdc-report-form', 'submit', submitReportForm);
+  on('hdc-report-mail', 'click', (ev) => { ev.currentTarget.href = buildReportMailto(); gtag('event', 'hd_relationship_report_mail', { relation_context: state.relation || '(none)' }); });
   gtag('event', 'hd_relationship_page_view', {});
 }
 

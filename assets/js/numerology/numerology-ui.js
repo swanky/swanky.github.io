@@ -4,7 +4,7 @@
 import { computeNumerology } from './numerology-core.js';
 import { buildProfile } from './numerology-data-texts.js';
 import { $, setHTML, setText, show, on, gtag, esc } from '../core/core-dom.js';
-import { inquiryMailto } from '../core/core-funnel.js?v=20261228';
+import { saveBrief } from '../core/core-funnel.js?v=20270102';
 import { takeBirth } from '../core/core-birth-handoff.js';
 
 let last = null;
@@ -58,10 +58,8 @@ function render(result) {
   if (p.birthdayNote) body += `<div class="num-seg is-birthday"><h4>生日數</h4><p>${esc(p.birthdayNote)}</p></div>`;
   setHTML('num-reading', body);
 
-  const subject = `深度數字報告：生命靈數 ${result.lifePath}`;
-  const bodyMail = `嗨 史旺基，我的生命靈數是 ${result.lifePath}（${p.keyword}），生日數 ${result.birthday}。\n想要一份更完整的數字組合解讀（生命靈數＋生日數＋流年）。`;
-  const cta = $('num-cta-link');
-  if (cta) cta.href = inquiryMailto(subject, bodyMail);
+  const brief = `嗨 史旺基，我的生命靈數是 ${result.lifePath}（${p.keyword}）。\n想要一份更完整的數字組合解讀（生命靈數＋生日數＋流年）。\n我正在面對的處境：`;
+  saveBrief('numerology_tool', brief);
 
   show('num-result', true);
 }

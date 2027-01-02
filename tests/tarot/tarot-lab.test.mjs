@@ -110,6 +110,6 @@ test('印刷母版不部署，服務頁使用洽詢報價而非固定價目', ()
   assert.match(read('_config.yml'), /assets\/img\/tarot\/print/);
   const service = read('technical/ai-visual-production/index.html');
   assert.match(service, /依範圍報價/);
-  assert.match(service, /用 Email 免費洽詢/);
+  assert.match(service, /免費洽詢 AI 視覺製作/);
   assert.doesNotMatch(service, /NT\$/);
 });
