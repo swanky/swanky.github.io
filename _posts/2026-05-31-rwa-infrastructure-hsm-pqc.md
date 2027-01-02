@@ -165,7 +165,7 @@ PQC 不是哪家廠商閉門造的，而是 NIST 用**八年（2016–2024）**�
 
 | 演算法 | 簽章大小 | 相對 ECDSA |
 |---|---|---|
-| ECDSA P-256（現行） | 64–72 B | 1× |
+| ECDSA P-256（NIST 已不建議使用） | 64–72 B | 1× |
 | ML-DSA-65 | 3,309 B | 約 46× |
 | ML-DSA-87 | 4,627 B | 約 64× |
 | SLH-DSA（保守型） | 16 KB–49 KB | 200×–700× |
@@ -188,7 +188,7 @@ PQC 不是哪家廠商閉門造的，而是 NIST 用**八年（2016–2024）**�
 
 值得強調的是，PQC 在 2024–2026 之間完成了一個身分轉換：**從「資安最佳實務」升級成「金融監理要求」**。
 
-- 美國：NSM-10 要求聯邦系統 **2030 年前**完成 PQC 遷移；SWIFT 也公告 2030 前完成跨行訊息加密的 PQC 遷移。
+- 美國：[NSM-10](https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/) 把 **2035 年**訂為聯邦整體 PQC 遷移目標（後續 EO 14412 與 OMB M-26-15 另要求最敏感聯邦系統於 2030 年底前完成金鑰建立、2031 年底前完成數位簽章遷移）；SWIFT 也公告 2030 前完成跨行訊息加密的 PQC 遷移。
 - 美國 NIST（依 [2026 年 12 月 30 日更新的演算法狀態頁](https://csrc.nist.gov/projects/crypto-transitions/timelines)）：P-256、Ed25519 等小於 384 位元的橢圓曲線，**2027 年 12 月 31 日後**不得再用於產生新簽章或建立新金鑰；在公開憑證鏈上，[Chrome 更已公告](https://blog.google/security/keeping-https-connections-safe-in-chrome/)打算自 **2027 年 3 月 15 日**起不再信任使用 ECDSA P-256 的 CA 金鑰（不影響本機私人 PKI）。模數至少 2048 位元的 RSA、safe-prime 群組的有限體 DH 與 MQV（至少 2048 位元），以及 P-384、P-521、Ed448，2028 年 12 月 31 日後不建議使用，預計 2032 年 12 月 31 日後原則上不得用於新簽章或新金鑰建立。期限過後，仍可依條件驗證先前產生的簽章。採購 HSM 或升級韌體時，我會核對它支援的曲線，以及 ML-KEM、ML-DSA 和 SLH-DSA 何時可用；完整的演算法狀態矩陣、Shor／Grover 差別與一手參考資料，整理在[《Y2K 與後量子遷移》的 2026-12-30 補充段]({{ '/technical/y2k-crypto-agility/#nist-2026-12-30-update' | relative_url }})。
 - 歐盟：**DORA（數位營運韌性法案）** 在 2025 年 1 月全面執行，其 Article 8 要求金融機構具備「系統切換能力」，被業界普遍解讀為包含**密碼學切換能力**；DORA 對在歐盟有業務的機構具有域外效力。
 - 支付業：PCI DSS 4.0（2025 年強制執行）要求密碼學保護「能應對新興威脅」，被廣泛解讀為包含 PQC 準備。
